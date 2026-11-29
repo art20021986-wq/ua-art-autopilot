@@ -2,7 +2,8 @@
 clicks with a 2 UAH ceiling, ENABLED, the 7 133 keywords in 42 groups of keywords_jpus.plan('japan')).
 
 1. Campaign and budget, if no campaign with this name exists: one all-or-nothing googleAds:mutate — budget 100 UAH/day,
-   the campaign (Google Search only: no search partners, no display network; Maximize clicks, 2 UAH ceiling, ENABLED),
+   the campaign (Google Search and search partners (owner 29.11), no display network; Maximize clicks, 2 UAH ceiling,
+   ENABLED),
    the places, languages, schedule and negative phrases of the USA campaign (read from it), and the USA campaign's
    sitelinks (its own assets, reused as they are). A campaign with this name is never created again or changed.
 2. Every plan group missing in the campaign with one responsive search ad (uk group → the Ukrainian «під замовлення»
@@ -137,7 +138,7 @@ def campaign_operations(customer, criteria, sitelinks):
            {'campaignOperation': {'create': {
                'resourceName': campaign, 'name': NAME, 'status': 'ENABLED', 'advertisingChannelType': 'SEARCH',
                'campaignBudget': budget, 'targetSpend': {'cpcBidCeilingMicros': str(CEILING_MICROS)},
-               'networkSettings': {'targetGoogleSearch': True, 'targetSearchNetwork': False,
+               'networkSettings': {'targetGoogleSearch': True, 'targetSearchNetwork': True,
                                    'targetContentNetwork': False},
                'geoTargetTypeSetting': {'positiveGeoTargetType': 'PRESENCE', 'negativeGeoTargetType': 'PRESENCE'},
                'containsEuPoliticalAdvertising': 'DOES_NOT_CONTAIN_EU_POLITICAL_ADVERTISING'}}}]

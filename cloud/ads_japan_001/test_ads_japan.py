@@ -160,7 +160,7 @@ class RemoteTests(unittest.TestCase):
         camp = [o['campaignOperation']['create'] for o in ops if 'campaignOperation' in o][0]
         self.assertEqual((camp['name'], camp['status'], camp['advertisingChannelType'], camp['targetSpend']),
                          ('Пошук — Японія (UA ART)', 'ENABLED', 'SEARCH', {'cpcBidCeilingMicros': '2000000'}))
-        self.assertEqual(camp['networkSettings'], {'targetGoogleSearch': True, 'targetSearchNetwork': False,
+        self.assertEqual(camp['networkSettings'], {'targetGoogleSearch': True, 'targetSearchNetwork': True,
                                                    'targetContentNetwork': False})
         budget = [o['campaignBudgetOperation']['create'] for o in ops if 'campaignBudgetOperation' in o][0]
         self.assertEqual(budget['amountMicros'], '100000000')
