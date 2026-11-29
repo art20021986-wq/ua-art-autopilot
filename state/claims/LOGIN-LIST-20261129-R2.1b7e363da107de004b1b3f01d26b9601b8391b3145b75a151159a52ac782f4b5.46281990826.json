@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T16:06:45Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T16:06:45Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T16:10:04Z",
+  "heartbeat_at": "2026-11-29T16:10:04Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46281990826",
     "task_id": "LOGIN-LIST-20261129-R2",
     "task_sha256": "1b7e363da107de004b1b3f01d26b9601b8391b3145b75a151159a52ac782f4b5"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-9a81b7a12972ffd7-29ade2a8bbe04276",
   "receipt_path": "state/receipts/LOGIN-LIST-20261129-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "728ef70c35527d68d03f3bef8674ea49bb8c78f454c6f58e3743583208c64072",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/LOGIN-LIST-20261129-R2.json",
   "request_sha256": "1b7e363da107de004b1b3f01d26b9601b8391b3145b75a151159a52ac782f4b5",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "b965e21209719122aad7447fc3c5ef7f1fcc4a6c",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90895253504,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.345
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T16:06:45Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "4bbb75d0feb6aed7c4bbd58d2685567b172fb674617d7192f5291d48465970fc",
+    "file_sha256": {
+      "cloud/login_list_001/bootstrap.py": "725185e083f58cb91fca18d2b972860e37dbdcb181153c0d1648611610634b56",
+      "cloud/login_list_001/make_request.py": "c7ee28681fb20cff255231a03648bff52a8950f80495a0ccee4585c0892342ae",
+      "cloud/login_list_001/source_remote.py": "86eb81a182b275cc9e43a4a6cb00e92e47b327b067415da357542e7a67594c84",
+      "cloud/login_list_001/test_login_list.py": "259866d06efd727f1e3c2c161236e208bad839cc79061c891f1ee135348cf97a",
+      "cloud/login_list_001/transport.py": "8822c85510890848dd924eaafd584494a3dd7457af4039c4e7fa7876070e9af5"
+    }
+  },
+  "updated_at": "2026-11-29T16:10:04Z"
 }
