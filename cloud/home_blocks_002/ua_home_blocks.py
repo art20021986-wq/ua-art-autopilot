@@ -1,0 +1,182 @@
+"""The home page sections (HOME-BLOCKS-002, owner 2026-11-29; replaces HOME-BLOCKS-001).
+
+Owner: split the home page so people see at once what is the auctions and what is the car to order; more space between
+the blocks; the photo of our Kia belongs to our cars, so in its place a strip of our cars turning by itself; on a
+computer the yellow auction schedule is too big — the photos are what matters. Mockups: cloud/home_blocks_002/mockups
+(A3 phone and computer, P3 computer schedule).
+
+apply(html), home page only (the auctions section .ua-kr-auc):
+  1. one style block in <head> (instead of HOME-BLOCKS-001's): each section a panel of its own colour (auctions green,
+     order gold, our cars blue), 72 px between sections on a phone, 110 px on a computer; on a computer the auction
+     week tile is one thin dark row and the strip photos are larger; room kept for the strips so nothing jumps;
+  2. a heading over each section, number + title + one line (uk/ru/ka like the rest of the page): «Онлайн-аукціони»,
+     «Авто під замовлення» (the page's H1, moved from inside the order panel, without «· Україна та Грузія»),
+     «Наші авто в наявності та в дорозі»; the small caps captions that repeated them are hidden;
+  3. the photo of our car (UA-HOME-PHOTO-V1, written by ua_korea_home) gives way to the strip of our cars: a slot filled
+     from /video/home/own.html (ua_own_strip.py, hourly), as the auction strip slot is filled; no file or an empty
+     one — the slot hides itself.
+remove(html, before) takes all of it back on a page another writer rewrote since the install, with the parts it moved
+from the pre-install copy. Any other page is returned unchanged.
+"""
+import ua_head_block
+
+MARK = 'UA-HOME-BLOCKS-V2'
+OLD_MARK = 'UA-HOME-BLOCKS-V1'
+HOME = 'class="ua-kr-auc"'
+AUCTIONS = '<section class="ua-kr-auc">'
+HERO = '<section class="hero ua-order-first">'
+STAGES = '<section id="stages"'
+H1_START = '<h1 class="eyebrow"'
+PHOTO = '<!--UA-HOME-PHOTO-V1-->'
+PHOTO_END = '<!--/UA-HOME-PHOTO-V1-->'
+OPEN, CLOSE = '<!--UA-HOME-SECTION-V2-->', '<!--/UA-HOME-SECTION-V2-->'
+STRIP_SRC = '/video/home/own.html'
+
+
+def _t(tag, uk, ru, ka, attrs=''):
+    return '<%s%s data-uk="%s" data-ru="%s" data-ka="%s">%s</%s>' % (tag, attrs, uk, ru, ka, uk, tag)
+
+
+def _head(kind, number, title, line):
+    return (OPEN + '<div class="hb-head hb-%s"><span class="hb-n" aria-hidden="true">%s</span>%s%s</div>' % (
+        kind, number, title, line) + CLOSE)
+
+
+HEAD_AUC = _head('auc', 1, _t('h2', 'Онлайн-аукціони', 'Онлайн-аукционы', 'ონლაინ აუქციონები'), _t(
+    'p', 'Лоти Кореї, Японії та США на торгах щодня — обираєте авто, ми купуємо його для вас.',
+    'Лоты Кореи, Японии и США на торгах ежедневно — выбираете авто, мы покупаем его для вас.',
+    'კორეის, იაპონიისა და აშშ-ის ლოტები ყოველდღე იყიდება — თქვენ ირჩევთ ავტომობილს, ჩვენ ვყიდულობთ მას თქვენთვის.'))
+HEAD_ORD = _head('ord', 2, _t('h1', 'Авто під замовлення', 'Авто под заказ', 'ავტომობილი შეკვეთით'), _t(
+    'p', 'Підберемо та привеземо авто з 8 країн під ключ.', 'Подберём и привезём авто из 8 стран под ключ.',
+    'შევარჩევთ და ჩამოვიყვანთ ავტომობილს 8 ქვეყნიდან სრული მომსახურებით.'))
+HEAD_OWN = _head('own', 3, _t('h2', 'Наші авто в наявності та в дорозі', 'Наши авто в наличии и в пути',
+                              'ჩვენი ავტომობილები ადგილზე და გზაში'), _t(
+    'p', 'Вже куплені нами — можна оглянути в Києві або забронювати в дорозі.',
+    'Уже купленные нами — можно осмотреть в Киеве или забронировать в пути.',
+    'უკვე ჩვენ მიერ შეძენილი — შეგიძლიათ ნახოთ კიევში ან დაჯავშნოთ გზაში.'))
+STRIP = (OPEN + '<div id="ua-own-strip"></div><script>(function(){var s=document.getElementById(\'ua-own-strip\');'
+         'fetch(\'' + STRIP_SRC + '\',{cache:\'no-cache\'}).then(function(r){return r.ok?r.text():\'\';})'
+         '.then(function(h){if(!h){s.hidden=true;return;}var t=document.createElement(\'template\');t.innerHTML=h;'
+         't.content.querySelectorAll(\'script\').forEach(function(o){var n=document.createElement(\'script\');'
+         'n.textContent=o.textContent;o.replaceWith(n);});s.appendChild(t.content);})'
+         '.catch(function(){s.hidden=true;});})();</script>' + CLOSE)
+
+FRAME = 'border:1px solid %s;border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.34)'
+GREEN, GOLD, BLUE = 'rgba(61,220,132,.55)', 'rgba(232,200,125,.7)', 'rgba(143,179,255,.55)'
+K = '#ua-korea-ticker '
+STYLE = (
+    '<style id="ua-home-blocks">'
+    # section headings: number, title, one line; the gap between sections is the largest gap on the page
+    '.hb-head{margin:72px 12px 14px;padding:0 4px 0 14px;border-left:4px solid}'
+    '.hb-head.hb-auc{margin-top:22px}'
+    '.hb-n{display:inline-flex;width:30px;height:30px;margin-right:10px;border-radius:50%;align-items:center;'
+    'justify-content:center;font-weight:700;font-size:15px;line-height:1;vertical-align:middle}'
+    '.hb-head h1,.hb-head h2{display:inline;margin:0;font-size:25px;line-height:1.2;font-weight:800;color:#fff;'
+    'letter-spacing:0;text-transform:none;vertical-align:middle}'
+    '.hb-head p{margin:8px 0 0;font-size:15px;line-height:1.45;color:#b9c6d8}'
+    '.hb-auc{border-color:#3ddc84}.hb-auc .hb-n{background:#3ddc84;color:#06210f}'
+    '.hb-ord{border-color:#e8c87d}.hb-ord .hb-n{background:#e8c87d;color:#2a1a00}'
+    '.hb-own{border-color:#8fb3ff}.hb-own .hb-n{background:#8fb3ff;color:#0a1a3a}'
+    # the captions the headings replace
+    '.ua-kr-auc .ey,#stages .section-kicker{display:none}'
+    # panels: auctions (search + its strip), the order, our cars (strip + stages), each in its own colour
+    '.ua-kr-auc,.hero.ua-order-first,#stages{position:relative;margin:0 12px}'
+    '.ua-kr-auc{' + FRAME % GREEN + ';border-bottom:0;border-radius:22px 22px 0 0;box-shadow:none;'
+    'background:linear-gradient(160deg,#06281a,#081a24 55%)}'
+    '#ua-korea-ticker{margin:0 12px;' + FRAME % GREEN + ';border-top:0;border-radius:0 0 22px 22px;overflow:hidden}'
+    '.hero.ua-order-first{display:block;overflow:visible;' + FRAME % GOLD + ';'
+    'background:linear-gradient(160deg,#2a1c05,#0f1828 60%)}.hero.ua-order-first .ua-order-shade{display:none}'
+    '.hero.ua-order-first .ua-order-copy{max-width:none;width:auto}'
+    '#ua-own-strip{margin:0 12px;' + FRAME % BLUE + ';border-bottom:0;border-radius:22px 22px 0 0;box-shadow:none;'
+    'overflow:hidden;background:#0e1f45;min-height:calc(64.5vw + 136px)}'
+    '#ua-own-strip[hidden]{display:none}#ua-own-strip[hidden]~#stages{border-top:1px solid ' + BLUE + ';'
+    'border-radius:22px}'
+    '#ua-own-strip .korea-ticker{padding:14px 0 16px;background:#0e1f45}#ua-own-strip .kt-own{background:#13233a}'
+    '#stages{padding:22px 12px 26px;' + FRAME % BLUE + ';border-top:0;border-radius:0 0 22px 22px;'
+    'background:linear-gradient(180deg,#0e1f45,#0a1626 60%)}'
+    '@media (min-width:601px){#ua-own-strip{min-height:228px}}'
+    '@media (min-width:900px){'
+    '.hb-head{margin:110px 40px 18px}.hb-head.hb-auc{margin-top:30px}'
+    '.hb-head h1,.hb-head h2{font-size:34px}.hb-head p{font-size:17px}'
+    '.ua-kr-auc,.hero.ua-order-first,#stages,' + K.strip() + ',#ua-own-strip{margin:0 40px}'
+    '#stages{padding:30px 34px 40px}#ua-own-strip{min-height:333px}'
+    # the auction week as one thin dark row: country buttons, then seven days with the car count
+    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:405px}'
+    + K + '.kt-week{max-width:none;margin:0 56px 16px;padding:8px 14px;display:flex;flex-direction:row;'
+    'align-items:center;gap:14px;background:rgba(255,210,0,.06);border:1px solid rgba(255,210,0,.35);color:#e9eef6}'
+    + K + '.kt-week .kt-cty-h,' + K + '.kt-week .kt-time,' + K + '.kt-week .kt-houses,' + K + '.kt-week .kt-jp-only'
+    '{display:none}'
+    + K + '.kt-week .kt-cty{flex:0 0 auto;gap:4px;margin:0}'
+    + K + '.kt-week .kt-cty button{padding:4px 10px;font-size:12px;min-height:0;background:transparent;color:#e9eef6;'
+    'border:1px solid rgba(255,210,0,.35)}'
+    + K + '.kt-week .kt-cty button[aria-selected=true]{background:#ffd200;color:#0B1524}'
+    + K + '.kt-week>[role=tabpanel]:not([hidden]){flex:1;display:flex;align-items:center;min-width:0}'
+    + K + '.kt-week .kt-wd{display:flex;flex-direction:column;align-items:center;flex:1;border:0;'
+    'border-left:1px solid rgba(255,255,255,.12);padding:0 6px;font-size:12px;font-weight:600;line-height:1.2;'
+    'color:#c9d3e0}'
+    + K + '.kt-week .kt-wd .kt-num{text-align:center;font-size:11px}'
+    + K + '.kt-week .kt-wd .kt-num b{font-size:15px;color:#ffd200}'
+    # the photos are what matters: larger strip photos on a computer (both strips)
+    '#ua-korea-ticker .korea-ticker .kt-item img,#ua-own-strip .korea-ticker .kt-item img'
+    '{width:380px!important;height:285px!important}'
+    '#ua-korea-ticker .kt-body strong,#ua-own-strip .kt-body strong{font-size:20px}}'
+    '</style>')
+
+
+def _between(html, start, end):
+    """(start index, end index after `end`) of the first start...end, or None."""
+    at = html.find(start)
+    if at < 0:
+        return None
+    stop = html.find(end, at)
+    return None if stop < 0 else (at, stop + len(end))
+
+
+def _sections(html):
+    """Headings, the H1 moved into the order heading, the photo of our car replaced by the strip slot."""
+    if OPEN in html or html.count(AUCTIONS) != 1 or html.count(HERO) != 1 or html.count(STAGES) != 1:
+        return html
+    h1 = _between(html, H1_START, '</h1>')
+    if h1 is None or not html.index(HERO) < h1[0] < html.index(STAGES):
+        return html
+    html = html[:h1[0]] + html[h1[1]:]
+    photo = _between(html, PHOTO, PHOTO_END)
+    if photo is not None:
+        html = html[:photo[0]] + html[photo[1]:]
+    at = html.index(STAGES)
+    html = html[:at] + HEAD_OWN + STRIP + html[at:]
+    at = html.index(HERO)
+    html = html[:at] + HEAD_ORD + html[at:]
+    at = html.index(AUCTIONS)
+    return html[:at] + HEAD_AUC + html[at:]
+
+
+def apply(html):
+    if not isinstance(html, str) or HOME not in html:
+        return html
+    return ua_head_block.put(ua_head_block.take(_sections(html), OLD_MARK), MARK, STYLE)
+
+
+def remove(html, before):
+    """The page without this release (another writer rewrote it since the install): the HOME-BLOCKS-001 style, the H1
+    and the photo block come back from the pre-install copy `before`; the headings and the strip slot go."""
+    if not isinstance(html, str) or OPEN not in html:
+        return ua_head_block.take(html, MARK) if isinstance(html, str) else html
+    while OPEN in html:
+        part = _between(html, OPEN, CLOSE)
+        html = html[:part[0]] + html[part[1]:]
+    old_h1 = _between(before, H1_START, '</h1>')
+    copy = '<div class="ua-order-copy">'
+    if old_h1 is not None and HERO in html and copy in html[html.index(HERO):]:
+        at = html.index(copy, html.index(HERO)) + len(copy)
+        html = html[:at] + before[old_h1[0]:old_h1[1]] + html[at:]
+    old_photo = _between(before, PHOTO, PHOTO_END)
+    if old_photo is not None and STAGES in html:
+        at = html.index(STAGES)
+        html = html[:at] + before[old_photo[0]:old_photo[1]] + html[at:]
+    html = ua_head_block.take(html, MARK)
+    old_style = _between(before, '<!--%s-->' % OLD_MARK, '<!--/%s-->' % OLD_MARK)
+    if old_style is not None:
+        block = before[old_style[0] + len('<!--%s-->' % OLD_MARK):old_style[1] - len('<!--/%s-->' % OLD_MARK)]
+        html = ua_head_block.put(html, OLD_MARK, block)
+    return html
