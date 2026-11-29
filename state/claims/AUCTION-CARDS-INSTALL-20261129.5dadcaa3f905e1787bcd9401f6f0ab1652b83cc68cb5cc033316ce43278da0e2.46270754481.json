@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "e534caf7dce87ab7e0b6ec2e464c8cc1b4f73503ebc8fb66155fa66d84cfb8cd",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T14:07:06Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T14:12:09Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46270754481",
     "task_id": "AUCTION-CARDS-INSTALL-20261129",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46270754481-5dadcaa3f905e178",
   "production_transaction_path": "state/transactions/AUCTION-CARDS-INSTALL-20261129.5dadcaa3f905e1787bcd9401f6f0ab1652b83cc68cb5cc033316ce43278da0e2.46270754481.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-6019666cda81ac0d-fe0db9742ba9e5c1",
   "receipt_path": "state/receipts/AUCTION-CARDS-INSTALL-20261129.json",
   "receipt_validation_status": "PENDING",
@@ -102,5 +102,5 @@
       "cloud/auction_cards_p1/test_release.py": "3d7869ac74ee9bc74869507bf3a6cf82afa9d21ae9294aa6e8cdadc04ffe040f"
     }
   },
-  "updated_at": "2026-11-29T14:07:06Z"
+  "updated_at": "2026-11-29T14:12:09Z"
 }
