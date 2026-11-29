@@ -1,7 +1,7 @@
 """Google review link for the client after the car is handed over (CRM-REVIEW-LINK-001, owner «Да» 2026-11-29).
 
-When an order reaches the stage «Выдано клиенту» (delivered), the CRM bot sends the person who marked it and every
-owner (the manager sees the same as the owner) a ready text for the client with the review link, to forward in
+When an order reaches the stage «Выдано клиенту» (delivered), the CRM bot sends the person who marked it, every owner
+and the order's active manager (the manager sees the same as the owner, as ua_pay_bot.recipients) a ready text for the client with the review link, to forward in
 WhatsApp, Viber or Telegram. Once per order: the first claim in crm_review_sent wins, a second tap sends nothing.
 """
 import logging
@@ -28,8 +28,14 @@ def claim(connect, order_id):
                          (int(order_id),)).rowcount == 1
 
 
-def recipients(actor, owners):
-    return sorted({int(actor), *map(int, owners)})
+def recipients(actor, owners, manager=None):
+    return sorted({int(actor), *map(int, owners), *([int(manager)] if manager else [])})
+
+
+def order_manager(db, order):
+    """The staff member who created the order, when still active."""
+    staff = db.get_staff(order['created_by']) if order.get('created_by') else None
+    return order['created_by'] if staff and staff['active'] else None
 
 
 def message(order):
@@ -43,7 +49,7 @@ def prepare(book, order_id, actor):
     order = book.get(order_id)
     if order.get('stage') != DELIVERED or not claim(db.connect, order_id):
         return None
-    return message(order), recipients(actor, db.staff_ids_by_role(db.ROLE_OWNER))
+    return message(order), recipients(actor, db.staff_ids_by_role(db.ROLE_OWNER), order_manager(db, order))
 
 
 async def send(bot, book, order_id, actor):
