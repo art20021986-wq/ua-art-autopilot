@@ -145,7 +145,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:
     future.DB, store.DB, managers.DB, alerts.DB = folder / 'f.db', folder / 'c.db', folder / 'm.db', folder / 'a.db'
     roles.FOLDER, roles.ADMINS = folder, folder / 'admins.json'
     client = '+380000000055'
-    store.create('Тестовий', 'Іван', client, 'c@example.com', 'Киев', 1)
+    store.create('Петренко', 'Іван', client, 'c@example.com', 'Киев', 1)
     boss = {'phone': '+380000000088', 'name': 'Смоук', 'surname': 'Тест', 'role': 'manager'}
     plain = dict(boss, phone='+380000000089')
     roles.ADMINS.write_text(json.dumps([boss['phone']]))

@@ -47,7 +47,7 @@ class Base(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
         roles.ADMINS.write_text(json.dumps([BOSS]))
-        store.create('Тестовий', 'Іван', CLIENT, 'c@example.com', 'Киев', 1)
+        store.create('Петренко', 'Іван', CLIENT, 'c@example.com', 'Киев', 1)
         self.boss = {'phone': BOSS, 'name': 'Артём', 'surname': 'Бровинский', 'role': 'manager'}
         self.plain = dict(self.boss, phone=PLAIN, name='Пётр')
 
@@ -89,7 +89,7 @@ class MirrorTests(Base):
         with patch.object(web, 'sources', types.SimpleNamespace(lots=lambda: [])):
             mine = web.handle('alerts', {}, self.boss)[1]
             theirs = web.handle('alerts', {}, self.plain)[1]
-        self.assertEqual(mine['admin']['clients'], [{'phone': CLIENT, 'name': 'Тестовий Іван', 'blocked': False}])
+        self.assertEqual(mine['admin']['clients'], [{'phone': CLIENT, 'name': 'Петренко Іван', 'blocked': False}])
         self.assertNotIn('admin', theirs)
 
 
