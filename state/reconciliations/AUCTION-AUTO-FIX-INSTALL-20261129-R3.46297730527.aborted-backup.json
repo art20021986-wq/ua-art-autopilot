@@ -1,0 +1,23 @@
+{
+  "application_writes": 0,
+  "automatic_rollback_replayed": false,
+  "evidence_path": "state/reconciliations/AUCTION-AUTO-FIX-INSTALL-20261129-R3.46297730527.aborted-backup.evidence.json",
+  "evidence_sha256": "1d1bd9b046b6cf26a8f44d0c8fd709cced3b480e62029ea1542515bb0071913d",
+  "fresh_plan_request_and_gate_b_required": true,
+  "metadata_terminal_status": "ROLLED_BACK",
+  "metadata_terminal_status_meaning": "Existing watchdog-compatible aborted-attempt convention; no installation or rollback PASS is claimed.",
+  "original_failure_preserved": true,
+  "owner_instruction": "Да",
+  "production_install_controller_executed": false,
+  "production_rollback_controller_executed": false,
+  "reconciled_at": "2026-11-29T21:52:13+00:00",
+  "request_sha256": "703261691c3b1b222ed78425e00a18be3564866fca350d08020e528889360355",
+  "run_id": "46297730527",
+  "runtime_workflows_gates_ledger_nonce_unchanged": true,
+  "schema_version": "UA-ART-PRODUCTION-RECONCILIATION-1",
+  "semantic_outcome": "ABORTED_DURING_BACKUP_BEFORE_APPLICATION_WRITE",
+  "service_pause_resume_executed": false,
+  "successor_authorized_by_record": false,
+  "task_id": "AUCTION-AUTO-FIX-INSTALL-20261129-R3",
+  "transaction_id": "tx-46297730527-703261691c3b1b22"
+}

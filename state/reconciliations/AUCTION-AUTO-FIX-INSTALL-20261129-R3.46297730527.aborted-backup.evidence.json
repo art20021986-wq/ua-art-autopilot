@@ -1,0 +1,31 @@
+{
+  "backup_error": "RuntimeError: TASK_IDENTITY (release_constants.INSTALL_TASK lacked -R3) -> BACKUP_CONTROLLER_FAILED:1, before any remote call",
+  "bot_paused": false,
+  "failed_step": "execute / critical / backup",
+  "live_verify": "2026-11-29 ~21:36Z coordinator curl: /, /video/index.html, katalog, korea, ua/UA-0001 = 200",
+  "original_state_sha256": {
+    "state/AUTOPILOT_HALT.json": "74e42ef07fb925716c75c495e37a24c0f74aec00d115284d50f3f7aa99af362c",
+    "state/transactions/AUCTION-AUTO-FIX-INSTALL-20261129-R3.703261691c3b1b222ed78425e00a18be3564866fca350d08020e528889360355.46297730527.json": "25a7ed5020ceb2e12bf21ab0695faf900e8633cee83d98994e29bfc14831d9b1"
+  },
+  "owner_statement": "«Да» (2026-11-29T21:51:46Z, ios, event d782f64f-fa0d-4655-83c2-7c2439817f5d) to lifting the emergency halt",
+  "precedent": "PR #1451, state/reconciliations/OLD-PODBOR-INSTALL-20261113.43372167569.aborted-backup.json",
+  "production_transaction_status": "NOT_OPENED",
+  "request_sha256": "703261691c3b1b222ed78425e00a18be3564866fca350d08020e528889360355",
+  "run_id": "46297730527",
+  "site_or_crm_written": false,
+  "stages_skipped": [
+    "open",
+    "controller_production",
+    "rollback_execute",
+    "finalize"
+  ],
+  "task_id": "AUCTION-AUTO-FIX-INSTALL-20261129-R3",
+  "transaction": {
+    "backup_receipt_present": false,
+    "opened_at": null,
+    "status": "PREPARING"
+  },
+  "watchdog_halt": "run 46312393158 2026-11-29T21:29:55Z: discovery of this PREPARING transaction failed DEPENDENCY_SHA_MISMATCH:cloud/lotte_fix_001/make_release.py (package edited for the retry, #2789) -> EMERGENCY_HALT SYSTEM-WATCHDOG",
+  "workflow_conclusion": "failure",
+  "workflow_run": "https://github.com/art20021986-wq/ua-art-autopilot/actions/runs/46297730527"
+}
