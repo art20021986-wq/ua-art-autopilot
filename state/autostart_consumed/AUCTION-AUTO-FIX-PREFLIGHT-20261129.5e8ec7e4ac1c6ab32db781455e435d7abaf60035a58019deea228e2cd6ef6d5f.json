@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T16:30:51Z",
+  "created_at": "2026-11-29T16:29:33Z",
+  "expires_at": "2026-11-29T18:19:33Z",
+  "launch_path": "tasks/launch/AUTO-AUCTION-AUTO-FIX-PREFLIGHT-20261129-20261129T162933Z.json",
+  "launch_sha256": "fd197b427d436ed0d1e074f84818c7603dc41649ae8282eed0bbeb9f9dacef00",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "auction-auto-fix-preflight-20261129-20261129t162933z",
+  "nonce_reservation_path": "state/autostart_nonces/auction-auto-fix-preflight-20261129-20261129t162933z.json",
+  "nonce_reservation_sha256": "183e77bc4dd20f2efc41cf2f6d41151c7feb6884e18b5153b39078b41b8cd1a5",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/AUCTION-AUTO-FIX-PREFLIGHT-20261129.json",
+  "request_sha256": "5e8ec7e4ac1c6ab32db781455e435d7abaf60035a58019deea228e2cd6ef6d5f",
+  "request_subject_sha256": "",
+  "run_id": "46284320152",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d7464f0fefd3d4ac3aaacf8d8d522042993af2e5",
+  "status": "CONSUMED",
+  "task_id": "AUCTION-AUTO-FIX-PREFLIGHT-20261129"
+}
