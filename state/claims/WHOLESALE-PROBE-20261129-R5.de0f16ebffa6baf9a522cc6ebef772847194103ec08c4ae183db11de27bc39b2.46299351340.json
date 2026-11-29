@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/WHOLESALE-PROBE-20261129-R5.de0f16ebffa6baf9a522cc6ebef772847194103ec08c4ae183db11de27bc39b2.json",
+  "autostart_ledger_sha256": "c72ee335ef34ccaac898294d1268a20b2b223cc9c299dc5db3ecab7b4d814a1a",
+  "autostart_source_commit": "c107d04b5fd615940e13ca877dfba649d8fb684d",
+  "created_at": "2026-11-29T19:11:48Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-29T19:11:48Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46299351340",
+    "task_id": "WHOLESALE-PROBE-20261129-R5",
+    "task_sha256": "de0f16ebffa6baf9a522cc6ebef772847194103ec08c4ae183db11de27bc39b2"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-569c84ccb012d8ed-1de9a376f002b9b9",
+  "receipt_path": "state/receipts/WHOLESALE-PROBE-20261129-R5.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/WHOLESALE-PROBE-20261129-R5.json",
+  "request_sha256": "de0f16ebffa6baf9a522cc6ebef772847194103ec08c4ae183db11de27bc39b2",
+  "resource_locks": [
+    "PATH_SCOPE:569c84ccb012d8ed"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "8a5ceb1c6158e02b0ef7865b23d789f67258e89d",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-29T19:11:48Z"
+}
