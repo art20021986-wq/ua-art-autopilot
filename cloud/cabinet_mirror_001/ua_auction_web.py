@@ -143,9 +143,11 @@ def _cabinet(client):
     import ua_auction_cars as cars
     import ua_auction_stats as stats
     import ua_client_future as future  # CABINET-MIRROR-001: «Ваш майбутній автомобіль» (before and right after the purchase)
+    import ua_client_search as search  # CABINET-MIRROR-001: «🔎 Автопошук авто» — the client's search requests and cars
     return {'client': dict(_public(client), deposit_usd=client['deposit_usd']),
             'bids': [{k: row.get(k) for k in BID_FIELDS} for row in stats.of_client(client['phone'])],
-            'cars': cars.purchased(client['phone']), 'future': future.get(client['phone'])}
+            'cars': cars.purchased(client['phone']), 'future': future.get(client['phone']),
+            'search': search.of_client(client['phone'])}
 
 
 def _set_cookie(value, max_age):
