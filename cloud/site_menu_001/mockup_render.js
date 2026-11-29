@@ -70,7 +70,7 @@ const LIST = (open) => `
  <li><a>Замовити авто <span class="mk-arrow">›</span></a></li>
  <li><a>Умови купівлі та доставки <span class="mk-arrow">›</span></a></li>
 </ul>`;
-const PANEL = `<div class="mk-dim"></div><nav class="mk-panel"><div class="mk-head"><b>МЕНЮ</b><span class="mk-x">✕</span></div><a class="mk-login">${ICON.user}Вхід у кабінет</a>${LIST(true)}
+const PANEL = `<div class="mk-dim"></div><nav class="mk-panel"><div class="mk-head"><b>МЕНЮ</b><span class="mk-x">✕</span></div><a class="mk-login">${ICON.user}Особистий кабінет</a>${LIST(true)}
 <div class="mk-foot"><a class="call">Зателефонувати +380 99 222 20 02</a><a>WhatsApp</a><a>Telegram</a><a>Viber</a><a>Офіс на мапі</a>
 <div class="mk-lang"><span>RU</span><b>UA</b><span>GE</span></div></div></nav>`;
 const TABBAR = (on) => `<nav class="mk-tabbar">
@@ -123,8 +123,8 @@ async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}`
     nav.innerHTML = `<span class="mk-dd"><a class="cur">Аукціони онлайн ⌃</a><div class="mk-drop"><a class="cur">Корея</a><a>Японія</a><a>Америка</a></div></span>
       <a>В наявності</a><a>Замовити авто</a><a>Умови</a>`;
     const lt=document.querySelector('.lang-toggle'); const lg=document.createElement('a'); lg.className='mk-dlogin';
-    lg.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Вхід у кабінет'; lt.after(lg);
-    const hm=document.querySelector('.header-main'); hm.style.cssText='display:flex;align-items:center;gap:10px'; nav.style.marginLeft='auto'; nav.style.gap='16px'; nav.style.fontSize='14.5px'; lt.style.padding='0 6px';
+    lg.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Особистий кабінет'; lt.after(lg);
+    const hm=document.querySelector('.header-main'); hm.style.cssText='display:flex;align-items:center;gap:8px'; nav.style.marginLeft='auto'; nav.style.gap='13px'; nav.style.fontSize='14px'; lt.style.padding='0 6px';
     const hc2=document.querySelector('.header-contacts').getBoundingClientRect(); console.log('FIT', Math.round(lg.getBoundingClientRect().right), Math.round(hc2.right));
     const hn=document.querySelector('.ua-hnav'); const hc=document.querySelector('.header-contacts');
     if(hn&&hc){ hn.style.cssText='display:flex;gap:8px;margin:0 0 10px 35px'; hc.before(hn); }
