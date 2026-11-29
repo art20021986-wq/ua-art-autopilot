@@ -172,6 +172,8 @@ class AuctionApp:
                 return '401 Unauthorized', {'error': 'login'}, []
             return '200 OK', (_cabinet(client) if action == 'my' else {'client': _public(client)}), []
         import ua_lot_alerts_web as alerts_web
+        if method == 'GET' and action.startswith('r/'):  # «⭐ Оставить отзыв в Google» from a client group (AUTOSEARCH-004)
+            return alerts_web.review_redirect(action[2:])
         if action in alerts_web.GET and method == 'GET':
             client = current_client(environ, key)
             if client is None:

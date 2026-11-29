@@ -411,6 +411,41 @@ class BotTests(Base):
             db.execute("UPDATE requests SET created_at = '2000-01-01T00:00:00+00:00'")
         self.assertEqual(alerts.cabinet_stats()['idle_requests'], [request + 1])  # the first one has cars
 
+    def test_review_every_15_cars_or_days_until_clicked(self):
+        import datetime as dt
+        now = dt.datetime.now(dt.timezone.utc)
+        self.assertIsNone(alerts.review_due(self.client))  # nothing sent yet
+        request = alerts.requests()[0]['id']
+        alerts.record_posted(request, ['korea:k%d' % i for i in range(14)])
+        self.assertIsNone(alerts.review_due(self.client))  # 14 cars, today
+        self.assertEqual(alerts.review_due(self.client, now + dt.timedelta(days=15)), 14)  # 15 days
+        alerts.record_posted(request, ['korea:k14'])
+        self.assertEqual(alerts.review_due(self.client), 15)  # 15 cars
+        fake = FakeBot()
+        run(bot.deliver(fake, alerts.contact(self.client), [], sleep=no_sleep))
+        review = fake.calls[-1]
+        self.assertEqual(review[0], 'send_message')
+        self.assertIn('Мы уже подобрали для вас 15 автомобилей', review[1][1])
+        button = review[2]['reply_markup'][0][0]
+        self.assertEqual(button[0], '⭐ Оставить отзыв в Google')
+        token = button[1].rsplit('/', 1)[1]
+        self.assertTrue(button[1].startswith('https://www.uaart.com.ua/api/auction/r/'))
+        self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=30)))  # no new cars since
+        alerts.record_posted(request, ['korea:k15'])
+        self.assertIsNone(alerts.review_due(self.client))  # 1 new car, today
+        self.assertEqual(alerts.review_due(self.client, now + dt.timedelta(days=16)), 16)
+        self.assertEqual(web.review_redirect(token), ('302 Found', {}, [('Location', web.REVIEW)]))
+        self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=60)))  # clicked: never again
+        self.assertEqual(alerts.contact(self.client)['review_asks'], 1)
+        self.assertFalse(alerts.review_clicked('../etc'))
+
+    def test_site_route_for_the_review_link(self):
+        import ua_auction_web as site
+        app = site.AuctionApp(lambda environ, start: [b''])
+        with patch.object(web, 'review_redirect', lambda token: ('302 Found', {}, [('Location', token)])):
+            self.assertEqual(app.handle('r/AbCdEfGhIjKlMnOp', {'REQUEST_METHOD': 'GET'}),
+                             ('302 Found', {}, [('Location', 'AbCdEfGhIjKlMnOp')]))
+
     def test_start_pattern(self):
         import re
         self.assertTrue(re.match(bot.START, '/start@UA_artcompany_LLC_bot AbCdEfGh_jKl-mNo'))

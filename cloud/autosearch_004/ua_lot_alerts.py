@@ -7,6 +7,8 @@
 - requests: запрос на поиск клиента: критерии как фильтры korea.html + аукционы (korea, japan, usa);
 - posted: какие лоты по запросу бот уже прислал в группу (каждый лот — один раз, ключ «страна:id»); приветствие —
   requests.welcomed;
+- отзыв (владелец 29.11): после 15 авто или 15 дней с прошлой просьбы бот просит отзыв в Google, пока клиент не
+  нажмёт «⭐ Оставить отзыв в Google» (ссылка через сайт, contacts.review_*); авто присылаются в любом случае;
 - likes: какие авто клиент отметил «👍 Интересно» в группе (владелец 29.11: «да»);
 - questions: вопросы клиентов «💬 Спросить менеджера» и ответ — первое сообщение в группе другого человека после
   вопроса (владелец 29.11: «считать количество вопросов и ответов»);
@@ -38,7 +40,10 @@ SCHEMA = '''
 CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY, manager_phone TEXT NOT NULL, name TEXT NOT NULL,
                                      phone TEXT UNIQUE, nick TEXT UNIQUE, created_at TEXT NOT NULL, chat_id INTEGER UNIQUE,
                                      chat_title TEXT NOT NULL DEFAULT '', invite_link TEXT NOT NULL DEFAULT '',
-                                     code TEXT UNIQUE, code_until TEXT NOT NULL DEFAULT '');
+                                     code TEXT UNIQUE, code_until TEXT NOT NULL DEFAULT '',
+                                     review_token TEXT UNIQUE, review_asks INTEGER NOT NULL DEFAULT 0,
+                                     review_asked_at TEXT NOT NULL DEFAULT '', review_sent_at_ask INTEGER NOT NULL DEFAULT 0,
+                                     review_clicked_at TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, manager_phone TEXT NOT NULL, contact_id INTEGER NOT NULL,
                                      criteria TEXT NOT NULL, created_at TEXT NOT NULL,
                                      welcomed INTEGER NOT NULL DEFAULT 0);
@@ -266,6 +271,47 @@ def record_like(request_id, lot_id, title, db=None):
             return False
         return connection.execute('INSERT OR IGNORE INTO likes VALUES (?, ?, ?, ?)',
                                   (int(request_id), _text(lot_id, 60), _text(title, 120), _now())).rowcount == 1
+
+
+REVIEW_CARS, REVIEW_DAYS = 15, 15  # владелец 29.11: «каждые 15 дней или 15 машин, пока он отзыв не напишет»
+
+
+def review_due(contact_id, now=None, db=None):
+    """Пора ли просить отзыв: клиент ещё не переходил по ссылке, с прошлой просьбы (или с первого авто) пришло хотя бы
+    одно авто и прошло 15 авто или 15 дней. -> сколько авто отправлено всего или None."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    with closing(_connect(db)) as connection:
+        row = connection.execute('SELECT review_asked_at, review_sent_at_ask, review_clicked_at FROM contacts WHERE id = ?',
+                                 (int(contact_id),)).fetchone()
+        sent, first = connection.execute(
+            'SELECT COUNT(*), MIN(p.posted_at) FROM posted p JOIN requests r ON r.id = p.request_id WHERE r.contact_id = ?',
+            (int(contact_id),)).fetchone()
+    if row is None or row['review_clicked_at'] or not sent or sent <= row['review_sent_at_ask']:
+        return None
+    since = row['review_asked_at'] or first
+    days = (now - datetime.datetime.fromisoformat(since)).days
+    return sent if sent - row['review_sent_at_ask'] >= REVIEW_CARS or days >= REVIEW_DAYS else None
+
+
+def review_asked(contact_id, sent, db=None):
+    """Просьба отправлена -> токен ссылки «⭐ Оставить отзыв в Google» (один на клиента)."""
+    with closing(_connect(db)) as connection, connection:
+        token = connection.execute('SELECT review_token FROM contacts WHERE id = ?', (int(contact_id),)).fetchone()[0]
+        token = token or secrets.token_urlsafe(12)
+        connection.execute('UPDATE contacts SET review_token = ?, review_asks = review_asks + 1, review_asked_at = ?, '
+                           'review_sent_at_ask = ? WHERE id = ?', (token, _now(), int(sent), int(contact_id)))
+    return token
+
+
+def review_clicked(token, db=None):
+    """Клиент перешёл по ссылке на отзыв: больше не просим. -> True, если такой токен есть."""
+    if not re.fullmatch(r'[A-Za-z0-9_-]{16}', str(token or '')):
+        return False
+    with closing(_connect(db)) as connection, connection:
+        found = connection.execute('SELECT 1 FROM contacts WHERE review_token = ?', (token,)).fetchone()
+        connection.execute("UPDATE contacts SET review_clicked_at = ? WHERE review_token = ? AND review_clicked_at = ''",
+                           (_now(), token))
+    return bool(found)
 
 
 def ask(chat_id, user_id, db=None):
