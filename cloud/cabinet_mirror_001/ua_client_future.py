@@ -1,6 +1,7 @@
 """«Ваш майбутній автомобіль» клиента (CABINET-MIRROR-001, владелец 29.11, макет 55 «да»).
 
-Одна ответственность — авто, которое клиент покупает, до и сразу после покупки: модель, лот, фото, цена под ключ
+Одна ответственность — авто, которое клиент покупает, и какие блоки его кабинета он видит (hidden — скрытые
+блоки; владелец 29.11: «под каждого клиента давал право выбора блоков»). Авто, до и сразу после покупки: модель, лот, фото, цена под ключ
 (по договору), дата договора и дата купівлі. Заполняют управляющие в своём кабинете; клиент видит это в «Мій кабінет»
 и шкалу шагов по Корее (сроки — с korea.html; даты после купівлі считаются от даты купівлі). После покупки этапы и
 оплаты показывает «Мої авто» (CRM), как и раньше.
@@ -18,6 +19,8 @@ FIELDS = {'title': 80, 'year': 4, 'km': 9, 'fuel': 20, 'auction': 40, 'lot': 30,
           'contract_date': 10, 'purchase_date': 10, 'note': 300}
 NUMBERS = ('year', 'km', 'price_usd')
 DATES = ('contract_date', 'purchase_date')
+# the client cabinet blocks (owner 29.11: «сразу блоками… под каждого клиента… что ему можно, что нельзя»)
+BLOCKS = ('future', 'path', 'cars', 'bids')  # «Мої дані» (name, login, «Вийти») is always shown
 
 
 class FutureError(ValueError):
@@ -53,6 +56,11 @@ def clean(data):
         elif key == 'photo' and not raw.startswith('https://'):
             raise FutureError(key)
         value[key] = int(raw) if key in NUMBERS else raw
+    hidden = (data or {}).get('hidden') or []
+    if not isinstance(hidden, list) or any(x not in BLOCKS for x in hidden):
+        raise FutureError('hidden')
+    if hidden:
+        value['hidden'] = [x for x in BLOCKS if x in hidden]
     return value
 
 
