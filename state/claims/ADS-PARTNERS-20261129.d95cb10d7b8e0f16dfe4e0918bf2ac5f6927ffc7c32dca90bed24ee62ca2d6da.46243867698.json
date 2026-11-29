@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T08:44:11Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T08:44:11Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T08:49:31Z",
+  "heartbeat_at": "2026-11-29T08:49:31Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46243867698",
     "task_id": "ADS-PARTNERS-20261129",
     "task_sha256": "d95cb10d7b8e0f16dfe4e0918bf2ac5f6927ffc7c32dca90bed24ee62ca2d6da"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-de60b169a235d2db-aea3daa48a139fdb",
   "receipt_path": "state/receipts/ADS-PARTNERS-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "da9d7126f27f40dacd1de08d8799941b0c4d1e96e418bc42ef6aed07cd5f4c35",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/ADS-PARTNERS-20261129.json",
   "request_sha256": "d95cb10d7b8e0f16dfe4e0918bf2ac5f6927ffc7c32dca90bed24ee62ca2d6da",
   "resource_locks": [
@@ -29,8 +31,28 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "dc168cb849a74a653da6739fe46a69d0c47d1873",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 94605225984,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 38.951
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T08:44:11Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "9362e720f8f39322ff94a82df5711944ec3aa766e2fac7652392b059f3072c04",
+    "file_sha256": {
+      "cloud/ads_partners_001/bootstrap.py": "585bf62a5ef2dd0430d6cdd258e6ad2a397198ce412a532c312fcaa6173ea877",
+      "cloud/ads_partners_001/make_request.py": "d4397f5ac0fa917e9549bd4380c31aea54931c4187e0ab30c0a716d76b4a727a",
+      "cloud/ads_partners_001/source_check.py": "094f82cfebc1f43666b9cd58b92948efa84ee6669b18a29d2e8343046025c7d0",
+      "cloud/ads_partners_001/source_remote.py": "a43acf431b82701fa2814374e7bc154dfe5d4ab78588479a2b919bd7a4ba9659",
+      "cloud/ads_partners_001/test_ads_partners.py": "e65b1c4cb8a8da374a75ba52d919eff90763e15a23d8c1c91f627c75bb0e6a21",
+      "cloud/ads_partners_001/transport.py": "4545ec8ab36b68e2d73a401fa7451f78e45cab91849a3278dcbe61a28e5d1659"
+    }
+  },
+  "updated_at": "2026-11-29T08:49:31Z"
 }

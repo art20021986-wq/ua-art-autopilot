@@ -1,0 +1,62 @@
+{
+  "campaigns": {
+    "Пошук — США (UA ART)": {
+      "after": {
+        "bidding": "TARGET_SPEND",
+        "budget": "50000000",
+        "ceiling": "2000000",
+        "channel": "SEARCH",
+        "content_network": false,
+        "google_search": true,
+        "resource_name": "customers/4680747874/campaigns/24551477166",
+        "search_network": true,
+        "status": "ENABLED"
+      },
+      "before": {
+        "bidding": "TARGET_SPEND",
+        "budget": "50000000",
+        "ceiling": "2000000",
+        "channel": "SEARCH",
+        "content_network": false,
+        "google_search": true,
+        "resource_name": "customers/4680747874/campaigns/24551477166",
+        "search_network": false,
+        "status": "ENABLED"
+      },
+      "result": "UPDATED"
+    },
+    "Пошук — Україна — Корея (UA ART)": {
+      "after": {
+        "bidding": "TARGET_SPEND",
+        "budget": "300000000",
+        "ceiling": "4550000",
+        "channel": "SEARCH",
+        "content_network": false,
+        "google_search": true,
+        "resource_name": "customers/4680747874/campaigns/24540607407",
+        "search_network": true,
+        "status": "ENABLED"
+      },
+      "before": {
+        "bidding": "TARGET_SPEND",
+        "budget": "300000000",
+        "ceiling": "4550000",
+        "channel": "SEARCH",
+        "content_network": false,
+        "google_search": true,
+        "resource_name": "customers/4680747874/campaigns/24540607407",
+        "search_network": true,
+        "status": "ENABLED"
+      },
+      "result": "ALREADY_ON"
+    }
+  },
+  "japan_present": false,
+  "mode": "probe",
+  "operations": 1,
+  "remote_write_count": 1,
+  "run_id": "46243867698",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "ADS-PARTNERS-20261129"
+}
