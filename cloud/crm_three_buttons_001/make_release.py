@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the CRM-THREE-BUTTONS-001 (three buttons off the CRM «Клиенты» screen) preview request, then (after the preview) the install request set (run from the repo root).
+"""Write the CRM-THREE-BUTTONS-001 («👤 Клиенты» off the CRM main menu) preview request, then (after the preview) the install request set (run from the repo root).
 
 Usage: python3 cloud/crm_three_buttons_001/make_release.py preview [SUFFIX]   # PR, merge, then: launch preview
        python3 cloud/crm_three_buttons_001/make_release.py launch TASK_ID
@@ -23,8 +23,8 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 P = 'cloud/crm_three_buttons_001/'
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'edit_orders_view.py', 'make_release.py', 'release_constants.py')]
-TESTS = [P + n for n in ('test_deployment.py', 'test_release.py', 'test_three_buttons.py')]
+                                'edit_menu_extra.py', 'fixture_ua_menu_extra.txt', 'make_release.py', 'release_constants.py')]
+TESTS = [P + n for n in ('test_deployment.py', 'test_release.py', 'test_menu_extra.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Live data the install must not touch, besides the source files pinned in the plan.
 LIVE_DATA = ['.crm_publish_requests', 'crm.db']
@@ -71,17 +71,17 @@ def preview(suffix):
     task = PREVIEW_TASK + suffix
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'CRM-THREE-BUTTONS-001 (owner 2026-11-29): the CRM bot «Клиенты» screen loses three buttons — '
-                            '«Индивидуальный заказ», «Аукционы онлайн», «Кредиты и лизинг»; the data and their screens stay. '
-                            'Bounded preview in the existing private inbox: build the candidate from installed sources (one '
-                            'exact edit of ua_crm_orders_view.home; live hashes of ua_crm_orders_view.py, ua_crm_orders.py and '
-                            'ua_finance_crm.py pinned), record hashes and account storage; in python3.10 with file writes '
-                            'disabled, build the «Клиенты» screen from the live extra rows and check only «Поиск клиента» and '
-                            '«← Назад» are left and every order group screen still opens. No CRM read, no application source, '
-                            'CRM, HTML, media or bot state changes. 60 CPU seconds cap.',
+             'description': 'CRM-CLIENTS-OFF (owner 2026-11-29): the CRM bot main menu shows «🤝 Оптовые клиенты» in place of '
+                            '«👤 Клиенты» (orders by contracts) for the roles that had it; orders, folders, payments and '
+                            'contract files stay. Bounded preview in the existing private inbox: build the candidate from '
+                            'installed sources (one exact edit of ua_menu_extra.with_buttons; live hashes of ua_menu_extra.py, '
+                            'team_bot.py and cars_ui.py pinned), record hashes and account storage; in python3.10 with file '
+                            'writes disabled, build the main menu as the bot does for the owner, the managing administrator '
+                            'and a manager and check «👤 Клиенты» is gone and «🤝 Оптовые клиенты» is there once. No application '
+                            'source, CRM, HTML, media or bot state changes. 60 CPU seconds cap.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 67108864, 'task_id': task,
-             'title': 'Preview CRM three buttons off'}
+             'title': 'Preview CRM clients button off'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -136,16 +136,16 @@ def install(suffix):
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved (%s) CRM-THREE-BUTTONS-001: the CRM bot «Клиенты» screen loses «Индивидуальный '
-                              'заказ», «Аукционы онлайн» and «Кредиты и лизинг»; orders, folders, finance data and their '
-                              'screens stay. One edit of ua_crm_orders_view.home; the bot restarts with it after the pause. '
-                              'No CRM row, schema, page or catalog change. Existing backup, bot pause (stop/start wait 480 s), '
-                              'writer locks, data-preservation, rollback and public health checks are kept.' % APPROVAL,
+               'description': 'Owner approved (%s) CRM-CLIENTS-OFF: the CRM bot main menu shows «🤝 Оптовые клиенты» '
+                              'in place of «👤 Клиенты»; orders, folders, payments and contract files stay. One edit of '
+                              'ua_menu_extra.with_buttons; the bot restarts with it after the pause. No CRM row, schema, '
+                              'page or catalog change. Existing backup, bot pause (stop/start wait 480 s), writer locks, '
+                              'data-preservation, rollback and public health checks are kept.' % APPROVAL,
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/index.html', 'https://www.uaart.com.ua/video/katalog.html'],
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 134217728, 'task_id': task, 'title': 'Install CRM three buttons off'}
+               'storage_required_bytes': 134217728, 'task_id': task, 'title': 'Install CRM clients button off'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),

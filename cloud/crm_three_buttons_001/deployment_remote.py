@@ -1,6 +1,6 @@
-"""Bounded CRM bot release CRM-THREE-BUTTONS-001 (three buttons off the «Клиенты» screen, the data stays);
+"""Bounded CRM bot release CRM-THREE-BUTTONS-001 («👤 Клиенты» off the main menu, the data stays);
 preserve live data and pending requests. No CRM row, schema, page or catalog change: only the new module
-one exact edit of ua_crm_orders_view.home; the bot restarts with it after the pause."""
+one exact edit of ua_menu_extra.with_buttons; the bot restarts with it after the pause."""
 import argparse
 import datetime
 from contextlib import closing, contextmanager
@@ -123,29 +123,27 @@ def prepare(directory):
     # CRM/page snapshots are captured again under locks at the write boundary.
     plan = {'schema_version':'CRM3BTN-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'CRM bot only: the «Клиенты» screen loses «Индивидуальный заказ», «Аукционы онлайн» and «Кредиты и лизинг» (one edit of ua_crm_orders_view.home); orders, folders, finance data and their screens stay; no site page, catalog, CRM row or schema change',
+            'site_scope':'CRM bot only: the main menu shows «🤝 Оптовые клиенты» in place of «👤 Клиенты» (one edit of ua_menu_extra.with_buttons); orders, folders, payments and contract files stay; no site page, catalog, CRM row or schema change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
 
 
-# Runs in a separate python3.10 (the bot's interpreter) with the candidate modules first on the path and the live server
-# root, file writes disabled (RLIMIT_FSIZE 0): the candidate view builds the «Клиенты» screen from the live extra rows
-# (ua_crm_orders._extra_rows) — only «Поиск клиента» and «← Назад» are left; each order group screen still opens. No CRM read.
+# Runs in a separate python3.10 (the bot's interpreter) with the candidate first on the path and the live server root,
+# file writes disabled (RLIMIT_FSIZE 0, SIGXFSZ ignored): the main menu is built as the bot builds it
+# (cars_ui.with_stats_button(team_bot.main_menu(staff))) for the owner, the managing administrator and a manager.
 SMOKE = r"""
-import inspect, json, resource, sys
+import json, resource, signal, sys
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
 resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
 after, root = sys.argv[1], sys.argv[2]
 sys.path[:0] = [after, root]
-import ua_crm_orders, ua_crm_orders_view as view, ua_lead_folders as folders
-screen = view.home([], 0, ua_crm_orders.cal.KYIV, ua_crm_orders._extra_rows())
-print(json.dumps({
-    'callbacks': [button[1] for row in screen['buttons'] for button in row],
-    'text': screen['text'].startswith('<b>Клиенты</b>'),
-    'home_used': 'view.home(' in inspect.getsource(ua_crm_orders.home_screen),
-    'groups_open': all(view.group_view(group, [])['buttons'] for group in folders.GROUPS),
-    'view_file': view.__file__.startswith(after),
-}))
+import db, team_bot, cars_ui, ua_menu_extra
+menus = {}
+for name in ('ROLE_OWNER', 'ROLE_ADMIN', 'ROLE_MANAGER'):
+    staff = {'role': getattr(db, name), 'user_id': 0, 'active': 1, 'name': ''}
+    menus[name] = [b.callback_data for row in cars_ui.with_stats_button(team_bot.main_menu(staff)).inline_keyboard for b in row]
+print(json.dumps({'menus': menus, 'menu_file': ua_menu_extra.__file__.startswith(after)}))
 """
 
 
@@ -155,8 +153,10 @@ def smoke(directory):
     if result.returncode != 0:
         raise DeploymentError('SMOKE:'+result.stderr.strip()[-300:])
     value = json.loads(result.stdout.strip().splitlines()[-1])
-    if (value['callbacks'] != ['search_start', 'menu'] or value['text'] is not True or value['home_used'] is not True
-            or value['groups_open'] is not True or value['view_file'] is not True):
+    menus = value.get('menus') or {}
+    if (value.get('menu_file') is not True or set(menus) != {'ROLE_OWNER', 'ROLE_ADMIN', 'ROLE_MANAGER'}
+            or any('cards_clients' in menu or menu.count('ac:home') != 1 for menu in menus.values())
+            or menus['ROLE_MANAGER'] != ['cards_cars', 'ac:home']):
         raise DeploymentError('SMOKE_RESULT:'+json.dumps(value))
     return value
 
