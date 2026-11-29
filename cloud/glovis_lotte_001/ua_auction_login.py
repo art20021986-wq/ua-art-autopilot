@@ -1,11 +1,13 @@
-"""CRM button «🔑 Доступ к аукционам» (GLOVIS-LOTTE-001, owner 2026-11-29: «форму для заполнения по очереди»).
+"""CRM button «🔑 Доступ к аукционам» (GLOVIS-LOTTE-001, owner 2026-11-29: «Введите логин — ввёл, введите пароль — ввёл,
+всё, дальше автоматом»).
 
-One job: the owner (or the managing admin, ua_full_access) gives the bot the Glovis and Lotte logins in turn —
-Glovis login → Glovis password → Lotte login → Lotte password. Same way as the AI key (ua_ai_key): only a private chat,
-the handler runs before every other handler and stops further processing, so the text never reaches the inbox, the CRM
-database, the AI parsing or any log; the bot deletes each message at once. The values are written to LOGINS_PATH
-(JSON, mode 600 from the first byte, atomic) after every step; never logged; replies show only a masked login and ****.
-The wait ends after WAIT_SECONDS or with «Отмена»; nothing else changes.
+One job: the owner (or the managing admin, ua_full_access) gives the bot an auction account: «Введите логин» → «Введите
+пароль» → done. No auction name is asked: the collector tries each saved account on the auctions and finds where it
+works. A second account: the same button again. Same way as the AI key (ua_ai_key): only a private chat, the handler
+runs before every other handler and stops further processing, so the text never reaches the inbox, the CRM database, the
+AI parsing or any log; the bot deletes each message at once. The pair is written to LOGINS_PATH (JSON {"accounts":
+[{"login", "password"}]}, mode 600 from the first byte, atomic; the same login again replaces its password); never
+logged; replies show only a masked login. The wait ends after WAIT_SECONDS or with «Отмена»; nothing else changes.
 """
 import json
 import logging
@@ -20,21 +22,16 @@ LOGINS_PATH = Path('/home/Carix/auction_logins.json')
 BUTTON = '🔑 Доступ к аукционам'
 START, CANCEL = 'auction_login', 'auction_login_cancel'
 OWNER_MENU_MARK = 'staff_list'      # «👥 Сотрудники»: the owner's main menu
-WAIT = 'auction_login_step'           # context.user_data: (step index, started at)
+WAIT = 'auction_login_step'           # context.user_data: (step index, started at, login typed at step 0)
 WAIT_SECONDS = 10 * 60
 GROUP = -10002                         # before ua_ai_key (-10001) and every other handler
-AUCTIONS = (('glovis', 'Glovis'), ('lotte', 'Lotte'))
-STEPS = tuple((key, field) for key, _ in AUCTIONS for field in ('login', 'password'))
-NAMES = dict(AUCTIONS)
-
-ASK = {'login': 'Пришлите логин %s.', 'password': 'Пришлите пароль %s.'}
-INTRO = ('Логины аукционов вводятся по очереди: логин Glovis → пароль Glovis → логин Lotte → пароль Lotte.\n'
-         'Каждое сообщение я сразу удаляю; в CRM и журналы оно не попадает.\n\nСейчас: %s')
-DONE = 'Готово: Glovis ✅ Lotte ✅'
+STEPS = ('login', 'password')
+ASKS = ('Введите логин.', 'Введите пароль.')
+DONE = 'Готово ✅ Логин %s сохранён. Дальше всё автоматически.'
 FAILED = 'Не сохранено: ошибка записи на сервере. Нажмите «%s» ещё раз.' % BUTTON
 EMPTY = 'Пусто. %s'
 EXPIRED = 'Время ввода вышло. Нажмите «%s» ещё раз.' % BUTTON
-CANCELLED = 'Отменено. Сохранено то, что уже введено.'
+CANCELLED = 'Отменено.'
 DENIED = 'Доступ к аукционам вводит только владелец или управляющий администратор.'
 
 
@@ -48,32 +45,25 @@ def mask(login):
 
 
 def ask(step):
-    key, field = STEPS[step]
-    return ASK[field] % NAMES[key]
-
-
-def saved_text(step, value):
-    key, field = STEPS[step]
-    shown = mask(value) if field == 'login' else '****'
-    return '%s %s: %s ✅' % ('Логин' if field == 'login' else 'Пароль', NAMES[key], shown)
+    return ASKS[step]
 
 
 def load(path=None):
     try:
         value = json.loads(Path(path or LOGINS_PATH).read_text(encoding='utf-8'))
     except (OSError, ValueError):
-        return {}
-    return value if isinstance(value, dict) else {}
+        return {'accounts': []}
+    if not isinstance(value, dict) or not isinstance(value.get('accounts'), list):
+        return {'accounts': []}
+    return value
 
 
-def store(step, value, path=None):
-    """The value of one step, kept with the others; atomic write, mode 600 from the first byte."""
+def store(login, password, path=None):
+    """One account kept with the others (the same login replaces its password); atomic, mode 600 from the first byte."""
     path = Path(path or LOGINS_PATH)
-    key, field = STEPS[step]
     data = load(path)
-    entry = data.get(key) if isinstance(data.get(key), dict) else {}
-    entry[field] = value
-    data[key] = entry
+    data['accounts'] = [a for a in data['accounts'] if isinstance(a, dict) and a.get('login') != login]
+    data['accounts'].append({'login': login, 'password': password})
     descriptor, temporary = tempfile.mkstemp(dir=path.parent, prefix='.auction-logins-')
     try:
         os.fchmod(descriptor, 0o600)
@@ -113,8 +103,8 @@ async def start(update, context):
     if getattr(query.message.chat, 'type', '') != 'private' or not allowed(query.from_user.id):
         await query.message.reply_text(DENIED)
         raise ApplicationHandlerStop
-    context.user_data[WAIT] = (0, time.monotonic())
-    await query.message.reply_text(INTRO % ask(0), reply_markup=_cancel_keyboard())
+    context.user_data[WAIT] = (0, time.monotonic(), '')
+    await query.message.reply_text(ask(0), reply_markup=_cancel_keyboard())
     raise ApplicationHandlerStop
 
 
@@ -128,7 +118,7 @@ async def receive(update, context):
     text = getattr(message, 'text', None)
     if text is None or not allowed(update.effective_user.id):
         return
-    step, started = wait
+    step, started, login = wait
     try:
         await message.delete()
     except Exception as error:
@@ -142,20 +132,18 @@ async def receive(update, context):
     if not value or '\n' in value:
         await context.bot.send_message(chat_id=chat, text=EMPTY % ask(step), reply_markup=_cancel_keyboard())
         raise ApplicationHandlerStop
+    if step == 0:
+        context.user_data[WAIT] = (1, time.monotonic(), value)
+        await context.bot.send_message(chat_id=chat, text=ask(1), reply_markup=_cancel_keyboard())
+        raise ApplicationHandlerStop
+    context.user_data.pop(WAIT, None)
     try:
-        store(step, value)
+        store(login, value)
     except Exception as error:
         log.warning('Доступ аукциона не записан: %s', type(error).__name__)
-        context.user_data.pop(WAIT, None)
         await context.bot.send_message(chat_id=chat, text=FAILED)
         raise ApplicationHandlerStop
-    reply = saved_text(step, value)
-    if step + 1 < len(STEPS):
-        context.user_data[WAIT] = (step + 1, time.monotonic())
-        await context.bot.send_message(chat_id=chat, text=reply + '\n' + ask(step + 1), reply_markup=_cancel_keyboard())
-    else:
-        context.user_data.pop(WAIT, None)
-        await context.bot.send_message(chat_id=chat, text=reply + '\n' + DONE)
+    await context.bot.send_message(chat_id=chat, text=DONE % mask(login))
     raise ApplicationHandlerStop
 
 

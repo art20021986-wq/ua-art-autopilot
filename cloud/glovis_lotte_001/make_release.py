@@ -30,9 +30,9 @@ OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 LIVE_DATA = ['.crm_publish_requests', 'crm.db']
 # Owner's words in chat, filled in when the owner says «да».
 APPROVAL = ('«Да» in chat 2026-11-29 09:19:57Z (session 40, event 728bfe9f-8b76-408a-b49b-4b352ceb7267, «Ох, хорошо, '
-            'давай.», answer to: «🔑 Доступ к аукционам» in the CRM bot main menu, mockup 40-GLOVIS-LOTTE-form.png, the '
-            'Glovis and Lotte logins in turn, each message deleted; installed first after the Telegram mailing); task from '
-            'the owner via the coordinator 09:13Z (event b8fcd110)')
+            'давай.», answer to: «🔑 Доступ к аукционам» in the CRM bot main menu, each message deleted; installed first '
+            'after the Telegram mailing; then ~09:24Z, same chat: only «Введите логин» → «Введите пароль», no auction '
+            'names, the rest automatic); task from the owner via the coordinator 09:13Z (event b8fcd110)')
 
 
 def sha(path):
@@ -75,7 +75,7 @@ def preview(suffix):
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
              'description': 'GLOVIS-LOTTE-001 step 1 (owner «Да» 2026-11-29): «🔑 Доступ к аукционам» in the CRM bot main '
-                            'menu (owner and managing admin) takes the Glovis and Lotte logins in turn, deletes each '
+                            'menu (owner and managing admin) asks «Введите логин» then «Введите пароль», deletes each '
                             'message, writes /home/Carix/auction_logins.json (600). Bounded preview in the existing private '
                             'inbox: build the candidate from installed sources (new ua_auction_login.py, one block at the '
                             'end of cars_ui.py; the live cars_ui.py checked by shape, its hash recorded in the plan), record '

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GLOVIS-LOTTE-001: «🔑 Доступ к аукционам» — four steps in turn, each message deleted, file 600, nothing logged."""
+"""GLOVIS-LOTTE-001: «🔑 Доступ к аукционам» — login, then password, each message deleted, file 600, nothing logged."""
 import asyncio
 import json
 import logging
@@ -52,7 +52,7 @@ full.ids = lambda primary=None: [1, 2]
 sys.modules['ua_full_access'] = full
 import ua_auction_login as form  # noqa: E402
 
-VALUES = ('glovis-user', 'g-secret-1', 'lotte-user', 'l-secret-2')
+VALUES = ('glovis-user', 'g-secret-1')
 
 
 class Message:
@@ -105,25 +105,30 @@ class FormTests(unittest.TestCase):
             stopped = True
         return stopped, message.deleted
 
-    def test_four_steps_in_turn(self):
-        self.assertIn('логин Glovis', self.press(form.START)[0])
+    def test_login_then_password(self):
+        self.assertEqual(self.press(form.START), ['Введите логин.'])
         with self.assertLogs(level='DEBUG') as logs:
             logging.getLogger().debug('start')
             for value in VALUES:
                 self.assertEqual(self.send(value), (True, True))
-        self.assertEqual(json.loads(self.path.read_text()), {'glovis': {'login': VALUES[0], 'password': VALUES[1]},
-                                                            'lotte': {'login': VALUES[2], 'password': VALUES[3]}})
+        self.assertEqual(json.loads(self.path.read_text()), {'accounts': [{'login': VALUES[0], 'password': VALUES[1]}]})
         self.assertEqual(stat.S_IMODE(os.stat(self.path).st_mode), 0o600)
-        self.assertIn('Логин Glovis: gl*** ✅', self.sent[0])
-        self.assertIn('пароль Glovis', self.sent[0])
-        self.assertIn('Пароль Glovis: **** ✅', self.sent[1])
-        self.assertIn('логин Lotte', self.sent[1])
-        self.assertIn(form.DONE, self.sent[3])
-        for value in (VALUES[1], VALUES[3]):  # passwords never shown back nor logged
+        self.assertEqual(self.sent[0], 'Введите пароль.')
+        self.assertIn('gl***', self.sent[1])
+        self.assertIn('Готово', self.sent[1])
+        for value in VALUES:  # neither shown back in full nor logged
             self.assertFalse(any(value in text for text in self.sent))
             self.assertFalse(any(value in line for line in logs.output))
         self.assertNotIn(form.WAIT, self.user_data)
         self.assertEqual(self.send('next message'), (False, False))  # the form is closed: normal processing
+
+    def test_second_account_and_same_login(self):
+        for pair in (VALUES, ('lotte-user', 'l-1'), (VALUES[0], 'new')):
+            self.press(form.START)
+            for value in pair:
+                self.send(value)
+        self.assertEqual(form.load()['accounts'], [{'login': 'lotte-user', 'password': 'l-1'},
+                                                   {'login': VALUES[0], 'password': 'new'}])
 
     def test_without_the_button_nothing_is_touched(self):
         self.assertEqual(self.send('hello'), (False, False))
@@ -142,9 +147,9 @@ class FormTests(unittest.TestCase):
         self.send(VALUES[0])
         self.assertIn(form.CANCELLED, self.press(form.CANCEL))
         self.assertEqual(self.send('x'), (False, False))
-        self.assertEqual(form.load(), {'glovis': {'login': VALUES[0]}})
+        self.assertFalse(self.path.exists())  # a login without its password is not kept
         self.press(form.START)
-        self.user_data[form.WAIT] = (0, form.time.monotonic() - form.WAIT_SECONDS - 1)
+        self.user_data[form.WAIT] = (0, form.time.monotonic() - form.WAIT_SECONDS - 1, '')
         self.assertEqual(self.send(VALUES[0]), (True, True))
         self.assertIn(form.EXPIRED, self.sent[-1])
 
@@ -156,8 +161,9 @@ class FormTests(unittest.TestCase):
 
     def test_write_failure(self):
         self.press(form.START)
+        self.send(VALUES[0])
         with patch.object(form, 'store', side_effect=OSError('disk')):
-            self.assertEqual(self.send(VALUES[0]), (True, True))
+            self.assertEqual(self.send(VALUES[1]), (True, True))
         self.assertIn(form.FAILED, self.sent[-1])
         self.assertNotIn(form.WAIT, self.user_data)
 
