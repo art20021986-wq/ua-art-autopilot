@@ -1,0 +1,103 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUTOSEARCH8-INSTALL-20261129.6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf.json",
+  "autostart_ledger_sha256": "6a0d3acb873ded8cca430c71e07e23e38946e6dca5c82cedf1c0f9cc80267a5d",
+  "autostart_source_commit": "3f0c16cbd212a86cd9fda6d04f063800259830c5",
+  "created_at": "2026-11-29T17:32:46Z",
+  "critical_gate_evidence_sha256": "8c778e84a48ffc12b04d85ba63a11e8702430934d7c1188cc995ad64cafb1e20",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-29T17:34:18Z",
+  "heartbeat_sequence": 6,
+  "identity": {
+    "run_id": "46289997897",
+    "task_id": "AUTOSEARCH8-INSTALL-20261129",
+    "task_sha256": "6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 181.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 143.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 188.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46289997897-6fa82f6c27389e59",
+  "production_transaction_path": "state/transactions/AUTOSEARCH8-INSTALL-20261129.6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf.46289997897.json",
+  "production_transaction_status": "PREPARING",
+  "queue_key": "path_scope-7ac44a060bc870ca-1c55248ca446b4d8",
+  "receipt_path": "state/receipts/AUTOSEARCH8-INSTALL-20261129.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/AUTOSEARCH8-INSTALL-20261129.json",
+  "request_sha256": "6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf",
+  "resource_locks": [
+    "PATH_SCOPE:7ac44a060bc870ca"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "3ca7339fe83dde41e29e7c0cac3e433cd440ccd6",
+  "storage_preflight": {
+    "age_seconds": 386.583,
+    "allowed": true,
+    "evidence_path": "state/storage/AUTOSEARCH8-INSTALL-20261129.json",
+    "evidence_sha256": "3be121b33b47e651f89864829fceb7ccc5d2cdf5cac447061d00fb55f6a7c46b",
+    "free_bytes": 16231992832,
+    "heavy": true,
+    "measured_at": "2026-11-29T17:27:49.717814+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 53.622877622857146
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "7bd109085e59055d9ce31da0914614e1b3d03caf43af71bf1985d334e1a176e5",
+    "file_sha256": {
+      "cloud/autosearch_008/cabinet_manager.py": "c3e72a8bee35d700961af0f21e4e1e42969848d9f6f4641b5629aca66e8907c5",
+      "cloud/autosearch_008/cabinet_previous.py": "a8c641362a785b6d947a605bab7585c1a2952b520f8878f9f87297920009ae86",
+      "cloud/autosearch_008/candidate_builder.py": "182ce0570d3b482d5160a4db437dfe3406adfd3e21b7e7e0aa2faa9ce179fd7e",
+      "cloud/autosearch_008/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/autosearch_008/deployment_bootstrap.py": "df40eeb25a1b90ca522b12e2c9b40ef1d6cc1c4c0939a92b845fe4bb82eabbbf",
+      "cloud/autosearch_008/deployment_remote.py": "c1efdb16e30d7956a9559857288aa7052185f335a3135a85fd78c0a654e6f15f",
+      "cloud/autosearch_008/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/autosearch_008/deployment_transport.py": "48b1e5a94f3c32209d5f9fca90c8802b167d83ff65fd150418b30bad5798c576",
+      "cloud/autosearch_008/make_release.py": "b3f4a53a1deb4f78e23c36c758710c47c21aa68cdc41020dbbbd51aae4ce2c79",
+      "cloud/autosearch_008/release_constants.py": "d569fbfb274a4a64706e78f9ac657bf0780adb482daf2313bac01140f0f6de48",
+      "cloud/autosearch_008/test_deployment.py": "3e47f1a0b715160a8d543166d248ef7a765abc0dee508a69dad709704aa1ecc9",
+      "cloud/autosearch_008/test_managers_cabinet.py": "5c01eb4b225ddd1dca495c09d1881dd5562f8514db8611c34a1041b351a0f940",
+      "cloud/autosearch_008/ua_lot_alerts_web.py": "816d716273867f703a7608b1d6ae38526fe4231a32b7f26138e0afd18eef20b1",
+      "cloud/autosearch_008/ua_site_managers_bot.py": "ea5ebdc3e304fc3b6dee43eb7492b053454e48f0d2f2e5a567ec2741f9e0a200",
+      "cloud/autosearch_008/ua_site_managers_join.py": "9f3ffecd7cbe0d045843ef8f6ea6beb2eebdc569ba3a2be1b26e594cefe89ed8",
+      "cloud/autosearch_008/ua_site_roles.py": "13ff282999eaf9e44ac5e31fbedfe459e36289ae5c2b06b2d611f6d0d176a784"
+    }
+  },
+  "updated_at": "2026-11-29T17:34:18Z"
+}
