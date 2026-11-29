@@ -190,9 +190,10 @@ def smoke(directory):
     return value
 
 
-# After a finished install, once: the server makes personal passwords for the owner (a new login on the company number
-# he uses in Telegram) and Alexander (his login gets a new password, the shared one stops), and the CRM bot sends both
-# to the owner's private chat. The passwords exist only in that message and as salted scrypt hashes in managers.db;
+# After a finished install, once: the server makes a personal password for the owner (a new login on the company number
+# he uses in Telegram) and the CRM bot sends it to the owner's private chat; Alexander's shared password is replaced by a
+# random one nobody sees (owner: «Сашу я добавлю сам, или Олег» — they issue his own in CRM «🔁 Сменить пароль»).
+# The password exists only in that message and as a salted scrypt hash in managers.db;
 # the receipt says only what was issued.
 OWNER_PHONE = '+380992222002'  # the company number on the site; the owner's Telegram (owner 29.11)
 ISSUE = r"""
@@ -205,11 +206,12 @@ if not owners:
     raise SystemExit('NO_OWNER_CHAT')
 mine = join.personal(owner_phone, 'Артём', 'Бровинский', owners[0] if len(owners) == 1 else None)
 alexander = [m for m in managers.all_managers() if m['name'] == 'Александр' and m['surname'] == 'UA ART']
-lines = ['🔑 <b>Личные пароли «🔎 Автопошук для клієнтів»</b>', '', 'Ваш логин: <b>%s</b>' % owner_phone,
+lines = ['🔑 <b>Ваш личный пароль «🔎 Автопошук для клієнтів»</b>', '', 'Ваш логин: <b>%s</b>' % owner_phone,
          'Ваш пароль: <code>%s</code>' % mine]
-if alexander:
-    lines += ['', 'Александр — перешлите ему:', 'Логин: <b>%s</b>' % alexander[0]['phone'],
-              'Пароль: <code>%s</code>' % join.personal(alexander[0]['phone'], 'Александр', 'UA ART')]
+if alexander:  # owner 29.11: «Сашу я добавлю сам, или Олег» — the shared password stops; nobody gets his new one here
+    managers.reset_password(alexander[0]['phone'])
+    lines += ['', 'Александр: общий пароль больше не работает. Новый выдайте ему сами: CRM → «🔨 Клиенты аукциона» → '
+              '«🧑‍💼 Менеджеры сайта» → Александр → «🔁 Сменить пароль».']
 lines += ['', 'Общий пароль больше не работает. Вход: %s → «Вхід для клієнтів».' % join.SITE,
           'Новым людям бот выдаёт личный пароль, когда вы присылаете их контакт.']
 token = open(root + '/team_token.txt', encoding='utf-8').read().strip()
