@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/WHOLESALE-PROBE-20261129-R6.1c2d78cd5aa9266cf11d8c29a4bf0b7f85191051eb82bf0a8ccb525791a008a6.json",
+  "autostart_ledger_sha256": "3d29750fd0ca5ef1dce050b2d378a9515d39560ee0c0d731a2866c4d427eee03",
+  "autostart_source_commit": "7836a083b3287038c04d847ee71cb2388d89277a",
+  "created_at": "2026-11-29T19:20:45Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46300188141",
+    "task_id": "WHOLESALE-PROBE-20261129-R6",
+    "task_sha256": "1c2d78cd5aa9266cf11d8c29a4bf0b7f85191051eb82bf0a8ccb525791a008a6"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-569c84ccb012d8ed-1de9a376f002b9b9",
+  "request_path": "tasks/requests/WHOLESALE-PROBE-20261129-R6.json",
+  "resource_locks": [
+    "PATH_SCOPE:569c84ccb012d8ed"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
