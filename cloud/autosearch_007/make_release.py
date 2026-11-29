@@ -137,9 +137,10 @@ def install():
                'description': 'Owner (2026-11-29, AUTOSEARCH-007): «пусть будет у каждого пароль разный». Two files: '
                               'ua_site_managers_join.py (the CRM bot gives a personal password once; no shared password) and '
                               'ua_auction_web.py (no preapproved fallback). After the install the server makes personal '
-                              'passwords for the owner (new login on the company number) and Alexander (password replaced) in '
-                              'managers.db (salted scrypt hashes) and the CRM bot sends them once to the owner; the receipt says '
-                              'only what was issued. The bot is paused for the file change and resumed; the web app is reloaded. '
+                              'password for the owner (new login on the company number) in managers.db (salted scrypt hash) and '
+                              'the CRM bot sends it once to the owner; Alexander\'s shared password is replaced by a random one '
+                              'nobody sees (the owner or Oleg issue his in CRM «🔁 Сменить пароль»); the receipt says only what '
+                              'was done. The bot is paused for the file change and resumed; the web app is reloaded. '
                               'No CRM or client record change. Existing backup, bot pause (480 s both ways), writer locks, '
                               'data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
