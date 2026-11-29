@@ -126,8 +126,7 @@ def smoke(directory):
     text = lambda folder, name: read(folder/name).decode('utf-8')
     for name in (DICTIONARY, VIEWS):
         compile(read(after/name), name, 'exec')
-    space = {}
-    exec(compile(read(after/DICTIONARY), DICTIONARY, 'exec'), space)
+    space = vars(load(after/DICTIONARY, 'jtrim_trim_words'))
     value = {'files': sorted(plan['files']),
              'views_only_edits': unswap(unswap(text(after, VIEWS), FIELD), IMPORT) == text(before, VIEWS),
              'page_only_edit': unswap(text(after, JAPAN), ROW) == text(before, JAPAN),
