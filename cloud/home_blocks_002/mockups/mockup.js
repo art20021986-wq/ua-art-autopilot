@@ -52,6 +52,21 @@ const VAR = {
 .hb-head{border-left:4px solid;padding-left:14px}
 .hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
 `,
+ P3: BASE+`
+@media(min-width:900px){#ua-korea-ticker,#ua-korea-ticker *{min-height:0!important}#main-content #ua-korea-ticker:not(:empty){min-height:0!important}#ua-korea-ticker .kt-week{max-width:none!important;margin:0 56px 16px!important;padding:8px 14px!important;background:rgba(255,210,0,.06)!important;border:1px solid rgba(255,210,0,.35);color:#e9eef6!important;border-radius:12px;display:flex!important;flex-direction:row!important;align-items:center;gap:14px}#ua-korea-ticker .kt-week .kt-cty-h{display:none}#ua-korea-ticker .kt-week .kt-cty{flex:0 0 auto;gap:4px;margin:0}#ua-korea-ticker .kt-week .kt-cty button{padding:4px 10px;font-size:12px;min-height:0;background:transparent;color:#e9eef6;border:1px solid rgba(255,210,0,.35)}#ua-korea-ticker .kt-week .kt-cty button[aria-selected=true]{background:#ffd200;color:#0B1524}#ua-korea-ticker .kt-week>[role=tabpanel]:not([hidden]){flex:1;display:flex;align-items:center;gap:0;min-width:0}#ua-korea-ticker .kt-week .kt-time,#ua-korea-ticker .kt-week .kt-houses,#ua-korea-ticker .kt-week .kt-jp-only{display:none!important}#ua-korea-ticker .kt-week .kt-wd{display:flex;flex-direction:column;align-items:center;flex:1;border:0;border-left:1px solid rgba(255,255,255,.12);padding:0 6px;font-size:12px;font-weight:600;line-height:1.2;color:#c9d3e0}#ua-korea-ticker .kt-week .kt-wd .kt-num{text-align:center;font-size:11px}#ua-korea-ticker .kt-week .kt-wd .kt-num b{font-size:15px;color:#ffd200}#ua-korea-ticker .korea-ticker .kt-item img{width:380px!important;height:285px!important}#ua-korea-ticker .kt-body strong{font-size:20px}}
+
+.ua-own-strip{margin:0 12px;padding:14px 0 16px!important;border:1px solid rgba(143,179,255,.55);border-bottom:0;border-radius:22px 22px 0 0;background:#0e1f45!important;overflow:hidden}
+.ua-own-strip .kt-own{background:#13233a}
+@media(min-width:900px){.hero.ua-order-first{display:block!important}.hero.ua-order-first .ua-order-copy{max-width:none!important;width:auto!important}}
+@media(min-width:900px){.ua-own-strip{margin:0 40px}}
+.ua-kr-auc{border-color:rgba(61,220,132,.55)!important;background:linear-gradient(160deg,#06281a,#081a24 55%)!important}
+#ua-korea-ticker{border-color:rgba(61,220,132,.55)!important}
+.hero.ua-order-first{border-color:rgba(232,200,125,.7)!important;border-bottom:1px solid rgba(232,200,125,.7)!important;border-radius:22px!important;box-shadow:0 18px 44px rgba(0,0,0,.34)!important;background:linear-gradient(160deg,#2a1c05,#0f1828 60%)!important}
+.ua-home-photo{border:1px solid rgba(143,179,255,.55)!important;border-bottom:0!important;border-radius:22px 22px 0 0!important}
+#stages{border-color:rgba(143,179,255,.55)!important;border-top:0!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,#0e1f45,#0a1626 60%)!important}
+.hb-head{border-left:4px solid;padding-left:14px}
+.hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
+`,
  P1: BASE+`
 @media(min-width:900px){#ua-korea-ticker .korea-ticker{display:grid;grid-template-columns:400px minmax(0,1fr);align-items:center;column-gap:8px;padding:18px 0 18px 24px}#ua-korea-ticker .korea-ticker>style{display:none}#ua-korea-ticker .kt-week{margin:0!important;width:auto;max-width:none;padding:12px 16px}#ua-korea-ticker .kt-week .kt-wd{padding:3px 0;font-size:14px}#ua-korea-ticker .kt-slide{min-width:0}}
 
@@ -110,7 +125,7 @@ async function render(p, v){
     document.querySelector('#stages .section-kicker').style.display='none';
     const h1=document.querySelector('.hero.ua-order-first h1'); const oh=document.querySelector('.hb-ord h2'); h1.className='hb-h1'; h1.textContent='Авто під замовлення'; h1.dataset.uk='Авто під замовлення'; h1.dataset.ru='Авто под заказ'; h1.dataset.ka='ავტომობილი შეკვეთით'; oh.replaceWith(h1);
     document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'});
-    if(v==='A3'||v==='P1'||v==='P2'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');const d=document.createElement('div');d.innerHTML=OWN;st.parentNode.insertBefore(d.firstChild,st);ph.remove();}
+    if(v==='A3'||v==='P1'||v==='P2'||v==='P3'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');const d=document.createElement('div');d.innerHTML=OWN;st.parentNode.insertBefore(d.firstChild,st);ph.remove();}
     if(v==='A2'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');st.parentNode.insertBefore(ph,st);}
     if(v==='B'){const t=document.createElement('nav');t.className='hb-tabs';t.innerHTML='<a class="on">Аукціони</a><a>Під замовлення</a><a>В наявності</a>';a.parentNode.insertBefore(t,a);}
     document.querySelectorAll('.floating-chat,.mcf-chat').forEach(e=>e.style.display='none');
