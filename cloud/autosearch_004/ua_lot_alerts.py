@@ -7,7 +7,8 @@
 - requests: запрос на поиск клиента: критерии как фильтры korea.html + аукционы (korea, japan, usa);
 - posted: какие лоты по запросу бот уже прислал в группу (каждый лот — один раз, ключ «страна:id»); приветствие —
   requests.welcomed;
-- отзыв (владелец 29.11): после 15 авто или 15 дней с прошлой просьбы бот просит отзыв в Google, пока клиент не
+- отзыв (владелец 29.11): после 15 авто с прошлой просьбы (редкий запрос — раз в 30 дней, если пришло хотя бы 3 авто)
+  бот просит отзыв в Google, пока клиент не
   нажмёт «⭐ Оставить отзыв в Google» (ссылка через сайт, contacts.review_*); авто присылаются в любом случае;
 - likes: какие авто клиент отметил «👍 Интересно» в группе (владелец 29.11: «да»);
 - questions: вопросы клиентов «💬 Спросить менеджера» и ответ — первое сообщение в группе другого человека после
@@ -273,12 +274,13 @@ def record_like(request_id, lot_id, title, db=None):
                                   (int(request_id), _text(lot_id, 60), _text(title, 120), _now())).rowcount == 1
 
 
-REVIEW_CARS, REVIEW_DAYS = 15, 15  # владелец 29.11: «каждые 15 дней или 15 машин, пока он отзыв не напишет»
+# владелец 29.11: «при условии, что 15 отправлено. Если сложный заказ, то раз в месяц… как минимум 1, 2, 3 автомобилей»
+REVIEW_CARS, REVIEW_DAYS, REVIEW_MIN = 15, 30, 3
 
 
 def review_due(contact_id, now=None, db=None):
-    """Пора ли просить отзыв: клиент ещё не переходил по ссылке, с прошлой просьбы (или с первого авто) пришло хотя бы
-    одно авто и прошло 15 авто или 15 дней. -> сколько авто отправлено всего или None."""
+    """Пора ли просить отзыв: клиент ещё не переходил по ссылке и с прошлой просьбы (или с первого авто) пришло 15 авто,
+    либо прошло 30 дней и пришло хотя бы 3 авто. -> сколько авто отправлено всего или None."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     with closing(_connect(db)) as connection:
         row = connection.execute('SELECT review_asked_at, review_sent_at_ask, review_clicked_at FROM contacts WHERE id = ?',
@@ -286,11 +288,11 @@ def review_due(contact_id, now=None, db=None):
         sent, first = connection.execute(
             'SELECT COUNT(*), MIN(p.posted_at) FROM posted p JOIN requests r ON r.id = p.request_id WHERE r.contact_id = ?',
             (int(contact_id),)).fetchone()
-    if row is None or row['review_clicked_at'] or not sent or sent <= row['review_sent_at_ask']:
+    if row is None or row['review_clicked_at'] or not sent:
         return None
-    since = row['review_asked_at'] or first
-    days = (now - datetime.datetime.fromisoformat(since)).days
-    return sent if sent - row['review_sent_at_ask'] >= REVIEW_CARS or days >= REVIEW_DAYS else None
+    new = sent - row['review_sent_at_ask']
+    days = (now - datetime.datetime.fromisoformat(row['review_asked_at'] or first)).days
+    return sent if new >= REVIEW_CARS or (days >= REVIEW_DAYS and new >= REVIEW_MIN) else None
 
 
 def review_asked(contact_id, sent, db=None):
