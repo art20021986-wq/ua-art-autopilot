@@ -23,10 +23,15 @@ class RemoteTests(unittest.TestCase):
         self.home = Path(folder.name)
         (self.home / 'auction_clients').mkdir()
         with sqlite3.connect(str(self.home / 'auction_clients/managers.db')) as db:
-            db.execute('CREATE TABLE clients (phone, surname, name, blocked, created_by)')
-            db.executemany('INSERT INTO clients VALUES (?, ?, ?, ?, ?)', [
-                ('+380000000011', 'Бровинский', 'Артём', 0, OWNER), ('+380000000022', 'Олегов', 'Олег', 0, OLEG),
-                ('+380000000033', 'UA ART', 'Александр', 0, 0)])
+            db.execute('CREATE TABLE clients (phone, surname, name, blocked, created_by, salt, password_hash)')
+            db.executemany('INSERT INTO clients VALUES (?, ?, ?, ?, ?, ?, ?)', [
+                ('+380000000011', 'Бровинский', 'Артём', 0, OWNER, b'S', b'H'),
+                ('+380000000022', 'Олегов', 'Олег', 0, OLEG, b'S', b'OTHER'),
+                ('+380000000033', 'UA ART', 'Александр', 0, 0, b'S', b'H')])
+        with sqlite3.connect(str(self.home / 'auction_clients/clients.db')) as db:
+            db.execute('CREATE TABLE clients (phone, surname, name)')
+            db.execute("INSERT INTO clients VALUES ('+380000000099', 'Клиент', 'Тест')")
+        (self.home / 'auction_clients/manager_telegram.json').write_text(json.dumps({'+380000000099': OWNER}))
         (self.home / 'team_token.txt').write_text('123:stand-in\n')
         full = types.ModuleType('ua_full_access')
         full.ids = lambda primary=None: [OWNER, OLEG]
@@ -34,6 +39,9 @@ class RemoteTests(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.sent = []
+        patcher = patch.object(remote, 'shared', lambda: (b'S', b'H'))
+        patcher.start()
+        self.addCleanup(patcher.stop)
         patcher = patch.object(remote, 'send', lambda token, chat, text: self.sent.append((chat, text)) or True)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -48,10 +56,16 @@ class RemoteTests(unittest.TestCase):
         self.assertIn('Ваш логин: <b>+380000000022</b>', oleg)
         self.assertIn('• Александр — +380000000033', owner)
         self.assertNotIn('UA ART', owner)
+        self.assertIn('Общий пароль на нём: ✅ да', owner)
+        self.assertIn('Общий пароль на нём: ❌ нет', oleg)
+        self.assertIn('⚠️ Номер +380000000099 записан на сайте как клиент', owner)
+        self.assertEqual([(m['shared_password'], m['phone_is_client']) for m in value['messages']],
+                         [(True, True), (False, False)])
 
     def test_no_own_login_says_how_to_make_one(self):
         with sqlite3.connect(str(self.home / 'auction_clients/managers.db')) as db:
             db.execute('DELETE FROM clients WHERE created_by = ?', (OWNER,))
+        (self.home / 'auction_clients/manager_telegram.json').unlink()
         with patch.object(remote, 'HOME', self.home):
             remote.report()
         self.assertIn('отправьте этому боту свой контакт', dict(self.sent)[OWNER])
