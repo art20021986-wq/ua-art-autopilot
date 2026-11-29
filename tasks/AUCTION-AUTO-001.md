@@ -19,3 +19,11 @@
 Тесты: test_lotte 13, test_auction_login 12, test_deployment 28 (в т.ч. серверная проверка на живом korea.html).
 Браузер (iPhone 13, живой korea.html с правками и тестовыми лотами): карточка Lotte открывается, цена $/₩, КПП «автомат»,
 лента фото, «поделиться», строки «Аукціон» нет, ошибок JS нет.
+
+## Итог установки (29.11)
+AUCTION-AUTO-INSTALL-20261129 FINISHED: korea.html de3610c9, ua_auction_login 5ae4ef22, задача PA 1610811. Первый сбор
+2026-11-30T00:59 KST: video/lotte/lots.json 710 машин; на korea.html «Усі дні 3 549 авто». Карточка Lotte на iPhone
+работает (cloud/photos/40-lotte-live-card.png).
+Недочёты первого сбора → AUCTION-AUTO-FIX (cloud/lotte_fix_001, только lotte_auction/listing.py): 45 машин без марки
+(Chevrolet/Renault Korea — марка по модели), корейские слова в комплектации (перевод частых, остальное убрать), 19 без
+модели (год перед моделью).
