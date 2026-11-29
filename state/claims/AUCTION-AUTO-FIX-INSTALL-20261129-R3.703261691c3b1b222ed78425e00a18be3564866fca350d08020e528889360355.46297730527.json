@@ -17,6 +17,15 @@
       "retries_remaining": 1,
       "retry_allowed": false,
       "signature": "4519aa22a91275dd"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-29T19:09:13+00:00",
+      "class": "TASK_IDENTITY",
+      "evidence_path": "state/reconciliations/AUCTION-AUTO-FIX-INSTALL-20261129-R3.46297730527.authenticated-evidence.json",
+      "message": "Backup controller stopped on TASK_IDENTITY (release_constants.INSTALL_TASK lacked the -R3 suffix) before any remote step; transaction PREPARING, no backup, no rollback reserved, nothing written to the site or CRM. Owner-authorized halt recovery («Да» 59139929); reinstall after a new preview, session 40.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-29T18:56:46Z",
@@ -80,7 +89,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "FAILED",
   "trusted_package": {
     "controller_sha256": "6e3d7ac3899116b7f0849adbedc0f1d0e2d71d65da1156c62515b67b8164c6e6",
     "file_sha256": {
@@ -101,5 +110,5 @@
       "cloud/lotte_fix_001/test_lotte.py": "2d2099fdf347ca84b24a3ee61abe31b71b2f7947c3e2cd056c6403ff515b4e38"
     }
   },
-  "updated_at": "2026-11-29T18:58:00Z"
+  "updated_at": "2026-11-29T19:09:13+00:00"
 }
