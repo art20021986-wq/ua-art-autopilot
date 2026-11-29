@@ -1,0 +1,50 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#070d18;--card:#0B1524;--line:#2a3b55;--gold:#f2b544;--gold2:#c9a24a;--txt:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.cl{padding:16px}.hello{font-size:13px;color:#f2c867;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.h1{font-size:24px;font-weight:800;margin:4px 0 12px}
+.car{background:linear-gradient(135deg,#0B1524,#14233a);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.car .ph{height:170px;background:linear-gradient(160deg,#1c2f4a,#0f1a2b);display:flex;align-items:center;justify-content:center;font-size:56px}
+.car .in{padding:12px 14px}.car b{font-size:19px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips span{background:#0f1c30;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12.5px}
+.price{display:flex;justify-content:space-between;margin-top:10px;font-size:13.5px;opacity:.9}.price b{color:#f2c867;font-size:16px}
+.tl{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.tl h3{margin:0 0 10px;font-size:16px}.st{position:relative;padding:0 0 14px 30px}.st:before{content:"";position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}
+.st:last-child:before{display:none}.dot{position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:11px}
+.done .dot{background:var(--gold);border-color:var(--gold);color:#0B1524;font-weight:800}.now .dot{border-color:var(--gold);box-shadow:0 0 0 4px rgba(242,181,68,.18)}
+.st b{display:block}.st small{opacity:.7;display:block}.st .d{color:#f2c867;font-size:13px;font-weight:700}.tag{font-size:11px;color:#9aa;font-style:italic}
+.sep{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f2c867;margin:4px 0 10px;opacity:.9}
+/* manager */
+.top{background:#0B1524;border-bottom:1px solid var(--gold2);padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top .brand{font-weight:800;letter-spacing:.06em;color:#f2c867}.top select,.top .btn{background:#14233a;border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px}
+.top .btn.g{background:var(--gold);color:#0B1524;border:0;font-weight:800}
+.frame{border:2px solid var(--gold);border-radius:22px;box-shadow:0 0 0 4px rgba(242,181,68,.12),0 18px 40px rgba(0,0,0,.45);margin:14px;position:relative}
+.frame:before{content:"Як бачить клієнт";position:absolute;top:-11px;left:18px;background:var(--bg);color:#f2c867;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:0 8px}
+.side{background:#0B1524;border-right:1px solid var(--line);padding:16px;width:250px;flex:none}.side a{display:block;padding:9px 10px;border-radius:10px;color:#fff;text-decoration:none;margin-bottom:4px}
+.side a.on{background:#14233a;border:1px solid var(--gold2)}.side .lbl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#f2c867;margin:14px 0 6px}
+.right{background:#0B1524;border-left:1px solid var(--line);padding:16px;width:280px;flex:none;font-size:13.5px}.right .k{opacity:.7}.right .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+</style>
+<body>
+<template id="client">
+<div class="cl"><div class="hello">Мій кабінет · Іван</div><div class="h1">🚗 Ваш майбутній автомобіль</div>
+<div class="car"><div class="ph">🚘</div><div class="in"><b>Kia K5 2.0 · 2021</b><div class="chips"><span>🇰🇷 Корея · K Car</span><span>54 000 км</span><span>бензин</span><span>лот 1234</span></div>
+<div class="price"><span>Ціна під ключ (за договором)</span><b>18 900 $</b></div></div></div>
+<div class="tl"><h3>Шлях вашого авто</h3>
+<div class="sep">До купівлі</div>
+<div class="st done"><span class="dot">✓</span><b>Договір і передоплата</b><small>передоплата від 1 000 $ · супровід 600 $</small><span class="d">01.12</span></div>
+<div class="st now"><span class="dot">2</span><b>Ставка на аукціоні</b><small>торги пн–пт · ви бачите результат тут</small><span class="d">сьогодні</span></div>
+<div class="st"><span class="dot">3</span><b>Викуп авто</b><small>від 3 до 10 днів</small><span class="d">≈ 05–12.12</span></div>
+<div class="sep">Після купівлі — від дати купівлі</div>
+<div class="st"><span class="dot">4</span><b>Порт Кореї, документи</b><small>≈ 7 днів <span class="tag">уточнити</span></small><span class="d">≈ 12–19.12</span></div>
+<div class="st"><span class="dot">5</span><b>Пором Корея → Грузія</b><small>≈ 60 днів · маршрут онлайн</small><span class="d">≈ 17.02</span></div>
+<div class="st"><span class="dot">6</span><b>Грузія → Київ, розмитнення, сертифікація</b><small>≈ 15 днів</small><span class="d">≈ 04.03</span></div>
+<div class="st"><span class="dot">7</span><b>Видача в Києві</b><small>з супроводом менеджера</small><span class="d">≈ 05.03</span></div>
+</div></div>
+</template>
+<div id="a" style="width:390px"></div>
+<div id="b" style="width:390px"><div class="top"><span class="brand">UA ART · Управляючий</span><select><option>Клієнт: Іван · опт</option></select><span class="btn">☰ Меню</span><span class="btn g">⚙ Умови</span><span class="btn">📄 Договір</span></div><div class="frame" id="bf"></div></div>
+<div id="c" style="width:1280px;display:flex;min-height:900px"><div class="side"><div class="brand" style="font-weight:800;color:#f2c867;letter-spacing:.06em">UA ART · Управляючий</div><div class="lbl">Робота</div><a>🔎 Автопошук</a><a class="on">👤 Клієнти</a><a>👥 Команда</a><a>💲 Ціни · опт / роздріб</a><a>📄 Договори</a><a>🔑 Входи</a><div class="lbl">Клієнт</div><a class="on">Іван · опт</a><a>Петро · роздріб</a><a>Олена · опт</a></div>
+<div style="flex:1;display:flex;justify-content:center"><div style="width:440px"><div class="frame" id="cf"></div></div></div>
+<div class="right"><b style="color:#f2c867">Умови клієнта · опт</b><div class="row"><span class="k">Супровід</span><span>500 $</span></div><div class="row"><span class="k">Доставка Корея → Київ</span><span>2 300 $</span></div><div class="row"><span class="k">Розмитнення (послуга)</span><span>300 $</span></div><div style="margin-top:10px"><span class="btn g" style="display:inline-block;background:#f2b544;color:#0B1524;border-radius:10px;padding:8px 12px;font-weight:800">✏ Змінити</span> <span style="display:inline-block;border:1px solid #2a3b55;border-radius:10px;padding:8px 12px">📄 Договір</span></div><div style="margin-top:12px;opacity:.7;font-size:12.5px">Журнал змін: 29.11 Олег · доставка 2 400 → 2 300 $</div></div></div>
+<script>var t=document.getElementById('client').innerHTML;['a','bf','cf'].forEach(function(i){document.getElementById(i).innerHTML=t;});</script>
+</body></html>

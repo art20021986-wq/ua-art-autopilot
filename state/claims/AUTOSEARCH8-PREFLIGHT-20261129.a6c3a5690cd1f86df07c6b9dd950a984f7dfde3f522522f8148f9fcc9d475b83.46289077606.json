@@ -1,0 +1,68 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUTOSEARCH8-PREFLIGHT-20261129.a6c3a5690cd1f86df07c6b9dd950a984f7dfde3f522522f8148f9fcc9d475b83.json",
+  "autostart_ledger_sha256": "0fad36116b46c5aa51538c225638f31a0c841a36aa161d206630e53861b9fb73",
+  "autostart_source_commit": "c0d770e43b7a02021e172247b338313239978003",
+  "created_at": "2026-11-29T17:22:48Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T17:29:49Z",
+  "heartbeat_at": "2026-11-29T17:29:49Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46289077606",
+    "task_id": "AUTOSEARCH8-PREFLIGHT-20261129",
+    "task_sha256": "a6c3a5690cd1f86df07c6b9dd950a984f7dfde3f522522f8148f9fcc9d475b83"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-73594f1a68c29a8c-ccd940280220b931",
+  "receipt_path": "state/receipts/AUTOSEARCH8-PREFLIGHT-20261129.json",
+  "receipt_sha256": "b3ae51e8bf8f27df955aa621c893dc2ba32842961609e58ad2a638d65523ee7b",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUTOSEARCH8-PREFLIGHT-20261129.json",
+  "request_sha256": "a6c3a5690cd1f86df07c6b9dd950a984f7dfde3f522522f8148f9fcc9d475b83",
+  "resource_locks": [
+    "PATH_SCOPE:73594f1a68c29a8c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "2c76e0aaa7d02618d2f33c4fb8a67e08b30e8d7b",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90879012864,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.355
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "7bd109085e59055d9ce31da0914614e1b3d03caf43af71bf1985d334e1a176e5",
+    "file_sha256": {
+      "cloud/autosearch_008/cabinet_manager.py": "c3e72a8bee35d700961af0f21e4e1e42969848d9f6f4641b5629aca66e8907c5",
+      "cloud/autosearch_008/cabinet_previous.py": "a8c641362a785b6d947a605bab7585c1a2952b520f8878f9f87297920009ae86",
+      "cloud/autosearch_008/candidate_builder.py": "182ce0570d3b482d5160a4db437dfe3406adfd3e21b7e7e0aa2faa9ce179fd7e",
+      "cloud/autosearch_008/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/autosearch_008/deployment_bootstrap.py": "df40eeb25a1b90ca522b12e2c9b40ef1d6cc1c4c0939a92b845fe4bb82eabbbf",
+      "cloud/autosearch_008/deployment_remote.py": "c1efdb16e30d7956a9559857288aa7052185f335a3135a85fd78c0a654e6f15f",
+      "cloud/autosearch_008/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/autosearch_008/deployment_transport.py": "48b1e5a94f3c32209d5f9fca90c8802b167d83ff65fd150418b30bad5798c576",
+      "cloud/autosearch_008/make_release.py": "b3f4a53a1deb4f78e23c36c758710c47c21aa68cdc41020dbbbd51aae4ce2c79",
+      "cloud/autosearch_008/release_constants.py": "d569fbfb274a4a64706e78f9ac657bf0780adb482daf2313bac01140f0f6de48",
+      "cloud/autosearch_008/test_deployment.py": "3e47f1a0b715160a8d543166d248ef7a765abc0dee508a69dad709704aa1ecc9",
+      "cloud/autosearch_008/test_managers_cabinet.py": "5c01eb4b225ddd1dca495c09d1881dd5562f8514db8611c34a1041b351a0f940",
+      "cloud/autosearch_008/ua_lot_alerts_web.py": "816d716273867f703a7608b1d6ae38526fe4231a32b7f26138e0afd18eef20b1",
+      "cloud/autosearch_008/ua_site_managers_bot.py": "ea5ebdc3e304fc3b6dee43eb7492b053454e48f0d2f2e5a567ec2741f9e0a200",
+      "cloud/autosearch_008/ua_site_managers_join.py": "9f3ffecd7cbe0d045843ef8f6ea6beb2eebdc569ba3a2be1b26e594cefe89ed8",
+      "cloud/autosearch_008/ua_site_roles.py": "13ff282999eaf9e44ac5e31fbedfe459e36289ae5c2b06b2d611f6d0d176a784"
+    }
+  },
+  "updated_at": "2026-11-29T17:29:49Z"
+}
