@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "a32692b32c31798d2fd5a7dfba9346ebda6f4f8d7931eddb7a508cc8bbb6e91f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T18:24:07Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T18:27:13Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46294706164",
     "task_id": "CABMIRROR-INSTALL-20261129",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46294706164-85097760eba648fb",
   "production_transaction_path": "state/transactions/CABMIRROR-INSTALL-20261129.85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb.46294706164.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-a549658c4b661cde-db3594fbe3c12f8d",
   "receipt_path": "state/receipts/CABMIRROR-INSTALL-20261129.json",
   "receipt_validation_status": "PENDING",
@@ -98,5 +98,5 @@
       "cloud/cabinet_mirror_001/ua_lot_alerts_web.py": "b9fe096096c23841358a7c5007cf7e6231b5b7844c33b242f77b69285027f948"
     }
   },
-  "updated_at": "2026-11-29T18:24:07Z"
+  "updated_at": "2026-11-29T18:27:13Z"
 }
