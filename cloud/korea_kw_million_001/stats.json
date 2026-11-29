@@ -1,0 +1,68 @@
+{
+ "total_unique": 1018672,
+ "per_lang": {
+  "ru": 500815,
+  "uk": 517857
+ },
+ "per_make": {
+  "(без марки)": 4904,
+  "Chevrolet": 135355,
+  "Genesis": 29730,
+  "Hyundai": 395663,
+  "Kia": 209241,
+  "Renault Samsung": 79032,
+  "SsangYong": 164747
+ },
+ "per_group_type": {
+  "brand": 5530,
+  "city": 4678,
+  "model": 1008238,
+  "modifier": 226
+ },
+ "per_intent": {
+  "auction": 30145,
+  "commercial": 392105,
+  "informational": 36404,
+  "local": 327538,
+  "transactional": 232480
+ },
+ "groups": {
+  "total": 276,
+  "largest": 20000,
+  "per_type": {
+   "brand": 12,
+   "city": 60,
+   "model": 202,
+   "modifier": 2
+  }
+ },
+ "models": 100,
+ "existing_plan": 16263,
+ "overlap_with_existing_plan": 8241,
+ "new_to_load": 1010431,
+ "recommended_top": {
+  "size": 60000,
+  "new_to_load": 55070,
+  "per_intent": {
+   "auction": 1431,
+   "commercial": 37727,
+   "informational": 1192,
+   "local": 598,
+   "transactional": 19052
+  },
+  "per_make": {
+   "(без марки)": 232,
+   "Chevrolet": 4509,
+   "Genesis": 2769,
+   "Hyundai": 23524,
+   "Kia": 17462,
+   "Renault Samsung": 4139,
+   "SsangYong": 7365
+  },
+  "min_score": 77
+ },
+ "nights_at_12000": {
+  "all_new": 85,
+  "recommended_new": 5
+ }
+}
