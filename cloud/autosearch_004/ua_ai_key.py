@@ -4,7 +4,8 @@
 Message: the key alone, «sk-ant-…». Only a person with full CRM rights (ua_full_access: owner, managing admin), only a
 private chat. The handler runs before every other handler (group KEY_GROUP, earlier than ua_telegram_key) and stops
 further processing, so the message never reaches the inbox, the CRM database, the AI parsing or any log; the bot
-deletes the message at once. The key is written to KEY_PATH (mode 600 from the first byte); never logged or echoed.
+deletes the message at once. The key is written to KEY_PATH (mode 600 from the first byte); never logged; the reply
+shows only its last 4 characters.
 """
 import logging
 import os
@@ -18,7 +19,7 @@ KEY_PATH = Path('/home/Carix/anthropic_api.txt')
 KEY_GROUP = -10001
 KEY = re.compile(r'\s*(sk-ant-[A-Za-z0-9_-]{20,200})\s*')
 ATTEMPT = re.compile(r'\s*sk-ant-\S*\s*')  # anything that starts like a key is handled here, even if mistyped
-SAVED = 'Ключ ИИ сохранён ✅ «🤖 ИИ-пошук» на сайте работает.'
+SAVED = 'Ключ ИИ сохранён ✅ (…%s) «🤖 ИИ-пошук» на сайте работает.'  # only the last 4 characters
 WRONG = 'Формат не тот: ключ начинается с sk-ant- и пишется одним словом.'
 FAILED = 'Ключ не сохранён: ошибка записи на сервере.'
 
@@ -62,7 +63,7 @@ async def on_message(update, context):
     else:
         try:
             write_key(match.group(1))
-            reply = SAVED
+            reply = SAVED % match.group(1)[-4:]
         except Exception as error:
             log.warning('Ключ ИИ не записан: %s', type(error).__name__)
             reply = FAILED

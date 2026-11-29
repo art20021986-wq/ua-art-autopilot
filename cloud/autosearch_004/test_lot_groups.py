@@ -477,6 +477,8 @@ class KeyTests(unittest.TestCase):
                 self.assertIsNone(run(key.on_message(update, context)))
                 self.assertFalse(path.exists())
             self.assertEqual((deleted, replies[0][:16]), ([1], 'Ключ ИИ сохранён'))
+            self.assertIn('(…AAAA)', replies[0])
+            self.assertNotIn('A' * 5, replies[0])
 
 
 class TextTests(unittest.TestCase):
