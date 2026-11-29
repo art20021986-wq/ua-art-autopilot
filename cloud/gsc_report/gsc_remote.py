@@ -26,8 +26,10 @@ API = 'https://www.googleapis.com/webmasters/v3/sites/'
 INSPECT = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'
 SITEMAP = HOME/'video/sitemap.xml'
 MAX_PAGES = 80
-# The controller waits 13 minutes for the receipt: stop inspecting in time and report what was checked.
-BUDGET_SECONDS = 540
+# The controller waits 13 minutes for the receipt, counted from the moment it creates the server task; the task
+# itself may take several minutes to start (GSC-REPORT-20251125 and -20261129 ran out at 13.5 min with 540 s).
+# Stop inspecting in time and report what was checked.
+BUDGET_SECONDS = 420
 STARTED = time.monotonic()
 # Addresses outside the sitemap that GSC may list as copies or redirects: the site root, the /video folder and
 # the short catalogue address.
