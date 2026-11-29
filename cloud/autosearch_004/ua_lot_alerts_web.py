@@ -1,9 +1,9 @@
 """Кабинет менеджера на сайте (AUTOSEARCH-004, владелец 29.11): ответы /api/auction/alerts* для вошедшего логина.
 
 ua_auction_web проверяет вход, Origin и JSON и передаёт сюда (action, данные, вошедший логин):
-  GET  alerts          -> только менеджеру сайта: общая база клиентов (кто добавил, группа Telegram, ссылка-приглашение),
-                          запросы, списки для формы (лоты Кореи, Японии и США)
-  POST alerts/client   {name, contact, auctions, условия} -> новый клиент и его первый запрос одним действием
+  GET  alerts          -> только менеджеру сайта: общая база клиентов (кто добавил, телефон, ник, группа Telegram,
+                          ссылка-приглашение, отправлено авто, 👍, вопросы), запросы, «📊 Статистика», списки для формы
+  POST alerts/client   {name, phone, nick, auctions, условия} -> новый клиент и его первый запрос одним действием
   POST alerts/add      {contact_id, auctions, условия}    -> ещё один запрос клиенту (до 10)
   POST alerts/delete   {id}                               -> удалить запрос
   POST alerts/group    {id}                               -> ссылка «📲 Підключити Telegram-групу» (одноразовый код)
@@ -43,20 +43,42 @@ def _names():
     return {m['phone']: m['name'] for m in managers.all_managers()}
 
 
+def _top(requests):
+    """Что ищут чаще: (модель или марка, сколько клиентов)."""
+    wanted = {}
+    for request in requests:
+        rule = request['criteria']
+        wanted.setdefault(rule['title'] or rule['maker'], set()).add(request['contact_id'])
+    best = sorted(((len(people), name) for name, people in wanted.items()), key=lambda x: (-x[0], x[1]))
+    return [best[0][1], best[0][0]] if best else None
+
+
 def _state(user, extra=None):
     names = _names()
     people = alerts.contacts()
     counts, liked = alerts.posted_counts(), alerts.likes()
+    stats = alerts.cabinet_stats()
+    every = alerts.requests()
     by_client = {}
-    for request in alerts.requests():
+    for request in every:
         by_client.setdefault(request['contact_id'], []).append(request)
+    empty = {'sent': 0, 'last': '', 'likes': 0, 'questions': 0, 'open': 0}
+    clients = []
+    for c in people:
+        numbers = stats['clients'].get(c['id'], empty)
+        clients.append({'id': c['id'], 'name': c['name'], 'phone': c['phone'] or '', 'nick': c['nick'] or '',
+                        'added_by': names.get(c['manager_phone'], ''), 'created': c['created_at'][:10],
+                        'group': c['chat_title'] if c['chat_id'] else '', 'invite': c['invite_link'] if c['chat_id'] else '',
+                        **numbers})
+    totals = {key: stats[key] for key in ('sent', 'sent_week', 'likes', 'likes_week', 'questions', 'open')}
+    totals.update(clients=len(people), with_group=sum(1 for c in people if c['chat_id']), requests=len(every),
+                  idle=len(stats['idle_requests']), top=_top(every))
+    idle = set(stats['idle_requests'])
     value = {'manager': '%s %s' % (user['surname'], user['name']), 'limit': alerts.MAX_REQUESTS,
-             'options': options(sources.lots()),
-             'clients': [{'id': c['id'], 'name': c['name'], 'contact': c['handle'],
-                          'added_by': names.get(c['manager_phone'], ''), 'group': c['chat_title'] if c['chat_id'] else '',
-                          'invite': c['invite_link'] if c['chat_id'] else ''} for c in people],
+             'options': options(sources.lots()), 'stats': totals, 'clients': clients,
              'requests': [{'id': r['id'], 'contact': c['id'], 'client_name': c['name'], 'criteria': r['criteria'],
-                           'sent': counts.get(r['id'], 0), 'likes': liked.get(r['id'], [])} for c in people for r in by_client.get(c['id'], [])]}
+                           'sent': counts.get(r['id'], 0), 'likes': liked.get(r['id'], []), 'idle': r['id'] in idle}
+                          for c in people for r in by_client.get(c['id'], [])]}
     value.update(extra or {})
     return value
 
@@ -71,7 +93,7 @@ def handle(action, data, user):
             return '403 Forbidden', {'error': 'manager'}
         me, extra = user['phone'], {}
         if action == 'alerts/client':
-            client, _ = alerts.add_client(me, data.get('name'), data.get('contact'), data)
+            client, _ = alerts.add_client(me, data.get('name'), data.get('phone'), data.get('nick'), data)
             extra['link'] = {'id': client, 'url': group_link(alerts.link_code(client))}
         elif action == 'alerts/add':
             alerts.add_request(me, data['contact_id'], data)

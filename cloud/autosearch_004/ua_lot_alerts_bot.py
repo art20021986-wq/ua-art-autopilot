@@ -8,7 +8,8 @@
 - раз в 10 минут: приветствие новых запросов и каждый новый подходящий лот один раз (не больше SHOWN за раз на запрос,
   пауза между сообщениями — предел Telegram 20 сообщений в минуту в группу);
 - бота убрали из группы — группа отвязана; группа стала супергруппой — новый chat_id; «💬 Спросить менеджера» —
-  бот отвечает в группе, менеджеры видят вопрос; «👍 Интересно» — отметка видна в кабинете и в группе;
+  бот отвечает в группе, менеджеры видят вопрос (вопрос учитывается; ответ — следующее сообщение в группе
+  другого человека, бот-администратор видит сообщения группы); «👍 Интересно» — отметка видна в кабинете и в группе;
 - ночью (22:00–08:00 по Киеву) плановая проверка ничего не присылает — авто придут утром.
 Записи — ua_lot_alerts, лоты — ua_lot_sources, тексты — ua_lot_alerts_telegram. Сбой пишется в журнал и повторяется
 в следующий раз; ничего больше бот не меняет.
@@ -27,6 +28,7 @@ INTERVAL = 10 * 60
 SHOWN = 10  # новых авто на запрос за один раз; остальные — в следующий раз
 PAUSE = 3.5  # секунд между сообщениями в одну группу (≤ 20 в минуту)
 START = r'^/start(@\w+)? [A-Za-z0-9_-]{16}$'
+ANSWERS = -9051  # своя группа обработчиков: любое сообщение группы проходит дальше без изменений
 PHOTO = Path(__file__).resolve().with_name('ua_lot_alerts_photo.jpg')  # логотип UA ART 640×640 — фото группы
 _running = asyncio.Lock()
 
@@ -152,6 +154,7 @@ async def ask(update, context):
     """«💬 Спросить менеджера» под авто: вопрос виден менеджерам в группе ответом на это авто."""
     from telegram.ext import ApplicationHandlerStop
     query = update.callback_query
+    alerts.ask(query.message.chat.id, query.from_user.id)
     await query.answer('Менеджер ответит в группе')
     await query.message.reply_text(text.ask(query.from_user.first_name))
     raise ApplicationHandlerStop
@@ -170,6 +173,13 @@ async def like(update, context):
     raise ApplicationHandlerStop
 
 
+async def answered(update, context):
+    """Сообщение человека в группе клиента: вопросы других людей в ней — с ответом."""
+    user = update.effective_user
+    if user is not None and not user.is_bot:
+        alerts.answer(update.effective_chat.id, user.id)
+
+
 async def _job(context):
     try:
         sent = await check(context.bot)
@@ -180,12 +190,14 @@ async def _job(context):
 
 
 def register(app):
-    from telegram.ext import CallbackQueryHandler, ChatMemberHandler, CommandHandler, filters
+    from telegram.ext import CallbackQueryHandler, ChatMemberHandler, CommandHandler, MessageHandler, filters
     app.add_handler(CommandHandler('start', start_link, filters=filters.ChatType.GROUPS & filters.Regex(START)),
                     group=-1)
     app.add_handler(CallbackQueryHandler(ask, pattern='^%s$' % text.ASK), group=-1)
     app.add_handler(CallbackQueryHandler(like, pattern=r'^%s\d+:[a-z]+:[\w-]+$' % text.LIKE), group=-1)
     app.add_handler(ChatMemberHandler(member, ChatMemberHandler.MY_CHAT_MEMBER), group=-1)
+    app.add_handler(MessageHandler(filters.ChatType.GROUPS & ~filters.COMMAND & ~filters.StatusUpdate.ALL, answered),
+                    group=ANSWERS)
     if app.job_queue is None:
         log.warning('автопоиск: нет job_queue — авто в группы не отправляются')
         return

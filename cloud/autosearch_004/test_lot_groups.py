@@ -119,22 +119,26 @@ class SourcesTests(Base):
 
 class RecordsTests(Base):
     def test_client_and_request_in_one_step(self):
-        client, request = alerts.add_client(OWNER, 'Иван', '@ivan_k5', RULE)
-        self.assertEqual(alerts.contact(client)['handle'], '@ivan_k5')
+        client, request = alerts.add_client(OWNER, 'Иван', '', '@ivan_k5', RULE)
+        self.assertEqual((alerts.contact(client)['nick'], alerts.contact(client)['phone']), ('@ivan_k5', None))
         self.assertEqual(alerts.requests()[0]['criteria']['auctions'], ['korea', 'usa'])
         with self.assertRaisesRegex(alerts.AlertError, 'client_exists'):
-            alerts.add_client(OLEG, 'Иван 2', 'ivan_k5', RULE)  # one base for all managers
+            alerts.add_client(OLEG, 'Иван 2', '', 'ivan_k5', RULE)  # one base for all managers
         self.assertEqual(alerts.add_request(OLEG, client, dict(RULE, auctions=['japan'])), request + 1)
-        self.assertEqual(alerts.add_client(OLEG, 'Петро', '+380 99 123 45 67', RULE)[0], client + 1)
-        self.assertEqual(alerts.contact(client + 1)['handle'], '+380991234567')
+        self.assertEqual(alerts.add_client(OLEG, 'Петро', '+380 99 123 45 67', '@petro_ua', RULE)[0], client + 1)
+        self.assertEqual((alerts.contact(client + 1)['phone'], alerts.contact(client + 1)['nick']),
+                         ('+380991234567', '@petro_ua'))
+        with self.assertRaisesRegex(alerts.AlertError, 'client_exists'):
+            alerts.add_client(OLEG, 'Петро 2', '+380991234567', '', RULE)
 
     def test_bad_input(self):
         for data, code in ((dict(RULE, auctions=[]), 'auctions'), (dict(RULE, auctions=['china']), 'auctions'),
                            (dict(RULE, maker='', title=''), 'maker')):
             with self.assertRaisesRegex(alerts.AlertError, code):
-                alerts.add_client(OWNER, 'Иван', '@ivan_k5', data)
-        with self.assertRaisesRegex(alerts.AlertError, 'handle'):
-            alerts.add_client(OWNER, 'Иван', '@ab', RULE)
+                alerts.add_client(OWNER, 'Иван', '', '@ivan_k5', data)
+        for phone, nick, code in (('', '@ab', 'nick'), ('12', '', 'phone'), ('', '', 'contact')):
+            with self.assertRaisesRegex(alerts.AlertError, code):
+                alerts.add_client(OWNER, 'Иван', phone, nick, RULE)
         self.assertEqual(alerts.contacts(), [])
 
     def test_matching_respects_auctions(self):
@@ -145,7 +149,7 @@ class RecordsTests(Base):
         self.assertEqual([lot['key'] for lot in sources.lots() if alerts.matches(rule, lot)], ['korea:k1', 'usa:41001'])
 
     def test_group_code_once_and_in_time(self):
-        client, _ = alerts.add_client(OWNER, 'Иван', '@ivan_k5', RULE)
+        client, _ = alerts.add_client(OWNER, 'Иван', '', '@ivan_k5', RULE)
         code = alerts.link_code(client)
         self.assertRegex(code, r'^[A-Za-z0-9_-]{16}$')
         self.assertEqual(alerts.link_group(code, -100, 'Группа')['chat_id'], -100)
@@ -187,7 +191,7 @@ class WebTests(Base):
         self.lots('korea', [korea(1)])
 
     def test_both_managers_see_one_base(self):
-        status, body = web.handle('alerts/client', dict(RULE, name='Иван', contact='@ivan_k5'), self.user(OWNER, 'Артём'))
+        status, body = web.handle('alerts/client', dict(RULE, name='Иван', nick='@ivan_k5'), self.user(OWNER, 'Артём'))
         self.assertEqual(status, '200 OK')
         self.assertRegex(body['link']['url'], r'^https://t\.me/UA_artcompany_LLC_bot\?startgroup=[A-Za-z0-9_-]{16}'
                                               r'&admin=change_info\+pin_messages\+invite_users$')
@@ -195,6 +199,10 @@ class WebTests(Base):
         self.assertEqual(status, '200 OK')
         self.assertEqual([(c['name'], c['added_by'], c['group']) for c in seen['clients']], [('Иван', 'Артём', '')])
         self.assertEqual(seen['options']['auctions'], ['korea'])
+        self.assertEqual(seen['stats'], {'clients': 1, 'with_group': 0, 'requests': 1, 'idle': 0, 'top': ['Kia K5', 1],
+                                         'sent': 0, 'sent_week': 0, 'likes': 0, 'likes_week': 0, 'questions': 0, 'open': 0})
+        self.assertEqual((seen['clients'][0]['nick'], seen['clients'][0]['sent'], seen['clients'][0]['last']),
+                         ('@ivan_k5', 0, ''))
         status, body = web.handle('alerts/add', dict(RULE, contact_id=body['link']['id']), self.user(OLEG, 'Олег'))
         self.assertEqual(len(body['requests']), 2)
         status, body = web.handle('alerts/delete', {'id': body['requests'][0]['id']}, self.user(OLEG, 'Олег'))
@@ -204,8 +212,8 @@ class WebTests(Base):
 
     def test_client_login_and_errors(self):
         self.assertEqual(web.handle('alerts', {}, {'phone': '+380', 'role': 'client'})[0], '403 Forbidden')
-        self.assertEqual(web.handle('alerts/client', dict(RULE, name='Иван', contact='@x'), self.user(OWNER, 'А')),
-                         ('400 Bad Request', {'error': 'handle'}))
+        self.assertEqual(web.handle('alerts/client', dict(RULE, name='Иван', nick='@x'), self.user(OWNER, 'А')),
+                         ('400 Bad Request', {'error': 'nick'}))
         self.assertEqual(web.handle('alerts/group', {'id': 99}, self.user(OWNER, 'А')),
                          ('400 Bad Request', {'error': 'client'}))
 
@@ -237,7 +245,7 @@ async def no_sleep(seconds):
 class BotTests(Base):
     def setUp(self):
         super().setUp()
-        self.client, _ = alerts.add_client(OWNER, 'Иван', '@ivan_k5', RULE)
+        self.client, _ = alerts.add_client(OWNER, 'Иван', '', '@ivan_k5', RULE)
         alerts.link_group(alerts.link_code(self.client), -100, 'новая группа')
         self.lots('korea', [korea(i) for i in range(1, 13)])
         self.lots('usa', [usa(1)])
@@ -344,6 +352,28 @@ class BotTests(Base):
         fake = FakeBot()
         self.assertEqual(run(bot.check(fake, now=night)), 0)
         self.assertEqual(fake.calls, [])
+
+    def test_questions_answers_and_stats(self):
+        run(bot.deliver(FakeBot(), alerts.contact(self.client), sources.lots()[:2], sleep=no_sleep))
+        alerts.ask(-100, 501)  # the client asks
+        alerts.answer(-100, 501)  # his own next message is no answer
+        self.assertEqual(alerts.cabinet_stats()['open'], 1)
+        self.assertEqual(alerts.answer(-100, 777), 1)  # the manager writes
+        alerts.ask(-999, 1)  # a group that is not linked: nothing
+        request = alerts.requests()[0]['id']
+        alerts.record_like(request, 'korea:k1', 'Kia K5 2021')
+        stats = alerts.cabinet_stats()
+        mine = stats['clients'][self.client]
+        self.assertEqual((mine['sent'], mine['likes'], mine['questions'], mine['open']), (2, 1, 1, 0))
+        self.assertTrue(mine['last'])
+        self.assertEqual((stats['sent'], stats['sent_week'], stats['likes'], stats['questions'], stats['open']),
+                         (2, 2, 1, 1, 0))
+        with sqlite3.connect(str(self.db)) as db:
+            db.execute("UPDATE requests SET created_at = '2000-01-01T00:00:00+00:00'")
+        alerts.add_request(OLEG, self.client, dict(RULE, auctions=['japan']))
+        with sqlite3.connect(str(self.db)) as db:
+            db.execute("UPDATE requests SET created_at = '2000-01-01T00:00:00+00:00'")
+        self.assertEqual(alerts.cabinet_stats()['idle_requests'], [request + 1])  # the first one has cars
 
     def test_start_pattern(self):
         import re

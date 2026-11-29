@@ -182,7 +182,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
     for lot in lots:
         makers[lot['maker']] = makers.get(lot['maker'], 0) + 1
     maker = max(makers, key=makers.get) if makers else ''
-    status, body = web.handle('alerts/client', {'name': 'Тест Клієнт', 'contact': '@smoke_client', 'maker': maker,
+    status, body = web.handle('alerts/client', {'name': 'Тест Клієнт', 'nick': '@smoke_client', 'maker': maker,
                                                 'auctions': ['korea', 'japan', 'usa']}, current)
     link = (body.get('link') or {}).get('url', '')
     status2, state = web.handle('alerts', {}, current)
@@ -217,6 +217,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
                       'client_created': status == '200 OK' and bool(re.fullmatch(
                           r'https://t\.me/UA_artcompany_LLC_bot\?startgroup=[A-Za-z0-9_-]{16}&admin=[a-z_+]+', link)),
                       'state_auctions': state.get('options', {}).get('auctions'), 'client_refused': refused,
+                      'stats': state.get('stats', {}).get('clients') == 1 and state['clients'][0]['nick'] == '@smoke_client',
                       'group_linked': bool(client) and client['chat_id'] == -100500,
                       'first_delivery': fake.calls[:2], 'sent': sent,
                       'second_delivery_no_greeting': 'pin_chat_message' not in again.calls,
@@ -228,6 +229,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
                       'join_handlers': len(app.handlers.get(join.GROUP, [])),
                       'join_hash': (len(join.SALT), len(join.PASSWORD_HASH)),
                       'lot_jobs': jobs, 'lot_handlers': len(client_app.handlers.get(-1, [])),
+                      'answer_handlers': len(client_app.handlers.get(lot_bot.ANSWERS, [])),
                       'cabinet_page': page.count('id="ua-manager-v3-js"') == 1 and 'ua-manager-v2' not in page
                                       and 'WhatsApp' not in page,
                       'lead_hook': lead.count('ua_lot_alerts_bot.register(app)') == 1,
@@ -250,6 +252,7 @@ def smoke(directory):
     if (not value.get('lots', {}).get('korea') or value.get('manager_login') is not True
             or value.get('client_created') is not True or 'korea' not in (value.get('state_auctions') or [])
             or value.get('client_refused') != '403 Forbidden' or value.get('group_linked') is not True
+            or value.get('stats') is not True or value.get('answer_handlers') != 1
             or value.get('first_delivery') != ['send_message', 'pin_chat_message']
             or value.get('second_delivery_no_greeting') is not True or not value.get('captions')
             or value.get('home_buttons') != ['ac:new', 'ac:list', 'ac:days', 'ac:mgrs', 'ac:alerts', 'sm:list', 'menu']
