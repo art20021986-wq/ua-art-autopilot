@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "e3a0e6fb0b1e01486d51ebb0894363fec9827a9d676dc81bec64b273c889c712",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T23:27:06Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-11-29T23:41:04Z",
+  "heartbeat_at": "2026-11-29T23:41:04Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46322504571",
     "task_id": "AUCTION-AUTO-FIX-INSTALL-20261129-R4",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 448.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 47.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46322504571-ef2e6e6122d5a232",
   "production_transaction_path": "state/transactions/AUCTION-AUTO-FIX-INSTALL-20261129-R4.ef2e6e6122d5a232b00585c4b3c6aebd424f31e6cbf97d25c98432186ee01083.46322504571.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-07517334b362c516-7dcc39e63b513b22",
   "receipt_path": "state/receipts/AUCTION-AUTO-FIX-INSTALL-20261129-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "ad2eed0c962cbc2921093ff08f9b493b4a65f449d5ca9cdf39ca5ccebd5abcb3",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUCTION-AUTO-FIX-INSTALL-20261129-R4.json",
   "request_sha256": "ef2e6e6122d5a232b00585c4b3c6aebd424f31e6cbf97d25c98432186ee01083",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "6e3d7ac3899116b7f0849adbedc0f1d0e2d71d65da1156c62515b67b8164c6e6",
     "file_sha256": {
@@ -90,5 +113,5 @@
       "cloud/lotte_fix_001/test_lotte.py": "2d2099fdf347ca84b24a3ee61abe31b71b2f7947c3e2cd056c6403ff515b4e38"
     }
   },
-  "updated_at": "2026-11-29T23:27:06Z"
+  "updated_at": "2026-11-29T23:41:04Z"
 }
