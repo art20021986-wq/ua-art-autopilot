@@ -30,6 +30,16 @@ class RemoteTests(unittest.TestCase):
             self.assertEqual(value['files']['cars_ui.py']['lines'][0][0], 1)
             self.assertEqual(before, {p: p.read_bytes() for p in home.rglob('*') if p.is_file()})
 
+    def test_menu_files_report_every_button(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            (home / 'ua_menu_extra.py').write_text("AFTER = 'x'\nrows = [('📋 Ещё', 'more')]\ny = 1\n", encoding='utf-8')
+            (home / 'other.py').write_text("rows = [('📋 Ещё', 'more')]\n", encoding='utf-8')
+            with patch.object(remote, 'HOME', home):
+                value = remote.report()
+            self.assertEqual([n for n, _ in value['files']['ua_menu_extra.py']['lines']], [1, 2])
+            self.assertNotIn('other.py', value['files'])
+
 
 class ControllerTests(unittest.TestCase):
     TASK = 'WHOLESALE-PROBE-20261129'
