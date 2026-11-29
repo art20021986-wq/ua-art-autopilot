@@ -1,0 +1,69 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUTOSEARCH6-PREFLIGHT-20261129.cbb49bf2b91ed6adb64f97ece556ba1d65f1582f4a417037a77ca11966bdcb99.json",
+  "autostart_ledger_sha256": "4cc4e4e8f1f13831047e46e5078e8a61bfef0fa00478051240236ff3f7efdf3f",
+  "autostart_source_commit": "afdda6bc97a0c444123ec2d3a535d55ef3bb75c2",
+  "created_at": "2026-11-29T11:18:31Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T11:23:30Z",
+  "heartbeat_at": "2026-11-29T11:23:30Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46256436088",
+    "task_id": "AUTOSEARCH6-PREFLIGHT-20261129",
+    "task_sha256": "cbb49bf2b91ed6adb64f97ece556ba1d65f1582f4a417037a77ca11966bdcb99"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-a3d4e8b1711ae69c-3c918e9d1af66057",
+  "receipt_path": "state/receipts/AUTOSEARCH6-PREFLIGHT-20261129.json",
+  "receipt_sha256": "0295a75d02e2b6a4d41657fc57218f7633b30e103c063ef050656dacfc864890",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUTOSEARCH6-PREFLIGHT-20261129.json",
+  "request_sha256": "cbb49bf2b91ed6adb64f97ece556ba1d65f1582f4a417037a77ca11966bdcb99",
+  "resource_locks": [
+    "PATH_SCOPE:a3d4e8b1711ae69c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "15debe4d110ea6637a4c696816cb41a354ddcc40",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90933284864,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.32
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "4ca94cb8011c606bd852031895da8ac1965a4f9e0aceec4d63f448fa4cde57e4",
+    "file_sha256": {
+      "cloud/autosearch_006/cabinet_manager.py": "a8c641362a785b6d947a605bab7585c1a2952b520f8878f9f87297920009ae86",
+      "cloud/autosearch_006/cabinet_previous.py": "53e54590c6947889fbf8d396284a69c62b9080441ac53d1a2ca7f1f2a1266b35",
+      "cloud/autosearch_006/candidate_builder.py": "95fc235ea0859993f61239fcc4d7d3aa651553ff741eccae63ddbf2b9c3d1f3f",
+      "cloud/autosearch_006/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/autosearch_006/deployment_bootstrap.py": "ecb3a34219d2f5715f2619b47a8869a07b7beeb2938fc99d16100f4d89179f84",
+      "cloud/autosearch_006/deployment_remote.py": "f07c89f6c15d1aa66f0c0404bbd5214d64dcbb72c0875c264c3d2659442623f6",
+      "cloud/autosearch_006/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/autosearch_006/deployment_transport.py": "712502bf04a6a7827bacf5a648e62c0c0441b03594358116eca7ab258bbe6911",
+      "cloud/autosearch_006/make_release.py": "e9942897dbd8d0c5c07c0a110dcb80c08a7ef1b87e5c3790d82e1e5f1e10d229",
+      "cloud/autosearch_006/release_constants.py": "fd4cb2d73860fdde45719ad7b339b342e1bfc1d5a121819cd8816d447956d433",
+      "cloud/autosearch_006/test_deployment.py": "15c2cc7774b48680b8c020fc2f08c26df3e053f470953c50f8be82d2a7e3cf19",
+      "cloud/autosearch_006/test_work_tg.py": "d01fa6e3847fceebd12d25ea0bf7506f56d8110f1e8929a6505856f170f1fca7",
+      "cloud/autosearch_006/ua_auction_web.py": "c237bd08b0f1401fdc41b14451a707132e2fe75cd626f4904051a7b7c2d9eff5",
+      "cloud/autosearch_006/ua_lot_alerts_web.py": "a59eceb5388001b66554975f904326e53df729e780b255a4ae4a2003eebf866e",
+      "cloud/autosearch_006/ua_site_login_note.py": "112548ef63e3877dded0f510ce8c6c2adb177c392d8c609f68c41fc5dcbebfb9",
+      "cloud/autosearch_006/ua_site_managers_bot.py": "2d62808dc41306d88be29f058834096d00170a5510a4d8d378a682425ec939b6",
+      "cloud/autosearch_006/ua_work_tg.py": "e33711c36ad3dac5f885c85beedf76caf57e0ce633c6fc5570ba25910a8866e0"
+    }
+  },
+  "updated_at": "2026-11-29T11:23:30Z"
+}

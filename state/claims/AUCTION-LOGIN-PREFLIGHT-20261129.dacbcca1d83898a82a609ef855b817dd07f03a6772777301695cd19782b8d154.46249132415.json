@@ -1,0 +1,65 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-LOGIN-PREFLIGHT-20261129.dacbcca1d83898a82a609ef855b817dd07f03a6772777301695cd19782b8d154.json",
+  "autostart_ledger_sha256": "ae3798e7ea7a93143b021762dd595f7a0664fe1309e41517bac3ca95dd9b077b",
+  "autostart_source_commit": "989efde25b141e4116e6363355d9c25f8cb552b7",
+  "created_at": "2026-11-29T09:49:13Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T09:55:44Z",
+  "heartbeat_at": "2026-11-29T09:55:44Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46249132415",
+    "task_id": "AUCTION-LOGIN-PREFLIGHT-20261129",
+    "task_sha256": "dacbcca1d83898a82a609ef855b817dd07f03a6772777301695cd19782b8d154"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-a895851abf26cb95-c904c19e806a5faa",
+  "receipt_path": "state/receipts/AUCTION-LOGIN-PREFLIGHT-20261129.json",
+  "receipt_sha256": "de9f23fc1e4b24b9258e449a47435f4f60791687016c72b16d997cc6719e2596",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUCTION-LOGIN-PREFLIGHT-20261129.json",
+  "request_sha256": "dacbcca1d83898a82a609ef855b817dd07f03a6772777301695cd19782b8d154",
+  "resource_locks": [
+    "PATH_SCOPE:a895851abf26cb95"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "b570dc2bf55e82b19b33980866703ced7a0e1e40",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90936795136,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.318
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
+    "file_sha256": {
+      "cloud/glovis_lotte_001/candidate_builder.py": "aa80b6230395ea682a6d136b34979a0774b85305f8578e9007f1c06bb6f30ede",
+      "cloud/glovis_lotte_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/glovis_lotte_001/deployment_bootstrap.py": "652f298543beb8151a36805eb7277cc1d73ecac9ba978b06ad6a26d03b4870e7",
+      "cloud/glovis_lotte_001/deployment_remote.py": "20ef8c54da8e36ff78ad4bc57bccecfbac8b8f766436d23b360e0833583b43d9",
+      "cloud/glovis_lotte_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/glovis_lotte_001/deployment_transport.py": "31bd0517b33f97a1fa6c87df1e259b411bf956ee17cb35019a34b333e4f3f050",
+      "cloud/glovis_lotte_001/edit_cars_ui.py": "9e7bcd01d07ccd688d54a76be6dab5d8e49f5bb5fdcd7057b42d6b7e370c5f13",
+      "cloud/glovis_lotte_001/make_release.py": "d70f63a68d23d7f1683bf4e01a092725b7054db80ecb292b639b7e61034596c4",
+      "cloud/glovis_lotte_001/release_constants.py": "20dfb2afb9ce190b4caa66984e308bd24d26cf3c064e0b9e08c89a0221ace6af",
+      "cloud/glovis_lotte_001/test_auction_login.py": "d28949fc458ffa624ccb494408618a487998e480ee50a8d9969b70cdadf0ad4d",
+      "cloud/glovis_lotte_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/glovis_lotte_001/test_release.py": "2323eafbcf101ae07062665b144d406adcb70baefc86ff5a14ca82218924cfbe",
+      "cloud/glovis_lotte_001/ua_auction_login.py": "3826b4135bcb34e7d576e6ad1ea4549ef40488ef4b577304f1dd100493df3603"
+    }
+  },
+  "updated_at": "2026-11-29T09:55:44Z"
+}

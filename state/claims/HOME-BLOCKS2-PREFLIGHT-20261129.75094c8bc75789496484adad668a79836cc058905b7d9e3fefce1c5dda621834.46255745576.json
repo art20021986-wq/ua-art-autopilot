@@ -1,0 +1,65 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HOME-BLOCKS2-PREFLIGHT-20261129.75094c8bc75789496484adad668a79836cc058905b7d9e3fefce1c5dda621834.json",
+  "autostart_ledger_sha256": "a79329580a9ea7aad2b5c9f4ed909b3c78ffcfa62c773533b91686dbd0a09d88",
+  "autostart_source_commit": "cbe9870ad605a8eba5064802d5792a0695131fad",
+  "created_at": "2026-11-29T11:10:08Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T11:15:56Z",
+  "heartbeat_at": "2026-11-29T11:15:56Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46255745576",
+    "task_id": "HOME-BLOCKS2-PREFLIGHT-20261129",
+    "task_sha256": "75094c8bc75789496484adad668a79836cc058905b7d9e3fefce1c5dda621834"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-88490fd695f4472b-f368eb44039849cd",
+  "receipt_path": "state/receipts/HOME-BLOCKS2-PREFLIGHT-20261129.json",
+  "receipt_sha256": "0ca2842cd643bc0113bd38322d3b6e6b1c671ffe62a382950d86338848014ee2",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/HOME-BLOCKS2-PREFLIGHT-20261129.json",
+  "request_sha256": "75094c8bc75789496484adad668a79836cc058905b7d9e3fefce1c5dda621834",
+  "resource_locks": [
+    "PATH_SCOPE:88490fd695f4472b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c534cdf6e3e6c6c520dd2bdedf2fbe4db7007708",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90916229120,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.331
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "85b01a26532b643a9b71101ffc4db98787ee1427ce036162483e2658212432a0",
+    "file_sha256": {
+      "cloud/home_blocks_002/candidate_builder.py": "7716383edfaf0c17192ecba9fa5f06a22720297330a099518b2d69159dd45da6",
+      "cloud/home_blocks_002/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/home_blocks_002/deployment_bootstrap.py": "2c5ad8596f88dfaf52e2038e68aeb7d2300fa3f1f26abcc1e1a969ba86fb0287",
+      "cloud/home_blocks_002/deployment_remote.py": "d8aa1966a30db6553c30fc9e096dcad012702f33aabc9f76fee75b894b47038c",
+      "cloud/home_blocks_002/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/home_blocks_002/deployment_transport.py": "a04c55d02c96b298f7be962cc9f8cb0a8b0dc7943af0eec9ac94c60cd05b39a8",
+      "cloud/home_blocks_002/make_release.py": "8e3897e8e8b9653a068e48ea32e5abcb11359f2fb828b8711bd7f8d079b5b766",
+      "cloud/home_blocks_002/release_constants.py": "293394654aae2679f64e818e6d320d2ee635674573efe276fa606740305d1b37",
+      "cloud/home_blocks_002/test_deployment.py": "17bf02e445dabbcd7b6809eec2d82ae0b88d75f5f06928bc02906143d9a82d2d",
+      "cloud/home_blocks_002/test_release.py": "7ab85adcf07ab1719e49c469d5ad48ab90c873fa8a9ab5af8208a509cc2d7f94",
+      "cloud/home_blocks_002/ua_head_block.py": "d2f5dbead3de3678ef4f74d27b602ae69a239cf6a1014595894c29767aa29c75",
+      "cloud/home_blocks_002/ua_home_blocks.py": "8ac4d206cfd8e8049908fde41e63422432b7a2f20bcdc66dbd979bb57b6c583e",
+      "cloud/home_blocks_002/ua_own_strip.py": "984ab1cb5cf216c374745ad4a299f6b0b63fbc6cac235ae74e5e8b960d6a596a"
+    }
+  },
+  "updated_at": "2026-11-29T11:15:56Z"
+}
