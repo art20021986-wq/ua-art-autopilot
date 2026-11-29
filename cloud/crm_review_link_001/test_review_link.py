@@ -37,7 +37,7 @@ class Book:
         self.stage = stage
 
     def get(self, order_id):
-        return {'id': order_id, 'name': 'Іван', 'contract_no': 'A-1', 'stage': self.stage}
+        return {'id': order_id, 'name': 'Іван', 'contract_no': 'A-1', 'stage': self.stage, 'created_by': 400}
 
     def advance(self, order_id, expected, actor):
         if self.stage == expected and expected != 'delivered':
@@ -61,6 +61,7 @@ class ReviewLinkTest(unittest.TestCase):
         db.connect = lambda: sqlite3.connect(database, isolation_level=None)
         db.ROLE_OWNER = 'owner'
         db.staff_ids_by_role = lambda role: [100, 200]
+        db.get_staff = lambda staff_id: {'active': staff_id != 500}
         book = types.ModuleType('ua_order_book')
         book.next_stage = lambda stage: STAGES[STAGES.index(stage) + 1] if stage in STAGES[:-1] else None
         for name, module in (('db', db), ('ua_order_book', book)):
@@ -85,13 +86,18 @@ class ReviewLinkTest(unittest.TestCase):
     def test_sent_once_to_actor_and_owners(self):
         book = Book('ukraine')
         sent = self.tap(book, 'co:next:7:ukraine', user=300)
-        self.assertEqual(sorted(chat for chat, _ in sent), [100, 200, 300])
+        self.assertEqual(sorted(chat for chat, _ in sent), [100, 200, 300, 400])  # actor, owners, order manager
         self.assertIn('https://g.page/r/CWGxIufFnrBdEBM/review', sent[0][1])
         self.assertIn('Іван', sent[0][1])
         self.assertEqual(self.tap(book, 'co:next:7:ukraine', user=300), [])  # second tap: nothing
 
     def test_mirrored_chats_not_doubled(self):
-        self.assertEqual(len(self.tap(Book('ukraine'), 'co:next:8:ukraine', user=100)), 2)
+        self.assertEqual(len(self.tap(Book('ukraine'), 'co:next:8:ukraine', user=400)), 3)
+
+    def test_inactive_manager_left_out(self):
+        book = Book('ukraine')
+        book.get = lambda order_id: {'id': order_id, 'name': 'Іван', 'stage': book.stage, 'created_by': 500}
+        self.assertEqual(sorted(c for c, _ in self.tap(book, 'co:next:6:ukraine', user=100)), [100, 200])
 
     def test_other_stages_and_actions_send_nothing(self):
         self.assertEqual(self.tap(Book('georgia'), 'co:next:9:georgia'), [])
