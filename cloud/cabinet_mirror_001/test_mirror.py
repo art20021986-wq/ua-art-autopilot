@@ -103,6 +103,26 @@ class MirrorTests(Base):
         self.assertNotIn('admin', theirs)
 
 
+class SearchTests(Base):
+    def test_the_client_sees_his_requests_and_the_sent_cars(self):
+        import ua_client_search as search
+        import ua_lot_sources as sources
+        contact, request = alerts.add_client(BOSS, 'Іван', CLIENT, None, {'maker': 'Kia', 'title': 'Kia K5',
+                                                                         'auctions': ['korea']})
+        alerts.record_posted(request, ['korea:k1', 'korea:gone'])
+        lot = {'key': 'korea:k1', 'title': 'Kia K5', 'year': 2021, 'mileage_km': 54000, 'fuel': 'gasoline',
+               'start_usd': 14200, 'day': '2026-12-03', 'photo': 'https://www.uaart.com.ua/video/korea/lots/k1.jpg',
+               'url': 'https://www.uaart.com.ua/video/korea.html#lot-k1', 'country': 'korea'}
+        with patch.object(sources, 'lots', lambda: [lot]):
+            found = search.of_client(CLIENT)
+            own = site._cabinet(store.get(CLIENT))
+        self.assertEqual(found['requests'][0]['sent'], 2)
+        self.assertIn('Kia K5', found['requests'][0]['uk'])
+        self.assertEqual([x['title'] for x in found['lots']], ['Kia K5'])  # the car gone from the site is not shown
+        self.assertEqual(own['search'], found)
+        self.assertIsNone(search.of_client('+380000000099'))
+
+
 class PageTests(unittest.TestCase):
     PAGE = ('<html><head></head><body><main class="cab"><h1>x</h1><div id="cab-in">' + cabinet_mirror.CARS_H2
             + '</div></main><script>var data;function render(){' + cabinet_mirror.RENDER_END + cabinet_mirror.LOAD
@@ -124,9 +144,10 @@ class PageTests(unittest.TestCase):
         self.assertEqual([d for _, d in cabinet_mirror.STEPS], [0, 0, 10, 7, 60, 15, 1])  # korea.html FAQ
 
     def test_named_blocks(self):
-        self.assertEqual(cabinet_mirror.BLOCKS, ('me', 'future', 'path', 'cars', 'bids'))
+        self.assertEqual(cabinet_mirror.BLOCKS, ('me', 'search', 'future', 'path', 'cars', 'bids'))
         self.assertEqual([cabinet_mirror.TEXT['b_' + k][0] for k in cabinet_mirror.BLOCKS],
-                         ['Мої дані', 'Ваш майбутній автомобіль', 'Шлях вашого авто', 'Мої авто', 'Мої ставки'])
+                         ['Мої дані', 'Автопошук авто', 'Ваш майбутній автомобіль', 'Шлях вашого авто', 'Мої авто',
+                          'Мої ставки'])
         self.assertEqual(cabinet_mirror.BLOCKS[1:], future.BLOCKS)  # «Мої дані» is always shown
 
     def test_script_parses(self):

@@ -9,8 +9,9 @@
 вокруг — панель управляющего: выбор клиента, «🔎 Автопошук» (раздел менеджера), «✏ Авто клієнта» (заполнить будущее
 авто). Телефон — одна колонка, панель сверху; компьютер (≥1100 px) — меню слева, клиент по центру, правка справа.
 Блоки (владелец 29.11: «сразу блоками… под каждого клиента… что ему можно, что нельзя»): 1 «Мої дані» (всегда),
-2 «Ваш майбутній автомобіль», 3 «Шлях вашого авто», 4 «Мої авто», 5 «Мої ставки»; управляющий видит в рамке подписи
-«Блок N · …» и включает/выключает блоки 2–5 каждому клиенту («🧩 Блоки клієнта»); клиент подписей не видит.
+2 «🔎 Автопошук авто» (владелец: «самый важный блок» — запросы клиента и подобранные ему авто), 3 «Ваш майбутній
+автомобіль», 4 «Шлях вашого авто», 5 «Мої авто», 6 «Мої ставки»; управляющий видит в рамке подписи «Блок N · …» и
+включает/выключает блоки 2–6 каждому клиенту («🧩 Блоки клієнта»); клиент подписей не видит.
 Правки страницы: две вставки в скрипт кабинета клиента (событие с данными и показ чужих данных), место под карточку,
 свой стиль и скрипт (ua-cab-mirror-v1); каждое место — ровно один раз.
 """
@@ -20,7 +21,7 @@ HEAD_END, BODY_END = '</head>', '</body>'
 CARS_H2 = '<h2>🚗 <span data-uk="Мої авто" data-ru="Мои авто" data-ka="ჩემი ავტომობილები">Мої авто</span></h2>'
 RENDER_END = 'fill("cab-cars",data.cars,car);fill("cab-bids",data.bids,bid);}'
 LOAD = 'function load(){fetch("/api/auction/my"'
-FUTURE = '<div id="cab-future"></div>'
+FUTURE = '<div id="cab-search"></div><div id="cab-future"></div>'
 # [uk, ru, ka]
 TEXT = {
     'future': ['🚗 Ваш майбутній автомобіль', '🚗 Ваш будущий автомобиль', '🚗 თქვენი მომავალი ავტომობილი'],
@@ -64,18 +65,32 @@ TEXT = {
     # the named blocks (owner 29.11: «сразу блоками… блок названия… под каждого клиента… что ему можно, что нельзя»)
     'block': ['Блок', 'Блок', 'ბლოკი'], 'blocks': ['🧩 Блоки клієнта', '🧩 Блоки клиента', '🧩 კლიენტის ბლოკები'],
     'blocks_note': ['Галочка — клієнт бачить блок.', 'Галочка — клиент видит блок.', 'მონიშნული — კლიენტი ხედავს.'],
-    'b_me': ['Мої дані', 'Мои данные', 'ჩემი მონაცემები'], 'b_future': ['Ваш майбутній автомобіль', 'Ваш будущий автомобиль',
+    'b_me': ['Мої дані', 'Мои данные', 'ჩემი მონაცემები'], 'b_search': ['Автопошук авто', 'Автопоиск авто', 'ავტო ძიება'],
+    'search': ['🔎 Автопошук авто', '🔎 Автопоиск авто', '🔎 ავტოს ძიება'],
+    'requests': ['Ваші запити на пошук', 'Ваши запросы на поиск', 'თქვენი მოთხოვნები'],
+    'found': ['Підібрані для вас авто', 'Подобранные для вас авто', 'თქვენთვის შერჩეული'],
+    'sent_n': ['надіслано', 'отправлено', 'გაგზავნილია'], 'start': ['старт', 'старт', 'საწყისი'],
+    'more': ['Детальніше', 'Подробнее', 'დაწვრილებით'],
+    'no_search': ['Запитів на пошук поки немає — менеджер додасть їх за вашими побажаннями.',
+                  'Запросов на поиск пока нет — менеджер добавит их по вашим пожеланиям.', 'მოთხოვნები ჯერ არ არის.'], 'b_future': ['Ваш майбутній автомобіль', 'Ваш будущий автомобиль',
     'თქვენი მომავალი ავტომობილი'], 'b_path': ['Шлях вашого авто', 'Путь вашего авто', 'თქვენი ავტომობილის გზა'],
     'b_cars': ['Мої авто', 'Мои авто', 'ჩემი ავტომობილები'], 'b_bids': ['Мої ставки', 'Мои ставки', 'ჩემი ფსონები'],
     'always': ['завжди', 'всегда', 'ყოველთვის'],
 }
-BLOCKS = ('me', 'future', 'path', 'cars', 'bids')  # «me» is always shown (the client's «Вийти» is there)
+BLOCKS = ('me', 'search', 'future', 'path', 'cars', 'bids')  # «me» is always shown (the client's «Вийти» is there)
 # step key, days after the previous point (before the purchase: from the contract; after: from the purchase)
 STEPS = (('s1', 0), ('s2', 0), ('s3', 10), ('s4', 7), ('s5', 60), ('s6', 15), ('s7', 1))
 FIELDS = ('title', 'year', 'km', 'fuel', 'auction', 'lot', 'photo', 'price_usd', 'contract_date', 'purchase_date')
 
 STYLE = ('<style id="ua-cab-mirror-v1">'
-         '#cab-future:empty{display:none}.cf-car{background:linear-gradient(135deg,#0B1524,#14233a);border:1px solid #2a3b55;'
+         '#cab-future:empty,#cab-search:empty{display:none}.cs-box{background:#0B1524;border:1px solid #2a3b55;border-radius:18px;'
+         'padding:14px;margin-bottom:16px}.cs-req{padding:8px 0;border-bottom:1px solid #2a3b55}.cs-req small{display:block;'
+         'opacity:.7}.cs-h{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f2c867;margin:12px 0 8px}'
+         '.cs-lots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cs-lot{background:#0f1c30;border:1px solid #2a3b55;'
+         'border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;display:block}.cs-lot i{display:block;height:96px;'
+         'background:#1c2f4a center/cover no-repeat}.cs-lot div{padding:8px;font-size:13px}.cs-lot b{display:block;font-size:13.5px}'
+         '.cs-lot em{font-style:normal;color:#f2c867;font-weight:700}@media(min-width:700px){.cs-lots{grid-template-columns:repeat(3,1fr)}}'
+         '.cf-car{background:linear-gradient(135deg,#0B1524,#14233a);border:1px solid #2a3b55;'
          'border-radius:18px;overflow:hidden;margin-bottom:14px}.cf-ph{height:180px;background:linear-gradient(160deg,#1c2f4a,'
          '#0f1a2b) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:56px}'
          '.cf-in{padding:12px 14px}.cf-in b{font-size:19px}.cf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}'
@@ -150,14 +165,24 @@ SCRIPT = (
     'el("div","cf-sep",t("before"))]);list.forEach(function(x,i){if(i===3)tl.appendChild(el("div","cf-sep",t("after")));'
     'tl.appendChild(step(x,i));});box.appendChild(tl);}'
     'function parts(k){var q=function(s){return document.querySelector(s);},prev=function(e){return e&&e.previousElementSibling;};'
-    'if(k==="me")return[q("#cab-in .cab-me")];if(k==="future")return[q("#cab-future .cf-h"),q("#cab-future .cf-car")];'
+    'if(k==="me")return[q("#cab-in .cab-me")];if(k==="search")return[q("#cab-search .cs-title"),q("#cab-search .cs-box")];if(k==="future")return[q("#cab-future .cf-h"),q("#cab-future .cf-car")];'
     'if(k==="path")return[q("#cab-future .cf-tl")];if(k==="cars")return[prev($("cab-cars")),$("cab-cars")];'
     'return[prev($("cab-bids")),$("cab-bids")];}'
     'function blocks(d){var hidden=(d&&d.future&&d.future.hidden)||[];document.querySelectorAll("#cab-in .mm-badge")'
     '.forEach(function(b){b.remove();});BLOCKS.forEach(function(k,i){var els=parts(k).filter(Boolean),off=hidden.indexOf(k)>=0;'
     'els.forEach(function(e){e.hidden=off;});if(mode&&!off&&els.length)els[0].parentNode.insertBefore(el("span","mm-badge",'
     't("block")+" "+(i+1)+" · "+t("b_"+k)),els[0]);});}'
-    'var last=null,mode=false;document.addEventListener("ua-cab-data",function(e){last=e.detail;future(e.detail&&e.detail.future);blocks(e.detail);'
+    'function search(s){var box=$("cab-search");if(!box)return;box.textContent="";var lang=L()===1?"ru":"uk";'
+    'box.appendChild(el("h2","cs-title",t("search")));var card=el("div","cs-box");box.appendChild(card);'
+    'if(!s){card.appendChild(el("p",null,t("no_search")));return;}card.appendChild(el("div","cs-h",t("requests")));'
+    's.requests.forEach(function(r){card.appendChild(el("div","cs-req",r[lang],[el("small",null,r["where_"+lang]+" · "'
+    '+t("sent_n")+" "+r.sent)]));});if(!s.lots.length)return;card.appendChild(el("div","cs-h",t("found")));'
+    'var grid=el("div","cs-lots");s.lots.forEach(function(x){var a=el("a","cs-lot");a.href=x.url;var i=el("i");'
+    'if(x.photo)i.style.backgroundImage="url(\\""+encodeURI(x.photo)+"\\")";a.appendChild(i);a.appendChild(el("div",null,null,'
+    '[el("b",null,x.title+(x.year?" · "+x.year:"")),el("span",null,(x.mileage_km?n(x.mileage_km)+" "+t("km"):"")),'
+    'x.start_usd?el("div",null,null,[el("em",null,t("start")+" "+n(x.start_usd)+" $")]):null]));grid.appendChild(a);});'
+    'card.appendChild(grid);}'
+    'var last=null,mode=false;document.addEventListener("ua-cab-data",function(e){last=e.detail;search(e.detail&&e.detail.search);future(e.detail&&e.detail.future);blocks(e.detail);'
     'if(mode&&!current)$("cab-in").hidden=true;if(current)fillEdit(e.detail&&e.detail.future||{});});'
     # the managing user
     'function post(a,b){return fetch("/api/auction/alerts/"+a,{method:"POST",credentials:"same-origin",'
@@ -194,7 +219,7 @@ SCRIPT = (
     'form.hidden=!on||!current;});sel.addEventListener("change",function(){show(sel.value);});show("");}'
     'function init(){fetch("/api/auction/alerts",{credentials:"same-origin",cache:"no-store"}).then(function(r){'
     'return r.ok?r.json():null;}).then(function(d){if(d&&d.admin)boss(d.admin);}).catch(function(){});'
-    'if(window.MutationObserver)new MutationObserver(function(){if(last){future(last.future);blocks(last);}})'
+    'if(window.MutationObserver)new MutationObserver(function(){if(last){search(last.search);future(last.future);blocks(last);}})'
     '.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}'
     'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();'
     '})();</script>')

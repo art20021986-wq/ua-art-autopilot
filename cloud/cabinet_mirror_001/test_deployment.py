@@ -359,7 +359,9 @@ def installed_sources():
     source = {'ua_auction_web.py': (here/'autosearch_007/ua_auction_web.py').read_bytes(),
               'ua_lot_alerts_web.py': built['ua_lot_alerts_web.py'], 'video/kabinet.html': built['video/kabinet.html']}
     return source, {'ua_site_roles.py': built['ua_site_roles.py'],
-                    'ua_auction_clients.py': (here/'auction_no_deposit_001/ua_auction_clients.py').read_bytes()}
+                    'ua_auction_clients.py': (here/'auction_no_deposit_001/ua_auction_clients.py').read_bytes(),
+                    'ua_lot_alerts.py': (here/'autosearch_004/ua_lot_alerts.py').read_bytes(),
+                    'ua_lot_sources.py': (here/'autosearch_004/ua_lot_sources.py').read_bytes()}
 
 
 class CandidateTests(unittest.TestCase):
@@ -367,8 +369,8 @@ class CandidateTests(unittest.TestCase):
         import candidate_builder as builder
         source, dependencies = installed_sources()
         candidate = builder.build(source, dependencies)
-        self.assertEqual(sorted(candidate), ['ua_auction_web.py', 'ua_client_future.py', 'ua_lot_alerts_web.py',
-                                             'video/kabinet.html'])
+        self.assertEqual(sorted(candidate), ['ua_auction_web.py', 'ua_client_future.py', 'ua_client_search.py',
+                                             'ua_lot_alerts_web.py', 'video/kabinet.html'])
         for name, value in candidate.items():
             if name.endswith('.py'):
                 compile(value, name, 'exec')

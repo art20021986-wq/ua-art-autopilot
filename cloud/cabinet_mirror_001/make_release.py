@@ -23,7 +23,7 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 DEPENDENCIES = [P + n for n in ('cabinet_mirror.py', 'candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'make_release.py', 'release_constants.py', 'ua_auction_web.py', 'ua_client_future.py',
+                                'make_release.py', 'release_constants.py', 'ua_auction_web.py', 'ua_client_future.py', 'ua_client_search.py',
                                 'ua_lot_alerts_web.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_mirror.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'

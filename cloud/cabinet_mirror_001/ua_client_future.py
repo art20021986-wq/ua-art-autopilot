@@ -20,7 +20,7 @@ FIELDS = {'title': 80, 'year': 4, 'km': 9, 'fuel': 20, 'auction': 40, 'lot': 30,
 NUMBERS = ('year', 'km', 'price_usd')
 DATES = ('contract_date', 'purchase_date')
 # the client cabinet blocks (owner 29.11: «сразу блоками… под каждого клиента… что ему можно, что нельзя»)
-BLOCKS = ('future', 'path', 'cars', 'bids')  # «Мої дані» (name, login, «Вийти») is always shown
+BLOCKS = ('search', 'future', 'path', 'cars', 'bids')  # «Мої дані» (name, login, «Вийти») is always shown
 
 
 class FutureError(ValueError):
