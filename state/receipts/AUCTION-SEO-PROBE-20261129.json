@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/auction_seo_probe_001/20261129.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "1ec312bce066f8d2c6491017a63a51b2a839abef43c9628a058ab93aa0857bad",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46309911075",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "AUCTION-SEO-PROBE-20261129",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
