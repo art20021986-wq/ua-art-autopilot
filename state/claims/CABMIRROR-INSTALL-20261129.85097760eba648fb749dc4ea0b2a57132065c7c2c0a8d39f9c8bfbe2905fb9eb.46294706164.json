@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABMIRROR-INSTALL-20261129.85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb.json",
+  "autostart_ledger_sha256": "55db94ff80097a1a971a1bd53991fc9ac2bba050e8696ee48588f4348f305dc0",
+  "autostart_source_commit": "7ac318b82964484d937772add2e91ed3759f39d4",
+  "created_at": "2026-11-29T18:22:44Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-29T18:22:44Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46294706164",
+    "task_id": "CABMIRROR-INSTALL-20261129",
+    "task_sha256": "85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-a549658c4b661cde-db3594fbe3c12f8d",
+  "receipt_path": "state/receipts/CABMIRROR-INSTALL-20261129.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CABMIRROR-INSTALL-20261129.json",
+  "request_sha256": "85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb",
+  "resource_locks": [
+    "PATH_SCOPE:a549658c4b661cde"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "887cbdb233d2da3ce5269009e36539ecc85d7259",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-29T18:22:44Z"
+}
