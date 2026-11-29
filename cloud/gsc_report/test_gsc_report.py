@@ -82,6 +82,9 @@ class RemoteTests(unittest.TestCase):
             if url.endswith('/sitemaps'):
                 return 200, {'sitemap': [{'path': remote.SITE + 'sitemap.xml', 'errors': '0', 'extra': 1}]}
             if url.endswith('/searchAnalytics/query'):
+                if body['dimensions'] == ['query', 'page']:
+                    return 200, {'rows': [{'keys': ['авто из кореи', remote.SITE + 'video/korea.html'], 'impressions': 3,
+                                           'position': 12.04}]}
                 return 200, {'rows': [{'keys': ['авто из кореи'], 'clicks': 1, 'impressions': 9, 'position': 8.44}]}
             return 200, {'inspectionResult': {'indexStatusResult': {'verdict': 'PASS', 'coverageState': 'Indexed'}}}
         with tempfile.TemporaryDirectory() as temp:
@@ -95,6 +98,8 @@ class RemoteTests(unittest.TestCase):
         self.assertEqual((value['status'], value['permission'], value['service_account']), ('PASS', 'siteFullUser', 'sa@x'))
         self.assertEqual(value['queries']['rows'][0], {'key': 'авто из кореи', 'clicks': 1, 'impressions': 9, 'position': 8.4})
         self.assertEqual(value['dates']['rows'][0]['impressions'], 9)
+        self.assertEqual(value['query_pages']['rows'][0], {'key': ['авто из кореи', remote.SITE + 'video/korea.html'],
+                                                          'clicks': 0, 'impressions': 3, 'position': 12.0})
         self.assertNotIn('extra', value['sitemaps']['entries'][0])
         self.assertEqual(value['inspection']['video/UA-0018.html']['coverageState'], 'Indexed')
         self.assertEqual(len(value['inspection']), remote.MAX_PAGES)

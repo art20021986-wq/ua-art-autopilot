@@ -73,11 +73,14 @@ def call(bearer, url, body=None):
 
 
 def rows(bearer, dimension, start, end, limit=50):
+    """Search analytics rows by one dimension (key: text) or several, e.g. ('query', 'page') (key: list)."""
+    dimensions = [dimension] if isinstance(dimension, str) else list(dimension)
     status, value = call(bearer, API + urllib.parse.quote(SITE, safe='') + '/searchAnalytics/query', {
-        'startDate': str(start), 'endDate': str(end), 'dimensions': [dimension], 'rowLimit': limit, 'type': 'web'})
+        'startDate': str(start), 'endDate': str(end), 'dimensions': dimensions, 'rowLimit': limit, 'type': 'web'})
     if status != 200:
         return {'http': status, **value}
-    return {'http': status, 'rows': [{'key': r['keys'][0], 'clicks': r.get('clicks', 0),
+    return {'http': status, 'rows': [{'key': r['keys'][0] if len(dimensions) == 1 else r['keys'],
+                                      'clicks': r.get('clicks', 0),
                                       'impressions': r.get('impressions', 0),
                                       'position': round(r.get('position', 0), 1)}
                                      for r in value.get('rows', [])]}
@@ -115,6 +118,7 @@ def report():
                                                           for s in sitemaps.get('sitemap', [])] if status_map == 200 else sitemaps},
              'window': [str(start), str(end)], 'queries': rows(bearer, 'query', start, end),
              'pages': rows(bearer, 'page', start, end),
+             'query_pages': rows(bearer, ('query', 'page'), start, end, 200),  # which page Google shows per query
              'dates': rows(bearer, 'date', end - datetime.timedelta(days=89), end, 100), 'inspection': inspect_all(bearer, listed),
              'inspection_extra': inspect_all(bearer, extra(listed))}
     full = [e for e in value['sites']['entries'] if isinstance(e, dict) and e.get('siteUrl') == SITE] \
