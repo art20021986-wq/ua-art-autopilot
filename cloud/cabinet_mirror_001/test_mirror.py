@@ -61,6 +61,12 @@ class FutureTests(Base):
             with self.assertRaises(future.FutureError):
                 future.clean(bad)
 
+    def test_hidden_blocks_known_only_and_in_order(self):
+        self.assertEqual(future.clean({'hidden': ['bids', 'future']}), {'hidden': ['future', 'bids']})
+        for bad in ({'hidden': ['me']}, {'hidden': 'bids'}, {'hidden': ['x']}):
+            with self.assertRaises(future.FutureError):
+                future.clean(bad)
+
     def test_save_get_and_clear_with_who(self):
         future.save(CLIENT, {'title': 'Kia K5'}, 'Олег Олегов')
         self.assertEqual(future.get(CLIENT), {'title': 'Kia K5'})
@@ -74,6 +80,10 @@ class MirrorTests(Base):
                                   self.boss)
         self.assertEqual(status, '200 OK')
         own = site._cabinet(store.get(CLIENT))  # what the client's own «Мій кабінет» gets
+        web.handle('alerts/future', {'phone': CLIENT, 'future': {'title': 'Kia K5', 'price_usd': '18900',
+                                                                 'hidden': ['bids']}}, self.boss)
+        self.assertEqual(site._cabinet(store.get(CLIENT))['future']['hidden'], ['bids'])
+        web.handle('alerts/future', {'phone': CLIENT, 'future': {'title': 'Kia K5', 'price_usd': '18900'}}, self.boss)
         self.assertEqual(own['future'], {'title': 'Kia K5', 'price_usd': 18900})
         self.assertEqual(web.handle('alerts/mirror', {'phone': CLIENT}, self.boss), ('200 OK', own))
         self.assertEqual(body, own)
@@ -112,6 +122,12 @@ class PageTests(unittest.TestCase):
                         ('s5', 'Пором Корея → Грузія'), ('s6', 'Грузія → Київ, розмитнення, сертифікація')):
             self.assertEqual(cabinet_mirror.TEXT[key][0], uk)
         self.assertEqual([d for _, d in cabinet_mirror.STEPS], [0, 0, 10, 7, 60, 15, 1])  # korea.html FAQ
+
+    def test_named_blocks(self):
+        self.assertEqual(cabinet_mirror.BLOCKS, ('me', 'future', 'path', 'cars', 'bids'))
+        self.assertEqual([cabinet_mirror.TEXT['b_' + k][0] for k in cabinet_mirror.BLOCKS],
+                         ['Мої дані', 'Ваш майбутній автомобіль', 'Шлях вашого авто', 'Мої авто', 'Мої ставки'])
+        self.assertEqual(cabinet_mirror.BLOCKS[1:], future.BLOCKS)  # «Мої дані» is always shown
 
     def test_script_parses(self):
         if not shutil.which('node'):

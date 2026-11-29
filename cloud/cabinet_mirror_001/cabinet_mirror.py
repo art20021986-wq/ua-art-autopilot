@@ -8,6 +8,9 @@
 тот же скрипт отрисовки — не копия и не окно в окне) в золотой рамке «Як бачить клієнт», с данными выбранного клиента;
 вокруг — панель управляющего: выбор клиента, «🔎 Автопошук» (раздел менеджера), «✏ Авто клієнта» (заполнить будущее
 авто). Телефон — одна колонка, панель сверху; компьютер (≥1100 px) — меню слева, клиент по центру, правка справа.
+Блоки (владелец 29.11: «сразу блоками… под каждого клиента… что ему можно, что нельзя»): 1 «Мої дані» (всегда),
+2 «Ваш майбутній автомобіль», 3 «Шлях вашого авто», 4 «Мої авто», 5 «Мої ставки»; управляющий видит в рамке подписи
+«Блок N · …» и включает/выключает блоки 2–5 каждому клиенту («🧩 Блоки клієнта»); клиент подписей не видит.
 Правки страницы: две вставки в скрипт кабинета клиента (событие с данными и показ чужих данных), место под карточку,
 свой стиль и скрипт (ua-cab-mirror-v1); каждое место — ровно один раз.
 """
@@ -58,7 +61,15 @@ TEXT = {
     'f_purchase_date': ['Дата купівлі', 'Дата покупки', 'შეძენის თარიღი'],
     'save': ['💾 Зберегти', '💾 Сохранить', '💾 შენახვა'], 'saved': ['✅ Збережено', '✅ Сохранено', '✅ შენახულია'],
     'error': ['Не вдалося. Перевірте поля.', 'Не удалось. Проверьте поля.', 'ვერ მოხერხდა.'],
+    # the named blocks (owner 29.11: «сразу блоками… блок названия… под каждого клиента… что ему можно, что нельзя»)
+    'block': ['Блок', 'Блок', 'ბლოკი'], 'blocks': ['🧩 Блоки клієнта', '🧩 Блоки клиента', '🧩 კლიენტის ბლოკები'],
+    'blocks_note': ['Галочка — клієнт бачить блок.', 'Галочка — клиент видит блок.', 'მონიშნული — კლიენტი ხედავს.'],
+    'b_me': ['Мої дані', 'Мои данные', 'ჩემი მონაცემები'], 'b_future': ['Ваш майбутній автомобіль', 'Ваш будущий автомобиль',
+    'თქვენი მომავალი ავტომობილი'], 'b_path': ['Шлях вашого авто', 'Путь вашего авто', 'თქვენი ავტომობილის გზა'],
+    'b_cars': ['Мої авто', 'Мои авто', 'ჩემი ავტომობილები'], 'b_bids': ['Мої ставки', 'Мои ставки', 'ჩემი ფსონები'],
+    'always': ['завжди', 'всегда', 'ყოველთვის'],
 }
+BLOCKS = ('me', 'future', 'path', 'cars', 'bids')  # «me» is always shown (the client's «Вийти» is there)
 # step key, days after the previous point (before the purchase: from the contract; after: from the purchase)
 STEPS = (('s1', 0), ('s2', 0), ('s3', 10), ('s4', 7), ('s5', 60), ('s6', 15), ('s7', 1))
 FIELDS = ('title', 'year', 'km', 'fuel', 'auction', 'lot', 'photo', 'price_usd', 'contract_date', 'purchase_date')
@@ -79,6 +90,11 @@ STYLE = ('<style id="ua-cab-mirror-v1">'
          'font-size:11px}.cf-done .cf-dot{background:#f2b544;border-color:#f2b544;color:#0B1524;font-weight:800}'
          '.cf-now .cf-dot{border-color:#f2b544;box-shadow:0 0 0 4px rgba(242,181,68,.18)}.cf-st b{display:block}'
          '.cf-st small{opacity:.7;display:block}.cf-d{color:#f2c867;font-size:13px;font-weight:700}'
+         '.mm-badge{display:none}.mm-frame .mm-badge{display:inline-block;margin:6px 0 4px;padding:2px 9px;border-radius:99px;'
+         'border:1px solid #c9a24a;color:#f2c867;font-size:11.5px;font-weight:800;letter-spacing:.06em}'
+         '.mm-blocks{border:1px solid #2a3b55;border-radius:12px;padding:8px 10px;margin:0}.mm-blocks legend{color:#f2c867;'
+         'font-weight:800;padding:0 4px}.mm-edit .mm-blocks label{display:flex;gap:8px;align-items:center;font-size:14px;'
+         'padding:3px 0}.mm-edit .mm-blocks input{width:18px;height:18px;padding:0;accent-color:#f2b544;flex:none}'
          # the managing user: the client's own block in a gold frame, the panels around it
          '.mm-bar{background:#0B1524;border:1px solid #c9a24a;border-radius:16px;padding:10px 12px;display:flex;gap:8px;'
          'align-items:center;flex-wrap:wrap;margin-bottom:14px}.mm-brand{font-weight:800;letter-spacing:.06em;color:#f2c867;'
@@ -102,7 +118,8 @@ STYLE = ('<style id="ua-cab-mirror-v1">'
 
 SCRIPT = (
     '<script id="ua-cab-mirror-v1-js">(function(){"use strict";var T=' + json.dumps(TEXT, ensure_ascii=False)
-    + ',STEPS=' + json.dumps(STEPS) + ',FIELDS=' + json.dumps(FIELDS) + ',clients=[],current="";'
+    + ',STEPS=' + json.dumps(STEPS) + ',FIELDS=' + json.dumps(FIELDS) + ',BLOCKS=' + json.dumps(BLOCKS)
+    + ',clients=[],current="";'
     'function $(i){return document.getElementById(i);}'
     'function L(){var l=document.documentElement.lang||"uk";return l==="ru"?1:l==="ka"?2:0;}'
     'function t(k){return T[k][L()];}'
@@ -126,23 +143,33 @@ SCRIPT = (
     'var ph=el("div","cf-ph",f.photo?null:"🚘");if(f.photo)ph.style.backgroundImage="url(\\""+encodeURI(f.photo)+"\\")";'
     'var chips=[f.auction?"🇰🇷 "+f.auction:"",f.km?n(f.km)+" "+t("km"):"",f.fuel||"",f.lot?t("lot")+" "+f.lot:""]'
     '.filter(Boolean).map(function(x){return el("span",null,x);});'
-    'box.appendChild(el("h2",null,t("future")));'
+    'box.appendChild(el("h2","cf-h",t("future")));'
     'box.appendChild(el("div","cf-car",null,[ph,el("div","cf-in",null,[el("b",null,(f.title||"")+(f.year?" · "+f.year:"")),'
     'chips.length?el("div","cf-chips",null,chips):null,f.price_usd?el("div","cf-price",null,[el("span",null,t("price")),'
     'el("b",null,n(f.price_usd)+" $")]):null])]));var list=steps(f),tl=el("div","cf-tl",null,[el("h3",null,t("path")),'
     'el("div","cf-sep",t("before"))]);list.forEach(function(x,i){if(i===3)tl.appendChild(el("div","cf-sep",t("after")));'
     'tl.appendChild(step(x,i));});box.appendChild(tl);}'
-    'var last=null,mode=false;document.addEventListener("ua-cab-data",function(e){last=e.detail;future(e.detail&&e.detail.future);'
+    'function parts(k){var q=function(s){return document.querySelector(s);},prev=function(e){return e&&e.previousElementSibling;};'
+    'if(k==="me")return[q("#cab-in .cab-me")];if(k==="future")return[q("#cab-future .cf-h"),q("#cab-future .cf-car")];'
+    'if(k==="path")return[q("#cab-future .cf-tl")];if(k==="cars")return[prev($("cab-cars")),$("cab-cars")];'
+    'return[prev($("cab-bids")),$("cab-bids")];}'
+    'function blocks(d){var hidden=(d&&d.future&&d.future.hidden)||[];document.querySelectorAll("#cab-in .mm-badge")'
+    '.forEach(function(b){b.remove();});BLOCKS.forEach(function(k,i){var els=parts(k).filter(Boolean),off=hidden.indexOf(k)>=0;'
+    'els.forEach(function(e){e.hidden=off;});if(mode&&!off&&els.length)els[0].parentNode.insertBefore(el("span","mm-badge",'
+    't("block")+" "+(i+1)+" · "+t("b_"+k)),els[0]);});}'
+    'var last=null,mode=false;document.addEventListener("ua-cab-data",function(e){last=e.detail;future(e.detail&&e.detail.future);blocks(e.detail);'
     'if(mode&&!current)$("cab-in").hidden=true;if(current)fillEdit(e.detail&&e.detail.future||{});});'
     # the managing user
     'function post(a,b){return fetch("/api/auction/alerts/"+a,{method:"POST",credentials:"same-origin",'
     'headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then('
     'function(d){if(!r.ok)throw d;return d;});});}'
-    'function fillEdit(f){FIELDS.forEach(function(k){var i=$("mm-"+k);if(i)i.value=f[k]==null?"":f[k];});}'
+    'function fillEdit(f){FIELDS.forEach(function(k){var i=$("mm-"+k);if(i)i.value=f[k]==null?"":f[k];});'
+    'BLOCKS.slice(1).forEach(function(k){var c=$("mm-b-"+k);if(c)c.checked=(f.hidden||[]).indexOf(k)<0;});}'
     'function show(phone){current=phone;var cab=$("cab-in");$("mm-hint").hidden=!!phone;cab.hidden=!phone;'
     '$("mm-edit").hidden=!phone||!$("mm-edit-b").classList.contains("on");if(!phone)return;'
     'post("mirror",{phone:phone}).then(function(d){if(window.uaCabShow)window.uaCabShow(d);}).catch(function(){});}'
-    'function save(e){e.preventDefault();var f={};FIELDS.forEach(function(k){f[k]=$("mm-"+k).value;});$("mm-st").textContent="…";'
+    'function save(e){e.preventDefault();var f={hidden:BLOCKS.slice(1).filter(function(k){return!$("mm-b-"+k).checked;})};'
+    'FIELDS.forEach(function(k){f[k]=$("mm-"+k).value;});$("mm-st").textContent="…";'
     'post("future",{phone:current,future:f}).then(function(d){$("mm-st").textContent=t("saved");if(window.uaCabShow)'
     'window.uaCabShow(d);}).catch(function(){$("mm-st").textContent=t("error");});}'
     'function boss(admin){var main=document.querySelector("main.cab"),cab=$("cab-in"),mr=$("mr");if(!main||!cab)return;'
@@ -154,7 +181,10 @@ SCRIPT = (
     'main.insertBefore(bar,main.firstChild.nextSibling);'
     'var form=el("form","mm-edit");form.id="mm-edit";form.hidden=true;FIELDS.forEach(function(k){var i=el("input");i.id="mm-"+k;'
     'i.type=/date/.test(k)?"date":/year|km|price/.test(k)?"number":k==="photo"?"url":"text";'
-    'form.appendChild(el("label",null,t("f_"+k),[i]));});var b=el("button",null,t("save"));b.type="submit";form.appendChild(b);'
+    'form.appendChild(el("label",null,t("f_"+k),[i]));});var fs=el("fieldset","mm-blocks",null,[el("legend",null,t("blocks"))]);'
+    'BLOCKS.forEach(function(k,i){var c=el("input");c.type="checkbox";c.id="mm-b-"+k;c.checked=true;if(!i)c.disabled=true;'
+    'fs.appendChild(el("label",null,null,[c,el("span",null,t("block")+" "+(i+1)+" · "+t("b_"+k)+(i?"":" ("+t("always")+")"))]));});'
+    'fs.appendChild(el("small",null,t("blocks_note")));form.insertBefore(fs,form.firstChild);var b=el("button",null,t("save"));b.type="submit";form.appendChild(b);'
     'form.appendChild(el("p","mm-st"));form.lastChild.id="mm-st";form.addEventListener("submit",save);'
     'main.insertBefore(form,bar.nextSibling);var hint=el("p","mm-hint",t("hint"));hint.id="mm-hint";'
     'main.insertBefore(hint,cab);if(mr){main.insertBefore(mr,cab.nextSibling);}'
@@ -164,7 +194,7 @@ SCRIPT = (
     'form.hidden=!on||!current;});sel.addEventListener("change",function(){show(sel.value);});show("");}'
     'function init(){fetch("/api/auction/alerts",{credentials:"same-origin",cache:"no-store"}).then(function(r){'
     'return r.ok?r.json():null;}).then(function(d){if(d&&d.admin)boss(d.admin);}).catch(function(){});'
-    'if(window.MutationObserver)new MutationObserver(function(){if(last)future(last.future);})'
+    'if(window.MutationObserver)new MutationObserver(function(){if(last){future(last.future);blocks(last);}})'
     '.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}'
     'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();'
     '})();</script>')
