@@ -123,6 +123,21 @@ class SearchTests(Base):
         self.assertIsNone(search.of_client('+380000000099'))
 
 
+class LimitTests(Base):
+    def test_each_client_its_own_number_of_searches(self):
+        for bad in ('0', '11', 'x'):
+            with self.assertRaises(future.FutureError):
+                future.clean({'search_limit': bad})
+        self.assertEqual(future.search_limit(CLIENT), 10)  # not set: as before
+        contact, _ = alerts.add_client(BOSS, 'Іван', CLIENT, None, {'maker': 'Kia', 'auctions': ['korea']})
+        web.handle('alerts/future', {'phone': CLIENT, 'future': {'search_limit': '2'}}, self.boss)
+        rule = {'maker': 'Kia', 'auctions': ['korea'], 'contact_id': contact}
+        with patch.object(web, 'sources', types.SimpleNamespace(lots=lambda: [])):
+            self.assertEqual(web.handle('alerts/add', rule, self.boss)[0], '200 OK')
+            self.assertEqual(web.handle('alerts/add', rule, self.boss), ('400 Bad Request', {'error': 'limit'}))
+        self.assertEqual(len(alerts.requests(contact_id=contact)), 2)
+
+
 class PageTests(unittest.TestCase):
     PAGE = ('<html><head></head><body><main class="cab"><h1>x</h1><div id="cab-in">' + cabinet_mirror.CARS_H2
             + '</div></main><script>var data;function render(){' + cabinet_mirror.RENDER_END + cabinet_mirror.LOAD

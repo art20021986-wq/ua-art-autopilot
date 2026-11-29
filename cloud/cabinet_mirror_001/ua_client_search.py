@@ -11,7 +11,7 @@ SHOWN = 12  # последних авто
 
 
 def of_client(phone):
-    """{'requests': [...], 'lots': [...]} или None, если у клиента нет запросов на поиск."""
+    """{'limit': сколько можно, 'requests': [...], 'lots': [...]} или None, если у клиента нет запросов на поиск."""
     import ua_lot_alerts as alerts
     import ua_lot_sources as sources
     mine = [c['id'] for c in alerts.contacts() if c['phone'] == phone]
@@ -33,7 +33,8 @@ def of_client(phone):
                                                        'url', 'country')})
         if len(lots) >= SHOWN:
             break
-    return {'requests': [{'uk': alerts.describe(r['criteria'], 0), 'ru': alerts.describe(r['criteria'], 1),
+    import ua_client_future as future
+    return {'limit': future.search_limit(phone), 'requests': [{'uk': alerts.describe(r['criteria'], 0), 'ru': alerts.describe(r['criteria'], 1),
                           'where_uk': alerts.auctions_text(r['criteria'], 0), 'where_ru': alerts.auctions_text(r['criteria'], 1),
                           'sent': counts.get(r['id'], 0)} for r in requests],
             'lots': lots}

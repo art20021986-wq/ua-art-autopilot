@@ -16,8 +16,9 @@ import sqlite3
 
 DB = Path('/home/Carix/auction_clients/future.db')
 FIELDS = {'title': 80, 'year': 4, 'km': 9, 'fuel': 20, 'auction': 40, 'lot': 30, 'photo': 300, 'price_usd': 9,
-          'contract_date': 10, 'purchase_date': 10, 'note': 300}
-NUMBERS = ('year', 'km', 'price_usd')
+          'contract_date': 10, 'purchase_date': 10, 'note': 300, 'search_limit': 2}
+NUMBERS = ('year', 'km', 'price_usd', 'search_limit')
+LIMIT = 10  # most searches for one client (ua_lot_alerts.MAX_REQUESTS); owner 29.11: «каждому… одну машину… либо 5»
 DATES = ('contract_date', 'purchase_date')
 # the client cabinet blocks (owner 29.11: «сразу блоками… под каждого клиента… что ему можно, что нельзя»)
 BLOCKS = ('search', 'future', 'path', 'cars', 'bids')  # «Мої дані» (name, login, «Вийти») is always shown
@@ -56,6 +57,8 @@ def clean(data):
         elif key == 'photo' and not raw.startswith('https://'):
             raise FutureError(key)
         value[key] = int(raw) if key in NUMBERS else raw
+        if key == 'search_limit' and not 1 <= value[key] <= LIMIT:
+            raise FutureError(key)
     hidden = (data or {}).get('hidden') or []
     if not isinstance(hidden, list) or any(x not in BLOCKS for x in hidden):
         raise FutureError('hidden')
@@ -68,6 +71,11 @@ def get(phone, db=None):
     with closing(_connect(db)) as connection:
         row = connection.execute('SELECT data FROM future WHERE phone = ?', (phone,)).fetchone()
     return json.loads(row['data']) if row else None
+
+
+def search_limit(phone, db=None):
+    """Сколько поисков авто можно этому клиенту (не задано — LIMIT)."""
+    return (get(phone, db) or {}).get('search_limit') or LIMIT
 
 
 def save(phone, data, by, db=None):
