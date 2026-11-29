@@ -262,7 +262,7 @@ def smoke(directory):
             or value.get('home_buttons') != ['ac:new', 'ac:list', 'ac:days', 'ac:mgrs', 'ac:alerts', 'sm:list', 'menu']
             or value.get('screen_ok') is not True or value.get('managers_listed') != 1
             or value.get('manager_card') is not True or value.get('handlers') != ['^ac:', '^sm:']
-            or value.get('join_handlers') != 2 or value.get('join_hash') != [16, 32]
+            or value.get('join_handlers') != 3 or value.get('join_hash') != [16, 32]
             or value.get('ai_key_handlers') != 1 or value.get('ai_flag') is not True
             or value.get('ai_request') != 'claude-opus-5-5' or value.get('nick_parse') != 'X'
             or value.get('lot_jobs') != ['ua-lot-alerts-004'] or value.get('lot_handlers') != 4

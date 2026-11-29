@@ -444,7 +444,7 @@ class BotTests(Base):
 
     def test_site_route_for_the_review_link(self):
         import ua_auction_web as site
-        app = site.AuctionApp(lambda environ, start: [b''])
+        app = site.AuctionApp(lambda environ, start: [b''], key_path=self.root / 'session.key')
         with patch.object(web, 'review_redirect', lambda token: ('302 Found', {}, [('Location', token)])):
             self.assertEqual(app.handle('r/AbCdEfGhIjKlMnOp', {'REQUEST_METHOD': 'GET'}),
                              ('302 Found', {}, [('Location', 'AbCdEfGhIjKlMnOp')]))
@@ -553,6 +553,7 @@ class JoinTests(unittest.TestCase):
         salt = b'0123456789abcdef'
         for target, name, value in ((clients, 'DB', root / 'clients.db'), (managers, 'DB', root / 'managers.db'),
                                     (join, 'INVITES', root / 'invites.json'), (join, 'SALT', salt),
+                                    (join, 'TELEGRAM', root / 'telegram.json'),
                                     (join, 'PASSWORD_HASH', hashlib.scrypt(b'Shared2026xy', salt=salt, n=2 ** 14, r=8,
                                                                            p=1, dklen=32))):
             patcher = patch.object(target, name, value)
@@ -595,14 +596,35 @@ class JoinTests(unittest.TestCase):
 
         async def reply(textual, **kwargs):
             replies.append(textual)
-        message = types.SimpleNamespace(contact=types.SimpleNamespace(user_id=99, phone_number='+380990000011',
-                                                                      first_name='X', last_name=''),
+        telegram.InlineKeyboardButton = lambda label, callback_data=None, url=None: (label, callback_data or url)
+        telegram.InlineKeyboardMarkup = lambda rows: rows
+        message = types.SimpleNamespace(contact=types.SimpleNamespace(user_id=99, phone_number='+380990000033',
+                                                                      first_name='Александр', last_name=''),
                                         reply_text=reply, text='')
         update = types.SimpleNamespace(effective_user=types.SimpleNamespace(id=7), effective_message=message)
-        with self.assertRaises(Stop):
+        with self.assertRaises(Stop):  # the owner sends another person's contact
             run(self.join.contact(update, context))
-        self.assertIn('собственный номер', replies[-1])
-        message.contact.user_id = 7
+        self.assertIn('Создать вход менеджера на сайте для Александр (+380990000033)?', replies[-1])
+        message.text = 'alex@example.com'
+        self.assertIsNone(run(self.join.text(update, context)))  # not confirmed yet: the text goes on
+        answers = []
+
+        async def answer(*args, **kwargs):
+            answers.append(args)
+        query = types.SimpleNamespace(data='smj:ok', answer=answer, message=message)
+        press = types.SimpleNamespace(effective_user=types.SimpleNamespace(id=7), callback_query=query)
+        with self.assertRaises(Stop):
+            run(self.join.button(press, context))
+        self.assertIn('почту Александр', replies[-1])
+        with self.assertRaises(Stop):
+            run(self.join.text(update, context))
+        self.assertIn('Вход для Александр готов', replies[-1])
+        self.assertIsNotNone(self.managers.verify('+380990000033', 'Shared2026xy'))
+        self.assertEqual(json.loads((self.join.TELEGRAM).read_text()), {'+380990000033': 99})
+        stranger_press = types.SimpleNamespace(effective_user=types.SimpleNamespace(id=5), callback_query=query)
+        with self.assertRaises(Stop):
+            run(self.join.button(stranger_press, context))
+        message.contact = types.SimpleNamespace(user_id=7, phone_number='+380990000011', first_name='X', last_name='')
         with self.assertRaises(Stop):
             run(self.join.contact(update, context))
         message.text = 'nomail'
