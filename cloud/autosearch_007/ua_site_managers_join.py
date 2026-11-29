@@ -4,18 +4,16 @@
 Одна ответственность — завести логин менеджера сайта людям с полными правами CRM (ua_full_access: «Владелец» и
 «Управляющий администратор») без ручного ввода: CRM-бот один раз пишет каждому в личку с кнопкой «📱 Отправить мой
 номер» (KeyboardButton request_contact — номер приходит прямо от Telegram и только свой), затем спрашивает почту (её
-требует логин, как у клиента) и создаёт менеджера (ua_site_managers) с общим паролем, который владелец получил в чате
-Claude. Пароль в коде не хранится — только соль и scrypt-хэш (как у всех логинов сайта); телефоны — только на сервере.
-Новый менеджер (владелец 29.11: «Александру тоже вход, как Олегу»): человек с полными правами присылает боту контакт
-(📎 → «Контакт») → «✅ Создать» → почта → логин менеджера с тем же общим паролем. Telegram id каждого менеджера
-(из контакта) — в manager_telegram.json: позже рабочий аккаунт добавит их в группы клиентов.
-Менеджер без CRM (AUTOSEARCH-005, владелец 29.11: «Александр… просто должен заходить и делать свои дела… в бот CRM его
-вносить не нужно»): входит на сайт своим номером и общим паролем; вход заводится сам при первом верном вводе. В коде нет
-номера — только HMAC-SHA256(ключ = общий пароль, номер): без пароля номер из него не получить (репозиторий открытый).
+требует логин, как у клиента) и создаёт менеджера (ua_site_managers) с ЛИЧНЫМ паролем, который бот показывает один раз
+(владелец 29.11: «пусть будет у каждого пароль разный»; общего пароля больше нет). Пароли не хранятся нигде открыто —
+только соль и scrypt-хэш (как у всех логинов сайта); телефоны — только на сервере.
+Новый менеджер: человек с полными правами присылает боту контакт (📎 → «Контакт») → «✅ Создать» → почта → логин с
+личным паролем, который бот показывает создавшему (переслать человеку). Telegram id каждого менеджера (из контакта) —
+в manager_telegram.json: рабочий аккаунт добавляет их в группы клиентов.
+personal(): личный пароль сразу (новый вход или замена пароля) — для установки AUTOSEARCH-007 (владелец и Александр).
 Отметка «приглашение отправлено» — /home/Carix/auction_clients/manager_invites.json, чтобы перезапуски бота не повторяли.
 """
-import hashlib
-import hmac
+import html
 import json
 import logging
 import os
@@ -30,28 +28,22 @@ INVITES = Path('/home/Carix/auction_clients/manager_invites.json')
 TELEGRAM = Path('/home/Carix/auction_clients/manager_telegram.json')  # телефон менеджера -> Telegram id
 SITE = 'https://www.uaart.com.ua/video/kabinet.html'
 CITY = 'Киев'
-# общий пароль владельца и управляющего (сгенерирован 29.11, передан владельцу в чате): соль и scrypt-хэш
-SALT = bytes.fromhex('2394c6519a157e4d4c390d16a91eb6e3')
-PASSWORD_HASH = bytes.fromhex('88fff655a1fe01b7786d3600298e1a067910dea0783fefe589595ce89d58b90d')
-# менеджеры сайта без CRM: HMAC-SHA256(общий пароль, номер +380…) -> имя (владелец 29.11)
-PREAPPROVED = {'8fc6acecef1addace342f850319f51ffe36ee543817fe3824570188291a6cfad': 'Александр',
-               # AUTOSEARCH-007 (владелец 29.11: «Давай, как ты сделал»): вход владельца без CRM-бота
-               '3262b1735270f46424830e662e336bb368440f432caddd6d5a718738b280e4be': 'Артём'}
-NO_SURNAME, NO_EMAIL = 'UA ART', '—@—'  # фамилию и почту такой менеджер не указывал
+NO_EMAIL = '—@—'  # почту менеджер, заведённый при установке, не указывал
 TEXT = {
     'invite': ('🔑 <b>Вход в «🔎 Автопошук для клієнтів» на сайте</b>\nКлиенты, запросы и группы Telegram ведутся на сайте. '
                'Нажмите кнопку ниже — бот получит ваш номер (это ваш логин) и спросит почту.'),
     'button': '📱 Отправить мой номер',
     'email': 'Номер получен. Напишите вашу почту (например, name@gmail.com):',
     'bad_email': 'Почта должна содержать «@». Напишите ещё раз:',
-    'done': ('✅ Вход готов.\nЛогин: {phone}\nПароль — тот, что прислал Claude в чате.\n'
+    'done': ('✅ Вход готов.\nЛогин: {phone}\nПароль: <code>{password}</code>\nПароль показан один раз — сохраните его.\n'
              'Вход: {site} → «Вхід для клієнтів» → «Мій кабінет» → «🔎 Автопошук для клієнтів».'),
     'exists': '✅ У вас уже есть вход на сайт. Логин: {phone}',
     'taken': 'Этот номер уже занят на сайте клиентом. Напишите Claude — разберётся.',
     'other': 'Создать вход менеджера на сайте для {name} ({phone})?',
     'other_email': 'Напишите почту {name} (например, name@gmail.com):',
-    'other_done': ('✅ Вход для {name} готов.\nЛогин: {phone}\nПароль — общий, тот, что прислал Claude. Перешлите ему '
-                   'пароль и ссылку: {site} → «Вхід для клієнтів» → «Мій кабінет» → «🔎 Автопошук для клієнтів».'),
+    'other_done': ('✅ Вход для {name} готов.\nЛогин: {phone}\nПароль: <code>{password}</code>\nПароль показан один раз. '
+                   'Перешлите ему логин, пароль и ссылку: {site} → «Вхід для клієнтів» → «Мій кабінет» → '
+                   '«🔎 Автопошук для клієнтів».'),
     'no_telegram': 'У этого контакта нет Telegram — вход всё равно можно создать.',
     'cancelled': 'Отменено.',
 }
@@ -117,30 +109,19 @@ async def invite(context):
             log.warning('вход менеджера: приглашение не отправлено: %s', error)
 
 
-def preapproved(phone, password):
-    """Первый вход менеджера без CRM: верный общий пароль и номер из PREAPPROVED -> запись менеджера (создаётся один раз),
-    иначе None. Записи с общим паролем — как у владельца и управляющего."""
-    try:
-        number = managers.phone(phone)
-    except managers.ManagerError:
-        return None
-    secret = str(password).encode('utf-8')
-    if not hmac.compare_digest(hashlib.scrypt(secret, salt=SALT, n=2 ** 14, r=8, p=1, dklen=32), PASSWORD_HASH):
-        return None
-    name = PREAPPROVED.get(hmac.new(secret, number.encode('utf-8'), hashlib.sha256).hexdigest())
-    if name is None or managers.get(number) is not None:
-        return None
-    try:
-        managers.create(NO_SURNAME, name, number, NO_EMAIL, CITY, 0)
-    except managers.ManagerError:
-        return None  # номер занят клиентом
-    managers.set_password_hash(number, SALT, PASSWORD_HASH)
-    log.info('вход менеджера без CRM заведён')
-    return managers.verify(number, password)
+def personal(phone, name, surname, telegram_id=None):
+    """Личный пароль менеджеру сайта сейчас: нет входа — создать, есть — заменить пароль -> пароль (показать один раз)."""
+    number = managers.phone(phone)
+    if managers.get(number) is None:
+        _, password = managers.create(surname or name, name or surname, number, NO_EMAIL, CITY, 0)
+    else:
+        password = managers.reset_password(number)
+    remember_telegram(number, telegram_id)
+    return password
 
 
 def create(user_id, phone, first_name, last_name, email, telegram_id=None, done=None):
-    """Менеджер сайта с общим паролем -> текст ответа. `user_id` — кто создал (CRM), `telegram_id` — сам менеджер."""
+    """Менеджер сайта с личным паролем -> текст ответа. `user_id` — кто создал (CRM), `telegram_id` — сам менеджер."""
     try:
         number = managers.phone(phone)
     except managers.ManagerError:
@@ -148,12 +129,12 @@ def create(user_id, phone, first_name, last_name, email, telegram_id=None, done=
     if managers.get(number) is not None:
         return TEXT['exists'].format(phone=number)
     try:
-        managers.create(last_name or first_name, first_name or last_name, number, email, CITY, user_id)
+        _, password = managers.create(last_name or first_name, first_name or last_name, number, email, CITY, user_id)
     except managers.ManagerError as error:
         return TEXT['taken'] if str(error) == 'phone_exists' else 'Ошибка: %s' % error
-    managers.set_password_hash(number, SALT, PASSWORD_HASH)
     remember_telegram(number, telegram_id)
-    return (done or TEXT['done']).format(phone=number, site=SITE, name=first_name or last_name)
+    return (done or TEXT['done']).format(phone=number, site=SITE, name=html.escape(first_name or last_name),
+                                         password=password)
 
 
 async def contact(update, context):
@@ -193,7 +174,7 @@ async def text(update, context):
     context.user_data.pop(WAIT, None)
     answer = await asyncio.to_thread(create, update.effective_user.id, draft['phone'], draft['first'], draft['last'],
                                      email, draft.get('telegram'), TEXT['other_done'] if draft.get('other') else None)
-    await update.effective_message.reply_text(answer)
+    await update.effective_message.reply_text(answer, parse_mode='HTML')
     raise ApplicationHandlerStop
 
 

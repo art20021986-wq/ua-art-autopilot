@@ -334,12 +334,14 @@ class CandidateTests(unittest.TestCase):
     def test_build_from_installed_versions(self):
         import candidate_builder as builder
         here = Path(controller.HERE)
-        source = {name: (here.parent/'autosearch_005'/name).read_bytes() for name in builder.SOURCE_SHA256}
+        where = {'ua_site_managers_join.py': 'autosearch_005', 'ua_auction_web.py': 'autosearch_006'}
+        source = {name: (here.parent/where[name]/name).read_bytes() for name in builder.SOURCE_SHA256}
         dependencies = {'ua_site_managers.py': (here.parent/'autosearch_004/ua_site_managers.py').read_bytes(),
                         'ua_auction_clients.py': (here.parent/'auction_no_deposit_001/ua_auction_clients.py').read_bytes()}
         candidate = builder.build(source, dependencies)
-        self.assertEqual(sorted(candidate), ['ua_site_managers_join.py'])
-        self.assertIn("'Артём'".encode(), candidate['ua_site_managers_join.py'])
+        self.assertEqual(sorted(candidate), ['ua_auction_web.py', 'ua_site_managers_join.py'])
+        self.assertIn(b'def personal(', candidate['ua_site_managers_join.py'])
+        self.assertNotIn(b'preapproved', candidate['ua_auction_web.py'])
         for value in candidate.values():
             compile(value, 'x', 'exec')
         source['ua_site_managers_join.py'] += b' '
@@ -348,9 +350,8 @@ class CandidateTests(unittest.TestCase):
 
 
 class SmokeVerdictTests(unittest.TestCase):
-    GOOD = {'real_entries': 2, 'real_keys_hex': True, 'real_names': ['Александр', 'Артём'], 'wrong_password': True,
-            'first_login': True, 'second_login': True, 'other_phone': True, 'record': True, 'managers': 1,
-            'join_handlers': 3}
+    GOOD = {'bot_login': True, 'old_stops': True, 'new_works': True, 'created': True, 'different': True,
+            'no_shared': True, 'real_managers': True, 'alexander': 1, 'join_handlers': 3}
 
     def run_smoke(self, value):
         result = SimpleNamespace(returncode=0, stdout=json.dumps(value) + '\n', stderr='STAGE start 0.1s\n')
@@ -359,8 +360,31 @@ class SmokeVerdictTests(unittest.TestCase):
 
     def test_good_result_passes_and_a_failure_is_named_first(self):
         self.assertEqual(self.run_smoke(dict(self.GOOD))['stages'], ['STAGE start 0.1s'])
-        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:first_login,record:'):
-            self.run_smoke(dict(self.GOOD, first_login=False, record=False))
+        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:new_works,old_stops:'):
+            self.run_smoke(dict(self.GOOD, old_stops=False, new_works=False))
+
+
+class IssueTests(unittest.TestCase):
+    def test_passwords_are_issued_once_per_install(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder)/'backups'/('a'*64)).mkdir(parents=True)
+            out = SimpleNamespace(returncode=0, stdout='{"owner": true, "alexander": true, "owner_chats": 1, "sent": 1}\n',
+                                  stderr='')
+            with patch.object(remote, 'HERE', Path(folder)), \
+                 patch.object(remote.subprocess, 'run', return_value=out) as run:
+                first = remote.issue('a'*64)
+                again = remote.issue('a'*64)
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(first, again)
+            self.assertEqual((first['issued'], first['sent']), (True, 1))
+            self.assertEqual(run.call_args.args[0][-1], remote.OWNER_PHONE)
+
+    def test_a_failure_is_recorded_not_retried(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder)/'backups'/('b'*64)).mkdir(parents=True)
+            out = SimpleNamespace(returncode=1, stdout='', stderr='SystemExit: NO_OWNER_CHAT\n')
+            with patch.object(remote, 'HERE', Path(folder)), patch.object(remote.subprocess, 'run', return_value=out):
+                self.assertEqual(remote.issue('b'*64), {'issued': False, 'error': 'SystemExit: NO_OWNER_CHAT'})
 
 
 class AccountUsageTests(unittest.TestCase):
