@@ -91,8 +91,8 @@ def launch(task, now=None, production=False):
                  json.dumps(value, indent=2, sort_keys=True) + '\n'), value
 
 
-def install(suffix=''):
-    task = INSTALL_TASK + suffix  # -R2: a repeat after an install that never started
+def install():
+    task = INSTALL_TASK
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     plan = json.load(open(P + 'deployment_plan.json'))
     preview_value = json.load(open(P + 'deployment_preview.json'))
@@ -163,4 +163,4 @@ if __name__ == '__main__':
     elif action == 'launch':
         print(launch(sys.argv[2])[0])
     else:
-        print(install(sys.argv[2] if len(sys.argv) > 2 else ''))
+        print(install())
