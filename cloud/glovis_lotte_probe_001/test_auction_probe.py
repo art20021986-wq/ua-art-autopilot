@@ -161,6 +161,21 @@ class RemoteTests(unittest.TestCase):
         self.sites.write_text(json.dumps({remote.key('owner-id'): {'lotte': 'stopped'}}))
         self.assertEqual(self.run_report()['lotte'][0]['lotte']['status'], 'PASS')
 
+    def test_working_login_reads_the_list_in_detail(self):
+        self.run_report()
+        FakeBrowser.log = []
+        FakeBrowser.answers[remote.LOTTE_LIST] = (200, remote.LOTTE + remote.LOTTE_LIST, LIST.replace(
+            '<html>', '<html><form id="listForm"><input type="hidden" name="pageIndex" value="1">'
+                      '<select name="searchAuctDt"><option value="20261130" selected>11.30</option></select></form>'
+                      '<p>총 출품대수 711대</p><img src="/img/car/1001.jpg"><a onclick="fnDetail(1001)">x</a>'))
+        value = self.run_report()
+        lotte = value['lotte'][0]['lotte']
+        self.assertEqual(lotte['list_form'], [('pageIndex', '1'), ('searchAuctDt', '[N]')])
+        self.assertEqual(self.lotte_posts()[-1][2], {'pageIndex': '1', 'searchAuctDt': '20261130'})
+        self.assertIn('/img/car/1001.jpg', lotte['list_post']['detail']['images'])
+        self.assertIn('fnDetail(1001)', lotte['list_post']['detail']['onclicks'])
+        self.assertNotIn('Secret#1', json.dumps(value, ensure_ascii=False))
+
     def test_no_accounts_yet(self):
         self.logins.unlink()
         value = self.run_report()
