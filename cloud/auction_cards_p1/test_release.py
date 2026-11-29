@@ -11,7 +11,7 @@ import names  # noqa: E402
 import release_constants  # noqa: E402
 
 FIXTURES = {cb.KOREA: 'korea_live.html', cb.JAPAN: 'japan_live.html', cb.COLLECT: 'collect_live.txt',
-            cb.PUBLIC: 'public_live.txt', cb.VIEWS: 'views_live.txt', cb.STYLE: 'lot_card_live.css'}
+            cb.PUBLIC: 'public_live.txt', cb.VIEWS: 'views_live.txt', cb.STYLE: 'lot_card_live.css', cb.USA: 'usa_live.html'}
 
 
 def live():
@@ -74,7 +74,7 @@ class CandidateTests(unittest.TestCase):
 
     def test_health_checks_are_existing_pages(self):
         for url in release_constants.HEALTH_CHECKS:
-            self.assertIn(url.rsplit('/', 1)[1], ('index.html', 'korea.html', 'japan.html'))
+            self.assertIn(url.rsplit('/', 1)[1], ('index.html', 'korea.html', 'japan.html', 'usa.html'))
 
 
 class FrontTests(unittest.TestCase):

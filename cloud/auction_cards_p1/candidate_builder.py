@@ -5,7 +5,8 @@ AUCTION-NAMES-001: makes in their usual spelling (BMW, Mercedes-Benz…) and the
 Japan — korea_auction/names.py (new, one module) used by the Korea list (public.py), the titles (collect.display_name,
 also the Japan titles) and the Japan list (views.py); the card's gearbox row shows 'gear_tr' in the site language.
 LOT-CARD-LANDSCAPE-001: video/order/lot-card.css (the lot card on any phone or tablet, the photo never cropped) and
-video/order/photo-strip.js (new: every gallery as a vertical strip with the thumbnail rail in step), one line each page.
+video/order/photo-strip.js (new: every gallery as a vertical strip with the thumbnail rail in step), one line each page;
+video/usa.html gets both lines (the same cards on Korea, Japan and USA).
 
 Every change is an exact edit of the live file (each anchor once; the file without the edits is the file as it was);
 no other module, page or CRM change. The catalogue cards (UA-xxxx) get photo-strip.js in a separate package.
@@ -13,7 +14,7 @@ no other module, page or CRM change. The catalogue cards (UA-xxxx) get photo-str
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KOREA, JAPAN = 'video/korea.html', 'video/japan.html'
+KOREA, JAPAN, USA = 'video/korea.html', 'video/japan.html', 'video/usa.html'
 COLLECT, PUBLIC, VIEWS = 'korea_auction/collect.py', 'korea_auction/public.py', 'japan_auction/views.py'
 STYLE, STRIP, NAMES = 'video/order/lot-card.css', 'video/order/photo-strip.js', 'korea_auction/names.py'
 NEW = {NAMES: 'names.py', STRIP: 'photo-strip.js'}
@@ -24,6 +25,7 @@ GEAR = ('row("gear",l.transmission)',
         '+esc(l.gear_tr[2])+\'">\'+esc(l.gear_tr[0])+"</span>"):row("gear",l.transmission))')
 STYLE_LINK = ('lot-card.css?v=card-fullscreen-1', 'lot-card.css?v=card-fullscreen-2')
 STRIP_LINE = ('</body>', '<script src="/video/order/photo-strip.js?v=photo-strip-1" defer></script></body>')
+STYLE_HEAD = ('</head>', '<link rel="stylesheet" href="/video/order/lot-card.css?v=card-fullscreen-2"></head>')
 HOUSE_ROW = ('+row("score",l.score)+row("house",l.house)+', '+row("score",l.score)+')
 PLAN_TILE = (
     'return p.map(function(h){return \'<span class="kl-plan">\'+tri(function(i){var k=h.start?kyiv(h.start):"";'
@@ -34,6 +36,7 @@ PLAN_TILE = (
 EDITS = {
     KOREA: (GEAR, STYLE_LINK, STRIP_LINE),
     JAPAN: (GEAR, STYLE_LINK, STRIP_LINE, HOUSE_ROW, PLAN_TILE),
+    USA: (STYLE_HEAD, STRIP_LINE),  # the USA page (session 45) had neither line; its data and gearbox stay as they are
     COLLECT: (
         ('from . import catalog, lots, nbu, schedule, selection, week_tile\n',
          'from . import catalog, lots, names, nbu, schedule, selection, week_tile\n'),

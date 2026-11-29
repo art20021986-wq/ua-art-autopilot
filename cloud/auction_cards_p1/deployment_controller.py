@@ -12,7 +12,7 @@ ROOT = HERE.parents[1]
 from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
 # Public evidence: both auction pages carry the new lines; the stylesheet and the strip are served; Japan has no
 # auction-house row; the home page carries none of it.
-from candidate_builder import GEAR, HOUSE_ROW, STRIP_LINE, STYLE_LINK
+from candidate_builder import GEAR, HOUSE_ROW, STRIP_LINE, STYLE_HEAD, STYLE_LINK
 
 
 def page(body):
@@ -22,6 +22,7 @@ def page(body):
 
 EXPECTED = {'/video/korea.html': page,
             '/video/japan.html': lambda body: page(body) and HOUSE_ROW[0] not in body,
+            '/video/usa.html': lambda body: body.count(STYLE_HEAD[1]) == 1 and body.count(STRIP_LINE[1]) == 1,
             '/video/index.html': lambda body: STRIP_LINE[1] not in body,
             '/video/order/lot-card.css': lambda body: 'LOT-CARD-LANDSCAPE-001' in body,
             '/video/order/photo-strip.js': lambda body: 'PHOTO-STRIP' in body and 'IntersectionObserver' in body}
