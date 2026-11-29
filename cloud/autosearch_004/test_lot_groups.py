@@ -1,0 +1,344 @@
+"""AUTOSEARCH-004: one cabinet for all site managers, a client and the first request in one step, auctions of Korea,
+Japan and the USA, the client's Telegram group linked by a one-time startgroup code, branded once, the greeting pinned
+first and each car once.
+
+Telegram is a stand-in; every record goes to temporary databases and lot folders.
+"""
+import asyncio
+import datetime
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / 'auction_no_deposit_001')]
+
+
+class Stop(Exception):
+    """telegram.ext.ApplicationHandlerStop"""
+
+
+class TelegramError(Exception):
+    pass
+
+
+class BadRequest(TelegramError):
+    pass
+
+
+class Forbidden(TelegramError):
+    pass
+
+
+class ChatMigrated(TelegramError):
+    def __init__(self, new_chat_id):
+        super().__init__('migrated')
+        self.new_chat_id = new_chat_id
+
+
+telegram = types.ModuleType('telegram')
+telegram.InlineKeyboardButton = lambda text, callback_data=None, url=None: (text, url or callback_data)
+telegram.InlineKeyboardMarkup = lambda rows: rows
+telegram_ext = types.ModuleType('telegram.ext')
+telegram_ext.ApplicationHandlerStop = Stop
+telegram_error = types.ModuleType('telegram.error')
+for error in (TelegramError, BadRequest, Forbidden, ChatMigrated):
+    setattr(telegram_error, error.__name__, error)
+sys.modules.update({'telegram': telegram, 'telegram.ext': telegram_ext, 'telegram.error': telegram_error})
+
+import cabinet_manager  # noqa: E402
+import ua_lot_alerts as alerts  # noqa: E402
+import ua_lot_alerts_bot as bot  # noqa: E402
+import ua_lot_alerts_telegram as tg  # noqa: E402
+import ua_lot_alerts_web as web  # noqa: E402
+import ua_lot_sources as sources  # noqa: E402
+
+OWNER, OLEG = '+380990000011', '+380990000022'
+RULE = {'maker': 'Kia', 'title': 'Kia K5', 'year_from': '2020', 'km_max': '100000', 'usd_max': '15000',
+        'auctions': ['korea', 'usa']}
+
+
+def korea(i, **extra):
+    value = {'id': 'k%d' % i, 'title': 'Kia K5', 'maker': 'Kia', 'year': 2021, 'mileage_km': 54000, 'fuel': 'gasoline',
+             'color': 'white', 'transmission': 'AT', 'house': 'AutoPlus', 'auction_start': '2026/12/03 12:00',
+             'start_usd': 14200, 'photos': ['/video/korea/lots/k%d.jpg' % i]}
+    value.update(extra)
+    return value
+
+
+def usa(i, **extra):
+    value = {'id': '4100%d' % i, 'title': 'Kia K5', 'maker': 'Kia', 'year': 2022, 'mileage_km': 31000,
+             'fuel': 'Gasoline', 'auction': 'IAAI', 'auction_start': '2026-12-05T15:30Z', 'start_usd': 0,
+             'photos': ['/video/usa/lots/u%d.jpg' % i]}
+    value.update(extra)
+    return value
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name)
+        self.db = self.root / 'alerts.db'
+        self.video = self.root / 'video'
+        for name, value in (('DB', self.db),):
+            patcher = patch.object(alerts, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        patcher = patch.object(sources, 'VIDEO', self.video)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        sources._cache.clear()
+
+    def lots(self, country, items):
+        path = self.video / country / 'lots.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({'generated_at': 'x', 'lots': items}))
+        sources._cache.clear()
+
+
+class SourcesTests(Base):
+    def test_three_countries_in_one_shape(self):
+        self.lots('korea', [korea(1)])
+        self.lots('usa', [usa(1, fuel='Flexible Fuel'), usa(2, fuel='Hybrid Engine', auction_start='2026-12-01T10:00Z')])
+        found = sources.lots()
+        self.assertEqual([lot['key'] for lot in found], ['usa:41002', 'korea:k1', 'usa:41001'])
+        first = found[1]
+        self.assertEqual((first['country'], first['day'], first['fuel']), ('korea', '2026-12-03', 'gasoline'))
+        self.assertEqual(first['url'], 'https://www.uaart.com.ua/video/korea.html#lot-k1')
+        self.assertEqual(first['photo'], 'https://www.uaart.com.ua/video/korea/lots/k1.jpg')
+        self.assertEqual((found[0]['fuel'], found[2]['fuel']), ('hybrid', 'gasoline'))
+        self.assertEqual(found[2]['url'], 'https://www.uaart.com.ua/video/usa.html#lot-41001')
+        self.assertEqual(sources.lots(('japan',)), [])  # no Japan file: nothing, no error
+
+
+class RecordsTests(Base):
+    def test_client_and_request_in_one_step(self):
+        client, request = alerts.add_client(OWNER, 'Иван', '@ivan_k5', RULE)
+        self.assertEqual(alerts.contact(client)['handle'], '@ivan_k5')
+        self.assertEqual(alerts.requests()[0]['criteria']['auctions'], ['korea', 'usa'])
+        with self.assertRaisesRegex(alerts.AlertError, 'client_exists'):
+            alerts.add_client(OLEG, 'Иван 2', 'ivan_k5', RULE)  # one base for all managers
+        self.assertEqual(alerts.add_request(OLEG, client, dict(RULE, auctions=['japan'])), request + 1)
+        self.assertEqual(alerts.add_client(OLEG, 'Петро', '+380 99 123 45 67', RULE)[0], client + 1)
+        self.assertEqual(alerts.contact(client + 1)['handle'], '+380991234567')
+
+    def test_bad_input(self):
+        for data, code in ((dict(RULE, auctions=[]), 'auctions'), (dict(RULE, auctions=['china']), 'auctions'),
+                           (dict(RULE, maker='', title=''), 'maker')):
+            with self.assertRaisesRegex(alerts.AlertError, code):
+                alerts.add_client(OWNER, 'Иван', '@ivan_k5', data)
+        with self.assertRaisesRegex(alerts.AlertError, 'handle'):
+            alerts.add_client(OWNER, 'Иван', '@ab', RULE)
+        self.assertEqual(alerts.contacts(), [])
+
+    def test_matching_respects_auctions(self):
+        rule = alerts.criteria(RULE)
+        self.lots('korea', [korea(1), korea(2, year=2018), korea(3, start_usd=16000)])
+        self.lots('japan', [dict(korea(9), id='j9')])
+        self.lots('usa', [usa(1)])
+        self.assertEqual([lot['key'] for lot in sources.lots() if alerts.matches(rule, lot)], ['korea:k1', 'usa:41001'])
+
+    def test_group_code_once_and_in_time(self):
+        client, _ = alerts.add_client(OWNER, 'Иван', '@ivan_k5', RULE)
+        code = alerts.link_code(client)
+        self.assertRegex(code, r'^[A-Za-z0-9_-]{16}$')
+        self.assertEqual(alerts.link_group(code, -100, 'Группа')['chat_id'], -100)
+        self.assertIsNone(alerts.link_group(code, -200, 'Другая'))  # used
+        late = alerts.link_code(client)
+        with sqlite3.connect(str(self.db)) as db:
+            db.execute("UPDATE contacts SET code_until = '2000-01-01T00:00:00+00:00'")
+        self.assertIsNone(alerts.link_group(late, -300, 'x'))  # expired
+        alerts.move_group(-100, -1001)
+        self.assertEqual(alerts.linked()[0]['chat_id'], -1001)
+        self.assertEqual(alerts.unlink_group(-1001), 1)
+        self.assertEqual(alerts.linked(), [])
+
+    def test_schema_4_drops_old_clients_keeps_views(self):
+        with sqlite3.connect(str(self.db)) as db:
+            db.executescript("CREATE TABLE contacts (id, manager_phone, name, phone, created_at);"
+                             "INSERT INTO contacts VALUES (1, 'm', 'old', '+1', 'x');"
+                             "CREATE TABLE requests (id); CREATE TABLE posted (request_id);"
+                             "CREATE TABLE views (phone TEXT NOT NULL, lot_id TEXT NOT NULL, title TEXT NOT NULL,"
+                             " count INTEGER NOT NULL, last_at TEXT NOT NULL, PRIMARY KEY (phone, lot_id));"
+                             "INSERT INTO views VALUES ('+380', 'k1', 'Kia', 2, 'x'); PRAGMA user_version = 3;")
+        self.assertEqual(alerts.contacts(), [])
+        self.assertEqual(alerts.views('+380')[0]['count'], 2)
+        with sqlite3.connect(str(self.db)) as db:
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0], 4)
+
+
+class WebTests(Base):
+    def user(self, phone, name):
+        return {'phone': phone, 'surname': 'S', 'name': name, 'role': 'manager'}
+
+    def setUp(self):
+        super().setUp()
+        managers = types.ModuleType('ua_site_managers')
+        managers.all_managers = lambda: [{'phone': OWNER, 'name': 'Артём'}, {'phone': OLEG, 'name': 'Олег'}]
+        patcher = patch.dict(sys.modules, {'ua_site_managers': managers})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.lots('korea', [korea(1)])
+
+    def test_both_managers_see_one_base(self):
+        status, body = web.handle('alerts/client', dict(RULE, name='Иван', contact='@ivan_k5'), self.user(OWNER, 'Артём'))
+        self.assertEqual(status, '200 OK')
+        self.assertRegex(body['link']['url'], r'^https://t\.me/UA_artcompany_LLC_bot\?startgroup=[A-Za-z0-9_-]{16}'
+                                              r'&admin=change_info\+pin_messages\+invite_users$')
+        status, seen = web.handle('alerts', {}, self.user(OLEG, 'Олег'))
+        self.assertEqual(status, '200 OK')
+        self.assertEqual([(c['name'], c['added_by'], c['group']) for c in seen['clients']], [('Иван', 'Артём', '')])
+        self.assertEqual(seen['options']['auctions'], ['korea'])
+        status, body = web.handle('alerts/add', dict(RULE, contact_id=body['link']['id']), self.user(OLEG, 'Олег'))
+        self.assertEqual(len(body['requests']), 2)
+        status, body = web.handle('alerts/delete', {'id': body['requests'][0]['id']}, self.user(OLEG, 'Олег'))
+        self.assertEqual(len(body['requests']), 1)
+        status, body = web.handle('alerts/group', {'id': body['clients'][0]['id']}, self.user(OLEG, 'Олег'))
+        self.assertIn('startgroup=', body['link']['url'])
+
+    def test_client_login_and_errors(self):
+        self.assertEqual(web.handle('alerts', {}, {'phone': '+380', 'role': 'client'})[0], '403 Forbidden')
+        self.assertEqual(web.handle('alerts/client', dict(RULE, name='Иван', contact='@x'), self.user(OWNER, 'А')),
+                         ('400 Bad Request', {'error': 'handle'}))
+        self.assertEqual(web.handle('alerts/group', {'id': 99}, self.user(OWNER, 'А')),
+                         ('400 Bad Request', {'error': 'client'}))
+
+
+class FakeBot:
+    def __init__(self, fail=None):
+        self.calls, self.fail = [], fail or {}
+
+    def _do(self, method, *args, **kwargs):
+        self.calls.append((method, args, kwargs))
+        if method in self.fail:
+            raise self.fail.pop(method)
+        return types.SimpleNamespace(message_id=len(self.calls), invite_link='https://t.me/+Inv1234567')
+
+    def __getattr__(self, name):
+        async def call(*args, **kwargs):
+            return self._do(name, *args, **kwargs)
+        return call
+
+
+def run(coroutine):
+    return asyncio.run(coroutine)
+
+
+async def no_sleep(seconds):
+    return None
+
+
+class BotTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.client, _ = alerts.add_client(OWNER, 'Иван', '@ivan_k5', RULE)
+        alerts.link_group(alerts.link_code(self.client), -100, 'новая группа')
+        self.lots('korea', [korea(i) for i in range(1, 13)])
+        self.lots('usa', [usa(1)])
+
+    def names(self, fake):
+        return [name for name, _, _ in fake.calls]
+
+    def test_greeting_pinned_then_each_car_once(self):
+        fake = FakeBot()
+        sent = run(bot.deliver(fake, alerts.contact(self.client), sources.lots(), sleep=no_sleep))
+        self.assertEqual(self.names(fake)[:3], ['send_message', 'pin_chat_message', 'send_message'])
+        welcome = fake.calls[0][1][1]
+        self.assertIn('Здравствуйте, Иван!', welcome)
+        self.assertIn('Корея · США', welcome)
+        self.assertIn('команда UA ART company', welcome)
+        self.assertIn('13 подходящих авто', fake.calls[2][1][1])
+        self.assertEqual(self.names(fake).count('send_photo'), bot.SHOWN)
+        self.assertEqual(sent, 1 + bot.SHOWN)
+        photo = next(c for c in fake.calls if c[0] == 'send_photo')
+        self.assertEqual(photo[1][1], 'https://www.uaart.com.ua/video/korea/lots/k1.jpg')
+        self.assertEqual(photo[2]['reply_markup'][0][0], ('🔎 Подробнее на сайте',
+                                                         'https://www.uaart.com.ua/video/korea.html#lot-k1'))
+        again = FakeBot()
+        run(bot.deliver(again, alerts.contact(self.client), sources.lots(), sleep=no_sleep))
+        self.assertEqual(self.names(again), ['send_photo'] * 3)  # the rest, no greeting
+        last = FakeBot()
+        self.assertEqual(run(bot.deliver(last, alerts.contact(self.client), sources.lots(), sleep=no_sleep)), 0)
+
+    def test_second_request_short_greeting_not_pinned(self):
+        run(bot.deliver(FakeBot(), alerts.contact(self.client), [], sleep=no_sleep))
+        alerts.add_request(OLEG, self.client, dict(RULE, title='', maker='Kia', auctions=['japan']))
+        fake = FakeBot()
+        run(bot.deliver(fake, alerts.contact(self.client), [], sleep=no_sleep))
+        self.assertEqual(self.names(fake), ['send_message'])
+        self.assertIn('добавили ещё один запрос', fake.calls[0][1][1])
+
+    def test_photo_failure_sends_text(self):
+        fake = FakeBot(fail={'send_photo': BadRequest('wrong file')})
+        run(bot.deliver(fake, alerts.contact(self.client), sources.lots()[:1], sleep=no_sleep))
+        self.assertIn(('send_message'), self.names(fake)[3:])
+
+    def test_moved_and_removed_groups(self):
+        run(bot._deliver_safe(FakeBot(fail={'send_message': ChatMigrated(-100777)}), alerts.contact(self.client), []))
+        self.assertEqual(alerts.contact(self.client)['chat_id'], -100777)
+        run(bot._deliver_safe(FakeBot(fail={'send_message': Forbidden('kicked')}), alerts.contact(self.client), []))
+        self.assertIsNone(alerts.contact(self.client)['chat_id'])
+
+    def test_brand_sets_title_photo_link_and_survives_no_rights(self):
+        fake = FakeBot(fail={'set_chat_photo': TelegramError('not enough rights')})
+        with patch.object(bot, 'PHOTO', HERE / 'ua_lot_alerts_photo.jpg'):
+            run(bot.brand(fake, alerts.contact(self.client)))
+        self.assertEqual(self.names(fake), ['set_chat_title', 'set_chat_photo', 'set_chat_description',
+                                            'create_chat_invite_link'])
+        self.assertEqual(fake.calls[0][1][1], 'Автоподбор авто · UA ART · Иван')
+        client = alerts.contact(self.client)
+        self.assertEqual((client['chat_title'], client['invite_link']),
+                         ('Автоподбор авто · UA ART · Иван', 'https://t.me/+Inv1234567'))
+
+    def test_start_link_bad_code(self):
+        update = types.SimpleNamespace(effective_chat=types.SimpleNamespace(id=-5, title='g'),
+                                       effective_message=types.SimpleNamespace(reply_text=None))
+        replies = []
+
+        async def reply(textual):
+            replies.append(textual)
+        update.effective_message.reply_text = reply
+        context = types.SimpleNamespace(args=['A' * 16], bot=FakeBot())
+        with self.assertRaises(Stop):
+            run(bot.start_link(update, context))
+        self.assertIn('устарела', replies[0])
+
+    def test_start_pattern(self):
+        import re
+        self.assertTrue(re.match(bot.START, '/start@UA_artcompany_LLC_bot AbCdEfGh_jKl-mNo'))
+        self.assertFalse(re.match(bot.START, '/start'))
+
+
+class TextTests(unittest.TestCase):
+    def test_caption(self):
+        lot = sources.lot('usa', usa(1))
+        text = tg.caption(lot)
+        self.assertIn('🇺🇸 США · IAAI · торги <b>сб 05.12</b>', text)
+        self.assertIn('31 000 км · ⛽ бензин', text)
+        self.assertIn('цена уточняется', text)
+        self.assertIn('≈ <b>14 200 $</b>', tg.caption(sources.lot('korea', korea(1))))
+        self.assertIn('&lt;b&gt;', tg.caption(sources.lot('korea', korea(1, title='<b>'))))
+
+    def test_title_limit(self):
+        self.assertEqual(len(tg.title('Я' * 300)), 128)
+
+
+class CabinetTests(unittest.TestCase):
+    def test_once_and_no_old_section(self):
+        page = '<html><head></head><body><div id="cab-bids"></div></body></html>'
+        built = cabinet_manager.cabinet(page)
+        for mark in ('id="mr"', 'ua-manager-v3"', 'ua-manager-v3-js', 'name="mr-auction" value="usa"'):
+            self.assertEqual(built.count(mark), 1, mark)
+        self.assertNotIn('WhatsApp', built)
+        with self.assertRaises(ValueError):
+            cabinet_manager.cabinet(built)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,176 @@
+"""Группы клиентов в клиентском боте @UA_artcompany_LLC_bot (AUTOSEARCH-004, владелец 29.11).
+
+Одна ответственность — Telegram-часть автопоиска (Bot API, python-telegram-bot, который бот уже использует):
+- менеджер жмёт в кабинете «📲 Підключити Telegram-групу» = t.me/<бот>?startgroup=<код>&admin=<права>
+  (core.telegram.org/api/links): Telegram добавляет бота в выбранную группу администратором, бот получает
+  «/start@бот <код>» и привязывает группу к клиенту; затем сам ставит название, фото-логотип, описание, создаёт
+  ссылку-приглашение (для Олега и клиента — видна в кабинете), закрепляет приветствие и присылает подходящие авто;
+- раз в 10 минут: приветствие новых запросов и каждый новый подходящий лот один раз (не больше SHOWN за раз на запрос,
+  пауза между сообщениями — предел Telegram 20 сообщений в минуту в группу);
+- бота убрали из группы — группа отвязана; группа стала супергруппой — новый chat_id; «💬 Спросить менеджера» —
+  бот отвечает в группе, менеджеры видят вопрос.
+Записи — ua_lot_alerts, лоты — ua_lot_sources, тексты — ua_lot_alerts_telegram. Сбой пишется в журнал и повторяется
+в следующий раз; ничего больше бот не меняет.
+"""
+import asyncio
+import logging
+from pathlib import Path
+
+import ua_lot_alerts as alerts
+import ua_lot_alerts_telegram as text
+import ua_lot_sources as sources
+
+log = logging.getLogger(__name__)
+JOB = 'ua-lot-alerts-004'
+INTERVAL = 10 * 60
+SHOWN = 10  # новых авто на запрос за один раз; остальные — в следующий раз
+PAUSE = 3.5  # секунд между сообщениями в одну группу (≤ 20 в минуту)
+START = r'^/start(@\w+)? [A-Za-z0-9_-]{16}$'
+PHOTO = Path(__file__).resolve().with_name('ua_lot_alerts_photo.jpg')  # логотип UA ART 640×640 — фото группы
+_running = asyncio.Lock()
+
+
+def _markup(lot):
+    from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+    row = [InlineKeyboardButton(label, url=url) if url else InlineKeyboardButton(label, callback_data=data)
+           for label, url, data in text.buttons(lot)]
+    return InlineKeyboardMarkup([row])
+
+
+async def _try(call, what):
+    """Оформление группы: без прав администратора — пропустить (группа всё равно работает)."""
+    from telegram.error import TelegramError
+    try:
+        return await call
+    except TelegramError as error:
+        log.info('автопоиск: %s не вышло: %s', what, error)
+        return None
+
+
+async def brand(bot, client):
+    """Название, фото-логотип, описание и ссылка-приглашение группы клиента."""
+    chat = client['chat_id']
+    name = text.title(client['name'])
+    if await _try(bot.set_chat_title(chat, name), 'название'):
+        alerts.set_group(client['id'], title=name)
+    if PHOTO.is_file():
+        await _try(bot.set_chat_photo(chat, PHOTO.read_bytes()), 'фото')
+    await _try(bot.set_chat_description(chat, text.DESCRIPTION), 'описание')
+    link = await _try(bot.create_chat_invite_link(chat, name='UA ART'), 'приглашение')
+    if link:
+        alerts.set_group(client['id'], invite_link=link.invite_link)
+
+
+async def deliver(bot, client, lots, sleep=asyncio.sleep):
+    """Приветствия и новые подходящие авто в группу одного клиента; -> сколько сообщений отправлено."""
+    chat, sent = client['chat_id'], 0
+    own = alerts.requests(contact_id=client['id'])
+    first = own[0]['id'] if own else None
+    for request in own:
+        rule = request['criteria']
+        if not request['welcomed']:
+            message = await bot.send_message(chat, text.welcome(client['name'], rule, request['id'] == first),
+                                             parse_mode='HTML', disable_web_page_preview=True)
+            if request['id'] == first:
+                await _try(bot.pin_chat_message(chat, message.message_id, disable_notification=True), 'закреп')
+            alerts.mark_welcomed(request['id'])
+            sent += 1
+            await sleep(PAUSE)
+        found = [lot for lot in lots if alerts.matches(rule, lot)]
+        fresh = set(alerts.unposted(request['id'], [lot['key'] for lot in found]))
+        new = [lot for lot in found if lot['key'] in fresh]
+        if new and not request['welcomed']:
+            await bot.send_message(chat, text.found(len(new)), parse_mode='HTML')
+            await sleep(PAUSE)
+        for lot in new[:SHOWN]:
+            await _send_lot(bot, chat, lot)
+            alerts.record_posted(request['id'], [lot['key']])
+            sent += 1
+            await sleep(PAUSE)
+    return sent
+
+
+async def _send_lot(bot, chat, lot):
+    from telegram.error import BadRequest
+    if lot['photo']:
+        try:
+            await bot.send_photo(chat, lot['photo'], caption=text.caption(lot), parse_mode='HTML',
+                                 reply_markup=_markup(lot))
+            return
+        except BadRequest as error:  # фото не скачалось у Telegram — то же без фото
+            log.info('автопоиск: фото лота %s: %s', lot['key'], error)
+    await bot.send_message(chat, text.caption(lot), parse_mode='HTML', reply_markup=_markup(lot),
+                           disable_web_page_preview=True)
+
+
+async def _deliver_safe(bot, client, lots):
+    from telegram.error import ChatMigrated, Forbidden
+    try:
+        return await deliver(bot, client, lots)
+    except ChatMigrated as error:
+        alerts.move_group(client['chat_id'], error.new_chat_id)  # продолжим в следующий раз в новой супергруппе
+    except Forbidden:
+        alerts.unlink_group(client['chat_id'])  # бота убрали из группы
+    return 0
+
+
+async def check(bot):
+    """Один проход по всем подключённым группам."""
+    async with _running:
+        lots, sent = sources.lots(), 0
+        for client in alerts.linked():
+            sent += await _deliver_safe(bot, client, lots)
+        return sent
+
+
+async def start_link(update, context):
+    """«/start@бот <код>» в группе (ссылка из кабинета): привязать группу, оформить, прислать приветствие и авто."""
+    from telegram.ext import ApplicationHandlerStop
+    chat = update.effective_chat
+    client = alerts.link_group(context.args[0], chat.id, chat.title or '')
+    if client is None:
+        await update.effective_message.reply_text(text.TEXT['bad_code'])
+        raise ApplicationHandlerStop
+    log.info('автопоиск: группа подключена к клиенту %d', client['id'])
+    await brand(context.bot, client)
+    async with _running:
+        await _deliver_safe(context.bot, alerts.contact(client['id']), sources.lots())
+    raise ApplicationHandlerStop
+
+
+async def member(update, context):
+    """Бота удалили из группы — отвязать её."""
+    state = update.my_chat_member.new_chat_member.status
+    if state in ('left', 'kicked'):
+        alerts.unlink_group(update.effective_chat.id)
+
+
+async def ask(update, context):
+    """«💬 Спросить менеджера» под авто: вопрос виден менеджерам в группе ответом на это авто."""
+    from telegram.ext import ApplicationHandlerStop
+    query = update.callback_query
+    await query.answer('Менеджер ответит в группе')
+    await query.message.reply_text(text.ask(query.from_user.first_name))
+    raise ApplicationHandlerStop
+
+
+async def _job(context):
+    try:
+        sent = await check(context.bot)
+        if sent:
+            log.info('автопоиск: отправлено сообщений %d', sent)
+    except Exception as error:
+        log.warning('автопоиск: проверка не прошла: %s', error)
+
+
+def register(app):
+    from telegram.ext import CallbackQueryHandler, ChatMemberHandler, CommandHandler, filters
+    app.add_handler(CommandHandler('start', start_link, filters=filters.ChatType.GROUPS & filters.Regex(START)),
+                    group=-1)
+    app.add_handler(CallbackQueryHandler(ask, pattern='^%s$' % text.ASK), group=-1)
+    app.add_handler(ChatMemberHandler(member, ChatMemberHandler.MY_CHAT_MEMBER), group=-1)
+    if app.job_queue is None:
+        log.warning('автопоиск: нет job_queue — авто в группы не отправляются')
+        return
+    if not app.job_queue.get_jobs_by_name(JOB):
+        app.job_queue.run_repeating(_job, interval=INTERVAL, first=60, name=JOB)
