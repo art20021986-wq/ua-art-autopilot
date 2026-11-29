@@ -1,4 +1,4 @@
-"""Кабинет менеджера сайта в «Мій кабінет» (AUTOSEARCH-004, владелец 29.11, макеты 51-AUTOSEARCH4-MOCKUP.png и
+"""«🔎 Автопошук для клієнтів» — кабинет менеджера сайта в «Мій кабінет» (AUTOSEARCH-004, владелец 29.11, макеты 51-AUTOSEARCH4-MOCKUP.png и
 51-AUTOSEARCH4-GROUP.png, «да»). Используется только при сборке пакета; на сервер ставится готовая страница.
 
 cabinet(page): под «Мої ставки» — раздел, который видит только менеджер сайта (GET /api/auction/alerts отвечает 200):
@@ -10,7 +10,8 @@ cabinet(page): под «Мої ставки» — раздел, который �
 «да»): клиенты и группы, запросы, авто отправлено (за 7 дней), 👍, вопросы без ответа, что ищут чаще, подсказки.
 «👥 Клієнти» — общая база с фильтрами (поиск, хто додав, група, аукціон, марка, стан): кто добавил, телефон и ник,
 цифры (отправлено, 👍, вопросы, последнее авто), группа Telegram и приглашение («📋 Копіювати») или кнопка подключения.
-«Запити клієнтів» с «🗑». Клиент аукциона
+«Запити клієнтів» с «🗑». Общий кабинет видят все менеджеры сразу (владелец 29.11: «второй должен онлайн видеть
+все вводные»): раз в REFRESH секунд, пока страница открыта, кабинет сам подтягивает свежие данные (поля формы не трогает). Клиент аукциона
 раздела не видит. Свой стиль и свой скрипт (ua-manager-v3); остальная страница не меняется; каждое место — ровно один раз.
 """
 import json
@@ -18,6 +19,7 @@ import json
 BIDS = '<div id="cab-bids"></div>'
 HEAD_END = '</head>'
 BODY_END = '</body>'
+REFRESH = 15  # секунд: общий кабинет обновляется сам
 KM_STEPS = (30000, 50000, 75000, 100000, 150000, 200000, 250000, 300000)
 AUCTIONS = (('korea', 'Корея', 'Корея', 'კორეა'), ('japan', 'Японія', 'Япония', 'იაპონია'), ('usa', 'США', 'США', 'აშშ'))
 
@@ -34,7 +36,9 @@ CHECKS = ''.join('<label class="mr-chk"><input type="checkbox" name="mr-auction"
                  % (key, _t(uk, ru, ka)) for key, uk, ru, ka in AUCTIONS)
 
 SECTION = (
-    '<section id="mr" hidden><h2>🧑‍💼 ' + _t('Кабінет менеджера', 'Кабинет менеджера', 'მენეჯერის კაბინეტი') + '</h2>'
+    # название раздела (владелец 29.11: «Автопошук для клієнтів»)
+    '<section id="mr" hidden><h2>🔎 ' + _t('Автопошук для клієнтів', 'Автопоиск для клиентов', 'ავტოძიება კლიენტებისთვის')
+    + '</h2>'
     '<p class="mr-sub">' + _t('Менеджер', 'Менеджер', 'მენეჯერი') + ': <b id="mr-me"></b> · '
     + _t('загальна база клієнтів', 'общая база клиентов', 'კლიენტების საერთო ბაზა') + '</p>'
     '<div class="cab-card cab-in"><b>📊 ' + _t('Статистика', 'Статистика', 'სტატისტიკა') + '</b>'
@@ -339,8 +343,12 @@ SCRIPT = (
     'headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){'
     'return r.json().then(function(d){if(!r.ok)throw d;st=d;lists();render();return d;});})'
     '.catch(function(e){var k=e&&e.error;msg(T[k]?k:"error");throw e;});}'
-    'function init(){if(!$("mr"))return;fetch(API,{credentials:"same-origin",cache:"no-store"}).then(function(r){'
-    'return r.ok?r.json():null;}).then(function(d){if(d){st=d;lists();render();}}).catch(function(){});'
+    'function load(){return fetch(API,{credentials:"same-origin",cache:"no-store"}).then(function(r){'
+    'return r.ok?r.json():null;}).then(function(d){if(d){st=d;lists();render();}}).catch(function(){});}'
+    # the shared cabinet refreshes itself while the page is visible; the form fields keep what is being typed
+    'function init(){if(!$("mr"))return;load().then(function(){if(!st)return;setInterval(function(){'
+    'if(document.visibilityState==="visible")load();},' + str(REFRESH * 1000) + ');document.addEventListener('
+    '"visibilitychange",function(){if(document.visibilityState==="visible")load();});});'
     '$("mr-maker").addEventListener("change",models);$("mr-client").addEventListener("change",who);'
     '["mr-f-who","mr-f-group","mr-f-auction","mr-f-maker","mr-f-state"].forEach(function(i){'
     '$(i).addEventListener("change",function(){if(st)people();});});'

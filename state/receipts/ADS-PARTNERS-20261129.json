@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/ads_partners_001/20261129.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "d95cb10d7b8e0f16dfe4e0918bf2ac5f6927ffc7c32dca90bed24ee62ca2d6da",
+  "rollback_ready": true,
+  "rollback_ready_scope": "BEFORE_STATE_IN_REPORT_NO_SITE_OR_CRM_WRITES",
+  "run_id": "46243867698",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADS-PARTNERS-20261129",
+  "tests": "PASS",
+  "tests_scope": "GOOGLE_ADS_SEARCH_PARTNERS",
+  "unexpected_changes": 0
+}

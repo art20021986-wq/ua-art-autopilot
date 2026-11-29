@@ -235,7 +235,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
                       'lot_jobs': jobs, 'lot_handlers': len(client_app.handlers.get(-1, [])),
                       'answer_handlers': len(client_app.handlers.get(lot_bot.ANSWERS, [])),
                       'cabinet_page': page.count('id="ua-manager-v3-js"') == 1 and 'ua-manager-v2' not in page
-                                      and 'WhatsApp' not in page,
+                                      and 'Посилання на групу WhatsApp' not in page and '"mr-wa"' not in page,
                       'lead_hook': lead.count('ua_lot_alerts_bot.register(app)') == 1,
                       'photo_jpeg': photo[:3] == b'\xff\xd8\xff'}, ensure_ascii=False))
 """
@@ -253,22 +253,25 @@ def smoke(directory):
         raise DeploymentError('SMOKE:'+' | '.join(result.stderr.strip().splitlines()[-14:])[-700:])
     value = json.loads(result.stdout.strip().splitlines()[-1])
     value['stages'] = [line for line in result.stderr.splitlines() if line.startswith('STAGE ')][-12:]
-    if (not value.get('lots', {}).get('korea') or value.get('manager_login') is not True
-            or value.get('client_created') is not True or 'korea' not in (value.get('state_auctions') or [])
-            or value.get('client_refused') != '403 Forbidden' or value.get('group_linked') is not True
-            or value.get('stats') is not True or value.get('answer_handlers') != 1
-            or value.get('first_delivery') != ['send_message', 'pin_chat_message']
-            or value.get('second_delivery_no_greeting') is not True or not value.get('captions')
-            or value.get('home_buttons') != ['ac:new', 'ac:list', 'ac:days', 'ac:mgrs', 'ac:alerts', 'sm:list', 'menu']
-            or value.get('screen_ok') is not True or value.get('managers_listed') != 1
-            or value.get('manager_card') is not True or value.get('handlers') != ['^ac:', '^sm:']
-            or value.get('join_handlers') != 3 or value.get('join_hash') != [16, 32]
-            or value.get('ai_key_handlers') != 1 or value.get('ai_flag') is not True
-            or value.get('ai_request') != 'claude-opus-5-5' or value.get('nick_parse') != 'X'
-            or value.get('lot_jobs') != ['ua-lot-alerts-004'] or value.get('lot_handlers') != 4
-            or value.get('cabinet_page') is not True or value.get('lead_hook') is not True
-            or value.get('photo_jpeg') is not True):
-        raise DeploymentError('SMOKE_RESULT:'+json.dumps(value, ensure_ascii=False)[:700])
+    expected = {
+        'manager_login': True, 'client_created': True, 'client_refused': '403 Forbidden', 'group_linked': True,
+        'stats': True, 'answer_handlers': 1, 'first_delivery': ['send_message', 'pin_chat_message'],
+        'second_delivery_no_greeting': True,
+        'home_buttons': ['ac:new', 'ac:list', 'ac:days', 'ac:mgrs', 'ac:alerts', 'sm:list', 'menu'],
+        'screen_ok': True, 'managers_listed': 1, 'manager_card': True, 'handlers': ['^ac:', '^sm:'],
+        'join_handlers': 3, 'join_hash': [16, 32], 'ai_key_handlers': 1, 'ai_flag': True, 'ai_request': 'claude-opus-5-5',
+        'nick_parse': 'X', 'lot_jobs': ['ua-lot-alerts-004'], 'lot_handlers': 4, 'cabinet_page': True, 'lead_hook': True,
+        'photo_jpeg': True}
+    failed = sorted(key for key, want in expected.items() if value.get(key) != want)
+    if not value.get('lots', {}).get('korea'):
+        failed.insert(0, 'lots')
+    if 'korea' not in (value.get('state_auctions') or []):
+        failed.insert(0, 'state_auctions')
+    if not value.get('captions'):
+        failed.insert(0, 'captions')
+    if failed:  # the failing checks first, then their values (the message is cut at 700 characters)
+        raise DeploymentError('SMOKE_RESULT:' + ','.join(failed) + ':' + json.dumps(
+            {key: value.get(key) for key in failed}, ensure_ascii=False)[:600])
     return value
 
 

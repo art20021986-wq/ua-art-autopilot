@@ -645,6 +645,7 @@ class CabinetTests(unittest.TestCase):
         for mark in ('id="mr"', 'ua-manager-v3"', 'ua-manager-v3-js', 'name="mr-auction" value="usa"'):
             self.assertEqual(built.count(mark), 1, mark)
         self.assertNotIn('WhatsApp', built)
+        self.assertIn('🔎 <span data-uk="Автопошук для клієнтів" data-ru="Автопоиск для клиентов"', built)
         with self.assertRaises(ValueError):
             cabinet_manager.cabinet(built)
 
