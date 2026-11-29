@@ -2,12 +2,14 @@
 
 Владелец 29.11: «объедини нашу систему менеджментства в одну систему»; «клиентов давай с чистого листа»; «человеку нужны
 определённые параметры автомобиля, определённые аукционы, чтобы ему в группу… приходила по нему информация. В Telegram».
-- contacts: общая база клиентов всех менеджеров сайта (кто добавил, имя, телефон или @ник Telegram) и группа Telegram
+- contacts: общая база клиентов всех менеджеров сайта (кто добавил, имя, телефон и/или @ник Telegram) и группа Telegram
   клиента (chat_id, название, ссылка-приглашение, одноразовый код привязки);
 - requests: запрос на поиск клиента: критерии как фильтры korea.html + аукционы (korea, japan, usa);
 - posted: какие лоты по запросу бот уже прислал в группу (каждый лот — один раз, ключ «страна:id»); приветствие —
   requests.welcomed;
 - likes: какие авто клиент отметил «👍 Интересно» в группе (владелец 29.11: «да»);
+- questions: вопросы клиентов «💬 Спросить менеджера» и ответ — первое сообщение в группе другого человека после
+  вопроса (владелец 29.11: «считать количество вопросов и ответов»);
 - views: какие лоты открывали на korea.html вошедшие клиенты (как раньше).
 Одна база /home/Carix/auction_clients/alerts.db (SQLite, без WAL — сетевой диск). Сверка — чистая функция matches().
 Версия схемы 4: прежние клиенты, запросы и отправки (AUTOSEARCH-003, WhatsApp) удаляются — владелец 29.11: «удаляя
@@ -34,7 +36,7 @@ SCHEMA_VERSION = 4
 OLD_TABLES = ('searches', 'links', 'codes', 'sent', 'managers', 'contacts', 'requests', 'posted')  # 001–003
 SCHEMA = '''
 CREATE TABLE IF NOT EXISTS contacts (id INTEGER PRIMARY KEY, manager_phone TEXT NOT NULL, name TEXT NOT NULL,
-                                     handle TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL, chat_id INTEGER UNIQUE,
+                                     phone TEXT UNIQUE, nick TEXT UNIQUE, created_at TEXT NOT NULL, chat_id INTEGER UNIQUE,
                                      chat_title TEXT NOT NULL DEFAULT '', invite_link TEXT NOT NULL DEFAULT '',
                                      code TEXT UNIQUE, code_until TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, manager_phone TEXT NOT NULL, contact_id INTEGER NOT NULL,
@@ -45,6 +47,8 @@ CREATE TABLE IF NOT EXISTS posted (request_id INTEGER NOT NULL, lot_id TEXT NOT 
                                    PRIMARY KEY (request_id, lot_id));
 CREATE TABLE IF NOT EXISTS likes (request_id INTEGER NOT NULL, lot_id TEXT NOT NULL, title TEXT NOT NULL,
                                   liked_at TEXT NOT NULL, PRIMARY KEY (request_id, lot_id));
+CREATE TABLE IF NOT EXISTS questions (id INTEGER PRIMARY KEY, contact_id INTEGER NOT NULL, user_id INTEGER NOT NULL,
+                                      asked_at TEXT NOT NULL, answered_at TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS views (phone TEXT NOT NULL, lot_id TEXT NOT NULL, title TEXT NOT NULL, count INTEGER NOT NULL,
                                   last_at TEXT NOT NULL, PRIMARY KEY (phone, lot_id));
 '''
@@ -125,34 +129,47 @@ def matches(rule, lot):
             and (not rule['color'] or lot.get('color') == rule['color']))
 
 
-def handle(value):
-    """Телефон (+380…) или @ник Telegram клиента в одном виде."""
+def phone(value):
+    """Телефон клиента в одном виде (+380…) или None, если поле пустое."""
     value = str(value or '').strip()
-    nick = NICK.match(value)
-    if nick and not value.lstrip('@').isdigit():
-        return '@' + nick.group(1)
+    if not value:
+        return None
     import ua_auction_clients as clients
     try:
         return clients.phone(value)
     except clients.ClientError:
-        raise AlertError('handle')
+        raise AlertError('phone')
+
+
+def nick(value):
+    """@ник Telegram (5–32 знака) или None, если поле пустое."""
+    value = str(value or '').strip()
+    if not value:
+        return None
+    found = NICK.match(value)
+    if not found:
+        raise AlertError('nick')
+    return '@' + found.group(1)
 
 
 # --- клиенты (общая база менеджеров сайта) ---
 
-def add_client(manager_phone, name, contact, data, db=None):
-    """Новый клиент и его первый запрос одним действием -> (id клиента, id запроса)."""
+def add_client(manager_phone, name, phone_number, nick_name, data, db=None):
+    """Новый клиент (телефон и/или @ник — хотя бы одно) и его первый запрос одним действием -> (id клиента, id запроса)."""
     name = _text(name, 80)
     if not name:
         raise AlertError('name')
-    who, rule = handle(contact), criteria(data)
+    number, handle, rule = phone(phone_number), nick(nick_name), criteria(data)
+    if not (number or handle):
+        raise AlertError('contact')
     with closing(_connect(db)) as connection, connection:
         connection.execute('BEGIN IMMEDIATE')
-        if connection.execute('SELECT 1 FROM contacts WHERE handle = ?', (who,)).fetchone():
+        if connection.execute('SELECT 1 FROM contacts WHERE phone = ? OR nick = ?', (number, handle)).fetchone():
             raise AlertError('client_exists')
         now = _now()
-        client = connection.execute('INSERT INTO contacts (manager_phone, name, handle, created_at) VALUES (?, ?, ?, ?)',
-                                    (manager_phone, name, who, now)).lastrowid
+        client = connection.execute(
+            'INSERT INTO contacts (manager_phone, name, phone, nick, created_at) VALUES (?, ?, ?, ?, ?)',
+            (manager_phone, name, number, handle, now)).lastrowid
         request = connection.execute(
             'INSERT INTO requests (manager_phone, contact_id, criteria, created_at) VALUES (?, ?, ?, ?)',
             (manager_phone, client, json.dumps(rule, ensure_ascii=False, sort_keys=True), now)).lastrowid
@@ -250,6 +267,23 @@ def record_like(request_id, lot_id, title, db=None):
                                   (int(request_id), _text(lot_id, 60), _text(title, 120), _now())).rowcount == 1
 
 
+def ask(chat_id, user_id, db=None):
+    """Вопрос клиента в группе («💬 Спросить менеджера»); группа не подключена — ничего."""
+    with closing(_connect(db)) as connection, connection:
+        row = connection.execute('SELECT id FROM contacts WHERE chat_id = ?', (int(chat_id),)).fetchone()
+        if row:
+            connection.execute('INSERT INTO questions (contact_id, user_id, asked_at) VALUES (?, ?, ?)',
+                               (row[0], int(user_id), _now()))
+
+
+def answer(chat_id, user_id, db=None):
+    """Сообщение в группе: открытые вопросы других людей в ней считаются отвеченными. -> сколько закрыто."""
+    with closing(_connect(db)) as connection, connection:
+        return connection.execute(
+            "UPDATE questions SET answered_at = ? WHERE answered_at = '' AND user_id != ? AND contact_id = "
+            "(SELECT id FROM contacts WHERE chat_id = ?)", (_now(), int(user_id), int(chat_id))).rowcount
+
+
 def likes(db=None):
     """{id запроса: [названия отмеченных авто, по времени]}."""
     value = {}
@@ -328,6 +362,32 @@ def views(phone, limit=10, db=None):
         rows = connection.execute('SELECT * FROM views WHERE phone = ? ORDER BY last_at DESC LIMIT ?',
                                   (phone, limit)).fetchall()
     return [dict(row) for row in rows]
+
+
+def cabinet_stats(db=None, now=None):
+    """Цифры кабинета менеджера (владелец 29.11): по клиенту — отправлено авто, последнее, 👍, вопросы (без ответа);
+    итоги — то же всего и за 7 дней; запросы без единого авто дольше 14 дней."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    week = (now - datetime.timedelta(days=7)).replace(microsecond=0).isoformat()
+    quiet = (now - datetime.timedelta(days=14)).replace(microsecond=0).isoformat()
+    with closing(_connect(db)) as connection:
+        def per_client(sql, *args):
+            return {row[0]: tuple(row[1:]) for row in connection.execute(sql, args)}
+        sent = per_client('SELECT r.contact_id, COUNT(*), MAX(p.posted_at), SUM(p.posted_at >= ?) FROM posted p '
+                          'JOIN requests r ON r.id = p.request_id GROUP BY r.contact_id', week)
+        liked = per_client('SELECT r.contact_id, COUNT(*), SUM(l.liked_at >= ?) FROM likes l '
+                           'JOIN requests r ON r.id = l.request_id GROUP BY r.contact_id', week)
+        asked = per_client("SELECT contact_id, COUNT(*), SUM(answered_at = '') FROM questions GROUP BY contact_id")
+        idle = [row[0] for row in connection.execute(
+            'SELECT id FROM requests WHERE created_at < ? AND id NOT IN (SELECT request_id FROM posted)', (quiet,))]
+    clients = {}
+    for key in set(sent) | set(liked) | set(asked):
+        s, l, q = sent.get(key, (0, '', 0)), liked.get(key, (0, 0)), asked.get(key, (0, 0))
+        clients[key] = {'sent': s[0], 'last': s[1] or '', 'likes': l[0], 'questions': q[0], 'open': q[1] or 0}
+    total = lambda table, i: sum((table[k][i] or 0) for k in table)
+    return {'clients': clients, 'idle_requests': idle,
+            'sent': total(sent, 0), 'sent_week': total(sent, 2), 'likes': total(liked, 0), 'likes_week': total(liked, 1),
+            'questions': total(asked, 0), 'open': total(asked, 1)}
 
 
 def summary(db=None, now=None):
