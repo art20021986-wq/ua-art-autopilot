@@ -1,6 +1,5 @@
 import asyncio
 import importlib.util
-import sqlite3
 import sys
 import tempfile
 import types
@@ -13,6 +12,7 @@ import edit_crm_orders  # noqa: E402
 
 STAGES = ('contract', 'bought', 'korea_port', 'transit', 'georgia', 'truck', 'ukraine', 'delivered')
 ORDERS = '''"""orders"""
+import asyncio
 import logging
 log = logging.getLogger(__name__)
 CALLS = []
@@ -56,9 +56,7 @@ class ReviewLinkTest(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        database = Path(folder.name) / 'crm.db'
         db = types.ModuleType('db')
-        db.connect = lambda: sqlite3.connect(database, isolation_level=None)
         db.ROLE_OWNER = 'owner'
         db.staff_ids_by_role = lambda role: [100, 200]
         db.get_staff = lambda staff_id: {'active': staff_id != 500}
