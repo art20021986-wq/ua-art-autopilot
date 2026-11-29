@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T06:29:19Z",
+  "created_at": "2026-11-29T06:28:09Z",
+  "expires_at": "2026-11-29T08:18:09Z",
+  "launch_path": "tasks/launch/AUTO-CRM-REVIEW-INSTALL-20261129-20261129T062809Z.json",
+  "launch_sha256": "7f494d1d7654677bdaa0c34787f37bc1a1907f675cea91fd18886ad187605026",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-review-install-20261129-20261129t062809z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-review-install-20261129-20261129t062809z.json",
+  "nonce_reservation_sha256": "41cff88430cc2b088dd49765ca49fb6634ca805c643a35cdc44562232a236bf3",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-REVIEW-INSTALL-20261129.production.json",
+  "production_approval_sha256": "aee1ff8f3ae7e90d9e430e78e32a2367806791eb249a13dc2b2163e0199eafd4",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-REVIEW-INSTALL-20261129.json",
+  "request_sha256": "79072d62fdda1a180e935a39fdb5baee2f2d8e984443583a8a525103278dfd73",
+  "request_subject_sha256": "282d7b73e7a72b89da1e9045d639daa1d4cf6f23f34767fd4d414c4b1b0da242",
+  "run_id": "46233635934",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "a61769b89470119b2b92ee0d9f4a12379fe73ae1",
+  "status": "CONSUMED",
+  "task_id": "CRM-REVIEW-INSTALL-20261129"
+}
