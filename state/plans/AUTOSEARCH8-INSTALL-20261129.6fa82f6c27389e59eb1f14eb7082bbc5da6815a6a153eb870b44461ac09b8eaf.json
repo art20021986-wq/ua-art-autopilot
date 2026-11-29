@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUTOSEARCH8-INSTALL-20261129.6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf.json",
+  "autostart_ledger_sha256": "6a0d3acb873ded8cca430c71e07e23e38946e6dca5c82cedf1c0f9cc80267a5d",
+  "autostart_source_commit": "3f0c16cbd212a86cd9fda6d04f063800259830c5",
+  "created_at": "2026-11-29T17:32:46Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46289997897",
+    "task_id": "AUTOSEARCH8-INSTALL-20261129",
+    "task_sha256": "6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-7ac44a060bc870ca-1c55248ca446b4d8",
+  "request_path": "tasks/requests/AUTOSEARCH8-INSTALL-20261129.json",
+  "resource_locks": [
+    "PATH_SCOPE:7ac44a060bc870ca"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
