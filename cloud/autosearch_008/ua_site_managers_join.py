@@ -113,8 +113,10 @@ def personal(phone, name, surname, telegram_id=None, by='установка'):
     """Личный пароль менеджеру сайта сейчас: нет входа — создать, есть — заменить пароль -> пароль (показать один раз)."""
     number = managers.phone(phone)
     new = managers.get(number) is None
-    if new:
-        _, password = managers.create(surname or name, name or surname, number, NO_EMAIL, CITY, 0)
+    if new:  # a number that is also an auction client's (the company number) gets a manager login too (AUTOSEARCH-008):
+        # the password decides the cabinet — the client's opens the client's, this one the manager's
+        import ua_auction_clients as clients
+        _, password = clients.create(surname or name, name or surname, number, NO_EMAIL, CITY, 0, managers.DB)
     else:
         password = managers.reset_password(number)
     remember_telegram(number, telegram_id)
