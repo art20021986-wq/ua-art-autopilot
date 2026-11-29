@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-TRIM-PREFLIGHT-20261129.da58be3c451ab8e3a32f3c6e11b02c7cc0ca3553a6362789bb89ab8ca6d4d7fa.json",
+  "autostart_ledger_sha256": "bb833e3bcdf882869ba3d9701cfa22afee5f1d4a02f8a4c1a85b57dd459b0e5c",
+  "autostart_source_commit": "eec348df5280422fcbcabe7a6e281be40d3e3d2c",
+  "created_at": "2026-11-29T04:31:00Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46225002659",
+    "task_id": "JAPAN-TRIM-PREFLIGHT-20261129",
+    "task_sha256": "da58be3c451ab8e3a32f3c6e11b02c7cc0ca3553a6362789bb89ab8ca6d4d7fa"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-aba828ba94127cc9-16f2521504ba2f22",
+  "request_path": "tasks/requests/JAPAN-TRIM-PREFLIGHT-20261129.json",
+  "resource_locks": [
+    "PATH_SCOPE:aba828ba94127cc9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
