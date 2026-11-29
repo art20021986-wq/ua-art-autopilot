@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f3a0b7dca4356410ba46fbd255621f97e2de77576beffc716c2554a8d4d09d2f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T04:40:57Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T04:43:54Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46225645090",
     "task_id": "JAPAN-TRIM-INSTALL-20261129",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46225645090-dae42122de16cee9",
   "production_transaction_path": "state/transactions/JAPAN-TRIM-INSTALL-20261129.dae42122de16cee979e5695f0ae7833889e27ee5e37cfb1d1ae819e936025126.46225645090.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-c001b5ad785704fa-3ecbd21a56fc5bea",
   "receipt_path": "state/receipts/JAPAN-TRIM-INSTALL-20261129.json",
   "receipt_validation_status": "PENDING",
@@ -86,5 +86,5 @@
       "cloud/japan_trim_tr_001/trim_words.py": "25b272e868eb3b70bb495ce4dc39710425b4f3d20b2539f18ba7f36f7350afdb"
     }
   },
-  "updated_at": "2026-11-29T04:40:57Z"
+  "updated_at": "2026-11-29T04:43:54Z"
 }
