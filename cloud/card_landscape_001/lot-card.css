@@ -1,7 +1,8 @@
 /* CARD-FULLSCREEN-001: the opened auction lot card (dialog #kl-card) on a phone or tablet — full screen, our buttons
    pinned on top, only the card scrolls. One file for Korea, Japan and USA; computers keep the card as it is.
    LOT-CARD-LANDSCAPE-001: a phone held sideways (low and wide) or any touch screen up to tablet width counts as a phone
-   too, not only a narrow window; sideways the photo fits the screen under the bar, whole (no cropping). */
+   too, not only a narrow window; the photos go as one vertical strip (lot-card.js), whole, no black bars; sideways each
+   photo is as high as the screen between the bar and the thumbnails. */
 @media (max-width: 760px), (orientation: landscape) and (max-height: 500px), (pointer: coarse) and (max-width: 1024px) {
   html:has(#kl-card[open]), html:has(#kl-card[open]) body { overflow: hidden; }
   #kl-card.kl-dialog {
@@ -23,8 +24,25 @@
   #kl-card .um-panel { grid-template-rows: 100%; height: 100%; }
   #kl-card .kg-frame, #kl-card .um-image-button { height: 100%; min-height: 0; }
   #kl-card .kg-frame img, #kl-card .um-image-button img { width: 100%; height: 100%; object-fit: contain; }
+  /* the photo strip (lot-card.js): photos one under another, full width; the thumbnail rail stays at the bottom */
+  #kl-card .lc-on .um-stage { display: none; }
+  #kl-card .lc-strip { display: flex; flex-direction: column; gap: 4px; }
+  #kl-card .lc-strip img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain;
+    scroll-margin-top: calc(56px + env(safe-area-inset-top));
+  }
+  #kl-card .lc-on .um-thumbs { position: sticky; bottom: 0; z-index: 3; background: #0B1524; }
+  /* the full-screen view (the gallery's own button) keeps one photo at a time */
+  #kl-card .um-dialog .lc-strip { display: none; }
+  #kl-card .lc-on .um-dialog .um-stage { display: grid; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
+  #kl-card .lc-strip img {
+    width: auto; max-width: 100%; margin: 0 auto;
+    max-height: calc(100vh - 116px - env(safe-area-inset-top)); max-height: calc(100dvh - 116px - env(safe-area-inset-top));
+  }
+  #kl-card .lc-on .um-thumbs { padding: 6px 8px; }
+  #kl-card .lc-on .um-thumb { flex-basis: 64px; height: 46px; }
   #kl-card .um-stage {
     aspect-ratio: auto; max-height: none; min-height: 0;
     height: calc(100vh - 56px - env(safe-area-inset-top)); height: calc(100dvh - 56px - env(safe-area-inset-top));
