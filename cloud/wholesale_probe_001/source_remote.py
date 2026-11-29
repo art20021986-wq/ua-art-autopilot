@@ -13,7 +13,8 @@ import resource
 
 HERE = Path(__file__).resolve().parent
 HOME = Path('/home/Carix')
-WORDS = re.compile(r'[Кк]лиент\w*\s+аукцион\w*|[Аа]укцион\w*\s+клиент\w*|Кредиты и лизинг|Индивидуальный заказ|Аукционы онлайн')
+WORDS = re.compile(r'[Кк]лиент\w*\s+аукцион\w*|[Аа]укцион\w*\s+клиент\w*|Кредиты и лизинг|Индивидуальный заказ|Аукционы онлайн'
+                   r'|extra_rows|co:g:|ua_finance_crm|cards_clients')  # R3: the «Клиенты» screen and its finance row
 LONG_NUMBER = re.compile(r'(?<!\d)\+?\d[\d\s()-]{8,}\d(?!\d)')
 
 

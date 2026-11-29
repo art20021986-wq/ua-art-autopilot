@@ -24,7 +24,7 @@ def request(day):
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
         'description': 'WHOLESALE-PROBE (owner 2026-11-29: rename «Клиенты аукциона» to «Оптовые клиенты» in the CRM bot): '
                        'reads, read-only, the installed Python files in /home/Carix (top level and ua_* folders) and '
-                       'reports each line that shows «Клиенты аукциона» or (R2) «Кредиты и лизинг», «Индивидуальный заказ», «Аукционы онлайн» with the file '
+                       'reports each line that shows «Клиенты аукциона» or (R2) «Кредиты и лизинг», «Индивидуальный заказ», «Аукционы онлайн», (R3) the «Клиенты» screen code lines with the file '
                        'hash. Code lines only, no data. Temporary always-on task removed after its receipt; no site, CRM, '
                        'source or bot change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
