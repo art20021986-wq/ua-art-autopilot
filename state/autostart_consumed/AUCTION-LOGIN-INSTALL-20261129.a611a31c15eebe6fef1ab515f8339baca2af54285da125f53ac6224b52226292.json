@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T10:03:56Z",
+  "created_at": "2026-11-29T10:02:20Z",
+  "expires_at": "2026-11-29T11:52:20Z",
+  "launch_path": "tasks/launch/AUTO-AUCTION-LOGIN-INSTALL-20261129-20261129T100220Z.json",
+  "launch_sha256": "512e9881b00f7fd04e18b64e09a8c236a90a1b3c5023a5263f14401ace3da8fc",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "auction-login-install-20261129-20261129t100220z",
+  "nonce_reservation_path": "state/autostart_nonces/auction-login-install-20261129-20261129t100220z.json",
+  "nonce_reservation_sha256": "7387bfd4e4925682521f09c5fa8cf0257a20af3d83a7e4c7bb10ef5589d6d2bf",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/AUCTION-LOGIN-INSTALL-20261129.production.json",
+  "production_approval_sha256": "8afa5fd9b175cbc5a4094eb22505fda3276feb9d2e7f1d745c42622ac0262e1e",
+  "production_required": true,
+  "request_path": "tasks/requests/AUCTION-LOGIN-INSTALL-20261129.json",
+  "request_sha256": "a611a31c15eebe6fef1ab515f8339baca2af54285da125f53ac6224b52226292",
+  "request_subject_sha256": "61e0b342de70e6ef40ee18b6997770e596b172c5dfc97ed43f8964b57ae13d03",
+  "run_id": "46250383201",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "1dea97f1c2434b3b57555a888d4f413e82bec780",
+  "status": "CONSUMED",
+  "task_id": "AUCTION-LOGIN-INSTALL-20261129"
+}
