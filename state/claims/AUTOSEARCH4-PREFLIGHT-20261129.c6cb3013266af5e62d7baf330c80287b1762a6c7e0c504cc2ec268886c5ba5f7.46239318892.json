@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "ab26fcf829b40dc8"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-29T08:25:00+00:00",
+      "class": "PACKAGE_TEST_FAILED",
+      "evidence_path": "state/reconciliations/AUTOSEARCH4-PREFLIGHT-20261129.46239318892.authenticated-evidence.json",
+      "message": "Read-only preview stopped on the package's own test in GitHub Actions (test created a session-key file under /home/Carix; passed locally as root) before any remote call; nothing written to the site or CRM. Owner «Да» 96751957; test fixed in #2583; retried as AUTOSEARCH4-PREFLIGHT-20261129-R2.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-29T07:45:42Z",
@@ -42,6 +51,6 @@
   "source_commit": "90270645c5b290e3fae899e9e394a67cf0e29c2d",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-11-29T07:46:42Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-11-29T08:25:00+00:00"
 }

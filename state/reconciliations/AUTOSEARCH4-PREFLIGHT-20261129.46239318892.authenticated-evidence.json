@@ -1,0 +1,17 @@
+{
+  "cause": "package test of cloud/autosearch_004 wrote a session-key file under /home/Carix, which is not writable on the GitHub runner (passed locally as root); fixed in #2583, tests run as user nobody",
+  "claim_before_sha256": "d15637dcc9ac20a27407079c986a7027efaf67d812f435684c3a52cc60b06428",
+  "error": "TEST_FAILED (package tests) -> CONTROLLER_FAILED",
+  "failed_step": "execute / standard / execute: package tests (before any remote call)",
+  "owner_approval": "«Да, давай закончим с телеграммом, потом продолжим все остальное, прошу.» (2026-11-29T08:20:38Z, ios, coordinator chat, event 96751957-191f-42d6-a260-672c948f5764) to clearing only session 51's blocked preview claim",
+  "precedent": "state/reconciliations/USA-LOTS-FIX6-PREVIEW-20261128-R2.46215854226.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-29T08:25:00+00:00",
+  "remote_mode": "preview (reads only), not reached",
+  "retry": "AUTOSEARCH4-PREFLIGHT-20261129-R2",
+  "run_id": "46239318892",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "AUTOSEARCH4-PREFLIGHT-20261129"
+}
