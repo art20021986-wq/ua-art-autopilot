@@ -1,0 +1,133 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABMIRROR-INSTALL-20261129.85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb.json",
+  "autostart_ledger_sha256": "55db94ff80097a1a971a1bd53991fc9ac2bba050e8696ee48588f4348f305dc0",
+  "autostart_source_commit": "7ac318b82964484d937772add2e91ed3759f39d4",
+  "created_at": "2026-11-29T18:22:44Z",
+  "critical_gate_evidence_sha256": "a32692b32c31798d2fd5a7dfba9346ebda6f4f8d7931eddb7a508cc8bbb6e91f",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T18:42:30Z",
+  "heartbeat_at": "2026-11-29T18:42:30Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46294706164",
+    "task_id": "CABMIRROR-INSTALL-20261129",
+    "task_sha256": "85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 693.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 178.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 231.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 150.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 165.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 128.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46294706164-85097760eba648fb",
+  "production_transaction_path": "state/transactions/CABMIRROR-INSTALL-20261129.85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb.46294706164.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-a549658c4b661cde-db3594fbe3c12f8d",
+  "receipt_path": "state/receipts/CABMIRROR-INSTALL-20261129.json",
+  "receipt_sha256": "011f17a891b2d2f1ebe8ecda2bdbbc2abd7dd39296910e3ec3aa721fd8f88b74",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CABMIRROR-INSTALL-20261129.json",
+  "request_sha256": "85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb",
+  "resource_locks": [
+    "PATH_SCOPE:a549658c4b661cde"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "887cbdb233d2da3ce5269009e36539ecc85d7259",
+  "storage_preflight": {
+    "age_seconds": 424.672,
+    "allowed": true,
+    "evidence_path": "state/storage/CABMIRROR-INSTALL-20261129.json",
+    "evidence_sha256": "f070f596f9039f8f4ffd95441098070721a7c26577eed59343a9e69153ef674f",
+    "free_bytes": 16222387712,
+    "heavy": true,
+    "measured_at": "2026-11-29T18:17:01.212850+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 53.65032082285714
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c12de2a8fee66cd29e82e3e4cbb6d8223bc2f68f555471ebe7ad8e396d40a79b",
+    "file_sha256": {
+      "cloud/cabinet_mirror_001/cabinet_mirror.py": "d8274f656fc62235ee6033b6bb8ef7a249a6a8b56b8832f926a90c68163137d8",
+      "cloud/cabinet_mirror_001/candidate_builder.py": "b85bb4959e0db8a6bee6729baaa7beb2003828ddc2e043ba871ef57d1cb2d025",
+      "cloud/cabinet_mirror_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_mirror_001/deployment_bootstrap.py": "1656f79e8d2b928fe63c14ea4ff57c2e97bc9cd9df3c0a9a1fbf2776cd3a5c71",
+      "cloud/cabinet_mirror_001/deployment_remote.py": "7e695f43265824f015592d88f817f79364348191acc06964a534ef6de622289b",
+      "cloud/cabinet_mirror_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_mirror_001/deployment_transport.py": "9fe186e27dd7fbc6e482c2d2ad693c03c2708c5259f05a8da26832d2f29d6a78",
+      "cloud/cabinet_mirror_001/make_release.py": "748224055d640372e106edd5d68fb7381f457c3e4c33166fc138ebf382c9f1b4",
+      "cloud/cabinet_mirror_001/release_constants.py": "dd22c718e6397d90835239374587e077e4194bdfbe5426efb9ac7f1c0dc60227",
+      "cloud/cabinet_mirror_001/test_deployment.py": "6bdca3ca0b77aa733c40ca72969f14a3a567be0096554b4d3221bb711471c9c3",
+      "cloud/cabinet_mirror_001/test_mirror.py": "2a18dad2e71afe753503127a514ff17d61f9da83811cdd16d97019a231a1ab7a",
+      "cloud/cabinet_mirror_001/ua_auction_web.py": "4d0e0408b262809da07dbab57877f4feb1487c94220c8bca670ab4bde3bb80a9",
+      "cloud/cabinet_mirror_001/ua_client_future.py": "c485bdffe65830c3fbe3fcd06941d39049e7263b905b002ad48605496a8b7de9",
+      "cloud/cabinet_mirror_001/ua_client_search.py": "f53cacd779caec69c068b8bcaaa011e9d849a6f0c81cd5f5685e52333261028f",
+      "cloud/cabinet_mirror_001/ua_lot_alerts_web.py": "b9fe096096c23841358a7c5007cf7e6231b5b7844c33b242f77b69285027f948"
+    }
+  },
+  "updated_at": "2026-11-29T18:42:30Z"
+}

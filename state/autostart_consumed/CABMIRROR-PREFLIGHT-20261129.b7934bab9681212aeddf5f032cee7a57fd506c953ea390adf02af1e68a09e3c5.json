@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T18:13:33Z",
+  "created_at": "2026-11-29T18:12:13Z",
+  "expires_at": "2026-11-29T20:02:13Z",
+  "launch_path": "tasks/launch/AUTO-CABMIRROR-PREFLIGHT-20261129-20261129T181213Z.json",
+  "launch_sha256": "c8f7afc5272be6ac13373b7f40a384a332866fe8ad040fe06d3aa611f853d073",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "cabmirror-preflight-20261129-20261129t181213z",
+  "nonce_reservation_path": "state/autostart_nonces/cabmirror-preflight-20261129-20261129t181213z.json",
+  "nonce_reservation_sha256": "b170f29509ab17177e1390ab3901dba5e920dc1436cf664bccf27ec4fc8e1d49",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CABMIRROR-PREFLIGHT-20261129.json",
+  "request_sha256": "b7934bab9681212aeddf5f032cee7a57fd506c953ea390adf02af1e68a09e3c5",
+  "request_subject_sha256": "",
+  "run_id": "46293903317",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "ccc1a16d586a935c5b08d1f1f51137941f8479cc",
+  "status": "CONSUMED",
+  "task_id": "CABMIRROR-PREFLIGHT-20261129"
+}

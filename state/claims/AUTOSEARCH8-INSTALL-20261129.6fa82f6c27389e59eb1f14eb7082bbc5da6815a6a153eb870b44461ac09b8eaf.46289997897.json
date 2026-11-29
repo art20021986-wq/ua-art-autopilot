@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "8c778e84a48ffc12b04d85ba63a11e8702430934d7c1188cc995ad64cafb1e20",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T17:34:18Z",
-  "heartbeat_sequence": 6,
+  "finished_at": "2026-11-29T17:52:19Z",
+  "heartbeat_at": "2026-11-29T17:52:19Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46289997897",
     "task_id": "AUTOSEARCH8-INSTALL-20261129",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 599.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 137.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 125.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46289997897-6fa82f6c27389e59",
   "production_transaction_path": "state/transactions/AUTOSEARCH8-INSTALL-20261129.6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf.46289997897.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-7ac44a060bc870ca-1c55248ca446b4d8",
   "receipt_path": "state/receipts/AUTOSEARCH8-INSTALL-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "29d837e04e884312cf18725e1c1cc7e6997d3041e0a731d1c2cfa7a405f9482f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUTOSEARCH8-INSTALL-20261129.json",
   "request_sha256": "6fa82f6c27389e59eb1f14eb7082bbc5da6815a6a153eb870b44461ac09b8eaf",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "7bd109085e59055d9ce31da0914614e1b3d03caf43af71bf1985d334e1a176e5",
     "file_sha256": {
@@ -99,5 +130,5 @@
       "cloud/autosearch_008/ua_site_roles.py": "13ff282999eaf9e44ac5e31fbedfe459e36289ae5c2b06b2d611f6d0d176a784"
     }
   },
-  "updated_at": "2026-11-29T17:34:18Z"
+  "updated_at": "2026-11-29T17:52:19Z"
 }
