@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T22:39:05Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T22:39:05Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T22:47:13Z",
+  "heartbeat_at": "2026-11-29T22:47:13Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46318779743",
     "task_id": "CRM3BTN-PREFLIGHT-20261129-R5",
     "task_sha256": "e6c644a2a90f59de9f10ce2e41978a00efb8837719707e69d4c3da67a340bb3a"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM3BTN-PREFLIGHT-20261129-R5.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "32bc9ecc038fcb7a21c09cf3bcf4b68382a89aa4d6ec0187dc06423a1d615521",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM3BTN-PREFLIGHT-20261129-R5.json",
   "request_sha256": "e6c644a2a90f59de9f10ce2e41978a00efb8837719707e69d4c3da67a340bb3a",
   "resource_locks": [
@@ -29,8 +31,34 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "08272177c9f017fc4765b3b66bcde846c9668baf",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90846662656,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.376
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T22:39:05Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "2b0f6377af2ca43fe002cb5ccbd9bc83eeb2481950b4e448b01b719043ce511c",
+    "file_sha256": {
+      "cloud/crm_three_buttons_001/candidate_builder.py": "8e92351c11322df6f8219eb085ce1d92cf698271e8a120b31681742a17ad65aa",
+      "cloud/crm_three_buttons_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_three_buttons_001/deployment_bootstrap.py": "ea981d77ff7b8f4023c32def7bf1f272d6599a7fa944de0d41fb5b3b2c24407e",
+      "cloud/crm_three_buttons_001/deployment_remote.py": "f08312a3cf2696b11eeefa97607ed14f4dcd783dddafa7f8a8c23a31fef1ff91",
+      "cloud/crm_three_buttons_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_three_buttons_001/deployment_transport.py": "4c41305ae364c59825fdf9d4ae242ceae381a53a6f8b21cec452692290fa4cd4",
+      "cloud/crm_three_buttons_001/edit_menu_extra.py": "1e2580cc337a77e4cc2097372db5f552140c7d818fc59f75d7797690cee957e1",
+      "cloud/crm_three_buttons_001/make_release.py": "885f4043f7cedf738835773c382f7c004cbad15b1b9bc6c48272c60b44802e92",
+      "cloud/crm_three_buttons_001/release_constants.py": "ace7e655fb8dfaac5b46d404469de254ab62abd4ad741d6749f2bb6e187b1918",
+      "cloud/crm_three_buttons_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/crm_three_buttons_001/test_menu_extra.py": "ddcfe012ebe273df86a457c1d9b95e0ab992d42ee0de4d66307c3925cd94ba32",
+      "cloud/crm_three_buttons_001/test_release.py": "1eee695dc6d112b22f8822c56cc962bfa182d78372c542b107263bfe19ea4251"
+    }
+  },
+  "updated_at": "2026-11-29T22:47:13Z"
 }
