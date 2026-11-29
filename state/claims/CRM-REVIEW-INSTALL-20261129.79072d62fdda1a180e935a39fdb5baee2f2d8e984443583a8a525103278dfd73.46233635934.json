@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "54bfd761f65266cc64da8b1fed7a1b3c46dc836e5919f96c93917a912f01e543",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T06:37:10Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-11-29T06:50:05Z",
+  "heartbeat_at": "2026-11-29T06:50:05Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46233635934",
     "task_id": "CRM-REVIEW-INSTALL-20261129",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 556.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 154.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46233635934-79072d62fdda1a18",
   "production_transaction_path": "state/transactions/CRM-REVIEW-INSTALL-20261129.79072d62fdda1a180e935a39fdb5baee2f2d8e984443583a8a525103278dfd73.46233635934.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-REVIEW-INSTALL-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "e927eb5fb894db86664b6a3837e8730eeb8348a7242607c903b5d2a7f6310a53",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-REVIEW-INSTALL-20261129.json",
   "request_sha256": "79072d62fdda1a180e935a39fdb5baee2f2d8e984443583a8a525103278dfd73",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "83d557ff937f8d0cdeb8d3ef1b31522a00bc6ac17425c4d3cace83c3bcf29e22",
     "file_sha256": {
@@ -88,5 +111,5 @@
       "cloud/crm_review_link_001/ua_review_link.py": "92714c9462dcc0fd3c8b7ef66018d054f264adfad2fa500b0429d69ab166a375"
     }
   },
-  "updated_at": "2026-11-29T06:37:10Z"
+  "updated_at": "2026-11-29T06:50:05Z"
 }
