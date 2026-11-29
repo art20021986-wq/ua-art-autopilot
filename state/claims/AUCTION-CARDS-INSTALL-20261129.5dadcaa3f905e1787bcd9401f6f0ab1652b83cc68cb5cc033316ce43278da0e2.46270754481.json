@@ -1,0 +1,145 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-CARDS-INSTALL-20261129.5dadcaa3f905e1787bcd9401f6f0ab1652b83cc68cb5cc033316ce43278da0e2.json",
+  "autostart_ledger_sha256": "8a314c44d38e6bb9d64aae3e0a38316cf04085c063d2949b35f2706ad59503a2",
+  "autostart_source_commit": "7f35a26d41e5bf5187770c6c5c4210929e363e47",
+  "created_at": "2026-11-29T14:05:44Z",
+  "critical_gate_evidence_sha256": "e534caf7dce87ab7e0b6ec2e464c8cc1b4f73503ebc8fb66155fa66d84cfb8cd",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T14:27:19Z",
+  "heartbeat_at": "2026-11-29T14:27:19Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46270754481",
+    "task_id": "AUCTION-CARDS-INSTALL-20261129",
+    "task_sha256": "5dadcaa3f905e1787bcd9401f6f0ab1652b83cc68cb5cc033316ce43278da0e2"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 460.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 106.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 88.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 110.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 184.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 144.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 191.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 146.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46270754481-5dadcaa3f905e178",
+  "production_transaction_path": "state/transactions/AUCTION-CARDS-INSTALL-20261129.5dadcaa3f905e1787bcd9401f6f0ab1652b83cc68cb5cc033316ce43278da0e2.46270754481.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-6019666cda81ac0d-fe0db9742ba9e5c1",
+  "receipt_path": "state/receipts/AUCTION-CARDS-INSTALL-20261129.json",
+  "receipt_sha256": "9f0f546d9f6abfa683d1742aacb3c2a244557fa2c7f036990da3849fd3e073cb",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUCTION-CARDS-INSTALL-20261129.json",
+  "request_sha256": "5dadcaa3f905e1787bcd9401f6f0ab1652b83cc68cb5cc033316ce43278da0e2",
+  "resource_locks": [
+    "PATH_SCOPE:6019666cda81ac0d"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "318b0d6b11f0caf27be6278c7b9c4e9784a2a5f9",
+  "storage_preflight": {
+    "age_seconds": 611.914,
+    "allowed": true,
+    "evidence_path": "state/storage/AUCTION-CARDS-INSTALL-20261129.json",
+    "evidence_sha256": "09cf015e977854fe1e47fd0d1e7d1b4ba8c039c00ba8369554d0dfe2cbd184c3",
+    "free_bytes": 16574950912,
+    "heavy": true,
+    "measured_at": "2026-11-29T13:56:52.795294+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.642997394285715
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "d023ff3bce1c07b9951a6d676fd4d4f32b27a9fd1206d9ea4eb0c73a450b7647",
+    "file_sha256": {
+      "cloud/auction_cards_p1/candidate_builder.py": "7c08580876be8debff65fc9b5e27b78a5090b34040a6251fcafe7597ce3d7243",
+      "cloud/auction_cards_p1/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/auction_cards_p1/deployment_bootstrap.py": "8a8611bb0b437510ac91d89be790d08473409c455695f88fd915f95bc848747f",
+      "cloud/auction_cards_p1/deployment_remote.py": "a65b5f2ad1ab2ea88ec083d4822e243bc30113bcccd3be633acffefafd216194",
+      "cloud/auction_cards_p1/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/auction_cards_p1/deployment_transport.py": "acebf7a2f9acc5fc444dc889280874d47ea936a18556149cb0d88ec6868571e0",
+      "cloud/auction_cards_p1/make_release.py": "1d4640f36b44bfa419ae631b884ea266671e2cba8dce295c57c5068c1694a188",
+      "cloud/auction_cards_p1/names.py": "88c4af41aa84fb835e4744fd08f2b6c916a46f2f74796964261e3e58a954516e",
+      "cloud/auction_cards_p1/release_constants.py": "dfc6b6b3ca588aa0b69f8575be1fd2ba6e37e70dcf7900adedc15e33a303840e",
+      "cloud/auction_cards_p1/test_deployment.py": "7748de4516e9800197b669b2fdca7a125bb9cbc21bc3fdb4bfac1e749a1d5743",
+      "cloud/auction_cards_p1/test_release.py": "3d7869ac74ee9bc74869507bf3a6cf82afa9d21ae9294aa6e8cdadc04ffe040f"
+    }
+  },
+  "updated_at": "2026-11-29T14:27:19Z"
+}

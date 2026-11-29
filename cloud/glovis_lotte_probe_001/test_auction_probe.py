@@ -137,10 +137,44 @@ class RemoteTests(unittest.TestCase):
         FakeBrowser.answers[remote.LOTTE_LOGIN] = (200, '', '<p>보안문자를 입력하세요</p><div class="g-recaptcha"></div>')
         value = self.run_report()
         self.assertEqual(value['status'], 'STOPPED_SECOND_STEP')
-        self.assertEqual(json.loads(self.sites.read_text())[remote.key('owner-id')], {'lotte': 'stopped'})
+        self.assertEqual(json.loads(self.sites.read_text())[remote.key('owner-id')], {'lotte': 'captcha'})
         FakeBrowser.log = []
         self.run_report()
         self.assertEqual(self.lotte_posts(), [])  # not tried again either
+
+    def test_page_words_alone_do_not_stop(self):
+        # R1: Lotte shows «인증번호» (remote-bidding sign-up) on its pages; that is not a login step
+        FakeBrowser.answers[remote.LOTTE_LOGIN_PAGE] = (200, '', '<form id="loginForm"><input name="userId"></form>'
+                                                                  '<p>원격경매 인증번호 발송</p>')
+        self.assertEqual(self.run_report()['status'], 'PASS')
+
+    def test_captcha_on_login_page_sends_nothing_and_is_not_an_attempt(self):
+        FakeBrowser.answers[remote.LOTTE_LOGIN_PAGE] = (200, '', '<form id="loginForm"><div class="g-recaptcha"></div>'
+                                                                  '</form>')
+        value = self.run_report()
+        self.assertEqual(value['status'], 'STOPPED_SECOND_STEP')
+        self.assertIn('g-recaptcha', value['lotte'][0]['lotte']['mark'])
+        self.assertEqual(self.lotte_posts(), [])
+        self.assertFalse(self.sites.exists())
+
+    def test_r1_stop_without_sending_is_tried_again(self):
+        self.sites.write_text(json.dumps({remote.key('owner-id'): {'lotte': 'stopped'}}))
+        self.assertEqual(self.run_report()['lotte'][0]['lotte']['status'], 'PASS')
+
+    def test_working_login_reads_the_list_in_detail(self):
+        self.run_report()
+        FakeBrowser.log = []
+        FakeBrowser.answers[remote.LOTTE_LIST] = (200, remote.LOTTE + remote.LOTTE_LIST, LIST.replace(
+            '<html>', '<html><form id="listForm"><input type="hidden" name="pageIndex" value="1">'
+                      '<select name="searchAuctDt"><option value="20261130" selected>11.30</option></select></form>'
+                      '<p>총 출품대수 711대</p><img src="/img/car/1001.jpg"><a onclick="fnDetail(1001)">x</a>'))
+        value = self.run_report()
+        lotte = value['lotte'][0]['lotte']
+        self.assertEqual(lotte['list_form'], [('pageIndex', '1'), ('searchAuctDt', '[N]')])
+        self.assertEqual(self.lotte_posts()[-1][2], {'pageIndex': '1', 'searchAuctDt': '20261130'})
+        self.assertIn('/img/car/1001.jpg', lotte['list_post']['detail']['images'])
+        self.assertIn('fnDetail(1001)', lotte['list_post']['detail']['onclicks'])
+        self.assertNotIn('Secret#1', json.dumps(value, ensure_ascii=False))
 
     def test_no_accounts_yet(self):
         self.logins.unlink()

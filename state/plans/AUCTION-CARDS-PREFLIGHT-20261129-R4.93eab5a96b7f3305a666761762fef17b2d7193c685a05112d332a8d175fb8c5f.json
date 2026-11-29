@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-CARDS-PREFLIGHT-20261129-R4.93eab5a96b7f3305a666761762fef17b2d7193c685a05112d332a8d175fb8c5f.json",
+  "autostart_ledger_sha256": "eca38ac8169a74f2d278227677e9f05044e31685e09c65802f8e38f47cc05231",
+  "autostart_source_commit": "7892d5233ca66df4f225f1a4f546dd7aae205f23",
+  "created_at": "2026-11-29T13:54:28Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46269744870",
+    "task_id": "AUCTION-CARDS-PREFLIGHT-20261129-R4",
+    "task_sha256": "93eab5a96b7f3305a666761762fef17b2d7193c685a05112d332a8d175fb8c5f"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-ab2116c3ed861e54-2039340d98ae7892",
+  "request_path": "tasks/requests/AUCTION-CARDS-PREFLIGHT-20261129-R4.json",
+  "resource_locks": [
+    "PATH_SCOPE:ab2116c3ed861e54"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

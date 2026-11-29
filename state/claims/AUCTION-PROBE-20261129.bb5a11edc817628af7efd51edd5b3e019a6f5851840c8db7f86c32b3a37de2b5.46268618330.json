@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T13:41:22Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T13:41:22Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T13:46:51Z",
+  "heartbeat_at": "2026-11-29T13:46:51Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46268618330",
     "task_id": "AUCTION-PROBE-20261129",
     "task_sha256": "bb5a11edc817628af7efd51edd5b3e019a6f5851840c8db7f86c32b3a37de2b5"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-36e3e305f553ca20-99a2ee035938cb40",
   "receipt_path": "state/receipts/AUCTION-PROBE-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "c9d928b98bcb855af2fb61d4793e617aa7e088a271ce68478211c0ff7cd0ed77",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUCTION-PROBE-20261129.json",
   "request_sha256": "bb5a11edc817628af7efd51edd5b3e019a6f5851840c8db7f86c32b3a37de2b5",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "7db65bb1fdf491b4e5fd03296d2740c37a72f475",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90932883456,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.32
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T13:41:22Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "b8d53aed483a072d1914cea4bf5104bc38873f4109dab55fb18f8e942923c26b",
+    "file_sha256": {
+      "cloud/glovis_lotte_probe_001/bootstrap.py": "fd3bb808de6653e2769eabd92073f6a76d1be327f9948322d6d5b28bff31d035",
+      "cloud/glovis_lotte_probe_001/make_request.py": "18ef1994cead4bfd1eb965550e3c816850abef76480af2b60d6207d2b15d14dd",
+      "cloud/glovis_lotte_probe_001/source_remote.py": "eacea6af44bf58b7b70a202ff5e254102197615b27e6f2b03ae52e29b49f7ef5",
+      "cloud/glovis_lotte_probe_001/test_auction_probe.py": "96b12fe2412415b487962b0f0bd2c1799e7948df00c2dc8ef2065279c5eb66f6",
+      "cloud/glovis_lotte_probe_001/transport.py": "562f95db4a97aaac6a644f8e84bd68493782ad368033ac46187032cb99e05fda"
+    }
+  },
+  "updated_at": "2026-11-29T13:46:51Z"
 }

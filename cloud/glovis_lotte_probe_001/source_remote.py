@@ -37,7 +37,10 @@ LOTTE_CHECK = '/hp/auct/cmm/selectAuctMemLoginCheckAjax.do'
 LOTTE_LOGIN = '/hp/auct/cmm/actionLogin.do'
 LOTTE_LIST = '/hp/auct/myp/entry/selectMypEntryList.do'
 PAUSE = 4
-SECOND_STEP = re.compile(r'(?i)captcha|recaptcha|자동입력|보안문자|인증번호|otp|본인인증|휴대폰 인증')
+# A real second step in the markup (a captcha widget or image, a code field); page words like «인증번호» alone are not
+# one (Lotte shows them on every page for remote-bidding sign-up) — R1 stopped on them before sending anything.
+SECOND_STEP = re.compile(r'(?i)g-recaptcha|class="[^"]*captcha|id="[^"]*captcha|captcha\.(?:do|jsp|png)|name="[^"]*(?:otp|certNo|authNo)')
+TRIED = ('ok', 'refused', 'captcha')  # a login was really sent; R1's «stopped» (nothing sent) is tried again
 LONG_NUMBER = re.compile(r'\d{6,}')
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
 PHONE = re.compile(r'01[016789][-\s]?\d{3,4}[-\s]?\d{4}')
@@ -123,6 +126,12 @@ class Browser:
             return error.code, error.geturl(), error.read(1024 * 1024).decode('utf-8', 'replace')
 
 
+def snippet(html):
+    """The cleaned text around a second-step mark, or '' (no second step)."""
+    match = SECOND_STEP.search(html)
+    return clean(re.sub(r'\s+', ' ', html[max(0, match.start() - 60):match.end() + 60])) if match else ''
+
+
 def page_shape(html, secrets=(), rows_kept=3):
     """Forms (action and field names), selects (name, option count), tables (columns, row count, a few cleaned rows),
     the .do addresses its scripts call, and whether a second step (captcha, SMS) shows."""
@@ -143,16 +152,50 @@ def page_shape(html, secrets=(), rows_kept=3):
     calls = sorted(set(re.findall(r'["\'](/[\w/]+\.do)', html)))[:80]
     return {'title': clean(text((re.findall(r'(?is)<title>(.*?)</title>', html) or [''])[0]), secrets)[:120],
             'forms': forms[:20], 'selects': selects, 'tables': tables, 'calls': calls,
-            'second_step': bool(SECOND_STEP.search(text(html))) or bool(re.search(r'(?i)g-recaptcha|captcha', html)),
+            'second_step': snippet(html),
             'text': clean(text(html), secrets)[:600]}
 
 
-def lotte(account, secrets):
-    """One login attempt; on success one read of the exhibited-car list. -> (site result, accepted or None)."""
+def form_values(html, form_id):
+    """Field name -> default value of one form (inputs and the selected option of selects)."""
+    match = re.search(r'(?is)<form\b[^>]*id="%s".*?</form>' % form_id, html)
+    if not match:
+        return []
+    values = []
+    for tag in re.findall(r'(?is)<input\b[^>]*>', match.group(0)):
+        a = attrs(tag)
+        if a.get('name') and a.get('type', 'text').lower() not in ('checkbox', 'radio', 'button', 'submit'):
+            values.append((a['name'], a.get('value', '')))
+    for name, body in re.findall(r'(?is)<select\b[^>]*name="([^"]+)"[^>]*>(.*?)</select>', match.group(0)):
+        chosen = re.search(r'(?is)<option\b([^>]*\bselected\b[^>]*)>', body) or re.search(r'(?is)<option\b([^>]*)>', body)
+        values.append((name, attrs(chosen.group(1)).get('value', '') if chosen else ''))
+    return values
+
+
+def list_detail(html, secrets):
+    """R3 (read only): the car list as the browser gets it — the list area after the total, cleaned, the scripts that
+    load or page it, and sample image / detail addresses. Enough to write the collector; nothing is clicked."""
+    start = html.find('총 출품대수')
+    area = html[start:] if start >= 0 else html
+    area = re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>', '', area)
+    area = re.sub(r'\n\s*\n+', '\n', area)
+    scripts = [clean(re.sub(r'\s+', ' ', s), secrets)[:1500] for s in re.findall(r'(?is)<script\b[^>]*>(.*?)</script>', html)
+               if re.search(r'(?i)selectMypEntry|pageIndex|fn_search|fnSearch|ajax', s)][:8]
+    return {'area': clean(area, secrets)[:12000], 'scripts': scripts,
+            'images': sorted(set(re.findall(r'(?i)src="([^"]+\.(?:jpe?g|png|webp)[^"]*)"', area)))[:12],
+            'onclicks': sorted(set(clean(o, secrets) for o in re.findall(r'(?i)onclick="([^"]{0,160})"', area)))[:30]}
+
+
+def lotte(account, secrets, deep=False):
+    """One login attempt; on success one read of the exhibited-car list. -> (site result, accepted or None).
+    deep (R3, an account that already logged in): also the list's form defaults, the list sent once with them, and its
+    detail (list_detail)."""
     browser = Browser(LOTTE)
     status, _, page = browser.fetch(LOTTE_LOGIN_PAGE)
-    if SECOND_STEP.search(text(page)):
-        return {'status': 'SECOND_STEP_ON_LOGIN_PAGE', 'requests': browser.requests}, None
+    form = re.search(r'(?is)<form\b[^>]*id="loginForm".*?</form>', page)
+    mark = snippet(form.group(0) if form else page)
+    if mark:  # nothing sent: not an attempt
+        return {'status': 'SECOND_STEP_ON_LOGIN_PAGE', 'mark': mark, 'requests': browser.requests}, 'page'
     data = [('userId', account['login']), ('userPwd', account['password']), ('resultCd', '')]
     status, _, raw = browser.fetch(LOTTE_CHECK, data, ajax=True)
     try:
@@ -167,14 +210,23 @@ def lotte(account, secrets):
     status, url, page = browser.fetch(LOTTE_LOGIN, data)
     after = page_shape(page, secrets)
     if after['second_step']:
-        return {'status': 'SECOND_STEP_AFTER_LOGIN', 'http': status, 'url': clean(urllib.parse.urlsplit(url).path),
+        return {'status': 'SECOND_STEP_AFTER_LOGIN', 'mark': after['second_step'], 'http': status, 'url': clean(urllib.parse.urlsplit(url).path),
                 'page': after, 'requests': browser.requests}, None
     status, url, listing = browser.fetch(LOTTE_LIST)
     path = urllib.parse.urlsplit(url).path
     logged_in = 'viewLoginUsr' not in path
-    return {'status': 'PASS' if logged_in else 'LOGIN_NOT_KEPT', 'check_extra': extra, 'list_http': status,
-            'list_path': clean(path), 'list': page_shape(listing, secrets, rows_kept=5) if logged_in else None,
-            'requests': browser.requests, 'no_bid_placed': True}, logged_in
+    value = {'status': 'PASS' if logged_in else 'LOGIN_NOT_KEPT', 'check_extra': extra, 'list_http': status,
+             'list_path': clean(path), 'list': page_shape(listing, secrets, rows_kept=5) if logged_in else None,
+             'requests': browser.requests, 'no_bid_placed': True}
+    if deep and logged_in:
+        defaults = form_values(listing, 'listForm')
+        value['list_form'] = [(n, clean(v, secrets)[:40]) for n, v in defaults]
+        value['list_get'] = list_detail(listing, secrets)
+        status, url, sent = browser.fetch(LOTTE_LIST, defaults or [('pageIndex', '1')])
+        value['list_post'] = {'http': status, 'path': clean(urllib.parse.urlsplit(url).path),
+                              'detail': list_detail(sent, secrets)}
+        value['requests'] = browser.requests
+    return value, logged_in
 
 
 def glovis_page():
@@ -200,14 +252,17 @@ def report(logins=LOGINS, sites_path=SITES):
         id_ = key(account['login'])
         memory = sites.setdefault(id_, {})
         entry = {'account': mask(account['login'])}
-        if 'lotte' in memory:
+        if memory.get('lotte') == 'ok':  # R3: this login works on Lotte; read the list in detail
+            entry['lotte'], _ = lotte(account, secrets, deep=True)
+        elif memory.get('lotte') in TRIED:
             entry['lotte'] = {'status': 'ALREADY_TRIED', 'result': memory['lotte']}
         else:
             result, accepted = lotte(account, secrets)
-            memory['lotte'] = {True: 'ok', False: 'refused', None: 'stopped'}[accepted]
-            save_sites(sites, sites_path)
+            if accepted != 'page':
+                memory['lotte'] = {True: 'ok', False: 'refused', None: 'captcha'}[accepted]
+                save_sites(sites, sites_path)
             entry['lotte'] = result
-            if accepted is None:
+            if accepted in (None, 'page'):
                 value['lotte'].append(entry)
                 value['status'] = 'STOPPED_SECOND_STEP'
                 return value

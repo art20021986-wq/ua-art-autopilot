@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/glovis_lotte_probe_001/20261129-R3.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "7ced5e601298adc0333c91c57d7db785a132c2d1d18b5d696598453e4e44eb00",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46274269591",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "AUCTION-PROBE-20261129-R3",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

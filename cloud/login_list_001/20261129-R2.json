@@ -1,0 +1,34 @@
+{
+  "blocked": 0,
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 1175.711037,
+    "next_reset_time": "2026-11-30T10:35:19+00:00"
+  },
+  "logins": 1,
+  "messages": [
+    {
+      "blocked": false,
+      "own_login_found": false,
+      "phone_is_client": false,
+      "sent": true,
+      "shared_password": false,
+      "telegram_phones": 0
+    },
+    {
+      "blocked": false,
+      "own_login_found": false,
+      "phone_is_client": false,
+      "sent": true,
+      "shared_password": false,
+      "telegram_phones": 0
+    }
+  ],
+  "mode": "probe",
+  "recipients": 2,
+  "remote_write_count": 0,
+  "run_id": "46281990826",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "LOGIN-LIST-20261129-R2"
+}

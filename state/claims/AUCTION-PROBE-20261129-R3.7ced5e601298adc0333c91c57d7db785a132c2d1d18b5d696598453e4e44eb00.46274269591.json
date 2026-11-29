@@ -1,0 +1,57 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-PROBE-20261129-R3.7ced5e601298adc0333c91c57d7db785a132c2d1d18b5d696598453e4e44eb00.json",
+  "autostart_ledger_sha256": "bc9d573ba73163660b98038cdb1affdb45e050ee179377e97d8522d266365b41",
+  "autostart_source_commit": "f9d0bf2a4175bb971242d11b3bd1d918b59e5feb",
+  "created_at": "2026-11-29T14:54:39Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T14:59:51Z",
+  "heartbeat_at": "2026-11-29T14:59:51Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46274269591",
+    "task_id": "AUCTION-PROBE-20261129-R3",
+    "task_sha256": "7ced5e601298adc0333c91c57d7db785a132c2d1d18b5d696598453e4e44eb00"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-36e3e305f553ca20-99a2ee035938cb40",
+  "receipt_path": "state/receipts/AUCTION-PROBE-20261129-R3.json",
+  "receipt_sha256": "5421fcd47a8bc5c9015c7f9feb64e35d54a87b4c64a6210868cb4b7ebc8a9f3f",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUCTION-PROBE-20261129-R3.json",
+  "request_sha256": "7ced5e601298adc0333c91c57d7db785a132c2d1d18b5d696598453e4e44eb00",
+  "resource_locks": [
+    "PATH_SCOPE:36e3e305f553ca20"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0afb0f5eb3933ce48eae939d09dce56e337e90dc",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90902077440,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.34
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "b8d53aed483a072d1914cea4bf5104bc38873f4109dab55fb18f8e942923c26b",
+    "file_sha256": {
+      "cloud/glovis_lotte_probe_001/bootstrap.py": "fd3bb808de6653e2769eabd92073f6a76d1be327f9948322d6d5b28bff31d035",
+      "cloud/glovis_lotte_probe_001/make_request.py": "18ef1994cead4bfd1eb965550e3c816850abef76480af2b60d6207d2b15d14dd",
+      "cloud/glovis_lotte_probe_001/source_remote.py": "74dab17d146accdfab156d22f2d4c6702439b02f3e8cbc0903484ffda76fc9a7",
+      "cloud/glovis_lotte_probe_001/test_auction_probe.py": "865f512531e332342e7302f929477e9547e4ca6219e79992f8f9daf88ce9f475",
+      "cloud/glovis_lotte_probe_001/transport.py": "562f95db4a97aaac6a644f8e84bd68493782ad368033ac46187032cb99e05fda"
+    }
+  },
+  "updated_at": "2026-11-29T14:59:51Z"
+}
