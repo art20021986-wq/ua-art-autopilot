@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-TRIM-INSTALL-20261129.dae42122de16cee979e5695f0ae7833889e27ee5e37cfb1d1ae819e936025126.json",
+  "autostart_ledger_sha256": "8079c7f97e798396e7dc67c7541392117d0ee39c59184798bb298770909cdb62",
+  "autostart_source_commit": "d23b156e27434584d7e2f3cc50fc5cbe3e234410",
+  "created_at": "2026-11-29T04:39:24Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-29T04:39:24Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46225645090",
+    "task_id": "JAPAN-TRIM-INSTALL-20261129",
+    "task_sha256": "dae42122de16cee979e5695f0ae7833889e27ee5e37cfb1d1ae819e936025126"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-c001b5ad785704fa-3ecbd21a56fc5bea",
+  "receipt_path": "state/receipts/JAPAN-TRIM-INSTALL-20261129.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/JAPAN-TRIM-INSTALL-20261129.json",
+  "request_sha256": "dae42122de16cee979e5695f0ae7833889e27ee5e37cfb1d1ae819e936025126",
+  "resource_locks": [
+    "PATH_SCOPE:c001b5ad785704fa"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c2ca4e35b25eda83c8f830caf0743fccb732b714",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-29T04:39:24Z"
+}
