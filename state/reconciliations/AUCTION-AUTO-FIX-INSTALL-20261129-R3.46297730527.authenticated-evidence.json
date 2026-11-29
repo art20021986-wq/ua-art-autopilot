@@ -1,0 +1,18 @@
+{
+  "cause": "cloud/lotte_fix_001/release_constants.INSTALL_TASK = 'AUCTION-AUTO-FIX-INSTALL-20261129' while the request is -R3 -> deployment_controller.context() RuntimeError('TASK_IDENTITY')",
+  "claim_before_sha256": "1a7e18b29ed451a8cd5b99b5f1fd0c47adf5eb35e2efdb7739d868e00e646a7e",
+  "crm_unchanged": true,
+  "error": "RuntimeError: TASK_IDENTITY -> BACKUP_CONTROLLER_FAILED:1",
+  "failed_step": "execute / critical / backup (controller context check, before any remote call)",
+  "halt_archive": "state/halt_history/AUCTION-AUTO-FIX-INSTALL-20261129-R3.46297730527/halt.json",
+  "live_verify": "2026-11-29 ~18:59Z coordinator curl: /video/index.html, /video/korea.html = 200",
+  "owner_statement": "«Да» (2026-11-29T19:08:42Z, ios, session 51 chat, reply to the halt notice, event 59139929-c8ec-4086-8c57-4dc123712bb2) to lifting the emergency halt",
+  "precedent": "state/reconciliations/USA-PAGE-INSTALL-20261128.46161221342.authenticated-evidence.json",
+  "production_transaction_status": "PREPARING (opened_at null, backup_receipt null)",
+  "protected_files_unchanged": true,
+  "recorded_at": "2026-11-29T19:09:13+00:00",
+  "retry": "after session 51: constants fixed -> new preview -> install within 30 min (session 40)",
+  "run_id": "46297730527",
+  "task_id": "AUCTION-AUTO-FIX-INSTALL-20261129-R3",
+  "workflow_conclusion": "failure"
+}
