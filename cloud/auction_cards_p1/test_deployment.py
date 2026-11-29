@@ -262,7 +262,9 @@ class PublicVerificationTests(unittest.TestCase):
     def response(self,request,timeout):
         url=request.full_url
         import candidate_builder as cb
-        if url.endswith(('/korea.html','/japan.html')):
+        if url.endswith('/usa.html'):
+            body='<html><head>'+cb.STYLE_HEAD[1]+'</head><body>'+'x'*300+cb.STRIP_LINE[1]+'</html>'
+        elif url.endswith(('/korea.html','/japan.html')):
             body='<html><head><link href="/video/order/'+cb.STYLE_LINK[1]+'"></head><body><dialog id="kl-card"></dialog>'+'x'*300+'<script>'+cb.GEAR[1]+'</script>'+cb.STRIP_LINE[1]+'</html>'
         elif url.endswith('lot-card.css'):
             body='/* LOT-CARD-LANDSCAPE-001 */'+' '*100
@@ -327,7 +329,7 @@ class SmokeTests(unittest.TestCase):
         import candidate_builder as cb
         here = Path(__file__).resolve().parent
         fixtures = {cb.KOREA: 'korea_live.html', cb.JAPAN: 'japan_live.html', cb.COLLECT: 'collect_live.txt',
-                    cb.PUBLIC: 'public_live.txt', cb.VIEWS: 'views_live.txt', cb.STYLE: 'lot_card_live.css'}
+                    cb.PUBLIC: 'public_live.txt', cb.VIEWS: 'views_live.txt', cb.STYLE: 'lot_card_live.css', cb.USA: 'usa_live.html'}
         with tempfile.TemporaryDirectory() as folder, patch.object(remote, 'ROOT', Path(folder)):
             root = Path(folder)
             for name in ('start_safe.py', 'run_all.py', 'team_bot.py', 'lead_bot.py', 'db.py', 'publication_fence.py',
