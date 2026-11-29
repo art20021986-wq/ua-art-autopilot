@@ -1,0 +1,17 @@
+{
+  "cause": "package test cloud/usa_lots_fix_006/test_release.py read the USA-PAGE-R2 receipt, which also lists video/usa.html, while the check expected collector files only (KeyError 'video/usa.html'); fixed in #2502",
+  "claim_before_sha256": "39b248e6e1d31c9949c52345dbad5c3cf803ec798b6c680c2e155487cd15a860",
+  "error": "TEST_FAILED:cloud/usa_lots_fix_006/test_release.py (KeyError 'video/usa.html') -> CONTROLLER_FAILED",
+  "failed_step": "execute / standard / execute: package tests (before any remote call)",
+  "owner_approval": "«Да» (2026-11-29T03:21:27Z, ios, session 45 chat, event 2f02b1e3-25f0-41a7-a1df-81390724392f) to clearing this blocked preview claim",
+  "precedent": "state/reconciliations/GSC-REPORT-20261125.45567868785.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-29T03:25:00+00:00",
+  "remote_mode": "preview (reads only), not reached",
+  "retry": "USA-LOTS-FIX6-PREVIEW-20261128-R4",
+  "run_id": "46215854226",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "USA-LOTS-FIX6-PREVIEW-20261128-R2"
+}
