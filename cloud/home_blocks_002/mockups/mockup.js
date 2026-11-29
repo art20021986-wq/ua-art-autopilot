@@ -78,7 +78,7 @@ async function render(p, v){
     // duplicates: auction kicker hidden, stages kicker hidden, order H1 moved into its head (text unchanged)
     document.querySelector('.ua-kr-auc .ey').style.display='none';
     document.querySelector('#stages .section-kicker').style.display='none';
-    const h1=document.querySelector('.hero.ua-order-first h1'); const oh=document.querySelector('.hb-ord h2'); h1.className='hb-h1'; oh.replaceWith(h1);
+    const h1=document.querySelector('.hero.ua-order-first h1'); const oh=document.querySelector('.hb-ord h2'); h1.className='hb-h1'; h1.textContent='Авто під замовлення'; h1.dataset.uk='Авто під замовлення'; h1.dataset.ru='Авто под заказ'; h1.dataset.ka='ავტომობილი შეკვეთით'; oh.replaceWith(h1);
     document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'});
     if(v==='A3'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');const d=document.createElement('div');d.innerHTML=OWN;st.parentNode.insertBefore(d.firstChild,st);ph.remove();}
     if(v==='A2'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');st.parentNode.insertBefore(ph,st);}
