@@ -1,0 +1,422 @@
+{
+  "accounts": 2,
+  "glovis_login_page": {
+    "/login.do": {
+      "http": 200,
+      "shape": {
+        "calls": [],
+        "forms": [],
+        "second_step": "",
+        "selects": [],
+        "tables": [],
+        "text": "Skip to content --> 오토벨 스마트 옥션 회원님의 안전한 스마트옥션 거래를 위해 로그인 후 1시간 동안 서비스 이용이 없어 세션 타임아웃이 되었습니다. 서비스 이용 필요 시 메인화면에서 재접속 시도 부탁드립니다. 감사합니다. For your safe Smart Auction transaction, your session has timed out due to 1 hour of inactivity after login. If you need to continue using the service, please try reconnecting from the main screen. Thank you. 이전 페이지로 바로가기 -->",
+        "title": "현대글로비스"
+      },
+      "url": "/login.do"
+    },
+    "/robots.txt": {
+      "http": 200,
+      "shape": {
+        "calls": [],
+        "forms": [],
+        "second_step": "",
+        "selects": [],
+        "tables": [],
+        "text": "User-agent: * Disallow: /",
+        "title": ""
+      },
+      "url": "/robots.txt"
+    },
+    "requests": 2
+  },
+  "login_attempted": {},
+  "lotte": [
+    {
+      "account": "31***",
+      "lotte": {
+        "check_extra": {
+          "auPswdUptEndYn": "N",
+          "feeEndDtType": "isIncluded"
+        },
+        "list": {
+          "calls": [
+            "/cm/cmm/downImgFile.do",
+            "/cmm/actionLogout.do",
+            "/cmm/viewLoginLpointUsr.do",
+            "/cmm/viewLoginUsr.do",
+            "/hp/auct/cmm/actionLogout.do",
+            "/hp/auct/cmm/selectAuctMemPwdChkAjax.do",
+            "/hp/auct/cmm/selectAuctSchdlList.do",
+            "/hp/auct/cmm/updateAuctMemPswdAfterAjax.do",
+            "/hp/auct/cmm/uptPersonAgreeYn.do",
+            "/hp/auct/cmm/viewMain.do",
+            "/hp/auct/myp/entry/deleteHpConcList.do",
+            "/hp/auct/myp/entry/insertHpConcList.do",
+            "/hp/auct/myp/entry/insertOrDeleteMypEntryConcernInfo.do",
+            "/hp/auct/myp/entry/selectMultiComboVehi.do",
+            "/hp/auct/myp/entry/selectMypEntryList.do",
+            "/hp/auct/myp/entry/selectMypEntryListExcelAjax.do",
+            "/hp/cmm/actionMenuLinkPage.do",
+            "/hp/cmm/buy/cert/viewAuctCertPreview.do",
+            "/hp/cmm/buy/dirc/viewAuctDircPreview.do",
+            "/hp/cmm/checkAuthAjax.do",
+            "/hp/cmm/checkSessionTimeOutAjax.do",
+            "/hp/pub/cmm/viewMain.do"
+          ],
+          "forms": [
+            {
+              "action": "",
+              "fields": [
+                "baseMenuNo",
+                "link",
+                "popHeight",
+                "popWidth",
+                "redirectMode",
+                "subMenuNo",
+                "subSubMenuNo",
+                "tmp_menuNm"
+              ],
+              "id": "menuListForm"
+            },
+            {
+              "action": "",
+              "fields": [
+                "searchExhiRegiSeq",
+                "searchMngDivCd",
+                "searchMngNo"
+              ],
+              "id": "popupForm"
+            },
+            {
+              "action": "",
+              "fields": [
+                "ab_maker",
+                "ab_mdlIni",
+                "excelDiv",
+                "pageIndex",
+                "searchAuctDt",
+                "searchLaneDiv",
+                "searchPageUnit",
+                "search_batteryYn",
+                "search_concVal",
+                "search_endKm",
+                "search_endKm_s",
+                "search_endPrice",
+                "search_endPrice_s",
+                "search_endYyyy",
+                "search_exhiNo",
+                "search_fuelCd",
+                "search_grntVal",
+                "search_preVal",
+                "search_startKm",
+                "search_startKm_s",
+                "search_startPrice",
+                "search_startPrice_s",
+                "search_startYyyy"
+              ],
+              "id": "listForm"
+            },
+            {
+              "action": "",
+              "fields": [
+                "membPwdTemp",
+                "membPwdTempChange",
+                "membPwdTempChangeChk"
+              ],
+              "id": "pwdChangeForm"
+            }
+          ],
+          "second_step": "",
+          "selects": [
+            {
+              "name": "search_startYyyy",
+              "options": 34
+            },
+            {
+              "name": "search_endYyyy",
+              "options": 34
+            },
+            {
+              "name": "search_fuelCd",
+              "options": 11
+            },
+            {
+              "name": "",
+              "options": 5
+            },
+            {
+              "name": "",
+              "options": 3
+            },
+            {
+              "name": "",
+              "options": 3
+            },
+            {
+              "name": "",
+              "options": 5
+            },
+            {
+              "name": "",
+              "options": 5
+            }
+          ],
+          "tables": [
+            {
+              "columns": [
+                "구 분",
+                "할인율(온라인 할인률)",
+                "비 고",
+                "평일",
+                "휴일(주말)"
+              ],
+              "rows": 3,
+              "sample": [
+                [
+                  "일반회원",
+                  "35%(40%)",
+                  "30%(35%)",
+                  "사이버 지점 예약 시 추가 5% 할인 적용 평일 : 일요일 정오(12:00)부터 금요일 정오(12:00)까지"
+                ],
+                [
+                  "골드회원",
+                  "40%(45%)",
+                  "35%(40%)"
+                ],
+                [
+                  "더블골드회원",
+                  "45%(50%)",
+                  "40%(45%)"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "서비스 내용",
+                "비 고"
+              ],
+              "rows": 8,
+              "sample": [
+                [
+                  "IoT 고급형",
+                  "고객이 선택한 자동차 임대차 계약서 상의 정비 항목 제공",
+                  ""
+                ],
+                [
+                  "[IoT 진단 서비스 제공] - 차량의 주요 고장코드에 대한 알림 전송 ※ 알림은 고장코드에 대한 안내형 문",
+                  ""
+                ],
+                [
+                  "IoT 일반형",
+                  "[IoT 정비 서비스 제공] - 차량의 주행 거리 별 교체가 필요한 주요 소모품 항목에 대한 알림 전송 - ",
+                  ""
+                ],
+                [
+                  "[정비제휴 할인 혜택] (세부사항 신차장 멤버십 참고)",
+                  ""
+                ],
+                [
+                  "[단기렌터카 (대여기간 1개월 미만) 할인] -년 3회 24시간 무료이용 (2,000cc 이하 국산 승용 전",
+                  ""
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "필수 수집항목",
+                "선택 수집항목 (고객 동의 시)"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "시동 ON/OFF, RPM, 조항각, 기어위치, 트립정보, 연비항목, 전기차 충전정보, 고장코드, 충격감지 ",
+                  "위치정보, 위치정보 ON/OFF"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "제공항목",
+                "서비스 내용"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "개인정보위치주체 또는 대여차량의 실시간 위치확인 및 위치정보 ON/OFF",
+                  "차량 이동경로 확인 서비스 등 위치 정보 수집을 통해 정비 및 멤버십 서비스 제공 편의성 향상"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "할인율(온라인 할인률)",
+                "비 고",
+                "평일",
+                "휴일(주말)"
+              ],
+              "rows": 3,
+              "sample": [
+                [
+                  "일반회원",
+                  "35%(40%)",
+                  "30%(35%)",
+                  "사이버 지점 예약 시 추가 5% 할인 적용 평일 : 일요일 정오(12:00)부터 금요일 정오(12:00)까지"
+                ],
+                [
+                  "골드회원",
+                  "40%(45%)",
+                  "35%(40%)"
+                ],
+                [
+                  "더블골드회원",
+                  "45%(50%)",
+                  "40%(45%)"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "서비스 내용",
+                "비 고"
+              ],
+              "rows": 8,
+              "sample": [
+                [
+                  "IoT 고급형",
+                  "고객이 선택한 자동차 임대차 계약서 상의 정비 항목 제공",
+                  ""
+                ],
+                [
+                  "[IoT 진단 서비스 제공] - 차량의 주요 고장코드에 대한 알림 전송 ※ 알림은 고장코드에 대한 안내형 문",
+                  ""
+                ],
+                [
+                  "IoT 일반형",
+                  "[IoT 정비 서비스 제공] - 차량의 주행 거리 별 교체가 필요한 주요 소모품 항목에 대한 알림 전송 - ",
+                  ""
+                ],
+                [
+                  "[정비제휴 할인 혜택] (세부사항 신차장 멤버십 참고)",
+                  ""
+                ],
+                [
+                  "[단기렌터카 (대여기간 1개월 미만) 할인] -년 3회 24시간 무료이용 (2,000cc 이하 국산 승용 전",
+                  ""
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "필수 수집항목",
+                "선택 수집항목 (고객 동의 시)"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "시동 ON/OFF, RPM, 조항각, 기어위치, 트립정보, 연비항목, 전기차 충전정보, 고장코드, 충격감지 ",
+                  "위치정보, 위치정보 ON/OFF"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "제공항목",
+                "서비스 내용"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "개인정보위치주체 또는 대여차량의 실시간 위치확인 및 위치정보 ON/OFF",
+                  "차량 이동경로 확인 서비스 등 위치 정보 수집을 통해 정비 및 멤버십 서비스 제공 편의성 향상"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "할인율(온라인 할인률)",
+                "비 고",
+                "평일",
+                "휴일(주말)"
+              ],
+              "rows": 3,
+              "sample": [
+                [
+                  "일반회원",
+                  "35%(40%)",
+                  "30%(35%)",
+                  "사이버 지점 예약 시 추가 5% 할인 적용 평일 : 일요일 정오(12:00)부터 금요일 정오(12:00)까지"
+                ],
+                [
+                  "골드회원",
+                  "40%(45%)",
+                  "35%(40%)"
+                ],
+                [
+                  "더블골드회원",
+                  "45%(50%)",
+                  "40%(45%)"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "서비스 내용",
+                "적용대상",
+                "비 고"
+              ],
+              "rows": 4,
+              "sample": [
+                [
+                  "Car Life",
+                  "[주유할인 및 세차 서비스] - 휘발유/경유 : 40원/L, LPG : 30원/L ※ GS칼텍스 전 주유소 ",
+                  "개인 및 개인사업자",
+                  ""
+                ],
+                [
+                  "Enjoy Life",
+                  "[인천공항 주차 서비스] - 계약기간 내 1회 무료 주차 및 발렛 서비스 제공 - 신차장기 고객에 한하며, ",
+                  "개인 및 개인사업자",
+                  ""
+                ],
+                [
+                  "[인천공항 주차 서비스] - 당사 신차장기 이용대수에 따라 법인고객별 차등 적용 ? 50대 이상 : 연 20",
+                  "법인"
+                ],
+                [
+                  "[골프/리조트 서비스] - 롯데스카이힐(제주, 김해, 부여) 최대 주중 30%, 주말 20% 그린피 할인 ※",
+                  "개인 및 개인사업자"
+                ]
+              ]
+            }
+          ],
+          "text": "롯데오토옥션1 공지사항 롯데오토옥션소개 내 정보 로그아웃 경매회원가입 가입안내 대기회원등록 대기회원등록조회 경매현황 출품차량 경매출품현황 인터넷경매참여 통합입찰리스트 양수도리스트 유찰리스트 선호모델알림등록 위탁출품 출품 상담신청 서비스 안내 내차팔기 내차바로팔기 서비스 안내 고객센터 공지사항 이벤트 자주묻는 질문 자료실 경매장 주차도 주요 연락처 경매 가이드 인터넷경매참여 내 경매 경매입찰내역 통합입찰내역 SMS받은문자내역 위탁출품내역 전체 메뉴 보기 경매현황 출품차량 경매출품현황 인터넷경매참여 통합입찰리스트 양수도리스트 유찰리스트 선호모델알림등록 위탁출품 출품 상담신청 서비스 안내 내차팔기 내차바로팔기 서비스 안내 고객센터 공지사항 이벤트 자주묻는 질문 자료실 경매장 주차도 주요 연락처 경매 가이드 LUPI 닫기 출품차량 경매까지 D-1 이번 주 경매일 11월 30일 (월) 13시 일정 일정 보기 경매일정 닫기 이전 달 경매일정 다음 달 일 월 화 수 목 금 토 총 출품대수 711대 검색 제조사 대표모델 제조사를 선택해 주세요. 모델 대표모델을 선택해 주세요. 등급 모델을 선택해 주세요. 상세등급 등급을 선택해 주세요. 연식 전체 2026년 2025년 20",
+          "title": ""
+        },
+        "list_http": 200,
+        "list_path": "/hp/auct/myp/entry/selectMypEntryList.do",
+        "no_bid_placed": true,
+        "requests": 4,
+        "status": "PASS"
+      }
+    },
+    {
+      "account": "13***",
+      "lotte": {
+        "http": 200,
+        "requests": 2,
+        "status": "CHECK_NOT_JSON",
+        "text": "롯데오토옥션 서비스 이용에 불편을 드려 죄송합니다. 시스템 오류가 발생하였습니다.(egovError) 롯데오토옥션 고객센터로 문의해주시기 바랍니다. 메인 페이지로 이전 페이지로"
+      }
+    }
+  ],
+  "mode": "probe",
+  "run_id": "46273224559",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUCTION-PROBE-20261129-R2"
+}
