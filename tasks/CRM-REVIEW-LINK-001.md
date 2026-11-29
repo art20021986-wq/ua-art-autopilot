@@ -21,3 +21,8 @@
 https://g.page/r/CWGxIufFnrBdEBM/review
 Получена: business.google.com → панель «Ваша компания в Google» → карточка «Укрепляйте доверие с помощью отзывов» →
 «Получить ссылку». Ждём «Да» владельца на момент/способ/текст.
+
+## «Да» владельца 29.11 04:32Z (событие 6c7647fe-e9aa-45d8-93bb-45b3e830abf7) на момент, способ и текст
+- Код: cloud/crm_review_link_001 — новый ua_review_link.py (текст, ссылка, отправка один раз на заказ — таблица
+  crm_review_sent), хвост к ua_crm_orders.callback (edit_crm_orders.py). Тесты 5/5.
+- Проба (только чтение) cloud/crm_review_probe_001 — живые ua_crm_orders.py, ua_order_book.py, db.py; затем установщик.
