@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T18:54:03Z",
+  "created_at": "2026-11-29T18:52:26Z",
+  "expires_at": "2026-11-29T20:42:26Z",
+  "launch_path": "tasks/launch/AUTO-AUCTION-AUTO-FIX-INSTALL-20261129-R3-20261129T185226Z.json",
+  "launch_sha256": "4a7ba9a94e8723e2b20fe92a5dd4622f99a5bcf856faacaf24d977236d868500",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "auction-auto-fix-install-20261129-r3-20261129t185226z",
+  "nonce_reservation_path": "state/autostart_nonces/auction-auto-fix-install-20261129-r3-20261129t185226z.json",
+  "nonce_reservation_sha256": "14d1d322342566d1731c6d2e3cc6ee07d1bdb54d7860d952da87edb68cd7858e",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/AUCTION-AUTO-FIX-INSTALL-20261129-R3.production.json",
+  "production_approval_sha256": "3ebcff5f3b2a55adb6f1747839e1ba2470edebb46145f8f6de76c59cf2746763",
+  "production_required": true,
+  "request_path": "tasks/requests/AUCTION-AUTO-FIX-INSTALL-20261129-R3.json",
+  "request_sha256": "703261691c3b1b222ed78425e00a18be3564866fca350d08020e528889360355",
+  "request_subject_sha256": "4b9e419d3471b458d2cbb06c9a2686e9f640125768b4d8d042a661a724b162bc",
+  "run_id": "46297730527",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "567ca871fa78d9974376eea5130f23ca5bc4a0d5",
+  "status": "CONSUMED",
+  "task_id": "AUCTION-AUTO-FIX-INSTALL-20261129-R3"
+}
