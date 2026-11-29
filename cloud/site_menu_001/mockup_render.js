@@ -13,7 +13,9 @@ const CSS = `
 .mk-list{list-style:none;margin:0;padding:6px 0;flex:1;overflow:auto}
 .mk-list li>a,.mk-list li>span{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 18px;
  font-size:17px;font-weight:600;color:#f5f7fb;text-decoration:none;border-bottom:1px solid rgba(38,61,89,.6)}
-.mk-list .on{color:#efa938;box-shadow:inset 3px 0 0 #efa938}
+.mk-list .on{color:#efa938}
+.mk-list .on .mk-t::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#efa938;margin:0 10px 2px 0}
+.mk-list .open{background:#12243a;color:#f5f7fb}
 .mk-sub{background:#0e1d31}
 .mk-sub a{min-height:38px!important;padding-left:34px!important;font-size:16px!important;font-weight:500!important;color:#a8b5c8!important}
 .mk-arrow{color:#efa938;font-size:15px}
@@ -35,11 +37,13 @@ const CSS = `
 .mk-dnav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:600;white-space:nowrap}
 .mk-dd{position:relative}
 .mk-dnav a{color:#f5f7fb;text-decoration:none;position:relative;padding:10px 0}
-.mk-dnav a.on{color:#efa938;box-shadow:inset 0 -2px 0 #efa938}
-.mk-drop{position:absolute;top:44px;left:-16px;width:240px;background:#0a1728;border:1px solid #263d59;border-radius:14px;padding:8px;
+.mk-dnav a.cur{color:#efa938;box-shadow:inset 0 -2px 0 #efa938}
+.mk-drop{position:absolute;top:50px;left:-14px;width:240px;background:#0a1728;border:1px solid #263d59;border-radius:14px;padding:8px;
  box-shadow:0 24px 70px rgba(0,0,0,.45);z-index:9999}
 .mk-drop a{display:block;padding:12px 14px;border-radius:10px;font-weight:500;color:#f5f7fb}
-.mk-drop a:first-child{background:#12243a;color:#efa938}
+.mk-drop::before{content:'';position:absolute;top:-8px;left:34px;width:14px;height:14px;background:#0a1728;border-left:1px solid #263d59;border-top:1px solid #263d59;transform:rotate(45deg)}
+.mk-drop a.cur{color:#efa938;box-shadow:none}
+.mk-drop a.cur::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#efa938;margin:0 10px 2px 0}
 .mk-crumbs{font-size:13px;color:#a8b5c8;padding:10px 0 0}
 .mk-crumbs a{color:#a8b5c8}
 .mk-label{position:fixed;left:8px;top:8px;z-index:10001;background:#efa938;color:#07111e;font:800 13px/1 system-ui;padding:6px 9px;border-radius:8px}
@@ -56,9 +60,9 @@ const ICON = {
 const LIST = (open) => `
 <ul class="mk-list">
  <li><a>Головна <span class="mk-arrow">›</span></a></li>
- <li><span>Аукціони онлайн <span class="mk-arrow">${open ? '⌃' : '⌄'}</span></span></li>
+ <li><span class="${open ? 'open' : ''}">Аукціони онлайн <span class="mk-arrow">${open ? '⌃' : '⌄'}</span></span></li>
  ${open ? '<li class="mk-sub"><a>Корея</a><a>Японія</a><a>Америка</a></li>' : ''}
- <li><a class="on">Автомобілі в наявності <span class="mk-arrow">›</span></a></li>
+ <li><a class="on"><span class="mk-t">Автомобілі в наявності</span> <span class="mk-arrow">›</span></a></li>
  <li><a>Замовити авто <span class="mk-arrow">›</span></a></li>
  <li><a>Умови купівлі та доставки <span class="mk-arrow">›</span></a></li>
  <li><a>Мій кабінет <span class="mk-arrow">›</span></a></li>
@@ -106,14 +110,14 @@ async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}`
   // Компьютер 1280: видимое меню в шапке + выпадающий список «Аукціони»
   const dk = await b.newContext({ viewport: { width: 1280, height: 800 } });
   const d = await dk.newPage();
-  await d.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await d.goto('https://www.uaart.com.ua/video/korea.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await d.waitForTimeout(4000);
   await d.addStyleTag({ content: CSS });
   await d.evaluate(() => {
     const nav = document.querySelector('.desktop-nav');
     nav.className = 'mk-dnav';
-    nav.innerHTML = `<span class="mk-dd"><a>Аукціони онлайн ⌄</a><div class="mk-drop"><a>Корея</a><a>Японія</a><a>Америка</a></div></span>
-      <a class="on">В наявності</a><a>Замовити авто</a><a>Умови</a><a>Кабінет</a>`;
+    nav.innerHTML = `<span class="mk-dd"><a class="cur">Аукціони онлайн ⌃</a><div class="mk-drop"><a class="cur">Корея</a><a>Японія</a><a>Америка</a></div></span>
+      <a>В наявності</a><a>Замовити авто</a><a>Умови</a><a>Кабінет</a>`;
     const hn=document.querySelector('.ua-hnav'); const hc=document.querySelector('.header-contacts');
     if(hn&&hc){ hn.style.cssText='display:flex;gap:8px;margin:0 0 10px 35px'; hc.before(hn); }
     const l = document.createElement('div'); l.className = 'mk-label'; l.textContent = 'Компʼютер'; document.body.append(l);
