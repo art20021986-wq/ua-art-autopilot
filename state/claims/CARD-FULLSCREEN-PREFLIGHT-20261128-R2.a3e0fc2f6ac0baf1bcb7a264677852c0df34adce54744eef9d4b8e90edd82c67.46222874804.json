@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T04:02:14Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T04:02:14Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T04:07:04Z",
+  "heartbeat_at": "2026-11-29T04:07:04Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46222874804",
     "task_id": "CARD-FULLSCREEN-PREFLIGHT-20261128-R2",
     "task_sha256": "a3e0fc2f6ac0baf1bcb7a264677852c0df34adce54744eef9d4b8e90edd82c67"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-a2b8b4a9c1eb971f-048a7a0762a630a8",
   "receipt_path": "state/receipts/CARD-FULLSCREEN-PREFLIGHT-20261128-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "802f989248aec31004462ebbbd8615bef5c3c6a9c12c059bf6a601f0fc78929b",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CARD-FULLSCREEN-PREFLIGHT-20261128-R2.json",
   "request_sha256": "a3e0fc2f6ac0baf1bcb7a264677852c0df34adce54744eef9d4b8e90edd82c67",
   "resource_locks": [
@@ -29,8 +31,32 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "9af86d6a6509ca324ce9714ac3920f8e5a5c38c0",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 91130535936,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.193
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T04:02:14Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "0022f9183c7f54e4c351356afdc79037ca6cfcbed2ec9df200ad4f0e9c0a11eb",
+    "file_sha256": {
+      "cloud/card_fullscreen_001/candidate_builder.py": "083bb71c8248345876fee3222a2f55c0c7771e873bce8b4075b318f4415df377",
+      "cloud/card_fullscreen_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/card_fullscreen_001/deployment_bootstrap.py": "98d9910458bc33a70d02718a084f6a08a156458dfa8fdd0f5558988f56c30001",
+      "cloud/card_fullscreen_001/deployment_remote.py": "f5361142ad04a6329a865d8539105adeadc3b1c01b2f2eff8de4fa2812368cc4",
+      "cloud/card_fullscreen_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/card_fullscreen_001/deployment_transport.py": "477835615ee86e10d3d8d227f624bb1776157918f40bed51e9f7a8b8bfd904fd",
+      "cloud/card_fullscreen_001/make_release.py": "7e577f1f5dfa67cc7ce0dbd8455c188c9517916a69daed1c5d05ac5a2ea57ea5",
+      "cloud/card_fullscreen_001/release_constants.py": "aa811ebc467d7d2096502d741272ba1b0eca75f91cd87017910b110af37acc80",
+      "cloud/card_fullscreen_001/test_deployment.py": "c0be69c5884fa4d5ae10eddd70cbe5e676e783679f51fabb9c78fed111929109",
+      "cloud/card_fullscreen_001/test_release.py": "788c0bf3a8a658c83132c664132bc046bd9843ddbcc2b769886c91a9e83cd0c1"
+    }
+  },
+  "updated_at": "2026-11-29T04:07:04Z"
 }
