@@ -90,6 +90,7 @@ TEXT = {
     'added_by': ['додав', 'добавил', 'დაამატა'],
     'reqs': ['запитів', 'запросов', 'მოთხოვნა'],
     'sent': ['надіслано в групу {n}', 'отправлено в группу {n}', 'ჯგუფში გაგზავნილია {n}'],
+    'liked': ['👍 клієнту цікаво', '👍 клиенту интересно', '👍 კლიენტს აინტერესებს'],
     'group': ['Telegram-група', 'Telegram-группа', 'Telegram ჯგუფი'],
     'connect': ['📲 Підключити Telegram-групу', '📲 Подключить Telegram-группу', '📲 Telegram ჯგუფის დაკავშირება'],
     'invite': ['Запрошення в групу (для Олега і клієнта):', 'Приглашение в группу (для Олега и клиента):',
@@ -180,7 +181,8 @@ SCRIPT = (
     'st.requests.forEach(function(r){var del=el("button","mr-del","🗑");del.type="button";'
     'del.addEventListener("click",function(){call("delete",{id:r.id}).catch(function(){});});'
     'box.appendChild(el("div","mr-row",null,[el("div",null,num(r.id)+" · "+r.client_name+" · "+desc(r.criteria),'
-    '[el("small",null,where(r.criteria)+" · "+t("sent",{n:r.sent}))]),del]));});}'
+    '[el("small",null,where(r.criteria)+" · "+t("sent",{n:r.sent})),(r.likes||[]).length?el("div","mr-ok",'
+    't("liked")+": "+r.likes.join(", ")):null]),del]));});}'
     'function msg(k){$("mr-msg").textContent=k?t(k):"";}'
     'function call(a,b){return fetch(API+"/"+a,{method:"POST",credentials:"same-origin",'
     'headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){'

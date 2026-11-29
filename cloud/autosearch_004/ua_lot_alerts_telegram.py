@@ -2,10 +2,12 @@
 
 Одна ответственность — что пишет бот в группе клиента: название и описание группы, брендированное приветствие,
 карточка подходящего авто (фото, авто, год, пробег, топливо, цена, страна, аукцион, день торгов) с кнопками
-«🔎 Подробнее на сайте» и «💬 Спросить менеджера». Тексты по-русски (как приветствие владельца 17.11), разметка HTML
+«🔎 Подробнее на сайте», «👍 Интересно» и «💬 Спросить менеджера»; ночью
+(22:00–08:00 по Киеву) новые авто не присылаются — придут утром (владелец 29.11: «да»). Тексты по-русски (как приветствие владельца 17.11), разметка HTML
 (core.telegram.org/bots/api#html-style). Чистые функции, без ввода-вывода.
 """
 import datetime
+import zoneinfo
 from html import escape
 
 import ua_lot_alerts as alerts
@@ -16,11 +18,15 @@ DESCRIPTION = ('UA ART company — подбор и доставка автомо
 FLAGS = {'korea': '🇰🇷 Корея', 'japan': '🇯🇵 Япония', 'usa': '🇺🇸 США'}
 DAYS = ('пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'вс')
 ASK = 'la:ask'
+LIKE = 'la:like:'  # + <id запроса>:<страна:id лота> (до 64 байт)
+KYIV = 'Europe/Kyiv'
+QUIET = (22, 8)  # с 22:00 до 08:00 по Киеву
 CAPTION = 1024  # предел подписи к фото
 TEXT = {
     'bad_code': ('Ссылка для подключения группы устарела или уже использована. Откройте кабинет менеджера на сайте и '
                  'нажмите «📲 Підключити Telegram-групу» ещё раз.'),
     'ask': '❓ %s спрашивает об этом авто — менеджер ответит здесь.',
+    'like': '👍 %s: интересно — %s. Менеджер свяжется с вами здесь.',
 }
 
 
@@ -81,9 +87,25 @@ def caption(lot):
     return '\n'.join(lines)[:CAPTION]
 
 
-def buttons(lot):
-    """Кнопки под авто: [(подпись, ссылка или None, callback или None)] одной строкой."""
-    return [('🔎 Подробнее на сайте', lot['url'], None), ('💬 Спросить менеджера', None, ASK)]
+def buttons(lot, request_id):
+    """Кнопки под авто — строки [(подпись, ссылка или None, callback или None)]."""
+    like = '%s%d:%s' % (LIKE, request_id, lot['key'])
+    return [[('🔎 Подробнее на сайте', lot['url'], None)],
+            [('👍 Интересно', None, like if len(like.encode()) <= 64 else ASK), ('💬 Спросить менеджера', None, ASK)]]
+
+
+def like(first_name, title_line):
+    return TEXT['like'] % (escape(first_name or 'Клиент'), escape(title_line))
+
+
+def quiet(now=None):
+    """Ночь по Киеву: новые авто не присылать."""
+    try:
+        zone = zoneinfo.ZoneInfo(KYIV)
+    except (zoneinfo.ZoneInfoNotFoundError, ValueError):
+        zone = datetime.timezone(datetime.timedelta(hours=2))
+    hour = (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(zone).hour
+    return hour >= QUIET[0] or hour < QUIET[1]
 
 
 def ask(first_name):

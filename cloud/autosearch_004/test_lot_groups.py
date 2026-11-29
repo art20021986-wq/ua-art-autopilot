@@ -309,6 +309,39 @@ class BotTests(Base):
             run(bot.start_link(update, context))
         self.assertIn('устарела', replies[0])
 
+    def test_like_once_and_quiet_night(self):
+        run(bot.deliver(FakeBot(), alerts.contact(self.client), sources.lots()[:1], sleep=no_sleep))
+        request = alerts.requests()[0]['id']
+        replies, answers = [], []
+
+        async def reply(textual, **kwargs):
+            replies.append(textual)
+
+        async def answer(textual=None, **kwargs):
+            answers.append(textual)
+        markup = tg.buttons(sources.lots()[0], request)
+        data = markup[1][0][2]
+        self.assertEqual(data, 'la:like:%d:korea:k1' % request)
+        query = types.SimpleNamespace(data=data, answer=answer, from_user=types.SimpleNamespace(first_name='Иван'),
+                                      message=types.SimpleNamespace(caption='🚗 Kia K5 2021\n🇰🇷 Корея', text=None,
+                                                                    reply_text=reply))
+        update = types.SimpleNamespace(callback_query=query)
+        for _ in range(2):
+            with self.assertRaises(Stop):
+                run(bot.like(update, None))
+        self.assertEqual(answers, ['Спасибо! Менеджер увидит', 'Уже отмечено'])
+        self.assertEqual(replies, ['👍 Иван: интересно — Kia K5 2021. Менеджер свяжется с вами здесь.'])
+        self.assertEqual(alerts.likes(), {request: ['Kia K5 2021']})
+        import re
+        self.assertTrue(re.match(r'^la:like:\d+:[a-z]+:[\w-]+$', data))
+        night = datetime.datetime(2026, 12, 1, 21, 30, tzinfo=datetime.timezone.utc)  # 23:30 в Киеве
+        day = datetime.datetime(2026, 12, 1, 7, 0, tzinfo=datetime.timezone.utc)  # 09:00 в Киеве
+        self.assertTrue(tg.quiet(night))
+        self.assertFalse(tg.quiet(day))
+        fake = FakeBot()
+        self.assertEqual(run(bot.check(fake, now=night)), 0)
+        self.assertEqual(fake.calls, [])
+
     def test_start_pattern(self):
         import re
         self.assertTrue(re.match(bot.START, '/start@UA_artcompany_LLC_bot AbCdEfGh_jKl-mNo'))

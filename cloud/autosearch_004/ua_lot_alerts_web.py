@@ -46,7 +46,7 @@ def _names():
 def _state(user, extra=None):
     names = _names()
     people = alerts.contacts()
-    counts = alerts.posted_counts()
+    counts, liked = alerts.posted_counts(), alerts.likes()
     by_client = {}
     for request in alerts.requests():
         by_client.setdefault(request['contact_id'], []).append(request)
@@ -56,7 +56,7 @@ def _state(user, extra=None):
                           'added_by': names.get(c['manager_phone'], ''), 'group': c['chat_title'] if c['chat_id'] else '',
                           'invite': c['invite_link'] if c['chat_id'] else ''} for c in people],
              'requests': [{'id': r['id'], 'contact': c['id'], 'client_name': c['name'], 'criteria': r['criteria'],
-                           'sent': counts.get(r['id'], 0)} for c in people for r in by_client.get(c['id'], [])]}
+                           'sent': counts.get(r['id'], 0), 'likes': liked.get(r['id'], [])} for c in people for r in by_client.get(c['id'], [])]}
     value.update(extra or {})
     return value
 
