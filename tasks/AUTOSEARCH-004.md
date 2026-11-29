@@ -120,3 +120,8 @@
   владельца 74090f44 + 2d580d2c + 565f4933, «можно» координатора; production_allowed:true, пауза бота 480 с.
 - 29.11 ~10:00Z: УСТАНОВЛЕНО — AUTOSEARCH4-INSTALL-20261129 FINISHED: backup/live_verify PASS, crm_unchanged, бот running,
   webapp reload PASS, публичные 5/5; живая проверка 390px PASS (cloud/photos/51-AUTOSEARCH4-LIVE.png).
+- 29.11 ~10:20Z: владелец — Александр работает только на сайте, не в CRM; вход «по одинаковым условиям»: номер + общий
+  пароль. AUTOSEARCH-005 (cloud/autosearch_005): ua_site_managers_join.PREAPPROVED = HMAC-SHA256(ключ — общий пароль,
+  номер) → «Александр»; первый верный вход создаёт запись менеджера с общим паролем; ua_auction_web._verify спрашивает
+  preapproved(). Номера в репозитории нет (тест проверяет). Тесты PASS (и от nobody). Заявка превью
+  AUTOSEARCH5-PREFLIGHT-20261129 записана, не запущена; установка — после «Да» владельца и «можно».
