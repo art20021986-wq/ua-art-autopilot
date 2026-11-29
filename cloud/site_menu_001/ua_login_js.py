@@ -1,4 +1,9 @@
-/* «Особистий кабінет» — the one login window of the site (SITE-MENU-001, session 49; owner 2026-11-29).
+"""The one login window of the site, served as /video/order/ua-login.js (SITE-MENU-001, session 49).
+
+The script text lives here so the release package carries only checked Python files; candidate_builder writes it
+to video/order/ua-login.js byte for byte.
+"""
+JS = r'''/* «Особистий кабінет» — the one login window of the site (SITE-MENU-001, session 49; owner 2026-11-29).
    Served as /video/order/ua-login.js; the menu block (ua_site_menu) loads it on every page.
    - Tells the page who is logged in: window.uaAuctionClient and the 'ua-auction-client' event (the Korea bid step
      uses them), as the Korea login line did before.
@@ -124,3 +129,4 @@
     .catch(function () { tell(null); });
   window.uaLogin = { open: open };
 })();
+'''
