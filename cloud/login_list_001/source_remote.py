@@ -22,9 +22,13 @@ SITE = 'https://www.uaart.com.ua/video/kabinet.html'
 LONG_NUMBER = re.compile(r'(?<!\d)\+?\d[\d\s()-]{8,}\d(?!\d)')
 
 
-def logins():
-    path = HOME / 'auction_clients/managers.db'
-    with closing(sqlite3.connect('file:%s?mode=ro' % path, uri=True, timeout=10)) as connection:
+def readonly(path):
+    return closing(sqlite3.connect('file:%s?mode=ro' % path, uri=True, timeout=10))
+
+
+def logins(path=None):
+    path = path or HOME / 'auction_clients/managers.db'
+    with readonly(path) as connection:
         connection.row_factory = sqlite3.Row
         rows = []
         for (table,) in connection.execute("SELECT name FROM sqlite_master WHERE type = 'table'"):
@@ -34,14 +38,43 @@ def logins():
     return rows
 
 
-def text(rows, chat):
-    own = [r for r in rows if r.get('created_by') == chat and r['surname'] != 'UA ART']
+def shared():
+    """The shared password's salt and hash as the installed join module holds them (no password here)."""
+    sys.path.insert(0, str(HOME))
+    import ua_site_managers_join as join
+    return join.SALT, join.PASSWORD_HASH
+
+
+def telegram():
+    try:
+        return json.loads((HOME / 'auction_clients/manager_telegram.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def diagnose(rows, clients, chat, salt_hash, phones):
+    """What stands in the way of this person's login: own record, shared password, a client with the same phone."""
+    own = [r for r in rows if r['phone'] in phones or r.get('created_by') == chat]
+    own = [r for r in own if r['surname'] != 'UA ART'] or own
+    known = sorted(set(phones) | {r['phone'] for r in own})
+    return {'own': own[0] if own else None, 'phones': known,
+            'shared_password': bool(own) and (bytes(own[0]['salt']), bytes(own[0]['password_hash'])) == salt_hash,
+            'blocked': bool(own and own[0].get('blocked')), 'client_phones': [p for p in known if p in clients]}
+
+
+def text(rows, chat, found):
+    own = found['own']
     lines = ['🔑 <b>Логины «🔎 Автопошук для клієнтів»</b>']
     if own:
-        lines.append('Ваш логин: <b>%s</b>' % own[0]['phone'])
+        lines.append('Ваш логин: <b>%s</b>' % own['phone'])
+        lines.append('Общий пароль на нём: %s' % ('✅ да' if found['shared_password'] else '❌ нет — Claude исправит'))
+        if found['blocked']:
+            lines.append('❌ Вход заблокирован — Claude исправит.')
+    for phone in found['client_phones']:
+        lines.append('⚠️ Номер %s записан на сайте как клиент аукциона — с ним входит пароль клиента, не общий.' % phone)
     lines.append('')
     for r in rows:
-        name = ' '.join(x for x in (r.get('name'), r.get('surname')) if x and x != 'UA ART')
+        name = ' '.join(x for x in (r.get('name'), r.get('surname')) if x and x != 'UA ART') or '—'
         lines.append('• %s — %s%s' % (name, r['phone'], ' (заблокирован)' if r.get('blocked') else ''))
     if not own:
         lines += ['', 'Вашего входа нет в списке — отправьте этому боту свой контакт (📎 → «Контакт» → себя).']
@@ -58,17 +91,23 @@ def send(token, chat, message):
 
 def report():
     rows = logins()
+    clients = {r['phone'] for r in logins(HOME / 'auction_clients/clients.db')}
+    salt_hash = shared()
+    mapped = telegram()
     sys.path.insert(0, str(HOME))
     import ua_full_access
     chats = ua_full_access.ids()
     token = (HOME / 'team_token.txt').read_text(encoding='utf-8').strip()
     sent = []
     for chat in chats:
+        found = diagnose(rows, clients, chat, salt_hash, [p for p, i in mapped.items() if i == chat])
+        flags = {'own_login_found': found['own'] is not None, 'shared_password': found['shared_password'],
+                 'blocked': found['blocked'], 'phone_is_client': bool(found['client_phones']),
+                 'telegram_phones': len(found['phones'])}
         try:
-            sent.append({'own_login_found': any(r.get('created_by') == chat for r in rows),
-                         'sent': send(token, chat, text(rows, chat))})
+            sent.append(dict(flags, sent=send(token, chat, text(rows, chat, found))))
         except Exception as error:
-            sent.append({'sent': False, 'error': type(error).__name__})
+            sent.append(dict(flags, sent=False, error=type(error).__name__))
     return {'status': 'PASS' if sent and all(s['sent'] for s in sent) else 'FAIL', 'logins': len(rows),
             'blocked': sum(1 for r in rows if r.get('blocked')), 'recipients': len(chats), 'messages': sent}
 
