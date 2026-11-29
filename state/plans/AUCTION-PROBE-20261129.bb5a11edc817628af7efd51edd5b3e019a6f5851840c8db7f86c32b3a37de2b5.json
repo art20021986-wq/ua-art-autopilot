@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-PROBE-20261129.bb5a11edc817628af7efd51edd5b3e019a6f5851840c8db7f86c32b3a37de2b5.json",
+  "autostart_ledger_sha256": "2c5d8d8d94ee252e7768fad915df26ebb33cdebfbda6311abc7163a3fa7dbbf6",
+  "autostart_source_commit": "0b2b1abe6efc1da42576b5b5fa413680064b8296",
+  "created_at": "2026-11-29T13:41:22Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46268618330",
+    "task_id": "AUCTION-PROBE-20261129",
+    "task_sha256": "bb5a11edc817628af7efd51edd5b3e019a6f5851840c8db7f86c32b3a37de2b5"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-36e3e305f553ca20-99a2ee035938cb40",
+  "request_path": "tasks/requests/AUCTION-PROBE-20261129.json",
+  "resource_locks": [
+    "PATH_SCOPE:36e3e305f553ca20"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
