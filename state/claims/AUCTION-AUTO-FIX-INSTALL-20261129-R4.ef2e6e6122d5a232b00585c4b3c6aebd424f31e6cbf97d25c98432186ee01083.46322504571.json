@@ -5,20 +5,45 @@
   "autostart_ledger_sha256": "28a4236b52207ead3c6f4f6d67b53b7cc9cf8b1757c119edbbda30f05bdebc69",
   "autostart_source_commit": "012b180d121955e746525175b842b6d409d95519",
   "created_at": "2026-11-29T23:19:26Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "e3a0e6fb0b1e01486d51ebb0894363fec9827a9d676dc81bec64b273c889c712",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T23:19:26Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-11-29T23:21:01Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46322504571",
     "task_id": "AUCTION-AUTO-FIX-INSTALL-20261129-R4",
     "task_sha256": "ef2e6e6122d5a232b00585c4b3c6aebd424f31e6cbf97d25c98432186ee01083"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 59.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 65.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46322504571-ef2e6e6122d5a232",
+  "production_transaction_path": "state/transactions/AUCTION-AUTO-FIX-INSTALL-20261129-R4.ef2e6e6122d5a232b00585c4b3c6aebd424f31e6cbf97d25c98432186ee01083.46322504571.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-07517334b362c516-7dcc39e63b513b22",
   "receipt_path": "state/receipts/AUCTION-AUTO-FIX-INSTALL-20261129-R4.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +54,41 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "22aaf5dfb617febb839a24efeacaea7820636f15",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 383.464,
+    "allowed": true,
+    "evidence_path": "state/storage/AUCTION-AUTO-FIX-INSTALL-20261129-R4.json",
+    "evidence_sha256": "5c629df0275df15ab06c7835f40ab16cf8479c96b5ba87644ae6564ae22f2f04",
+    "free_bytes": 16200646144,
+    "heavy": true,
+    "measured_at": "2026-11-29T23:14:35.067056+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 53.71243958857143
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T23:19:26Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "6e3d7ac3899116b7f0849adbedc0f1d0e2d71d65da1156c62515b67b8164c6e6",
+    "file_sha256": {
+      "cloud/lotte_fix_001/candidate_builder.py": "ffaf99fa9d54c5e38617340782151f266863b774cf2e969154336982ed31482b",
+      "cloud/lotte_fix_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/lotte_fix_001/deployment_bootstrap.py": "3d23b8d0de201976dd7e112d6bf05fd2994882ab8ac73b59a8238791c7060447",
+      "cloud/lotte_fix_001/deployment_remote.py": "93e3603b123243d8fd81fca5b7451a4edfae97950dfc96ea8323211807f35a24",
+      "cloud/lotte_fix_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/lotte_fix_001/deployment_transport.py": "1c47eb0b0185ddb299b41aea709cf8d2a329f7a11b4111f51de8c44207be2fcb",
+      "cloud/lotte_fix_001/lauc_accounts.py": "e031a2de9c7c4b7f2ac7583a7082fd966a60bfe6c37c3fc4174f261cf8ac86f6",
+      "cloud/lotte_fix_001/lauc_check.py": "a10ebd832cc55d50d512c31e8a2200094385b2d4d48f583d59387304a4177810",
+      "cloud/lotte_fix_001/lauc_job.py": "6e03b2be5dc9e6b4e9c3f8de7861fa14acfaf18c5ce86f42a2408a0acbf0271e",
+      "cloud/lotte_fix_001/lauc_listing.py": "c6eefb3e6f521bd322a95d4139dfb71c0cdc5c099fdc5ca56733238c4d2fc902",
+      "cloud/lotte_fix_001/lauc_site.py": "5bacb22bcf81daef72ed7b029a5a4fe19f6d554961378b94e0b4b10fc07dc77c",
+      "cloud/lotte_fix_001/make_release.py": "9417f7e343ac02d3632febad2525cb4662e05162fe433017e156507539071836",
+      "cloud/lotte_fix_001/release_constants.py": "727c28f10e55abd5b444b0a337f7714bdd8b0d0e35da00f57e1c9a6b9128f1ee",
+      "cloud/lotte_fix_001/test_deployment.py": "569743431c764605c6ad21486888dba0c37b8b26dea1d1818d6cb1986c01f50f",
+      "cloud/lotte_fix_001/test_lotte.py": "2d2099fdf347ca84b24a3ee61abe31b71b2f7947c3e2cd056c6403ff515b4e38"
+    }
+  },
+  "updated_at": "2026-11-29T23:21:01Z"
 }
