@@ -1,0 +1,47 @@
+{
+  "accounts": 2,
+  "glovis_login_page": {
+    "/login.do": {
+      "http": 200,
+      "shape": {
+        "calls": [],
+        "forms": [],
+        "second_step": false,
+        "selects": [],
+        "tables": [],
+        "text": "Skip to content --> 오토벨 스마트 옥션 회원님의 안전한 스마트옥션 거래를 위해 로그인 후 1시간 동안 서비스 이용이 없어 세션 타임아웃이 되었습니다. 서비스 이용 필요 시 메인화면에서 재접속 시도 부탁드립니다. 감사합니다. For your safe Smart Auction transaction, your session has timed out due to 1 hour of inactivity after login. If you need to continue using the service, please try reconnecting from the main screen. Thank you. 이전 페이지로 바로가기 -->",
+        "title": "현대글로비스"
+      },
+      "url": "/login.do"
+    },
+    "/robots.txt": {
+      "http": 200,
+      "shape": {
+        "calls": [],
+        "forms": [],
+        "second_step": false,
+        "selects": [],
+        "tables": [],
+        "text": "User-agent: * Disallow: /",
+        "title": ""
+      },
+      "url": "/robots.txt"
+    },
+    "requests": 2
+  },
+  "login_attempted": {},
+  "lotte": [
+    {
+      "account": "31***",
+      "lotte": {
+        "requests": 1,
+        "status": "SECOND_STEP_ON_LOGIN_PAGE"
+      }
+    }
+  ],
+  "mode": "probe",
+  "run_id": "46268618330",
+  "safe_to_stop": true,
+  "status": "STOPPED_SECOND_STEP",
+  "task_id": "AUCTION-PROBE-20261129"
+}
