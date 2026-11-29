@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOTTE-NAMES-PROBE-20261130.f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd.json",
+  "autostart_ledger_sha256": "8598ce72020b53f75b6489f21ef696913e05dbf342aece5af824b18376ee30e8",
+  "autostart_source_commit": "86b3354ff8c41ab2276029401b58c3b4f7663f3a",
+  "created_at": "2026-11-29T23:46:33Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-29T23:46:33Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46324960378",
+    "task_id": "LOTTE-NAMES-PROBE-20261130",
+    "task_sha256": "f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-b67422a4ca7dc78e-4704268d57c1e201",
+  "receipt_path": "state/receipts/LOTTE-NAMES-PROBE-20261130.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/LOTTE-NAMES-PROBE-20261130.json",
+  "request_sha256": "f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd",
+  "resource_locks": [
+    "PATH_SCOPE:b67422a4ca7dc78e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0c899702d277d39f25a2ef3402f0cd27c93ffef3",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-29T23:46:33Z"
+}
