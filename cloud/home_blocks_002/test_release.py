@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""HOME-BLOCKS-002: the modules on copies of the live home page and catalogue (29.11) and the candidate."""
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import candidate_builder  # noqa: E402
+import ua_home_blocks  # noqa: E402
+import ua_own_strip  # noqa: E402
+
+# The auction strip package as installed (korea_auction: catalog, collect, ticker), from the latest USA-LOTS package.
+KOREA = HERE.parent/'usa_lots_fix_005'
+
+
+def home():
+    return (HERE/'fixtures/index_live.html').read_text(encoding='utf-8')
+
+
+class HomeSectionsTests(unittest.TestCase):
+    def setUp(self):
+        self.before = home()
+        self.page = ua_home_blocks.apply(self.before)
+
+    def test_three_headings_in_order_and_once(self):
+        page = self.page
+        self.assertEqual(page.count('class="hb-head hb-'), 3)
+        order = ['class="hb-head hb-auc"', 'class="ua-kr-auc"', 'class="hb-head hb-ord"', 'class="hero ua-order-first"',
+                 'class="hb-head hb-own"', 'id="ua-own-strip"',
+                 'id="stages"']
+        self.assertEqual([page.index(k) for k in order], sorted(page.index(k) for k in order))
+        self.assertEqual(ua_home_blocks.apply(page), page)
+
+    def test_h1_moved_without_the_countries(self):
+        self.assertEqual(self.page.count('<h1'), 1)
+        self.assertIn('data-uk="Авто під замовлення" data-ru="Авто под заказ"', self.page)
+        self.assertNotIn('УКРАЇНА ТА ГРУЗІЯ</h1>', self.page)
+        self.assertLess(self.page.index('<h1'), self.page.index('class="hero ua-order-first"'))
+
+    def test_photo_gives_way_to_the_strip_slot(self):
+        self.assertIn('<!--UA-HOME-PHOTO-V1-->', self.before)
+        self.assertNotIn('<!--UA-HOME-PHOTO-V1-->', self.page)
+        self.assertIn("fetch('/video/home/own.html'", self.page)
+
+    def test_old_style_replaced_and_rest_of_page_kept(self):
+        self.assertNotIn('<!--UA-HOME-BLOCKS-V1-->', self.page)
+        self.assertEqual(self.page.count('<!--UA-HOME-BLOCKS-V2-->'), 1)
+        self.assertEqual(self.page.count('<!--UA-SEARCH-HOME-V1-->'), 1)
+        tail = self.before[self.before.index('<section id="stages"'):]
+        self.assertTrue(self.page.endswith(tail))  # cars in stock and below unchanged
+
+    def test_rollback_gives_the_page_back(self):
+        self.assertEqual(ua_home_blocks.remove(self.page, self.before), self.before)
+        newer = self.before.replace('</main>', '<p>new</p></main>', 1)  # a CRM edit after the install
+        self.assertEqual(ua_home_blocks.remove(ua_home_blocks.apply(newer), self.before), newer)
+
+    def test_other_pages_unchanged(self):
+        card = '<html><head></head><body><h1 class="eyebrow">x</h1><section id="stages"></section></body></html>'
+        self.assertEqual(ua_home_blocks.apply(card), card)
+
+
+class StripTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        (self.root/'video').mkdir()
+        (self.root/'video/katalog.html').write_bytes((HERE/'fixtures/katalog_live.html').read_bytes())
+        (self.root/'korea_auction').symlink_to(KOREA/'korea_auction')
+
+    def test_strip_lists_our_cars_by_stage_with_links(self):
+        value = ua_own_strip.build(self.root)
+        self.assertEqual(value.count('class="kt-item kt-own"'), 18)
+        stages = ['у Києві', 'у Грузії', 'на поромі', 'викуплено']
+        first = [value.index(s) for s in stages]
+        self.assertEqual(first, sorted(first))
+        self.assertIn('href="https://www.uaart.com.ua/video/UA-', value)
+        self.assertIn("#ua-own-strip .korea-ticker", value)  # its own slider, bound to this strip only
+        self.assertNotIn("querySelectorAll('.korea-ticker')", value)
+
+    def test_written_once_and_empty_catalogue_empty_file(self):
+        value = ua_own_strip.build(self.root)
+        self.assertTrue(ua_own_strip.write(value, self.root))
+        self.assertFalse(ua_own_strip.write(value, self.root))
+        (self.root/'video/katalog.html').write_text('<html></html>')
+        self.assertEqual(ua_own_strip.build(self.root), '')
+
+
+class CandidateTests(unittest.TestCase):
+    CARS_UI = ("import logging\nlog = logging.getLogger(__name__)\n\n\ndef with_stats_button(markup):\n    return markup\n\n\n"
+               "def register(app):\n    pass\n")
+    LATER = ("\n\n# LEAD-FOLDERS-001: orders.\n_ua_crm_orders_register = register\n\n\ndef register(app):\n"
+             "    _ua_crm_orders_register(app)\n")
+
+    def test_cars_ui_loses_only_the_photo_block(self):
+        installed = self.CARS_UI.rstrip('\n') + '\n' + candidate_builder.PHOTO_BLOCK
+        installed = installed.rstrip('\n') + '\n' + self.LATER
+        result = candidate_builder.edit_cars_ui(installed.encode()).decode()
+        self.assertNotIn('ua_home_photo', result)
+        self.assertEqual(result, self.CARS_UI.rstrip('\n') + '\n' + self.LATER)
+        compile(result, 'cars_ui.py', 'exec')
+        with self.assertRaisesRegex(ValueError, 'CARS_UI_PHOTO_BLOCK:0'):
+            candidate_builder.edit_cars_ui(result.encode())
+
+    def test_build(self):
+        installed = (self.CARS_UI.rstrip('\n') + '\n' + candidate_builder.PHOTO_BLOCK).encode()
+        source = {'cars_ui.py': installed, 'ua_home_blocks.py': b'# V1', 'video/index.html': home().encode()}
+        result = candidate_builder.build(source, {})
+        self.assertEqual(sorted(result), ['cars_ui.py', 'ua_home_blocks.py', 'ua_own_strip.py', 'video/index.html'])
+        self.assertEqual(result['ua_home_blocks.py'], (HERE/'ua_home_blocks.py').read_bytes())
+        self.assertEqual(candidate_builder.page(result['video/index.html'].decode()), result['video/index.html'].decode())
+
+
+if __name__ == '__main__':
+    unittest.main()
