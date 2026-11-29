@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T14:42:57Z",
+  "created_at": "2026-11-29T14:41:50Z",
+  "expires_at": "2026-11-29T16:36:50Z",
+  "launch_path": "tasks/launch/AUTO-AUCTION-PROBE-20261129-R3-20261129T144150Z.json",
+  "launch_sha256": "023c0784415f8a634ff169b89c2a0d5142e8c085b83a304df3f8b81f449b6488",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "auction-probe-20261129-r3-20261129t144150z",
+  "nonce_reservation_path": "state/autostart_nonces/auction-probe-20261129-r3-20261129t144150z.json",
+  "nonce_reservation_sha256": "6c306b635a240995df05ad759a890e5e61249aa031bdf1af88efdb1a99404da9",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/AUCTION-PROBE-20261129-R3.json",
+  "request_sha256": "7ced5e601298adc0333c91c57d7db785a132c2d1d18b5d696598453e4e44eb00",
+  "request_subject_sha256": "",
+  "run_id": "46274269591",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "f9d0bf2a4175bb971242d11b3bd1d918b59e5feb",
+  "status": "CONSUMED",
+  "task_id": "AUCTION-PROBE-20261129-R3"
+}
