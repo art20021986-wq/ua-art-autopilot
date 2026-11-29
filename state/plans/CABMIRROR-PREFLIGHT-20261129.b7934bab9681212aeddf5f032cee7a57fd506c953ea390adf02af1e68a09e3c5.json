@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABMIRROR-PREFLIGHT-20261129.b7934bab9681212aeddf5f032cee7a57fd506c953ea390adf02af1e68a09e3c5.json",
+  "autostart_ledger_sha256": "0ae2ca967c6ad860e35584be0ad3eeb5632d451f2878c1cb9429f86fdb052a01",
+  "autostart_source_commit": "ccc1a16d586a935c5b08d1f1f51137941f8479cc",
+  "created_at": "2026-11-29T18:14:29Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46293903317",
+    "task_id": "CABMIRROR-PREFLIGHT-20261129",
+    "task_sha256": "b7934bab9681212aeddf5f032cee7a57fd506c953ea390adf02af1e68a09e3c5"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-66d67628d50427ce-65670e8c1396675f",
+  "request_path": "tasks/requests/CABMIRROR-PREFLIGHT-20261129.json",
+  "resource_locks": [
+    "PATH_SCOPE:66d67628d50427ce"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
