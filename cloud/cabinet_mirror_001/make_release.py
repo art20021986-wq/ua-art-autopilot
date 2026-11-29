@@ -135,7 +135,7 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner (2026-11-29, CABINET-MIRROR-001, mockups 55 «да» e36fc43f): the client sees «Ваш '
+               'description': 'Owner (2026-11-29, CABINET-MIRROR-001, mockups 55 «да» e36fc43f; install «Да» 18:11:45Z event 4c0eabc3-d2b4-438a-943d-5119759fc78e, coordinator «можно» 18:12Z): the client sees «Ваш '
                               'майбутній автомобіль» and the Korea steps in «Мій кабінет»; the owner and Oleg see the same '
                               'block of the same page for a chosen client in a gold frame with their panels (phone: one column; '
                               'desktop: menu left, client centre, edit right). New ua_client_future.py; replaced '
