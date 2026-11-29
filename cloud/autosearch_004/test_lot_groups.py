@@ -411,16 +411,18 @@ class BotTests(Base):
             db.execute("UPDATE requests SET created_at = '2000-01-01T00:00:00+00:00'")
         self.assertEqual(alerts.cabinet_stats()['idle_requests'], [request + 1])  # the first one has cars
 
-    def test_review_every_15_cars_or_days_until_clicked(self):
+    def test_review_every_15_cars_or_monthly_with_3_cars_until_clicked(self):
         import datetime as dt
         now = dt.datetime.now(dt.timezone.utc)
         self.assertIsNone(alerts.review_due(self.client))  # nothing sent yet
         request = alerts.requests()[0]['id']
-        alerts.record_posted(request, ['korea:k%d' % i for i in range(14)])
-        self.assertIsNone(alerts.review_due(self.client))  # 14 cars, today
-        self.assertEqual(alerts.review_due(self.client, now + dt.timedelta(days=15)), 14)  # 15 days
+        alerts.record_posted(request, ['korea:a', 'korea:b'])
+        self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=40)))  # a month, only 2 cars
+        alerts.record_posted(request, ['korea:k%d' % i for i in range(12)])
+        self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=29)))  # 14 cars, under a month
+        self.assertEqual(alerts.review_due(self.client, now + dt.timedelta(days=30)), 14)  # a month, ≥3 cars
         alerts.record_posted(request, ['korea:k14'])
-        self.assertEqual(alerts.review_due(self.client), 15)  # 15 cars
+        self.assertEqual(alerts.review_due(self.client), 15)  # 15 cars, today
         fake = FakeBot()
         run(bot.deliver(fake, alerts.contact(self.client), [], sleep=no_sleep))
         review = fake.calls[-1]
@@ -431,9 +433,10 @@ class BotTests(Base):
         token = button[1].rsplit('/', 1)[1]
         self.assertTrue(button[1].startswith('https://www.uaart.com.ua/api/auction/r/'))
         self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=30)))  # no new cars since
-        alerts.record_posted(request, ['korea:k15'])
-        self.assertIsNone(alerts.review_due(self.client))  # 1 new car, today
-        self.assertEqual(alerts.review_due(self.client, now + dt.timedelta(days=16)), 16)
+        alerts.record_posted(request, ['korea:k15', 'korea:k16'])
+        self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=45)))  # a month, 2 new cars
+        alerts.record_posted(request, ['korea:k17'])
+        self.assertEqual(alerts.review_due(self.client, now + dt.timedelta(days=31)), 18)  # a month, 3 new cars
         self.assertEqual(web.review_redirect(token), ('302 Found', {}, [('Location', web.REVIEW)]))
         self.assertIsNone(alerts.review_due(self.client, now + dt.timedelta(days=60)))  # clicked: never again
         self.assertEqual(alerts.contact(self.client)['review_asks'], 1)
