@@ -24,3 +24,14 @@
 Показ лотов Glovis/Lotte на нашем сайте через аккаунт участника нарушает правила обоих аукционов, пока нет письменного
 согласия самой компании (Hyundai Glovis / Lotte Rental). Разрешение владельца аккаунта этого не заменяет.
 Законные пути: письменное согласие аукциона или партнёрский доступ (gotcha-global, письмо в gotcha_letter.md).
+
+## Lotte после входа (пробы AUCTION-PROBE-20261129-R2/R3, 29.11)
+- Вход аккаунтом 31*** работает (resultCd пустой, взнос включён). Второй аккаунт 13*** на Lotte — «시스템 오류», не повторять.
+- Список «출품차량»: POST /hp/auct/myp/entry/selectMypEntryList.do, форма listForm (searchPageUnit 20/50/100, pageIndex,
+  searchAuctDt — день аукциона, ab_maker, search_* фильтры). Отдаётся готовым HTML: всего 711 машин, 36 страниц по 20
+  (или 8 по 100). Ближайший аукцион пн 30.11 13:00 KST.
+- Машина — `<li class="exhibition-car">`: номер лота `exhibition-car__plate` (0001), госномер `__no`, название
+  `__name` («[KG모빌리티(쌍용)] 액티언(J120) 1.5 T-GDI 2WD S7»), строка `__sub` (ACTYON (G)1.5T S7 5인 2WD AT), `__meta`
+  «2025 · 33,608km · 기타 · 평가 A/C», цена `__price` «시작가 2,020만원», полоса (badge--lane--a), фото
+  https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/<YYYYMM>/<mngNo>.JPG, карточка — fnPopupCarView(div, mngNo, seq).
+- Excel-выгрузку и «관심차량» не трогаем (кнопки, меняющие что-то в аккаунте, не нажимаем).
