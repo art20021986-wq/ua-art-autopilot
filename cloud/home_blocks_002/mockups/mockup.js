@@ -29,6 +29,15 @@ const VAR = {
 .hb-head{border-left:4px solid;padding-left:14px}
 .hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
 `,
+ A2: BASE+`
+.ua-kr-auc{border-color:rgba(61,220,132,.55)!important;background:linear-gradient(160deg,#06281a,#081a24 55%)!important}
+#ua-korea-ticker{border-color:rgba(61,220,132,.55)!important}
+.hero.ua-order-first{border-color:rgba(232,200,125,.7)!important;border-bottom:1px solid rgba(232,200,125,.7)!important;border-radius:22px!important;box-shadow:0 18px 44px rgba(0,0,0,.34)!important;background:linear-gradient(160deg,#2a1c05,#0f1828 60%)!important}
+.ua-home-photo{border:1px solid rgba(143,179,255,.55)!important;border-bottom:0!important;border-radius:22px 22px 0 0!important}
+#stages{border-color:rgba(143,179,255,.55)!important;border-top:0!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,#0e1f45,#0a1626 60%)!important}
+.hb-head{border-left:4px solid;padding-left:14px}
+.hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
+`,
  B: BASE+`
 /* B: переключатель вверху + заголовки */
 .hb-tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;margin:12px 12px 0;padding:6px;border-radius:16px;background:rgba(6,15,27,.92);border:1px solid rgba(232,200,125,.35);backdrop-filter:blur(6px)}
@@ -57,13 +66,14 @@ async function render(p, v){
     document.querySelector('#stages .section-kicker').style.display='none';
     const h1=document.querySelector('.hero.ua-order-first h1'); const oh=document.querySelector('.hb-ord h2'); h1.className='hb-h1'; oh.replaceWith(h1);
     document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'});
+    if(v==='A2'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');st.parentNode.insertBefore(ph,st);}
     if(v==='B'){const t=document.createElement('nav');t.className='hb-tabs';t.innerHTML='<a class="on">Аукціони</a><a>Під замовлення</a><a>В наявності</a>';a.parentNode.insertBefore(t,a);}
     document.querySelectorAll('.floating-chat,.mcf-chat').forEach(e=>e.style.display='none');
   },[HEADS,v]);
 }
 (async()=>{
  const b=await chromium.launch();
- const jobs=[['A','phone'],['B','phone'],['C','phone'],['A','pc']];
+ const jobs=(process.argv[2]?JSON.parse(process.argv[2]):[['A','phone'],['B','phone'],['C','phone'],['A','pc']]);
  for(const [v,dev] of jobs){
   const ctx=await b.newContext(dev==='phone'?{...devices['iPhone 13'],deviceScaleFactor:2}:{viewport:{width:1280,height:900}});
   const p=await ctx.newPage();
@@ -71,7 +81,7 @@ async function render(p, v){
   for(let y=0;y<4500;y+=400){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(120);}
   await p.evaluate(()=>scrollTo(0,0));
   await render(p,v); await p.waitForTimeout(1500); await p.evaluate(()=>document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'}));
-  const end=await p.evaluate(()=>{const s=document.querySelector('#stages');const r=s.getBoundingClientRect();return Math.round(r.top+scrollY+ (innerWidth<900?420:520));});
+  const end=await p.evaluate(()=>{const s=document.querySelector('#stages');const r=s.getBoundingClientRect();return Math.round(r.top+scrollY+ (innerWidth<900?700:620));});
   await p.screenshot({path:`${OUT}${v}-${dev}.png`,clip:{x:0,y:0,width:dev==='phone'?390:1280,height:end},fullPage:true});
   await ctx.close();
  }
