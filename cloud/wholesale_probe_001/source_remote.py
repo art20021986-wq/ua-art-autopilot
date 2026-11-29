@@ -1,7 +1,7 @@
 """WHOLESALE-PROBE on the server (owner 2026-11-29: «переименуй в бот CRM клиенты… оптовые клиенты»).
 
 Read-only: every installed Python file in /home/Carix (top level and ua_* folders) that shows «Клиенты аукциона» (any
-case/form) — file hash and the matching code lines, so the rename package edits the exact live text. Code only, no data.
+case/form) or, R2, the «Клиенты» menu buttons «Кредиты и лизинг», «Индивидуальный заказ», «Аукционы онлайн» — file hash and the matching code lines, so the rename package edits the exact live text. Code only, no data.
 """
 import argparse
 import hashlib
@@ -13,7 +13,7 @@ import resource
 
 HERE = Path(__file__).resolve().parent
 HOME = Path('/home/Carix')
-WORDS = re.compile(r'[Кк]лиент\w*\s+аукцион\w*|[Аа]укцион\w*\s+клиент\w*')
+WORDS = re.compile(r'[Кк]лиент\w*\s+аукцион\w*|[Аа]укцион\w*\s+клиент\w*|Кредиты и лизинг|Индивидуальный заказ|Аукционы онлайн')
 LONG_NUMBER = re.compile(r'(?<!\d)\+?\d[\d\s()-]{8,}\d(?!\d)')
 
 
