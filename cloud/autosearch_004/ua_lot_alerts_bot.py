@@ -8,7 +8,8 @@
 - раз в 10 минут: приветствие новых запросов и каждый новый подходящий лот один раз (не больше SHOWN за раз на запрос,
   пауза между сообщениями — предел Telegram 20 сообщений в минуту в группу);
 - бота убрали из группы — группа отвязана; группа стала супергруппой — новый chat_id; «💬 Спросить менеджера» —
-  бот отвечает в группе, менеджеры видят вопрос.
+  бот отвечает в группе, менеджеры видят вопрос; «👍 Интересно» — отметка видна в кабинете и в группе;
+- ночью (22:00–08:00 по Киеву) плановая проверка ничего не присылает — авто придут утром.
 Записи — ua_lot_alerts, лоты — ua_lot_sources, тексты — ua_lot_alerts_telegram. Сбой пишется в журнал и повторяется
 в следующий раз; ничего больше бот не меняет.
 """
@@ -30,11 +31,11 @@ PHOTO = Path(__file__).resolve().with_name('ua_lot_alerts_photo.jpg')  # лог�
 _running = asyncio.Lock()
 
 
-def _markup(lot):
+def _markup(lot, request_id):
     from telegram import InlineKeyboardButton, InlineKeyboardMarkup
-    row = [InlineKeyboardButton(label, url=url) if url else InlineKeyboardButton(label, callback_data=data)
-           for label, url, data in text.buttons(lot)]
-    return InlineKeyboardMarkup([row])
+    return InlineKeyboardMarkup([[InlineKeyboardButton(label, url=url) if url else
+                                  InlineKeyboardButton(label, callback_data=data) for label, url, data in row]
+                                 for row in text.buttons(lot, request_id)])
 
 
 async def _try(call, what):
@@ -83,23 +84,23 @@ async def deliver(bot, client, lots, sleep=asyncio.sleep):
             await bot.send_message(chat, text.found(len(new)), parse_mode='HTML')
             await sleep(PAUSE)
         for lot in new[:SHOWN]:
-            await _send_lot(bot, chat, lot)
+            await _send_lot(bot, chat, lot, request['id'])
             alerts.record_posted(request['id'], [lot['key']])
             sent += 1
             await sleep(PAUSE)
     return sent
 
 
-async def _send_lot(bot, chat, lot):
+async def _send_lot(bot, chat, lot, request_id):
     from telegram.error import BadRequest
     if lot['photo']:
         try:
             await bot.send_photo(chat, lot['photo'], caption=text.caption(lot), parse_mode='HTML',
-                                 reply_markup=_markup(lot))
+                                 reply_markup=_markup(lot, request_id))
             return
         except BadRequest as error:  # фото не скачалось у Telegram — то же без фото
             log.info('автопоиск: фото лота %s: %s', lot['key'], error)
-    await bot.send_message(chat, text.caption(lot), parse_mode='HTML', reply_markup=_markup(lot),
+    await bot.send_message(chat, text.caption(lot), parse_mode='HTML', reply_markup=_markup(lot, request_id),
                            disable_web_page_preview=True)
 
 
@@ -114,8 +115,10 @@ async def _deliver_safe(bot, client, lots):
     return 0
 
 
-async def check(bot):
-    """Один проход по всем подключённым группам."""
+async def check(bot, now=None):
+    """Один проход по всем подключённым группам; ночью по Киеву — ничего."""
+    if text.quiet(now):
+        return 0
     async with _running:
         lots, sent = sources.lots(), 0
         for client in alerts.linked():
@@ -154,6 +157,19 @@ async def ask(update, context):
     raise ApplicationHandlerStop
 
 
+async def like(update, context):
+    """«👍 Интересно» под авто: отметка в кабинете и короткий ответ в группе (один раз на авто)."""
+    from telegram.ext import ApplicationHandlerStop
+    query = update.callback_query
+    request_id, lot_id = query.data[len(text.LIKE):].split(':', 1)
+    title = ((query.message.caption or query.message.text or '').splitlines() or [''])[0].lstrip('🚗 ').strip()
+    new = alerts.record_like(int(request_id), lot_id, title)
+    await query.answer('Спасибо! Менеджер увидит' if new else 'Уже отмечено')
+    if new:
+        await query.message.reply_text(text.like(query.from_user.first_name, title), parse_mode='HTML')
+    raise ApplicationHandlerStop
+
+
 async def _job(context):
     try:
         sent = await check(context.bot)
@@ -168,6 +184,7 @@ def register(app):
     app.add_handler(CommandHandler('start', start_link, filters=filters.ChatType.GROUPS & filters.Regex(START)),
                     group=-1)
     app.add_handler(CallbackQueryHandler(ask, pattern='^%s$' % text.ASK), group=-1)
+    app.add_handler(CallbackQueryHandler(like, pattern=r'^%s\d+:[a-z]+:[\w-]+$' % text.LIKE), group=-1)
     app.add_handler(ChatMemberHandler(member, ChatMemberHandler.MY_CHAT_MEMBER), group=-1)
     if app.job_queue is None:
         log.warning('автопоиск: нет job_queue — авто в группы не отправляются')

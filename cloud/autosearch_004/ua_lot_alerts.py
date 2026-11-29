@@ -7,6 +7,7 @@
 - requests: запрос на поиск клиента: критерии как фильтры korea.html + аукционы (korea, japan, usa);
 - posted: какие лоты по запросу бот уже прислал в группу (каждый лот — один раз, ключ «страна:id»); приветствие —
   requests.welcomed;
+- likes: какие авто клиент отметил «👍 Интересно» в группе (владелец 29.11: «да»);
 - views: какие лоты открывали на korea.html вошедшие клиенты (как раньше).
 Одна база /home/Carix/auction_clients/alerts.db (SQLite, без WAL — сетевой диск). Сверка — чистая функция matches().
 Версия схемы 4: прежние клиенты, запросы и отправки (AUTOSEARCH-003, WhatsApp) удаляются — владелец 29.11: «удаляя
@@ -42,6 +43,8 @@ CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, manager_phone TEXT 
 CREATE INDEX IF NOT EXISTS requests_contact ON requests(contact_id);
 CREATE TABLE IF NOT EXISTS posted (request_id INTEGER NOT NULL, lot_id TEXT NOT NULL, posted_at TEXT NOT NULL,
                                    PRIMARY KEY (request_id, lot_id));
+CREATE TABLE IF NOT EXISTS likes (request_id INTEGER NOT NULL, lot_id TEXT NOT NULL, title TEXT NOT NULL,
+                                  liked_at TEXT NOT NULL, PRIMARY KEY (request_id, lot_id));
 CREATE TABLE IF NOT EXISTS views (phone TEXT NOT NULL, lot_id TEXT NOT NULL, title TEXT NOT NULL, count INTEGER NOT NULL,
                                   last_at TEXT NOT NULL, PRIMARY KEY (phone, lot_id));
 '''
@@ -208,6 +211,7 @@ def add_request(manager_phone, contact_id, data, db=None):
 def delete_request(request_id, db=None):
     with closing(_connect(db)) as connection, connection:
         connection.execute('DELETE FROM posted WHERE request_id = ?', (int(request_id),))
+        connection.execute('DELETE FROM likes WHERE request_id = ?', (int(request_id),))
         return connection.execute('DELETE FROM requests WHERE id = ?', (int(request_id),)).rowcount
 
 
@@ -235,6 +239,24 @@ def posted_counts(db=None):
     with closing(_connect(db)) as connection:
         return {row[0]: row[1] for row in connection.execute(
             'SELECT request_id, COUNT(*) FROM posted GROUP BY request_id')}
+
+
+def record_like(request_id, lot_id, title, db=None):
+    """Клиент отметил авто «👍 Интересно»: True, если впервые."""
+    with closing(_connect(db)) as connection, connection:
+        if not connection.execute('SELECT 1 FROM requests WHERE id = ?', (int(request_id),)).fetchone():
+            return False
+        return connection.execute('INSERT OR IGNORE INTO likes VALUES (?, ?, ?, ?)',
+                                  (int(request_id), _text(lot_id, 60), _text(title, 120), _now())).rowcount == 1
+
+
+def likes(db=None):
+    """{id запроса: [названия отмеченных авто, по времени]}."""
+    value = {}
+    with closing(_connect(db)) as connection:
+        for row in connection.execute('SELECT request_id, title FROM likes ORDER BY liked_at, lot_id'):
+            value.setdefault(row[0], []).append(row[1])
+    return value
 
 
 # --- группа Telegram клиента ---
