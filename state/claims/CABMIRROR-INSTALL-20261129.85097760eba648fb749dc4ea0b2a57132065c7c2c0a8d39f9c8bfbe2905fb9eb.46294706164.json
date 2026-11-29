@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "a32692b32c31798d2fd5a7dfba9346ebda6f4f8d7931eddb7a508cc8bbb6e91f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T18:27:13Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-11-29T18:42:30Z",
+  "heartbeat_at": "2026-11-29T18:42:30Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46294706164",
     "task_id": "CABMIRROR-INSTALL-20261129",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 693.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 178.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 231.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46294706164-85097760eba648fb",
   "production_transaction_path": "state/transactions/CABMIRROR-INSTALL-20261129.85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb.46294706164.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-a549658c4b661cde-db3594fbe3c12f8d",
   "receipt_path": "state/receipts/CABMIRROR-INSTALL-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "011f17a891b2d2f1ebe8ecda2bdbbc2abd7dd39296910e3ec3aa721fd8f88b74",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CABMIRROR-INSTALL-20261129.json",
   "request_sha256": "85097760eba648fb749dc4ea0b2a57132065c7c2c0a8d39f9c8bfbe2905fb9eb",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "c12de2a8fee66cd29e82e3e4cbb6d8223bc2f68f555471ebe7ad8e396d40a79b",
     "file_sha256": {
@@ -98,5 +129,5 @@
       "cloud/cabinet_mirror_001/ua_lot_alerts_web.py": "b9fe096096c23841358a7c5007cf7e6231b5b7844c33b242f77b69285027f948"
     }
   },
-  "updated_at": "2026-11-29T18:27:13Z"
+  "updated_at": "2026-11-29T18:42:30Z"
 }
