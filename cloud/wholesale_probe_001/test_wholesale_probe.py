@@ -41,6 +41,34 @@ class RemoteTests(unittest.TestCase):
             self.assertNotIn('other.py', value['files'])
 
 
+class OwnerLoginTests(unittest.TestCase):
+    def test_yes_no_only(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            logins = home / 'auction_clients'
+            logins.mkdir()
+            (logins / 'site_admins.json').write_text(json.dumps([remote.OWNER_PHONE]))
+            (logins / 'manager_telegram.json').write_text(json.dumps({remote.OWNER_PHONE: 77}))
+            (logins / 'manager_issue_log.json').write_text(json.dumps([{'by': 'установка', 'to': 'Артём', 'phone':
+                                                                        remote.OWNER_PHONE, 'kind': 'new', 'at': '29.11'}]))
+            connection = sqlite3.connect(str(logins / 'managers.db'))
+            connection.execute('CREATE TABLE clients (phone TEXT, password_hash BLOB)')
+            connection.execute('INSERT INTO clients VALUES (?, ?)', (remote.OWNER_PHONE, b'secret'))
+            connection.commit()
+            connection.close()
+            before = {p: p.read_bytes() for p in home.rglob('*') if p.is_file()}
+            with patch.object(remote, 'HOME', home), patch.object(remote, 'LOGINS', logins):
+                value = remote.owner_login()
+            self.assertEqual({k: value[k] for k in ('admin', 'admins_count', 'telegram_known', 'manager_login', 'client_login')},
+                             {'admin': True, 'admins_count': 1, 'telegram_known': True, 'manager_login': True,
+                              'client_login': None})
+            self.assertEqual(value['issued_to_owner'], [{'by': 'установка', 'kind': 'new', 'at': '29.11'}])
+            self.assertNotIn('secret', json.dumps(value))
+            self.assertNotIn('77', json.dumps(value))
+            self.assertEqual(before, {p: p.read_bytes() for p in home.rglob('*') if p.is_file()})
+
+
 class ControllerTests(unittest.TestCase):
     TASK = 'WHOLESALE-PROBE-20261129'
 

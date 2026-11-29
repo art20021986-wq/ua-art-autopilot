@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T18:45:09Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T18:45:09Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T18:52:10Z",
+  "heartbeat_at": "2026-11-29T18:52:10Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46296805593",
     "task_id": "AUCTION-AUTO-FIX-PREFLIGHT-20261129-R4",
     "task_sha256": "c373eff90d87650cbdff782a78bde9ded4a570e69cb3f60f0835f92248a790e9"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-003b73bb0d336c75-958257cd384ca38f",
   "receipt_path": "state/receipts/AUCTION-AUTO-FIX-PREFLIGHT-20261129-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "2017ff7f5229e79d5df32317796fab714945d1d7e084ce2dc112cf489dff804f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUCTION-AUTO-FIX-PREFLIGHT-20261129-R4.json",
   "request_sha256": "c373eff90d87650cbdff782a78bde9ded4a570e69cb3f60f0835f92248a790e9",
   "resource_locks": [
@@ -29,8 +31,37 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "c986d34430e33ef487a9cc52a5704764e45b9b14",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90848546816,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.375
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T18:45:09Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "6e3d7ac3899116b7f0849adbedc0f1d0e2d71d65da1156c62515b67b8164c6e6",
+    "file_sha256": {
+      "cloud/lotte_fix_001/candidate_builder.py": "ffaf99fa9d54c5e38617340782151f266863b774cf2e969154336982ed31482b",
+      "cloud/lotte_fix_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/lotte_fix_001/deployment_bootstrap.py": "3d23b8d0de201976dd7e112d6bf05fd2994882ab8ac73b59a8238791c7060447",
+      "cloud/lotte_fix_001/deployment_remote.py": "93e3603b123243d8fd81fca5b7451a4edfae97950dfc96ea8323211807f35a24",
+      "cloud/lotte_fix_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/lotte_fix_001/deployment_transport.py": "1c47eb0b0185ddb299b41aea709cf8d2a329f7a11b4111f51de8c44207be2fcb",
+      "cloud/lotte_fix_001/lauc_accounts.py": "e031a2de9c7c4b7f2ac7583a7082fd966a60bfe6c37c3fc4174f261cf8ac86f6",
+      "cloud/lotte_fix_001/lauc_check.py": "a10ebd832cc55d50d512c31e8a2200094385b2d4d48f583d59387304a4177810",
+      "cloud/lotte_fix_001/lauc_job.py": "6e03b2be5dc9e6b4e9c3f8de7861fa14acfaf18c5ce86f42a2408a0acbf0271e",
+      "cloud/lotte_fix_001/lauc_listing.py": "c6eefb3e6f521bd322a95d4139dfb71c0cdc5c099fdc5ca56733238c4d2fc902",
+      "cloud/lotte_fix_001/lauc_site.py": "5bacb22bcf81daef72ed7b029a5a4fe19f6d554961378b94e0b4b10fc07dc77c",
+      "cloud/lotte_fix_001/make_release.py": "f4b95aaa82076f9e5914cad704aa860238ab3bde237dcf5b11b9a6cff0e7397f",
+      "cloud/lotte_fix_001/release_constants.py": "3c4a47faf2e36cd7c7dc8ff49dd4ab912ceaf4a4981c6420f1962573443ff46c",
+      "cloud/lotte_fix_001/test_deployment.py": "569743431c764605c6ad21486888dba0c37b8b26dea1d1818d6cb1986c01f50f",
+      "cloud/lotte_fix_001/test_lotte.py": "2d2099fdf347ca84b24a3ee61abe31b71b2f7947c3e2cd056c6403ff515b4e38"
+    }
+  },
+  "updated_at": "2026-11-29T18:52:10Z"
 }
