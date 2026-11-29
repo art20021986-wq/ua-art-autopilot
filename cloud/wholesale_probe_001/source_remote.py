@@ -32,6 +32,43 @@ def files():
     return sorted(p for p in found if p.is_file() and not p.is_symlink())
 
 
+OWNER_PHONE = '+380992222002'  # the public company number, the owner's login (AUTOSEARCH-008)
+LOGINS = HOME / 'auction_clients'
+
+
+def _json(path):
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+
+
+def _has_login(name):
+    import sqlite3
+    path = LOGINS / name
+    if not path.exists():
+        return None
+    connection = sqlite3.connect('file:%s?mode=ro' % path, uri=True, timeout=5)
+    try:
+        return connection.execute('SELECT 1 FROM clients WHERE phone = ?', (OWNER_PHONE,)).fetchone() is not None
+    finally:
+        connection.close()
+
+
+def owner_login():
+    """R4 (owner 29.11 via the coordinator: «дай меня управляющему, и мне пароли для входа»): yes/no only — is the owner's
+    number among the managing users, is his Telegram known, which logins exist. No password, hash or other person."""
+    admins = _json(LOGINS / 'site_admins.json')
+    telegram = _json(LOGINS / 'manager_telegram.json')
+    journal = _json(LOGINS / 'manager_issue_log.json')
+    return {'admin': isinstance(admins, list) and OWNER_PHONE in admins,
+            'admins_count': len(admins) if isinstance(admins, list) else None,
+            'telegram_known': isinstance(telegram, dict) and OWNER_PHONE in telegram,
+            'manager_login': _has_login('managers.db'), 'client_login': _has_login('clients.db'),
+            'issued_to_owner': [{'by': x.get('by'), 'kind': x.get('kind'), 'at': x.get('at')} for x in journal or []
+                                if isinstance(x, dict) and x.get('phone') == OWNER_PHONE][:5]}
+
+
 def report():
     hits = {}
     for path in files():
@@ -45,7 +82,7 @@ def report():
                 if WORDS.search(line) or (menu and MENU_WORDS.search(line))]
         if rows:
             hits[name] = {'sha256': hashlib.sha256(data).hexdigest(), 'lines': rows[:400 if menu else 80]}
-    return {'status': 'PASS', 'files': hits}
+    return {'status': 'PASS', 'files': hits, 'owner_login': owner_login()}
 
 
 def main():
