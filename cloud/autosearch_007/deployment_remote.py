@@ -120,18 +120,18 @@ def prepare(directory):
     # CRM/page snapshots are captured again under locks at the write boundary.
     plan = {'schema_version':'AUTOSEARCH7-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'AUTOSEARCH-007: the owner logs in with his phone and the shared password like Alexander (one more PREAPPROVED HMAC entry); ua_site_managers_join.py replaced; bot paused and resumed, web app reloaded; no CRM or client record change',
+            'site_scope':'AUTOSEARCH-007: personal passwords instead of the shared one; ua_site_managers_join.py (personal password from the CRM bot, personal()) and ua_auction_web.py (no preapproved fallback) replaced; after the install the owner and Alexander get personal passwords in managers.db, sent once to the owner by the CRM bot; bot paused and resumed, web app reloaded; no CRM or client record change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
 
 
 # Runs in a separate python3.10 (the bots' interpreter) with the candidate modules first on the path and the live
-# server root: the manager records go to a temporary database in the server's local /tmp; a stand-in PREAPPROVED entry
-# and shared password (made here, never the real ones) prove the first login creates the manager once; the real list
-# is checked for shape only; the CRM handlers register on an application that is never started.
+# server root: every manager record goes to a temporary database in the server's local /tmp (stand-in phones only);
+# proves the CRM bot gives a personal password, personal() replaces it (the old one stops), there is no shared password
+# left, and the CRM handlers register on an application that is never started. The real list is read for counts only.
 SMOKE = r"""
-import faulthandler, hashlib, hmac, json, re, secrets, sys, tempfile, pathlib, time
+import faulthandler, json, re, sys, tempfile, pathlib, time
 faulthandler.dump_traceback_later(150, exit=True)
 after, root = sys.argv[1], sys.argv[2]
 sys.path[:0] = [after, root]
@@ -140,29 +140,31 @@ def stage(name):
     sys.stderr.write('STAGE %s %.1fs\n' % (name, time.monotonic() - START)); sys.stderr.flush()
 stage('start')
 import ua_site_managers as managers, ua_site_managers_join as join, ua_auction_web as site
-real = dict(join.PREAPPROVED)
+real = managers.all_managers()
+alexander = sum(1 for m in real if m['name'] == 'Александр' and m['surname'] == 'UA ART')
 with tempfile.TemporaryDirectory(dir='/tmp') as folder:
     managers.DB = pathlib.Path(folder) / 'managers.db'
-    password, salt, phone = secrets.token_urlsafe(9), secrets.token_bytes(16), '+380000000088'
-    join.SALT, join.PASSWORD_HASH = salt, hashlib.scrypt(password.encode(), salt=salt, n=2 ** 14, r=8, p=1, dklen=32)
-    join.PREAPPROVED = {hmac.new(password.encode(), phone.encode(), hashlib.sha256).hexdigest(): 'Смоук'}
-    wrong = site._verify(phone, password + 'x')
-    first = site._verify(phone, password)
-    again = site._verify(phone, password)
-    other = site._verify('+380000000089', password)
-    record = managers.get(phone)
-    stage('login')
+    join.TELEGRAM = pathlib.Path(folder) / 't.json'
+    phone, other = '+380000000088', '+380000000089'
+    answer = join.create(1, phone, 'Смоук', 'Тест', 's@example.com', 77)
+    first = re.search(r'<code>(.+?)</code>', answer).group(1)
+    bot_login = (site._verify(phone, first) or {}).get('role') == 'manager'
+    second = join.personal(phone, 'Смоук', 'Тест')
+    old_stops = site._verify(phone, first) is None
+    new_works = (site._verify(phone, second) or {}).get('role') == 'manager'
+    made = join.personal(other, 'Второй', 'UA ART')
+    created = (site._verify(other, made) or {}).get('name') == 'Второй'
+    different = len({first, second, made}) == 3
+    stage('passwords')
     import ua_auction_clients_bot as crm
     from telegram.ext import ApplicationBuilder
     app = ApplicationBuilder().token('123:smoke').build()
     crm.register(app)
     stage('handlers')
-    print(json.dumps({'real_entries': len(real), 'real_keys_hex': all(re.fullmatch('[0-9a-f]{64}', k) for k in real),
-                      'real_names': sorted(real.values()), 'wrong_password': wrong is None,
-                      'first_login': (first or {}).get('role') == 'manager',
-                      'second_login': (again or {}).get('role') == 'manager', 'other_phone': other is None,
-                      'record': bool(record) and record['name'] == 'Смоук' and record['created_by'] == 0,
-                      'managers': len(managers.all_managers()),
+    print(json.dumps({'bot_login': bot_login, 'old_stops': old_stops, 'new_works': new_works, 'created': created,
+                      'different': different, 'no_shared': not any(hasattr(join, n) for n in
+                                                               ('SALT', 'PASSWORD_HASH', 'PREAPPROVED', 'preapproved')),
+                      'real_managers': len(real) >= 1, 'alexander': alexander,
                       'join_handlers': len(app.handlers.get(join.GROUP, []))}, ensure_ascii=False))
 """
 
@@ -179,13 +181,62 @@ def smoke(directory):
         raise DeploymentError('SMOKE:'+' | '.join(result.stderr.strip().splitlines()[-14:])[-700:])
     value = json.loads(result.stdout.strip().splitlines()[-1])
     value['stages'] = [line for line in result.stderr.splitlines() if line.startswith('STAGE ')][-12:]
-    expected = {'real_entries': 2, 'real_keys_hex': True, 'real_names': ['Александр', 'Артём'], 'wrong_password': True,
-                'first_login': True, 'second_login': True, 'other_phone': True, 'record': True, 'managers': 1,
-                'join_handlers': 3}
+    expected = {'bot_login': True, 'old_stops': True, 'new_works': True, 'created': True, 'different': True,
+                'no_shared': True, 'real_managers': True, 'alexander': 1, 'join_handlers': 3}
     failed = sorted(key for key, want in expected.items() if value.get(key) != want)
     if failed:  # the failing checks first, then their values (the message is cut at 700 characters)
         raise DeploymentError('SMOKE_RESULT:' + ','.join(failed) + ':' + json.dumps(
             {key: value.get(key) for key in failed}, ensure_ascii=False)[:600])
+    return value
+
+
+# After a finished install, once: the server makes personal passwords for the owner (a new login on the company number
+# he uses in Telegram) and Alexander (his login gets a new password, the shared one stops), and the CRM bot sends both
+# to the owner's private chat. The passwords exist only in that message and as salted scrypt hashes in managers.db;
+# the receipt says only what was issued.
+OWNER_PHONE = '+380992222002'  # the company number on the site; the owner's Telegram (owner 29.11)
+ISSUE = r"""
+import json, sys, urllib.parse, urllib.request
+root, owner_phone = sys.argv[1], sys.argv[2]
+sys.path.insert(0, root)
+import db, ua_site_managers as managers, ua_site_managers_join as join
+owners = [int(i) for i in db.staff_ids_by_role(db.ROLE_OWNER)]
+if not owners:
+    raise SystemExit('NO_OWNER_CHAT')
+mine = join.personal(owner_phone, 'Артём', 'Бровинский', owners[0] if len(owners) == 1 else None)
+alexander = [m for m in managers.all_managers() if m['name'] == 'Александр' and m['surname'] == 'UA ART']
+lines = ['🔑 <b>Личные пароли «🔎 Автопошук для клієнтів»</b>', '', 'Ваш логин: <b>%s</b>' % owner_phone,
+         'Ваш пароль: <code>%s</code>' % mine]
+if alexander:
+    lines += ['', 'Александр — перешлите ему:', 'Логин: <b>%s</b>' % alexander[0]['phone'],
+              'Пароль: <code>%s</code>' % join.personal(alexander[0]['phone'], 'Александр', 'UA ART')]
+lines += ['', 'Общий пароль больше не работает. Вход: %s → «Вхід для клієнтів».' % join.SITE,
+          'Новым людям бот выдаёт личный пароль, когда вы присылаете их контакт.']
+token = open(root + '/team_token.txt', encoding='utf-8').read().strip()
+sent = 0
+for chat in owners:
+    data = urllib.parse.urlencode({'chat_id': chat, 'text': '\n'.join(lines), 'parse_mode': 'HTML',
+                                   'disable_web_page_preview': 'true'}).encode()
+    try:
+        with urllib.request.urlopen('https://api.telegram.org/bot%s/sendMessage' % token, data, timeout=20) as answer:
+            sent += json.loads(answer.read()).get('ok') is True
+    except Exception as error:
+        sys.stderr.write('SEND:%s\n' % type(error).__name__)
+print(json.dumps({'owner': True, 'alexander': bool(alexander), 'owner_chats': len(owners), 'sent': sent}))
+"""
+
+
+def issue(backup_sha):
+    marker = HERE/'backups'/backup_sha/'issued.json'
+    if marker.exists():  # once per install: a retry never makes new passwords
+        return json.loads(read(marker))
+    result = subprocess.run(['python3.10', '-B', '-c', ISSUE, str(ROOT), OWNER_PHONE], capture_output=True, text=True,
+                            timeout=120, check=False, cwd=str(ROOT))
+    if result.returncode != 0:
+        value = {'issued': False, 'error': (result.stderr.strip().splitlines() or [''])[-1][-200:]}
+    else:
+        value = dict(json.loads(result.stdout.strip().splitlines()[-1]), issued=True)
+    atomic(marker, canonical(value))
     return value
 
 
@@ -477,6 +528,8 @@ def main():
                 value.update(backup(args.run, args.plan), status='PASS')
             elif args.mode in ('install', 'rollback'):
                 value.update(lifecycle(args.mode, args.run, args.plan, args.backup))
+                if args.mode == 'install' and value.get('status') == 'PASS' and value.get('installed') is True:
+                    value['passwords'] = issue(args.backup)
             else:
                 manifest, result = installed(args.run, args.plan, args.backup)
                 value.update(status='PASS',backup_manifest_sha256=args.backup,sync=sync_state(),

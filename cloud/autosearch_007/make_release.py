@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the AUTOSEARCH-007 preview request, then (after the preview) the install request set (run from the repo root).
+"""Write the AUTOSEARCH-007 (personal manager passwords) preview request, then (after the preview) the install request set (run from the repo root).
 
 Usage: python3 cloud/autosearch_007/make_release.py preview   # PR, merge, then:
        python3 cloud/autosearch_007/make_release.py launch TASK_ID
@@ -23,8 +23,8 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py', 'make_release.py',
-                                'release_constants.py', 'ua_site_managers_join.py')]
-TESTS = [P + n for n in ('test_deployment.py', 'test_preapproved.py')]
+                                'release_constants.py', 'ua_auction_web.py', 'ua_site_managers_join.py')]
+TESTS = [P + n for n in ('test_deployment.py', 'test_personal.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
@@ -72,15 +72,15 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of AUTOSEARCH-007: reads the installed ua_site_managers_join.py '
-                            '(exact AUTOSEARCH-005 version), builds the candidate, imports it with the bots\' interpreter and '
-                            'proves on a temporary manager database in /tmp only, with a stand-in password and phone, that the '
-                            'first correct login of a pre-approved manager creates the record once and a wrong password or '
-                            'another phone does not; checks the real list for shape only; registers the CRM handlers (never '
+             'description': 'Preview of AUTOSEARCH-007 (owner: «пусть будет у каждого пароль разный»): reads the installed '
+                            'ua_site_managers_join.py and ua_auction_web.py (exact versions), builds the candidate, imports it '
+                            'with the bots\' interpreter and proves on a temporary manager database in /tmp only, with stand-in '
+                            'phones, that the CRM bot gives a personal password, a replaced password stops the old one and no '
+                            'shared password is left; reads the real list for counts only; registers the CRM handlers (never '
                             'started); measures storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
-             'title': 'Preview owner login like Alexander'}
+             'title': 'Preview personal manager passwords'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -134,17 +134,20 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner (2026-11-29, AUTOSEARCH-007, «Давай, как ты сделал»): the owner logs in with his phone and the '
-                              'shared password like Alexander; the first correct login creates his manager record (the code '
-                              'holds only an HMAC of the phone keyed by the shared password). One file: ua_site_managers_join.py. The bot is paused for the file change and '
-                              'resumed; the web app is reloaded. No CRM or client record change. Existing backup, bot pause '
-                              '(480 s both ways), writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'Owner (2026-11-29, AUTOSEARCH-007): «пусть будет у каждого пароль разный». Two files: '
+                              'ua_site_managers_join.py (the CRM bot gives a personal password once; no shared password) and '
+                              'ua_auction_web.py (no preapproved fallback). After the install the server makes personal '
+                              'passwords for the owner (new login on the company number) and Alexander (password replaced) in '
+                              'managers.db (salted scrypt hashes) and the CRM bot sends them once to the owner; the receipt says '
+                              'only what was issued. The bot is paused for the file change and resumed; the web app is reloaded. '
+                              'No CRM or client record change. Existing backup, bot pause (480 s both ways), writer locks, '
+                              'data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/podbor.html', 'https://www.uaart.com.ua/video/katalog.html',
                                  'https://www.uaart.com.ua/video/korea.html'],
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install owner login like Alexander'}
+               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install personal manager passwords'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),
