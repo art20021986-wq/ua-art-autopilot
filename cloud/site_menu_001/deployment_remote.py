@@ -19,7 +19,8 @@ import tempfile
 import time
 
 from deployment_transport import API, canonical, sha
-from candidate_builder import DEPENDENCY_SHA256, GOLDEN, build, golden_page, is_page, page as current_page, release, targets
+from candidate_builder import (CABINET_BUTTON, CABINET_TEXTS, DEPENDENCY_SHA256, GOLDEN, build, golden_page, is_page,
+                               page as current_page, release, targets)
 
 ROOT = Path('/home/Carix')
 HERE = Path(__file__).resolve().parent
@@ -232,6 +233,14 @@ def rewind_row(value, before):
             raise DeploymentError('REWIND_NAV_ANCHOR')
         at += 400
         text = text[:at] + nav.group(0) + text[at:]
+    hnav = brand.ua_header_nav  # the installed one ua_brand_home uses
+    if hnav.START in text and hnav.START not in old:  # a page that had no buttons before (the cabinet)
+        text = hnav.remove(text)
+    if CABINET_BUTTON in text and CABINET_BUTTON not in old:  # the cabinet's login card back
+        text = text.replace(CABINET_BUTTON, '', 1)
+        for previous_text, new_text in CABINET_TEXTS:
+            if previous_text in old:
+                text = text.replace(new_text, previous_text, 1)
     start = old.find(KOREA_LOGIN[0])
     if start >= 0 and KOREA_LOGIN[0] not in text and text.count(KOREA_ANCHOR) == 1:
         line = old[start:old.index(KOREA_LOGIN[1], start) + len(KOREA_LOGIN[1])]

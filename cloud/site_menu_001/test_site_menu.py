@@ -157,5 +157,30 @@ class KoreaLoginTests(unittest.TestCase):
             self.assertIn(need, js)
 
 
+class CabinetTests(unittest.TestCase):
+    """The cabinet (51's page): only the «not logged in» card and the header change; 51's blocks stay byte for byte."""
+
+    def setUp(self):
+        menu.VIDEO = site(*LIVE)
+
+    def test_cabinet(self):
+        import candidate_builder
+        html = (FIX / 'kabinet.html').read_text(encoding='utf-8')
+        out = candidate_builder.page(candidate_builder.cabinet(html))
+        self.assertEqual(out.count(candidate_builder.CABINET_BUTTON), 1)
+        self.assertNotIn('Вхід для клієнтів', out)
+        self.assertIn('"Ви ще не увійшли."', out)
+        self.assertEqual(out.count(menu.START), 1)
+        self.assertNotIn('class="desktop-nav"', out)
+        self.assertEqual(out.count(menu.LOGIN_JS), 1)
+        for mark in ('id="ua-cab-mirror-v1-js"', 'ua-cab-mirror-v1', 'id="ua-manager-v5-js"', 'id="cab-future"',
+                     'id="cab-search"', 'id="cab-in"', '<main class="cab">', 'ua-cab-data', 'window.uaCabShow'):
+            self.assertEqual(out.count(mark), html.count(mark), mark)
+        main = html[html.index('<main class="cab">'):]
+        self.assertEqual(out[out.index('<main class="cab">'):],
+                         candidate_builder.cabinet(main))  # after the header: only the login card differs
+        self.assertEqual(candidate_builder.cabinet(candidate_builder.cabinet(html)), candidate_builder.cabinet(html))
+
+
 if __name__ == '__main__':
     unittest.main()
