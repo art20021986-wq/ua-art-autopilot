@@ -49,3 +49,9 @@
   600 на сервере, не в репозитории). Вопрос владельцу: свой личный аккаунт или отдельный рабочий номер (рекомендую).
   План установок: 1) кабинет + форма клиент+запрос + аукционы + бот оформляет группу (лого, приветствие, авто) —
   работает и с группой, созданной вручную; 2) автосоздание группы аккаунтом.
+- 29.11: часть 1 — модули в cloud/autosearch_004 (ua_lot_sources, ua_lot_alerts схема 4, ua_lot_alerts_web,
+  ua_lot_alerts_telegram, ua_lot_alerts_bot, cabinet_manager v3, cabinet_old = раздел 003, фото группы
+  ua_lot_alerts_photo.jpg 640×640), тесты test_lot_groups.py 18/18. Сверено: core.telegram.org/api/links —
+  startgroup=<код>&admin=change_info+pin_messages+invite_users (бот добавляется админом); setChatPhoto — только загрузка
+  файла; createChatInviteLink. Осталось: хэши живых файлов (проба), lead_bot.py — одна вставка register, CRM-текст
+  «группы WhatsApp» → Telegram, установщик (480 с паузы бота), превью.

@@ -1,0 +1,221 @@
+"""Кабинет менеджера сайта в «Мій кабінет» (AUTOSEARCH-004, владелец 29.11, макеты 51-AUTOSEARCH4-MOCKUP.png и
+51-AUTOSEARCH4-GROUP.png, «да»). Используется только при сборке пакета; на сервер ставится готовая страница.
+
+cabinet(page): под «Мої ставки» — раздел, который видит только менеджер сайта (GET /api/auction/alerts отвечает 200):
+«➕ Новий клієнт і запит» — одна форма: клиент (новый: ім’я, телефон або @нік Telegram; или уже есть), «Аукціони:
+Корея · Японія · США», марка, модель, рік від/до, пробіг до, ціна до $, паливо, колір, «✅ Створити»; затем
+«📲 Підключити Telegram-групу» (ссылка t.me/<бот>?startgroup=…). «👥 Клієнти» — общая база: кто добавил, группа
+Telegram и ссылка-приглашение («📋 Копіювати») или кнопка подключения. «Запити клієнтів» с «🗑». Клиент аукциона
+раздела не видит. Свой стиль и свой скрипт (ua-manager-v3); остальная страница не меняется; каждое место — ровно один раз.
+"""
+import json
+
+BIDS = '<div id="cab-bids"></div>'
+HEAD_END = '</head>'
+BODY_END = '</body>'
+KM_STEPS = (30000, 50000, 75000, 100000, 150000, 200000, 250000, 300000)
+AUCTIONS = (('korea', 'Корея', 'Корея', 'კორეა'), ('japan', 'Японія', 'Япония', 'იაპონია'), ('usa', 'США', 'США', 'აშშ'))
+
+
+def _t(uk, ru, ka):
+    return '<span data-uk="%s" data-ru="%s" data-ka="%s">%s</span>' % (uk, ru, ka, uk)
+
+
+def _field(uk, ru, ka, control, cls=''):
+    return '<label%s>' % (' class="%s"' % cls if cls else '') + _t(uk, ru, ka) + control + '</label>'
+
+
+CHECKS = ''.join('<label class="mr-chk"><input type="checkbox" name="mr-auction" value="%s" checked>%s</label>'
+                 % (key, _t(uk, ru, ka)) for key, uk, ru, ka in AUCTIONS)
+
+SECTION = (
+    '<section id="mr" hidden><h2>🧑‍💼 ' + _t('Кабінет менеджера', 'Кабинет менеджера', 'მენეჯერის კაბინეტი') + '</h2>'
+    '<p class="mr-sub">' + _t('Менеджер', 'Менеджер', 'მენეჯერი') + ': <b id="mr-me"></b> · '
+    + _t('загальна база клієнтів', 'общая база клиентов', 'კლიენტების საერთო ბაზა') + '</p>'
+    '<div class="cab-card cab-in"><b>➕ ' + _t('Новий клієнт і запит', 'Новый клиент и запрос', 'ახალი კლიენტი და მოთხოვნა')
+    + '</b><form id="mr-form" class="mr-grid">'
+    + _field('Клієнт', 'Клиент', 'კლიენტი', '<select id="mr-client"></select>', 'mr-wide')
+    + _field('Ім’я клієнта', 'Имя клиента', 'კლიენტის სახელი', '<input id="mr-name" maxlength="80">', 'mr-wide mr-new-only')
+    + _field('Телефон або @нік Telegram', 'Телефон или @ник Telegram', 'ტელეფონი ან Telegram @ნიკი',
+             '<input id="mr-contact" maxlength="40" placeholder="+380… / @nick" autocomplete="off">', 'mr-wide mr-new-only')
+    + '<fieldset class="mr-wide mr-auctions"><legend>' + _t('Аукціони', 'Аукционы', 'აუქციონები') + '</legend>'
+    + CHECKS + '</fieldset>'
+    + _field('Марка', 'Марка', 'მარკა', '<select id="mr-maker"></select>')
+    + _field('Модель', 'Модель', 'მოდელი', '<select id="mr-title"></select>')
+    + _field('Рік від', 'Год от', 'წელი დან', '<select id="mr-year-from"></select>')
+    + _field('Рік до', 'Год до', 'წელი მდე', '<select id="mr-year-to"></select>')
+    + _field('Пробіг до, км', 'Пробег до, км', 'გარბენი მდე, კმ', '<select id="mr-km"></select>')
+    + _field('Ціна до, $', 'Цена до, $', 'ფასი მდე, $', '<input id="mr-usd" type="number" inputmode="numeric" min="0">')
+    + _field('Паливо', 'Топливо', 'საწვავი', '<select id="mr-fuel"></select>')
+    + _field('Колір', 'Цвет', 'ფერი', '<select id="mr-color"></select>')
+    + '<button type="submit" id="mr-save">✅ <span id="mr-save-t"></span></button>'
+    '<p id="mr-msg" class="mr-msg" role="status"></p><div id="mr-link" class="mr-wide"></div></form></div>'
+    '<div class="cab-card cab-in"><b>👥 ' + _t('Клієнти', 'Клиенты', 'კლიენტები') + ' · <span id="mr-count">0</span></b>'
+    '<div id="mr-people"></div><p class="mr-hint">'
+    + _t('Як підключити групу: «📲 Підключити Telegram-групу» → оберіть групу клієнта → «Додати». Бот сам дасть групі '
+         'назву і логотип, закріпить привітання і надішле авто.',
+         'Как подключить группу: «📲 Підключити Telegram-групу» → выберите группу клиента → «Добавить». Бот сам даст '
+         'группе название и логотип, закрепит приветствие и пришлёт авто.',
+         'ჯგუფის დაკავშირება: «📲 Підключити Telegram-групу» → აირჩიეთ კლიენტის ჯგუფი → «დამატება». ბოტი თავად დაარქმევს '
+         'ჯგუფს სახელს, დააყენებს ლოგოს, მიამაგრებს მისალმებას და გამოგზავნის ავტომობილებს.') + '</p></div>'
+    '<div class="cab-card cab-in"><b>' + _t('Запити клієнтів', 'Запросы клиентов', 'კლიენტების მოთხოვნები')
+    + '</b><div id="mr-list"></div></div></section>')
+
+STYLE = ('<style id="ua-manager-v3">.mr-sub{margin:0 0 10px;opacity:.85}.mr-grid{display:grid;grid-template-columns:1fr 1fr;'
+         'gap:8px 10px;margin-top:8px}.mr-grid label{display:grid;gap:4px;font-size:13px}.mr-grid .mr-wide{grid-column:1/-1}'
+         '.mr-grid select,.mr-grid input:not([type=checkbox]){padding:9px 10px;border-radius:10px;border:1px solid #2a3b55;'
+         'background:#0B1524;color:#fff;font:inherit;min-width:0}.mr-auctions{border:1px solid #2a3b55;border-radius:10px;'
+         'padding:6px 10px 8px;margin:0;display:flex;flex-wrap:wrap;gap:6px 16px}.mr-auctions legend{font-size:13px;'
+         'padding:0 4px}.mr-grid .mr-chk{display:flex;align-items:center;gap:6px;font-size:15px}.mr-chk input{width:20px;'
+         'height:20px;accent-color:#f2b544}#mr-save{grid-column:1/-1;justify-self:start;padding:11px 18px;border-radius:10px;'
+         'border:0;background:#f2b544;color:#0B1524;font-weight:800;font-size:15px;cursor:pointer}.mr-msg{grid-column:1/-1;'
+         'margin:0;min-height:1em;color:#fcd34d}.mr-row{display:flex;justify-content:space-between;align-items:flex-start;'
+         'gap:10px;padding:10px 0;border-top:1px solid #2a3b55}.mr-row small{display:block;opacity:.7;margin-top:2px}'
+         '.mr-del{padding:7px 12px;border-radius:10px;border:1px solid #2a3b55;background:transparent;color:#fff;'
+         'cursor:pointer}.mr-tg{display:inline-block;margin-top:7px;padding:9px 13px;border-radius:10px;background:#2aa3e0;'
+         'color:#fff!important;font-weight:700;text-decoration:none;border:0;font:inherit;cursor:pointer}.mr-ok{color:#86efac;'
+         'font-weight:700;font-size:13.5px;margin-top:5px}.mr-inv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;'
+         'margin-top:6px;font-size:13px}.mr-inv a{color:#9fd3ff;word-break:break-all}.mr-copy{padding:6px 10px;'
+         'border-radius:9px;border:1px solid #2a3b55;background:transparent;color:#fff;cursor:pointer}.mr-hint{opacity:.7;'
+         'font-size:13px;margin:8px 0 0}#mr-link .mr-tg{font-size:16px;padding:12px 16px}'
+         '.mr-grid [hidden]{display:none!important}@media(max-width:520px){.mr-grid{grid-template-columns:1fr}}</style>')
+
+# [uk, ru, ka] for the texts the script writes
+TEXT = {
+    'any': ['Будь-який', 'Любой', 'ნებისმიერი'],
+    'new_client': ['➕ Новий клієнт', '➕ Новый клиент', '➕ ახალი კლიენტი'],
+    'create': ['Створити клієнта і запит', 'Создать клиента и запрос', 'კლიენტის და მოთხოვნის შექმნა'],
+    'add': ['Додати запит клієнту', 'Добавить запрос клиенту', 'მოთხოვნის დამატება'],
+    'none': ['Поки немає.', 'Пока нет.', 'ჯერ არ არის.'],
+    'added_by': ['додав', 'добавил', 'დაამატა'],
+    'reqs': ['запитів', 'запросов', 'მოთხოვნა'],
+    'sent': ['надіслано в групу {n}', 'отправлено в группу {n}', 'ჯგუფში გაგზავნილია {n}'],
+    'group': ['Telegram-група', 'Telegram-группа', 'Telegram ჯგუფი'],
+    'connect': ['📲 Підключити Telegram-групу', '📲 Подключить Telegram-группу', '📲 Telegram ჯგუფის დაკავშირება'],
+    'invite': ['Запрошення в групу (для Олега і клієнта):', 'Приглашение в группу (для Олега и клиента):',
+               'ჯგუფში მოწვევა (ოლეგისთვის და კლიენტისთვის):'],
+    'copy': ['📋 Копіювати', '📋 Копировать', '📋 კოპირება'],
+    'copied': ['✅ Скопійовано', '✅ Скопировано', '✅ დაკოპირდა'],
+    'from': ['від', 'от', 'დან'], 'to': ['до', 'до', 'მდე'],
+    'maker': ['Оберіть марку або модель.', 'Выберите марку или модель.', 'აირჩიეთ მარკა ან მოდელი.'],
+    'auctions': ['Оберіть хоча б один аукціон.', 'Выберите хотя бы один аукцион.', 'აირჩიეთ ერთი აუქციონი მაინც.'],
+    'name': ['Напишіть ім’я клієнта.', 'Напишите имя клиента.', 'დაწერეთ კლიენტის სახელი.'],
+    'handle': ['Телефон (+380…) або нік Telegram (@nick, від 5 знаків).',
+               'Телефон (+380…) или ник Telegram (@nick, от 5 знаков).',
+               'ტელეფონი (+380…) ან Telegram ნიკი (@nick, 5 სიმბოლოდან).'],
+    'client_exists': ['Такий клієнт уже є — оберіть його у списку «Клієнт».',
+                      'Такой клиент уже есть — выберите его в списке «Клиент».',
+                      'ასეთი კლიენტი უკვე არის — აირჩიეთ სიაში «კლიენტი».'],
+    'limit': ['У клієнта вже 10 запитів.', 'У клиента уже 10 запросов.', 'კლიენტს უკვე 10 მოთხოვნა აქვს.'],
+    'created': ['✅ Клієнт і запит створені. Тепер підключіть групу клієнта:',
+                '✅ Клиент и запрос созданы. Теперь подключите группу клиента:',
+                '✅ კლიენტი და მოთხოვნა შეიქმნა. ახლა დააკავშირეთ კლიენტის ჯგუფი:'],
+    'saved': ['✅ Запит додано. Бот надішле привітання і авто в групу клієнта.',
+              '✅ Запрос добавлен. Бот пришлёт приветствие и авто в группу клиента.',
+              '✅ მოთხოვნა დაემატა. ბოტი გაგზავნის მისალმებას და ავტომობილებს კლიენტის ჯგუფში.'],
+    'error': ['Не вдалося. Спробуйте ще раз.', 'Не удалось. Попробуйте ещё раз.', 'ვერ მოხერხდა. სცადეთ ისევ.'],
+    'auction_korea': ['Корея', 'Корея', 'კორეა'], 'auction_japan': ['Японія', 'Япония', 'იაპონია'],
+    'auction_usa': ['США', 'США', 'აშშ'],
+    'fuel_gasoline': ['бензин', 'бензин', 'ბენზინი'], 'fuel_diesel': ['дизель', 'дизель', 'დიზელი'],
+    'fuel_hybrid': ['гібрид', 'гибрид', 'ჰიბრიდი'], 'fuel_electric': ['електро', 'электро', 'ელექტრო'],
+    'fuel_lpg': ['газ (LPG)', 'газ (LPG)', 'გაზი (LPG)'], 'fuel_hydrogen': ['водень', 'водород', 'წყალბადი'],
+    'color_white': ['білий', 'белый', 'თეთრი'], 'color_black': ['чорний', 'черный', 'შავი'],
+    'color_gray': ['сірий', 'серый', 'ნაცრისფერი'], 'color_silver': ['сріблястий', 'серебристый', 'ვერცხლისფერი'],
+    'color_blue': ['синій', 'синий', 'ლურჯი'], 'color_red': ['червоний', 'красный', 'წითელი'],
+    'color_brown': ['коричневий', 'коричневый', 'ყავისფერი'], 'color_beige': ['бежевий', 'бежевый', 'კრემისფერი'],
+    'color_green': ['зелений', 'зеленый', 'მწვანე'], 'color_yellow': ['жовтий', 'желтый', 'ყვითელი'],
+    'color_orange': ['помаранчевий', 'оранжевый', 'ნარინჯისფერი'], 'color_other': ['інший', 'другой', 'სხვა'],
+}
+
+SCRIPT = (
+    '<script id="ua-manager-v3-js">(function(){"use strict";var T=' + json.dumps(TEXT, ensure_ascii=False)
+    + ',KMS=[' + ','.join(str(k) for k in KM_STEPS) + '],st=null,API="/api/auction/alerts";'
+    'function $(i){return document.getElementById(i);}'
+    'function L(){var l=document.documentElement.lang||"uk";return l==="ru"?1:l==="ka"?2:0;}'
+    'function t(k,v){var s=T[k][L()];for(var x in v||{})s=s.replace("{"+x+"}",v[x]);return s;}'
+    'function n(x){return Number(x||0).toLocaleString("uk-UA");}'
+    'function cap(w){return w.charAt(0).toUpperCase()+w.slice(1);}'
+    # el(tag, class, text, children): data always goes in as text, never as HTML
+    'function el(tag,cls,text,kids){var e=document.createElement(tag);if(cls)e.className=cls;'
+    'if(text!=null)e.textContent=text;(kids||[]).forEach(function(k){if(k)e.appendChild(k);});return e;}'
+    'function opt(sel,items,first){var keep=sel.value;sel.textContent="";(first===null?[]:[["",first||t("any")]])'
+    '.concat(items).forEach(function(v){var o=document.createElement("option");o.value=v[0];o.textContent=v[1];'
+    'sel.appendChild(o);});sel.value=keep;if(sel.selectedIndex<0)sel.selectedIndex=0;}'
+    'function models(){var m=$("mr-maker").value,all=st.options.makers,list=[];'
+    'Object.keys(all).forEach(function(k){if(!m||k===m)all[k].forEach(function(x){'
+    'list.push([x,m&&x.indexOf(m+" ")===0?x.slice(m.length+1):x]);});});opt($("mr-title"),list);}'
+    # the client list: «➕ Новий клієнт» first (shows name and contact), then the base
+    'function who(){var isNew=!$("mr-client").value;Array.prototype.forEach.call(document.querySelectorAll('
+    '"#mr .mr-new-only"),function(x){x.hidden=!isNew;});$("mr-save-t").textContent=t(isNew?"create":"add");}'
+    'function lists(){var o=st.options,ys=o.years.map(function(y){return [String(y),String(y)];});'
+    'opt($("mr-client"),st.clients.map(function(c){return [String(c.id),c.name+" · "+c.contact];}),t("new_client"));who();'
+    'opt($("mr-maker"),Object.keys(o.makers).map(function(k){return [k,k];}));models();'
+    'opt($("mr-year-from"),ys);opt($("mr-year-to"),ys);opt($("mr-km"),KMS.map(function(k){return [String(k),n(k)];}));'
+    'opt($("mr-fuel"),o.fuels.map(function(f){return [f,cap(t("fuel_"+f))];}));'
+    'opt($("mr-color"),o.colors.map(function(c){return [c,cap(t("color_"+c))];}));}'
+    'function desc(c){var p=[c.title||c.maker];if(c.year_from&&c.year_to)p.push(c.year_from===c.year_to?c.year_from:'
+    'c.year_from+"–"+c.year_to);else if(c.year_from)p.push(t("from")+" "+c.year_from);else if(c.year_to)'
+    'p.push(t("to")+" "+c.year_to);if(c.km_max)p.push(t("to")+" "+n(c.km_max)+" км");'
+    'if(c.usd_max)p.push(t("to")+" "+n(c.usd_max)+" $");if(c.fuel)p.push(t("fuel_"+c.fuel));'
+    'if(c.color)p.push(t("color_"+c.color));return p.join(" · ");}'
+    'function where(c){return (c.auctions||[]).map(function(a){return t("auction_"+a);}).join(" · ");}'
+    'function num(i){return "№"+("00"+i).slice(-3);}'
+    # «📲 Підключити Telegram-групу»: the server makes a one-time code, then Telegram opens (t.me startgroup link)
+    'function connectBtn(id){var b=el("button","mr-tg",t("connect"));b.type="button";b.addEventListener("click",'
+    'function(){call("group",{id:id}).then(function(d){if(d.link)location.href=d.link.url;}).catch(function(){});});'
+    'return b;}'
+    'function invite(url){var a=el("a",null,url),c=el("button","mr-copy",t("copy"));a.href=url;a.target="_blank";'
+    'a.rel="noopener";c.type="button";c.addEventListener("click",function(){if(navigator.clipboard)'
+    'navigator.clipboard.writeText(url).then(function(){c.textContent=t("copied");}).catch(function(){});});'
+    'return el("div","mr-inv",null,[el("span",null,t("invite")),a,c]);}'
+    'function render(){if(!st)return;$("mr").hidden=false;$("mr-me").textContent=st.manager;'
+    '$("mr-count").textContent=st.clients.length;var pb=$("mr-people"),count={};pb.textContent="";'
+    'st.requests.forEach(function(r){count[r.contact]=(count[r.contact]||0)+1;});'
+    'if(!st.clients.length)pb.appendChild(el("div","mr-row",t("none")));st.clients.forEach(function(c){'
+    'var box=el("div",null,c.name+" · "+c.contact,[el("small",null,(c.added_by?t("added_by")+": "+c.added_by+" · ":"")'
+    '+t("reqs")+" "+(count[c.id]||0))]);if(c.group){box.appendChild(el("div","mr-ok","✅ "+t("group")+": «"+c.group+"»"));'
+    'if(c.invite)box.appendChild(invite(c.invite));}else box.appendChild(connectBtn(c.id));'
+    'pb.appendChild(el("div","mr-row",null,[box]));});'
+    'var box=$("mr-list");box.textContent="";if(!st.requests.length)box.appendChild(el("div","mr-row",t("none")));'
+    'st.requests.forEach(function(r){var del=el("button","mr-del","🗑");del.type="button";'
+    'del.addEventListener("click",function(){call("delete",{id:r.id}).catch(function(){});});'
+    'box.appendChild(el("div","mr-row",null,[el("div",null,num(r.id)+" · "+r.client_name+" · "+desc(r.criteria),'
+    '[el("small",null,where(r.criteria)+" · "+t("sent",{n:r.sent}))]),del]));});}'
+    'function msg(k){$("mr-msg").textContent=k?t(k):"";}'
+    'function call(a,b){return fetch(API+"/"+a,{method:"POST",credentials:"same-origin",'
+    'headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){'
+    'return r.json().then(function(d){if(!r.ok)throw d;st=d;lists();render();return d;});})'
+    '.catch(function(e){var k=e&&e.error;msg(T[k]?k:"error");throw e;});}'
+    'function init(){if(!$("mr"))return;fetch(API,{credentials:"same-origin",cache:"no-store"}).then(function(r){'
+    'return r.ok?r.json():null;}).then(function(d){if(d){st=d;lists();render();}}).catch(function(){});'
+    '$("mr-maker").addEventListener("change",models);$("mr-client").addEventListener("change",who);'
+    '$("mr-form").addEventListener("submit",function(e){e.preventDefault();msg("");$("mr-link").textContent="";'
+    'var client=$("mr-client").value,auctions=Array.prototype.filter.call(document.querySelectorAll('
+    '"#mr input[name=mr-auction]"),function(x){return x.checked;}).map(function(x){return x.value;}),'
+    'v={auctions:auctions,maker:$("mr-maker").value,title:$("mr-title").value,year_from:$("mr-year-from").value,'
+    'year_to:$("mr-year-to").value,km_max:$("mr-km").value,usd_max:$("mr-usd").value,fuel:$("mr-fuel").value,'
+    'color:$("mr-color").value};if(!client){if(!$("mr-name").value.trim()){msg("name");return;}'
+    'if(!$("mr-contact").value.trim()){msg("handle");return;}v.name=$("mr-name").value;v.contact=$("mr-contact").value;}'
+    'else v.contact_id=client;if(!auctions.length){msg("auctions");return;}if(!v.maker&&!v.title){msg("maker");return;}'
+    'call(client?"add":"client",v).then(function(d){if(d.link){msg("created");var b=el("a","mr-tg",t("connect"));'
+    'b.href=d.link.url;$("mr-link").appendChild(b);$("mr-name").value="";$("mr-contact").value="";}'
+    'else msg("saved");}).catch(function(){});});'
+    'if(window.MutationObserver)new MutationObserver(function(){if(st){lists();render();}})'
+    '.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}'
+    'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();'
+    '})();</script>')
+
+
+def _once(page, mark, code):
+    if page.count(mark) != 1:
+        raise ValueError(code)
+
+
+def cabinet(page):
+    """«Мій кабінет» (without any earlier manager section) with the site manager's section after «Мої ставки»."""
+    for mark in (BIDS, HEAD_END, BODY_END):
+        _once(page, mark, 'CABINET_PAGE_UNEXPECTED')
+    if 'id="ua-manager-v' in page:
+        raise ValueError('CABINET_ALREADY_HAS_MANAGER')
+    return (page.replace(BIDS, BIDS + SECTION).replace(HEAD_END, STYLE + HEAD_END)
+            .replace(BODY_END, SCRIPT + BODY_END))

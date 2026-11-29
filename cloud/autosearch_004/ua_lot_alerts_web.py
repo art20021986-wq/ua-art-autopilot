@@ -1,0 +1,86 @@
+"""Кабинет менеджера на сайте (AUTOSEARCH-004, владелец 29.11): ответы /api/auction/alerts* для вошедшего логина.
+
+ua_auction_web проверяет вход, Origin и JSON и передаёт сюда (action, данные, вошедший логин):
+  GET  alerts          -> только менеджеру сайта: общая база клиентов (кто добавил, группа Telegram, ссылка-приглашение),
+                          запросы, списки для формы (лоты Кореи, Японии и США)
+  POST alerts/client   {name, contact, auctions, условия} -> новый клиент и его первый запрос одним действием
+  POST alerts/add      {contact_id, auctions, условия}    -> ещё один запрос клиенту (до 10)
+  POST alerts/delete   {id}                               -> удалить запрос
+  POST alerts/group    {id}                               -> ссылка «📲 Підключити Telegram-групу» (одноразовый код)
+  POST alerts/seen     {lot, title}                       -> вошедший клиент открыл лот на korea.html (учёт просмотров)
+Владелец 29.11: «объедини… в одну систему, чтобы и он входил под ключом одним, и я входил под ключом одним» — все
+менеджеры сайта (ua_site_managers) видят и ведут всех клиентов. Только стандартная библиотека.
+"""
+import ua_lot_alerts as alerts
+import ua_lot_sources as sources
+
+GET = ('alerts',)
+POST = ('alerts/client', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/seen')
+BOT = 'UA_artcompany_LLC_bot'
+# права бота в группе клиента (core.telegram.org/api/links: startgroup … &admin=): название и фото, закреп, приглашения
+RIGHTS = 'change_info+pin_messages+invite_users'
+
+
+def group_link(code):
+    return 'https://t.me/%s?startgroup=%s&admin=%s' % (BOT, code, RIGHTS)
+
+
+def options(lots):
+    """Списки для формы по опубликованным лотам: марки с моделями, годы, топливо, цвета."""
+    makers = {}
+    for lot in lots:
+        if lot['maker'] and lot['title']:
+            makers.setdefault(lot['maker'], set()).add(lot['title'])
+    return {'makers': {maker: sorted(titles) for maker, titles in sorted(makers.items())},
+            'years': sorted({lot['year'] for lot in lots if lot['year']}),
+            'fuels': [f for f in alerts.FUELS if any(lot['fuel'] == f for lot in lots)],
+            'colors': [c for c in alerts.COLORS if any(lot['color'] == c for lot in lots)],
+            'auctions': [a for a in alerts.AUCTIONS if any(lot['country'] == a for lot in lots)]}
+
+
+def _names():
+    import ua_site_managers as managers
+    return {m['phone']: m['name'] for m in managers.all_managers()}
+
+
+def _state(user, extra=None):
+    names = _names()
+    people = alerts.contacts()
+    counts = alerts.posted_counts()
+    by_client = {}
+    for request in alerts.requests():
+        by_client.setdefault(request['contact_id'], []).append(request)
+    value = {'manager': '%s %s' % (user['surname'], user['name']), 'limit': alerts.MAX_REQUESTS,
+             'options': options(sources.lots()),
+             'clients': [{'id': c['id'], 'name': c['name'], 'contact': c['handle'],
+                          'added_by': names.get(c['manager_phone'], ''), 'group': c['chat_title'] if c['chat_id'] else '',
+                          'invite': c['invite_link'] if c['chat_id'] else ''} for c in people],
+             'requests': [{'id': r['id'], 'contact': c['id'], 'client_name': c['name'], 'criteria': r['criteria'],
+                           'sent': counts.get(r['id'], 0)} for c in people for r in by_client.get(c['id'], [])]}
+    value.update(extra or {})
+    return value
+
+
+def handle(action, data, user):
+    """(статус, тело) для вошедшего логина; всё, кроме учёта просмотров, — только менеджеру сайта."""
+    try:
+        if action == 'alerts/seen':
+            alerts.record_view(user['phone'], data['lot'], data.get('title', ''))
+            return '200 OK', {'ok': True}
+        if user.get('role') != 'manager':
+            return '403 Forbidden', {'error': 'manager'}
+        me, extra = user['phone'], {}
+        if action == 'alerts/client':
+            client, _ = alerts.add_client(me, data.get('name'), data.get('contact'), data)
+            extra['link'] = {'id': client, 'url': group_link(alerts.link_code(client))}
+        elif action == 'alerts/add':
+            alerts.add_request(me, data['contact_id'], data)
+        elif action == 'alerts/delete':
+            alerts.delete_request(data['id'])
+        elif action == 'alerts/group':
+            extra['link'] = {'id': int(data['id']), 'url': group_link(alerts.link_code(data['id']))}
+        return '200 OK', _state(user, extra)
+    except alerts.AlertError as error:
+        return '400 Bad Request', {'error': str(error)}
+    except (KeyError, TypeError, ValueError):
+        return '400 Bad Request', {'error': 'request'}
