@@ -1,0 +1,425 @@
+{
+  "access_level_hint": "BASIC_OR_HIGHER",
+  "added_now": 2977,
+  "after": {
+    "budget": "300000000",
+    "ceiling": {
+      "cpcBidCeilingMicros": "4550000"
+    },
+    "groups": 68,
+    "groups_without_ad": [],
+    "keywords": 16293,
+    "keywords_ru": 10365,
+    "keywords_uk": 5928,
+    "negatives": 81
+  },
+  "before": {
+    "budget": "300000000",
+    "ceiling": {
+      "cpcBidCeilingMicros": "4550000"
+    },
+    "groups": 68,
+    "groups_without_ad": [],
+    "keywords": 13322,
+    "keywords_ru": 7790,
+    "keywords_uk": 5532,
+    "negatives": 81
+  },
+  "countries": {
+    "korea": {
+      "added_tonight": 2977,
+      "left_in_plan": 4,
+      "refused_by_google": 4,
+      "total_in_campaign": 16293
+    },
+    "usa": {
+      "added_tonight": 8987,
+      "groups_left_to_create": 0,
+      "left_in_plan": 2686,
+      "refused_by_google": 35,
+      "total_in_campaign": 14990
+    }
+  },
+  "duplicates_removed": 6,
+  "left_for_next_run": 4,
+  "limit": 12000,
+  "mode": "probe",
+  "operations_accepted": 12006,
+  "plan_total": 16263,
+  "policy_refusals": [],
+  "remote_write_count": 1,
+  "run_id": "46241016247",
+  "safe_to_stop": true,
+  "split": {
+    "korea": 2978,
+    "usa": 9022
+  },
+  "status": "PASS",
+  "steps": [
+    {
+      "duplicates_0": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 6
+      }
+    },
+    {
+      "keywords_0": {
+        "codes": [
+          "{\"policyViolationError\": \"POLICY_ERROR\"}"
+        ],
+        "examples": [
+          {
+            "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+            "field": "mutate_operations[4].ad_group_criterion_operation.create.keyword.text",
+            "message": "A policy was violated. See PolicyViolationDetails for more detail."
+          },
+          {
+            "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+            "field": "mutate_operations[10].ad_group_criterion_operation.create.keyword.text",
+            "message": "A policy was violated. See PolicyViolationDetails for more detail."
+          },
+          {
+            "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+            "field": "mutate_operations[555].ad_group_criterion_operation.create.keyword.text",
+            "message": "A policy was violated. See PolicyViolationDetails for more detail."
+          },
+          {
+            "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+            "field": "mutate_operations[570].ad_group_criterion_operation.create.keyword.text",
+            "message": "A policy was violated. See PolicyViolationDetails for more detail."
+          }
+        ],
+        "refused": 4,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_600": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_1200": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_1800": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_2400": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 578
+      }
+    }
+  ],
+  "task_id": "ADS-BULK-20261129-BIG",
+  "usa": {
+    "after": {
+      "budget": "50000000",
+      "ceiling": {
+        "cpcBidCeilingMicros": "2000000"
+      },
+      "groups": 116,
+      "groups_without_ad": [],
+      "keywords": 14990,
+      "keywords_ru": 8595,
+      "keywords_uk": 6395,
+      "negatives": 79
+    },
+    "before": {
+      "budget": "50000000",
+      "ceiling": {
+        "cpcBidCeilingMicros": "2000000"
+      },
+      "groups": 116,
+      "groups_without_ad": [],
+      "keywords": 6003,
+      "keywords_ru": 3021,
+      "keywords_uk": 2982,
+      "negatives": 79
+    },
+    "steps": [
+      {
+        "keywords_0": {
+          "codes": [
+            "{\"policyViolationError\": \"POLICY_ERROR\"}"
+          ],
+          "examples": [
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[48].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[49].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[118].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[143].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[144].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[237].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[238].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[328].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            }
+          ],
+          "refused": 14,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_600": {
+          "codes": [
+            "{\"policyViolationError\": \"POLICY_ERROR\"}"
+          ],
+          "examples": [
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[1].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[2].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[92].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[93].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[182].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[183].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[270].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[271].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            }
+          ],
+          "refused": 12,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_1200": {
+          "codes": [
+            "{\"policyViolationError\": \"POLICY_ERROR\"}"
+          ],
+          "examples": [
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[19].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[106].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[191].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[276].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[356].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[436].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[516].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            }
+          ],
+          "refused": 7,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_1800": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_2400": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_3000": {
+          "codes": [
+            "{\"policyViolationError\": \"POLICY_ERROR\"}"
+          ],
+          "examples": [
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[120].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            },
+            {
+              "code": "{\"policyViolationError\": \"POLICY_ERROR\"}",
+              "field": "mutate_operations[386].ad_group_criterion_operation.create.keyword.text",
+              "message": "A policy was violated. See PolicyViolationDetails for more detail."
+            }
+          ],
+          "refused": 2,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_3600": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_4200": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_4800": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_5400": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_6000": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_6600": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_7200": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_7800": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_8400": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 600
+        }
+      },
+      {
+        "keywords_9000": {
+          "codes": [],
+          "examples": [],
+          "refused": 0,
+          "sent": 22
+        }
+      }
+    ]
+  }
+}
