@@ -1,4 +1,4 @@
-"""Bounded CRM bot release GLOVIS-LOTTE-001 step 1 («🔑 Доступ к аукционам»: the Glovis and Lotte logins in turn);
+"""Bounded CRM bot release GLOVIS-LOTTE-001 step 1 («🔑 Доступ к аукционам»: a login, then a password);
 preserve live data and pending requests. No CRM row, schema, page or catalog change: only the new module
 ua_auction_login.py and one block at the end of cars_ui.py; the bot restarts with them after the pause."""
 import argparse
@@ -124,7 +124,7 @@ def prepare(directory):
     # CRM/page snapshots are captured again under locks at the write boundary.
     plan = {'schema_version':'AUCTION-LOGIN-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'CRM bot only: new ua_auction_login.py and one block at the end of cars_ui.py; «🔑 Доступ к аукционам» in the owner main menu takes the Glovis and Lotte logins in turn into /home/Carix/auction_logins.json (600), each message deleted; no site page, catalog, CRM row or schema change',
+            'site_scope':'CRM bot only: new ua_auction_login.py and one block at the end of cars_ui.py; «🔑 Доступ к аукционам» in the owner main menu asks a login then a password (no auction name) into /home/Carix/auction_logins.json (600), each message deleted; no site page, catalog, CRM row or schema change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
