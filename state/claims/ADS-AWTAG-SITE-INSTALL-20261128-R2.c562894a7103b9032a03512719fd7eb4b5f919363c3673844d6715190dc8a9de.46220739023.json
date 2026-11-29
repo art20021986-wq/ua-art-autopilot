@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "cb9f6e3fe8a70afc9bc31454b0de7afddaddf91a4df6d9130fc2800eb06a6c8f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T03:38:22Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T03:44:35Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46220739023",
     "task_id": "ADS-AWTAG-SITE-INSTALL-20261128-R2",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46220739023-c562894a7103b903",
   "production_transaction_path": "state/transactions/ADS-AWTAG-SITE-INSTALL-20261128-R2.c562894a7103b9032a03512719fd7eb4b5f919363c3673844d6715190dc8a9de.46220739023.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "card-ua-0001-bd5af11a345f8c18",
   "receipt_path": "state/receipts/ADS-AWTAG-SITE-INSTALL-20261128-R2.json",
   "receipt_validation_status": "PENDING",
@@ -126,5 +126,5 @@
       "cloud/ads_awtag_site_001/ua_google_tag_old.py": "f5f0a30489d20d7f7d973c27bd31e583e9827fb5a6d1e24a97fb35d1e6a3b6d4"
     }
   },
-  "updated_at": "2026-11-29T03:38:22Z"
+  "updated_at": "2026-11-29T03:44:35Z"
 }
