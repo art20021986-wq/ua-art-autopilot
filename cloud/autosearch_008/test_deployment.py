@@ -402,8 +402,9 @@ class CandidateTests(unittest.TestCase):
 
 
 class SmokeVerdictTests(unittest.TestCase):
-    GOOD = {'admins': 1, 'admin_sees': ['issued', 'team'], 'team': 2,
-            'issued': [['Смоук', 'Второй Тест', 'new'], ['Артём', 'Смоук Тест', 'new']], 'other_sees_admin': False,
+    GOOD = {'both_logins': True, 'admins': 1, 'admin_sees': ['issued', 'team'], 'team': 3,
+            'issued': [['Смоук', 'Второй Тест', 'new'], ['Артём', 'Смоук Тест', 'new'],
+                       ['установка', 'Артём Бровинский', 'new']], 'other_sees_admin': False,
             'labels': ['🤝 Оптовые клиенты', '🤝 Оптовые клиенты', '← Оптовые клиенты', '← Оптовые клиенты'],
             'roles_job': 1, 'join_handlers': 3}
 
@@ -423,6 +424,29 @@ class SmokeVerdictTests(unittest.TestCase):
     def test_old_cabinet_on_the_page_fails(self):
         with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:cabinet:'):
             self.run_smoke(dict(self.GOOD), page='<script id="ua-manager-v4-js"></script>')
+
+
+class IssueTests(unittest.TestCase):
+    def test_passwords_are_issued_once_per_install(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder)/'backups'/('a'*64)).mkdir(parents=True)
+            out = SimpleNamespace(returncode=0, stdout='{"owner": true, "alexander": true, "owner_chats": 1, "sent": 1}\n',
+                                  stderr='')
+            with patch.object(remote, 'HERE', Path(folder)), \
+                 patch.object(remote.subprocess, 'run', return_value=out) as run:
+                first = remote.issue('a'*64)
+                again = remote.issue('a'*64)
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(first, again)
+            self.assertEqual((first['issued'], first['sent']), (True, 1))
+            self.assertEqual(run.call_args.args[0][-1], remote.OWNER_PHONE)
+
+    def test_a_failure_is_recorded_not_retried(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder)/'backups'/('b'*64)).mkdir(parents=True)
+            out = SimpleNamespace(returncode=1, stdout='', stderr='SystemExit: NO_OWNER_CHAT\n')
+            with patch.object(remote, 'HERE', Path(folder)), patch.object(remote.subprocess, 'run', return_value=out):
+                self.assertEqual(remote.issue('b'*64), {'issued': False, 'error': 'SystemExit: NO_OWNER_CHAT'})
 
 
 class AccountUsageTests(unittest.TestCase):

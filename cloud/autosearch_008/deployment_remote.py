@@ -149,7 +149,13 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:
     roles.FOLDER, roles.ADMINS, roles.ISSUED, roles.TELEGRAM = folder, folder / 'a.json', folder / 'i.json', folder / 't.json'
     join.TELEGRAM, managers.DB, alerts.DB = folder / 't.json', folder / 'managers.db', folder / 'alerts.db'
     note.LOGINS = folder / 'l.json'
-    boss, other = '+380000000088', '+380000000089'
+    boss, other, both = '+380000000088', '+380000000089', '+380000000087'
+    import ua_auction_clients as store, ua_auction_web as site
+    store.DB = folder / 'clients.db'
+    _, client_password = store.create('Клиент', 'Компания', both, 'c@example.com', 'Киев', 1)
+    manager_password = join.personal(both, 'Артём', 'Бровинский', 79)
+    both_ok = ((site._verify(both, client_password) or {}).get('role') != 'manager'
+               and (site._verify(both, manager_password) or {}).get('role') == 'manager')
     join.create(1, boss, 'Смоук', 'Тест', 's@example.com', 77, None, 'Артём')
     join.create(1, other, 'Второй', 'Тест', 'v@example.com', 78, None, 'Смоук')
     admins = roles.refresh([77])
@@ -162,7 +168,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:
     crm.register(app)
     stage('handlers')
     labels = [clients_view.HOME[0], menu.AUCTION[0], alerts_view.BACK[0], managers_view.HOME[0]]
-    print(json.dumps({'admins': admins, 'admin_sees': sorted((mine.get('admin') or {}).keys()),
+    print(json.dumps({'both_logins': both_ok, 'admins': admins, 'admin_sees': sorted((mine.get('admin') or {}).keys()),
                       'team': len((mine.get('admin') or {}).get('team', [])),
                       'issued': [(x['by'], x['to'], x['kind']) for x in (mine.get('admin') or {}).get('issued', [])],
                       'other_sees_admin': 'admin' in theirs, 'labels': labels,
@@ -186,14 +192,68 @@ def smoke(directory):
     page = (directory/'after'/'video'/'kabinet.html').read_text(encoding='utf-8')
     value['cabinet'] = (page.count('id="ua-manager-v5-js"') == 1 and page.count('id="mr-boss"') == 1
                         and 'ua-manager-v4' not in page)
-    expected = {'admins': 1, 'admin_sees': ['issued', 'team'], 'team': 2,
-                'issued': [['Смоук', 'Второй Тест', 'new'], ['Артём', 'Смоук Тест', 'new']], 'other_sees_admin': False,
+    expected = {'both_logins': True, 'admins': 1, 'admin_sees': ['issued', 'team'], 'team': 3,
+                'issued': [['Смоук', 'Второй Тест', 'new'], ['Артём', 'Смоук Тест', 'new'],
+                           ['установка', 'Артём Бровинский', 'new']], 'other_sees_admin': False,
                 'labels': ['🤝 Оптовые клиенты', '🤝 Оптовые клиенты', '← Оптовые клиенты', '← Оптовые клиенты'],
                 'roles_job': 1, 'join_handlers': 3, 'cabinet': True}
     failed = sorted(key for key, want in expected.items() if value.get(key) != want)
     if failed:  # the failing checks first, then their values (the message is cut at 700 characters)
         raise DeploymentError('SMOKE_RESULT:' + ','.join(failed) + ':' + json.dumps(
             {key: value.get(key) for key in failed}, ensure_ascii=False)[:600])
+    return value
+
+
+# AUTOSEARCH-007 could not issue (the company number is an auction client's too; owner 29.11). After a finished
+# AUTOSEARCH-008 install, once: the server makes a personal password for the owner (a new login on the company number
+# he uses in Telegram) and the CRM bot sends it to the owner's private chat; Alexander's shared password is replaced by a
+# random one nobody sees (owner: «Сашу я добавлю сам, или Олег» — they issue his own in CRM «🔁 Сменить пароль»).
+# The password exists only in that message and as a salted scrypt hash in managers.db;
+# the receipt says only what was issued.
+OWNER_PHONE = '+380992222002'  # the company number on the site; the owner's Telegram (owner 29.11)
+ISSUE = r"""
+import json, sys, urllib.parse, urllib.request
+root, owner_phone = sys.argv[1], sys.argv[2]
+sys.path.insert(0, root)
+import db, ua_site_managers as managers, ua_site_managers_join as join
+owners = [int(i) for i in db.staff_ids_by_role(db.ROLE_OWNER)]
+if not owners:
+    raise SystemExit('NO_OWNER_CHAT')
+mine = join.personal(owner_phone, 'Артём', 'Бровинский', owners[0] if len(owners) == 1 else None)
+alexander = [m for m in managers.all_managers() if m['name'] == 'Александр' and m['surname'] == 'UA ART']
+lines = ['🔑 <b>Ваш личный пароль «🔎 Автопошук для клієнтів»</b>', '', 'Ваш логин: <b>%s</b>' % owner_phone,
+         'Ваш пароль: <code>%s</code>' % mine]
+if alexander:  # owner 29.11: «Сашу я добавлю сам, или Олег» — the shared password stops; nobody gets his new one here
+    managers.reset_password(alexander[0]['phone'])
+    lines += ['', 'Александр: общий пароль больше не работает. Новый выдайте ему сами: CRM → «🔨 Клиенты аукциона» → '
+              '«🧑‍💼 Менеджеры сайта» → Александр → «🔁 Сменить пароль».']
+lines += ['', 'Общий пароль больше не работает. Вход: %s → «Вхід для клієнтів».' % join.SITE,
+          'Новым людям бот выдаёт личный пароль, когда вы присылаете их контакт.']
+token = open(root + '/team_token.txt', encoding='utf-8').read().strip()
+sent = 0
+for chat in owners:
+    data = urllib.parse.urlencode({'chat_id': chat, 'text': '\n'.join(lines), 'parse_mode': 'HTML',
+                                   'disable_web_page_preview': 'true'}).encode()
+    try:
+        with urllib.request.urlopen('https://api.telegram.org/bot%s/sendMessage' % token, data, timeout=20) as answer:
+            sent += json.loads(answer.read()).get('ok') is True
+    except Exception as error:
+        sys.stderr.write('SEND:%s\n' % type(error).__name__)
+print(json.dumps({'owner': True, 'alexander': bool(alexander), 'owner_chats': len(owners), 'sent': sent}))
+"""
+
+
+def issue(backup_sha):
+    marker = HERE/'backups'/backup_sha/'issued.json'
+    if marker.exists():  # once per install: a retry never makes new passwords
+        return json.loads(read(marker))
+    result = subprocess.run(['python3.10', '-B', '-c', ISSUE, str(ROOT), OWNER_PHONE], capture_output=True, text=True,
+                            timeout=120, check=False, cwd=str(ROOT))
+    if result.returncode != 0:
+        value = {'issued': False, 'error': (result.stderr.strip().splitlines() or [''])[-1][-200:]}
+    else:
+        value = dict(json.loads(result.stdout.strip().splitlines()[-1]), issued=True)
+    atomic(marker, canonical(value))
     return value
 
 
@@ -486,6 +546,8 @@ def main():
                 value.update(backup(args.run, args.plan), status='PASS')
             elif args.mode in ('install', 'rollback'):
                 value.update(lifecycle(args.mode, args.run, args.plan, args.backup))
+                if args.mode == 'install' and value.get('status') == 'PASS' and value.get('installed') is True:
+                    value['passwords'] = issue(args.backup)
             else:
                 manifest, result = installed(args.run, args.plan, args.backup)
                 value.update(status='PASS',backup_manifest_sha256=args.backup,sync=sync_state(),

@@ -78,6 +78,16 @@ class RolesTests(Base):
         self.assertNotIn(password, roles.ISSUED.read_text())
 
 
+class BothLoginsTests(Base):
+    def test_a_client_number_gets_a_manager_login_too(self):
+        import ua_auction_web as site
+        _, client_password = clients.create('Клиент', 'Компания', BOSS, 'c@example.com', 'Киев', 1)
+        manager_password = join.personal(BOSS, 'Артём', 'Бровинский', 1001)
+        self.assertNotEqual(site._verify(BOSS, client_password).get('role'), 'manager')
+        self.assertEqual(site._verify(BOSS, manager_password)['role'], 'manager')
+        self.assertEqual(clients.get(BOSS)['name'], 'Компания')  # the client record is not touched
+
+
 class WebTests(Base):
     def test_only_the_boss_gets_the_team(self):
         join.create(1, BOSS, 'Олег', 'Олегов', 'o@example.com', 77, None, 'Артём')
@@ -128,7 +138,8 @@ class NoPhoneTests(unittest.TestCase):
         for path in HERE.glob('*.py'):
             for found in re.findall(r'380[\d\s()-]{9,16}', path.read_text(encoding='utf-8')):
                 digits = re.sub(r'\D', '', found)[:12]
-                self.assertTrue(digits.startswith('3800000000') or digits == '380991112233', (path.name, digits))
+                self.assertTrue(digits.startswith('3800000000') or digits in ('380991112233', '380992222002'),  # the public company number
+                                (path.name, digits))
 
 
 if __name__ == '__main__':

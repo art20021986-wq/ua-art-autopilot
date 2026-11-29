@@ -141,7 +141,10 @@ def install():
                               'not; the CRM bot says «🤝 Оптовые клиенты» instead of «🔨 Клиенты аукциона». New ua_site_roles.py; '
                               'replaced ua_lot_alerts_web.py, ua_site_managers_bot.py, ua_site_managers_join.py, '
                               'video/kabinet.html; renamed in place ua_menu_extra.py, ua_auction_clients_view.py, '
-                              'ua_lot_alerts_view.py, ua_site_managers_view.py. The bot is paused for the file change and '
+                              'ua_lot_alerts_view.py, ua_site_managers_view.py. After the install, once: the owner gets a personal '
+                              'manager password on the company number (also an auction client\'s; the password decides the '
+                              'cabinet) from the CRM bot in his private chat, Alexander\'s shared password is replaced by a random '
+                              'one nobody sees (AUTOSEARCH-007 could not issue: phone_exists). The bot is paused for the file change and '
                               'resumed; the web app is reloaded. No CRM or client record change. Existing backup, bot pause '
                               '(480 s both ways), writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
