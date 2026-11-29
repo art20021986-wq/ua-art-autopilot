@@ -20,12 +20,14 @@ class RemoteTests(unittest.TestCase):
             (home / 'ua_order').mkdir()
             (home / 'ua_order/a.py').write_text("# список клиентов аукциона +380991112233\n", encoding='utf-8')
             (home / 'other.py').write_text('y = 2\n')
+            (home / 'cars_ui.py').write_text("B = ('📋 Индивидуальный заказ · 0', 'x')\n", encoding='utf-8')
             before = {p: p.read_bytes() for p in home.rglob('*') if p.is_file()}
             with patch.object(remote, 'HOME', home):
                 value = remote.report()
             self.assertEqual(value['files']['ua_auction_clients_view.py']['lines'], [[1, "TITLE = '🔨 Клиенты аукциона'"]])
             self.assertEqual(value['files']['ua_order/a.py']['lines'], [[1, '# список клиентов аукциона [N]']])
             self.assertNotIn('other.py', value['files'])
+            self.assertEqual(value['files']['cars_ui.py']['lines'][0][0], 1)
             self.assertEqual(before, {p: p.read_bytes() for p in home.rglob('*') if p.is_file()})
 
 
