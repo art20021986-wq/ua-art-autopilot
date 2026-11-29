@@ -7,15 +7,20 @@ ua_auction_web проверяет вход, Origin и JSON и передаёт �
   POST alerts/add      {contact_id, auctions, условия}    -> ещё один запрос клиенту (до 10)
   POST alerts/delete   {id}                               -> удалить запрос
   POST alerts/group    {id}                               -> ссылка «📲 Підключити Telegram-групу» (одноразовый код)
+  POST alerts/check    {nick}                             -> «🔎 Перевірити»: есть ли в Telegram аккаунт с этим ником
+  POST alerts/ai       {text, photo}                      -> «🤖 ИИ-пошук»: параметры запроса по пожеланию/фото
   POST alerts/seen     {lot, title}                       -> вошедший клиент открыл лот на korea.html (учёт просмотров)
+Клиента с ником создаём только если ник есть в Telegram (владелец 29.11: «чтобы мы с воздухом группу не создали»).
 Владелец 29.11: «объедини… в одну систему, чтобы и он входил под ключом одним, и я входил под ключом одним» — все
 менеджеры сайта (ua_site_managers) видят и ведут всех клиентов. Только стандартная библиотека.
 """
+import ua_lot_ai as ai
 import ua_lot_alerts as alerts
 import ua_lot_sources as sources
+import ua_tg_nick as nicks
 
 GET = ('alerts',)
-POST = ('alerts/client', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/seen')
+POST = ('alerts/client', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/check', 'alerts/ai', 'alerts/seen')
 BOT = 'UA_artcompany_LLC_bot'
 # права бота в группе клиента (core.telegram.org/api/links: startgroup … &admin=): название и фото, закреп, приглашения
 RIGHTS = 'change_info+pin_messages+invite_users'
@@ -74,7 +79,7 @@ def _state(user, extra=None):
     totals.update(clients=len(people), with_group=sum(1 for c in people if c['chat_id']), requests=len(every),
                   idle=len(stats['idle_requests']), top=_top(every))
     idle = set(stats['idle_requests'])
-    value = {'manager': '%s %s' % (user['surname'], user['name']), 'limit': alerts.MAX_REQUESTS,
+    value = {'manager': '%s %s' % (user['surname'], user['name']), 'limit': alerts.MAX_REQUESTS, 'ai': ai.available(),
              'options': options(sources.lots()), 'stats': totals, 'clients': clients,
              'requests': [{'id': r['id'], 'contact': c['id'], 'client_name': c['name'], 'criteria': r['criteria'],
                            'sent': counts.get(r['id'], 0), 'likes': liked.get(r['id'], []), 'idle': r['id'] in idle}
@@ -92,7 +97,14 @@ def handle(action, data, user):
         if user.get('role') != 'manager':
             return '403 Forbidden', {'error': 'manager'}
         me, extra = user['phone'], {}
+        if action == 'alerts/check':
+            return '200 OK', nicks.check(data.get('nick'))
+        if action == 'alerts/ai':
+            makers = options(sources.lots())['makers']
+            return '200 OK', {'suggest': ai.suggest(me, data.get('text'), data.get('photo'), makers)}
         if action == 'alerts/client':
+            if str(data.get('nick') or '').strip() and not nicks.check(data.get('nick'))['exists']:
+                raise alerts.AlertError('nick_missing')
             client, _ = alerts.add_client(me, data.get('name'), data.get('phone'), data.get('nick'), data)
             extra['link'] = {'id': client, 'url': group_link(alerts.link_code(client))}
         elif action == 'alerts/add':
@@ -102,7 +114,7 @@ def handle(action, data, user):
         elif action == 'alerts/group':
             extra['link'] = {'id': int(data['id']), 'url': group_link(alerts.link_code(data['id']))}
         return '200 OK', _state(user, extra)
-    except alerts.AlertError as error:
+    except (alerts.AlertError, ai.AIError, nicks.CheckError) as error:
         return '400 Bad Request', {'error': str(error)}
     except (KeyError, TypeError, ValueError):
         return '400 Bad Request', {'error': 'request'}

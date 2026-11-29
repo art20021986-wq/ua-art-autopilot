@@ -43,7 +43,10 @@ def welcome(name, rule, first=True):
     else:
         lines += ['%s, добавили ещё один запрос.' % escape(name), '']
     lines += ['🔍 <b>Ваш запрос:</b> %s' % escape(alerts.describe(rule)),
-              '🌏 <b>Аукционы:</b> %s' % escape(alerts.auctions_text(rule)), '',
+              '🌏 <b>Аукционы:</b> %s' % escape(alerts.auctions_text(rule))]
+    if rule.get('wish'):
+        lines.append('💬 <b>Пожелание:</b> %s' % escape(rule['wish']))
+    lines += ['',
               'Как только подходящий автомобиль появится на торгах, мы сразу пришлём его сюда — с фото, пробегом, '
               'ценой и днём торгов.']
     if first:

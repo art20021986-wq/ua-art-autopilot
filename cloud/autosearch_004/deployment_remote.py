@@ -166,7 +166,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
     managers.DB = pathlib.Path(folder) / 'managers.db'
     join.INVITES = pathlib.Path(folder) / 'invites.json'
     import ua_lot_alerts_web as web, ua_lot_sources as sources, ua_lot_alerts_bot as lot_bot
-    import ua_lot_alerts_telegram as tg, ua_site_managers_bot as managers_bot
+    import ua_lot_alerts_telegram as tg, ua_site_managers_bot as managers_bot, ua_lot_ai as ai, ua_tg_nick as nicks
     import ua_auction_web as site, ua_auction_clients as store, ua_auction_clients_bot as crm
     stage('modules')
     phone = '+380000000077'
@@ -182,7 +182,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
     for lot in lots:
         makers[lot['maker']] = makers.get(lot['maker'], 0) + 1
     maker = max(makers, key=makers.get) if makers else ''
-    status, body = web.handle('alerts/client', {'name': 'Тест Клієнт', 'nick': '@smoke_client', 'maker': maker,
+    status, body = web.handle('alerts/client', {'name': 'Тест Клієнт', 'phone': '+380000000078', 'maker': maker,
                                                 'auctions': ['korea', 'japan', 'usa']}, current)
     link = (body.get('link') or {}).get('url', '')
     status2, state = web.handle('alerts', {}, current)
@@ -217,7 +217,7 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
                       'client_created': status == '200 OK' and bool(re.fullmatch(
                           r'https://t\.me/UA_artcompany_LLC_bot\?startgroup=[A-Za-z0-9_-]{16}&admin=[a-z_+]+', link)),
                       'state_auctions': state.get('options', {}).get('auctions'), 'client_refused': refused,
-                      'stats': state.get('stats', {}).get('clients') == 1 and state['clients'][0]['nick'] == '@smoke_client',
+                      'stats': state.get('stats', {}).get('clients') == 1 and state['clients'][0]['phone'] == '+380000000078',
                       'group_linked': bool(client) and client['chat_id'] == -100500,
                       'first_delivery': fake.calls[:2], 'sent': sent,
                       'second_delivery_no_greeting': 'pin_chat_message' not in again.calls,
@@ -227,6 +227,10 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:  # the server's local /t
                       'manager_card': 'Клиентов: 1 · запросов: 1' in card['text'],
                       'handlers': sorted(p for p in patterns if p in ('^ac:', '^sm:')),
                       'join_handlers': len(app.handlers.get(join.GROUP, [])),
+                      'ai_key_handlers': len(app.handlers.get(-10001, [])), 'ai_ready': ai.available(),
+                      'ai_flag': isinstance(state.get('ai'), bool),
+                      'ai_request': ai.request('кроссовер', None, {'Kia': ['Kia K5']})['model'],
+                      'nick_parse': nicks.parse('<meta property="og:title" content="X"><div class="tgme_page_title">'),
                       'join_hash': (len(join.SALT), len(join.PASSWORD_HASH)),
                       'lot_jobs': jobs, 'lot_handlers': len(client_app.handlers.get(-1, [])),
                       'answer_handlers': len(client_app.handlers.get(lot_bot.ANSWERS, [])),
@@ -259,6 +263,8 @@ def smoke(directory):
             or value.get('screen_ok') is not True or value.get('managers_listed') != 1
             or value.get('manager_card') is not True or value.get('handlers') != ['^ac:', '^sm:']
             or value.get('join_handlers') != 2 or value.get('join_hash') != [16, 32]
+            or value.get('ai_key_handlers') != 1 or value.get('ai_flag') is not True
+            or value.get('ai_request') != 'claude-opus-5-5' or value.get('nick_parse') != 'X'
             or value.get('lot_jobs') != ['ua-lot-alerts-004'] or value.get('lot_handlers') != 4
             or value.get('cabinet_page') is not True or value.get('lead_hook') is not True
             or value.get('photo_jpeg') is not True):

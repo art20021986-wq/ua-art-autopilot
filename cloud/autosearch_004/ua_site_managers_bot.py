@@ -134,3 +134,5 @@ def register(app, group):
     app.add_handler(MessageHandler(filters.COMMAND, cancel), group=group)
     import ua_site_managers_join  # AUTOSEARCH-004: вход владельца и управляющего кнопкой «📱 Отправить мой номер»
     ua_site_managers_join.register(app)
+    import ua_ai_key  # AUTOSEARCH-004: ключ Claude для «🤖 ИИ-пошук» одним сообщением в личке
+    ua_ai_key.register(app)

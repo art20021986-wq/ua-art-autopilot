@@ -57,6 +57,10 @@ import ua_lot_alerts_bot as bot  # noqa: E402
 import ua_lot_alerts_telegram as tg  # noqa: E402
 import ua_lot_alerts_web as web  # noqa: E402
 import ua_lot_sources as sources  # noqa: E402
+import ua_lot_ai as ai  # noqa: E402
+import ua_tg_nick as nicks  # noqa: E402
+
+FIX = HERE / 'fixtures'
 
 OWNER, OLEG = '+380990000011', '+380990000022'
 RULE = {'maker': 'Kia', 'title': 'Kia K5', 'year_from': '2020', 'km_max': '100000', 'usd_max': '15000',
@@ -188,6 +192,11 @@ class WebTests(Base):
         patcher = patch.dict(sys.modules, {'ua_site_managers': managers})
         patcher.start()
         self.addCleanup(patcher.stop)
+        pages = {'@ivan_k5': (FIX / 'tme_exists.html').read_text()}
+        patcher = patch.object(nicks, '_fetch', lambda nick: pages.get(nick, (FIX / 'tme_free.html').read_text()))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        nicks._cache.clear()
         self.lots('korea', [korea(1)])
 
     def test_both_managers_see_one_base(self):
@@ -209,6 +218,33 @@ class WebTests(Base):
         self.assertEqual(len(body['requests']), 1)
         status, body = web.handle('alerts/group', {'id': body['clients'][0]['id']}, self.user(OLEG, 'Олег'))
         self.assertIn('startgroup=', body['link']['url'])
+
+    def test_nick_must_exist_and_ai_fills_the_form(self):
+        owner = self.user(OWNER, 'Артём')
+        self.assertEqual(web.handle('alerts/check', {'nick': 'ivan_k5'}, owner),
+                         ('200 OK', {'nick': '@ivan_k5', 'exists': True, 'name': 'BotFather'}))
+        self.assertFalse(web.handle('alerts/check', {'nick': '@nobody_here'}, owner)[1]['exists'])
+        self.assertEqual(web.handle('alerts/client', dict(RULE, name='Х', nick='@nobody_here'), owner),
+                         ('400 Bad Request', {'error': 'nick_missing'}))
+        self.assertEqual(web.handle('alerts/client', dict(RULE, name='Т', phone='+380991112233'), owner)[0], '200 OK')
+        self.assertEqual(web.handle('alerts/ai', {'text': 'кроссовер'}, owner), ('400 Bad Request', {'error': 'ai_key'}))
+        key = self.root / 'key.txt'
+        key.write_text('sk-ant-test')
+        answer = {'stop_reason': 'end_turn', 'content': [{'type': 'text', 'text': json.dumps(
+            {'maker': 'Kia', 'title': 'Kia K5', 'year_from': 2020, 'year_to': 0, 'km_max': 90000, 'usd_max': 15000,
+             'fuel': 'gasoline', 'color': 'pink', 'note': 'Седан'})}]}
+        sent = []
+        with patch.object(ai, 'KEY', key), patch.object(ai, '_call', lambda body: sent.append(body) or answer):
+            status, body = web.handle('alerts/ai', {'text': 'седан киа', 'photo': 'data:image/jpeg;base64,'
+                                                    + __import__('base64').b64encode(b'\xff\xd8\xff').decode()}, owner)
+        self.assertEqual(status, '200 OK')
+        self.assertEqual(body['suggest'], {'maker': 'Kia', 'title': 'Kia K5', 'year_from': 2020, 'year_to': 0,
+                                           'km_max': 90000, 'usd_max': 15000, 'fuel': 'gasoline', 'color': '',
+                                           'note': 'Седан'})
+        request = sent[0]
+        self.assertEqual((request['model'], request['output_config']['format']['type']), ('claude-opus-5-5', 'json_schema'))
+        self.assertEqual(request['messages'][0]['content'][0]['type'], 'image')
+        self.assertIn('Kia: Kia K5', request['system'])
 
     def test_client_login_and_errors(self):
         self.assertEqual(web.handle('alerts', {}, {'phone': '+380', 'role': 'client'})[0], '403 Forbidden')
@@ -381,7 +417,74 @@ class BotTests(Base):
         self.assertFalse(re.match(bot.START, '/start'))
 
 
+class AITests(unittest.TestCase):
+    MAKERS = {'Kia': ['Kia K5', 'Kia Sorento'], 'Hyundai': ['Hyundai Tucson']}
+
+    def test_clean_keeps_only_known_values(self):
+        value = ai.clean({'maker': 'BMW', 'title': 'Hyundai Tucson', 'year_from': -3, 'year_to': 2022, 'km_max': 'x',
+                          'usd_max': 10**9, 'fuel': 'steam', 'color': 'white', 'note': 'a ' * 400}, self.MAKERS)
+        self.assertEqual((value['maker'], value['title'], value['year_from'], value['year_to'], value['usd_max'],
+                          value['fuel'], value['color'], len(value['note'])),
+                         ('Hyundai', 'Hyundai Tucson', 0, 2022, 0, '', 'white', 300))
+
+    def test_limits_and_bad_photo(self):
+        with self.assertRaisesRegex(ai.AIError, 'ai_photo'):
+            ai.photo('data:text/html;base64,AAAA')
+        with self.assertRaisesRegex(ai.AIError, 'ai_empty'):
+            ai.suggest('+1', '  ', '', self.MAKERS)
+        ai._used.clear()
+        with patch.object(ai, 'available', lambda: True), patch.object(ai, 'DAILY', 1):
+            ai.suggest('+1', 'x', '', self.MAKERS, call=lambda body: {'stop_reason': 'end_turn', 'content': [
+                {'type': 'text', 'text': json.dumps(dict.fromkeys(ai.SCHEMA['required'], ''))}]})
+            with self.assertRaisesRegex(ai.AIError, 'ai_limit'):
+                ai.suggest('+1', 'x', '', self.MAKERS, call=lambda body: {})
+        with patch.object(ai, 'available', lambda: True):
+            with self.assertRaisesRegex(ai.AIError, 'ai_failed'):
+                ai.suggest('+2', 'x', '', self.MAKERS, call=lambda body: {'stop_reason': 'refusal', 'content': []})
+
+
+class NickTests(unittest.TestCase):
+    def test_live_pages(self):
+        self.assertEqual(nicks.parse((FIX / 'tme_exists.html').read_text()), 'BotFather')
+        self.assertIsNone(nicks.parse((FIX / 'tme_free.html').read_text()))
+        with self.assertRaisesRegex(alerts.AlertError, 'nick'):
+            nicks.check('@ab', fetch=lambda n: '')
+
+
+class KeyTests(unittest.TestCase):
+    def test_owner_key_saved_and_deleted(self):
+        import ua_ai_key as key
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'k.txt'
+            deleted, replies = [], []
+
+            async def delete():
+                deleted.append(1)
+
+            async def send_message(chat_id, text):
+                replies.append(text)
+            message = types.SimpleNamespace(text='sk-ant-api03-' + 'A' * 40, delete=delete)
+            update = types.SimpleNamespace(effective_message=message, effective_chat=types.SimpleNamespace(type='private', id=7),
+                                           effective_user=types.SimpleNamespace(id=7))
+            context = types.SimpleNamespace(bot=types.SimpleNamespace(send_message=send_message))
+            with patch.object(key, 'KEY_PATH', path), patch.object(key, 'is_full', lambda uid: uid == 7):
+                with self.assertRaises(Stop):
+                    run(key.on_message(update, context))
+                self.assertEqual(path.read_text().strip(), 'sk-ant-api03-' + 'A' * 40)
+                self.assertEqual(oct(path.stat().st_mode & 0o777), '0o600')
+                update.effective_user.id = 8  # not full rights: ignored, nothing saved
+                path.unlink()
+                self.assertIsNone(run(key.on_message(update, context)))
+                self.assertFalse(path.exists())
+            self.assertEqual((deleted, replies[0][:16]), ([1], 'Ключ ИИ сохранён'))
+
+
 class TextTests(unittest.TestCase):
+    def test_wish_in_greeting(self):
+        rule = alerts.criteria(dict(RULE, wish='светлый салон'))
+        self.assertIn('💬 <b>Пожелание:</b> светлый салон', tg.welcome('Иван', rule))
+        self.assertNotIn('Пожелание', tg.welcome('Иван', alerts.criteria(RULE)))
+
     def test_caption(self):
         lot = sources.lot('usa', usa(1))
         text = tg.caption(lot)
