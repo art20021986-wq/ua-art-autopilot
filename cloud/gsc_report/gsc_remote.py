@@ -27,7 +27,7 @@ INSPECT = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect'
 SITEMAP = HOME/'video/sitemap.xml'
 MAX_PAGES = 80
 # The controller waits 13 minutes for the receipt, counted from the moment it creates the server task; the task
-# itself may take several minutes to start (GSC-REPORT-20251125 and -20261129 ran out at 13.5 min with 540 s).
+# itself may take several minutes to start (GSC-REPORT-20261125 and -20261129 ran out at 13.5 min with 540 s).
 # Stop inspecting in time and report what was checked.
 BUDGET_SECONDS = 420
 STARTED = time.monotonic()
