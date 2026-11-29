@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "6ac4be7dafc5499c"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-29T13:46:00+00:00",
+      "class": "TRANSPORT_FAILED",
+      "evidence_path": "state/reconciliations/GSC-REPORT-20261129.46227301379.authenticated-evidence.json",
+      "message": "remote transport waited 780 s for the read-only Search Console report receipt while the URL-check budget (540 s) counted from the delayed task start; transport deleted its always-on task; fixed in #2551 (budget 420 s). Owner «Да» a7b6dabb; retry as GSC-REPORT-20261129-R3.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-29T05:03:15Z",
@@ -42,6 +51,6 @@
   "source_commit": "03ec8e51c016e33d6598b1662cd7c1e565d47cf6",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-11-29T05:17:38Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-11-29T13:46:00+00:00"
 }

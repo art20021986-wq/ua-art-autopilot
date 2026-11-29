@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "4af8aa28cb956b85"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-29T13:46:00+00:00",
+      "class": "TRANSPORT_FAILED",
+      "evidence_path": "state/reconciliations/AUCTION-CARDS-PREFLIGHT-20261129-R2.46237371248.authenticated-evidence.json",
+      "message": "PythonAnywhere answered HTTP 500 to creating the always-on task (deployment_transport POST always_on/) before anything ran; read-only preview, nothing written to the site or CRM. Owner «Да» a7b6dabb; retry as AUCTION-CARDS-PREFLIGHT-20261129-R4.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-29T07:20:23Z",
@@ -42,6 +51,6 @@
   "source_commit": "a216c87b1112023fd905433fc80dad13a1431830",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-11-29T07:21:53Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-11-29T13:46:00+00:00"
 }

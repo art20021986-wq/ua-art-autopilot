@@ -1,0 +1,17 @@
+{
+  "cause": "remote transport waited 780 s for the read-only Search Console report receipt while the URL-check budget (540 s) counted from the delayed task start; transport deleted its always-on task; fixed in #2551 (budget 420 s)",
+  "claim_before_sha256": "6f65aa0a63382b71cde5981539051b1ecd3a6d968a088465ea7fd9dab42c3798",
+  "error": "GSC_REPORT_STOP:TransportError -> CONTROLLER_FAILED:1",
+  "failed_step": "execute / standard / execute: GSC report controller (reads only)",
+  "owner_approval": "«Да» (2026-11-29T13:43:23Z, ios, coordinator chat, event a7b6dabb-f9ef-41e8-9ab9-9e4328bbee99) to «Снять обе зависшие записи (ленту фото и отчёт Google)»",
+  "precedent": "state/reconciliations/GSC-REPORT-20261125.45567868785.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-29T13:46:00+00:00",
+  "remote_mode": "reads only",
+  "retry": "GSC-REPORT-20261129-R3",
+  "run_id": "46227301379",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "GSC-REPORT-20261129"
+}

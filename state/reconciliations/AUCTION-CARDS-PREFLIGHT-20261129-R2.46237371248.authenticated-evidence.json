@@ -1,0 +1,17 @@
+{
+  "cause": "PythonAnywhere answered HTTP 500 to creating the always-on task (deployment_transport POST always_on/) before anything ran; read-only preview, nothing written to the site or CRM",
+  "claim_before_sha256": "f42bf2f4c72b279eb1d0eb00826043a8a252ab6831d70e05c07dcdc780207d80",
+  "error": "TRANSPORT_HTTP_500 (POST always_on/) -> CONTROLLER_FAILED",
+  "failed_step": "execute / standard / execute: remote preview start (reads only), not reached",
+  "owner_approval": "«Да» (2026-11-29T13:43:23Z, ios, coordinator chat, event a7b6dabb-f9ef-41e8-9ab9-9e4328bbee99) to «Снять обе зависшие записи (ленту фото и отчёт Google)»",
+  "precedent": "state/reconciliations/GSC-REPORT-20261125.45567868785.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-29T13:46:00+00:00",
+  "remote_mode": "reads only",
+  "retry": "AUCTION-CARDS-PREFLIGHT-20261129-R4",
+  "run_id": "46237371248",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "AUCTION-CARDS-PREFLIGHT-20261129-R2"
+}
