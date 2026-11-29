@@ -1,0 +1,230 @@
+{
+  "account": {
+    "currency": "UAH",
+    "id": "4680747874",
+    "name": "UA ART сomapny LLC",
+    "time_zone": "Europe/Kiev"
+  },
+  "billing": {
+    "account_budget": {
+      "available": true,
+      "rows": [
+        {
+          "accountBudget": {
+            "amountServedMicros": "430760000",
+            "approvedSpendingLimitType": "INFINITE",
+            "approvedStartDateTime": "2026-11-25 02:39:07",
+            "billingSetup": "customers/4680747874/billingSetups/8661262148",
+            "id": "8716362677",
+            "proposedStartDateTime": "2026-11-25 02:39:07",
+            "resourceName": "customers/4680747874/accountBudgets/8716362677",
+            "status": "APPROVED"
+          }
+        }
+      ]
+    },
+    "billing_setup": {
+      "available": true,
+      "rows": [
+        {
+          "billingSetup": {
+            "id": "8661262148",
+            "paymentsAccount": "customers/4680747874/paymentsAccounts/9995-3004-1677-3514",
+            "resourceName": "customers/4680747874/billingSetups/8661262148",
+            "startDateTime": "2026-11-25 02:39:07",
+            "status": "APPROVED"
+          }
+        }
+      ]
+    },
+    "invoices": {
+      "customers/4680747874/billingSetups/8661262148": {
+        "available": false,
+        "errors": [
+          {
+            "code": "invoiceError=BILLING_SETUP_NOT_ON_MONTHLY_INVOICING",
+            "message": "Cannot request invoices for a billing setup that is not on monthly invoicing."
+          }
+        ],
+        "http": 400,
+        "message": "Request contains an invalid argument.",
+        "status": "INVALID_ARGUMENT"
+      }
+    }
+  },
+  "campaigns": {
+    "24540607407": {
+      "bidding": "TARGET_SPEND",
+      "cpc_ceiling_uah": 4.55,
+      "daily_budget_uah": 300.0,
+      "delivery": "STANDARD",
+      "name": "Пошук — Україна — Корея (UA ART)",
+      "portfolio": null,
+      "status": "ENABLED"
+    },
+    "24551477166": {
+      "bidding": "TARGET_SPEND",
+      "cpc_ceiling_uah": 2.0,
+      "daily_budget_uah": 50.0,
+      "delivery": "STANDARD",
+      "name": "Пошук — США (UA ART)",
+      "portfolio": null,
+      "status": "ENABLED"
+    }
+  },
+  "days": [
+    {
+      "average_cpc_uah": 20.49,
+      "budget_ratio": 1.02,
+      "campaign": "Пошук — Україна — Корея (UA ART)",
+      "campaign_id": "24540607407",
+      "clicks": 15,
+      "cost_uah": 307.35,
+      "daily_budget_uah": 300.0,
+      "date": "2026-11-25",
+      "impressions": 85,
+      "status": "ENABLED"
+    },
+    {
+      "average_cpc_uah": 0.0,
+      "budget_ratio": 0.0,
+      "campaign": "Пошук — Україна — Корея (UA ART)",
+      "campaign_id": "24540607407",
+      "clicks": 0,
+      "cost_uah": 0.0,
+      "daily_budget_uah": 300.0,
+      "date": "2026-11-26",
+      "impressions": 2,
+      "status": "ENABLED"
+    },
+    {
+      "average_cpc_uah": 4.32,
+      "budget_ratio": 0.16,
+      "campaign": "Пошук — Україна — Корея (UA ART)",
+      "campaign_id": "24540607407",
+      "clicks": 11,
+      "cost_uah": 47.55,
+      "daily_budget_uah": 300.0,
+      "date": "2026-11-27",
+      "impressions": 98,
+      "status": "ENABLED"
+    },
+    {
+      "average_cpc_uah": 1.97,
+      "budget_ratio": 0.04,
+      "campaign": "Пошук — США (UA ART)",
+      "campaign_id": "24551477166",
+      "clicks": 1,
+      "cost_uah": 1.97,
+      "daily_budget_uah": 50.0,
+      "date": "2026-11-28",
+      "impressions": 6,
+      "status": "ENABLED"
+    },
+    {
+      "average_cpc_uah": 4.08,
+      "budget_ratio": 0.22,
+      "campaign": "Пошук — Україна — Корея (UA ART)",
+      "campaign_id": "24540607407",
+      "clicks": 16,
+      "cost_uah": 65.29,
+      "daily_budget_uah": 300.0,
+      "date": "2026-11-28",
+      "impressions": 186,
+      "status": "ENABLED"
+    },
+    {
+      "average_cpc_uah": 0.0,
+      "budget_ratio": 0.0,
+      "campaign": "Пошук — США (UA ART)",
+      "campaign_id": "24551477166",
+      "clicks": 0,
+      "cost_uah": 0.0,
+      "daily_budget_uah": 50.0,
+      "date": "2026-11-29",
+      "impressions": 1,
+      "status": "ENABLED"
+    },
+    {
+      "average_cpc_uah": 4.3,
+      "budget_ratio": 0.03,
+      "campaign": "Пошук — Україна — Корея (UA ART)",
+      "campaign_id": "24540607407",
+      "clicks": 2,
+      "cost_uah": 8.6,
+      "daily_budget_uah": 300.0,
+      "date": "2026-11-29",
+      "impressions": 17,
+      "status": "ENABLED"
+    }
+  ],
+  "mode": "probe",
+  "notes": [
+    "metrics.cost_micros is the ad cost without taxes, in the account currency",
+    "campaign_budget.amount_micros is the current daily budget, not the budget of that day",
+    "Google may spend up to 2x the daily budget on one day; the month stays within 30.4 x the daily budget"
+  ],
+  "overdelivery": [
+    {
+      "above_2x": false,
+      "campaign": "Пошук — Україна — Корея (UA ART)",
+      "cost_uah": 307.35,
+      "daily_budget_uah": 300.0,
+      "date": "2026-11-25",
+      "ratio": 1.02
+    }
+  ],
+  "per_day": {
+    "2026-11-25": {
+      "clicks": 15,
+      "cost_uah": 307.35
+    },
+    "2026-11-26": {
+      "clicks": 0,
+      "cost_uah": 0.0
+    },
+    "2026-11-27": {
+      "clicks": 11,
+      "cost_uah": 47.55
+    },
+    "2026-11-28": {
+      "clicks": 17,
+      "cost_uah": 67.26
+    },
+    "2026-11-29": {
+      "clicks": 2,
+      "cost_uah": 8.6
+    }
+  },
+  "queries": {
+    "account": "SELECT customer.id, customer.descriptive_name, customer.currency_code, customer.time_zone FROM customer",
+    "account_budget": "SELECT account_budget.id, account_budget.status, account_budget.billing_setup, account_budget.approved_spending_limit_micros, account_budget.approved_spending_limit_type, account_budget.proposed_spending_limit_micros, account_budget.adjusted_spending_limit_micros, account_budget.amount_served_micros, account_budget.total_adjustments_micros, account_budget.proposed_start_date_time, account_budget.proposed_end_date_time, account_budget.approved_start_date_time, account_budget.approved_end_date_time FROM account_budget",
+    "billing_setup": "SELECT billing_setup.id, billing_setup.status, billing_setup.payments_account, billing_setup.start_date_time, billing_setup.end_date_time FROM billing_setup",
+    "campaigns": "SELECT campaign.id, campaign.name, campaign.status, campaign.bidding_strategy_type, campaign.bidding_strategy, campaign.target_spend.cpc_bid_ceiling_micros, campaign_budget.amount_micros, campaign_budget.delivery_method FROM campaign",
+    "daily": "SELECT segments.date, campaign.id, campaign.name, campaign.status, campaign_budget.amount_micros, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.average_cpc FROM campaign WHERE segments.date DURING LAST_30_DAYS",
+    "today": "SELECT segments.date, campaign.id, campaign.name, campaign.status, campaign_budget.amount_micros, metrics.cost_micros, metrics.clicks, metrics.impressions, metrics.average_cpc FROM campaign WHERE segments.date DURING TODAY"
+  },
+  "remote_write_count": 0,
+  "run_id": "46220591243",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "ADS-SPEND-20261129",
+  "totals": {
+    "last_30_days_and_today": {
+      "average_cpc_uah": 9.57,
+      "clicks": 45,
+      "cost_uah": 430.76,
+      "first_date": "2026-11-25",
+      "impressions": 395,
+      "last_date": "2026-11-29"
+    },
+    "since_2026-11-27": {
+      "average_cpc_uah": 4.11,
+      "clicks": 30,
+      "cost_uah": 123.41,
+      "first_date": "2026-11-27",
+      "impressions": 308,
+      "last_date": "2026-11-29"
+    }
+  }
+}

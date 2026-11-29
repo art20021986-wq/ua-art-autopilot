@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/ads_spend_001/20261129.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "e9a005ba73ed5cdde86e3c7ae123dd88704a3d6c49b78b185eacdf54b99ffc48",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46220591243",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADS-SPEND-20261129",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
