@@ -36,6 +36,9 @@ const CSS = `
 .mk-strip a.on{border-color:#efa938;color:#07111e;background:#efa938}
 .mk-dnav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:600;white-space:nowrap}
 .mk-dd{position:relative}
+.mk-login{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 16px 4px;min-height:44px;border:1px solid #efa938;border-radius:12px;color:#efa938;font-size:16px;font-weight:700;text-decoration:none}
+.mk-login svg,.mk-dlogin svg{width:20px;height:20px}
+.mk-dlogin{display:flex;align-items:center;gap:7px;margin-left:0;padding:0 14px;min-height:40px;border:1px solid #efa938;border-radius:12px;color:#efa938;font-size:14px;font-weight:700;white-space:nowrap;text-decoration:none}
 .mk-dnav a{color:#f5f7fb;text-decoration:none;position:relative;padding:10px 0}
 .mk-dnav a.cur{color:#efa938;box-shadow:inset 0 -2px 0 #efa938}
 .mk-drop{position:absolute;top:50px;left:-14px;width:240px;background:#0a1728;border:1px solid #263d59;border-radius:14px;padding:8px;
@@ -53,6 +56,7 @@ const ICON = {
   gavel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14 4 6 6M11 7l6 6M12.5 5.5l-6 6 3 3 6-6M8 13l-5 5 2 2 5-5M13 20h8"/></svg>',
   car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 16h14v-4l-2-5H7l-2 5zM5 16v2M19 16v2"/><circle cx="8" cy="13.5" r="1"/><circle cx="16" cy="13.5" r="1"/></svg>',
   doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 };
 
@@ -65,9 +69,8 @@ const LIST = (open) => `
  <li><a class="on"><span class="mk-t">Автомобілі в наявності</span> <span class="mk-arrow">›</span></a></li>
  <li><a>Замовити авто <span class="mk-arrow">›</span></a></li>
  <li><a>Умови купівлі та доставки <span class="mk-arrow">›</span></a></li>
- <li><a>Мій кабінет <span class="mk-arrow">›</span></a></li>
 </ul>`;
-const PANEL = `<div class="mk-dim"></div><nav class="mk-panel"><div class="mk-head"><b>МЕНЮ</b><span class="mk-x">✕</span></div>${LIST(true)}
+const PANEL = `<div class="mk-dim"></div><nav class="mk-panel"><div class="mk-head"><b>МЕНЮ</b><span class="mk-x">✕</span></div><a class="mk-login">${ICON.user}Вхід у кабінет</a>${LIST(true)}
 <div class="mk-foot"><a class="call">Зателефонувати +380 99 222 20 02</a><a>WhatsApp</a><a>Telegram</a><a>Viber</a><a>Офіс на мапі</a>
 <div class="mk-lang"><span>RU</span><b>UA</b><span>GE</span></div></div></nav>`;
 const TABBAR = (on) => `<nav class="mk-tabbar">
@@ -75,7 +78,7 @@ const TABBAR = (on) => `<nav class="mk-tabbar">
  <a class="${on === 'k' ? 'on' : ''}">${ICON.car}В наявності</a>
  <a class="${on === 'z' ? 'on' : ''}">${ICON.doc}Замовити</a>
  <a class="${on === 'm' ? 'on' : ''}">${ICON.menu}Меню</a></nav>`;
-const STRIP = `<nav class="mk-strip"><a>Аукціони онлайн</a><a class="on">В наявності</a><a>Замовити авто</a><a>Умови</a><a>Кабінет</a></nav>`;
+const STRIP = `<nav class="mk-strip"><a>Аукціони онлайн</a><a class="on">В наявності</a><a>Замовити авто</a><a>Умови</a></nav>`;
 
 async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}` }); }
 
@@ -110,6 +113,7 @@ async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}`
   // Компьютер 1280: видимое меню в шапке + выпадающий список «Аукціони»
   const dk = await b.newContext({ viewport: { width: 1280, height: 800 } });
   const d = await dk.newPage();
+  d.on('console', m => { if (m.text().startsWith('FIT')) console.log(m.text()); });
   await d.goto('https://www.uaart.com.ua/video/korea.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
   await d.waitForTimeout(4000);
   await d.addStyleTag({ content: CSS });
@@ -117,7 +121,11 @@ async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}`
     const nav = document.querySelector('.desktop-nav');
     nav.className = 'mk-dnav';
     nav.innerHTML = `<span class="mk-dd"><a class="cur">Аукціони онлайн ⌃</a><div class="mk-drop"><a class="cur">Корея</a><a>Японія</a><a>Америка</a></div></span>
-      <a>В наявності</a><a>Замовити авто</a><a>Умови</a><a>Кабінет</a>`;
+      <a>В наявності</a><a>Замовити авто</a><a>Умови</a>`;
+    const lt=document.querySelector('.lang-toggle'); const lg=document.createElement('a'); lg.className='mk-dlogin';
+    lg.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Вхід у кабінет'; lt.after(lg);
+    const hm=document.querySelector('.header-main'); hm.style.cssText='display:flex;align-items:center;gap:10px'; nav.style.marginLeft='auto'; nav.style.gap='16px'; nav.style.fontSize='14.5px'; lt.style.padding='0 6px';
+    const hc2=document.querySelector('.header-contacts').getBoundingClientRect(); console.log('FIT', Math.round(lg.getBoundingClientRect().right), Math.round(hc2.right));
     const hn=document.querySelector('.ua-hnav'); const hc=document.querySelector('.header-contacts');
     if(hn&&hc){ hn.style.cssText='display:flex;gap:8px;margin:0 0 10px 35px'; hc.before(hn); }
     const l = document.createElement('div'); l.className = 'mk-label'; l.textContent = 'Компʼютер'; document.body.append(l);
