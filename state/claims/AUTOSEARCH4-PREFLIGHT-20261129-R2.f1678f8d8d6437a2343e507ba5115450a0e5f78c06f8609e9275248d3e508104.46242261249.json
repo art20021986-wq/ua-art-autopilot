@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "4d7114cb6bc43d20"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-29T09:16:00+00:00",
+      "class": "PREVIEW_CHECK_FAILED",
+      "evidence_path": "state/reconciliations/AUTOSEARCH4-PREFLIGHT-20261129-R2.46242261249.authenticated-evidence.json",
+      "message": "Read-only preview stopped on the package's own cabinet_page check (required no word 'WhatsApp', but the site header has the ordinary WhatsApp button); all other remote checks passed; nothing written to the site or CRM. Owner «Да» b8fcd110; check fixed in #2589; retried as AUTOSEARCH4-PREFLIGHT-20261129-R3.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-29T08:23:40Z",
@@ -42,6 +51,6 @@
   "source_commit": "4c2020e200fda66e1ad587fdfa71488034b0b13c",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-11-29T08:29:58Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-11-29T09:16:00+00:00"
 }

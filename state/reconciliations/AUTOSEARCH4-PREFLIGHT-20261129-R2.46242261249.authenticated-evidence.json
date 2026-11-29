@@ -1,0 +1,17 @@
+{
+  "cause": "package smoke check cabinet_page required that the page contain no 'WhatsApp', but the shared site header has the ordinary WhatsApp contact button; fixed in #2589 (checks only the old cabinet parts)",
+  "claim_before_sha256": "78fffe93b6993efd5a3d69f2ee34918ac5c7d7110a001215442a23e18d807bd0",
+  "error": "SMOKE_FAILED:cabinet_page -> CONTROLLER_FAILED",
+  "failed_step": "execute / standard / execute: remote preview smoke (reads only)",
+  "owner_approval": "«Посмотри. Да-да-да…» (2026-11-29T09:13:21Z, ios, coordinator chat, event b8fcd110-a90d-48f5-8759-b5ecd6bd8de0): yes to clearing session 51's second blocked preview claim and future read-only Telegram-cabinet claims",
+  "precedent": "state/reconciliations/AUTOSEARCH4-PREFLIGHT-20261129.46239318892.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-29T09:16:00+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "AUTOSEARCH4-PREFLIGHT-20261129-R3",
+  "run_id": "46242261249",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "AUTOSEARCH4-PREFLIGHT-20261129-R2"
+}
