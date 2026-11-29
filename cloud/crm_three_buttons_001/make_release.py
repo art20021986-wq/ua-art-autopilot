@@ -23,7 +23,7 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 P = 'cloud/crm_three_buttons_001/'
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'edit_menu_extra.py', 'fixture_ua_menu_extra.txt', 'make_release.py', 'release_constants.py')]
+                                'edit_menu_extra.py', 'make_release.py', 'release_constants.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py', 'test_menu_extra.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Live data the install must not touch, besides the source files pinned in the plan.
