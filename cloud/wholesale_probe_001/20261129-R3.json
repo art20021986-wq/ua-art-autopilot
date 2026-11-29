@@ -1,0 +1,326 @@
+{
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 1657.301182,
+    "next_reset_time": "2026-11-30T10:35:19+00:00"
+  },
+  "files": {
+    "analitika_yadro.py": {
+      "lines": [
+        [
+          149,
+          "\"finance\": \"Кредиты и лизинг\", \"foto\": \"Фото\", \"knopka\": \"Кнопка\"}  # UA-PAGE-DEPTH-001"
+        ]
+      ],
+      "sha256": "25321be0209ce2e34d1b5dae969da863b79737d2a5477cab327dc654e9aef751"
+    },
+    "cars_ui.py": {
+      "lines": [
+        [
+          1815,
+          "MORE = {\"review_list\", \"stats\", \"staff_list\", \"cards_clients\"}"
+        ],
+        [
+          1839,
+          "[InlineKeyboardButton(\"Клиенты\", callback_data=\"cards_clients\")],"
+        ],
+        [
+          3417,
+          "app.add_handler(CallbackQueryHandler(clients_screen, pattern=r\"^cards_clients$\"), group=g)"
+        ],
+        [
+          4477,
+          "# FINANCE-001: «Кредиты и лизинг» in «Клиенты» (module ua_finance_crm)."
+        ],
+        [
+          4478,
+          "_ua_finance_crm_register = register"
+        ],
+        [
+          4482,
+          "_ua_finance_crm_register(app)"
+        ],
+        [
+          4484,
+          "import ua_finance_crm"
+        ],
+        [
+          4485,
+          "ua_finance_crm.register(app)"
+        ],
+        [
+          4487,
+          "log.warning('ua_finance_crm не подключён: %s', e)"
+        ]
+      ],
+      "sha256": "55a60f41d36f591c3c955f1d3a8b71d9fa9c7c28e5bf105c532a9e48f90bf9b7"
+    },
+    "team_bot.py": {
+      "lines": [
+        [
+          119,
+          "InlineKeyboardButton(\"👤 Клиенты\", callback_data=\"cards_clients\"),"
+        ]
+      ],
+      "sha256": "e649743e4b63299749182d54f1e247ed4c415a94f03335892c1a86f4f176fe48"
+    },
+    "ua_auction_clients_bot.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"Auction clients in the CRM bot (JPAUTO-KOREA-001, owner [N]/11): «🔨 Клиенты аукциона» in the main menu"
+        ],
+        [
+          31,
+          "BACK = view.HOME[1]  # «Назад» from the client list: the «🔨 Клиенты аукциона» screen"
+        ],
+        [
+          36,
+          "клиента» and «👥 Клиенты с доступом» only in «🔨 Клиенты аукциона», no duplicates). ua_crm_orders still asks.\"\"\""
+        ],
+        [
+          85,
+          "\"\"\"«🔨 Клиенты аукциона» with «🔔 Автопоиск» and «🧑‍💼 Менеджеры сайта» (AUTOSEARCH-003).\"\"\""
+        ]
+      ],
+      "sha256": "a564a89956f3d54480b7c8c9e11ddec14617854f3cb74a1d01564caec4da55c0"
+    },
+    "ua_auction_stats.py": {
+      "lines": [
+        [
+          27,
+          "\"\"\"Numbers for the «🔨 Клиенты аукциона» screen.\"\"\""
+        ]
+      ],
+      "sha256": "8104933d12d4779a5674c8e12277564d2a03cd6b0779a34a839f1d5f2ebbb8b7"
+    },
+    "ua_crm_orders.py": {
+      "lines": [
+        [
+          38,
+          "def _extra_rows():"
+        ],
+        [
+          41,
+          "import ua_finance_crm  # FINANCE-001: visits to the finance partners"
+        ],
+        [
+          42,
+          "rows.append([(ua_finance_crm.BUTTON, ua_finance_crm.CALLBACK)])"
+        ],
+        [
+          44,
+          "log.warning('ua_finance_crm: кнопка не добавлена: %s', exc)"
+        ],
+        [
+          55,
+          "return view.home(_book().all(), time.time(), cal.KYIV, _extra_rows())"
+        ]
+      ],
+      "sha256": "2b4e2319e75cad1c72e62b31f9e6d7c911153c66b1183c989689c9b1dcbe1feb"
+    },
+    "ua_crm_orders_view.py": {
+      "lines": [
+        [
+          3,
+          "An order is a ua_order_book row. Buttons are (label, callback_data) tuples. Callback data: 'co:g:<group>', 'co:f:<folder>',"
+        ],
+        [
+          4,
+          "'co:o:<id>', 'co:next:<id>:<stage seen>', 'co:note:<id>', 'co:file:<id>'; the screen itself is 'cards_clients'."
+        ],
+        [
+          12,
+          "HOME = 'cards_clients'"
+        ],
+        [
+          35,
+          "def home(orders, now, zone, extra_rows):"
+        ],
+        [
+          38,
+          "buttons = [[('%s · %d' % (folders.group_label(group), sum(counts[f] for f in members)), 'co:g:' + group)]"
+        ],
+        [
+          40,
+          "return {'text': stats(orders, now, zone), 'buttons': buttons + list(extra_rows)}"
+        ],
+        [
+          55,
+          "buttons.append([('К папкам', 'co:g:' + folders.group_of(folder))])"
+        ]
+      ],
+      "sha256": "030c3963f385823c12492073e673bbe94893b5ad136b33529b0568ab677a5352"
+    },
+    "ua_finance_crm.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"CRM bot: «Клиенты» → «Кредиты и лизинг» — visits to the finance partners (FINANCE-001)."
+        ],
+        [
+          22,
+          "BUTTON = 'Кредиты и лизинг'"
+        ],
+        [
+          23,
+          "BACK = 'cards_clients'"
+        ],
+        [
+          60,
+          "lines = ['<b>Кредиты и лизинг</b> — переходы с сайта к партнёрам', '']"
+        ],
+        [
+          100,
+          "log.warning('ua_finance_crm: отчёт недоступен: %s', error)"
+        ],
+        [
+          101,
+          "text = '<b>Кредиты и лизинг</b>\\n\\nДанные временно недоступны, попробуйте позже.'"
+        ]
+      ],
+      "sha256": "f107a940f3e4b702a88b561c54f91c16072bdfd689f3f315808208eb4cf59e61"
+    },
+    "ua_finance_partners.py": {
+      "lines": [
+        [
+          4,
+          "buttons and the CRM bot screen (ua_finance_crm) all read this one list: a new lender or credit offer is a"
+        ],
+        [
+          15,
+          "BUTTON = {'uk': 'Кредити та лізинг', 'ru': 'Кредиты и лизинг', 'ka': 'კრედიტი და ლიზინგი'}"
+        ]
+      ],
+      "sha256": "7d3ef729bb90c7c1093d32f3128e3dfc4d6baac7688bd2d49f2518cd3bd8756d"
+    },
+    "ua_korea_home.py": {
+      "lines": [
+        [
+          24,
+          "BADGE = ('<span class=\"ua-kr-live\" data-uk=\"● Аукціони онлайн\" data-ru=\"● Аукционы онлайн\" '"
+        ],
+        [
+          45,
+          "PICK_TO = ('<a class=\"button gold\" href=\"podbor.html\" data-ru=\"Индивидуальный заказ\" data-uk=\"Індивідуальне замовлення\" '"
+        ],
+        [
+          67,
+          "+ _t('div', '● Аукціони онлайн · Корея · незабаром Японія', '● Аукционы онлайн · Корея · скоро Япония',"
+        ]
+      ],
+      "sha256": "2549a9289919abbd55316208e2d28a11bfa3d98da22e33ab634056032dcff96e"
+    },
+    "ua_lead_desk_view.py": {
+      "lines": [
+        [
+          69,
+          "\"\"\"«📥 Лиды»: the two groups — «Индивидуальный заказ» and «Аукционы онлайн» (owner [N]).\"\"\""
+        ]
+      ],
+      "sha256": "bd9b085ee3070df8f11e0df43d962fce2b1a4d998ce9ab3fca85211d55a2ffe5"
+    },
+    "ua_lead_folders.py": {
+      "lines": [
+        [
+          5,
+          "Two groups on top (JPAUTO-KOREA-001, owner [N]): «Индивидуальный заказ» holds all the folders above;"
+        ],
+        [
+          6,
+          "«Аукционы онлайн» holds the online-auction access requests by auction country."
+        ],
+        [
+          23,
+          "GROUP_LABELS = {ORDER_GROUP: '🧾 Индивидуальный заказ', AUCTION_GROUP: '🔨 Аукционы онлайн'}"
+        ]
+      ],
+      "sha256": "7f8bcdd715977bba71dd915b70f56dad174fffd6aed4fa16cd440b7788e904f2"
+    },
+    "ua_lot_alerts_view.py": {
+      "lines": [
+        [
+          6,
+          "- with_card: в карточке клиента аукциона — лоты, которые он открывал на сайте (карточка — как до AUTOSEARCH-002)."
+        ],
+        [
+          53,
+          "\"\"\"Карточка клиента аукциона с лотами, которые он открывал на сайте.\"\"\""
+        ]
+      ],
+      "sha256": "590cf881056b6c8aba206a78e7365d0657e0aae5549fd27d8bef8c8e7239c33c"
+    },
+    "ua_menu_extra.py": {
+      "lines": [
+        [
+          9,
+          "RESTORED = ('cards_clients', 'staff_list')"
+        ],
+        [
+          11,
+          "AFTER = 'cards_clients'"
+        ]
+      ],
+      "sha256": "8207c9dee7db5f7063512865c352ad85c995e670abb1891fe6e164ccd5b95f26"
+    },
+    "ua_order/auction.py": {
+      "lines": [
+        [
+          67,
+          "return 'Аукционы онлайн: ' + {'korea': 'Корея'}.get(data.get('purchase_country_code'), '—')"
+        ]
+      ],
+      "sha256": "861ea733f64a25cc4ad1842fc152d8dd9f0a06faaee1cd351fe724da621cecc0"
+    },
+    "ua_pay_bot.py": {
+      "lines": [
+        [
+          190,
+          "screen = {'text': 'Заказ или платёж не найден', 'buttons': [[('К папкам', 'cards_clients')]]}"
+        ]
+      ],
+      "sha256": "519b887a52c37e559e0bea872a75b4583981552422aeb3a842e5dc42d7c1b7cd"
+    },
+    "ua_search_home.py": {
+      "lines": [
+        [
+          37,
+          "'ey': ('● Аукціони онлайн · Корея · Японія · Америка', '● Аукционы онлайн · Корея · Япония · Америка',"
+        ]
+      ],
+      "sha256": "e34214fc24d2a4c76aee08019888c6752d1bd6aaac62a67474c53106f0963e8f"
+    },
+    "ua_site_managers.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"Менеджеры сайта (AUTOSEARCH-003, владелец 17.11): отдельные логины, создаются в CRM-боте как клиенты аукционов."
+        ]
+      ],
+      "sha256": "bf4e7b675b82380bcc40c5265566ca69a4d47be2ad2689b71802c4a25ad5662f"
+    },
+    "ua_site_managers_bot.py": {
+      "lines": [
+        [
+          5,
+          "«🔨 Клиенты аукциона» (ua_crm_orders.allowed); показ экранов — как у клиентов аукциона (ua_auction_clients_bot._show)."
+        ],
+        [
+          7,
+          "раньше обработчиков клиентов аукциона и пропускает дальше всё, что не его."
+        ],
+        [
+          139,
+          "\"\"\"Обработчики в группе `group` (раньше обработчиков клиентов аукциона).\"\"\""
+        ]
+      ],
+      "sha256": "ea5ebdc3e304fc3b6dee43eb7492b053454e48f0d2f2e5a567ec2741f9e0a200"
+    }
+  },
+  "mode": "probe",
+  "remote_write_count": 0,
+  "run_id": "46292280134",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "WHOLESALE-PROBE-20261129-R3"
+}
