@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "820b974347b7e32c8c4b916fd3d25ccb1a166777b798382cbda8a9f62469613e",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-11-29T18:58:00Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 46297730527",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "4519aa22a91275dd"
+    }
+  ],
   "heartbeat_at": "2026-11-29T18:56:46Z",
   "heartbeat_sequence": 6,
   "identity": {
@@ -69,7 +80,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "6e3d7ac3899116b7f0849adbedc0f1d0e2d71d65da1156c62515b67b8164c6e6",
     "file_sha256": {
@@ -90,5 +101,5 @@
       "cloud/lotte_fix_001/test_lotte.py": "2d2099fdf347ca84b24a3ee61abe31b71b2f7947c3e2cd056c6403ff515b4e38"
     }
   },
-  "updated_at": "2026-11-29T18:56:46Z"
+  "updated_at": "2026-11-29T18:58:00Z"
 }
