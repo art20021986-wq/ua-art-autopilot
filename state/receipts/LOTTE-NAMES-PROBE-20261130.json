@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/lotte_names_probe_001/20261130.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46324960378",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LOTTE-NAMES-PROBE-20261130",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
