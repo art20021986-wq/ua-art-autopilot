@@ -1,0 +1,167 @@
+{
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 1330.143576,
+    "next_reset_time": "2026-11-30T10:35:19+00:00"
+  },
+  "files": {
+    "ua_auction_clients_bot.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"Auction clients in the CRM bot (JPAUTO-KOREA-001, owner [N]/11): «🔨 Клиенты аукциона» in the main menu"
+        ],
+        [
+          31,
+          "BACK = view.HOME[1]  # «Назад» from the client list: the «🔨 Клиенты аукциона» screen"
+        ],
+        [
+          36,
+          "клиента» and «👥 Клиенты с доступом» only in «🔨 Клиенты аукциона», no duplicates). ua_crm_orders still asks.\"\"\""
+        ],
+        [
+          85,
+          "\"\"\"«🔨 Клиенты аукциона» with «🔔 Автопоиск» and «🧑‍💼 Менеджеры сайта» (AUTOSEARCH-003).\"\"\""
+        ]
+      ],
+      "sha256": "a564a89956f3d54480b7c8c9e11ddec14617854f3cb74a1d01564caec4da55c0"
+    },
+    "ua_auction_clients_view.py": {
+      "lines": [
+        [
+          3,
+          "Buttons are (label, callback_data). Callback data: 'ac:home' («🔨 Клиенты аукциона», main menu), 'ac:new' (start),"
+        ],
+        [
+          16,
+          "HOME = ('🔨 Клиенты аукциона', 'ac:home')"
+        ],
+        [
+          45,
+          "return {'text': '<b>Новый клиент аукционов</b> · шаг %d из %d\\n%s%s' % (step + 1, len(STEPS), question, CANCEL_HINT),"
+        ],
+        [
+          130,
+          "\"\"\"«🔨 Клиенты аукциона»: the statistics and the buttons.\"\"\""
+        ],
+        [
+          132,
+          "text = ('<b>🔨 Клиенты аукциона</b>\\n'"
+        ],
+        [
+          149,
+          "return {'text': text, 'buttons': buttons + [[('← Клиенты аукциона', HOME[1])]]}"
+        ],
+        [
+          159,
+          "return {'text': _fit('\\n'.join(lines)), 'buttons': [[('← Ставки по датам', DAYS[1])], [('← Клиенты аукциона', HOME[1])]]}"
+        ],
+        [
+          177,
+          "buttons += [[('Назад', back)]]  # «➕ Создать клиента» is on «🔨 Клиенты аукциона» (no duplicates)"
+        ],
+        [
+          178,
+          "text = '<b>Клиенты аукционов онлайн</b>\\n%s' % ('Всего: %d' % len(clients) if clients else 'Пока нет клиентов')"
+        ]
+      ],
+      "sha256": "f3f1f04fc26d8bcdaba8e9e98a35d6572acb4bbfd2faaf76c57b577288cafb0c"
+    },
+    "ua_auction_stats.py": {
+      "lines": [
+        [
+          27,
+          "\"\"\"Numbers for the «🔨 Клиенты аукциона» screen.\"\"\""
+        ]
+      ],
+      "sha256": "8104933d12d4779a5674c8e12277564d2a03cd6b0779a34a839f1d5f2ebbb8b7"
+    },
+    "ua_lot_alerts_view.py": {
+      "lines": [
+        [
+          3,
+          "- with_home: блок «🔔 Автопоиск» в «🔨 Клиенты аукциона» и кнопка «🔔 Автопоиск · N» перед «← Меню»;"
+        ],
+        [
+          6,
+          "- with_card: в карточке клиента аукциона — лоты, которые он открывал на сайте (карточка — как до AUTOSEARCH-002)."
+        ],
+        [
+          14,
+          "BACK = ('← Клиенты аукциона', 'ac:home')"
+        ],
+        [
+          53,
+          "\"\"\"Карточка клиента аукциона с лотами, которые он открывал на сайте.\"\"\""
+        ]
+      ],
+      "sha256": "e7535e63d280efcb9cb0f9673389e86504a7a95f49ea02574319a10e06dbc10a"
+    },
+    "ua_menu_extra.py": {
+      "lines": [
+        [
+          2,
+          "[N]) and «🔨 Клиенты аукциона» right under «👤 Клиенты» (JPAUTO-KOREA-001, owner [N])."
+        ],
+        [
+          6,
+          "their own labels, so nobody gets a button their role does not have; «🔨 Клиенты аукциона» is shown to exactly those"
+        ],
+        [
+          10,
+          "AUCTION = ('🔨 Клиенты аукциона', 'ac:home')  # ua_auction_clients_view.HOME"
+        ]
+      ],
+      "sha256": "3672fef09b6e37aaf5b5e0005c6ccede0fd0a7191b936398dd3d09c36d6c9e41"
+    },
+    "ua_site_managers.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"Менеджеры сайта (AUTOSEARCH-003, владелец 17.11): отдельные логины, создаются в CRM-боте как клиенты аукционов."
+        ]
+      ],
+      "sha256": "bf4e7b675b82380bcc40c5265566ca69a4d47be2ad2689b71802c4a25ad5662f"
+    },
+    "ua_site_managers_bot.py": {
+      "lines": [
+        [
+          5,
+          "«🔨 Клиенты аукциона» (ua_crm_orders.allowed); показ экранов — как у клиентов аукциона (ua_auction_clients_bot._show)."
+        ],
+        [
+          7,
+          "раньше обработчиков клиентов аукциона и пропускает дальше всё, что не его."
+        ],
+        [
+          129,
+          "\"\"\"Обработчики в группе `group` (раньше обработчиков клиентов аукциона).\"\"\""
+        ]
+      ],
+      "sha256": "2d62808dc41306d88be29f058834096d00170a5510a4d8d378a682425ec939b6"
+    },
+    "ua_site_managers_view.py": {
+      "lines": [
+        [
+          4,
+          "«🧑‍💼 Менеджеры сайта · N» в «🔨 Клиенты аукциона» -> список с «➕ Создать менеджера» -> те же 5 шагов, что у клиента"
+        ],
+        [
+          12,
+          "HOME = ('← Клиенты аукциона', 'ac:home')"
+        ],
+        [
+          26,
+          "\"\"\"«🔨 Клиенты аукциона» с кнопкой «🧑‍💼 Менеджеры сайта · N» перед «← Меню».\"\"\""
+        ]
+      ],
+      "sha256": "0db7d76a82cfa5d41b89413f0d6650c21d2613ef2524ef8cb5463ffa31799b26"
+    }
+  },
+  "mode": "probe",
+  "remote_write_count": 0,
+  "run_id": "46283702052",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "WHOLESALE-PROBE-20261129"
+}
