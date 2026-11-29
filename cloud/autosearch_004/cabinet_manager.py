@@ -4,7 +4,9 @@
 cabinet(page): под «Мої ставки» — раздел, который видит только менеджер сайта (GET /api/auction/alerts отвечает 200):
 «➕ Новий клієнт і запит» — одна форма: клиент (новый: ім’я, телефон або @нік Telegram; или уже есть), «Аукціони:
 Корея · Японія · США», марка, модель, рік від/до, пробіг до, ціна до $, паливо, колір, «✅ Створити»; затем
-«📲 Підключити Telegram-групу» (ссылка t.me/<бот>?startgroup=…). «📊 Статистика» вверху (макет 51-AUTOSEARCH4-STATS.png,
+«📲 Підключити Telegram-групу» (ссылка t.me/<бот>?startgroup=…). У ника «🔎 Перевірити» (есть ли такой в Telegram;
+создать клиента с ником — только после «✅»). «🤖 ШІ-пошук» (владелец: «ИИ пошук»): пожелание словами и/или фото →
+«✨ Заповнити параметри» (Claude подбирает марку, модель, годы, цену…; менеджер проверяет и сохраняет). «📊 Статистика» вверху (макет 51-AUTOSEARCH4-STATS.png,
 «да»): клиенты и группы, запросы, авто отправлено (за 7 дней), 👍, вопросы без ответа, что ищут чаще, подсказки.
 «👥 Клієнти» — общая база с фильтрами (поиск, хто додав, група, аукціон, марка, стан): кто добавил, телефон и ник,
 цифры (отправлено, 👍, вопросы, последнее авто), группа Telegram и приглашение («📋 Копіювати») или кнопка подключения.
@@ -45,10 +47,19 @@ SECTION = (
              '<input id="mr-phone" type="tel" inputmode="tel" maxlength="20" placeholder="+380…" autocomplete="off">',
              'mr-new-only')
     + _field('Telegram @нік', 'Telegram @ник', 'Telegram @ნიკი',
-             '<input id="mr-nick" maxlength="33" placeholder="@nick" autocomplete="off">', 'mr-new-only')
+             '<span class="mr-nickrow"><input id="mr-nick" maxlength="33" placeholder="@nick" autocomplete="off">'
+             '<button type="button" id="mr-check">🔎 ' + _t('Перевірити', 'Проверить', 'შემოწმება') + '</button></span>'
+             '<span id="mr-nick-st" class="mr-st"></span>', 'mr-new-only')
     + '<p class="mr-hint mr-wide mr-new-only">' + _t('Достатньо одного з двох; можна обидва.',
                                                      'Достаточно одного из двух; можно оба.',
                                                      'საკმარისია ერთი; შეიძლება ორივე.') + '</p>'
+    + '<div class="mr-wide mr-ai"><b>🤖 ' + _t('ШІ-пошук', 'ИИ-поиск', 'AI-ძიება') + '</b>'
+    '<textarea id="mr-wish" maxlength="500" rows="3" placeholder="'
+    'Опишіть, що шукає клієнт: «сімейний кросовер до 15 000 $, світлий салон»…"></textarea>'
+    '<div class="mr-b"><label class="mr-photo">📷 ' + _t('Фото', 'Фото', 'ფოტო')
+    + '<input id="mr-ai-photo" type="file" accept="image/*" hidden></label>'
+    '<button type="button" id="mr-ai-go">✨ ' + _t('Заповнити параметри', 'Заполнить параметры', 'პარამეტრების შევსება')
+    + '</button></div><p id="mr-ai-st" class="mr-st"></p></div>'
     + '<fieldset class="mr-wide mr-auctions"><legend>' + _t('Аукціони', 'Аукционы', 'აუქციონები') + '</legend>'
     + CHECKS + '</fieldset>'
     + _field('Марка', 'Марка', 'მარკა', '<select id="mr-maker"></select>')
@@ -101,7 +112,14 @@ STYLE = ('<style id="ua-manager-v3">.mr-sub{margin:0 0 10px;opacity:.85}.mr-grid
          '.mr-tile small{opacity:.75;font-size:12.5px}.mr-warn{margin:10px 0 0;font-size:13.5px;color:#fcd34d}'
          '.mr-warn:empty{display:none}.mr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mr-chips span{'
          'background:#0B1524;border:1px solid #2a3b55;border-radius:99px;padding:3px 9px;font-size:12.5px}'
-         '.mr-filter{margin:10px 0 4px}.mr-grid [hidden]{display:none!important}@media(max-width:520px){.mr-grid{grid-template-columns:1fr}.mr-grid.mr-filter{grid-template-columns:1fr 1fr}}</style>')
+         '.mr-filter{margin:10px 0 4px}.mr-nickrow{display:flex;gap:6px;min-width:0}.mr-nickrow input{flex:1 1 0;width:0;min-width:0}'
+         '#mr-check,#mr-ai-go,.mr-photo{padding:9px 12px;border-radius:10px;border:1px solid #2a3b55;background:#1c2f4a;'
+         'color:#fff;font:inherit;cursor:pointer;white-space:nowrap}.mr-st{display:block;font-size:13px;min-height:1em;margin:0;overflow-wrap:anywhere}'
+         '.mr-st.mr-st-ok{color:#86efac;background:none}.mr-st.mr-st-bad{color:#fca5a5;background:none}.mr-ai{background:#0B1524;border:1px solid #c9a24a;'
+         'border-radius:12px;padding:10px;display:grid;gap:8px}.mr-ai textarea{padding:9px 10px;border-radius:10px;'
+         'border:1px solid #2a3b55;background:#101c2e;color:#fff;font:inherit;resize:vertical}'
+         '.mr-b{display:flex;flex-wrap:wrap;gap:8px}#mr-save:disabled{opacity:.45;cursor:default}'
+         '.mr-grid>*{min-width:0}.mr-ai textarea{width:100%;box-sizing:border-box}.mr-grid [hidden]{display:none!important}@media(max-width:520px){.mr-grid{grid-template-columns:1fr}.mr-grid.mr-filter{grid-template-columns:1fr 1fr}}</style>')
 
 # [uk, ru, ka] for the texts the script writes
 TEXT = {
@@ -160,6 +178,26 @@ TEXT = {
     'st_idle': ['⏳ без авто 14 днів', '⏳ без авто 14 дней', '⏳ 14 დღე ავტოს გარეშე'],
     'st_new': ['🆕 нові за 7 днів', '🆕 новые за 7 дней', '🆕 ახალი 7 დღეში'],
     'nothing': ['Нічого не знайдено.', 'Ничего не найдено.', 'ვერაფერი მოიძებნა.'],
+    'checking': ['Перевіряю…', 'Проверяю…', 'მოწმდება…'],
+    'nick_ok': ['✅ Є в Telegram: {n}', '✅ Есть в Telegram: {n}', '✅ არის Telegram-ში: {n}'],
+    'nick_no': ['❌ Такого ніка в Telegram немає', '❌ Такого ника в Telegram нет', '❌ ასეთი ნიკი Telegram-ში არ არის'],
+    'nick_first': ['Спочатку натисніть «🔎 Перевірити» біля ніка.', 'Сначала нажмите «🔎 Проверить» у ника.',
+                   'ჯერ დააჭირეთ «🔎 შემოწმება» ნიკთან.'],
+    'nick_missing': ['❌ Такого ніка в Telegram немає — перевірте нік.', '❌ Такого ника в Telegram нет — проверьте ник.',
+                     '❌ ასეთი ნიკი Telegram-ში არ არის.'],
+    'check_failed': ['Перевірка не вдалася. Спробуйте ще раз.', 'Проверка не удалась. Попробуйте ещё раз.',
+                     'შემოწმება ვერ მოხერხდა.'],
+    'ai_wait': ['ШІ підбирає параметри… (до хвилини)', 'ИИ подбирает параметры… (до минуты)', 'AI არჩევს… (წუთამდე)'],
+    'ai_done': ['✅ Параметри заповнено — перевірте і збережіть.', '✅ Параметры заполнены — проверьте и сохраните.',
+                '✅ შევსებულია — შეამოწმეთ და შეინახეთ.'],
+    'ai_key': ['ШІ-пошук запрацює, щойно власник надішле ключ у CRM-бот.',
+               'ИИ-поиск заработает, как только владелец пришлёт ключ в CRM-бот.',
+               'AI-ძიება ჩაირთვება, როცა მფლობელი გაგზავნის გასაღებს.'],
+    'ai_limit': ['Ліміт ШІ-пошуку на сьогодні вичерпано.', 'Лимит ИИ-поиска на сегодня исчерпан.', 'დღევანდელი ლიმიტი ამოიწურა.'],
+    'ai_photo': ['Фото не підходить: JPG, PNG або WEBP.', 'Фото не подходит: JPG, PNG или WEBP.', 'ფოტო: JPG, PNG ან WEBP.'],
+    'ai_empty': ['Напишіть побажання або додайте фото.', 'Напишите пожелание или добавьте фото.', 'დაწერეთ ან დაამატეთ ფოტო.'],
+    'ai_failed': ['ШІ не відповів. Спробуйте ще раз.', 'ИИ не ответил. Попробуйте ещё раз.', 'AI-მ არ უპასუხა.'],
+    'photo_on': ['📷 фото додано', '📷 фото добавлено', '📷 ფოტო დამატებულია'],
     'auction_korea': ['Корея', 'Корея', 'კორეა'], 'auction_japan': ['Японія', 'Япония', 'იაპონია'],
     'auction_usa': ['США', 'США', 'აშშ'],
     'fuel_gasoline': ['бензин', 'бензин', 'ბენზინი'], 'fuel_diesel': ['дизель', 'дизель', 'დიზელი'],
@@ -175,7 +213,8 @@ TEXT = {
 
 SCRIPT = (
     '<script id="ua-manager-v3-js">(function(){"use strict";var T=' + json.dumps(TEXT, ensure_ascii=False)
-    + ',KMS=[' + ','.join(str(k) for k in KM_STEPS) + '],AUCS=["korea","japan","usa"],st=null,API="/api/auction/alerts";'
+    + ',KMS=[' + ','.join(str(k) for k in KM_STEPS) + '],AUCS=["korea","japan","usa"],st=null,checked={nick:"",ok:false},photo=null,'
+    'API="/api/auction/alerts";'
     'function $(i){return document.getElementById(i);}'
     'function L(){var l=document.documentElement.lang||"uk";return l==="ru"?1:l==="ka"?2:0;}'
     'function t(k,v){var s=T[k][L()];for(var x in v||{})s=s.replace("{"+x+"}",v[x]);return s;}'
@@ -191,7 +230,36 @@ SCRIPT = (
     'Object.keys(all).forEach(function(k){if(!m||k===m)all[k].forEach(function(x){'
     'list.push([x,m&&x.indexOf(m+" ")===0?x.slice(m.length+1):x]);});});opt($("mr-title"),list);}'
     'function who(){var isNew=!$("mr-client").value;Array.prototype.forEach.call(document.querySelectorAll('
-    '"#mr .mr-new-only"),function(x){x.hidden=!isNew;});$("mr-save-t").textContent=t(isNew?"create":"add");}'
+    '"#mr .mr-new-only"),function(x){x.hidden=!isNew;});$("mr-save-t").textContent=t(isNew?"create":"add");nickGate();}'
+    # «🔎 Перевірити»: a new client with a nick is created only after the nick was found in Telegram
+    'function norm(x){return String(x||"").trim().replace(/^@/,"").toLowerCase();}'
+    'function nickGate(){var v=$("mr-nick").value.trim();$("mr-save").disabled=!$("mr-client").value&&!!v'
+    '&&!(checked.ok&&norm(checked.nick)===norm(v));}'
+    'function status(id,text,cls){var e=$(id);e.textContent=text;e.className="mr-st"+(cls?" mr-st-"+cls:"");}'
+    # post(): an API call that does not replace the cabinet state (check, AI)
+    'function post(a,b){return fetch(API+"/"+a,{method:"POST",credentials:"same-origin",headers:{"Content-Type":'
+    '"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){if(!r.ok)throw d;'
+    'return d;});});}'
+    'function err(e){var k=e&&e.error;return t(T[k]?k:"error");}'
+    'function checkNick(){var v=$("mr-nick").value.trim();if(!v)return;status("mr-nick-st",t("checking"));'
+    'post("check",{nick:v}).then(function(d){checked={nick:v,ok:d.exists};'
+    'status("mr-nick-st",d.exists?t("nick_ok",{n:d.name}):t("nick_no"),d.exists?"ok":"bad");nickGate();})'
+    '.catch(function(e){checked={nick:"",ok:false};status("mr-nick-st",err(e),"bad");nickGate();});}'
+    # «🤖 ШІ-пошук»: the photo is reduced in the browser (longest side 1024 px, JPEG), then Claude fills the form
+    'function readPhoto(file){if(!file)return;var img=new Image(),url=URL.createObjectURL(file);img.onload=function(){'
+    'var k=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement("canvas");'
+    'c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);'
+    'photo=c.toDataURL("image/jpeg",0.8);URL.revokeObjectURL(url);status("mr-ai-st",t("photo_on"),"ok");};'
+    'img.onerror=function(){photo=null;status("mr-ai-st",t("ai_photo"),"bad");};img.src=url;}'
+    'function pick(sel,value){var v=String(value||"");if(!v||v==="0"){sel.value="";return;}sel.value=v;'
+    'if(sel.value!==v)sel.value="";}'
+    'function fill(g){pick($("mr-maker"),g.maker);models();pick($("mr-title"),g.title);pick($("mr-year-from"),g.year_from);'
+    'pick($("mr-year-to"),g.year_to);var km=g.km_max?KMS.filter(function(k){return k>=g.km_max;})[0]||KMS[KMS.length-1]:"";'
+    'pick($("mr-km"),km);$("mr-usd").value=g.usd_max||"";pick($("mr-fuel"),g.fuel);pick($("mr-color"),g.color);}'
+    'function askAI(){var text=$("mr-wish").value.trim();if(!text&&!photo){status("mr-ai-st",t("ai_empty"),"bad");return;}'
+    '$("mr-ai-go").disabled=true;status("mr-ai-st",t("ai_wait"));post("ai",{text:text,photo:photo}).then(function(d){'
+    'fill(d.suggest);status("mr-ai-st",t("ai_done")+(d.suggest.note?" "+d.suggest.note:""),"ok");})'
+    '.catch(function(e){status("mr-ai-st",err(e),"bad");}).then(function(){$("mr-ai-go").disabled=!st.ai;});}'
     'function contact(c){return [c.phone,c.nick].filter(Boolean).join(" · ");}'
     'function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i;}).sort();}'
     'function lists(){var o=st.options,ys=o.years.map(function(y){return [String(y),String(y)];});'
@@ -253,7 +321,8 @@ SCRIPT = (
     'if(c.invite)box.appendChild(invite(c.invite));}else box.appendChild(connectBtn(c.id));'
     'pb.appendChild(el("div","mr-row",null,[box]));});'
     'if(!shown)pb.appendChild(el("div","mr-row",t(st.clients.length?"nothing":"none")));}'
-    'function render(){if(!st)return;$("mr").hidden=false;$("mr-me").textContent=st.manager;'
+    'function render(){if(!st)return;$("mr").hidden=false;$("mr-me").textContent=st.manager;$("mr-ai-go").disabled=!st.ai;'
+    'if(!st.ai&&!$("mr-ai-st").textContent)status("mr-ai-st",t("ai_key"));'
     '$("mr-count").textContent=st.clients.length;stats();people();'
     'var box=$("mr-list");box.textContent="";if(!st.requests.length)box.appendChild(el("div","mr-row",t("none")));'
     'st.requests.forEach(function(r){var del=el("button","mr-del","🗑");del.type="button";'
@@ -272,17 +341,23 @@ SCRIPT = (
     '["mr-f-who","mr-f-group","mr-f-auction","mr-f-maker","mr-f-state"].forEach(function(i){'
     '$(i).addEventListener("change",function(){if(st)people();});});'
     '$("mr-q").addEventListener("input",function(){if(st)people();});'
+    '$("mr-check").addEventListener("click",checkNick);$("mr-nick").addEventListener("input",function(){'
+    'status("mr-nick-st","");nickGate();});$("mr-ai-go").addEventListener("click",askAI);'
+    '$("mr-ai-photo").addEventListener("change",function(e){readPhoto(e.target.files[0]);});'
     '$("mr-form").addEventListener("submit",function(e){e.preventDefault();msg("");$("mr-link").textContent="";'
     'var client=$("mr-client").value,auctions=Array.prototype.filter.call(document.querySelectorAll('
     '"#mr input[name=mr-auction]"),function(x){return x.checked;}).map(function(x){return x.value;}),'
     'v={auctions:auctions,maker:$("mr-maker").value,title:$("mr-title").value,year_from:$("mr-year-from").value,'
     'year_to:$("mr-year-to").value,km_max:$("mr-km").value,usd_max:$("mr-usd").value,fuel:$("mr-fuel").value,'
-    'color:$("mr-color").value};if(!client){if(!$("mr-name").value.trim()){msg("name");return;}'
+    'color:$("mr-color").value,wish:$("mr-wish").value.trim()};if(!client){if(!$("mr-name").value.trim()){msg("name");return;}'
     'if(!$("mr-phone").value.trim()&&!$("mr-nick").value.trim()){msg("contact");return;}'
+    'if($("mr-save").disabled){msg("nick_first");return;}'
     'v.name=$("mr-name").value;v.phone=$("mr-phone").value;v.nick=$("mr-nick").value;}'
     'else v.contact_id=client;if(!auctions.length){msg("auctions");return;}if(!v.maker&&!v.title){msg("maker");return;}'
     'call(client?"add":"client",v).then(function(d){if(d.link){msg("created");var b=el("a","mr-tg",t("connect"));'
-    'b.href=d.link.url;$("mr-link").appendChild(b);$("mr-name").value="";$("mr-phone").value="";$("mr-nick").value="";}'
+    'b.href=d.link.url;$("mr-link").appendChild(b);$("mr-name").value="";$("mr-phone").value="";$("mr-nick").value="";'
+    'status("mr-nick-st","");checked={nick:"",ok:false};}$("mr-wish").value="";photo=null;status("mr-ai-st","");if(d.link)'
+    'return;'
     'else msg("saved");}).catch(function(){});});'
     'if(window.MutationObserver)new MutationObserver(function(){if(st){lists();render();}})'
     '.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}'

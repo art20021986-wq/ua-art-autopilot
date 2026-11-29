@@ -107,6 +107,7 @@ def criteria(data):
     if not isinstance(auctions, list) or not auctions or any(a not in AUCTIONS for a in auctions):
         raise AlertError('auctions')
     value['auctions'] = [a for a in AUCTIONS if a in auctions]
+    value['wish'] = _text(data.get('wish'), 500)  # «🤖 ИИ-пошук»: пожелание клиента своими словами (может быть пустым)
     if not (value['maker'] or value['title']):
         raise AlertError('maker')
     if value['year_from'] and value['year_to'] and value['year_from'] > value['year_to']:

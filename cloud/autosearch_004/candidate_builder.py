@@ -4,7 +4,9 @@ Owner 29.11 (tasks/AUTOSEARCH-004.md, mockups 51-AUTOSEARCH4-*.png, «да»): o
 from a clean slate, a client and the first request in one form with auctions Korea/Japan/USA, the client's Telegram group
 filled by the client bot @UA_artcompany_LLC_bot; owner and managing admin log in by «📱 Отправить мой номер».
 - new: ua_lot_sources.py, ua_lot_alerts_telegram.py, ua_lot_alerts_bot.py, ua_site_managers_join.py,
+  ua_lot_ai.py («🤖 ШІ-пошук»), ua_ai_key.py (Claude key by message), ua_tg_nick.py («🔎 Перевірити» nick),
   ua_lot_alerts_photo.jpg (from group_photo.py);
+- ua_auction_web.py: a larger body (600 KB) only for «alerts/ai» (a photo reduced in the browser);
 - replaced: ua_lot_alerts.py (schema 4), ua_lot_alerts_web.py, ua_site_managers.py, ua_site_managers_bot.py,
   ua_site_managers_view.py;
 - lead_bot.py: one guarded register call of ua_lot_alerts_bot before the lead desk;
@@ -22,8 +24,9 @@ import group_photo
 HERE = Path(__file__).resolve().parent
 CABINET, LEAD, PHOTO = 'video/kabinet.html', 'lead_bot.py', 'ua_lot_alerts_photo.jpg'
 REPLACED = ('ua_lot_alerts.py', 'ua_lot_alerts_web.py', 'ua_site_managers.py', 'ua_site_managers_bot.py',
-            'ua_site_managers_view.py')
-NEW = ('ua_lot_sources.py', 'ua_lot_alerts_telegram.py', 'ua_lot_alerts_bot.py', 'ua_site_managers_join.py')
+            'ua_site_managers_view.py', 'ua_auction_web.py')
+NEW = ('ua_lot_sources.py', 'ua_lot_alerts_telegram.py', 'ua_lot_alerts_bot.py', 'ua_site_managers_join.py',
+       'ua_lot_ai.py', 'ua_ai_key.py', 'ua_tg_nick.py')
 REMOVED = ('ua_lot_alerts_whatsapp.py',)
 # Installed versions read by AUTOSEARCH4-PROBE-20261129 (run 46231995111); any other version stops the build.
 SOURCE_SHA256 = {
@@ -34,11 +37,11 @@ SOURCE_SHA256 = {
     'ua_site_managers_bot.py': '009c8584346c723ec7bf3636f9dcea8eb1b15855c6e3e200d54a613c041c7b03',
     'ua_site_managers_view.py': '43a66bed3bdb78b6000c6d9987e04a42f7aca34771d203e5325722bb1842f759',
     LEAD: 'ead9a9a405c4ea32aa921e247f7f1f05f76846d1ca1560af7184e88e3f409240',
+    'ua_auction_web.py': '2514859f932a342ffe1d3d4ba256db80a76ad755971f406a7fa506caa48e3df3',
     CABINET: 'c4971837cd70cd913dee0ac84561f6f47ae4d89a37e08510c182260b65745a2e',
 }
 # Unchanged modules the new code relies on (same probe): pinned, a different version stops the build.
 DEPENDENCY_SHA256 = {
-    'ua_auction_web.py': '2514859f932a342ffe1d3d4ba256db80a76ad755971f406a7fa506caa48e3df3',
     'ua_auction_clients.py': 'b11af703b02c2b078db7e4bea55e95643f0c0d5a8232e259582664dbf312a797',
     'ua_auction_clients_bot.py': 'a564a89956f3d54480b7c8c9e11ddec14617854f3cb74a1d01564caec4da55c0',
     'ua_lot_alerts_view.py': 'e7535e63d280efcb9cb0f9673389e86504a7a95f49ea02574319a10e06dbc10a',

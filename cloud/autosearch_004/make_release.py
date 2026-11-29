@@ -24,6 +24,7 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 DEPENDENCIES = [P + n for n in ('cabinet_manager.py', 'cabinet_old.py', 'candidate_builder.py', 'deployment_backup.py',
                                 'deployment_bootstrap.py', 'deployment_remote.py', 'deployment_rollback.py',
                                 'deployment_transport.py', 'group_photo.py', 'make_release.py', 'release_constants.py',
+                                'ua_ai_key.py', 'ua_auction_web.py', 'ua_lot_ai.py', 'ua_tg_nick.py',
                                 'ua_lot_alerts.py', 'ua_lot_alerts_bot.py', 'ua_lot_alerts_telegram.py',
                                 'ua_lot_alerts_web.py', 'ua_lot_sources.py', 'ua_site_managers.py', 'ua_site_managers_bot.py',
                                 'ua_site_managers_join.py', 'ua_site_managers_view.py')]
@@ -146,7 +147,10 @@ def install():
                               'auctions Korea/Japan/USA; «📲 Підключити Telegram-групу» adds the client bot as group admin, '
                               'which sets the title, logo, description and invite link, pins the greeting and sends each '
                               'matching car once (22:00-08:00 Kyiv quiet), «👍 Интересно» and «💬 Спросить менеджера»; '
-                              'WhatsApp removed from the cabinet. The bot is paused for the file change and resumed; the web '
+                              '«📊 Статистика», client filters, questions and answers counted, phone and @nick fields, «🔎 Перевірити» (a nick is '
+                              'checked on t.me before the client is created), «🤖 ШІ-пошук» (Claude fills the request from a '
+                              'wish or a photo once the owner sends the key to the CRM bot; ua_auction_web takes 600 KB only '
+                              'for that call); WhatsApp removed from the cabinet. The bot is paused for the file change and resumed; the web '
                               'app is reloaded. No CRM or client record change. Existing backup, bot pause (480 s both ways), '
                               'writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
