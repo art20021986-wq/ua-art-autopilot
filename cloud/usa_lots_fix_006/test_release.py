@@ -64,10 +64,12 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse(any(candidate_builder.is_page(name) for name in files))
 
     def test_installed_hashes_are_the_usa_fix_install(self):
-        """The USA fix install's receipt code_sha256 (state/receipts/USA-LOTS-FIX-INSTALL-20261127.json)."""
+        """USA-PAGE-INSTALL-20261128-R2's receipt code_sha256 (state/receipts): its collector files as installed (its
+        video/usa.html is a page, not a collector file this build checks)."""
         receipt = HERE.parents[1] / 'state' / 'receipts' / 'USA-PAGE-INSTALL-20261128-R2.json'
         if receipt.exists():
-            fixed = json.loads(receipt.read_bytes())['code_sha256']
+            fixed = {n: v for n, v in json.loads(receipt.read_bytes())['code_sha256'].items() if n.endswith('.py')}
+            self.assertEqual(set(fixed), {'usa_auction/pages.py', 'usa_auction/views.py', 'korea_auction/ticker.py'})
             self.assertEqual({n: candidate_builder.INSTALLED_SHA256[n] for n in fixed}, fixed)
         self.assertEqual({name: deployment_transport.sha(value) for name, value in installed().items()},
                          candidate_builder.INSTALLED_SHA256)
@@ -119,7 +121,7 @@ class CandidateTests(unittest.TestCase):
     def test_release_constants(self):
         import release_constants
         self.assertEqual((release_constants.PREVIEW_TASK, release_constants.INSTALL_TASK, release_constants.PACKAGE),
-                         ('USA-LOTS-FIX6-PREVIEW-20261128-R2', 'USA-LOTS-FIX6-INSTALL-20261128', 'cloud/usa_lots_fix_006'))
+                         ('USA-LOTS-FIX6-PREVIEW-20261128-R3', 'USA-LOTS-FIX6-INSTALL-20261128', 'cloud/usa_lots_fix_006'))
 
     def _tmp(self):
         import tempfile
