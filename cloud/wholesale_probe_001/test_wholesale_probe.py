@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""WHOLESALE-PROBE: finds the «Клиенты аукциона» lines in installed code, writes only its receipt."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import controller as c  # noqa: E402
+import source_remote as remote  # noqa: E402
+
+
+class RemoteTests(unittest.TestCase):
+    def test_lines_and_nothing_written(self):
+        with tempfile.TemporaryDirectory() as folder:
+            home = Path(folder)
+            (home / 'ua_auction_clients_view.py').write_text("TITLE = '🔨 Клиенты аукциона'\nx = 1\n", encoding='utf-8')
+            (home / 'ua_order').mkdir()
+            (home / 'ua_order/a.py').write_text("# список клиентов аукциона +380991112233\n", encoding='utf-8')
+            (home / 'other.py').write_text('y = 2\n')
+            before = {p: p.read_bytes() for p in home.rglob('*') if p.is_file()}
+            with patch.object(remote, 'HOME', home):
+                value = remote.report()
+            self.assertEqual(value['files']['ua_auction_clients_view.py']['lines'], [[1, "TITLE = '🔨 Клиенты аукциона'"]])
+            self.assertEqual(value['files']['ua_order/a.py']['lines'], [[1, '# список клиентов аукциона [N]']])
+            self.assertNotIn('other.py', value['files'])
+            self.assertEqual(before, {p: p.read_bytes() for p in home.rglob('*') if p.is_file()})
+
+
+class ControllerTests(unittest.TestCase):
+    TASK = 'WHOLESALE-PROBE-20261129'
+
+    def test_execute_writes_evidence_and_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            request = root / ('tasks/requests/%s.json' % self.TASK)
+            request.parent.mkdir(parents=True)
+            request.write_text(json.dumps({'production_required': False}))
+            env = {'UAART_TASK_ID': self.TASK, 'UAART_RECEIPT_PATH': 'state/receipts/%s.json' % self.TASK,
+                   'UAART_REQUEST_PATH': 'tasks/requests/%s.json' % self.TASK, 'UAART_RUN_ID': '42',
+                   'UAART_REQUEST_SHA256': c.sha(request.read_bytes())}
+
+            class FakeAPI:
+                def run(self, mode, run_id, bundle):
+                    return {'status': 'PASS', 'mode': mode}
+
+                def json(self, method, path):
+                    return {}
+
+            receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'b' * 64)
+            self.assertEqual(receipt['evidence_path'], 'cloud/wholesale_probe_001/20261129.json')
+
+
+if __name__ == '__main__':
+    unittest.main()
