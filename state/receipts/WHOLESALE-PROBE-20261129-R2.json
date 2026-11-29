@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/wholesale_probe_001/20261129-R2.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "e0e21a6e0da386668cddfd2824f1c0d6f3a8bd3b4ea70549e88b34591014e96a",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46284418046",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "WHOLESALE-PROBE-20261129-R2",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
