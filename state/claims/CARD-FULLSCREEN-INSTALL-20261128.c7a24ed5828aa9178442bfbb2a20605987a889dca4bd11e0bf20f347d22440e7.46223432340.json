@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "3aa798b70c9406e2bdb4b6b1bf89c0d04134f8dcc8fc86ce5b231599f5af2ee1",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T04:11:09Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T04:15:16Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46223432340",
     "task_id": "CARD-FULLSCREEN-INSTALL-20261128",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46223432340-c7a24ed5828aa917",
   "production_transaction_path": "state/transactions/CARD-FULLSCREEN-INSTALL-20261128.c7a24ed5828aa9178442bfbb2a20605987a889dca4bd11e0bf20f347d22440e7.46223432340.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-b3db3ff13008f59a-169bb37426203bf4",
   "receipt_path": "state/receipts/CARD-FULLSCREEN-INSTALL-20261128.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/card_fullscreen_001/test_release.py": "788c0bf3a8a658c83132c664132bc046bd9843ddbcc2b769886c91a9e83cd0c1"
     }
   },
-  "updated_at": "2026-11-29T04:11:09Z"
+  "updated_at": "2026-11-29T04:15:16Z"
 }
