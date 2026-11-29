@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "aedd700718c97c5a32ee68dfbe3428c9a342500507f4077372f3bbce572705b4",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T22:51:59Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T22:56:00Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46319809408",
     "task_id": "CRM3BTN-INSTALL-20261129",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46319809408-9aff788b88aec1a1",
   "production_transaction_path": "state/transactions/CRM3BTN-INSTALL-20261129.9aff788b88aec1a1924b3f9fab1168576ac2292c9330a501074da86bbcff19ea.46319809408.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM3BTN-INSTALL-20261129.json",
   "receipt_validation_status": "PENDING",
@@ -87,5 +87,5 @@
       "cloud/crm_three_buttons_001/test_release.py": "1eee695dc6d112b22f8822c56cc962bfa182d78372c542b107263bfe19ea4251"
     }
   },
-  "updated_at": "2026-11-29T22:51:59Z"
+  "updated_at": "2026-11-29T22:56:00Z"
 }
