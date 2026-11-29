@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T19:11:01Z",
+  "created_at": "2026-11-29T19:09:55Z",
+  "expires_at": "2026-11-29T21:04:55Z",
+  "launch_path": "tasks/launch/AUTO-WHOLESALE-PROBE-20261129-R5-20261129T190955Z.json",
+  "launch_sha256": "b3d4429a1e39b1ae5dd4e5b8f7edad4a87a03311012f875cdbb54e398a6962ba",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "wholesale-probe-20261129-r5-20261129t190955z",
+  "nonce_reservation_path": "state/autostart_nonces/wholesale-probe-20261129-r5-20261129t190955z.json",
+  "nonce_reservation_sha256": "8dc55c77316a993eb1e8c0d80397276367e3aac04ffc89072a118b461e443eec",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/WHOLESALE-PROBE-20261129-R5.json",
+  "request_sha256": "de0f16ebffa6baf9a522cc6ebef772847194103ec08c4ae183db11de27bc39b2",
+  "request_subject_sha256": "",
+  "run_id": "46299351340",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "c107d04b5fd615940e13ca877dfba649d8fb684d",
+  "status": "CONSUMED",
+  "task_id": "WHOLESALE-PROBE-20261129-R5"
+}
