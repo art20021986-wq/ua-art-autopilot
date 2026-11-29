@@ -348,6 +348,11 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(candidate['ua_lot_alerts_photo.jpg'][:3], b'\xff\xd8\xff')
         page = candidate['video/kabinet.html'].decode()
         self.assertEqual((page.count('ua-manager-v3-js'), page.count('ua-manager-v2')), (1, 0))
+        # the same check as the server smoke: the WhatsApp parts of the old cabinet are gone (the site header keeps its
+        # own WhatsApp contact link — R2 preview 29.11 stopped on a check for any «WhatsApp»)
+        self.assertNotIn('Посилання на групу WhatsApp', page)
+        self.assertNotIn('"mr-wa"', page)
+        self.assertIn('class="header-whatsapp"', page)
         lead = candidate['lead_bot.py'].decode()
         self.assertLess(lead.index('ua_lot_alerts_bot.register(app)'), lead.index('# LEAD-FOLDERS-001'))
         compile(lead, 'lead_bot.py', 'exec')
@@ -357,6 +362,28 @@ class CandidateTests(unittest.TestCase):
         source['video/kabinet.html'] += b' '
         with self.assertRaisesRegex(ValueError, 'INPUT_HASH'):
             builder.build(source, dependencies)
+
+
+class SmokeVerdictTests(unittest.TestCase):
+    GOOD = {'lots': {'korea': 2839, 'japan': 12, 'usa': 30}, 'state_auctions': ['korea', 'japan', 'usa'], 'captions': 3,
+            'manager_login': True, 'client_created': True, 'client_refused': '403 Forbidden', 'group_linked': True,
+            'stats': True, 'answer_handlers': 1, 'first_delivery': ['send_message', 'pin_chat_message'],
+            'second_delivery_no_greeting': True,
+            'home_buttons': ['ac:new', 'ac:list', 'ac:days', 'ac:mgrs', 'ac:alerts', 'sm:list', 'menu'],
+            'screen_ok': True, 'managers_listed': 1, 'manager_card': True, 'handlers': ['^ac:', '^sm:'],
+            'join_handlers': 3, 'join_hash': [16, 32], 'ai_key_handlers': 1, 'ai_flag': True,
+            'ai_request': 'claude-opus-5-5', 'nick_parse': 'X', 'lot_jobs': ['ua-lot-alerts-004'], 'lot_handlers': 4,
+            'cabinet_page': True, 'lead_hook': True, 'photo_jpeg': True}
+
+    def run_smoke(self, value):
+        result = SimpleNamespace(returncode=0, stdout=json.dumps(value) + '\n', stderr='STAGE start 0.1s\n')
+        with patch.object(remote.subprocess, 'run', return_value=result):
+            return remote.smoke(Path('/nonexistent'))
+
+    def test_good_result_passes_and_a_failure_is_named_first(self):
+        self.assertEqual(self.run_smoke(dict(self.GOOD))['stages'], ['STAGE start 0.1s'])
+        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:cabinet_page,lot_handlers:'):
+            self.run_smoke(dict(self.GOOD, cabinet_page=False, lot_handlers=3))
 
 
 class AccountUsageTests(unittest.TestCase):
