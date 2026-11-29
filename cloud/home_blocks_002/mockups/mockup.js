@@ -52,6 +52,36 @@ const VAR = {
 .hb-head{border-left:4px solid;padding-left:14px}
 .hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
 `,
+ P1: BASE+`
+@media(min-width:900px){#ua-korea-ticker .korea-ticker{display:grid;grid-template-columns:400px minmax(0,1fr);align-items:center;column-gap:8px;padding:18px 0 18px 24px}#ua-korea-ticker .korea-ticker>style{display:none}#ua-korea-ticker .kt-week{margin:0!important;width:auto;max-width:none;padding:12px 16px}#ua-korea-ticker .kt-week .kt-wd{padding:3px 0;font-size:14px}#ua-korea-ticker .kt-slide{min-width:0}}
+
+.ua-own-strip{margin:0 12px;padding:14px 0 16px!important;border:1px solid rgba(143,179,255,.55);border-bottom:0;border-radius:22px 22px 0 0;background:#0e1f45!important;overflow:hidden}
+.ua-own-strip .kt-own{background:#13233a}
+@media(min-width:900px){.hero.ua-order-first{display:block!important}.hero.ua-order-first .ua-order-copy{max-width:none!important;width:auto!important}}
+@media(min-width:900px){.ua-own-strip{margin:0 40px}}
+.ua-kr-auc{border-color:rgba(61,220,132,.55)!important;background:linear-gradient(160deg,#06281a,#081a24 55%)!important}
+#ua-korea-ticker{border-color:rgba(61,220,132,.55)!important}
+.hero.ua-order-first{border-color:rgba(232,200,125,.7)!important;border-bottom:1px solid rgba(232,200,125,.7)!important;border-radius:22px!important;box-shadow:0 18px 44px rgba(0,0,0,.34)!important;background:linear-gradient(160deg,#2a1c05,#0f1828 60%)!important}
+.ua-home-photo{border:1px solid rgba(143,179,255,.55)!important;border-bottom:0!important;border-radius:22px 22px 0 0!important}
+#stages{border-color:rgba(143,179,255,.55)!important;border-top:0!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,#0e1f45,#0a1626 60%)!important}
+.hb-head{border-left:4px solid;padding-left:14px}
+.hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
+`,
+ P2: BASE+`
+@media(min-width:900px){#ua-korea-ticker .kt-week{max-width:none!important;margin:0 56px 14px!important;padding:12px 16px}#ua-korea-ticker .kt-week>[role=tabpanel]:not([hidden]){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:10px}#ua-korea-ticker .kt-week .kt-time,#ua-korea-ticker .kt-week .kt-jp-only{grid-column:1/-1}#ua-korea-ticker .kt-week .kt-wd{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-top:0;border-left:1px solid rgba(11,21,36,.18);padding:2px 0 2px 10px}#ua-korea-ticker .kt-week .kt-wd .kt-num{justify-self:auto;text-align:left}#ua-korea-ticker .kt-week .kt-houses{flex-direction:column;align-items:flex-start;gap:3px;margin-top:4px}#ua-korea-ticker .kt-week .kt-houses>span{font-size:10.5px;padding:1px 6px;white-space:normal}#ua-korea-ticker .kt-cty{max-width:600px}}
+
+.ua-own-strip{margin:0 12px;padding:14px 0 16px!important;border:1px solid rgba(143,179,255,.55);border-bottom:0;border-radius:22px 22px 0 0;background:#0e1f45!important;overflow:hidden}
+.ua-own-strip .kt-own{background:#13233a}
+@media(min-width:900px){.hero.ua-order-first{display:block!important}.hero.ua-order-first .ua-order-copy{max-width:none!important;width:auto!important}}
+@media(min-width:900px){.ua-own-strip{margin:0 40px}}
+.ua-kr-auc{border-color:rgba(61,220,132,.55)!important;background:linear-gradient(160deg,#06281a,#081a24 55%)!important}
+#ua-korea-ticker{border-color:rgba(61,220,132,.55)!important}
+.hero.ua-order-first{border-color:rgba(232,200,125,.7)!important;border-bottom:1px solid rgba(232,200,125,.7)!important;border-radius:22px!important;box-shadow:0 18px 44px rgba(0,0,0,.34)!important;background:linear-gradient(160deg,#2a1c05,#0f1828 60%)!important}
+.ua-home-photo{border:1px solid rgba(143,179,255,.55)!important;border-bottom:0!important;border-radius:22px 22px 0 0!important}
+#stages{border-color:rgba(143,179,255,.55)!important;border-top:0!important;border-radius:0 0 22px 22px!important;background:linear-gradient(180deg,#0e1f45,#0a1626 60%)!important}
+.hb-head{border-left:4px solid;padding-left:14px}
+.hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
+`,
  B: BASE+`
 /* B: переключатель вверху + заголовки */
 .hb-tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;margin:12px 12px 0;padding:6px;border-radius:16px;background:rgba(6,15,27,.92);border:1px solid rgba(232,200,125,.35);backdrop-filter:blur(6px)}
@@ -80,7 +110,7 @@ async function render(p, v){
     document.querySelector('#stages .section-kicker').style.display='none';
     const h1=document.querySelector('.hero.ua-order-first h1'); const oh=document.querySelector('.hb-ord h2'); h1.className='hb-h1'; h1.textContent='Авто під замовлення'; h1.dataset.uk='Авто під замовлення'; h1.dataset.ru='Авто под заказ'; h1.dataset.ka='ავტომობილი შეკვეთით'; oh.replaceWith(h1);
     document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'});
-    if(v==='A3'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');const d=document.createElement('div');d.innerHTML=OWN;st.parentNode.insertBefore(d.firstChild,st);ph.remove();}
+    if(v==='A3'||v==='P1'||v==='P2'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');const d=document.createElement('div');d.innerHTML=OWN;st.parentNode.insertBefore(d.firstChild,st);ph.remove();}
     if(v==='A2'){const ph=document.querySelector('.ua-home-photo');const st=document.querySelector('#stages');st.parentNode.insertBefore(ph,st);}
     if(v==='B'){const t=document.createElement('nav');t.className='hb-tabs';t.innerHTML='<a class="on">Аукціони</a><a>Під замовлення</a><a>В наявності</a>';a.parentNode.insertBefore(t,a);}
     document.querySelectorAll('.floating-chat,.mcf-chat').forEach(e=>e.style.display='none');
@@ -95,8 +125,9 @@ async function render(p, v){
   await p.goto('https://uaart.com.ua/',{waitUntil:'networkidle',timeout:90000});
   for(let y=0;y<4500;y+=400){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(120);}
   await p.evaluate(()=>scrollTo(0,0));
-  await render(p,v); await p.waitForTimeout(1500); await p.evaluate(()=>{const s=document.querySelector('.ua-own-strip');if(s)s.scrollIntoView();}); await p.waitForTimeout(2500); await p.evaluate(()=>scrollTo(0,0)); await p.evaluate(()=>document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'}));
-  const end=await p.evaluate(()=>{const s=document.querySelector('#stages');const r=s.getBoundingClientRect();return Math.round(r.top+scrollY+ (innerWidth<900?700:620));});
+  await render(p,v); await p.waitForTimeout(1500); await p.evaluate(()=>{const s=document.querySelector('.ua-own-strip');if(s)s.scrollIntoView();document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'});}); await p.waitForTimeout(2500); await p.evaluate(()=>scrollTo(0,0)); await p.evaluate(()=>document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'}));
+  const end=await p.evaluate(v=>{const s=document.querySelector(v[0]==='P'?'.hb-ord':'#stages');const r=s.getBoundingClientRect();return Math.round(r.top+scrollY+(v[0]==='P'?0:(innerWidth<900?700:620)));},v);
+  await p.addStyleTag({content:'.mcf-chat,.floating-chat,[class*=mcf]{display:none!important}'});await p.evaluate(()=>document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.setProperty('display','none','important')}));
   await p.screenshot({path:`${OUT}${v}-${dev}.png`,clip:{x:0,y:0,width:dev==='phone'?390:1280,height:end},fullPage:true});
   await ctx.close();
  }
