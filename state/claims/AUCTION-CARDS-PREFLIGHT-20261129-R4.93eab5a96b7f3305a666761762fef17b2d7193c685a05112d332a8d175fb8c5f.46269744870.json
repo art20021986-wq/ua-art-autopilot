@@ -7,21 +7,23 @@
   "created_at": "2026-11-29T13:54:28Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T13:54:28Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-29T13:58:25Z",
+  "heartbeat_at": "2026-11-29T13:58:25Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46269744870",
     "task_id": "AUCTION-CARDS-PREFLIGHT-20261129-R4",
     "task_sha256": "93eab5a96b7f3305a666761762fef17b2d7193c685a05112d332a8d175fb8c5f"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-ab2116c3ed861e54-2039340d98ae7892",
   "receipt_path": "state/receipts/AUCTION-CARDS-PREFLIGHT-20261129-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "d892d54957a813659e1a171c58c020204ffb0c57aeded9555558c4ea1310c6d5",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUCTION-CARDS-PREFLIGHT-20261129-R4.json",
   "request_sha256": "93eab5a96b7f3305a666761762fef17b2d7193c685a05112d332a8d175fb8c5f",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "10bac9a9229e0ee488f88122d03835d8a32dd7b4",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90932465664,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.321
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-29T13:54:28Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "d023ff3bce1c07b9951a6d676fd4d4f32b27a9fd1206d9ea4eb0c73a450b7647",
+    "file_sha256": {
+      "cloud/auction_cards_p1/candidate_builder.py": "7c08580876be8debff65fc9b5e27b78a5090b34040a6251fcafe7597ce3d7243",
+      "cloud/auction_cards_p1/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/auction_cards_p1/deployment_bootstrap.py": "8a8611bb0b437510ac91d89be790d08473409c455695f88fd915f95bc848747f",
+      "cloud/auction_cards_p1/deployment_remote.py": "a65b5f2ad1ab2ea88ec083d4822e243bc30113bcccd3be633acffefafd216194",
+      "cloud/auction_cards_p1/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/auction_cards_p1/deployment_transport.py": "acebf7a2f9acc5fc444dc889280874d47ea936a18556149cb0d88ec6868571e0",
+      "cloud/auction_cards_p1/make_release.py": "1d4640f36b44bfa419ae631b884ea266671e2cba8dce295c57c5068c1694a188",
+      "cloud/auction_cards_p1/names.py": "88c4af41aa84fb835e4744fd08f2b6c916a46f2f74796964261e3e58a954516e",
+      "cloud/auction_cards_p1/release_constants.py": "dfc6b6b3ca588aa0b69f8575be1fd2ba6e37e70dcf7900adedc15e33a303840e",
+      "cloud/auction_cards_p1/test_deployment.py": "7748de4516e9800197b669b2fdca7a125bb9cbc21bc3fdb4bfac1e749a1d5743",
+      "cloud/auction_cards_p1/test_release.py": "3d7869ac74ee9bc74869507bf3a6cf82afa9d21ae9294aa6e8cdadc04ffe040f"
+    }
+  },
+  "updated_at": "2026-11-29T13:58:25Z"
 }
