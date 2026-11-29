@@ -24,6 +24,8 @@ START = '<!--UA-SITE-MENU-V1-->'
 END = '<!--/UA-SITE-MENU-V1-->'
 VIDEO = os.environ.get('UA_SITE_MENU_VIDEO', '/home/Carix/video')
 LOGIN = '/video/kabinet.html'
+# The one login window of the site (data-ua-login opens it); the menu block loads it on every page.
+LOGIN_JS = '<script src="/video/order/ua-login.js?v=site-menu-1" defer></script>'
 
 # (key, href, uk, ru, ka, short uk, short ru, short ka) — short labels stand in the computer row.
 ITEMS = (
@@ -171,7 +173,7 @@ def render(lang='uk', path='', root=None):
               'aria-expanded="false"%s>%s</button>') % (_aria(MENU, lang), _ICON['menu'])
     # ua-sm-br: on a wide brand header the line break before «Головна» / «Назад» and the cabinet button.
     return (START + '<div class="ua-sm">' + desk + '<i class="ua-sm-br" aria-hidden="true"></i>' + button + drawer
-            + '</div>' + JS + END)
+            + '</div>' + JS + (LOGIN_JS if cabinet else '') + END)
 
 
 # Opens / closes the drawer (native <dialog>: Esc, focus and the backdrop come with it) and the computer drop-down.

@@ -12,6 +12,7 @@ FIX = HERE / 'fixtures'
 # The installed neighbours: ua_logo_c (LOGO-001) and ua_header_nav (LOGO-CARD-001); the installed ua_brand_home (LOGO-001).
 sys.path[:0] = [str(HERE), str(HERE.parent / 'logo_card_001'), str(HERE.parent / 'logo_site_001')]
 import ua_site_menu as menu  # noqa: E402
+import ua_korea_login as korea_login  # noqa: E402
 
 
 def load(name, path):
@@ -131,6 +132,29 @@ class MenuTests(unittest.TestCase):
                       block)
         for key, href, uk, ru, ka, *_ in menu.ITEMS:
             self.assertTrue(uk and ru and ka)
+
+
+class KoreaLoginTests(unittest.TestCase):
+    def test_old_line_and_window_taken_out(self):
+        html = (FIX / 'korea.html').read_text(encoding='utf-8')
+        self.assertIn(korea_login.MARK, html)
+        out = korea_login.apply(html)
+        for gone in (korea_login.MARK, 'id="kc-bar"', 'id="kc-dialog"', 'Вхід для клієнтів'):
+            self.assertNotIn(gone, out)
+        self.assertEqual(out, html[:html.index(korea_login.MARK)] + html[html.index(korea_login.END)
+                                                                        + len(korea_login.END):])
+        self.assertEqual(korea_login.apply(out), out)
+        other = (FIX / 'katalog.html').read_text(encoding='utf-8')
+        self.assertEqual(korea_login.apply(other), other)
+
+    def test_login_window_loaded_with_the_menu(self):
+        root = site(*LIVE)
+        self.assertEqual(menu.render('uk', '', root).count(menu.LOGIN_JS), 1)
+        self.assertNotIn(menu.LOGIN_JS, menu.render('uk', '', site('index.html', 'korea.html')))
+        js = (HERE / 'ua-login.js').read_text(encoding='utf-8')
+        for need in ('window.uaAuctionClient', '"ua-auction-client"', '/api/auction/me', '/api/auction/login',
+                     'autocomplete="current-password"', 'PasswordCredential', '[data-ua-login]', 'Особистий кабінет'):
+            self.assertIn(need, js)
 
 
 if __name__ == '__main__':
