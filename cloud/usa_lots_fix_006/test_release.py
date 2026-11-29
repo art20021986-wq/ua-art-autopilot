@@ -121,7 +121,7 @@ class CandidateTests(unittest.TestCase):
     def test_release_constants(self):
         import release_constants
         self.assertEqual((release_constants.PREVIEW_TASK, release_constants.INSTALL_TASK, release_constants.PACKAGE),
-                         ('USA-LOTS-FIX6-PREVIEW-20261128-R3', 'USA-LOTS-FIX6-INSTALL-20261128', 'cloud/usa_lots_fix_006'))
+                         ('USA-LOTS-FIX6-PREVIEW-20261128-R4', 'USA-LOTS-FIX6-INSTALL-20261128', 'cloud/usa_lots_fix_006'))
 
     def _tmp(self):
         import tempfile
