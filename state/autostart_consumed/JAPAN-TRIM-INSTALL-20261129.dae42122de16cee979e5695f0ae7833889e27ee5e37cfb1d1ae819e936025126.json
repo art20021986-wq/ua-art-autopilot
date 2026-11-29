@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T04:38:37Z",
+  "created_at": "2026-11-29T04:37:20Z",
+  "expires_at": "2026-11-29T06:27:20Z",
+  "launch_path": "tasks/launch/AUTO-JAPAN-TRIM-INSTALL-20261129-20261129T043720Z.json",
+  "launch_sha256": "8f5552473ca525b008d8bdc1e4e22bbc4309a96165c263fb3d63c9968018aeaf",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "japan-trim-install-20261129-20261129t043720z",
+  "nonce_reservation_path": "state/autostart_nonces/japan-trim-install-20261129-20261129t043720z.json",
+  "nonce_reservation_sha256": "a2bef9b96e659cb1caed966929a6de20a8872f2c7bd1b3e95b9a370f905d1be4",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/JAPAN-TRIM-INSTALL-20261129.production.json",
+  "production_approval_sha256": "1c906eed2079cf22db769479d7f2a4e82f988e5abfebe3918753627340b75dba",
+  "production_required": true,
+  "request_path": "tasks/requests/JAPAN-TRIM-INSTALL-20261129.json",
+  "request_sha256": "dae42122de16cee979e5695f0ae7833889e27ee5e37cfb1d1ae819e936025126",
+  "request_subject_sha256": "7bbd7be415cc0543323d7d882a9d68bc729b09d562bc1659bb264716c0c4d964",
+  "run_id": "46225645090",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d23b156e27434584d7e2f3cc50fc5cbe3e234410",
+  "status": "CONSUMED",
+  "task_id": "JAPAN-TRIM-INSTALL-20261129"
+}

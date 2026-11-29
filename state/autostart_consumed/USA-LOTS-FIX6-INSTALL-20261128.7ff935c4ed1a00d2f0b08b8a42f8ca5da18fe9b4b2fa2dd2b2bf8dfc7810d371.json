@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-29T06:59:43Z",
+  "created_at": "2026-11-29T06:58:03Z",
+  "expires_at": "2026-11-29T08:48:03Z",
+  "launch_path": "tasks/launch/AUTO-USA-LOTS-FIX6-INSTALL-20261128-20261129T065803Z.json",
+  "launch_sha256": "502fee0868c44f085f52126464d876ca1dbed88386352c24e2e4237e3bcaca4b",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "usa-lots-fix6-install-20261128-20261129t065803z",
+  "nonce_reservation_path": "state/autostart_nonces/usa-lots-fix6-install-20261128-20261129t065803z.json",
+  "nonce_reservation_sha256": "a888f9260b8cb2aeb0ce972821b1b2bb63813347f985043daa533d9ae81d2127",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/USA-LOTS-FIX6-INSTALL-20261128.production.json",
+  "production_approval_sha256": "d9e258e921d2706431c2b0fcea22e4192b2927066c94eec0ca65cb6ce9c24896",
+  "production_required": true,
+  "request_path": "tasks/requests/USA-LOTS-FIX6-INSTALL-20261128.json",
+  "request_sha256": "7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371",
+  "request_subject_sha256": "4b9c5b74122a9c13c5d412a46af64329411a22cf935ccded4b0d134accd57380",
+  "run_id": "46235884500",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "235921d93ebd1d7931052ae324154473167adcb5",
+  "status": "CONSUMED",
+  "task_id": "USA-LOTS-FIX6-INSTALL-20261128"
+}

@@ -1,0 +1,347 @@
+{
+  "alerts": {
+    "contacts_per_manager": [],
+    "exists": true,
+    "tables": {
+      "contacts": 0,
+      "posted": 0,
+      "requests": 0,
+      "views": 1
+    },
+    "user_version": 3
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 3553.510433,
+    "next_reset_time": "2026-11-29T10:31:15+00:00"
+  },
+  "files": {
+    "lead_bot.py": {
+      "bytes": 101180,
+      "hits": {
+        "# LEAD-FOLDERS-001: the lead desk": [
+          2210
+        ],
+        "ApplicationBuilder": [
+          55,
+          1991
+        ],
+        "allowed_updates": [],
+        "job_queue": [
+          2155,
+          2156,
+          2160,
+          2164
+        ],
+        "run_polling": [
+          2287
+        ],
+        "ua_lot_alerts": []
+      },
+      "mtime": "2026-11-25T01:15:14Z",
+      "sha256": "ead9a9a405c4ea32aa921e247f7f1f05f76846d1ca1560af7184e88e3f409240"
+    },
+    "ua_auction_clients.py": {
+      "bytes": 6702,
+      "hits": {},
+      "mtime": "2026-11-17T04:33:01Z",
+      "sha256": "b11af703b02c2b078db7e4bea55e95643f0c0d5a8232e259582664dbf312a797"
+    },
+    "ua_auction_clients_bot.py": {
+      "bytes": 15782,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "a564a89956f3d54480b7c8c9e11ddec14617854f3cb74a1d01564caec4da55c0"
+    },
+    "ua_auction_web.py": {
+      "bytes": 11356,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "2514859f932a342ffe1d3d4ba256db80a76ad755971f406a7fa506caa48e3df3"
+    },
+    "ua_lot_alerts.py": {
+      "bytes": 16444,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "9861118983b87d5614ebfa071e9858a0fa3db27fedd95c42810885c2ba20969f"
+    },
+    "ua_lot_alerts_view.py": {
+      "bytes": 3715,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "e7535e63d280efcb9cb0f9673389e86504a7a95f49ea02574319a10e06dbc10a"
+    },
+    "ua_lot_alerts_web.py": {
+      "bytes": 6818,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "815731f944957d487be5b57c2ac6d6397249109ab1d74cf8ca22efb582d9551b"
+    },
+    "ua_lot_alerts_whatsapp.py": {
+      "bytes": 2667,
+      "hits": {},
+      "mtime": "2026-11-17T13:18:57Z",
+      "sha256": "e21a36b27e3ee031cb2ac9aaed9708dab92495cba17904bcfa37675b8f77d4e5"
+    },
+    "ua_site_managers.py": {
+      "bytes": 2350,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "de83034ab097d10aa18bc54097a0097e0c11f93c346ebfecc978b732f044480f"
+    },
+    "ua_site_managers_bot.py": {
+      "bytes": 6661,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "009c8584346c723ec7bf3636f9dcea8eb1b15855c6e3e200d54a613c041c7b03"
+    },
+    "ua_site_managers_view.py": {
+      "bytes": 5825,
+      "hits": {},
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "43a66bed3bdb78b6000c6d9987e04a42f7aca34771d203e5325722bb1842f759"
+    },
+    "video/japan.html": {
+      "bytes": 104413,
+      "hits": {
+        "#lot-": [
+          168
+        ],
+        "kl-card": [
+          168,
+          308,
+          349
+        ],
+        "lot-share.js": [
+          529
+        ]
+      },
+      "mtime": "2026-11-29T04:49:34Z",
+      "sha256": "f29802c4f2a2a0ffdf5b4ebb9398bfd1680e0108f1fb8aa6b1b59644fdbb8c99"
+    },
+    "video/kabinet.html": {
+      "bytes": 35885,
+      "hits": {
+        "#lot-": [],
+        "kl-card": [],
+        "lot-share.js": []
+      },
+      "mtime": "2026-11-17T15:22:39Z",
+      "sha256": "c4971837cd70cd913dee0ac84561f6f47ae4d89a37e08510c182260b65745a2e"
+    },
+    "video/korea.html": {
+      "bytes": 123918,
+      "hits": {
+        "#lot-": [
+          168
+        ],
+        "kl-card": [
+          168,
+          308,
+          349
+        ],
+        "lot-share.js": [
+          529
+        ]
+      },
+      "mtime": "2026-11-29T04:21:21Z",
+      "sha256": "9c5791ba682642e2874328fcfb00f2041f8661d0a12ccfabf2e17fb501d452b1"
+    },
+    "video/usa.html": {
+      "bytes": 95013,
+      "hits": {
+        "#lot-": [
+          168
+        ],
+        "kl-card": [
+          168,
+          308,
+          349
+        ],
+        "lot-share.js": [
+          529
+        ]
+      },
+      "mtime": "2026-11-29T03:49:28Z",
+      "sha256": "cc9dbae24279eb82fe4c313cf8ed2e411b78b1d8da7b30d949ecb814bf4c9988"
+    }
+  },
+  "folder": {
+    "alerts.db": 45056,
+    "bids.db": 12288,
+    "clients.db": 12288,
+    "managers.db": 12288,
+    "session.key": 32
+  },
+  "lots": {
+    "japan": {
+      "auction_start": [
+        "2026/11/30 10:00",
+        "2026/11/30 10:00",
+        "2026/11/30 10:00"
+      ],
+      "color": {
+        "": 1,
+        "black": 2,
+        "blue": 1,
+        "gray": 1,
+        "other": 1,
+        "red": 1,
+        "white": 5
+      },
+      "count": 12,
+      "fuel": {
+        "": 9,
+        "gasoline": 3
+      },
+      "generated_at": "2026-11-28T21:42+09:00",
+      "id": [
+        "20261128019484",
+        "20261128020062",
+        "20261128000002"
+      ],
+      "keys": {
+        "auction_start": 12,
+        "color": 12,
+        "drive": 12,
+        "engine_cc": 12,
+        "fuel": 12,
+        "house": 12,
+        "id": 12,
+        "lot_no": 12,
+        "maker": 12,
+        "mileage_km": 12,
+        "photos": 12,
+        "score": 12,
+        "start_jpy": 12,
+        "start_usd": 12,
+        "title": 12,
+        "transmission": 12,
+        "trim": 12,
+        "vin": 12,
+        "year": 12
+      },
+      "photo": [
+        "/video/japan/lots/20261128019484-2ac6e21228fd.jpg",
+        "/video/japan/lots/20261128020062-93d6a199af36.jpg"
+      ]
+    },
+    "korea": {
+      "auction_start": [
+        "2026/11/30 12:00",
+        "2026/11/30 12:00",
+        "2026/11/30 12:00"
+      ],
+      "color": {
+        "": 23,
+        "black": 569,
+        "blue": 46,
+        "gray": 126,
+        "green": 16,
+        "other": 879,
+        "red": 10,
+        "silver": 14,
+        "white": 1156
+      },
+      "count": 2839,
+      "fuel": {
+        "": 16,
+        "diesel": 966,
+        "electric": 124,
+        "gasoline": 1375,
+        "hybrid": 201,
+        "lpg": 157
+      },
+      "generated_at": "2026-11-28T20:22+09:00",
+      "id": [
+        "20261126037506",
+        "20261127045537",
+        "20261127045542"
+      ],
+      "keys": {
+        "auction_start": 2839,
+        "color": 2839,
+        "drive": 2839,
+        "engine_cc": 2839,
+        "fuel": 2839,
+        "house": 2839,
+        "id": 2839,
+        "lot_no": 2839,
+        "maker": 2839,
+        "mileage_km": 2839,
+        "photos": 2839,
+        "score": 2839,
+        "start_krw": 2839,
+        "start_usd": 2839,
+        "title": 2839,
+        "transmission": 2839,
+        "trim": 2839,
+        "vin": 2839,
+        "year": 2839
+      },
+      "photo": [
+        "/video/korea/lots/20261126037506-25e143e5d0ae.jpg",
+        "/video/korea/lots/20261127045537-7ab8fbb140f0.jpg"
+      ]
+    },
+    "usa": {
+      "auction_start": [
+        "2026-11-30T14:30Z",
+        "2026-11-30T14:30Z",
+        "2026-11-30T14:30Z"
+      ],
+      "color": {
+        "": 28
+      },
+      "count": 28,
+      "fuel": {
+        "Gasoline": 27,
+        "Other": 1
+      },
+      "generated_at": "2026-11-29T05:20Z",
+      "id": [
+        "46226651",
+        "46380397",
+        "46448066"
+      ],
+      "keys": {
+        "auction": 28,
+        "auction_start": 28,
+        "damage": 28,
+        "drive": 28,
+        "engine": 28,
+        "fuel": 28,
+        "id": 28,
+        "location": 28,
+        "maker": 28,
+        "mileage_km": 28,
+        "model": 28,
+        "photos": 28,
+        "runs": 28,
+        "start_usd": 28,
+        "title": 28,
+        "transmission": 28,
+        "value_usd": 28,
+        "year": 28
+      },
+      "photo": [
+        "/video/usa/lots/46226651-5992fb9c763c.jpg",
+        "/video/usa/lots/46380397-c113e0d66b26.jpg"
+      ]
+    }
+  },
+  "managers": {
+    "exists": true,
+    "managers": [],
+    "tables": {
+      "clients": 0
+    }
+  },
+  "mode": "probe",
+  "now": "2026-11-29T06:10:41Z",
+  "remote_write_count": 0,
+  "run_id": "46231995111",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUTOSEARCH4-PROBE-20261129"
+}

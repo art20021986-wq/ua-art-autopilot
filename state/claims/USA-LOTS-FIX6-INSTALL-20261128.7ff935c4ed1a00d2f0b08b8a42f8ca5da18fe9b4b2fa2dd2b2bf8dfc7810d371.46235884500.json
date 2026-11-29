@@ -1,0 +1,167 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-LOTS-FIX6-INSTALL-20261128.7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371.json",
+  "autostart_ledger_sha256": "ecc7d03ed58e4dce435b9ebed888f9abc79da65e16f313a1bee7473b7606f46e",
+  "autostart_source_commit": "235921d93ebd1d7931052ae324154473167adcb5",
+  "created_at": "2026-11-29T07:00:38Z",
+  "critical_gate_evidence_sha256": "53961e116f87df6ce4193b5f190d74d864c4671146f1cdff9cfb1bade7486595",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T07:16:06Z",
+  "heartbeat_at": "2026-11-29T07:16:06Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46235884500",
+    "task_id": "USA-LOTS-FIX6-INSTALL-20261128",
+    "task_sha256": "7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 525.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 157.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 133.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 128.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 123.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 147.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 192.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 169.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 143.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 141.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46235884500-7ff935c4ed1a00d2",
+  "production_transaction_path": "state/transactions/USA-LOTS-FIX6-INSTALL-20261128.7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371.46235884500.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-7c56b4f74034067a-47debfd1819ac8aa",
+  "receipt_path": "state/receipts/USA-LOTS-FIX6-INSTALL-20261128.json",
+  "receipt_sha256": "60eba4206755fcc342264cf4b9f6ea8143ff5a720625273589d4fd9b444d899a",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/USA-LOTS-FIX6-INSTALL-20261128.json",
+  "request_sha256": "7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371",
+  "resource_locks": [
+    "PATH_SCOPE:7c56b4f74034067a"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "3c299a92a487a9e711524a9db4c4203645b21408",
+  "storage_preflight": {
+    "age_seconds": 353.012,
+    "allowed": true,
+    "evidence_path": "state/storage/USA-LOTS-FIX6-INSTALL-20261128.json",
+    "evidence_sha256": "73ad5314f87fdcf2b4b0efe207a560f8577e0fd5506752c31e9fb6fef2c277a9",
+    "free_bytes": 16643296768,
+    "heavy": true,
+    "measured_at": "2026-11-29T06:56:10.586611+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.44772352
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "07af71ada3931481a048eaa06ef8c9892fa743f1c48e1eb63b91294876b279d5",
+    "file_sha256": {
+      "cloud/usa_lots_fix_006/candidate_builder.py": "213215760459a24b8cf4c78c29f10aad6700caeaa5c05bf46b4c0f05f5ea35b5",
+      "cloud/usa_lots_fix_006/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/usa_lots_fix_006/deployment_bootstrap.py": "d81822b3ace3ae7fbd26880b4cf117f6d71e2e888787865034851e00236a70bf",
+      "cloud/usa_lots_fix_006/deployment_remote.py": "390f02a7947b0a3b2070a7c014eae2a3a3cdf83517774adbf9be385b6936798a",
+      "cloud/usa_lots_fix_006/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/usa_lots_fix_006/deployment_transport.py": "8bcbec5d416e22dd379566fc4c6a7fa31f3e05fcc6de93c567c27f827d093cb0",
+      "cloud/usa_lots_fix_006/make_release.py": "bd5b3be4a87e09daa9089040f2a49b85af2fc81164b7e7751da52c8d640c3e47",
+      "cloud/usa_lots_fix_006/release_constants.py": "0601f934f96b5cdad9aa79ea0f0b8ff41ec15b5391b4eb7e1eaa314255a07926",
+      "cloud/usa_lots_fix_006/test_deployment.py": "ece432cc51c42c362a35b596e0bfb146dc5b41401dd7fe05e539d2682d5aafce",
+      "cloud/usa_lots_fix_006/test_release.py": "f8fcfef12c658a8f0e49259e6b55a140d6caef8b1d444bd3307dd1bc21ad1ec2",
+      "cloud/usa_lots_fix_006/usa_auction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cloud/usa_lots_fix_006/usa_auction/fetch.py": "bc172cd46dde788345a7a67d0dbd89b4d8def0b8afbb17d7c99d024a133370e0",
+      "cloud/usa_lots_fix_006/usa_auction/job.py": "154451c2178b9c8673154098f2841dd5c8a259decd5a0bb35e4f15e92557e9bf",
+      "cloud/usa_lots_fix_006/usa_auction/pages.py": "8f8e437ab2a69b4c6c621c31579cb2ae6167cdc02ded906bf89fa1616f9bf550",
+      "cloud/usa_lots_fix_006/usa_auction/selection.py": "9d436345f5f1103b2b19e47e5888e9b65f58d1c6b0351ed46c8d2f1215eca49d",
+      "cloud/usa_lots_fix_006/usa_auction/test_usa_auction.py": "8a66e73a0e0eea4b500e7024efa1e0b6742c23c0383c7e91d20ffe42cbaece94",
+      "cloud/usa_lots_fix_006/usa_auction/views.py": "f904f912f241ce46246855b4634acb3b5cf0fd0392965c27662f345815013768"
+    }
+  },
+  "updated_at": "2026-11-29T07:16:06Z"
+}

@@ -1,0 +1,129 @@
+"""Кабинет менеджера на сайте (AUTOSEARCH-004, владелец 29.11): ответы /api/auction/alerts* для вошедшего логина.
+
+ua_auction_web проверяет вход, Origin и JSON и передаёт сюда (action, данные, вошедший логин):
+  GET  alerts          -> только менеджеру сайта: общая база клиентов (кто добавил, телефон, ник, группа Telegram,
+                          ссылка-приглашение, отправлено авто, 👍, вопросы), запросы, «📊 Статистика», списки для формы
+  POST alerts/client   {name, phone, nick, auctions, условия} -> новый клиент и его первый запрос одним действием
+  POST alerts/add      {contact_id, auctions, условия}    -> ещё один запрос клиенту (до 10)
+  POST alerts/delete   {id}                               -> удалить запрос
+  POST alerts/group    {id}                               -> ссылка «📲 Підключити Telegram-групу» (одноразовый код)
+  POST alerts/check    {nick}                             -> «🔎 Перевірити»: есть ли в Telegram аккаунт с этим ником
+  POST alerts/ai       {text, photo}                      -> «🤖 ИИ-пошук»: параметры запроса по пожеланию/фото
+  POST alerts/seen     {lot, title}                       -> вошедший клиент открыл лот на korea.html (учёт просмотров)
+Клиента с ником создаём только если ник есть в Telegram (владелец 29.11: «чтобы мы с воздухом группу не создали»).
+Владелец 29.11: «объедини… в одну систему, чтобы и он входил под ключом одним, и я входил под ключом одним» — все
+менеджеры сайта (ua_site_managers) видят и ведут всех клиентов. Только стандартная библиотека.
+"""
+import ua_lot_ai as ai
+import ua_lot_alerts as alerts
+import ua_lot_sources as sources
+import ua_tg_nick as nicks
+
+REVIEW = 'https://g.page/r/CWGxIufFnrBdEBM/review'  # отзывы UA ART в Google (как CRM-REVIEW-LINK-001)
+
+GET = ('alerts',)
+POST = ('alerts/client', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/check', 'alerts/ai', 'alerts/seen')
+BOT = 'UA_artcompany_LLC_bot'
+# права бота в группе клиента (core.telegram.org/api/links: startgroup … &admin=): название и фото, закреп, приглашения
+RIGHTS = 'change_info+pin_messages+invite_users'
+
+
+def group_link(code):
+    return 'https://t.me/%s?startgroup=%s&admin=%s' % (BOT, code, RIGHTS)
+
+
+def options(lots):
+    """Списки для формы по опубликованным лотам: марки с моделями, годы, топливо, цвета."""
+    makers = {}
+    for lot in lots:
+        if lot['maker'] and lot['title']:
+            makers.setdefault(lot['maker'], set()).add(lot['title'])
+    return {'makers': {maker: sorted(titles) for maker, titles in sorted(makers.items())},
+            'years': sorted({lot['year'] for lot in lots if lot['year']}),
+            'fuels': [f for f in alerts.FUELS if any(lot['fuel'] == f for lot in lots)],
+            'colors': [c for c in alerts.COLORS if any(lot['color'] == c for lot in lots)],
+            'auctions': [a for a in alerts.AUCTIONS if any(lot['country'] == a for lot in lots)]}
+
+
+def _names():
+    import ua_site_managers as managers
+    return {m['phone']: m['name'] for m in managers.all_managers()}
+
+
+def _top(requests):
+    """Что ищут чаще: (модель или марка, сколько клиентов)."""
+    wanted = {}
+    for request in requests:
+        rule = request['criteria']
+        wanted.setdefault(rule['title'] or rule['maker'], set()).add(request['contact_id'])
+    best = sorted(((len(people), name) for name, people in wanted.items()), key=lambda x: (-x[0], x[1]))
+    return [best[0][1], best[0][0]] if best else None
+
+
+def _state(user, extra=None):
+    names = _names()
+    people = alerts.contacts()
+    counts, liked = alerts.posted_counts(), alerts.likes()
+    stats = alerts.cabinet_stats()
+    every = alerts.requests()
+    by_client = {}
+    for request in every:
+        by_client.setdefault(request['contact_id'], []).append(request)
+    empty = {'sent': 0, 'last': '', 'likes': 0, 'questions': 0, 'open': 0}
+    clients = []
+    for c in people:
+        numbers = stats['clients'].get(c['id'], empty)
+        clients.append({'id': c['id'], 'name': c['name'], 'phone': c['phone'] or '', 'nick': c['nick'] or '',
+                        'added_by': names.get(c['manager_phone'], ''), 'created': c['created_at'][:10],
+                        'group': c['chat_title'] if c['chat_id'] else '', 'invite': c['invite_link'] if c['chat_id'] else '',
+                        'review': 'clicked' if c['review_clicked_at'] else c['review_asks'],
+                        **numbers})
+    totals = {key: stats[key] for key in ('sent', 'sent_week', 'likes', 'likes_week', 'questions', 'open')}
+    totals.update(clients=len(people), with_group=sum(1 for c in people if c['chat_id']), requests=len(every),
+                  idle=len(stats['idle_requests']), top=_top(every))
+    idle = set(stats['idle_requests'])
+    value = {'manager': '%s %s' % (user['surname'], user['name']), 'limit': alerts.MAX_REQUESTS, 'ai': ai.available(),
+             'options': options(sources.lots()), 'stats': totals, 'clients': clients,
+             'requests': [{'id': r['id'], 'contact': c['id'], 'client_name': c['name'], 'criteria': r['criteria'],
+                           'sent': counts.get(r['id'], 0), 'likes': liked.get(r['id'], []), 'idle': r['id'] in idle}
+                          for c in people for r in by_client.get(c['id'], [])]}
+    value.update(extra or {})
+    return value
+
+
+def review_redirect(token):
+    """GET /api/auction/r/<токен> из просьбы об отзыве: отметить переход и отправить на отзывы Google (без входа)."""
+    alerts.review_clicked(token)
+    return '302 Found', {}, [('Location', REVIEW)]
+
+
+def handle(action, data, user):
+    """(статус, тело) для вошедшего логина; всё, кроме учёта просмотров, — только менеджеру сайта."""
+    try:
+        if action == 'alerts/seen':
+            alerts.record_view(user['phone'], data['lot'], data.get('title', ''))
+            return '200 OK', {'ok': True}
+        if user.get('role') != 'manager':
+            return '403 Forbidden', {'error': 'manager'}
+        me, extra = user['phone'], {}
+        if action == 'alerts/check':
+            return '200 OK', nicks.check(data.get('nick'))
+        if action == 'alerts/ai':
+            makers = options(sources.lots())['makers']
+            return '200 OK', {'suggest': ai.suggest(me, data.get('text'), data.get('photo'), makers)}
+        if action == 'alerts/client':
+            if str(data.get('nick') or '').strip() and not nicks.check(data.get('nick'))['exists']:
+                raise alerts.AlertError('nick_missing')
+            client, _ = alerts.add_client(me, data.get('name'), data.get('phone'), data.get('nick'), data)
+            extra['link'] = {'id': client, 'url': group_link(alerts.link_code(client))}
+        elif action == 'alerts/add':
+            alerts.add_request(me, data['contact_id'], data)
+        elif action == 'alerts/delete':
+            alerts.delete_request(data['id'])
+        elif action == 'alerts/group':
+            extra['link'] = {'id': int(data['id']), 'url': group_link(alerts.link_code(data['id']))}
+        return '200 OK', _state(user, extra)
+    except (alerts.AlertError, ai.AIError, nicks.CheckError) as error:
+        return '400 Bad Request', {'error': str(error)}
+    except (KeyError, TypeError, ValueError):
+        return '400 Bad Request', {'error': 'request'}

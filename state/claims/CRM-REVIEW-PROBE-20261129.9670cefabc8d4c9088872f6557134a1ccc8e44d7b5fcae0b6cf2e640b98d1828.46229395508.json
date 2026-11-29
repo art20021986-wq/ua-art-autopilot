@@ -1,0 +1,57 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-REVIEW-PROBE-20261129.9670cefabc8d4c9088872f6557134a1ccc8e44d7b5fcae0b6cf2e640b98d1828.json",
+  "autostart_ledger_sha256": "043ea591f74ea9a46e0939e01a1dd4ed9b505ebdf6fa863ffdd91557cf681740",
+  "autostart_source_commit": "a7c0d7596cd6323d4f6e1079f963bef9cb2b3e5b",
+  "created_at": "2026-11-29T05:31:52Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T05:35:16Z",
+  "heartbeat_at": "2026-11-29T05:35:16Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46229395508",
+    "task_id": "CRM-REVIEW-PROBE-20261129",
+    "task_sha256": "9670cefabc8d4c9088872f6557134a1ccc8e44d7b5fcae0b6cf2e640b98d1828"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-REVIEW-PROBE-20261129.json",
+  "receipt_sha256": "77c9b2fd6078717f8f33e4573462e881df81a13cededfa7fe0bc04aad29fc684",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CRM-REVIEW-PROBE-20261129.json",
+  "request_sha256": "9670cefabc8d4c9088872f6557134a1ccc8e44d7b5fcae0b6cf2e640b98d1828",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "868bc85885093b9206c55ce4e29617f63fc78dbb",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90952519680,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.308
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "de31ea337225d9ab0d49ec5535c391dce5bbd7f43847534139a7df36cbb97349",
+    "file_sha256": {
+      "cloud/crm_review_probe_001/bootstrap.py": "befa181a34dd25e780d987eebf3af227708c3f37c96a0be780f84bb9e2eac6ea",
+      "cloud/crm_review_probe_001/make_request.py": "0a670f2e3087e40e858ba80882908af5930a96cdfe02f9c450d5edd296b4e07a",
+      "cloud/crm_review_probe_001/source_remote.py": "5024a415f6d8698b13d0b0d4bcaddf14befdc7033f16f054d7ce47f1f11c1a81",
+      "cloud/crm_review_probe_001/test_crm_review_probe.py": "4d92737d5b63a487dd62bdbb81a070ebd03640988800c48265d28b21ce8e3962",
+      "cloud/crm_review_probe_001/transport.py": "2610cf17e1d6ea3f7aa1d1e166093e6f03e8ba82af0bada9de2455082ae56df7"
+    }
+  },
+  "updated_at": "2026-11-29T05:35:16Z"
+}
