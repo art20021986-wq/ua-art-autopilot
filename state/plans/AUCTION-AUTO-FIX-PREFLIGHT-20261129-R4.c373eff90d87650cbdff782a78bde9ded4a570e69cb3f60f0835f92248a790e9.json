@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-AUTO-FIX-PREFLIGHT-20261129-R4.c373eff90d87650cbdff782a78bde9ded4a570e69cb3f60f0835f92248a790e9.json",
+  "autostart_ledger_sha256": "b1f2419c812ca8d6d7f2a5289551361ae0a4a8a99bda4ca96e7b1c4711cfbba0",
+  "autostart_source_commit": "fa822c55ffaa561a602cb0fff55d70fc6fa71724",
+  "created_at": "2026-11-29T18:45:09Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46296805593",
+    "task_id": "AUCTION-AUTO-FIX-PREFLIGHT-20261129-R4",
+    "task_sha256": "c373eff90d87650cbdff782a78bde9ded4a570e69cb3f60f0835f92248a790e9"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-003b73bb0d336c75-958257cd384ca38f",
+  "request_path": "tasks/requests/AUCTION-AUTO-FIX-PREFLIGHT-20261129-R4.json",
+  "resource_locks": [
+    "PATH_SCOPE:003b73bb0d336c75"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
