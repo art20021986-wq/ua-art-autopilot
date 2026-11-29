@@ -10,7 +10,8 @@
 - бота убрали из группы — группа отвязана; группа стала супергруппой — новый chat_id; «💬 Спросить менеджера» —
   бот отвечает в группе, менеджеры видят вопрос (вопрос учитывается; ответ — следующее сообщение в группе
   другого человека, бот-администратор видит сообщения группы); «👍 Интересно» — отметка видна в кабинете и в группе;
-- ночью (22:00–08:00 по Киеву) плановая проверка ничего не присылает — авто придут утром.
+- ночью (22:00–08:00 по Киеву) плановая проверка ничего не присылает — авто придут утром;
+- после 15 авто или 15 дней — просьба об отзыве с кнопкой «⭐ Оставить отзыв в Google», пока клиент по ней не перейдёт.
 Записи — ua_lot_alerts, лоты — ua_lot_sources, тексты — ua_lot_alerts_telegram. Сбой пишется в журнал и повторяется
 в следующий раз; ничего больше бот не меняет.
 """
@@ -90,6 +91,13 @@ async def deliver(bot, client, lots, sleep=asyncio.sleep):
             alerts.record_posted(request['id'], [lot['key']])
             sent += 1
             await sleep(PAUSE)
+    total = alerts.review_due(client['id'])
+    if total:
+        from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+        token = alerts.review_asked(client['id'], total)
+        await bot.send_message(chat, text.review(client['name'], total), parse_mode='HTML', reply_markup=
+                               InlineKeyboardMarkup([[InlineKeyboardButton(text.REVIEW_BUTTON, url=text.REVIEW_URL % token)]]))
+        sent += 1
     return sent
 
 

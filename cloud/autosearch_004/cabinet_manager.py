@@ -171,6 +171,8 @@ TEXT = {
     'c_sent': ['🚗 надіслано {n}', '🚗 отправлено {n}', '🚗 გაგზავნილია {n}'],
     'c_last': ['останнє авто: {n}', 'последнее авто: {n}', 'ბოლო ავტო: {n}'],
     'c_none': ['⏳ підходящих авто ще не було', '⏳ подходящих авто ещё не было', '⏳ შესაფერისი ავტო ჯერ არ ყოფილა'],
+    'r_clicked': ['⭐ відгук: перейшов до Google', '⭐ отзыв: перешёл в Google', '⭐ შეფასება: გადავიდა Google-ში'],
+    'r_asks': ['⭐ нагадувань про відгук: {n}', '⭐ напоминаний об отзыве: {n}', '⭐ შეხსენება: {n}'],
     'all': ['Усі', 'Все', 'ყველა'], 'g_yes': ['є група', 'есть группа', 'ჯგუფით'],
     'g_no': ['без групи', 'без группы', 'ჯგუფის გარეშე'],
     'st_like': ['👍 є «цікаво»', '👍 есть «интересно»', '👍 აქვს «საინტერესო»'],
@@ -316,6 +318,8 @@ SCRIPT = (
     'if(c.likes)chips.appendChild(el("span",null,"👍 "+c.likes));'
     'if(c.questions)chips.appendChild(el("span",null,"❓ "+c.questions+(c.open?" ("+t("st_open")+": "+c.open+")":"")));'
     'chips.appendChild(el("span",null,c.last?t("c_last",{n:day(c.last)}):t("c_none")));'
+    'if(c.review==="clicked")chips.appendChild(el("span",null,t("r_clicked")));'
+    'else if(c.review)chips.appendChild(el("span",null,t("r_asks",{n:c.review})));'
     'var box=el("div",null,c.name+" · "+contact(c),[el("small",null,(c.added_by?t("added_by")+": "+c.added_by+" · ":"")'
     '+t("reqs")+" "+reqs.length),chips]);if(c.group){box.appendChild(el("div","mr-ok","✅ "+t("group")+": «"+c.group+"»"));'
     'if(c.invite)box.appendChild(invite(c.invite));}else box.appendChild(connectBtn(c.id));'

@@ -19,6 +19,8 @@ import ua_lot_alerts as alerts
 import ua_lot_sources as sources
 import ua_tg_nick as nicks
 
+REVIEW = 'https://g.page/r/CWGxIufFnrBdEBM/review'  # отзывы UA ART в Google (как CRM-REVIEW-LINK-001)
+
 GET = ('alerts',)
 POST = ('alerts/client', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/check', 'alerts/ai', 'alerts/seen')
 BOT = 'UA_artcompany_LLC_bot'
@@ -74,6 +76,7 @@ def _state(user, extra=None):
         clients.append({'id': c['id'], 'name': c['name'], 'phone': c['phone'] or '', 'nick': c['nick'] or '',
                         'added_by': names.get(c['manager_phone'], ''), 'created': c['created_at'][:10],
                         'group': c['chat_title'] if c['chat_id'] else '', 'invite': c['invite_link'] if c['chat_id'] else '',
+                        'review': 'clicked' if c['review_clicked_at'] else c['review_asks'],
                         **numbers})
     totals = {key: stats[key] for key in ('sent', 'sent_week', 'likes', 'likes_week', 'questions', 'open')}
     totals.update(clients=len(people), with_group=sum(1 for c in people if c['chat_id']), requests=len(every),
@@ -86,6 +89,12 @@ def _state(user, extra=None):
                           for c in people for r in by_client.get(c['id'], [])]}
     value.update(extra or {})
     return value
+
+
+def review_redirect(token):
+    """GET /api/auction/r/<токен> из просьбы об отзыве: отметить переход и отправить на отзывы Google (без входа)."""
+    alerts.review_clicked(token)
+    return '302 Found', {}, [('Location', REVIEW)]
 
 
 def handle(action, data, user):
