@@ -32,10 +32,12 @@ def signs(days):
     return found
 
 
-def markdown(days, title, run_id, last=3):
+def markdown(days, title, run_id, last=3, alert_days=2):
+    """The table shows the last `last` days; signs count only for the last `alert_days` (older ones were already told)."""
     shown = sorted(days)[-last:]
+    fresh = sorted(days)[-alert_days:]
     found = signs(days)
-    recent = [(day, text) for day, text in found if day in shown]
+    recent = [(day, text) for day, text in found if day in fresh]
     lines = ['# %s' % title, '',
              '**Итог: %s**' % ('⚠️ есть признаки атаки' if recent else '✅ признаков атаки нет'), '']
     for day, text in recent:
