@@ -1,0 +1,19 @@
+{
+  "cause": "set_bot pause waited only 120 s for the bot state 'stopped'; the bot needs longer (installs that passed with the same check waited 480 s) -> BOT_STATE_TIMEOUT",
+  "claim_before_sha256": "23af7240edb909a07cc0827071acc6a28434a75a8ab1bf45f0a7431b1e672d88",
+  "crm_unchanged": true,
+  "error": "REMOTE_INSTALL:TransportError:BOT_STATE_TIMEOUT -> CONTROLLER_FAILED:1",
+  "failed_step": "execute / critical / controller_production: remote install (bot pause)",
+  "halt_archive": "state/halt_history/USA-PAGE-INSTALL-20261128.46161221342/halt.json",
+  "live_verify": "2026-11-28 ~16:20Z and hourly to 2026-11-29 01:35Z coordinator curl: /, index, katalog, korea, usa, ua/UA-0001 = 200",
+  "owner_statement": "«Да» (2026-11-29T01:53:30Z, ios, coordinator chat, event 48a68e12-a248-4253-bd8c-b806c2463e40) to lifting the emergency halt",
+  "precedent": "state/reconciliations/ADS-AWTAG-SITE-INSTALL-20261128.46154739330.authenticated-evidence.json",
+  "production_transaction_status": "ROLLED_BACK",
+  "protected_files_unchanged": true,
+  "recorded_at": "2026-11-29T01:55:00+00:00",
+  "retry": "USA-PAGE-INSTALL-20261128-R2 (PR #2490, 480 s; owner «да» 0977cc86 in session 45)",
+  "rollback_receipt": "rollback PASS: restored true, live_verify PASS, crm_unchanged true, unexpected_changes 0 (session 45 report)",
+  "run_id": "46161221342",
+  "task_id": "USA-PAGE-INSTALL-20261128",
+  "workflow_conclusion": "failure"
+}
