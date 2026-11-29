@@ -26,7 +26,7 @@ def request(day):
                        'Японія (UA ART)»: 100 UAH/day, Maximize clicks with a 2 UAH ceiling, ENABLED, and the Japan keyword '
                        'plan (7 133 keywords in 42 groups). Bounded run in the existing private inbox: upload this package, '
                        'run source_remote.py once in a temporary always-on task (removed after its receipt; never the CRM '
-                       'bot) which creates, only if missing, the budget and campaign (Google Search only, no partners or '
+                       'bot) which creates, only if missing, the budget and campaign (Google Search and search partners, no '
                        'display; the USA campaign\'s places, languages, schedule, negatives and sitelinks) in one '
                        'all-or-nothing mutate, then the missing groups with one ad each (uk to the Ukrainian, ru to the '
                        'Russian Japan page) and the missing keywords (phrase, chunks of 600, partialFailure, nothing '
