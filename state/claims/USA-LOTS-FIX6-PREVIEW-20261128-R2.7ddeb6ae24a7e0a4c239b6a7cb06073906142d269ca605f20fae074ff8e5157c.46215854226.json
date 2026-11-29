@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "b41041d7085cd9cd"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-29T03:25:00+00:00",
+      "class": "PACKAGE_TEST_FAILED",
+      "evidence_path": "state/reconciliations/USA-LOTS-FIX6-PREVIEW-20261128-R2.46215854226.authenticated-evidence.json",
+      "message": "Read-only preview stopped on the package's own test (KeyError 'video/usa.html' from the USA-PAGE-R2 receipt) before any remote call; nothing written to the site or CRM. Owner «Да» 2f02b1e3; test fixed in #2502; retried as USA-LOTS-FIX6-PREVIEW-20261128-R4.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-29T02:28:49Z",
@@ -42,6 +51,6 @@
   "source_commit": "70fef738fb1ec575f18f21538790714e57e31dcf",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-11-29T02:29:42Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-11-29T03:25:00+00:00"
 }
