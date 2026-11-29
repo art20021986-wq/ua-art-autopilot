@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CARD-FULLSCREEN-PREFLIGHT-20261128-R2.a3e0fc2f6ac0baf1bcb7a264677852c0df34adce54744eef9d4b8e90edd82c67.json",
+  "autostart_ledger_sha256": "a289ae3a43bb9e6fb64fff3f9b9200fa6c9e6eea7dadf509b7964714f2c93ade",
+  "autostart_source_commit": "22acda825dfe0fae5b9efc646491f16860e86b38",
+  "created_at": "2026-11-29T04:02:14Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46222874804",
+    "task_id": "CARD-FULLSCREEN-PREFLIGHT-20261128-R2",
+    "task_sha256": "a3e0fc2f6ac0baf1bcb7a264677852c0df34adce54744eef9d4b8e90edd82c67"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-a2b8b4a9c1eb971f-048a7a0762a630a8",
+  "request_path": "tasks/requests/CARD-FULLSCREEN-PREFLIGHT-20261128-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:a2b8b4a9c1eb971f"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
