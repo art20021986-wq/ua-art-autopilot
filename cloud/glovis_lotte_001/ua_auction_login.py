@@ -19,6 +19,7 @@ log = logging.getLogger(__name__)
 LOGINS_PATH = Path('/home/Carix/auction_logins.json')
 BUTTON = '🔑 Доступ к аукционам'
 START, CANCEL = 'auction_login', 'auction_login_cancel'
+OWNER_MENU_MARK = 'staff_list'      # «👥 Сотрудники»: the owner's main menu
 WAIT = 'auction_login_step'           # context.user_data: (step index, started at)
 WAIT_SECONDS = 10 * 60
 GROUP = -10002                         # before ua_ai_key (-10001) and every other handler
@@ -86,10 +87,13 @@ def store(step, value, path=None):
             os.unlink(temporary)
 
 
-def with_button(menu, user_id):
-    """The main menu with the button for the people with full rights; anyone else gets the menu as it was."""
+def with_button(original, menu):
+    """The main menu with the button in the owner's menu (original: the role's menu before the CRM filter, «👥 Сотрудники»
+    marks it, as for «💲 Цены Корея»); the button itself checks ua_full_access again."""
     try:
-        if allowed(user_id):
+        marks = [getattr(b, 'callback_data', None) for row in original.inline_keyboard for b in row]
+        shown = [getattr(b, 'callback_data', None) for row in menu.inline_keyboard for b in row]
+        if OWNER_MENU_MARK in marks and START not in shown:
             from telegram import InlineKeyboardButton, InlineKeyboardMarkup
             return InlineKeyboardMarkup(list(menu.inline_keyboard) + [[InlineKeyboardButton(BUTTON, callback_data=START)]])
     except Exception:

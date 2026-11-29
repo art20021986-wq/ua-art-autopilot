@@ -162,9 +162,11 @@ class FormTests(unittest.TestCase):
         self.assertNotIn(form.WAIT, self.user_data)
 
     def test_menu_button_only_for_full_rights(self):
-        menu = Markup([[Button('a', 'a')]])
-        self.assertEqual(form.with_button(menu, 1).inline_keyboard[-1][0].callback_data, form.START)
-        self.assertIs(form.with_button(menu, 9), menu)
+        owner, manager = Markup([[Button('a', 'cards_cars')], [Button('s', 'staff_list')]]), Markup([[Button('a', 'cards_cars')]])
+        menu = form.with_button(owner, owner)
+        self.assertEqual(menu.inline_keyboard[-1][0].callback_data, form.START)
+        self.assertIs(form.with_button(owner, menu), menu)  # never twice
+        self.assertIs(form.with_button(manager, manager), manager)
 
     def test_runs_before_every_other_handler(self):
         self.assertLess(form.GROUP, -10001)

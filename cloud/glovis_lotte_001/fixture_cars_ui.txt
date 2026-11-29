@@ -1,0 +1,178 @@
+"""Test fixture: the end of the live cars_ui.py (extension blocks, from CARD-LANG-001) with stub hooks before it."""
+import logging
+
+log = logging.getLogger(__name__)
+
+
+def with_stats_button(markup):
+    return markup
+
+
+def register(app):
+    pass
+
+
+# CARD-LANG-001: card language versions, once a minute (module ua_card_lang_job).
+_ua_card_lang_register = register
+
+
+def register(app):
+    _ua_card_lang_register(app)
+    try:
+        import ua_card_lang_job
+        ua_card_lang_job.schedule(app)
+    except Exception as e:
+        log.warning('ua_card_lang_job не подключён: %s', e)
+
+
+# FINANCE-001: «Кредиты и лизинг» in «Клиенты» (module ua_finance_crm).
+_ua_finance_crm_register = register
+
+
+def register(app):
+    _ua_finance_crm_register(app)
+    try:
+        import ua_finance_crm
+        ua_finance_crm.register(app)
+    except Exception as e:
+        log.warning('ua_finance_crm не подключён: %s', e)
+
+
+# ORDER-PROCESS-001 menu: «Заявки с сайта» and «Ещё» in the main menu (module ua_menu_extra).
+_ua_menu_extra_menu = with_stats_button
+
+
+def with_stats_button(markup):
+    menu = _ua_menu_extra_menu(markup)
+    try:
+        import ua_menu_extra
+        return ua_menu_extra.with_buttons(markup, menu)  # R2: owner-approved «Клиенты» and «Сотрудники»
+    except Exception as e:
+        log.warning('ua_menu_extra: кнопки не добавлены: %s', e)
+        return menu
+
+
+# HOME-STAGE-PICK-001: card button «Разместить на главную» (module ua_home_stage_bot).
+_ua_home_stage_card_kb = card_kb
+
+
+def card_kb(card, staff):
+    markup = _ua_home_stage_card_kb(card, staff)
+    try:
+        import ua_home_stage_bot
+        return ua_home_stage_bot.with_button(markup, card, staff)
+    except Exception as e:
+        log.warning('ua_home_stage_bot: кнопка не добавлена: %s', e)
+        return markup
+
+
+_ua_home_stage_register = register
+
+
+def register(app):
+    _ua_home_stage_register(app)
+    try:
+        import ua_home_stage_bot
+        ua_home_stage_bot.register(app)
+    except Exception as e:
+        log.warning('ua_home_stage_bot не подключён: %s', e)
+
+
+# KR-PRICES-001: «💲 Цены Корея» in the owner's main menu (module ua_kr_prices_bot).
+_ua_kr_prices_menu = with_stats_button
+
+
+def with_stats_button(markup):
+    menu = _ua_kr_prices_menu(markup)
+    try:
+        import ua_kr_prices_bot
+        return ua_kr_prices_bot.with_button(markup, menu)
+    except Exception as e:
+        log.warning('ua_kr_prices_bot: кнопка не добавлена: %s', e)
+        return menu
+
+
+_ua_kr_prices_register = register
+
+
+def register(app):
+    _ua_kr_prices_register(app)
+    try:
+        import ua_kr_prices_bot
+        ua_kr_prices_bot.register(app)
+    except Exception as e:
+        log.warning('ua_kr_prices_bot не подключён: %s', e)
+
+
+# NEW-CAR-VIN-001: «Создать новое объявление» at the top of «Автомобили» (module ua_new_car_bot).
+def _ua_new_car_rows():
+    try:
+        import ua_new_car_bot
+        return ua_new_car_bot.rows()
+    except Exception as e:
+        log.warning('ua_new_car_bot: кнопка не добавлена: %s', e)
+        return []
+
+
+_ua_new_car_register = register
+
+
+def register(app):
+    _ua_new_car_register(app)
+    try:
+        import ua_new_car_bot
+        ua_new_car_bot.register(app)
+    except Exception as e:
+        log.warning('ua_new_car_bot не подключён: %s', e)
+
+
+# CRM-PAYMENTS-001: «💳 Платежи» in the order card of «👤 Клиенты» (module ua_pay_bot).
+_ua_pay_register = register
+
+
+def register(app):
+    _ua_pay_register(app)
+    try:
+        import ua_pay_bot
+        ua_pay_bot.register(app)
+    except Exception as e:
+        log.warning('ua_pay_bot не подключён: %s', e)
+
+
+# CRM-HOME-BUTTON-001: the persistent «🏠 Главная» button at the bottom of the chat (module ua_home_button).
+_ua_home_button_register = register
+
+
+def register(app):
+    _ua_home_button_register(app)
+    try:
+        import ua_home_button
+        ua_home_button.register(app)
+    except Exception as e:
+        log.warning('ua_home_button не подключён: %s', e)
+
+
+# CRM-BOT-PROFILE-001: description, profile line and «Меню» captions in Telegram (module ua_bot_profile).
+_ua_bot_profile_register = register
+
+
+def register(app):
+    _ua_bot_profile_register(app)
+    try:
+        import ua_bot_profile
+        ua_bot_profile.register(app)
+    except Exception as e:
+        log.warning('ua_bot_profile не подключён: %s', e)
+
+
+# TELEGRAM-KEY-BOT: the owner's Telegram API key message, handled before all other handlers (module ua_telegram_key).
+_ua_telegram_key_register = register
+
+
+def register(app):
+    _ua_telegram_key_register(app)
+    try:
+        import ua_telegram_key
+        ua_telegram_key.register(app)
+    except Exception as e:
+        log.warning('ua_telegram_key не подключён: %s', e)
