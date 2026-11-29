@@ -1,11 +1,13 @@
 const { chromium, devices } = require('playwright'); const fs = require('fs'); const path = require('path');
-const LOGIN = require('path').join(__dirname, '..', 'ua-login.js');
+// The script text lives in ../ua_login_js.py (JS = r'''…''').
+const LOGIN_PY = require('fs').readFileSync(require('path').join(__dirname, '..', 'site_menu_001', 'ua_login_js.py'), 'utf8');
+const LOGIN_JS = LOGIN_PY.slice(LOGIN_PY.indexOf("JS = r'''") + 9, LOGIN_PY.lastIndexOf("'''"));
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 2 });
   const p = await ctx.newPage(); const errors = []; p.on('pageerror', e => errors.push(String(e)));
   const url = 'https://www.uaart.com.ua/video/korea.html'; let logged = false;
   await p.route(url, r => r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: fs.readFileSync('out/korea.html') }));
-  await p.route('**/video/order/ua-login.js*', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(LOGIN) }));
+  await p.route('**/video/order/ua-login.js*', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: LOGIN_JS }));
   await p.route('**/api/auction/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ client: logged ? { name: 'Тест', limit_usd: 5000 } : null }) }));
   await p.route('**/api/auction/login', r => { const d = JSON.parse(r.request().postData()); logged = d.password === 'good';
     r.fulfill({ status: logged ? 200 : 401, contentType: 'application/json', body: JSON.stringify(logged ? { client: { name: 'Тест', limit_usd: 5000 } } : { error: 'login' }) }); });

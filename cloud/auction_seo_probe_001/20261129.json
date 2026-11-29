@@ -1,0 +1,976 @@
+{
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2312.046541,
+    "next_reset_time": "2026-11-30T10:35:19+00:00"
+  },
+  "files": {
+    "analitika_bot.py": {
+      "bytes": 2573,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T07:58:26Z",
+      "sha256": "58b6a0635398f3fbeee288f105f2bd4fc7b46e02502e67fd2c608a479d0a0066"
+    },
+    "analitika_knopka.py": {
+      "bytes": 3012,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T07:58:26Z",
+      "sha256": "a1d6918d22f184d3206feb3216467c9faeaa4fea0401dada477c7d01ab372307"
+    },
+    "analitika_wsgi.py": {
+      "bytes": 3057,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T06:34:29Z",
+      "sha256": "87d88046b79e7f18bb95cf55782b77b487545a16f81f4fd09c9323a24d83e125"
+    },
+    "analitika_yadro.py": {
+      "bytes": 18585,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T06:34:29Z",
+      "sha256": "25321be0209ce2e34d1b5dae969da863b79737d2a5477cab327dc654e9aef751"
+    },
+    "cars_ui.py": {
+      "bytes": 217779,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T10:14:08Z",
+      "sha256": "55a60f41d36f591c3c955f1d3a8b71d9fa9c7c28e5bf105c532a9e48f90bf9b7"
+    },
+    "catalog_design_guard.py": {
+      "bytes": 24956,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T07:14:58Z",
+      "sha256": "6f3de61717e01ccc3406278e14cc51f978fb5932530a0647907002494e19ad24"
+    },
+    "japan_auction/__init__.py": {
+      "bytes": 0,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "japan_auction/job.py": {
+      "bytes": 9121,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "54881e1d2ee6b2806bdd0b17f9b9aca1ed8e93bdd1b3882e50c43c6d77d5fed1"
+    },
+    "japan_auction/lot_page.py": {
+      "bytes": 3161,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "c0af35ac900d3d69184fa57eb29dba65149cc5ba5d6df29fd4ce9d702dff879e"
+    },
+    "japan_auction/money.py": {
+      "bytes": 1036,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "3f65c7252023030e652971071def655a117e9a80d2f5861513e6565b42ab881c"
+    },
+    "japan_auction/photos.py": {
+      "bytes": 2978,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "4c9186f6828f82142b9bba7b005b3f62657a5fa1385000df82e81f4586ead17b"
+    },
+    "japan_auction/search.py": {
+      "bytes": 4028,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "72d62a1c76ba7359a9e77525f48e215be174698c6361ce8ed7442f730e90a09c"
+    },
+    "japan_auction/trim_words.py": {
+      "bytes": 7589,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T04:49:34Z",
+      "sha256": "25b272e868eb3b70bb495ce4dc39710425b4f3d20b2539f18ba7f36f7350afdb"
+    },
+    "japan_auction/views.py": {
+      "bytes": 4100,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T14:17:46Z",
+      "sha256": "0eabd2909fc06c1d941d667fc32a42aedb096cd504ba97fb73ccad99f3dbfcbd"
+    },
+    "japan_ticker_job.py": {
+      "bytes": 160,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:40:33Z",
+      "sha256": "cc8da0bc4a594d71e91f05bff0e6cfb0800465a3324abaf6e242ab9fdf2b615f"
+    },
+    "konteyner.py": {
+      "bytes": 26014,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T03:46:17Z",
+      "sha256": "6e588b82361958d70b34a759026cfff0178c58e98f127d9f3fc03b1812a1232d"
+    },
+    "korea_auction/__init__.py": {
+      "bytes": 0,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "korea_auction/alert.py": {
+      "bytes": 2768,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "5ce013152e510547e0b66b5d1c05bfe91fd921bcff896d82c53e0783e98ae5d7"
+    },
+    "korea_auction/catalog.py": {
+      "bytes": 3326,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "19fd0295b2d0221e348952177191d6c4a2061caed825f4b8ff4ed4fa2ac2f629"
+    },
+    "korea_auction/check.py": {
+      "bytes": 1559,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "a039d4f87fa3dd545d54c06da23d5eea132a06d5905006b2e51a3820e6df2815"
+    },
+    "korea_auction/collect.py": {
+      "bytes": 8419,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T14:17:46Z",
+      "sha256": "2f245e313ee3adb43476c3945dbb42b471ca789522098e68c2a932d5a1854fbe"
+    },
+    "korea_auction/color.py": {
+      "bytes": 1142,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "7040bd2dfb3546534ef8eabe14a55a13c70fdde19bb56308ddcd12cbe13ad501"
+    },
+    "korea_auction/country_tabs.py": {
+      "bytes": 5905,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "100334b589f8b8e59e78860207ac296dbccece42c357fc2cbee545a520db15c4"
+    },
+    "korea_auction/drive.py": {
+      "bytes": 2225,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "8de0f090a74441282346da98b5604b08745fbc25e1388a2bf67dbf89203c7dce"
+    },
+    "korea_auction/fuel.py": {
+      "bytes": 737,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "4a51b053b72dec115e5a5468f843199071598229a0bdce56ee46562404e8c676"
+    },
+    "korea_auction/holidays.py": {
+      "bytes": 388,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "68768be6f5b929211006b519d4761d7fd0322002f2f9f5e8f644f0d30156b79e"
+    },
+    "korea_auction/house_days.py": {
+      "bytes": 2617,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "73aa206c2b2e2bb3003dc9781f77cbf3e3532bc292fc23ead97d8d25952e9665"
+    },
+    "korea_auction/html_tools.py": {
+      "bytes": 2273,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "2baacd8a4ed1402b352c70c14475954eedd0c1aff98aa602fcab1a6ad20a9802"
+    },
+    "korea_auction/job.py": {
+      "bytes": 20280,
+      "changed_since_26_11": true,
+      "hits": {
+        "korea.html": [
+          27
+        ]
+      },
+      "mtime": "2026-11-27T11:19:50Z",
+      "sha256": "0227249a43f52f1068e5fd1440a5e1c38bc1b9066cb28ed0d2f9b36534ef5ef0"
+    },
+    "korea_auction/lots.py": {
+      "bytes": 4133,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "db18b0c94a2f5128dc0f1cb4b356dfb6d713b25f4d1260b44cd0e06d90528d24"
+    },
+    "korea_auction/model_lots.py": {
+      "bytes": 3712,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "13b43e123fd08137a991e87d23f399e8a0012d40e8de32f748b9f39e5f769a10"
+    },
+    "korea_auction/names.py": {
+      "bytes": 2182,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T14:17:46Z",
+      "sha256": "88c4af41aa84fb835e4744fd08f2b6c916a46f2f74796964261e3e58a954516e"
+    },
+    "korea_auction/nbu.py": {
+      "bytes": 1020,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "0b1abeb8a940b3ccd70e31a4eecc8e8e5cbcaf24c528fc38ac9d56152f148b25"
+    },
+    "korea_auction/prices.py": {
+      "bytes": 3218,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "491c3fb95371c86c2e37100ebff91506cecc8fd250eecac45b7c875c8b4f6a33"
+    },
+    "korea_auction/public.py": {
+      "bytes": 2568,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T14:17:46Z",
+      "sha256": "2fc0b9ca168679324de0eaf048649064507bb44611d5956dd70e4e5b5b50faca"
+    },
+    "korea_auction/rollover.py": {
+      "bytes": 1560,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "4bc8a99d5bc4b7a9e08fc50decb1d4226012be135ca79a58b3fd2f7b58c74650"
+    },
+    "korea_auction/schedule.py": {
+      "bytes": 1367,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "b02a576af1f29ed5314ec260ea6920975cedcfd0ec765dbe610483ef5592c89a"
+    },
+    "korea_auction/selection.py": {
+      "bytes": 4131,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "895c4eda62e2fb829d8d48eb15a62f87d62f6f40898ae2cd8c2b0684595e6eeb"
+    },
+    "korea_auction/session.py": {
+      "bytes": 1593,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "a39f03ec675ad2f8817efbcd76ef81e3d11bfd647ed4992ec65a1b2db79c18f9"
+    },
+    "korea_auction/ticker.py": {
+      "bytes": 36854,
+      "changed_since_26_11": true,
+      "hits": {
+        "japan.html": [
+          16
+        ],
+        "korea.html": [
+          14,
+          15
+        ],
+        "usa.html": [
+          18
+        ]
+      },
+      "mtime": "2026-11-29T02:18:18Z",
+      "sha256": "325c80f2bb25fcaff476f35fea7bf053a24770f9d9be8ac9abcbae586a9545bb"
+    },
+    "korea_auction/week_tile.py": {
+      "bytes": 2980,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "29c689d4cf06409a4f6fdac10d3c47fd50d47dd36c7e36f491651a42eb79b38d"
+    },
+    "lead_bot.py": {
+      "bytes": 101470,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff"
+    },
+    "lotte_auction/__init__.py": {
+      "bytes": 0,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lotte_auction/accounts.py": {
+      "bytes": 3063,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "e031a2de9c7c4b7f2ac7583a7082fd966a60bfe6c37c3fc4174f261cf8ac86f6"
+    },
+    "lotte_auction/check.py": {
+      "bytes": 1267,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "a10ebd832cc55d50d512c31e8a2200094385b2d4d48f583d59387304a4177810"
+    },
+    "lotte_auction/job.py": {
+      "bytes": 6580,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "6e03b2be5dc9e6b4e9c3f8de7861fa14acfaf18c5ce86f42a2408a0acbf0271e"
+    },
+    "lotte_auction/listing.py": {
+      "bytes": 6422,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "79078f4264cc5152d3f4346913a0dcad7711dcf04c3101d6cdec0345d572ed43"
+    },
+    "lotte_auction/site.py": {
+      "bytes": 5587,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "5bacb22bcf81daef72ed7b029a5a4fe19f6d554961378b94e0b4b10fc07dc77c"
+    },
+    "lotte_job.py": {
+      "bytes": 160,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "855fdf51732e75114ee4c80b83f2b0f147b88f11d1a29e5e075b501e318e9afe"
+    },
+    "master_card.py": {
+      "bytes": 148079,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T05:48:38Z",
+      "sha256": "3778e3c2dd128fdd1aca8425ab9ccdbf35532d3164da4cdd9e6a130bf27ec338"
+    },
+    "site_ge_inject.py": {
+      "bytes": 6563,
+      "changed_since_26_11": true,
+      "hits": {
+        "inject_html": [
+          7,
+          40,
+          41,
+          46,
+          47,
+          52,
+          53,
+          58,
+          59,
+          64,
+          65,
+          70,
+          71,
+          76,
+          77,
+          82,
+          83,
+          88,
+          89,
+          94,
+          95,
+          100,
+          101,
+          108,
+          109,
+          115,
+          116,
+          121,
+          122
+        ]
+      },
+      "mtime": "2026-11-27T07:06:48Z",
+      "sha256": "4062bb297edfe3bf21cb85f4570cc92682f12dea4aa4aa13560b8f9987b2c44f"
+    },
+    "stranica.py": {
+      "bytes": 203546,
+      "changed_since_26_11": true,
+      "hits": {
+        "inject_html": [
+          1693,
+          1694,
+          1776,
+          1777,
+          3385,
+          3386
+        ]
+      },
+      "mtime": "2026-11-26T05:48:38Z",
+      "sha256": "cdb93ea4e17b11732c83fb1da6f397f11357bdaec9e3a238b88851a90c6286a6"
+    },
+    "ua_ai_key.py": {
+      "bytes": 3326,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "a39254d57463ddf354936544c59969922e7e2457201534158eaf21202c3f3624"
+    },
+    "ua_auction_clients_view.py": {
+      "bytes": 14365,
+      "changed_since_26_11": true,
+      "hits": {
+        "korea.html": [
+          28
+        ]
+      },
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "571aeb5c98ef23687362b1c74481e7154b663d65c9e84aeda9c2a9edd08625a0"
+    },
+    "ua_auction_login.py": {
+      "bytes": 11645,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T15:55:54Z",
+      "sha256": "5ae4ef227dc123820d6994e92becedaff1f1f759cc194f28a982f3001348333c"
+    },
+    "ua_auction_summary.py": {
+      "bytes": 3256,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T07:06:48Z",
+      "sha256": "cc2894e593a733db1595f27acec34880858c097f896299720d94af139a8c242b"
+    },
+    "ua_auction_web.py": {
+      "bytes": 12738,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T18:32:19Z",
+      "sha256": "4d0e0408b262809da07dbab57877f4feb1487c94220c8bca670ab4bde3bb80a9"
+    },
+    "ua_bot_guard.py": {
+      "bytes": 2079,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T06:34:29Z",
+      "sha256": "e1243d11268f48de8b23b950b7b57078eed47379a058a8c61654c99cd126fa57"
+    },
+    "ua_brand_home.py": {
+      "bytes": 2396,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-28T07:18:41Z",
+      "sha256": "7e296af87c9b6d74a0cb67b8a78a6e5ce3f7ce28d400ac205ae80a3ff8760e74"
+    },
+    "ua_car_country.py": {
+      "bytes": 2586,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T03:46:17Z",
+      "sha256": "4658f6ba820d81cdf0f9c486680aa660c39eeafb0cc32f53894631d9d531ec06"
+    },
+    "ua_card_lang.py": {
+      "bytes": 14631,
+      "changed_since_26_11": false,
+      "hits": {},
+      "mtime": "2026-11-19T11:07:11Z",
+      "sha256": "5b3a88cff0ec981ebf627c3d1df43ca088af321cb4ad3b7c6273e090e119c604"
+    },
+    "ua_card_lang_job.py": {
+      "bytes": 2174,
+      "changed_since_26_11": false,
+      "hits": {
+        "korea.html": [
+          24,
+          28
+        ]
+      },
+      "mtime": "2026-11-13T06:56:57Z",
+      "sha256": "4e4a1f5d99c77b12b77fd34d1dc8d83977f0eb545fe5202a221a97b7fdc161bb"
+    },
+    "ua_client_future.py": {
+      "bytes": 5039,
+      "changed_since_26_11": true,
+      "hits": {
+        "korea.html": [
+          6
+        ]
+      },
+      "mtime": "2026-11-29T18:32:19Z",
+      "sha256": "c485bdffe65830c3fbe3fcd06941d39049e7263b905b002ad48605496a8b7de9"
+    },
+    "ua_client_search.py": {
+      "bytes": 2526,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T18:32:19Z",
+      "sha256": "f53cacd779caec69c068b8bcaaa011e9d849a6f0c81cd5f5685e52333261028f"
+    },
+    "ua_country_site.py": {
+      "bytes": 3366,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T07:14:58Z",
+      "sha256": "73ae7f52035733a2bdd28d2302bdd77d54cb687e5f31df04445c5fa620325a95"
+    },
+    "ua_crm_orders.py": {
+      "bytes": 7467,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T06:40:22Z",
+      "sha256": "2b4e2319e75cad1c72e62b31f9e6d7c911153c66b1183c989689c9b1dcbe1feb"
+    },
+    "ua_delivery_status.py": {
+      "bytes": 3557,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T03:46:17Z",
+      "sha256": "eb73c6e82f96fca88e5ee2ac2e206383aa7aeaf4d345ba44a8dcd0859d222692"
+    },
+    "ua_google_tag.py": {
+      "bytes": 3375,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T03:49:25Z",
+      "sha256": "078d8bbeb8b8e5889c7b1f4e446d3042ff556066080bea5daaa854fcb4c4d4b8"
+    },
+    "ua_head_block.py": {
+      "bytes": 1279,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T09:07:55Z",
+      "sha256": "d2f5dbead3de3678ef4f74d27b602ae69a239cf6a1014595894c29767aa29c75"
+    },
+    "ua_header_nav.py": {
+      "bytes": 4747,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-28T08:20:06Z",
+      "sha256": "b266410d91eb7ae105b07f9ecac26c63c1f075b7078b90c26fae001b2baa36dd"
+    },
+    "ua_home_blocks.py": {
+      "bytes": 2735,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T03:29:02Z",
+      "sha256": "18401380e3a92e574dfe0774efd7f30ae7765a35a8e94cd06c91f222181ef85c"
+    },
+    "ua_korea_home.py": {
+      "bytes": 11985,
+      "changed_since_26_11": false,
+      "hits": {
+        "korea.html": [
+          5,
+          22,
+          75,
+          136,
+          137
+        ]
+      },
+      "mtime": "2026-11-10T18:33:30Z",
+      "sha256": "2549a9289919abbd55316208e2d28a11bfa3d98da22e33ab634056032dcff96e"
+    },
+    "ua_korea_ru.py": {
+      "bytes": 5508,
+      "changed_since_26_11": false,
+      "hits": {
+        "korea.html": [
+          1,
+          3,
+          7,
+          16,
+          17,
+          18,
+          90,
+          109
+        ]
+      },
+      "mtime": "2026-11-13T06:56:57Z",
+      "sha256": "8e561c695dacfeee21745908ea6c3f7c0bbd6746c205427f0b7712fc30ae9bf7"
+    },
+    "ua_lang_bar.py": {
+      "bytes": 3498,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T09:07:55Z",
+      "sha256": "34a623dcd79439b34cbee2607349930d9da23e7e9263fbd81c06698754d7574a"
+    },
+    "ua_layout_reserve.py": {
+      "bytes": 2484,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T03:29:02Z",
+      "sha256": "566a431552dd6deea97314c6a8f5c12507e534d2f4953b6bd64333465979eba3"
+    },
+    "ua_lcp_photo.py": {
+      "bytes": 1759,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T09:07:55Z",
+      "sha256": "7bc79d5878ac78e12cda98a33b35a0a978fd46123b0a208e7660892b521765bc"
+    },
+    "ua_logo_c.py": {
+      "bytes": 1981,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-28T07:18:41Z",
+      "sha256": "c1e35eecd094427695f20b0c15f6b3e2594826e606d8930f1ef32f5991b9d17b"
+    },
+    "ua_lot_ai.py": {
+      "bytes": 7620,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "751816d5b81c8a330b89caf7f6260cba9a7006e17d8c4f24e9e1388891580c89"
+    },
+    "ua_lot_alerts.py": {
+      "bytes": 29743,
+      "changed_since_26_11": true,
+      "hits": {
+        "korea.html": [
+          7,
+          16,
+          30,
+          125,
+          463,
+          504
+        ]
+      },
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "002ff1b6979db26e05d9396d4256409a5c114a15cd91b53c43e910f6c505af91"
+    },
+    "ua_lot_alerts_bot.py": {
+      "bytes": 12527,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "a7b1328bf15b8e1ef25a1d05de16da0d4c44691763f2922cdb5dc419efc30783"
+    },
+    "ua_lot_alerts_telegram.py": {
+      "bytes": 7880,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "5eb00e11b4492158c5dc21bf62795a4002c434f1ac24e6dfb996d946ae96bee6"
+    },
+    "ua_lot_alerts_view.py": {
+      "bytes": 3711,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "590cf881056b6c8aba206a78e7365d0657e0aae5549fd27d8bef8c8e7239c33c"
+    },
+    "ua_lot_alerts_web.py": {
+      "bytes": 13343,
+      "changed_since_26_11": true,
+      "hits": {
+        "korea.html": [
+          12
+        ]
+      },
+      "mtime": "2026-11-29T18:32:20Z",
+      "sha256": "b9fe096096c23841358a7c5007cf7e6231b5b7844c33b242f77b69285027f948"
+    },
+    "ua_lot_sources.py": {
+      "bytes": 4273,
+      "changed_since_26_11": true,
+      "hits": {
+        "japan.html": [
+          18
+        ],
+        "korea.html": [
+          5,
+          18
+        ],
+        "usa.html": [
+          18
+        ]
+      },
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "4da2a4f7cba3d55efbf8af5040425e251e0bc9c6977ad86e6a383ad661b8f3d0"
+    },
+    "ua_menu_extra.py": {
+      "bytes": 1878,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "8207c9dee7db5f7063512865c352ad85c995e670abb1891fe6e164ccd5b95f26"
+    },
+    "ua_mobile_comfort.py": {
+      "bytes": 1824,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T09:07:55Z",
+      "sha256": "bc5f48b409f059071eda4e1bb15cfac36c22d72d636417a76f10f6019c972131"
+    },
+    "ua_review_link.py": {
+      "bytes": 2974,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T06:40:22Z",
+      "sha256": "92714c9462dcc0fd3c8b7ef66018d054f264adfad2fa500b0429d69ab166a375"
+    },
+    "ua_search_home.py": {
+      "bytes": 13963,
+      "changed_since_26_11": true,
+      "hits": {
+        "japan.html": [
+          8,
+          23,
+          59,
+          183
+        ],
+        "korea.html": [
+          8,
+          20,
+          21,
+          59,
+          86,
+          182,
+          183
+        ],
+        "usa.html": [
+          22,
+          59
+        ]
+      },
+      "mtime": "2026-11-27T07:06:48Z",
+      "sha256": "e34214fc24d2a4c76aee08019888c6752d1bd6aaac62a67474c53106f0963e8f"
+    },
+    "ua_seo_index.py": {
+      "bytes": 2442,
+      "changed_since_26_11": false,
+      "hits": {},
+      "mtime": "2026-11-13T13:39:24Z",
+      "sha256": "b11667ec23bb84c237955bb5d829621f7f65cf6ef17b325a69a3e292f77c27d3"
+    },
+    "ua_seo_metadata.py": {
+      "bytes": 19214,
+      "changed_since_26_11": true,
+      "hits": {
+        "CORE": [
+          19,
+          81,
+          209
+        ]
+      },
+      "mtime": "2026-11-28T08:20:06Z",
+      "sha256": "298aab81403d5a763c68cd831b4d7c7710a7f8a31f383e74c53f122772258b03"
+    },
+    "ua_seo_price.py": {
+      "bytes": 1148,
+      "changed_since_26_11": true,
+      "hits": {
+        "inject_html": [
+          4
+        ]
+      },
+      "mtime": "2026-11-28T05:17:14Z",
+      "sha256": "526184086924e1512aaecf275eb821fd641a9c17b15820c5826a57d91490bfd1"
+    },
+    "ua_seo_sitemap.py": {
+      "bytes": 3394,
+      "changed_since_26_11": false,
+      "hits": {
+        "CORE": [
+          16,
+          48
+        ],
+        "korea.html": [
+          16
+        ],
+        "sync_after_write": [
+          82
+        ]
+      },
+      "mtime": "2026-11-13T06:56:57Z",
+      "sha256": "92c3d433d4762cad3d2b46e937938963040b615553077f959d78cb3374c47f1a"
+    },
+    "ua_site_counters.py": {
+      "bytes": 17334,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T05:48:38Z",
+      "sha256": "db2852fb83455a4eb6bec178dafa3fea7b693807b470e5386422df30525b5dba"
+    },
+    "ua_site_login_note.py": {
+      "bytes": 5135,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T12:59:55Z",
+      "sha256": "112548ef63e3877dded0f510ce8c6c2adb177c392d8c609f68c41fc5dcbebfb9"
+    },
+    "ua_site_managers.py": {
+      "bytes": 2676,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "bf4e7b675b82380bcc40c5265566ca69a4d47be2ad2689b71802c4a25ad5662f"
+    },
+    "ua_site_managers_bot.py": {
+      "bytes": 7907,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "ea5ebdc3e304fc3b6dee43eb7492b053454e48f0d2f2e5a567ec2741f9e0a200"
+    },
+    "ua_site_managers_join.py": {
+      "bytes": 13072,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "9f3ffecd7cbe0d045843ef8f6ea6beb2eebdc569ba3a2be1b26e594cefe89ed8"
+    },
+    "ua_site_managers_view.py": {
+      "bytes": 5810,
+      "changed_since_26_11": true,
+      "hits": {
+        "korea.html": [
+          13
+        ]
+      },
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "73032eb9522998ce8b5a1838d6ce99a3b091a37a72fc5e859627c72e20222aa6"
+    },
+    "ua_site_roles.py": {
+      "bytes": 4894,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T17:44:25Z",
+      "sha256": "13ff282999eaf9e44ac5e31fbedfe459e36289ae5c2b06b2d611f6d0d176a784"
+    },
+    "ua_stage_catalog_sync.py": {
+      "bytes": 11465,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T05:48:38Z",
+      "sha256": "75ee56376927604198d60970e03a78dc1fc318c74bb718580f9c79657b80fa64"
+    },
+    "ua_tg_nick.py": {
+      "bytes": 2655,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T09:33:46Z",
+      "sha256": "5a9f98e83faf078d2a1f1575e2780343a20d3f97e3cca5ebb655b8cb354e9c4a"
+    },
+    "ua_visitors_bot.py": {
+      "bytes": 5546,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T07:58:26Z",
+      "sha256": "751c6bd7e9722f9fc51a3fc95d549a0991f7870b00004091f4412eb7308ea28b"
+    },
+    "ua_visitors_ua.py": {
+      "bytes": 7796,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-26T07:58:26Z",
+      "sha256": "dd576d07ee25329baba5c312873cabc87bf729e4293b3e14227e0c40adf18cef"
+    },
+    "ua_work_tg.py": {
+      "bytes": 11194,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T12:59:55Z",
+      "sha256": "e33711c36ad3dac5f885c85beedf76caf57e0ce633c6fc5570ba25910a8866e0"
+    },
+    "usa_auction/__init__.py": {
+      "bytes": 0,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "usa_auction/fetch.py": {
+      "bytes": 1985,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "bc172cd46dde788345a7a67d0dbd89b4d8def0b8afbb17d7c99d024a133370e0"
+    },
+    "usa_auction/job.py": {
+      "bytes": 11094,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T07:10:33Z",
+      "sha256": "154451c2178b9c8673154098f2841dd5c8a259decd5a0bb35e4f15e92557e9bf"
+    },
+    "usa_auction/pages.py": {
+      "bytes": 6592,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T02:18:18Z",
+      "sha256": "8f8e437ab2a69b4c6c621c31579cb2ae6167cdc02ded906bf89fa1616f9bf550"
+    },
+    "usa_auction/selection.py": {
+      "bytes": 4398,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T07:10:33Z",
+      "sha256": "9d436345f5f1103b2b19e47e5888e9b65f58d1c6b0351ed46c8d2f1215eca49d"
+    },
+    "usa_auction/views.py": {
+      "bytes": 3538,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-29T02:18:18Z",
+      "sha256": "f904f912f241ce46246855b4634acb3b5cf0fd0392965c27662f345815013768"
+    },
+    "usa_costs.py": {
+      "bytes": 1078,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T00:44:28Z",
+      "sha256": "4f3298b88ecb01639f27bf235bb0fe627165e43a439bfc92296cbb6796cd19f3"
+    },
+    "usa_tariffs_sync.py": {
+      "bytes": 5152,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T00:44:28Z",
+      "sha256": "05eb1124c883cbda1340266cbc2072bd2913136a63f37f0eeebd65ec67e9b42b"
+    },
+    "usa_ticker_job.py": {
+      "bytes": 149,
+      "changed_since_26_11": true,
+      "hits": {},
+      "mtime": "2026-11-27T11:19:51Z",
+      "sha256": "080f34f1efff843e59afdb33d734cb8a42bc521b639d206f18ac9f06088c6f34"
+    }
+  },
+  "full_sources": {
+    "korea_auction/ticker.py": "\"\"\"Home-page ticker HTML (uk/ru/ka via the site's data-* language attributes).\n\nPure function of the collected JSON: no network, no site access. Self-contained block:\nscoped CSS + a small script. A slider (owner 2026-11-10): one card on from the next every 2 seconds, arrows to page\nby hand; a touch, hover or arrow pauses the automatic step for a few seconds; reduced motion: no automatic step.\n\"\"\"\nfrom datetime import datetime, timedelta, timezone\nfrom html import escape\nfrom zoneinfo import ZoneInfo\n\nfrom . import country_tabs\nfrom .fuel import key as fuel_key\n\nLINK = 'korea.html#lots'  # the lot list on the Korea page\nLOT_LINK = 'korea.html#lot-%s'  # a lot card opens that lot's card (owner 2026-11-10)\nJAPAN_LOT_LINK = 'japan.html#lot-%s'  # JAPAN-LHD-001: a Japan card opens its lot on the Japan page\nJAPAN_EVERY = 3  # JAPAN-LHD-001: a Japan card after every 3 Korea cards in the common ticker\nUSA_LINK = 'usa.html'  # USA-LOTS-001: a USA card opens the USA page\nUSA_EVERY = 4  # USA-LOTS-001: a USA card after every 4 cards of the Korea-and-Japan ticker (about as many as Japan)\n\nT = {\n    'tomorrow': ('Завтра аукціон', 'Завтра аукцион', 'ხვალ აუქციონი'),\n    'auction': ('Аукціон', 'Аукцион', 'აუქციონი'),\n    'start': ('старт', 'старт', 'საწყისი'),\n    'left': ('до торгів', 'до торгов', 'ვაჭრობამდე'),\n    # KOREA-TIME-001 (owner 2026-11-12): the auction start in Korea time and Kyiv time; the weekday (owner 2026-11-13)\n    'when': ('Торги {d} · {k} Корея · {u} Київ', 'Торги {d} · {k} Корея · {u} Киев',\n             'ვაჭრობა {d} · {k} კორეა · {u} კიევი'),\n    'hot': ('Нижче звичайної ціни', 'Ниже обычной цены', 'ჩვეულებრივ ფასზე იაფი'),\n    'score': ('оцінка', 'оценка', 'შეფასება'),\n    'km': ('км', 'км', 'კმ'),\n    # the auction lists no lots yet (TICKER-FIX3-001): the tile and the owner's cars only\n    'lead_wait': ('Нові лоти аукціону — незабаром', 'Новые лоты аукциона — скоро', 'აუქციონის ახალი ლოტები — მალე'),\n    'count_wait': ('Лоти наступних торгів з’являться найближчим часом — доступ після договору',\n                   'Лоты следующих торгов появятся в ближайшее время — доступ после договора',\n                   'შემდეგი ვაჭრობის ლოტები მალე გამოჩნდება — წვდომა ხელშეკრულების შემდეგ'),\n    # KOREA-TILE-001 (owner 2026-11-13): the yellow tile always shows today's car count and the next auction date\n    'lead_today': ('Сьогодні на торгах', 'Сегодня на торгах', 'დღეს ვაჭრობაზე'),\n    'cars': ('авто', 'авто', 'ავტო'),\n    'lead_day': ('Торги {d}', 'Торги {d}', 'ვაჭრობა {d}'),  # «Торги Вт, 17.11» (owner 2026-11-13)\n    # KOREA-WEEKTILE-001 (owner 2026-11-19): the week on the tile, as the Korea page day buttons write it, and the clocks\n    'week_today': ('Сьогодні, {d}', 'Сегодня, {d}', 'დღეს, {d}'),\n    'soon': (\"Лоти з'являться за 1–2 дні\", 'Лоты появятся за 1–2 дня', 'ლოტები გამოჩნდება 1–2 დღეში'),\n    'dayoff': ('Вихідний', 'Выходной', 'დასვენების დღე'),\n    'none': ('Аукціонів немає', 'Аукционов нет', 'აუქციონები არ არის'),\n    'tz_korea': ('Корея', 'Корея', 'კორეა'), 'tz_kyiv': ('Київ', 'Киев', 'კიევი'),\n    # JAPAN-LHD-001 (owner 2026-11-27: every ticker card says its country, in the site's style; Japan: left-hand drive)\n    'flag_korea': ('Корея', 'Корея', 'კორეა'), 'flag_japan': ('Японія', 'Япония', 'იაპონია'),\n    'tz_japan': ('Японія', 'Япония', 'იაპონია'),\n    # USA-LOTS-001 (owner 2026-11-27): the USA cars of IAAI in the common ticker\n    'flag_usa': ('США', 'США', 'აშშ'),\n    'when_usa': ('Торги {d} · {u} Київ', 'Торги {d} · {u} Киев', 'ვაჭრობა {d} · {u} კიევი'),\n    'runs': ('на ходу', 'на ходу', 'მოძრავი'),\n    'buy_now': ('купити зараз', 'купить сейчас', 'ახლავე ყიდვა'),\n    'value_us': ('ціна в США', 'цена в США', 'ფასი აშშ-ში'),\n    'price_ask': ('ціна — за запитом', 'цена — по запросу', 'ფასი — მოთხოვნით'),  # USA-LOTS-FIX-005\n    'km_tbd': ('пробіг уточнюється', 'пробег уточняется', 'გარბენი ზუსტდება'),  # USA-LOTS-FIX-005: no «0 км»\n    'dmg_minor': ('дрібні вм’ятини, подряпини', 'мелкие вмятины, царапины', 'მცირე ჩაღრმავებები, ნაკაწრები'),\n    'dmg_wear': ('звичайний знос', 'обычный износ', 'ჩვეულებრივი ცვეთა'),\n    'dmg_hail': ('сліди граду', 'следы града', 'სეტყვის კვალი'),\n    'when_japan': ('Торги {d} · {k} Японія · {u} Київ', 'Торги {d} · {k} Япония · {u} Киев',\n                   'ვაჭრობა {d} · {k} იაპონია · {u} კიევი'),\n    'lhd': ('ліве кермо', 'левый руль', 'მარცხენა საჭე'),\n    'japan_only': ('🇯🇵 Тільки авто з лівим кермом', '🇯🇵 Только авто с левым рулём',\n                   '🇯🇵 მხოლოდ მარცხენასაჭიანი ავტომობილები'),\n    'japan_bought': ('★ У нас · викуплено в Японії', '★ У нас · выкуплено в Японии', '★ ჩვენთან · შეძენილია იაპონიაში'),\n    # an auction house's start in Kyiv time, on its tile tag (owner 2026-11-13: «старт время по Украине»)\n    'house_start': ('старт {u} Київ', 'старт {u} Киев', 'დაწყება {u} კიევი'),\n    'access': ('доступ після договору', 'доступ после договора', 'წვდომა ხელშეკრულების შემდეგ'),\n    # what the lot score means, on the yellow tile (owner 2026-11-11), per the auction house rules (Auto Hub):\n    # first letter = accident grade A-F, second = exterior grade (panels to repair now) A, B, C, D, F (no E)\n    'acc': ('1-ша літера оцінки — аварії', '1-я буква оценки — аварии', 'შეფასების 1-ლი ასო — ავარია'),\n    'acc_A': ('без аварій, деталі не мінялись', 'без аварий, детали не менялись', 'უავარიო, დეტალები არ შეცვლილა'),\n    'acc_B': ('рихтували зовнішні деталі', 'рихтовали наружные детали', 'გარე დეტალები გასწორებულია'),\n    'acc_C': ('міняли зовнішні деталі або рихтували каркас', 'меняли наружные детали или рихтовали каркас',\n              'გარე დეტალები შეცვლილია ან ჩონჩხი გასწორებულია'),\n    'acc_D': ('міняли другорядні деталі каркаса', 'меняли второстепенные детали каркаса',\n              'ჩონჩხის მეორეხარისხოვანი დეტალები შეცვლილია'),\n    'acc_E': ('міняли основні деталі каркаса', 'меняли основные детали каркаса', 'ჩონჩხის მთავარი დეტალები შეცვლილია'),\n    'acc_F': ('утоплений, тотал, розпил', 'утопленник, тотал, распил', 'წყალში ნამყოფი, ტოტალი, ნაწილებისგან აწყობილი'),\n    # SEARCH-HOME-001 (owner 2026-11-26): the score legend is the Korean auctions' grading\n    'legend_title': ('🇰🇷 Оцінка стану — аукціони Кореї', '🇰🇷 Оценка состояния — аукционы Кореи',\n                     '🇰🇷 მდგომარეობის შეფასება — კორეის აუქციონები'),\n    'ext': ('2-га літера — зовнішній вигляд зараз', '2-я буква — внешний вид сейчас', 'მე-2 ასო — გარეგნობა ახლა'),\n    'ext_A': ('ремонт не потрібен', 'ремонт не нужен', 'შეკეთება არ სჭირდება'),\n    'ext_B': ('1–3 деталі під ремонт', '1–3 детали под ремонт', '1–3 დეტალი შესაკეთებელი'),\n    'ext_C': ('4–6 деталей під ремонт', '4–6 деталей под ремонт', '4–6 დეტალი შესაკეთებელი'),\n    'ext_D': ('7–9 деталей під ремонт', '7–9 деталей под ремонт', '7–9 დეტალი შესაკეთებელი'),\n    'ext_F': ('10 і більше деталей під ремонт', '10 и больше деталей под ремонт', '10 და მეტი დეტალი შესაკეთებელი'),\n    'kiev': ('★ У нас · у Києві', '★ У нас · в Киеве', '★ ჩვენთან · კიევში'),\n    'georgia': ('★ У нас · в дорозі, у Грузії', '★ У нас · в пути, в Грузии', '★ ჩვენთან · გზაში, საქართველოში'),\n    'sea': ('★ У нас · в дорозі, на поромі', '★ У нас · в пути, на пароме', '★ ჩვენთან · გზაში, ბორანზე'),\n    'korea': ('★ У нас · викуплено в Кореї', '★ У нас · выкуплено в Корее', '★ ჩვენთან · შეძენილია კორეაში'),\n    'turnkey': ('під ключ', 'под ключ', 'გასაღებით'),\n    'see': ('Дивитися авто →', 'Смотреть авто →', 'ავტომობილის ნახვა →'),\n    'note': ('Ціни — в Кореї. Ваша ціна під ключ — у менеджера',\n             'Цены — в Корее. Ваша цена под ключ — у менеджера',\n             'ფასები — კორეაში. თქვენი ფასი გასაღებით — მენეჯერთან'),\n    'want': ('Хочу так само', 'Хочу так же', 'მეც მინდა'),\n    # fuel (owner 2026-11-10: the card shows the fuel type)\n    'gasoline': ('бензин', 'бензин', 'ბენზინი'), 'diesel': ('дизель', 'дизель', 'დიზელი'),\n    'hybrid': ('гібрид', 'гибрид', 'ჰიბრიდი'), 'electric': ('електро', 'электро', 'ელექტრო'),\n    'lpg': ('газ (LPG)', 'газ (LPG)', 'გაზი (LPG)'), 'hydrogen': ('водень', 'водород', 'წყალბადი'),\n}\n\n\ndef _t(key, **fmt):\n    \"\"\"Span with the site's three-language attributes; Ukrainian is the default text.\n    A format value may be a (uk, ru, ka) tuple when it differs by language (a weekday).\"\"\"\n    uk, ru, ka = (s.format(**{k: v[i] if isinstance(v, tuple) else v for k, v in fmt.items()})\n                  for i, s in enumerate(T[key]))\n    return '<span data-uk=\"%s\" data-ru=\"%s\" data-ka=\"%s\">%s</span>' % (\n        escape(uk), escape(ru), escape(ka), escape(uk))\n\n\ndef _num(n):\n    return '{:,}'.format(n).replace(',', ' ')\n\n\ndef _krw(n):\n    return '₩%s млн' % ('%.1f' % (n / 1e6)).replace('.', ',')\n\n\ndef _jpy(n):\n    return '¥%s млн' % ('%.1f' % (n / 1e6)).replace('.', ',')\n\n\nFLAGS = {'korea': '🇰🇷', 'japan': '🇯🇵', 'usa': '🇺🇸'}\n\n\ndef _flag(country):\n    \"\"\"JAPAN-LHD-001: the country label on a ticker card's photo (flag and name; the site's dark and gold).\"\"\"\n    return '<span class=\"kt-flag\"><i>%s</i>%s</span>' % (FLAGS[country], _t('flag_' + country))\n\n\nKST = timezone(timedelta(hours=9))  # the auction lists its start in Korea (= Japan) time\n\n\ndef _zone(*names):\n    for name in names:\n        try:\n            return ZoneInfo(name)\n        except Exception:\n            continue\n    return None\n\n\nKYIV = _zone('Europe/Kyiv', 'Europe/Kiev')  # older time zone data knows only the old name; summer time included\n\n# short weekday names Monday..Sunday, uk/ru/ka (as Intl/CLDR writes them; the Korea page shows the same «Пт, 13.11»)\nWEEKDAYS = (('Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'), ('Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'),\n            ('ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ', 'კვი'))\n\n\ndef _day(at):\n    \"\"\"datetime -> ('Ср, 18.11', 'Ср, 18.11', 'ოთხ, 18.11'): weekday and date per language.\"\"\"\n    return tuple('%s, %s' % (names[at.weekday()], at.strftime('%d.%m')) for names in WEEKDAYS)\n\n\ndef _when(start, key='when'):\n    \"\"\"'YYYY/MM/DD HH:MM' (Korea) -> «Торги Ср, 18.11 · 12:00 Корея · 05:00 Київ», or '' when it cannot be read.\n    JAPAN-LHD-001: key 'when_japan' for a Japan lot (Japan time is Korea time, UTC+9).\"\"\"\n    at = _korea(start)\n    if at is None or KYIV is None:\n        return ''\n    return '<span class=\"kt-when\">%s</span>' % _t(key, d=_day(at), k=at.strftime('%H:%M'), u=_kyiv(at))\n\n\ndef _korea(start):\n    \"\"\"'YYYY/MM/DD HH:MM' (Korea) -> aware datetime, or None when it cannot be read.\"\"\"\n    try:\n        return datetime.strptime((start or '')[:16], '%Y/%m/%d %H:%M').replace(tzinfo=KST)\n    except ValueError:\n        return None\n\n\ndef _kyiv(at):\n    \"\"\"Korea datetime -> its Kyiv time per language: '05:00', or '23:00 (Вт, 17.11)' when the Kyiv day differs.\"\"\"\n    kyiv = at.astimezone(KYIV)\n    time = kyiv.strftime('%H:%M')\n    return tuple(time if kyiv.date() == at.date() else '%s (%s)' % (time, day) for day in _day(kyiv))\n\n\ndef _house(house):\n    \"\"\"A tile tag: the auction house name and, when known, its start in Kyiv time («AutoPlus · старт 05:00 Київ»).\"\"\"\n    at = _korea(house.get('start'))\n    start = ' · ' + _t('house_start', u=_kyiv(at)) if at and KYIV else ''\n    return '<span>%s%s</span>' % (escape(house['name']), start)\n\n\ndef _item(it, tomorrow):\n    hot = '<b class=\"kt-hot\">🔥 %s</b>' % _t('hot') if it['hot'] else ''\n    return (\n        '<a class=\"kt-item\" href=\"%s\">%s'\n        '<img src=\"%s\" alt=\"%s\" width=\"240\" height=\"180\" decoding=\"async\">'\n        '<span class=\"kt-body\"><span class=\"kt-top\"><span class=\"kt-live\">● %s</span>'\n        '<span class=\"kt-clock\" data-kt-start=\"%s\">%s <i></i></span></span>%s%s'\n        '<strong>%s %d</strong>'\n        '<span>%s %s%s · %s %s</span>'\n        '<span class=\"kt-price\">%s <b>$%s</b> <small>(%s)</small></span></span></a>'\n    ) % (LOT_LINK % escape(it['id']), _flag('korea'), escape(it['photo']), escape(it['title']),\n         _t('tomorrow' if tomorrow else 'auction'),\n         escape(it['auction_start_jst']), _t('left'), _when(it['auction_start_jst']), hot,\n         escape(it['title']), it['year'], _num(it['mileage_km']), _t('km'),\n         ' · ' + _t(fuel_key(it.get('fuel'))) if fuel_key(it.get('fuel')) else '', _t('score'), escape(it['score']),\n         _t('start'), _num(it['start_price_usd']), _krw(it['start_price_krw']))\n\n\ndef _japan_item(it):\n    \"\"\"JAPAN-LHD-001: a Japan left-hand-drive lot (video/japan/feed.json): as a Korea card, with the Japan label and\n    time, «ліве кермо» and the start price in yen; it opens its lot on the Japan page.\"\"\"\n    fuel = fuel_key(it.get('fuel'))\n    return (\n        '<a class=\"kt-item\" href=\"%s\">%s'\n        '<img src=\"%s\" alt=\"%s\" width=\"240\" height=\"180\" decoding=\"async\">'\n        '<span class=\"kt-body\"><span class=\"kt-top\"><span class=\"kt-live\">● %s</span>'\n        '<span class=\"kt-clock\" data-kt-start=\"%s\">%s <i></i></span></span>%s'\n        '<strong>%s %d</strong>'\n        '<span>%s %s%s%s · %s</span>'\n        '<span class=\"kt-price\">%s <b>$%s</b> <small>(%s)</small></span></span></a>'\n    ) % (JAPAN_LOT_LINK % escape(it['id']), _flag('japan'), escape(it['photo']), escape(it['title']), _t('auction'),\n         escape(it['auction_start_jst']), _t('left'), _when(it['auction_start_jst'], 'when_japan'),\n         escape(it['title']), it['year'], _num(it['mileage_km']), _t('km'), ' · ' + _t(fuel) if fuel else '',\n         ' · %s %s' % (_t('score'), escape(it['score'])) if it.get('score') else '', _t('lhd'),\n         _t('start'), _num(it['start_price_usd']), _jpy(it['start_price_jpy']))\n\n\ndef _damage(text):\n    \"\"\"USA-LOTS-001: the IAAI primary damage in the site's words (the shown lots have one of these).\"\"\"\n    text = (text or '').lower()\n    key = 'dmg_minor' if 'dent' in text or 'scratch' in text else 'dmg_wear' if 'wear' in text else \\\n        'dmg_hail' if 'hail' in text else ''\n    return _t(key) if key else escape(text)\n\n\ndef _usa_item(it):\n    \"\"\"USA-LOTS-001: an IAAI lot (video/usa/feed.json): the USA label, the auction day in Kyiv time, mileage, «на ходу»,\n    the damage, the «Buy Now» price or else the US market value; it opens the USA page.\"\"\"\n    try:\n        at = datetime.strptime(it['auction_start'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=timezone.utc)\n    except (KeyError, ValueError):\n        return ''\n    start = at.astimezone(KST).strftime('%Y/%m/%d %H:%M')  # the ticker clock counts down to a Korea-time start\n    kyiv = at.astimezone(KYIV) if KYIV else at\n    when = '<span class=\"kt-when\">%s</span>' % _t('when_usa', d=_day(kyiv), u=kyiv.strftime('%H:%M'))\n    if it.get('start_price_usd'):\n        price = '%s <b>$%s</b>' % (_t('buy_now'), _num(it['start_price_usd']))\n    elif it.get('value_usd'):\n        price = '%s <b>$%s</b>' % (_t('value_us'), _num(it['value_usd']))\n    else:\n        price = _t('price_ask')  # USA-LOTS-FIX-005: no price on IAAI — never «$0»\n    return (\n        '<a class=\"kt-item\" href=\"%s\">%s'\n        '<img src=\"%s\" alt=\"%s\" width=\"240\" height=\"180\" decoding=\"async\">'\n        '<span class=\"kt-body\"><span class=\"kt-top\"><span class=\"kt-live\">● %s</span>'\n        '<span class=\"kt-clock\" data-kt-start=\"%s\">%s <i></i></span></span>%s'\n        '<strong>%s %d</strong>'\n        '<span>%s · %s · %s</span>'\n        '<span class=\"kt-price\">%s</span></span></a>'\n    ) % (USA_LINK, _flag('usa'), escape(it['photo']), escape(it['title']), _t('auction'), start, _t('left'), when,\n         escape(it['title']), it['year'],\n         '%s %s' % (_num(it['mileage_km']), _t('km')) if it.get('mileage_km') else _t('km_tbd'),\n         _t('runs'), _damage(it.get('damage')), price)\n\n\ndef _with_japan(cards, japan, every=JAPAN_EVERY):\n    \"\"\"JAPAN-LHD-001: the Japan cards in the common ticker, one after every `every` Korea cards; the rest at the end.\"\"\"\n    out, rest = [], list(japan)\n    for n, card in enumerate(cards, 1):\n        out.append(card)\n        if rest and n % every == 0:\n            out.append(rest.pop(0))\n    return out + rest\n\n\nLEGEND = (('acc', 'ABCDEF'), ('ext', 'ABCDF'))  # score letter groups: T key prefix, letters in order\n\n\ndef _legend():\n    \"\"\"What the lot score letters mean (the yellow tile): one column per letter, a row per value.\"\"\"\n    return '<div class=\"kt-legend\">%s</div>' % ''.join(\n        '<div><b>%s</b><dl>%s</dl></div>' % (_t(key), ''.join(\n            '<dt>%s</dt><dd>%s</dd>' % (letter, _t('%s_%s' % (key, letter))) for letter in letters))\n        for key, letters in LEGEND)\n\n\ndef _own(car):\n    \"\"\"Owner's own car (catalogue): stage, turnkey price, link to its card. JAPAN-LHD-001: its country label (the\n    catalogue card's country; a car bought in Japan says so).\"\"\"\n    stage = car['stage'] if car['stage'] in ('kiev', 'georgia', 'sea', 'korea') else 'sea'\n    country = car.get('country') if car.get('country') in FLAGS else 'korea'\n    if stage == 'korea' and country == 'japan':\n        stage = 'japan_bought'\n    return (\n        '<a class=\"kt-item kt-own\" href=\"%s\">%s'\n        '<img src=\"%s\" alt=\"%s\" width=\"240\" height=\"180\" decoding=\"async\">'\n        '<span class=\"kt-body\"><span class=\"kt-star\">%s</span><strong>%s</strong>'\n        '<span class=\"kt-price\"><b>$%s</b> %s</span><span class=\"kt-see\">%s</span></span></a>'\n    ) % (escape(car['url']), _flag(country), escape(car['photo']), escape(car['title']), _t(stage), escape(car['title']),\n         _num(car['price_usd']), _t('turnkey'), _t('see'))\n\n\ndef _mix(lots, own, every=2):\n    \"\"\"Auction lots with an owner's car after every `every` lots (owner cars cycle).\"\"\"\n    out = []\n    for n, lot in enumerate(lots, 1):\n        out.append(lot)\n        if own and n % every == 0:\n            out.append(own[(n // every - 1) % len(own)])\n    return out\n\n\ndef _tile(data):\n    \"\"\"KOREA-TILE-001: the yellow tile's lines [(label, value, unit, houses)]: today's car count, always (0 when none),\n    then each of the nearest auction days after today (Korea time) with its weekday and listed car count; each line\n    with the names of that day's auction houses.\"\"\"\n    out = [(_t('lead_today'), _num(data.get('lots_today') or 0), _t('cars'), data.get('houses_today') or [])]\n    for day in data.get('next_days') or []:\n        at = datetime.strptime(day['date'], '%Y/%m/%d')\n        out.append((_t('lead_day', d=_day(at)), _num(day['lots']), _t('cars'), day.get('houses') or []))\n    return out\n\n\ndef _week_row(day, first):\n    \"\"\"KOREA-WEEKTILE-001: one day of the week: weekday and date, the car count or the day's word, the houses.\"\"\"\n    at = datetime.strptime(day['date'], '%Y/%m/%d')\n    label = _t('week_today', d=_day(at)) if first else _span(_day(at))\n    if day['state'] == 'cars':\n        value = '<b>%s</b> %s' % (_num(day['lots']), _t('cars'))\n    elif day['state'] == 'soon' and day.get('houses'):\n        value = ''  # KOREA-TOP-TILE-001 (owner 2026-11-26): the day's auctions and their start, below\n    elif day['state'] == 'holiday':\n        value = _span(tuple(day['holiday']))\n    else:\n        value = _t(day['state'])\n    houses = ''.join(_house(h) for h in day.get('houses') or [])\n    return ('<span class=\"kt-wd kt-wd-%s\"><span class=\"kt-day\">%s</span><span class=\"kt-num\">%s</span>%s</span>'\n            % (day['state'], label, value, '<span class=\"kt-houses\">%s</span>' % houses if houses else ''))\n\n\ndef _span(texts):\n    \"\"\"(uk, ru, ka) -> a span with the site's language attributes.\"\"\"\n    return '<span data-uk=\"%s\" data-ru=\"%s\" data-ka=\"%s\">%s</span>' % tuple(escape(t) for t in texts + texts[:1])\n\n\ndef _clocks(country='korea'):\n    \"\"\"Live clocks on the tile: Korea (JAPAN-LHD-001: Japan on the Japan tab) and Kyiv (KOREA-TOP-TILE-001).\"\"\"\n    zone = {'korea': 'Asia/Seoul', 'japan': 'Asia/Tokyo'}[country]\n    return '<span class=\"kt-time\">%s</span>' % ' · '.join(\n        '%s <b data-kt-tz=\"%s\">--:--</b>' % (_t(key), tz)\n        for key, tz in (('tz_' + country, zone), ('tz_kyiv', 'Europe/Kyiv')))\n\n\ndef _japan_panel(japan):\n    \"\"\"JAPAN-LHD-001: the «Японія» tab of the week tile — the Japan clocks and week (as the Korea tab) and «only\n    left-hand drive»; None (the tab keeps «незабаром») while there is no Japan feed.\"\"\"\n    week = (japan or {}).get('week')\n    if not week:\n        return None\n    return (_clocks('japan') + ''.join(_week_row(day, n == 0) for n, day in enumerate(week))\n            + '<span class=\"kt-jp-only\">%s</span>' % _t('japan_only'))\n\n\ndef _row(label, value, unit, names):\n    \"\"\"One tile line: the day on the left, the car count on the right, the day's auction houses as tags below.\"\"\"\n    houses = ''.join(_house(h) for h in names)\n    return ('<span class=\"kt-count\"><span class=\"kt-day\">%s</span><span class=\"kt-num\"><b>%s</b>%s</span>%s</span>'\n            % (label, value, ' ' + unit if unit else '', '<span class=\"kt-houses\">%s</span>' % houses if houses else ''))\n\n\ndef _lines(tile):\n    \"\"\"The tile lines as text, for the closing card: «Сьогодні на торгах 56 авто · Торги Вт, 17.11 3 авто».\"\"\"\n    return ' · '.join(' '.join(p for p in line[:3] if p) for line in tile)\n\n\ndef render(data, tomorrow=True, now=None):\n    \"\"\"Collected JSON (see collect.py) -> HTML block, or '' when there is nothing to show. Without lots (the auction\n    lists none yet) the tile with the score legend and the owner's cars (TICKER-FIX3-001).\"\"\"\n    items = [i for i in data.get('items', []) if i.get('start_price_usd')]\n    own = [c for c in data.get('own', []) if c.get('price_usd') and c.get('photo')]\n    # JAPAN-LHD-001: the Japan feed (japan_auction, video/japan/feed.json) — its cars and its tab\n    japan = data.get('japan') or {}\n    japan_cards = [_japan_item(i) for i in japan.get('items', []) if i.get('start_price_usd')]\n    # USA-LOTS-001: the USA feed (usa_auction, video/usa/feed.json) — its cars in the common ticker\n    usa_cards = [c for c in (_usa_item(i) for i in (data.get('usa') or {}).get('items', [])) if c]\n    if not items and not own and not japan_cards and not usa_cards:\n        return ''\n    tile = _tile(data)\n    week = data.get('week')\n    counts = (_clocks() + ''.join(_week_row(day, n == 0) for n, day in enumerate(week)) if week\n              else ''.join(_row(*line) for line in tile))\n    # two yellow tiles (owner 2026-11-13): the auctions first, then what the damage score means\n    legend = '<div class=\"kt-lead\"><b class=\"kt-legend-h\">%s</b>%s</div>' % (_t('legend_title'), _legend())\n    wait = '' if items else '<span class=\"kt-count\">● %s</span>' % _t('lead_wait')\n    # KOREA-TOP-TILE-001 (owner 2026-11-26: the auctions on top again): the week tile stands above the slider, so it is\n    # what a phone shows first; the slider below starts with the score legend\n    # SEARCH-HOME-001 (owner 2026-11-26): the week tile switches between countries (country_tabs.py)\n    top, lead = ('<div class=\"kt-lead kt-week\">%s</div>' % country_tabs.wrap(counts + wait, now or datetime.now(timezone.utc),\n                                                                            _japan_panel(japan)),\n                 '') if week \\\n        else ('', '<div class=\"kt-lead\">%s%s</div>' % (counts, wait))\n    if items:\n        track = (lead + legend\n                 + ''.join(_with_japan(_with_japan([_own(i) if 'stage' in i else _item(i, i.get('tomorrow', tomorrow))\n                                                    for i in _mix(items, own)], japan_cards), usa_cards, USA_EVERY)))\n        count = '%s — %s' % (_lines(tile), _t('access'))\n    else:\n        track = lead + legend + ''.join(_with_japan(_with_japan([_own(c) for c in own], japan_cards), usa_cards, USA_EVERY))\n        count = _t('count_wait')\n    tail = ('<span class=\"kt-end\"><span>%s</span><small>%s</small><a class=\"kt-btn\" href=\"%s\">%s</a></span>'\n            % (count, _t('note'), LINK, _t('want')))\n    return ('<section class=\"korea-ticker\" aria-label=\"Korea online auction\"><style>%s</style>%s<div class=\"kt-slide\">'\n            '<button class=\"kt-arrow kt-prev\" type=\"button\" aria-label=\"‹\">‹</button>'\n            '<div class=\"kt-track\">%s%s</div>'\n            '<button class=\"kt-arrow kt-next\" type=\"button\" aria-label=\"›\">›</button>'\n            '</div><script>%s</script></section>') % (CSS, top, track, tail, JS)\n\n\nCSS = (\n    '.korea-ticker{position:relative;padding:14px 0;background:#0B1524;color:#fff}'\n    '.kt-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;'\n    'scrollbar-width:none;padding:0 56px}.kt-track::-webkit-scrollbar{display:none}'\n    '@media (prefers-reduced-motion:reduce){.kt-track{scroll-behavior:auto}}'\n    '.kt-item,.kt-lead,.kt-end{flex:0 0 auto;scroll-snap-align:start;scroll-margin-left:56px}'\n    '.kt-arrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:44px;height:44px;'\n    'border:0;border-radius:50%;cursor:pointer;font-size:30px;line-height:40px;font-weight:700;color:#0B1524;'\n    'background:linear-gradient(135deg,#ffd200,#ff8a00);box-shadow:0 4px 14px rgba(0,0,0,.45)}'\n    '.kt-arrow:hover{filter:brightness(1.1)}.kt-prev{left:6px}.kt-next{right:6px}'\n    '.kt-item{display:flex;gap:12px;align-items:center;color:inherit;text-decoration:none;'\n    'background:#13233a;border-radius:12px;padding:8px 14px 8px 8px}'\n    # !important: the site's photo-fit script styles catalogue photos inline; the ticker keeps its own size\n    '.korea-ticker .kt-item img{width:240px!important;height:180px!important;max-width:none!important;'\n    'min-width:0!important;position:static!important;object-fit:cover!important;border-radius:8px}'\n    '.kt-body{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:190px}'\n    '.kt-body strong{font-size:18px}.kt-live{color:#ff5a5a;font-weight:600}'\n    '.kt-own{background:#1c1606;border:2px solid #f2b544}'\n    '.kt-star{color:#f2b544;font-weight:700}.kt-see{color:#f2b544;font-weight:700}'\n    '.kt-hot{color:#ffb020}.kt-price b{font-size:22px;color:#4ade80}'\n    # JAPAN-LHD-001: the country label on the card photo — the site's dark and gold, flag and name\n    '.korea-ticker .kt-item{position:relative}'\n    '.kt-flag{position:absolute;top:14px;left:14px;z-index:1;display:inline-flex;align-items:center;gap:6px;'\n    'padding:4px 11px 4px 8px;border-radius:999px;background:rgba(11,21,36,.88);border:1px solid #f2b544;'\n    'color:#ffd200;font:800 12px/1.2 inherit;letter-spacing:.08em;text-transform:uppercase;'\n    'box-shadow:0 2px 8px rgba(0,0,0,.35)}.kt-flag i{font-style:normal;font-size:15px;letter-spacing:0}'\n    '.kt-jp-only{display:block;padding-top:8px;border-top:1px solid rgba(11,21,36,.18);font-size:15px;font-weight:800}'\n    '.kt-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}'\n    '.kt-when{font-size:13px;font-weight:600;color:#ffd200}'\n    '.kt-clock{font-size:13px;opacity:.9;white-space:nowrap}.kt-clock i{font-style:normal;font-weight:800;'\n    'font-size:16px;color:#ffd200;font-variant-numeric:tabular-nums}'\n    '.kt-lead{display:flex;flex-direction:column;justify-content:center;gap:8px;width:640px;padding:10px 18px;'\n    'border-radius:12px;color:#0B1524;background:linear-gradient(135deg,#ffd200,#ff8a00)}'\n    # tile lines (owner 2026-11-13: day, car count, auction names — neatly): a row per day, thin dividers\n    '.kt-count{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px;padding:8px 0;'\n    'border-top:1px solid rgba(11,21,36,.18);font-size:18px;font-weight:700;line-height:1.2}'\n    '.kt-count:first-child{border-top:0;padding-top:0}'\n    '.kt-num{white-space:nowrap;font-size:15px}.kt-num b{margin-right:4px;font-size:26px;'\n    'font-variant-numeric:tabular-nums}'\n    '.kt-houses{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}'\n    '.kt-houses>span{padding:3px 10px;border-radius:999px;background:rgba(11,21,36,.12);font-size:12.5px;'\n    'font-weight:600;white-space:nowrap}'\n    # KOREA-WEEKTILE-001: the clocks and the week, compact so seven days read on a phone\n    '.kt-slide{position:relative}'\n    '.korea-ticker .kt-week{width:auto;max-width:640px;margin:0 56px 14px;box-sizing:border-box}'\n    '.kt-time{display:block;padding-bottom:6px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}'\n    '.kt-time b{font-size:16px}'\n    '.kt-wd{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;padding:5px 0;'\n    'border-top:1px solid rgba(11,21,36,.18);font-size:15px;font-weight:700;line-height:1.2}'\n    '.kt-wd .kt-num{justify-self:end;text-align:right;font-size:13px;white-space:normal}'\n    '.kt-wd .kt-num b{font-size:20px;font-variant-numeric:tabular-nums}'\n    '.kt-wd-dayoff,.kt-wd-holiday,.kt-wd-none{opacity:.6}'\n    '.kt-wd .kt-houses{margin-top:3px;gap:4px}.kt-wd .kt-houses>span{padding:2px 8px;font-size:11.5px}'\n    '.kt-wd-soon .kt-houses>span{background:none;border:1px dashed rgba(11,21,36,.4)}'\n    '.kt-legend-h{font-size:15px}'\n    '.kt-legend{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:12.5px;line-height:1.25}'\n    '.kt-legend b{display:block;margin-bottom:4px;font-size:13px}'\n    '.kt-legend dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin:0}'\n    '.kt-legend dt{font-weight:800}.kt-legend dd{margin:0}'\n    '.kt-end{display:flex;flex-direction:column;justify-content:center;gap:8px;max-width:300px;'\n    'padding:0 12px;font-size:15px}'\n    '.kt-btn{display:inline-block;background:#4ade80;color:#0B1524;font-weight:700;'\n    'padding:10px 16px;border-radius:10px;text-decoration:none;text-align:center}'\n    '@media (max-width:600px){.kt-track{padding:0 7vw;gap:10px}.kt-item,.kt-lead,.kt-end{scroll-margin-left:7vw}'\n    '.kt-item{flex-direction:column;align-items:stretch;width:86vw;padding:6px}'\n    '.korea-ticker .kt-item img{width:100%!important;height:auto!important;aspect-ratio:4/3}'\n    '.kt-body{min-width:0}.kt-lead{width:86vw;box-sizing:border-box}'\n    '.korea-ticker .kt-week{width:auto;margin:0 7vw 10px}'\n    '.kt-legend{grid-template-columns:1fr}.kt-arrow{width:38px;height:38px;font-size:26px;line-height:34px}'\n    '.kt-prev{left:2px}.kt-next{right:2px}}'\n)\n\n# Countdown «до торгів ГГ:ХХ:СС», live every second (owner 2026-11-10; start time is Japan/Korea time, UTC+9),\n# and the slider: a step every STEP_MS,\n# arrows step by one card, any touch/hover/arrow pauses the automatic step for PAUSE_MS.\nSTEP_MS, PAUSE_MS = 2000, 6000\nJS = (\n    # KOREA-WEEKTILE-001: the tile clocks, each in its time zone (older browsers know Kyiv only as Europe/Kiev)\n    \"(function(){function hm(z){return new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',\"\n    \"hour12:false}).format(new Date());}\"\n    \"function zones(){[].forEach.call(document.querySelectorAll('.korea-ticker [data-kt-tz]'),function(e){\"\n    \"var z=e.getAttribute('data-kt-tz');try{e.textContent=hm(z);}catch(x){try{e.textContent=hm('Europe/Kiev');}catch(y){}}});}\"\n    \"zones();setInterval(zones,15000);})();\"\n    \"(function(){var clocks=[].map.call(document.querySelectorAll('.korea-ticker [data-kt-start]'),function(e){\"\n    \"return [e,Date.parse(e.getAttribute('data-kt-start').replace(/\\\\//g,'-').replace(' ','T')+':00+09:00')];});\"\n    \"function two(v){return (v<10?'0':'')+v;}\"\n    \"function tick(){var now=Date.now();clocks.forEach(function(c){var left=Math.floor((c[1]-now)/1000);\"\n    \"if(!(left>0)){c[0].style.display='none';return;}\"\n    \"c[0].querySelector('i').textContent=Math.floor(left/3600)+':'+two(Math.floor(left%3600/60))+':'+two(left%60);});}\"\n    \"tick();setInterval(tick,1000);\"\n    \"document.querySelectorAll('.korea-ticker').forEach(function(box){\"\n    \"var t=box.querySelector('.kt-track'),hold=0;\"\n    \"function card(){var c=t.children[0];return c?c.getBoundingClientRect().width+16:300;}\"\n    \"function go(d){var end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;\"\n    \"if(d>0&&end){t.scrollTo({left:0});}else if(d<0&&t.scrollLeft<=4){t.scrollTo({left:t.scrollWidth});}\"\n    \"else{t.scrollBy({left:d*card()});}}\"\n    \"function pause(){hold=Date.now()+\" + str(PAUSE_MS) + \";}\"\n    \"box.querySelector('.kt-prev').addEventListener('click',function(){pause();go(-1);});\"\n    \"box.querySelector('.kt-next').addEventListener('click',function(){pause();go(1);});\"\n    \"['pointerdown','wheel','touchstart','mouseenter','focusin'].forEach(function(ev){\"\n    \"t.addEventListener(ev,pause,{passive:true});});\"\n    \"if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;\"\n    \"setInterval(function(){if(!document.hidden&&Date.now()>hold)go(1);},\" + str(STEP_MS) + \");\"\n    \"});})();\"\n)",
+    "site_ge_inject.py": "\"\"\"Inject only the local language resource and localized outgoing display text.\"\"\"\nimport re\n\nMARKER = '<script id=\"ua-art-site-languages\" src=\"/video/ua-site-languages.js?v=site-ge-002-v1\" defer></script>'\n\n\ndef inject_html(source):\n    if not isinstance(source, str) or not re.search(r'<html\\b', source, re.I):\n        return source\n    if 'id=\"ua-art-site-languages\"' not in source:\n        source, count = re.subn(r'</head\\s*>', MARKER + '\\n</head>', source, count=1, flags=re.I)\n        if count != 1:\n            raise ValueError('SITE_GE_HEAD_MISSING')\n    # Translate only native share's existing human-readable text, preserving identity,\n    # price, URL and the original native/fallback behavior.\n    needle = \";try{if(navigator.share)\"\n    addition = \";if(window.UAArtLocale){d.text=window.UAArtLocale.t(d.text);}try{if(navigator.share)\"\n    source = source.replace(needle, addition)\n    # The selection form keeps its original data-k/data-t values and CRM payload.\n    # Translate the composed WhatsApp display text before URI encoding.\n    pattern = r'(  function tekstom\\(\\)\\{.*?)(   return s;)(\\n  \\})'\n    source = re.sub(pattern, lambda m: m[1] + '   return window.UAArtLocale ? window.UAArtLocale.message(s) : s;' + m[3], source, count=1, flags=re.S)\n    old = \"tekstom()+'Прикрепляю фото машины, которую хочу.'\"\n    new = \"tekstom()+(window.UAArtLocale?window.UAArtLocale.t('Прикрепляю фото машины, которую хочу.'):'Прикрепляю фото машины, которую хочу.')\"\n    source = source.replace(old, new)\n    source = source.replace('(Показано|Показанo|Показано:|Показуємо|Показано авто)', '(Показано|Показанo|Показано:|Показуємо|Показано авто|ნაჩვენებია)')\n    return source\n\n\ndef normalize_patch(source):\n    \"\"\"Reverse exactly our changes for byte-for-byte unrelated-content checks.\"\"\"\n    source = source.replace(MARKER + '\\n', '').replace(MARKER, '')\n    source = source.replace(';if(window.UAArtLocale){d.text=window.UAArtLocale.t(d.text);}try{if(navigator.share)', ';try{if(navigator.share)')\n    source = source.replace('   return window.UAArtLocale ? window.UAArtLocale.message(s) : s;', '   return s;')\n    source = source.replace(\"tekstom()+(window.UAArtLocale?window.UAArtLocale.t('Прикрепляю фото машины, которую хочу.'):'Прикрепляю фото машины, которую хочу.')\", \"tekstom()+'Прикрепляю фото машины, которую хочу.'\")\n    source = source.replace('(Показано|Показанo|Показано:|Показуємо|Показано авто|ნაჩვენებია)', '(Показано|Показанo|Показано:|Показуємо|Показано авто)')\n    return source\n\n# UA-PRICE-HTML-V2: single CRM source for generated market prices.\n_ua_price_base_inject = inject_html\ndef inject_html(source):\n    from ua_price_html_v2 import render\n    return render(_ua_price_base_inject(source))\n\n# SPEED-001: Telegram's script just before its first user, not in <head>.\n_ua_speed_base_inject = inject_html\ndef inject_html(source):\n    from ua_tg_script import place\n    return place(_ua_speed_base_inject(source))\n\n# SPEED-002: phone-size copies of the home stage pictures.\n_ua_speed2_base_inject = inject_html\ndef inject_html(source):\n    from ua_stage_images import apply\n    return apply(_ua_speed2_base_inject(source))\n\n# SOCIAL-LINKS-001: the company's social icons at the bottom of every page.\n_ua_social_base_inject = inject_html\ndef inject_html(source):\n    import ua_social_links\n    return ua_social_links.apply(_ua_social_base_inject(source))\n\n# JPAUTO-KOREA-001: the Korea online auctions mark and ticker slot on the home page.\n_ua_korea_base_inject = inject_html\ndef inject_html(source):\n    import ua_korea_home\n    return ua_korea_home.apply(_ua_korea_base_inject(source))\n\n# CHAT-BUTTON-001: the floating «contact a manager» button in one look on every page.\n_ua_chat_base_inject = inject_html\ndef inject_html(source):\n    import ua_chat_button\n    return ua_chat_button.apply(_ua_chat_base_inject(source))\n\n# TERMS-LINKS-001: no link to the terms page (info.html) on any page.\n_ua_terms_base_inject = inject_html\ndef inject_html(source):\n    import ua_terms_links\n    return ua_terms_links.apply(_ua_terms_base_inject(source))\n\n# LEAD-SOURCE-001: every page loads the visit source script (order/attribution.js).\n_ua_lead_source_base_inject = inject_html\ndef inject_html(source):\n    import ua_lead_source\n    return ua_lead_source.apply(_ua_lead_source_base_inject(source))\n\n# DIAG-COUNTERS-001: the Google tag and the site's own counter on every page a writer produces.\n_ua_counters_base_inject = inject_html\ndef inject_html(source):\n    import ua_google_tag, ua_own_counter\n    return ua_own_counter.apply(ua_google_tag.apply(_ua_counters_base_inject(source)))\n\n# SERVICE-WORDS-001: the approved service wording instead of «подбор» on every page.\n_ua_service_base_inject = inject_html\ndef inject_html(source):\n    import ua_service_words\n    return ua_service_words.apply(_ua_service_base_inject(source))\n\n# CHAT-BRAND-001: the logo as a clear way home; «Ми на AUTO.RIA» with the logo on every page.\n_ua_brand_base_inject = inject_html\ndef inject_html(source):\n    import ua_autoria_badge\n    import ua_autoria_text\n    import ua_brand_home\n    return ua_brand_home.apply(ua_autoria_badge.apply(ua_autoria_text.apply(_ua_brand_base_inject(source))))\n\n# PERF-CWV-001: no layout shifts after the page is shown, the catalogue's first photos at once, phone sizes.\n_ua_perf_base_inject = inject_html\ndef inject_html(source):\n    import ua_lang_bar, ua_layout_reserve, ua_lcp_photo, ua_mobile_comfort\n    return ua_mobile_comfort.apply(ua_lcp_photo.apply(ua_lang_bar.apply(ua_layout_reserve.apply(\n        _ua_perf_base_inject(source)))))\n\n# HOME-BLOCKS-001: the home page's auctions, individual order and cars in stock set apart as panels.\n_ua_home_blocks_base_inject = inject_html\ndef inject_html(source):\n    import ua_home_blocks\n    return ua_home_blocks.apply(_ua_home_blocks_base_inject(source))\n\n# SEARCH-HOME-001 B: the home page top block «Пошук авто на аукціонах світу» (owner «Да» 2026-11-27).\n_ua_search_home_base_inject = inject_html\ndef inject_html(source):\n    import ua_search_home\n    return ua_search_home.apply(_ua_search_home_base_inject(source))",
+    "ua_card_lang.py": "\"\"\"Static Ukrainian and Russian versions of a car card (CARD-LANG-001).\n\nThe CRM writers keep writing /video/UA-XXXX.html (Russian HTML that the site language script shows in\nUkrainian). This module derives two static pages from it: /video/ua/UA-XXXX.html (Ukrainian) and\n/video/ru/UA-XXXX.html (Russian), each with its own canonical and hreflang links. The Ukrainian text comes\nfrom the site's own translations (the dictionary and the data-uk attributes of ua-site-languages.js, the\none source), so there is no second dictionary. A card whose Ukrainian text is incomplete is not derived.\nPure functions; reconcile() writes the derived files atomically and only when the source changed.\n\"\"\"\nimport hashlib\nimport html\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport tempfile\n\nORIGIN = 'https://www.uaart.com.ua'\nCARD = re.compile(r'UA-[0-9]{4,}\\.html')\nDIRS = {'uk': 'ua', 'ru': 'ru'}\nSOURCE_MARK = 'ua-card-lang-source'  # <meta name=... content=revision(): the CRM page and translations it came from>\nSKIP = {'script', 'style', 'code', 'pre', 'textarea'}\nATTRIBUTES = {'title': 'title', 'aria-label': 'aria', 'placeholder': 'placeholder', 'alt': 'alt', 'content': 'content',\n              'href': 'href'}  # FINANCE-001: data-uk-href\nMETA_TEXT = re.compile(r'(?:description|title)$')\nRUSSIAN_ONLY = re.compile('[ыэъёЫЭЪЁ]')\nTAG = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][a-zA-Z0-9-]*)((?:[^>\"\\']|\"[^\"]*\"|\\'[^\\']*\\')*)>', re.S)\nATTR = re.compile(r'([^\\s=/>]+)(?:\\s*=\\s*(\"[^\"]*\"|\\'[^\\']*\\'|[^\\s>]+))?')\n# The site script's own phrase rules for Ukrainian (ua-site-languages.js translated(), language 'uk').\nRULES = (\n    (r'^(\\d+) (?:автомобиль|автомобиля|автомобилей|автомобіль|автомобілі|автомобілів)$', lambda m: m[1] + ' ' + plural(int(m[1]), 'автомобіль', 'автомобілі', 'автомобілів')),\n    (r'^(?:Открыть все автомобили|Відкрити всі автомобілі)\\s*·\\s*(\\d+)$', lambda m: 'Відкрити всі автомобілі · ' + m[1]),\n    (r'^(?:Показано|Показанo|Показуємо|Показано авто|ნაჩვენებია)\\s*:?\\s*(\\d+)$', lambda m: 'Показано: ' + m[1]),\n    (r'^(\\d+) (?:день|дня|дней|дні|днів) до (?:Киева|Києва)$', lambda m: m[1] + ' ' + plural(int(m[1]), 'день', 'дні', 'днів') + ' до Києва'),\n    (r'^(?:обновлено|оновлено) (.+)$', lambda m: 'оновлено ' + m[1]),\n    (r'^(\\d+) (фото|видео|відео)$', lambda m: m[1] + ' ' + ('фото' if m[2] == 'фото' else 'відео')),\n    (r'^Фото:\\s*(\\d+)(?:\\s*·\\s*(?:Видео|Відео):\\s*(\\d+))?$', lambda m: 'Фото: ' + m[1] + (' · Відео: ' + m[2] if m[2] else '')),\n    (r'^кадр (\\d+)$', lambda m: 'кадр ' + m[1]),\n    (r'^(\\d+) фото · листайте вбок, тап — во весь экран$', lambda m: m[1] + ' фото · гортайте вбік, дотик — на весь екран'),\n    (r'^Диагностика (.+) — UA ART COMPANY$', lambda m: 'Діагностика ' + m[1] + ' — UA ART COMPANY'),\n    (r'^UA ART COMPANY LLC · диагностика (UA-\\d+)$', lambda m: 'UA ART COMPANY LLC · діагностика ' + m[1]),\n    (r'^Забронировать авто за (.+)$', lambda m: 'Забронювати авто за ' + m[1]),\n    (r'^Отследить контейнер (.+) — откроется в новой вкладке$', lambda m: 'Відстежити контейнер ' + m[1] + ' — відкриється в новій вкладці'),\n    (r'^(.* · UA ART COMPANY — )авто из Кореи под ключ в Киеве(.*)$', lambda m: m[1] + 'авто з Кореї під ключ у Києві' + m[2]),\n    (r'^(UA ART COMPANY — )авто из Кореи под ключ в Киеве\\.(.*)$', lambda m: m[1] + 'авто з Кореї під ключ у Києві.' + m[2]),\n    (r'^(Форма:)\\s*(.*)$', lambda m: 'Форма: ' + m[2]),\n)\nRULES = tuple((re.compile(pattern), make) for pattern, make in RULES)\n\n\ndef plural(n, one, few, many):\n    return one if n % 10 == 1 and n % 100 != 11 else few if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else many\n\n\ndef dictionary(script):\n    \"\"\"The site script's Ukrainian dictionary (Russian phrase -> Ukrainian).\"\"\"\n    start = script.index('var dictionaries = ') + len('var dictionaries = ')\n    value, _ = json.JSONDecoder().raw_decode(script[start:])\n    return value['uk']\n\n\ndef clean(value):\n    return ' '.join(value.split())\n\n\ndef phrase(value, words):\n    \"\"\"The script's translated(value, 'uk'): dictionary, then its phrase rules; whitespace kept.\"\"\"\n    text = clean(value)\n    out = words.get(text)\n    for pattern, make in RULES:\n        if out is not None:\n            break\n        found = pattern.match(text)\n        if found:\n            out = make(found)\n    if out is None:\n        return value\n    return value[:len(value) - len(value.lstrip())] + out + value[len(value.rstrip()):]\n\n\ndef attributes(raw):\n    return {name.lower(): html.unescape(value[1:-1] if value and value[0] in '\"\\'' else value or '')\n            for name, value in ATTR.findall(raw)}\n\n\ndef set_attribute(raw, name, value):\n    \"\"\"raw: the attribute text of a tag; sets (or adds) one attribute.\"\"\"\n    quoted = '\"%s\"' % html.escape(value, quote=True)\n    pattern = re.compile(r'(\\s%s\\s*=\\s*)(\"[^\"]*\"|\\'[^\\']*\\'|[^\\s>]+)' % re.escape(name), re.I)\n    if pattern.search(raw):\n        return pattern.sub(lambda m: m[1] + quoted, raw, count=1)\n    end = '/' if raw.rstrip().endswith('/') else ''\n    return raw.rstrip().rstrip('/') + ' %s=%s%s' % (name, quoted, (' ' + end) if end else '')\n\n\ndef ukrainian(source, words):\n    \"\"\"The card page with the Ukrainian text the site script would show; returns (html, untranslated).\"\"\"\n    out, missing, stack, position = [], [], [], 0\n    for match in TAG.finditer(source):\n        text = source[position:match.start()]\n        if text:\n            parent = stack[-1] if stack else None\n            skipped = any(tag in SKIP or attrs.get('data-site-no-translate') is not None for tag, attrs in stack)\n            if not skipped and clean(text):\n                data_uk = parent and (parent[1].get('data-uk') or parent[1].get('data-ua'))\n                new = data_uk if data_uk and parent[1].get('data-ru') is not None else phrase(html.unescape(text), words)\n                if new != html.unescape(text):\n                    text = html.escape(new, quote=False)\n                elif RUSSIAN_ONLY.search(new):\n                    missing.append(clean(new))\n            out.append(text)\n        position = match.end()\n        whole = match.group(0)\n        if whole.startswith('<!--'):\n            out.append(whole)\n            continue\n        closing, tag, raw = match.group(1), match.group(2).lower(), match.group(3)\n        if closing:\n            while stack and stack.pop()[0] != tag:\n                pass\n            out.append(whole)\n            continue\n        attrs = attributes(raw)\n        if not any(t in SKIP for t, _ in stack):\n            raw = _attributes_uk(tag, raw, attrs, words, missing)\n        out.append('<%s%s>' % (match.group(2), raw))\n        if not raw.rstrip().endswith('/') and tag not in ('meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'base', 'wbr'):\n            stack.append((tag, attrs))\n    out.append(source[position:])\n    return ''.join(out), missing\n\n\ndef _attributes_uk(tag, raw, attrs, words, missing):\n    for name, suffix in ATTRIBUTES.items():\n        if name not in attrs:\n            continue\n        if name == 'content' and not (tag == 'meta' and META_TEXT.search(attrs.get('name') or attrs.get('property') or '')):\n            continue\n        value = attrs.get('data-uk-' + suffix) or attrs.get('data-ua-' + suffix)\n        if value is None:\n            value = phrase(attrs[name], words)\n            if value == attrs[name] and RUSSIAN_ONLY.search(value):\n                missing.append(clean(value))\n        if value != attrs[name]:\n            raw = set_attribute(raw, name, value)\n    return raw\n\n\ndef absolute(source):\n    \"\"\"Relative links and media of a /video/ page (attributes and the gallery's photo list), made absolute\n    for a page one folder deeper.\"\"\"\n    def fix(match):\n        value = match.group(3)\n        if re.match(r'^(?:[a-z][a-z0-9+.-]*:|/|#)', value, re.I) or not value:\n            return match.group(0)\n        return '%s%s/video/%s%s' % (match.group(1), match.group(2), value, match.group(2))\n    source = re.sub(r'(\\s(?:src|href|poster|data-src)\\s*=\\s*)([\"\\'])(.*?)\\2', fix, source)\n    # SEO-HOME-001: the logo and «Назад» go home by script; the home page is one folder up.\n    source = source.replace(\"location.href='index.html'\", \"location.href='/video/index.html'\")\n    # The card gallery keeps its photo list in a script: 'foto/UA-XXXX/001.jpg'.\n    return re.sub(r'([\"\\'])foto/', r'\\1/video/foto/', source)\n\n\ndef head(source, name, lang):\n    \"\"\"lang on <html>, a self canonical and the hreflang links of both versions.\"\"\"\n    code = name[:-5]\n    links = ''.join('<link rel=\"alternate\" hreflang=\"%s\" href=\"%s/video/%s/%s\">' % (l, ORIGIN, DIRS[l], name)\n                    for l in ('uk', 'ru'))\n    links += '<link rel=\"alternate\" hreflang=\"x-default\" href=\"%s/video/%s/%s\">' % (ORIGIN, DIRS['uk'], name)\n    source = re.sub(r'<link\\s+rel=[\"\\'](?:canonical|alternate)[\"\\'][^>]*>\\s*', '', source, flags=re.I)\n    source = re.sub(r'(<html\\b[^>]*?\\blang\\s*=\\s*)([\"\\'])[^\"\\']*\\2', r'\\1\"%s\"' % lang, source, count=1, flags=re.I)\n    tags = '<link rel=\"canonical\" href=\"%s/video/%s/%s\">%s' % (ORIGIN, DIRS[lang], name, links)\n    source, count = re.subn(r'</head\\s*>', tags + '</head>', source, count=1, flags=re.I)\n    if count != 1 or not code.startswith('UA-'):\n        raise ValueError('CARD_HEAD:' + name)\n    return source\n\n\nUKRAINIAN_ONLY = re.compile('[іїєґІЇЄҐ]')\nWORD = re.compile(r'[А-Яа-яЁёІіЇїЄєҐґ]{3,}')\n\n\ndef suspects(source, uk, words):\n    \"\"\"Visible text the Ukrainian version left as it was that reads as Russian (two or more Cyrillic words,\n    no Ukrainian-only letter, not a known Ukrainian phrase): reported for review, never blocking.\"\"\"\n    known = set(words.values())\n    def visible(page):\n        page = re.sub(r'(?is)<(script|style)\\b.*?</\\1>', '', page)\n        page = re.sub(r'(?is)<a\\b[^>]*\\blang=\"ru\"[^>]*>.*?</a>', '', page)  # the bilingual model links\n        return [clean(html.unescape(x)) for x in re.split(r'<[^>]+>', page)]\n    return sorted({a for a, b in zip(visible(source), visible(uk)) if a == b and a not in known\n                   and len(WORD.findall(a)) >= 2 and not UKRAINIAN_ONLY.search(a)})\n\n\ndef versions(source, name, words, wanted):\n    \"\"\"({'ua/UA-XXXX.html': uk html, 'ru/UA-XXXX.html': ru html}, []) or (None, the untranslated phrases).\"\"\"\n    if not CARD.fullmatch(name):\n        raise ValueError('CARD_NAME:' + name)\n    mark = '<meta name=\"%s\" content=\"%s\">' % (SOURCE_MARK, wanted)\n    base = absolute(source).replace('</head>', mark + '</head>', 1)\n    uk, missing = ukrainian(base, words)\n    if missing:\n        return None, sorted(set(missing))\n    return {'%s/%s' % (DIRS['uk'], name): head(uk, name, 'uk'), '%s/%s' % (DIRS['ru'], name): head(base, name, 'ru')}, []\n\n\ndef mark_of(page):\n    found = re.search(r'<meta name=\"%s\" content=\"([0-9a-f]{64})\">' % SOURCE_MARK, page)\n    return found and found.group(1)\n\n\ndef revision(source, script):\n    \"\"\"What a derived page was built from: the CRM page and the translations.\"\"\"\n    return hashlib.sha256(source.encode() + b'\\0' + script.encode()).hexdigest()\n\n\ndef canonical(name, root):\n    \"\"\"The canonical URL of a card: its Russian version (the same language and text) once both versions\n    exist, else the card itself (CARD-CANONICAL-RU-001).\"\"\"\n    if (Path(root)/DIRS['uk']/name).is_file() and (Path(root)/DIRS['ru']/name).is_file():\n        return '%s/video/%s/%s' % (ORIGIN, DIRS['ru'], name)\n    return '%s/video/%s' % (ORIGIN, name)\n\n\ndef write(path, value):\n    \"\"\"Atomic public file write; False when the file already holds value.\"\"\"\n    path = Path(path)\n    if path.is_file() and path.read_bytes() == value:\n        return False\n    path.parent.mkdir(parents=True, exist_ok=True)\n    descriptor, temporary = tempfile.mkstemp(prefix='.card-lang-', dir=path.parent)\n    try:\n        with os.fdopen(descriptor, 'wb') as handle:\n            handle.write(value)\n            handle.flush()\n            os.fsync(handle.fileno())\n        os.chmod(temporary, 0o644)\n        os.replace(temporary, path)\n    finally:\n        if os.path.exists(temporary):\n            os.unlink(temporary)\n    return True\n\n\ndef reconcile(root, published):\n    \"\"\"Language versions of the published cards (names) under root (/home/Carix/video).\n\n    A version is rebuilt only when its CRM page or the translations changed; versions of cards no longer\n    published are removed. Returns what changed; never raises for one card.\n    \"\"\"\n    root = Path(root)\n    script = (root/'ua-site-languages.js').read_text(encoding='utf-8')\n    words = dictionary(script)\n    result = {'written': [], 'incomplete': {}, 'removed': [], 'failed': {}}\n    for name in sorted(published):\n        try:\n            source = (root/name).read_text(encoding='utf-8')\n            wanted = revision(source, script)\n            paths = [root/DIRS[lang]/name for lang in ('uk', 'ru')]\n            if all(p.is_file() and mark_of(p.read_text(encoding='utf-8')) == wanted for p in paths):\n                continue\n            pages, missing = versions(source, name, words, wanted)\n            if pages is None:\n                result['incomplete'][name] = missing[:20]\n                continue\n            for relative, page in pages.items():\n                write(root/relative, page.encode('utf-8'))\n            result['written'].append(name)\n        except Exception as error:  # one card never stops the others\n            result['failed'][name] = type(error).__name__ + ':' + str(error)[:160]\n    for lang in ('uk', 'ru'):\n        for path in sorted((root/DIRS[lang]).glob('UA-*.html')):\n            if path.name not in published:\n                path.unlink()\n                result['removed'].append('%s/%s' % (DIRS[lang], path.name))\n    return result\n\n\ndef root_of(file_name):\n    \"\"\"The public folder of a written card: its own folder for a path, else /home/Carix/video.\"\"\"\n    path = Path(str(file_name))\n    return path.parent if path.is_absolute() else Path('/home/Carix/video')",
+    "ua_card_lang_job.py": "\"\"\"Keeps the card language versions in step with the CRM pages (CARD-LANG-001): a CRM bot job, once a minute.\n\nUnder the existing publication fence (never during a publication): ua_card_lang.reconcile for the cards the\ncatalogue publishes; when a version was written or removed, ua_seo_index.refresh renews the sitemap and tells\nIndexNow and Google, as after a publication. A failure is logged and retried next minute; it never touches\nthe CRM or blocks a publication.\n\"\"\"\nimport asyncio\nimport logging\nfrom pathlib import Path\n\nROOT = Path('/home/Carix/video')\nNAME = 'card-lang-versions'\nlog = logging.getLogger(__name__)\n\n\ndef run(root=ROOT):\n    from publication_fence import publication_fence\n    import ua_card_lang\n    import ua_seo_sitemap\n    with publication_fence(timeout=5.0):\n        published = ua_seo_sitemap.CatalogLinks((root/'katalog.html').read_text(encoding='utf-8')).names\n        result = ua_card_lang.reconcile(root, published)\n        try:  # KOREA-RU-001: the Russian Korea page follows korea.html\n            import ua_korea_ru\n            result['written'] += ua_korea_ru.reconcile(root)['written']\n        except Exception as error:\n            result['failed']['korea.html'] = type(error).__name__ + ':' + str(error)[:160]\n        if result['written'] or result['removed']:\n            import ua_seo_index\n            result['seo_index'] = ua_seo_index.refresh(root)\n    return result\n\n\nasync def job(context):\n    try:\n        result = await asyncio.to_thread(run)\n    except Exception as error:\n        log.warning('Языковые версии карточек: %s: %s', type(error).__name__, str(error)[:160])\n        return\n    if result['written'] or result['removed'] or result['incomplete'] or result['failed']:\n        log.info('Языковые версии карточек: %s', {k: v for k, v in result.items() if v})\n\n\ndef schedule(app):\n    if app.job_queue is None:\n        raise RuntimeError('JobQueue is required')\n    if not app.job_queue.get_jobs_by_name(NAME):\n        app.job_queue.run_repeating(job, interval=60, first=30, name=NAME,\n                                    job_kwargs={'max_instances': 1, 'coalesce': True})",
+    "ua_korea_home.py": "\"\"\"JPAUTO-KOREA-001: home page additions (owner 2026-11-10).\n\napply(html) on the home page (the «Авто під замовлення» hero with the country flags):\n  1. under the Korea flag — the «● Аукціони онлайн» mark;\n  2. the Korea flag leads to the Korea online auctions page (korea.html) instead of the selection form;\n  3. right after the hero — the slot of the Korea auction ticker. The ticker itself is a separate\n     file (/video/korea/ticker.html) refreshed 3 times a day; a tiny loader inserts it, and the slot\n     stays empty (invisible) if the file is missing;\n  4. the page order (owner 2026-11-10): «Аукціони онлайн» block, the ticker, the hero (individual order:\n     its button reads «Індивідуальне замовлення»), cars in stock (#stages), then the remaining blocks.\n     Applied only to the known structure; any other structure keeps its order;\n  5. the hero has no «Написати в Telegram» button; the auctions block button reads «Дивитися аукціони»;\n     the hero photo stands on its own right above the cars in stock (owner 2026-11-10).\nEach addition is applied once and independently (a page from an earlier version gets the missing ones);\nremove() takes all of them back. Any other page is returned unchanged.\n\"\"\"\nMARK = '<!--UA-KOREA-AUCTION-V1-->'\nFLAG = '<a href=\"podbor.html?strana=korea'\nHERO = '<section class=\"hero ua-order-first\">'\nTICKER_SRC = '/video/korea/ticker.html'\nFLAG_FROM = '<a href=\"podbor.html?strana=korea&amp;lang=uk\" data-order-country=\"korea\">'\nFLAG_TO = '<a href=\"korea.html\" data-order-country=\"korea\" data-ua-kr-flag=\"1\">'\n\nBADGE = ('<span class=\"ua-kr-live\" data-uk=\"● Аукціони онлайн\" data-ru=\"● Аукционы онлайн\" '\n         'data-ka=\"● აუქციონები ონლაინ\">● Аукціони онлайн</span>')\nSTYLE = ('<style id=\"ua-korea-auction-v1\">'\n         '.ua-kr-live{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#ff4d4d;'\n         'text-align:center;white-space:nowrap;animation:ua-kr-blink 1.6s ease-in-out infinite}'\n         '@keyframes ua-kr-blink{50%{opacity:.45}}'\n         '@media (max-width:600px){.ua-kr-live{white-space:normal;font-size:10px;line-height:1.15;'\n         'text-align:center}}'\n         '@media (prefers-reduced-motion:reduce){.ua-kr-live{animation:none}}'\n         '#ua-korea-ticker:empty{display:none}</style>')\nSLOT = ('<div id=\"ua-korea-ticker\"></div><script>(function(){var s=document.getElementById(\\'ua-korea-ticker\\');'\n        'fetch(\\'' + TICKER_SRC + '\\',{cache:\\'no-cache\\'}).then(function(r){return r.ok?r.text():\\'\\';})'\n        '.then(function(h){if(!h)return;var t=document.createElement(\\'template\\');t.innerHTML=h;'\n        't.content.querySelectorAll(\\'script\\').forEach(function(o){var n=document.createElement(\\'script\\');'\n        'n.textContent=o.textContent;o.replaceWith(n);});s.appendChild(t.content);})'\n        '.catch(function(){});})();</script>')\nLAYOUT = '<!--UA-HOME-ORDER-V1-->'\nMAIN = '<main id=\"main-content\">'\nSTAGES = '<section id=\"stages\"'\nPICK_FROM = ('<a class=\"button gold\" href=\"podbor.html\" data-ru=\"Подобрать авто\" data-uk=\"Підібрати авто\" '\n             'data-ka=\"ავტომობილის შერჩევა\">Підібрати авто</a>')\nPICK_TO = ('<a class=\"button gold\" href=\"podbor.html\" data-ru=\"Индивидуальный заказ\" data-uk=\"Індивідуальне замовлення\" '\n           'data-ka=\"ინდივიდუალური შეკვეთა\">Індивідуальне замовлення</a>')\n\nTELEGRAM = ('<a class=\"button ua-write\" href=\"[URL]\" target=\"_blank\" '\n            'rel=\"noopener noreferrer\" data-ru=\"Написать в Telegram\" data-uk=\"Написати в Telegram\" '\n            'data-ka=\"მოგვწერეთ Telegram-ში\">Написати в Telegram</a>')\n\n\ndef _t(tag, uk, ru, ka, attrs=''):\n    return '<%s%s data-uk=\"%s\" data-ru=\"%s\" data-ka=\"%s\">%s</%s>' % (tag, attrs, uk, ru, ka, uk, tag)\n\n\nAUCTIONS = (\n    LAYOUT + '<section class=\"ua-kr-auc\"><style>'\n    '.ua-kr-auc{padding:22px 20px 16px;background:linear-gradient(135deg,#1a0f00,#0B1524 60%);'\n    'border-bottom:1px solid #2a3a52}'\n    '.ua-kr-auc .ey{color:#ff5a5a;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase}'\n    '.ua-kr-auc h2{color:#fff;font-size:clamp(24px,4vw,40px);margin:8px 0 6px}'\n    '.ua-kr-auc p{color:#c9d3e0;margin:0 0 14px;max-width:760px}'\n    '.ua-kr-auc a.go{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:800;color:#111;'\n    'text-decoration:none;background:linear-gradient(90deg,#ffd000,#ff8a00)}'\n    '@media(min-width:900px){.ua-kr-auc{padding:34px 60px 24px}}</style>'\n    + _t('div', '● Аукціони онлайн · Корея · незабаром Японія', '● Аукционы онлайн · Корея · скоро Япония',\n         '● აუქციონები ონლაინ · კორეა · მალე იაპონია', ' class=\"ey\"')\n    + _t('h2', 'Авто з аукціонів Кореї — нові лоти щодня', 'Авто с аукционов Кореи — новые лоты каждый день',\n         'ავტომობილები კორეის აუქციონებიდან — ახალი ლოტები ყოველდღე')\n    + _t('p', 'Лоти завтрашніх торгів, ціни в Кореї та курс НБУ. Купуємо за договором під ваш бюджет.',\n         'Лоты завтрашних торгов, цены в Корее и курс НБУ. Покупаем по договору под ваш бюджет.',\n         'ხვალინდელი ვაჭრობის ლოტები, ფასები კორეაში და ეროვნული ბანკის კურსი. '\n         'ვყიდულობთ ხელშეკრულებით თქვენს ბიუჯეტზე.')\n    + _t('a', 'Дивитися онлайн', 'Смотреть онлайн', 'ონლაინ ნახვა', ' class=\"go\" href=\"korea.html\"')\n    + '</section>')\n\n\n# The home blocks inside <main>, each found by how it starts; a block runs up to the next one.\nBLOCKS = {'auctions': LAYOUT, 'ticker': MARK, 'hero': HERO, 'advantages': '<section class=\"confidence-strip',\n          'steps': '<section class=\"ua-how', 'reviews': '<section class=\"ua-reviews', 'stages': STAGES}\nORIGINAL = ('hero', 'ticker', 'advantages', 'steps', 'reviews', 'stages')  # the page as the CRM writes it\n# The page order (owner 2026-11-10). To move blocks, change only this line.\nORDER = ('auctions', 'ticker', 'hero', 'stages', 'advantages', 'steps', 'reviews')\n\n\ndef _blocks(html):\n    \"\"\"(start, end, {name: text}) of <main>, or None when the page is not the known structure.\"\"\"\n    if html.count(MAIN) != 1:\n        return None\n    start = html.index(MAIN) + len(MAIN)\n    end = html.index('</main>', start)\n    body = html[start:end]\n    if any(body.count(mark) > 1 for mark in BLOCKS.values()):\n        return None\n    found = sorted((body.index(mark), name) for name, mark in BLOCKS.items() if mark in body)\n    if not found or found[0][0] != 0:\n        return None\n    bounds = [i for i, _ in found] + [len(body)]\n    return start, end, {name: body[bounds[n]:bounds[n + 1]] for n, (_, name) in enumerate(found)}\n\n\ndef _arrange(html, order, extra=None):\n    \"\"\"The page with its blocks in `order` (every block of the page must be named there).\"\"\"\n    found = _blocks(html)\n    if found is None:\n        return html\n    start, end, blocks = found\n    blocks.update(extra or {})\n    if set(blocks) != set(order):\n        return html\n    return html[:start] + ''.join(blocks[name] for name in order) + html[end:]\n\n\ndef _ordered(html):\n    \"\"\"Original order -> ORDER with the auctions block; the hero button reads «Індивідуальне замовлення».\"\"\"\n    if LAYOUT in html:\n        return html\n    new = _arrange(html, ORDER, {'auctions': AUCTIONS})\n    return new if new is html else new.replace(PICK_FROM, PICK_TO, 1)\n\n\ndef _unordered(html):\n    \"\"\"Inverse of _ordered (the page keeps the mark, flag link and ticker slot).\"\"\"\n    html = _photo_back(html).replace(GO_TO, GO_FROM, 1)\n    found = _blocks(html) if LAYOUT in html else None\n    if found is None:\n        return html\n    blocks = found[2]\n    if blocks.get('auctions') != AUCTIONS:\n        return html\n    new = _arrange(html.replace(AUCTIONS, '', 1), ORIGINAL)\n    return new.replace(PICK_TO, PICK_FROM + ('' if PICK_TO + TELEGRAM in new else TELEGRAM), 1)\n\n\nGO_FROM = _t('a', 'Дивитися онлайн', 'Смотреть онлайн', 'ონლაინ ნახვა', ' class=\"go\" href=\"korea.html\"')\nGO_TO = _t('a', 'Дивитися аукціони', 'Смотреть аукционы', 'აუქციონების ნახვა', ' class=\"go\" href=\"korea.html\"')\n\n\nPHOTO = '<!--UA-HOME-PHOTO-V1--><div class=\"ua-home-photo\">'\nPHOTO_END = '</div><!--/UA-HOME-PHOTO-V1-->'\nPHOTO_STYLE = ('<style id=\"ua-home-photo-v1\">.ua-home-photo{display:flex;justify-content:center;background:#060f1b}'\n               '.ua-home-photo picture{display:block;width:100%;max-width:885px}'\n               '.ua-home-photo img{display:block;width:100%;height:auto}'\n               '.ua-order-first:not(:has(>picture)){display:block}'\n               '.ua-order-first:not(:has(>picture)) .ua-order-shade{display:none}</style>')\n\n\ndef _photo_moved(html):\n    \"\"\"The hero photo as its own block right before the cars in stock (#stages).\"\"\"\n    if PHOTO in html or LAYOUT not in html or html.count(STAGES) != 1 or HERO not in html:\n        return html\n    hero = html.index(HERO) + len(HERO)\n    if not html.startswith('<picture>', hero):\n        return html\n    end = html.index('</picture>', hero) + len('</picture>')\n    picture = html[hero:end]\n    html = html[:hero] + html[end:]\n    at = html.index(STAGES)\n    return html[:at] + PHOTO + PHOTO_STYLE + picture + PHOTO_END + html[at:]\n\n\ndef _photo_back(html):\n    if PHOTO not in html:\n        return html\n    start = html.index(PHOTO)\n    end = html.index(PHOTO_END, start) + len(PHOTO_END)\n    picture = html[start + len(PHOTO) + len(PHOTO_STYLE):end - len(PHOTO_END)]\n    html = html[:start] + html[end:]\n    hero = html.index(HERO) + len(HERO)\n    return html[:hero] + picture + html[hero:]\n\n\ndef _without_telegram(html):\n    \"\"\"The ordered page: no Telegram button in the hero (it follows the individual order button), the auctions\n    block button reads «Дивитися аукціони».\"\"\"\n    if LAYOUT not in html:\n        return html\n    return html.replace(PICK_TO + TELEGRAM, PICK_TO, 1).replace(GO_FROM, GO_TO, 1)\n\n\ndef apply(html):\n    \"\"\"Home page with the Korea mark, flag link and ticker slot; anything else unchanged.\"\"\"\n    if not isinstance(html, str) or HERO not in html or (FLAG not in html and FLAG_TO not in html):\n        return html\n    if html.count(FLAG_FROM) == 1:\n        html = html.replace(FLAG_FROM, FLAG_TO)\n    if BADGE not in html:\n        start = html.index(FLAG_TO) if FLAG_TO in html else html.index(FLAG)\n        end_a = html.index('</a>', start)\n        html = html[:end_a] + BADGE + html[end_a:]\n    if MARK not in html:\n        hero = html.index(HERO)\n        end_hero = html.index('</section>', hero) + len('</section>')\n        html = html[:end_hero] + MARK + STYLE + SLOT + html[end_hero:]\n    return _photo_moved(_without_telegram(_ordered(html)))\n\n\ndef remove(html):\n    \"\"\"The page without this release's additions (rollback of a home page another writer rewrote since).\"\"\"\n    html = _unordered(html)\n    return html.replace(MARK + STYLE + SLOT, '', 1).replace(BADGE, '', 1).replace(FLAG_TO, FLAG_FROM, 1)",
+    "ua_korea_ru.py": "\"\"\"Static Russian version /video/ru/korea.html of the Korea auctions page (KOREA-RU-001, owner «Да» 2026-11-12).\n\n/video/korea.html is Ukrainian; every visible text and text attribute carries its Russian twin (data-ru,\ndata-ru-content, ...), which the site language script shows on request. Search engines index one language per\nURL, so the Russian text gets its own address: the same page with the data-ru texts in place, lang=\"ru\", its own\ncanonical and the hreflang pair, links made absolute for the deeper folder. The lot list, login and bid blocks are\ncopied as they are. Rebuilt only when korea.html changes (the source mark); never touches korea.html itself.\n\"\"\"\nimport hashlib\nimport html\nfrom pathlib import Path\nimport re\n\nfrom ua_card_lang import ORIGIN, SKIP, TAG, absolute, attributes, set_attribute, write\n\nSOURCE = 'korea.html'\nTARGET = 'ru/korea.html'\nURLS = {'uk': ORIGIN + '/video/korea.html', 'ru': ORIGIN + '/video/ru/korea.html'}\nMARK = 'ua-korea-ru-source'\nTEXT_ATTRIBUTES = {'title': 'title', 'aria-label': 'aria', 'placeholder': 'placeholder', 'alt': 'alt',\n                   'content': 'content'}\nVOID = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'base', 'wbr'}\n# A script builds the order links from a relative address; in /video/ru/ it must name /video/.\nSCRIPT_LINKS = (('\"podbor.html?strana=\"', '\"/video/podbor.html?strana=\"'),)\n\n\ndef links():\n    \"\"\"The hreflang pair (both pages carry the same three links).\"\"\"\n    return ''.join('<link rel=\"alternate\" hreflang=\"%s\" href=\"%s\">' % pair for pair in\n                   (('uk', URLS['uk']), ('ru', URLS['ru']), ('x-default', URLS['uk'])))\n\n\ndef russian(source):\n    \"\"\"The page with the Russian twin of every text: an element whose only child is its text and that has\n    data-ru shows data-ru; an attribute with data-ru-<name> takes that value (as the site script does).\"\"\"\n    out, stack, position, last = [], [], 0, None\n    for match in TAG.finditer(source):\n        text = source[position:match.start()]\n        whole = match.group(0)\n        closing = not whole.startswith('<!--') and match.group(1)\n        if text:\n            parent = stack[-1] if stack else None\n            only_child = last is parent and closing and parent and match.group(2).lower() == parent[0]\n            if (only_child and text.strip() and parent[1].get('data-ru') is not None\n                    and not any(tag in SKIP for tag, _ in stack)):\n                text = html.escape(parent[1]['data-ru'], quote=False)\n            out.append(text)\n        position = match.end()\n        last = None\n        if whole.startswith('<!--'):\n            out.append(whole)\n            continue\n        tag, raw = match.group(2).lower(), match.group(3)\n        if closing:\n            while stack and stack.pop()[0] != tag:\n                pass\n            out.append(whole)\n            continue\n        attrs = attributes(raw)\n        if not any(t in SKIP for t, _ in stack):\n            for name, suffix in TEXT_ATTRIBUTES.items():\n                value = attrs.get('data-ru-' + suffix)\n                if name in attrs and value is not None and value != attrs[name]:\n                    raw = set_attribute(raw, name, value)\n        out.append('<%s%s>' % (match.group(2), raw))\n        if not raw.rstrip().endswith('/') and tag not in VOID:\n            stack.append((tag, attrs))\n            last = stack[-1]\n    out.append(source[position:])\n    return ''.join(out)\n\n\ndef revision(source):\n    return hashlib.sha256(source.encode('utf-8')).hexdigest()\n\n\ndef absolute_outside_scripts(source):\n    \"\"\"Relative links made absolute in the markup only: scripts build their own (already absolute) addresses.\"\"\"\n    parts = re.split(r'(?is)(?<=<script)(\\b[^>]*>.*?)(?=</script>)', source)\n    return ''.join(absolute_tag_only(part) if index % 2 else absolute(part) for index, part in enumerate(parts))\n\n\ndef absolute_tag_only(part):\n    \"\"\"A script's own tag (src) made absolute, its code kept.\"\"\"\n    tag, _, body = part.partition('>')\n    return absolute(tag + '>') + body\n\n\ndef page(source):\n    \"\"\"The Russian page derived from korea.html.\"\"\"\n    result = russian(absolute_outside_scripts(source))\n    for old, new in SCRIPT_LINKS:\n        result = result.replace(old, new)\n    result, count = re.subn(r'(<html\\b[^>]*?\\blang\\s*=\\s*)([\"\\'])[^\"\\']*\\2', r'\\1\"ru\"', result, count=1, flags=re.I)\n    if count != 1:\n        raise ValueError('KOREA_RU_LANG')\n    result = re.sub(r'<link\\s+rel=[\"\\'](?:canonical|alternate)[\"\\'][^>]*>', '', result, flags=re.I)\n    result = re.sub(r'(<meta\\s+property=\"og:url\"\\s+content=\")[^\"]*', r'\\g<1>' + URLS['ru'], result, count=1)\n    tags = '<link rel=\"canonical\" href=\"%s\">%s<meta name=\"%s\" content=\"%s\">' % (\n        URLS['ru'], links(), MARK, revision(source))\n    # First in <head>: the language script runs from the head and reads the hreflang pair at once.\n    result, count = re.subn(r'(<head\\b[^>]*>)', lambda m: m[1] + tags, result, count=1, flags=re.I)\n    if count != 1:\n        raise ValueError('KOREA_RU_HEAD')\n    return result\n\n\ndef reconcile(root):\n    \"\"\"Writes ru/korea.html when korea.html changed; returns {'written': [...]} (empty when current).\"\"\"\n    root = Path(root)\n    source = (root/SOURCE).read_text(encoding='utf-8')\n    target = root/TARGET\n    if target.is_file() and '<meta name=\"%s\" content=\"%s\">' % (MARK, revision(source)) in target.read_text(encoding='utf-8'):\n        return {'written': []}\n    write(target, page(source).encode('utf-8'))\n    return {'written': [TARGET]}",
+    "ua_lot_sources.py": "\"\"\"Лоты аукционов Кореи, Японии и США в одном виде (AUTOSEARCH-004, владелец 29.11: «определённые аукционы»).\n\nОдна ответственность — прочитать опубликованные списки video/<страна>/lots.json и привести лот к общему виду для\nподбора и сообщения: страна, ключ лота «страна:id», марка, модель, год, пробег, топливо и цвет (слова фильтров\nkorea.html), цена $, день торгов, первое фото и ссылка на карточку на сайте (страница страны + #lot-ID — так же\nоткрывает «Поделиться»). Корея и Япония уже пишут те же слова; у США топливо — текст IAAI, цвета нет.\nТолько стандартная библиотека; файл перечитывается только когда он изменился.\n\"\"\"\nimport json\nimport os\nfrom pathlib import Path\nimport threading\nimport urllib.parse\n\nSITE = 'https://www.uaart.com.ua'\nVIDEO = Path('/home/Carix/video')\nCOUNTRIES = ('korea', 'japan', 'usa')\nPAGES = {'korea': '/video/korea.html', 'japan': '/video/japan.html', 'usa': '/video/usa.html'}\nFUELS = ('gasoline', 'diesel', 'hybrid', 'lpg', 'electric', 'hydrogen')\n# топливо США (IAAI «Fuel Type») -> слово фильтра; первое совпадение по части слова\nUSA_FUEL = (('hybrid', 'hybrid'), ('electric', 'electric'), ('diesel', 'diesel'), ('hydrogen', 'hydrogen'),\n            ('fuel cell', 'hydrogen'), ('propane', 'lpg'), ('cng', 'lpg'), ('lpg', 'lpg'), ('flex', 'gasoline'),\n            ('gas', 'gasoline'))\n_cache, _lock = {}, threading.Lock()\n\n\ndef fuel(country, value):\n    value = str(value or '').strip().lower()\n    if country != 'usa':\n        return value if value in FUELS else ''\n    return next((word for part, word in USA_FUEL if part in value), '')\n\n\ndef day(start):\n    \"\"\"«2026/11/18 12:00» или «2026-12-02T15:30Z» -> «2026-11-18»; '' если даты нет.\"\"\"\n    start = str(start or '')\n    return start[:10].replace('/', '-') if len(start) >= 10 and start[4] in '/-' and start[7] in '/-' else ''\n\n\ndef lot(country, item):\n    \"\"\"Один лот в общем виде.\"\"\"\n    photos = item.get('photos') or []\n    photo = str(photos[0]) if photos else ''\n    return {'country': country, 'key': '%s:%s' % (country, item['id']), 'id': str(item['id']),\n            'maker': item.get('maker') or '', 'title': item.get('title') or '', 'year': item.get('year') or 0,\n            'mileage_km': item.get('mileage_km') or 0, 'fuel': fuel(country, item.get('fuel')),\n            'color': item.get('color') or '', 'transmission': item.get('transmission') or '',\n            'house': item.get('house') or item.get('auction') or '', 'start_usd': item.get('start_usd') or 0,\n            'day': day(item.get('auction_start')), 'auction_start': str(item.get('auction_start') or ''),\n            'photo': SITE + photo if photo.startswith('/') else photo,\n            'url': '%s%s#lot-%s' % (SITE, PAGES[country], urllib.parse.quote(str(item['id']), safe=''))}\n\n\ndef _read(country, root):\n    path = Path(root) / country / 'lots.json'\n    try:\n        stamp = os.stat(path).st_mtime_ns\n    except OSError:\n        return []\n    with _lock:\n        cached = _cache.get(str(path))\n        if cached and cached[0] == stamp:\n            return cached[1]\n    try:\n        items = json.loads(path.read_bytes())['lots']\n        lots = [lot(country, item) for item in items if item.get('id') is not None]\n    except (OSError, ValueError, KeyError, TypeError):\n        return []\n    with _lock:\n        _cache[str(path)] = (stamp, lots)\n    return lots\n\n\ndef lots(countries=COUNTRIES, root=None):\n    \"\"\"Лоты выбранных стран, ближайшие торги первыми; страна без файла — пустая.\"\"\"\n    found = [item for country in countries if country in COUNTRIES for item in _read(country, root or VIDEO)]\n    return sorted(found, key=lambda item: (item['day'] or '9', item['auction_start'], item['key']))",
+    "ua_search_home.py": "\"\"\"The home page top block «Пошук авто на аукціонах світу» (SEARCH-HOME-001 B, owner «Да» 2026-11-27).\n\nOnly this: the inside of the auctions section (<section class=\"ua-kr-auc\">, written by ua_korea_home) becomes a search\n— a country choice (all countries, Korea, America, Japan, Europe, China, Canada, UAE, Georgia, as the country row\nbelow) and make, model, year from, price to, then «Знайти авто». The section and its class stay, so the home blocks\nframe (ua_home_blocks) and the ticker under it stay as they are. The search opens the country's own page: Korea —\nand Japan (installed by JAPAN-LHD-001) — the lot list with the criteria in the link\n(korea.html / japan.html?maker=&model=&year=&usd=#lots), America — the USA page,\nthe others — the order form for that country. Countries are radio buttons (native, keyboard and screen-reader ready);\na small script only builds the link. Texts carry the site's data-uk/ru/ka twins.\n\"\"\"\nfrom html import escape\n\nMARK = 'UA-SEARCH-HOME-V1'\nOPEN = '<section class=\"ua-kr-auc\">'\nCLOSE = '</section>'\nFLAGS = '/video/order/flags/%s.svg'\n# country key, (uk, ru, ka), status key, where the search goes\nCOUNTRIES = (\n    ('all', ('Усі країни', 'Все страны', 'ყველა ქვეყანა'), '', 'korea.html'),\n    ('korea', ('Корея', 'Корея', 'კორეა'), 'online', 'korea.html'),\n    ('usa', ('Америка', 'Америка', 'ამერიკა'), 'online', 'usa.html'),\n    ('japan', ('Японія', 'Япония', 'იაპონია'), 'online', 'japan.html'),\n    ('europe', ('Європа', 'Европа', 'ევროპა'), 'order', 'podbor.html'),\n    ('china', ('Китай', 'Китай', 'ჩინეთი'), 'order', 'podbor.html'),\n    ('canada', ('Канада', 'Канада', 'კანადა'), 'order', 'podbor.html'),\n    ('uae', ('ОАЕ', 'ОАЭ', 'ემირატები'), 'order', 'podbor.html'),\n    ('georgia', ('Грузія', 'Грузия', 'საქართველო'), 'order', 'podbor.html'),\n)\nSTATUS = {'online': ('● онлайн', '● онлайн', '● ონლაინ'), 'soon': ('незабаром', 'скоро', 'მალე'),\n          'order': ('під замовлення', 'под заказ', 'შეკვეთით')}\nMAKES = ('Hyundai', 'Kia', 'Genesis', 'Toyota', 'Lexus', 'Honda', 'Nissan', 'Mazda', 'Subaru', 'Mitsubishi', 'BMW',\n         'Mercedes-Benz', 'Audi', 'Volkswagen', 'Porsche', 'Volvo', 'Land Rover', 'Ford', 'Chevrolet', 'Jeep', 'Tesla',\n         'Renault', 'KG Mobility')\nYEARS = tuple(range(2026, 2009, -1))\nT = {\n    'ey': ('● Аукціони онлайн · Корея · Японія · Америка', '● Аукционы онлайн · Корея · Япония · Америка',\n           '● აუქციონები ონლაინ · კორეა · იაპონია · ამერიკა'),\n    'h2': ('Пошук авто на аукціонах світу', 'Поиск авто на аукционах мира', 'ავტომობილის ძიება მსოფლიოს აუქციონებზე'),\n    'sub': ('Оберіть країну або шукайте одразу всюди — тисячі лотів на торгах щодня.',\n            'Выберите страну или ищите сразу везде — тысячи лотов на торгах каждый день.',\n            'აირჩიეთ ქვეყანა ან მოძებნეთ ყველგან — ათასობით ლოტი ყოველდღე.'),\n    'country': ('Країна', 'Страна', 'ქვეყანა'),\n    'make': ('Марка', 'Марка', 'მარკა'), 'any_make': ('Усі марки', 'Все марки', 'ყველა მარკა'),\n    'model': ('Модель', 'Модель', 'მოდელი'), 'any_model': ('Усі моделі', 'Все модели', 'ყველა მოდელი'),\n    'year': ('Рік від', 'Год от', 'წელი დან'), 'any_year': ('Будь-який', 'Любой', 'ნებისმიერი'),\n    'usd': ('Ціна до, $', 'Цена до, $', 'ფასი მდე, $'),\n    'go': ('🔍 Знайти авто', '🔍 Найти авто', '🔍 ავტომობილის ძიება'),\n}\n# The counter's words (the script reads them by <html lang>); the summary is ua_auction_summary.py's hourly file.\nTODAY = {'uk': {'h': 'Зараз на торгах:', 'cars': 'авто', 'soon': 'скоро',\n                'korea': 'Корея', 'japan': 'Японія', 'usa': 'Америка'},\n         'ru': {'h': 'Сейчас на торгах:', 'cars': 'авто', 'soon': 'скоро',\n                'korea': 'Корея', 'japan': 'Япония', 'usa': 'Америка'},\n         'ka': {'h': 'ახლა ვაჭრობაზეა:', 'cars': 'ავტო', 'soon': 'მალე',\n                'korea': 'კორეა', 'japan': 'იაპონია', 'usa': 'ამერიკა'}}\nSUMMARY = '/video/auctions/summary.json'\n# country, flag, its page (the USA page until its lot list exists)\nCHIPS = (('korea', '🇰🇷', 'korea.html#lots'), ('japan', '🇯🇵', 'japan.html#lots'), ('usa', '🇺🇸', 'usa.html'))\n\n\ndef _attrs(texts, prefix='data'):\n    return ' '.join('%s-%s=\"%s\"' % (prefix, lang, escape(t, quote=True)) for lang, t in zip(('uk', 'ru', 'ka'), texts))\n\n\ndef _t(tag, texts, extra=''):\n    return '<%s %s%s>%s</%s>' % (tag, _attrs(texts), extra, escape(texts[0]), tag)\n\n\ndef _country(n, key, names, status, href):\n    icon = ('<span class=\"sh-all\" aria-hidden=\"true\">🌍</span>' if key == 'all'\n            else '<img src=\"%s\" width=\"36\" height=\"24\" alt=\"\">' % (FLAGS % key))\n    note = _t('small', STATUS[status], ' class=\"sh-%s\"' % status) if status else '<small>&nbsp;</small>'\n    return ('<label class=\"sh-c\"><input type=\"radio\" name=\"sh-country\" value=\"%s\" data-href=\"%s\"%s>'\n            '<span>%s%s%s</span></label>' % (key, href, ' checked' if n == 0 else '', icon, _t('b', names), note))\n\n\ndef block():\n    makes = ''.join('<option value=\"%s\">%s</option>' % (escape(m), escape(m)) for m in MAKES)\n    years = ''.join('<option value=\"%d\">%d</option>' % (y, y) for y in YEARS)\n    countries = ''.join(_country(n, *c) for n, c in enumerate(COUNTRIES))\n    return (\n        '<!--%s--><style>%s</style>' % (MARK, CSS)\n        + _t('div', T['ey'], ' class=\"ey\"') + _t('h2', T['h2']) + _t('p', T['sub'], ' class=\"sh-sub\"')\n        + '<div class=\"sh-today\" aria-live=\"polite\"></div>'\n        + '<form class=\"sh-form\" action=\"korea.html\" method=\"get\" role=\"search\">'\n        + '<fieldset class=\"sh-cty\"><legend class=\"sh-sr\" %s>%s</legend>%s</fieldset>'\n          % (_attrs(T['country']), T['country'][0], countries)\n        + '<div class=\"sh-box\">'\n        + '<label>%s<select name=\"maker\"><option value=\"\" %s>%s</option>%s</select></label>'\n          % (_t('span', T['make']), _attrs(T['any_make']), T['any_make'][0], makes)\n        + '<label>%s<select name=\"model\"><option value=\"\" %s>%s</option></select></label>'\n          % (_t('span', T['model']), _attrs(T['any_model']), T['any_model'][0])\n        + '<label>%s<select name=\"year\"><option value=\"\" %s>%s</option>%s</select></label>'\n          % (_t('span', T['year']), _attrs(T['any_year']), T['any_year'][0], years)\n        + '<label>%s<input name=\"usd\" type=\"number\" inputmode=\"numeric\" min=\"1000\" step=\"500\" placeholder=\"20000\"></label>'\n          % _t('span', T['usd'])\n        + '<button type=\"submit\" class=\"sh-go\" %s>%s</button></div></form>' % (_attrs(T['go']), T['go'][0])\n\n        + '<script>%s</script><!--/%s-->' % (JS, MARK))\n\n\ndef apply(html):\n    \"\"\"Home page HTML -> the same with the search inside the auctions section (idempotent).\"\"\"\n    if not isinstance(html, str) or '<!--%s-->' % MARK in html or html.count(OPEN) != 1:\n        return html\n    start, end = _inside(html)\n    return html[:start] + block() + html[end:]\n\n\ndef _inside(html):\n    start = html.index(OPEN) + len(OPEN)\n    return start, html.index(CLOSE, start)\n\n\ndef remove(html, before):\n    \"\"\"The page with the search taken out: the auctions section gets back the inside it has in `before` (rollback of\n    a page another writer rewrote since the install).\"\"\"\n    if not isinstance(html, str) or '<!--%s-->' % MARK not in html or html.count(OPEN) != 1 or before.count(OPEN) != 1:\n        return html\n    start, end = _inside(html)\n    old_start, old_end = _inside(before)\n    return html[:start] + before[old_start:old_end] + html[end:]\n\n\nCSS = (\n    '.ua-kr-auc{padding:22px 16px 20px}'\n    '.ua-kr-auc .ey{color:#ffb020;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}'\n    '.ua-kr-auc h2{color:#fff;font-size:clamp(24px,4vw,40px);line-height:1.15;margin:8px 0 6px}'\n    '.ua-kr-auc .sh-sub{color:#c9d3e0;margin:0 0 14px;font-size:15px}'\n    '.sh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'\n    '.sh-cty{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;margin:0;border:0;scrollbar-width:none}'\n    '.sh-cty::-webkit-scrollbar{display:none}'\n    '.sh-c{flex:0 0 auto;cursor:pointer}.sh-c input{position:absolute;opacity:0;pointer-events:none}'\n    '.sh-c>span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:78px;padding:8px 8px 6px;'\n    'border-radius:12px;border:1px solid #3a4a62;background:#0f1b2d;color:#e6ecf5;font-size:13px;line-height:1.1}'\n    '.sh-c b{font-weight:600}.sh-c img{width:36px;height:24px;border-radius:3px;object-fit:cover}'\n    '.sh-all{font-size:20px;line-height:24px}.sh-c small{font-size:10px;font-weight:600;color:#8a9ab0}'\n    '.sh-c small.sh-online{color:#3ddc84;font-weight:700}'\n    '.sh-c input:checked+span{border-color:#ffb020;background:#2a1f05;color:#ffd000;box-shadow:0 0 0 1px #ffb020 inset}'\n    '.sh-c input:focus-visible+span{outline:2px solid #ffd000;outline-offset:2px}'\n    '.sh-box{background:#fff;border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;'\n    'box-shadow:0 10px 30px rgba(0,0,0,.35)}'\n    '.sh-box label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#5a6678}'\n    '.sh-box select,.sh-box input{height:44px;border:1px solid #d5dbe4;border-radius:10px;padding:0 10px;font-size:15px;'\n    'color:#111;background:#f7f9fc;min-width:0;width:100%;box-sizing:border-box}'\n    '.sh-today{min-height:76px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px;'\n    'margin:2px 0 14px;padding:10px 12px;border-radius:12px;background:rgba(61,220,132,.10);'\n    'border:1px solid rgba(61,220,132,.45);color:#e6ecf5;font-size:15px}'\n    '.sh-today:empty{visibility:hidden}.sh-today b{color:#3ddc84}'\n    '.sh-today a{color:#fff;text-decoration:none;padding:3px 10px;border-radius:999px;background:#13233a;'\n    'border:1px solid #3a4a62}'\n    '.sh-go{grid-column:1/-1;height:52px;border:0;border-radius:12px;font-weight:800;font-size:17px;color:#111;'\n    'background:linear-gradient(90deg,#ffd000,#ff8a00);cursor:pointer}'\n    '@media(min-width:900px){.ua-kr-auc{padding:34px 40px 28px}.sh-cty{flex-wrap:wrap}.sh-c>span{min-width:100px}'\n    '.sh-box{grid-template-columns:repeat(4,1fr) 1.2fr;align-items:end}.sh-go{grid-column:auto;height:44px}}'\n)\nimport json as _json\n# On load the small hourly summary fills the counter and, per make, the model list; on submit the chosen country's\n# page opens with the criteria in the link.\nJS = (\"(function(){var f=document.querySelector('.ua-kr-auc .sh-form');if(!f)return;\"\n      \"var W=\" + _json.dumps(TODAY, ensure_ascii=False) + \",C=\" + _json.dumps(CHIPS, ensure_ascii=False) + \",\"\n      \"out=document.querySelector('.ua-kr-auc .sh-today'),S=null;\"\n      \"function w(){return W[document.documentElement.lang]||W.uk;}\"\n      \"function key(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}\"\n      \"function num(n){return String(n).replace(/\\\\B(?=(\\\\d{3})+(?!\\\\d))/g,'\\\\u00a0');}\"\n      \"function today(){if(!S)return;var t=w(),cs=S.countries||{},h='<b>\\\\u25cf '+t.h+' '+num(S.total||0)+' '+t.cars+'</b>';\"\n      \"C.forEach(function(c){var x=cs[c[0]];h+='<a href=\\\"'+c[2]+'\\\">'+c[1]+' '+t[c[0]]+' \\\\u2014 '+(x&&x.total?num(x.total):t.soon)+'</a>';});\"\n      \"out.innerHTML=h;}\"\n      \"function models(){if(!S)return;var s=f.elements.model,keep=s.value,mk=key(f.elements.maker.value),seen={};\"\n      \"Object.keys(S.countries||{}).forEach(function(c){var ms=S.countries[c].makers||{};Object.keys(ms).forEach(function(k){\"\n      \"if(mk&&k.indexOf(mk)===0)Object.keys(ms[k].models||{}).forEach(function(m){seen[m]=1;});});});\"\n      \"while(s.options.length>1)s.remove(1);Object.keys(seen).sort().forEach(function(m){s.add(new Option(m,m));});\"\n      \"s.value=seen[keep]?keep:'';}\"\n      \"function q(){var p=[];['maker','model','year','usd'].forEach(function(n){var v=(f.elements[n].value||'').trim();\"\n      \"if(v)p.push(n+'='+encodeURIComponent(v));});return p.length?'?'+p.join('&'):'';}\"\n      \"fetch('\" + SUMMARY + \"',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})\"\n      \".then(function(d){if(d&&d.countries){S=d;today();models();}}).catch(function(){});\"\n      \"f.elements.maker.addEventListener('change',models);\"\n      \"new MutationObserver(today).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});\"\n      \"f.addEventListener('submit',function(e){e.preventDefault();var c=f.querySelector('[name=sh-country]:checked'),\"\n      \"key2=c?c.value:'all',href=c?c.getAttribute('data-href'):'korea.html',lang=document.documentElement.lang||'uk';\"\n      \"if(href==='korea.html'||href==='japan.html'){location.href=href+q()+'#lots';}\"\n      \"else if(href==='podbor.html'){location.href='podbor.html?strana='+key2+'&lang='+lang;}\"\n      \"else{location.href=href;}});})();\")",
+    "ua_seo_index.py": "\"\"\"Rewrite the derived search files after the catalog is installed.\n\nThe only writer of video/seo/{ua,ru}/ landing pages (with the Google tag) and video/sitemap.xml. Never\ndeletes: a model page stays (offering selection) after its cars are sold.\nURLs added, removed or with a new lastmod in the sitemap are sent to IndexNow, and\nGoogle is asked to re-read the changed sitemap.\n\"\"\"\nfrom pathlib import Path\nimport re\n\nimport ua_google_sitemap\nimport ua_google_tag\nimport ua_own_counter  # UA-OWN-COUNTER-001\nimport ua_social_links  # SOCIAL-LINKS-001\nimport ua_chat_button  # CHAT-BUTTON-001\nimport ua_autoria_badge  # CHAT-BRAND-001\nimport ua_brand_home  # CHAT-BRAND-001\nimport ua_indexnow\nimport ua_seo_catalog\nimport ua_seo_landings\nimport ua_seo_sitemap\n\nENTRY = re.compile(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>')\nKEPT = re.compile(r'<meta name=\"%s\" content=\"([^\"|]+)\\|([^\"]+)\">' % ua_seo_landings.MODEL_META)\n\n\ndef kept_keys(root):\n    keys = set()\n    for lang in ua_seo_landings.LANGS:\n        for path in sorted((root/'seo'/ua_seo_landings.DIRS[lang]).glob('*.html')):\n            found = KEPT.search(path.read_text(encoding='utf-8', errors='replace'))\n            if found:\n                keys.add((found.group(1), found.group(2)))\n    return keys\n\n\ndef entries(path):\n    return set(ENTRY.findall(path.read_text(encoding='utf-8'))) if path.is_file() else set()\n\n\ndef refresh(root):\n    root = Path(root)\n    before = entries(root/'sitemap.xml')\n    cars = ua_seo_catalog.cars((root/'katalog.html').read_text(encoding='utf-8'))\n    existing = {p.relative_to(root).as_posix() for p in root.glob(ua_seo_sitemap.LANDINGS)}\n    changed = [relative for relative, html in sorted(ua_seo_landings.pages(cars, kept_keys(root), existing).items())\n               if ua_seo_sitemap.write(root/relative, ua_brand_home.apply(ua_autoria_badge.apply(ua_chat_button.apply(ua_social_links.apply(ua_own_counter.apply(ua_google_tag.apply(html))), add_link=True))).encode('utf-8'))]\n    sitemap_changed = ua_seo_sitemap.write(root/'sitemap.xml', ua_seo_sitemap.sitemap(root))\n    urls = {loc for loc, _ in before ^ entries(root/'sitemap.xml')}\n    return {'status': 'PASS', 'cars': len(cars), 'landings_changed': changed, 'sitemap_changed': sitemap_changed,\n            'indexnow': ua_indexnow.submit(urls) if sitemap_changed else {'status': 'SKIP'},\n            'google': ua_google_sitemap.submit() if sitemap_changed else {'status': 'SKIP'}}",
+    "ua_seo_sitemap.py": "\"\"\"One sitemap from the published catalog and the search landing pages, never orphan files.\n\nlastmod is the file's own modification date: cards change only when republished and\nlanding pages are rewritten only when their content changes.\n\"\"\"\nfrom html.parser import HTMLParser\nfrom pathlib import Path\nimport datetime\nimport os\nimport re\nimport tempfile\nfrom urllib.parse import urlsplit\nfrom xml.sax.saxutils import escape\n\nORIGIN = 'https://www.uaart.com.ua'\nCORE = ('index.html', 'katalog.html', 'podbor.html', 'info.html', 'korea.html', 'ru/korea.html')  # KOREA-RU-001\nCARD = re.compile(r'UA-[0-9]{4,}\\.html', re.I)\nLANDINGS = 'seo/*/*.html'\n\n\nclass CatalogLinks(HTMLParser):\n    def __init__(self, source):\n        super().__init__()\n        self.names = set()\n        self.feed(source)\n\n    def handle_starttag(self, tag, attrs):\n        if tag != 'a':\n            return\n        href = urlsplit(dict(attrs).get('href', ''))\n        if href.netloc and href.netloc.lower() != 'www.uaart.com.ua':\n            return\n        if '/' in href.path and not href.path.startswith(('/video/', 'ua/', 'ru/')):  # SITEMAP-FIX-001: SPEED-002 links\n            return\n        name = href.path.rsplit('/', 1)[-1]\n        if CARD.fullmatch(name):\n            self.names.add(name)\n\n\ndef lastmod(path):\n    return datetime.datetime.fromtimestamp(path.stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%d')\n\n\ndef sitemap(root, catalog=None):\n    root = Path(root)\n    if catalog is None:\n        catalog = (root/'katalog.html').read_text(encoding='utf-8')\n    names = [name for name in CORE if (root/name).is_file()]\n    for name in sorted(CatalogLinks(catalog).names):\n        # CARD-LANG-001: a card with both language versions is listed by them.\n        versions = ['%s/%s' % (folder, name) for folder in ('ua', 'ru') if (root/folder/name).is_file()]\n        names.extend(versions if len(versions) == 2 else [name] if (root/name).is_file() else [])\n    names.extend(path.relative_to(root).as_posix() for path in sorted(root.glob(LANDINGS)) if path.is_file())\n    body = ['<?xml version=\"1.0\" encoding=\"UTF-8\"?>',\n            '<urlset xmlns=\"[URL]\">']\n    body.extend('  <url><loc>%s/video/%s</loc><lastmod>%s</lastmod></url>' % (ORIGIN, escape(name), lastmod(root/name))\n                for name in names)\n    body.append('</urlset>')\n    return ('\\n'.join(body)+'\\n').encode('utf-8')\n\n\ndef write(path, payload):\n    \"\"\"Atomic public file write; returns False when the content is already current.\"\"\"\n    path = Path(path)\n    if path.is_file() and path.read_bytes() == payload:\n        return False\n    path.parent.mkdir(parents=True, exist_ok=True)\n    descriptor, temporary = tempfile.mkstemp(prefix='.seo-', dir=path.parent)\n    try:\n        with os.fdopen(descriptor, 'wb') as handle:\n            handle.write(payload)\n            handle.flush()\n            os.fsync(handle.fileno())\n        os.chmod(temporary, 0o644)\n        os.replace(temporary, path)\n    finally:\n        if os.path.exists(temporary):\n            os.unlink(temporary)\n    return True\n\n\ndef sync_after_write(path, source):\n    \"\"\"Refresh legacy static sitemap at the catalog publication boundary.\"\"\"\n    path = Path(path)\n    if path.name != 'katalog.html' or path.parent.name not in ('video', 'site'):\n        return\n    write(path.parent/'sitemap.xml', sitemap(path.parent, source))"
+  },
+  "mode": "probe",
+  "now": "2026-11-29T21:08:48Z",
+  "remote_write_count": 0,
+  "run_id": "46309911075",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUCTION-SEO-PROBE-20261129"
+}
