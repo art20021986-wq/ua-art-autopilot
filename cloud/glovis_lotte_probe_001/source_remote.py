@@ -37,7 +37,10 @@ LOTTE_CHECK = '/hp/auct/cmm/selectAuctMemLoginCheckAjax.do'
 LOTTE_LOGIN = '/hp/auct/cmm/actionLogin.do'
 LOTTE_LIST = '/hp/auct/myp/entry/selectMypEntryList.do'
 PAUSE = 4
-SECOND_STEP = re.compile(r'(?i)captcha|recaptcha|자동입력|보안문자|인증번호|otp|본인인증|휴대폰 인증')
+# A real second step in the markup (a captcha widget or image, a code field); page words like «인증번호» alone are not
+# one (Lotte shows them on every page for remote-bidding sign-up) — R1 stopped on them before sending anything.
+SECOND_STEP = re.compile(r'(?i)g-recaptcha|class="[^"]*captcha|id="[^"]*captcha|captcha\.(?:do|jsp|png)|name="[^"]*(?:otp|certNo|authNo)')
+TRIED = ('ok', 'refused', 'captcha')  # a login was really sent; R1's «stopped» (nothing sent) is tried again
 LONG_NUMBER = re.compile(r'\d{6,}')
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
 PHONE = re.compile(r'01[016789][-\s]?\d{3,4}[-\s]?\d{4}')
@@ -123,6 +126,12 @@ class Browser:
             return error.code, error.geturl(), error.read(1024 * 1024).decode('utf-8', 'replace')
 
 
+def snippet(html):
+    """The cleaned text around a second-step mark, or '' (no second step)."""
+    match = SECOND_STEP.search(html)
+    return clean(re.sub(r'\s+', ' ', html[max(0, match.start() - 60):match.end() + 60])) if match else ''
+
+
 def page_shape(html, secrets=(), rows_kept=3):
     """Forms (action and field names), selects (name, option count), tables (columns, row count, a few cleaned rows),
     the .do addresses its scripts call, and whether a second step (captcha, SMS) shows."""
@@ -143,7 +152,7 @@ def page_shape(html, secrets=(), rows_kept=3):
     calls = sorted(set(re.findall(r'["\'](/[\w/]+\.do)', html)))[:80]
     return {'title': clean(text((re.findall(r'(?is)<title>(.*?)</title>', html) or [''])[0]), secrets)[:120],
             'forms': forms[:20], 'selects': selects, 'tables': tables, 'calls': calls,
-            'second_step': bool(SECOND_STEP.search(text(html))) or bool(re.search(r'(?i)g-recaptcha|captcha', html)),
+            'second_step': snippet(html),
             'text': clean(text(html), secrets)[:600]}
 
 
@@ -151,8 +160,10 @@ def lotte(account, secrets):
     """One login attempt; on success one read of the exhibited-car list. -> (site result, accepted or None)."""
     browser = Browser(LOTTE)
     status, _, page = browser.fetch(LOTTE_LOGIN_PAGE)
-    if SECOND_STEP.search(text(page)):
-        return {'status': 'SECOND_STEP_ON_LOGIN_PAGE', 'requests': browser.requests}, None
+    form = re.search(r'(?is)<form\b[^>]*id="loginForm".*?</form>', page)
+    mark = snippet(form.group(0) if form else page)
+    if mark:  # nothing sent: not an attempt
+        return {'status': 'SECOND_STEP_ON_LOGIN_PAGE', 'mark': mark, 'requests': browser.requests}, 'page'
     data = [('userId', account['login']), ('userPwd', account['password']), ('resultCd', '')]
     status, _, raw = browser.fetch(LOTTE_CHECK, data, ajax=True)
     try:
@@ -167,7 +178,7 @@ def lotte(account, secrets):
     status, url, page = browser.fetch(LOTTE_LOGIN, data)
     after = page_shape(page, secrets)
     if after['second_step']:
-        return {'status': 'SECOND_STEP_AFTER_LOGIN', 'http': status, 'url': clean(urllib.parse.urlsplit(url).path),
+        return {'status': 'SECOND_STEP_AFTER_LOGIN', 'mark': after['second_step'], 'http': status, 'url': clean(urllib.parse.urlsplit(url).path),
                 'page': after, 'requests': browser.requests}, None
     status, url, listing = browser.fetch(LOTTE_LIST)
     path = urllib.parse.urlsplit(url).path
@@ -200,14 +211,15 @@ def report(logins=LOGINS, sites_path=SITES):
         id_ = key(account['login'])
         memory = sites.setdefault(id_, {})
         entry = {'account': mask(account['login'])}
-        if 'lotte' in memory:
+        if memory.get('lotte') in TRIED:
             entry['lotte'] = {'status': 'ALREADY_TRIED', 'result': memory['lotte']}
         else:
             result, accepted = lotte(account, secrets)
-            memory['lotte'] = {True: 'ok', False: 'refused', None: 'stopped'}[accepted]
-            save_sites(sites, sites_path)
+            if accepted != 'page':
+                memory['lotte'] = {True: 'ok', False: 'refused', None: 'captcha'}[accepted]
+                save_sites(sites, sites_path)
             entry['lotte'] = result
-            if accepted is None:
+            if accepted in (None, 'page'):
                 value['lotte'].append(entry)
                 value['status'] = 'STOPPED_SECOND_STEP'
                 return value
