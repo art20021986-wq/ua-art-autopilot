@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "7b41994c9a11024987eea3a95ce3fc175747c0f44ddd685f97ace151809dc18f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T10:06:16Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T10:10:19Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46250383201",
     "task_id": "AUCTION-LOGIN-INSTALL-20261129",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46250383201-a611a31c15eebe6f",
   "production_transaction_path": "state/transactions/AUCTION-LOGIN-INSTALL-20261129.a611a31c15eebe6fef1ab515f8339baca2af54285da125f53ac6224b52226292.46250383201.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-c70b6da172ee4ef7-670679a0b2c43338",
   "receipt_path": "state/receipts/AUCTION-LOGIN-INSTALL-20261129.json",
   "receipt_validation_status": "PENDING",
@@ -88,5 +88,5 @@
       "cloud/glovis_lotte_001/ua_auction_login.py": "3826b4135bcb34e7d576e6ad1ea4549ef40488ef4b577304f1dd100493df3603"
     }
   },
-  "updated_at": "2026-11-29T10:06:16Z"
+  "updated_at": "2026-11-29T10:10:19Z"
 }
