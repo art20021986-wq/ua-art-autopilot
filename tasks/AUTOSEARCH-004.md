@@ -101,3 +101,8 @@
   (Business Profile API, scope business.manage, OAuth владельца), сверяет автора с клиентами, прекращает напоминания.
   Заявка: support.google.com/business/contact/api_default → «Application for Basic API Access» (номер проекта из
   console.developers.google.com/project; почта владельца/менеджера профиля); одобрение — письмо и квота 300 QPM.
+- 29.11 07:46Z: превью AUTOSEARCH4-PREFLIGHT-20261129 (run 46239318892) FAILED на тестах в Actions: тест маршрута отзыва
+  создавал ключ сессии в /home/Carix (у меня прошёл под root). Исправлено (key_path во временной папке); тесты 63/63
+  прогнаны от пользователя nobody. На сервер ничего не загружалось. Повтор — AUTOSEARCH4-PREFLIGHT-20261129-R2.
+- 29.11: владелец «да» — вход новых менеджеров (Александр) контактом в CRM-боте: 📎 «Контакт» → «✅ Создать» → почта →
+  логин с общим паролем; Telegram id менеджеров — manager_telegram.json (для автогрупп позже).

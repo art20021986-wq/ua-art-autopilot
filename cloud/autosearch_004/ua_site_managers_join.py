@@ -6,6 +6,9 @@
 номер» (KeyboardButton request_contact — номер приходит прямо от Telegram и только свой), затем спрашивает почту (её
 требует логин, как у клиента) и создаёт менеджера (ua_site_managers) с общим паролем, который владелец получил в чате
 Claude. Пароль в коде не хранится — только соль и scrypt-хэш (как у всех логинов сайта); телефоны — только на сервере.
+Новый менеджер (владелец 29.11: «Александру тоже вход, как Олегу»): человек с полными правами присылает боту контакт
+(📎 → «Контакт») → «✅ Создать» → почта → логин менеджера с тем же общим паролем. Telegram id каждого менеджера
+(из контакта) — в manager_telegram.json: позже рабочий аккаунт добавит их в группы клиентов.
 Отметка «приглашение отправлено» — /home/Carix/auction_clients/manager_invites.json, чтобы перезапуски бота не повторяли.
 """
 import json
@@ -19,6 +22,7 @@ log = logging.getLogger(__name__)
 GROUP = -9050  # своя группа обработчиков: текст и контакт без черновика проходят дальше без изменений
 WAIT = 'site_manager_join'
 INVITES = Path('/home/Carix/auction_clients/manager_invites.json')
+TELEGRAM = Path('/home/Carix/auction_clients/manager_telegram.json')  # телефон менеджера -> Telegram id
 SITE = 'https://www.uaart.com.ua/video/kabinet.html'
 CITY = 'Киев'
 # общий пароль владельца и управляющего (сгенерирован 29.11, передан владельцу в чате): соль и scrypt-хэш
@@ -28,35 +32,56 @@ TEXT = {
     'invite': ('🔑 <b>Вход в кабинет менеджера на сайте</b>\nКлиенты, запросы и группы Telegram ведутся на сайте. '
                'Нажмите кнопку ниже — бот получит ваш номер (это ваш логин) и спросит почту.'),
     'button': '📱 Отправить мой номер',
-    'own': 'Нужен ваш собственный номер — нажмите кнопку «📱 Отправить мой номер».',
     'email': 'Номер получен. Напишите вашу почту (например, name@gmail.com):',
     'bad_email': 'Почта должна содержать «@». Напишите ещё раз:',
     'done': ('✅ Вход готов.\nЛогин: {phone}\nПароль — тот, что прислал Claude в чате.\n'
              'Вход: {site} → «Вхід для клієнтів» → «Мій кабінет».'),
     'exists': '✅ У вас уже есть вход на сайт. Логин: {phone}',
     'taken': 'Этот номер уже занят на сайте клиентом. Напишите Claude — разберётся.',
+    'other': 'Создать вход менеджера на сайте для {name} ({phone})?',
+    'other_email': 'Напишите почту {name} (например, name@gmail.com):',
+    'other_done': ('✅ Вход для {name} готов.\nЛогин: {phone}\nПароль — общий, тот, что прислал Claude. Перешлите ему '
+                   'пароль и ссылку: {site} → «Вхід для клієнтів» → «Мій кабінет».'),
+    'no_telegram': 'У этого контакта нет Telegram — вход всё равно можно создать.',
+    'cancelled': 'Отменено.',
 }
 
 
 def _invited():
-    try:
-        return json.loads(INVITES.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        return {}
+    return _json(INVITES)
 
 
 def _mark(user_id):
     value = _invited()
     value[str(user_id)] = True
-    temporary = INVITES.with_suffix('.tmp')
-    temporary.write_text(json.dumps(value), encoding='utf-8')
-    os.chmod(temporary, 0o600)
-    os.replace(temporary, INVITES)
+    _save(INVITES, value)
 
 
 def _full():
     import ua_full_access
     return ua_full_access.ids()
+
+
+def _json(path):
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def _save(path, value):
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(value), encoding='utf-8')
+    os.chmod(temporary, 0o600)
+    os.replace(temporary, path)
+
+
+def remember_telegram(phone, telegram_id):
+    """Telegram id менеджера (для групп клиентов); без id — ничего."""
+    if telegram_id:
+        value = _json(TELEGRAM)
+        value[phone] = int(telegram_id)
+        _save(TELEGRAM, value)
 
 
 def _has_login(user_id):
@@ -82,8 +107,8 @@ async def invite(context):
             log.warning('вход менеджера: приглашение не отправлено: %s', error)
 
 
-def create(user_id, phone, first_name, last_name, email):
-    """Менеджер сайта с общим паролем -> текст ответа."""
+def create(user_id, phone, first_name, last_name, email, telegram_id=None, done=None):
+    """Менеджер сайта с общим паролем -> текст ответа. `user_id` — кто создал (CRM), `telegram_id` — сам менеджер."""
     try:
         number = managers.phone(phone)
     except managers.ManagerError:
@@ -95,7 +120,8 @@ def create(user_id, phone, first_name, last_name, email):
     except managers.ManagerError as error:
         return TEXT['taken'] if str(error) == 'phone_exists' else 'Ошибка: %s' % error
     managers.set_password_hash(number, SALT, PASSWORD_HASH)
-    return TEXT['done'].format(phone=number, site=SITE)
+    remember_telegram(number, telegram_id)
+    return (done or TEXT['done']).format(phone=number, site=SITE, name=first_name or last_name)
 
 
 async def contact(update, context):
@@ -103,10 +129,19 @@ async def contact(update, context):
     user, card = update.effective_user, update.effective_message.contact
     if user is None or user.id not in _full():
         return
-    if card.user_id != user.id:
-        await update.effective_message.reply_text(TEXT['own'], reply_markup=_keyboard())
+    draft = {'phone': card.phone_number, 'first': card.first_name or '', 'last': card.last_name or '',
+             'telegram': card.user_id}
+    if card.user_id != user.id:  # контакт другого человека: новый менеджер — после «✅ Создать»
+        from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+        context.user_data[WAIT] = dict(draft, other=True, confirmed=False)
+        name = ' '.join(x for x in (draft['first'], draft['last']) if x) or draft['phone']
+        note = '' if card.user_id else '\n' + TEXT['no_telegram']
+        await update.effective_message.reply_text(TEXT['other'].format(name=name, phone=draft['phone']) + note,
+                                                  reply_markup=InlineKeyboardMarkup([[
+                                                      InlineKeyboardButton('✅ Создать', callback_data='smj:ok'),
+                                                      InlineKeyboardButton('✖ Отмена', callback_data='smj:no')]]))
         raise ApplicationHandlerStop
-    context.user_data[WAIT] = {'phone': card.phone_number, 'first': card.first_name or '', 'last': card.last_name or ''}
+    context.user_data[WAIT] = draft
     from telegram import ReplyKeyboardRemove
     await update.effective_message.reply_text(TEXT['email'], reply_markup=ReplyKeyboardRemove())
     raise ApplicationHandlerStop
@@ -117,7 +152,7 @@ async def text(update, context):
     import asyncio
     from telegram.ext import ApplicationHandlerStop
     draft = context.user_data.get(WAIT)
-    if not isinstance(draft, dict):
+    if not isinstance(draft, dict) or (draft.get('other') and not draft.get('confirmed')):
         return
     email = ' '.join((update.effective_message.text or '').split())
     if '@' not in email or len(email) > 120:
@@ -125,14 +160,34 @@ async def text(update, context):
         raise ApplicationHandlerStop
     context.user_data.pop(WAIT, None)
     answer = await asyncio.to_thread(create, update.effective_user.id, draft['phone'], draft['first'], draft['last'],
-                                     email)
+                                     email, draft.get('telegram'), TEXT['other_done'] if draft.get('other') else None)
     await update.effective_message.reply_text(answer)
     raise ApplicationHandlerStop
 
 
+async def button(update, context):
+    """«✅ Создать» / «✖ Отмена» под контактом нового менеджера."""
+    from telegram.ext import ApplicationHandlerStop
+    query = update.callback_query
+    draft = context.user_data.get(WAIT)
+    if update.effective_user is None or update.effective_user.id not in _full():
+        await query.answer('Недостаточно прав', show_alert=True)
+        raise ApplicationHandlerStop
+    await query.answer()
+    if query.data == 'smj:ok' and isinstance(draft, dict) and draft.get('other'):
+        draft['confirmed'] = True
+        name = draft['first'] or draft['last'] or draft['phone']
+        await query.message.reply_text(TEXT['other_email'].format(name=name))
+    else:
+        context.user_data.pop(WAIT, None)
+        await query.message.reply_text(TEXT['cancelled'])
+    raise ApplicationHandlerStop
+
+
 def register(app):
-    from telegram.ext import MessageHandler, filters
+    from telegram.ext import CallbackQueryHandler, MessageHandler, filters
     app.add_handler(MessageHandler(filters.CONTACT & filters.ChatType.PRIVATE, contact), group=GROUP)
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & filters.ChatType.PRIVATE, text), group=GROUP)
+    app.add_handler(CallbackQueryHandler(button, pattern=r'^smj:(ok|no)$'), group=GROUP)
     if app.job_queue is not None:
         app.job_queue.run_once(invite, when=90, name='site-manager-join-004')
