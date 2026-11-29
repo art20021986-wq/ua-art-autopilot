@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUTOSEARCH5-INSTALL-20261129.231949835263829d80fc10fe7a177ef8d67c02c6acb9c5adcfec7f21b0a129f6.json",
+  "autostart_ledger_sha256": "b6596c1aa1dd53199037fcf6bb5da197acc6f885c210ae4ae594c553c2fb4f07",
+  "autostart_source_commit": "ed6e738ce7b9aaeb9d39d2750b5ca5f83ea9401d",
+  "created_at": "2026-11-29T10:45:41Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-29T10:45:41Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46253748676",
+    "task_id": "AUTOSEARCH5-INSTALL-20261129",
+    "task_sha256": "231949835263829d80fc10fe7a177ef8d67c02c6acb9c5adcfec7f21b0a129f6"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-731d315e397437c5-ee0df797423c7805",
+  "receipt_path": "state/receipts/AUTOSEARCH5-INSTALL-20261129.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/AUTOSEARCH5-INSTALL-20261129.json",
+  "request_sha256": "231949835263829d80fc10fe7a177ef8d67c02c6acb9c5adcfec7f21b0a129f6",
+  "resource_locks": [
+    "PATH_SCOPE:731d315e397437c5"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "3297db689b33824966afe19f007067e2883ce69d",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-29T10:45:41Z"
+}
