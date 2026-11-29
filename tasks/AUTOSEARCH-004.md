@@ -118,3 +118,5 @@
 - 29.11 09:20Z: превью R3 FINISHED (run 46246430482, plan 0ccd348e): smoke PASS на сервере (alerts.db пуст, лоты
   2839/12/30, клиент+группа+11 сообщений, CRM-экраны и обработчики). Установка AUTOSEARCH4-INSTALL-20261129: «Да»
   владельца 74090f44 + 2d580d2c + 565f4933, «можно» координатора; production_allowed:true, пауза бота 480 с.
+- 29.11 ~10:00Z: УСТАНОВЛЕНО — AUTOSEARCH4-INSTALL-20261129 FINISHED: backup/live_verify PASS, crm_unchanged, бот running,
+  webapp reload PASS, публичные 5/5; живая проверка 390px PASS (cloud/photos/51-AUTOSEARCH4-LIVE.png).
