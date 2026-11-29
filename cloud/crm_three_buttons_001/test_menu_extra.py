@@ -3,8 +3,10 @@
 «👥 Сотрудники» is restored as before; a role without «👤 Клиенты» gets neither."""
 import hashlib
 import importlib.util
+import shutil
 from pathlib import Path
 import sys
+import tempfile
 import types
 import unittest
 
@@ -28,9 +30,13 @@ class Markup:
 
 def load(source):
     sys.modules['telegram'] = types.SimpleNamespace(InlineKeyboardButton=Button, InlineKeyboardMarkup=Markup)
-    spec = importlib.util.spec_from_loader('menu_extra_under_test', loader=None)
+    folder = tempfile.mkdtemp()
+    path = Path(folder) / 'ua_menu_extra.py'
+    path.write_bytes(source)
+    spec = importlib.util.spec_from_file_location('menu_extra_under_test_%d' % len(source), path)
     module = importlib.util.module_from_spec(spec)
-    exec(compile(source, 'ua_menu_extra.py', 'exec'), module.__dict__)
+    spec.loader.exec_module(module)
+    shutil.rmtree(folder)
     return module
 
 
