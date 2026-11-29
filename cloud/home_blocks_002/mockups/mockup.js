@@ -1,0 +1,79 @@
+const {chromium, devices} = require('playwright');
+const fs=require('fs');
+const OUT='/home/user/ua-art-autopilot/cloud/home_blocks_002/mockups/';
+const HEADS = {
+ auc:{n:'1', t:'Онлайн-аукціони', s:'Лоти Кореї, Японії та США на торгах щодня — обираєте авто, ми купуємо його для вас.'},
+ ord:{n:'2', t:'', s:'Підберемо та привеземо авто з 8 країн під ключ.'},
+ stk:{n:'3', t:'Наші авто в наявності та в дорозі', s:'Вже куплені нами — можна оглянути в Києві або забронювати в дорозі.'},
+};
+// common: section heads inserted before panels
+const BASE = `
+.hb-head{margin:72px 12px 14px;padding:0 4px}
+.hb-head .n{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font:700 15px/1 system-ui;margin-right:10px;vertical-align:middle}
+.hb-head h2,.hb-head h1.hb-h1{display:inline;letter-spacing:0;text-transform:none;font:800 25px/1.2 system-ui;color:#fff;vertical-align:middle;margin:0}
+.hb-head p{margin:8px 0 0;font:15px/1.45 system-ui;color:#b9c6d8}
+.hb-auc .n{background:#3ddc84;color:#06210f}.hb-ord .n{background:#e8c87d;color:#2a1a00}.hb-stk .n{background:#8fb3ff;color:#0a1a3a}
+.hb-head.hb-auc{margin-top:22px}
+.hero.ua-order-first::before,#stages::before,.hero.ua-order-first::after,#stages::after{display:none!important}
+.ua-kr-auc,.hero.ua-order-first,#stages{margin-top:0!important}
+@media(min-width:900px){.hb-head h1.hb-h1{font-size:34px}.hb-head{margin:110px 40px 18px}.hb-head.hb-auc{margin-top:30px}.hb-head h2{font-size:34px}.hb-head p{font-size:17px}}
+`;
+const VAR = {
+ A: BASE+`
+/* A: свой цвет у каждого раздела */
+.ua-kr-auc{border-color:rgba(61,220,132,.55)!important;background:linear-gradient(160deg,#06281a,#081a24 55%)!important}
+#ua-korea-ticker{border-color:rgba(61,220,132,.55)!important}
+.hero.ua-order-first{border-color:rgba(232,200,125,.7)!important;background:linear-gradient(160deg,#2a1c05,#0f1828 60%)!important}
+.ua-home-photo{border-color:rgba(232,200,125,.7)!important}
+#stages{border-color:rgba(143,179,255,.55)!important;background:linear-gradient(160deg,#0e1f45,#0a1626 60%)!important}
+.hb-head{border-left:4px solid;padding-left:14px}
+.hb-auc{border-color:#3ddc84}.hb-ord{border-color:#e8c87d}.hb-stk{border-color:#8fb3ff}
+`,
+ B: BASE+`
+/* B: переключатель вверху + заголовки */
+.hb-tabs{position:sticky;top:0;z-index:50;display:flex;gap:6px;margin:12px 12px 0;padding:6px;border-radius:16px;background:rgba(6,15,27,.92);border:1px solid rgba(232,200,125,.35);backdrop-filter:blur(6px)}
+.hb-tabs a{flex:1;text-align:center;padding:11px 4px;border-radius:11px;font:700 14px/1.15 system-ui;color:#d7e0ec;text-decoration:none}
+.hb-tabs a.on{background:linear-gradient(90deg,#ffc83d,#ff9f1a);color:#1a1000}
+.hb-head.hb-auc{margin-top:18px}
+@media(min-width:900px){.hb-tabs{margin:16px 40px 0;max-width:640px}}
+`,
+ C: BASE+`
+/* C: минимум — тот же вид, крупные заголовки и много воздуха */
+.hb-head .n{display:none}
+.hb-head{text-align:center;margin-top:84px}
+.hb-head h2,.hb-head h1.hb-h1{display:block;font-size:26px}
+.hb-head::before{content:"";display:block;width:64px;height:3px;margin:0 auto 18px;border-radius:2px;background:#e8c87d}
+.hb-head.hb-auc::before{display:none}
+`};
+async function render(p, v){
+  await p.addStyleTag({content:VAR[v]});
+  await p.evaluate(([H,v])=>{
+    const mk=(k,el)=>{const d=document.createElement('div');d.className='hb-head hb-'+k;d.innerHTML=`<span class="n">${H[k].n}</span><h2>${H[k].t}</h2><p>${H[k].s}</p>`;el.parentNode.insertBefore(d,el);return d;};
+    const a=mk('auc',document.querySelector('.ua-kr-auc'));
+    mk('ord',document.querySelector('.hero.ua-order-first'));
+    mk('stk',document.querySelector('#stages'));
+    // duplicates: auction kicker hidden, stages kicker hidden, order H1 moved into its head (text unchanged)
+    document.querySelector('.ua-kr-auc .ey').style.display='none';
+    document.querySelector('#stages .section-kicker').style.display='none';
+    const h1=document.querySelector('.hero.ua-order-first h1'); const oh=document.querySelector('.hb-ord h2'); h1.className='hb-h1'; oh.replaceWith(h1);
+    document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'});
+    if(v==='B'){const t=document.createElement('nav');t.className='hb-tabs';t.innerHTML='<a class="on">Аукціони</a><a>Під замовлення</a><a>В наявності</a>';a.parentNode.insertBefore(t,a);}
+    document.querySelectorAll('.floating-chat,.mcf-chat').forEach(e=>e.style.display='none');
+  },[HEADS,v]);
+}
+(async()=>{
+ const b=await chromium.launch();
+ const jobs=[['A','phone'],['B','phone'],['C','phone'],['A','pc']];
+ for(const [v,dev] of jobs){
+  const ctx=await b.newContext(dev==='phone'?{...devices['iPhone 13'],deviceScaleFactor:2}:{viewport:{width:1280,height:900}});
+  const p=await ctx.newPage();
+  await p.goto('https://uaart.com.ua/',{waitUntil:'networkidle',timeout:90000});
+  for(let y=0;y<4500;y+=400){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(120);}
+  await p.evaluate(()=>scrollTo(0,0));
+  await render(p,v); await p.waitForTimeout(1500); await p.evaluate(()=>document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed'&&/менеджер/i.test(e.innerText||''))e.style.display='none'}));
+  const end=await p.evaluate(()=>{const s=document.querySelector('#stages');const r=s.getBoundingClientRect();return Math.round(r.top+scrollY+ (innerWidth<900?420:520));});
+  await p.screenshot({path:`${OUT}${v}-${dev}.png`,clip:{x:0,y:0,width:dev==='phone'?390:1280,height:end},fullPage:true});
+  await ctx.close();
+ }
+ await b.close();
+})();
