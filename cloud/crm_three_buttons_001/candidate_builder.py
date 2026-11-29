@@ -1,20 +1,18 @@
-"""Build the CRM-THREE-BUTTONS-001 candidate from the installed sources: one exact edit of ua_crm_orders_view.home
-(edit_orders_view.py). The installed ua_crm_orders_view.py must be the one read by WHOLESALE-PROBE-20261129-R3 (any
-other version is refused). No page, catalog, CRM row or other module changes."""
+"""Build the CRM-CLIENTS-OFF candidate from the installed sources: one exact edit of ua_menu_extra.with_buttons
+(edit_menu_extra.py). The installed ua_menu_extra.py must be the one read by WHOLESALE-PROBE-20261129-R5 and the menu
+builders (team_bot.py, cars_ui.py) the ones R6 rendered (any other version is refused). No other change."""
 import hashlib
 from pathlib import Path
 
-import edit_orders_view
+import edit_menu_extra
 from release_constants import NEW_MODULES
 
 HERE = Path(__file__).resolve().parent
-SOURCE_FILES = (edit_orders_view.NAME,)
-# The live ua_crm_orders_view.py read by WHOLESALE-PROBE-20261129-R3 (= cloud/lead_groups_001/ua_crm_orders_view.py).
-LIVE_SHA256 = {edit_orders_view.NAME: '030c3963f385823c12492073e673bbe94893b5ad136b33529b0568ab677a5352'}
-# The callers of home(), pinned: the extra rows (search, finance, back) come from ua_crm_orders._extra_rows.
+SOURCE_FILES = (edit_menu_extra.NAME,)
+LIVE_SHA256 = {edit_menu_extra.NAME: '8207c9dee7db5f7063512865c352ad85c995e670abb1891fe6e164ccd5b95f26'}
 DEPENDENCY_SHA256 = {
-    'ua_crm_orders.py': '2b4e2319e75cad1c72e62b31f9e6d7c911153c66b1183c989689c9b1dcbe1feb',
-    'ua_finance_crm.py': 'f107a940f3e4b702a88b561c54f91c16072bdfd689f3f315808208eb4cf59e61',
+    'team_bot.py': 'e649743e4b63299749182d54f1e247ed4c415a94f03335892c1a86f4f176fe48',
+    'cars_ui.py': '55a60f41d36f591c3c955f1d3a8b71d9fa9c7c28e5bf105c532a9e48f90bf9b7',
 }
 
 
@@ -25,6 +23,6 @@ def build(source, dependencies):
     for name, digest in DEPENDENCY_SHA256.items():
         if hashlib.sha256(dependencies[name]).hexdigest() != digest:
             raise ValueError('DEPENDENCY_HASH:' + name)
-    candidate = {edit_orders_view.NAME: edit_orders_view.build(source[edit_orders_view.NAME])}
+    candidate = {edit_menu_extra.NAME: edit_menu_extra.build(source[edit_menu_extra.NAME])}
     candidate.update({name: (HERE / name).read_bytes() for name in NEW_MODULES})
     return candidate

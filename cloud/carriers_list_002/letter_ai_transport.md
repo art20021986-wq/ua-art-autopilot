@@ -1,4 +1,4 @@
-# Письмо перевозчикам — ООО «АИ Транспорт Компани» (утверждено владельцем 28.11.2026, простой вариант)
+# Письмо перевозчикам — ООО «АИ Транспорт Компани» (утверждено владельцем 28.11.2026, простой вариант; 29.11: убрана строка «звоните», добавлена просьба прислать WhatsApp — владелец «да»)
 Отправка — только после «Да» владельца в чате сессии 42. Только общие адреса компаний, малыми партиями. RU — компаниям из UA/GE/AZ/MD, EN — остальным.
 
 ---
@@ -15,7 +15,7 @@
 
 Если вам это интересно, напишите, когда сможете взять первую машину, сколько примерно идёт доставка, какие документы от нас нужны и как удобнее рассчитываться.
 
-Звоните или пишите в WhatsApp, Viber, Telegram, как удобно: Зинаида +995 551 54 46 58, Ольга +995 599 00 86 07.
+Пожалуйста, пришлите номер телефона или WhatsApp вашего контактного лица. Пока мы не создали общую группу в WhatsApp, всё общение ведём только по электронной почте.
 
 Если не подходит, ответьте просто «нет», чтобы мы больше не писали.
 
@@ -36,7 +36,7 @@ We have 2-3 trucks a week, 8-9 cars in each. Loading is in Rustavi, then by ferr
 
 If you're interested, please write back when you could take the first truck, roughly how long delivery takes, what documents you need from us and how you'd like to be paid.
 
-You can call or text us on WhatsApp, Viber or Telegram, whatever is easier: Zinaida +995 551 54 46 58, Olga +995 599 00 86 07.
+Please send us the phone or WhatsApp number of your contact person. Until we set up a shared WhatsApp group, all communication goes by email only.
 
 If it's not for you, just reply "no" and we won't write again.
 

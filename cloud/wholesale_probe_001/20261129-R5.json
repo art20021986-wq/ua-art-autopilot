@@ -1,0 +1,1925 @@
+{
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2014.529151,
+    "next_reset_time": "2026-11-30T10:35:19+00:00"
+  },
+  "files": {
+    "analitika_yadro.py": {
+      "lines": [
+        [
+          149,
+          "\"finance\": \"Кредиты и лизинг\", \"foto\": \"Фото\", \"knopka\": \"Кнопка\"}  # UA-PAGE-DEPTH-001"
+        ]
+      ],
+      "sha256": "25321be0209ce2e34d1b5dae969da863b79737d2a5477cab327dc654e9aef751"
+    },
+    "cars_ui.py": {
+      "lines": [
+        [
+          506,
+          "[InlineKeyboardButton(\"Редактировать данные\", callback_data=\"car_edit:%d\" % cid),"
+        ],
+        [
+          507,
+          "InlineKeyboardButton(\"Фото и видео\", callback_data=\"car_media:%d\" % cid)],"
+        ],
+        [
+          508,
+          "[InlineKeyboardButton(\"🚚 Доставка и этапы\", callback_data=\"car_stage:%d\" % cid)],"
+        ],
+        [
+          509,
+          "[InlineKeyboardButton(\"Комплексная диагностика\", callback_data=\"car_cond:%d\" % cid)],"
+        ],
+        [
+          512,
+          "rows.append([InlineKeyboardButton("
+        ],
+        [
+          514,
+          "callback_data=\"car_client:%d\" % cid)])"
+        ],
+        [
+          515,
+          "rows.append([InlineKeyboardButton(\"Разместить объявление\","
+        ],
+        [
+          516,
+          "callback_data=\"car_ad:%d\" % cid)])"
+        ],
+        [
+          518,
+          "InlineKeyboardButton(\"Продано\", callback_data=\"car_sold:%d\" % cid),"
+        ],
+        [
+          521,
+          "rows.append([InlineKeyboardButton(\"Скрыть от клиентов\", callback_data=\"car_hide:%d\" % cid)])"
+        ],
+        [
+          522,
+          "rows.append([InlineKeyboardButton(\"Удалить\", callback_data=\"car_del:%d\" % cid)])"
+        ],
+        [
+          523,
+          "rows.append([InlineKeyboardButton(\"← Все автомобили\", callback_data=\"cards_cars\")])"
+        ],
+        [
+          590,
+          "InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")]]))"
+        ],
+        [
+          605,
+          "rows.append([InlineKeyboardButton(_ua082_title_button(card),"
+        ],
+        [
+          606,
+          "callback_data=\"car_open:%d\" % card[\"id\"])])"
+        ],
+        [
+          607,
+          "rows.append([InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")])"
+        ],
+        [
+          618,
+          "LABELS_ALL = {"
+        ],
+        [
+          647,
+          "buf.append(InlineKeyboardButton(label, callback_data=\"car_setf:%d:%s\" % (cid, key)))"
+        ],
+        [
+          653,
+          "rows.append([InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          689,
+          "InlineKeyboardButton(\"← Отмена\", callback_data=\"car_open:%s\" % cid)]"
+        ],
+        [
+          690,
+          "+ ([InlineKeyboardButton(\"Очистить\","
+        ],
+        [
+          691,
+          "callback_data=\"car_clr:%s:%s\" % (cid, field))]"
+        ],
+        [
+          727,
+          "InlineKeyboardButton(\"← К машине\","
+        ],
+        [
+          728,
+          "callback_data=\"car_open:%s\" % cid)]]))"
+        ],
+        [
+          792,
+          "InlineKeyboardButton(\"← К диагностике\","
+        ],
+        [
+          793,
+          "callback_data=\"car_cond:%s\" % cid)],"
+        ],
+        [
+          794,
+          "[InlineKeyboardButton(\"← К карточке\","
+        ],
+        [
+          795,
+          "callback_data=\"car_open:%s\" % cid)]]))"
+        ],
+        [
+          878,
+          "[InlineKeyboardButton(\"Показать фото\", callback_data=\"car_gal:%d:0\" % cid),"
+        ],
+        [
+          879,
+          "InlineKeyboardButton(\"Показать видео\", callback_data=\"car_vid:%d:0\" % cid)],"
+        ],
+        [
+          880,
+          "[InlineKeyboardButton(\"Добавить фото\", callback_data=\"car_add:%d:photos\" % cid),"
+        ],
+        [
+          881,
+          "InlineKeyboardButton(\"Добавить видео\", callback_data=\"car_add:%d:videos\" % cid)],"
+        ],
+        [
+          883,
+          "[InlineKeyboardButton(\"Удалить все фото\", callback_data=\"car_rmvse:%d\" % cid),"
+        ],
+        [
+          884,
+          "InlineKeyboardButton(\"Удалить все видео\", callback_data=\"car_vidvse:%d\" % cid)],"
+        ],
+        [
+          885,
+          "[InlineKeyboardButton(\"Скрыть от клиента\", callback_data=\"car_hide:%d\" % cid)],"
+        ],
+        [
+          886,
+          "[InlineKeyboardButton(\"Исходники · архив\", callback_data=\"car_arch:%d\" % cid)],"
+        ],
+        [
+          887,
+          "[InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)],"
+        ],
+        [
+          904,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          905,
+          "\"← К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          917,
+          "nav.append(InlineKeyboardButton(\"←\", callback_data=\"car_vid:%d:%d\" % (cid, page - 1)))"
+        ],
+        [
+          918,
+          "nav.append(InlineKeyboardButton(\"%d / %d\" % (page + 1, total),"
+        ],
+        [
+          919,
+          "callback_data=\"car_media:%d\" % cid))"
+        ],
+        [
+          921,
+          "nav.append(InlineKeyboardButton(\"→\", callback_data=\"car_vid:%d:%d\" % (cid, page + 1)))"
+        ],
+        [
+          925,
+          "InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          954,
+          "nav.append(InlineKeyboardButton(\"←\", callback_data=\"car_gal:%d:%d\" % (cid, page - 1)))"
+        ],
+        [
+          955,
+          "nav.append(InlineKeyboardButton(\"%d / %d\" % (page + 1, total_pages),"
+        ],
+        [
+          956,
+          "callback_data=\"car_media:%d\" % cid))"
+        ],
+        [
+          958,
+          "nav.append(InlineKeyboardButton(\"→\", callback_data=\"car_gal:%d:%d\" % (cid, page + 1)))"
+        ],
+        [
+          964,
+          "[InlineKeyboardButton(\"Удалить лишние\","
+        ],
+        [
+          965,
+          "callback_data=\"car_rmphoto:%d\" % cid)],"
+        ],
+        [
+          966,
+          "[InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          982,
+          "buf.append(InlineKeyboardButton(str(i + 1),"
+        ],
+        [
+          983,
+          "callback_data=\"car_rmpok:%d:%d\" % (cid, i)))"
+        ],
+        [
+          989,
+          "rows.append([InlineKeyboardButton(\"Удалить ВСЕ фото\",          # v29-udalit-vse"
+        ],
+        [
+          990,
+          "callback_data=\"car_rmvse:%d\" % cid)])"
+        ],
+        [
+          991,
+          "rows.append([InlineKeyboardButton(\"← Назад\", callback_data=\"car_gal:%d:0\" % cid)])"
+        ],
+        [
+          1016,
+          "[InlineKeyboardButton(\"Убрать ещё\", callback_data=\"car_rmphoto:%d\" % cid)],"
+        ],
+        [
+          1017,
+          "[InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1038,
+          "[InlineKeyboardButton(\"Да, удалить все %d\" % skolko,"
+        ],
+        [
+          1039,
+          "callback_data=\"car_rmvse2:%d\" % cid)],"
+        ],
+        [
+          1040,
+          "[InlineKeyboardButton(\"Отмена\", callback_data=\"car_gal:%d:0\" % cid)]]))"
+        ],
+        [
+          1061,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1062,
+          "\"\\u2190 К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1088,
+          "[InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1112,
+          "InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1113,
+          "callback_data=\"car_open:%s\" % cid)]]))"
+        ],
+        [
+          1171,
+          "[InlineKeyboardButton(\"Описание\", callback_data=\"car_setf:%d:diag_text\" % cid)],"
+        ],
+        [
+          1172,
+          "[InlineKeyboardButton(\"Показать фото проверки\", callback_data=\"car_dgal:%d\" % cid),"
+        ],
+        [
+          1173,
+          "InlineKeyboardButton(\"Показать видео проверки\", callback_data=\"car_dvid:%d\" % cid)],"
+        ],
+        [
+          1174,
+          "[InlineKeyboardButton(\"Добавить фото\", callback_data=\"car_add:%d:condition_photos\" % cid),"
+        ],
+        [
+          1175,
+          "InlineKeyboardButton(\"Добавить видео\", callback_data=\"car_add:%d:condition_videos\" % cid)],"
+        ],
+        [
+          1176,
+          "[InlineKeyboardButton(\"Ссылка OBD\", callback_data=\"car_setf:%d:diag_link\" % cid)],"
+        ],
+        [
+          1177,
+          "[InlineKeyboardButton(\"Удалить все фото проверки\", callback_data=\"diag_ask:%d:condition_photos\" % cid)],"
+        ],
+        [
+          1178,
+          "[InlineKeyboardButton(\"Удалить все видео проверки\", callback_data=\"diag_ask:%d:condition_videos\" % cid)],"
+        ],
+        [
+          1179,
+          "[InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)],"
+        ],
+        [
+          1241,
+          "pair = [InlineKeyboardButton("
+        ],
+        [
+          1243,
+          "callback_data=\"car_setstage:%d:%s\" % (cid, code))"
+        ],
+        [
+          1247,
+          "rows.append([InlineKeyboardButton(\"📦 Контейнер, даты и сроки\", callback_data=\"cont_menu:%d\" % cid)])"
+        ],
+        [
+          1248,
+          "rows.append([InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          1306,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1307,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1322,
+          "[InlineKeyboardButton(\"🚚 Доставка и этапы\","
+        ],
+        [
+          1323,
+          "callback_data=\"car_stage:%d\" % cid)],"
+        ],
+        [
+          1324,
+          "[InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1325,
+          "callback_data=\"car_open:%d\" % cid)],"
+        ],
+        [
+          1354,
+          "rows = [[InlineKeyboardButton(\"Задать цену этапа\","
+        ],
+        [
+          1355,
+          "callback_data=\"car_setf:%d:price_uah\" % cid)],"
+        ],
+        [
+          1356,
+          "[InlineKeyboardButton(\"← К карточке\", callback_data=\"car_open:%d\" % cid)]]"
+        ],
+        [
+          1375,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1376,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1390,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1391,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1471,
+          "InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1472,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1492,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1494,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1509,
+          "[InlineKeyboardButton(\"Записать в тех. состояние\","
+        ],
+        [
+          1510,
+          "callback_data=\"car_saveai:%d\" % cid)],"
+        ],
+        [
+          1511,
+          "[InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1512,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1535,
+          "InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1536,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1599,
+          "buf.append(InlineKeyboardButton(label, callback_data=\"car_setc:%d:%s\" % (cid, key)))"
+        ],
+        [
+          1605,
+          "rows.append([InlineKeyboardButton(\"Отвязать покупателя\","
+        ],
+        [
+          1606,
+          "callback_data=\"car_unclient:%d\" % cid)])"
+        ],
+        [
+          1607,
+          "rows.append([InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1608,
+          "callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          1628,
+          "InlineKeyboardButton(\"← Отмена\", callback_data=\"car_client:%s\" % cid)]]))"
+        ],
+        [
+          1639,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1640,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1661,
+          "[InlineKeyboardButton(\"Дозаполнить\","
+        ],
+        [
+          1662,
+          "callback_data=\"car_edit:%d\" % cid)],"
+        ],
+        [
+          1663,
+          "[InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          1664,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1680,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          1681,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1691,
+          "rows = [[InlineKeyboardButton(\"Да, продана\", callback_data=\"car_soldok:%d\" % cid)]]"
+        ],
+        [
+          1693,
+          "rows.insert(0, [InlineKeyboardButton(\"Сначала оформить за клиентом\","
+        ],
+        [
+          1694,
+          "callback_data=\"car_client:%d\" % cid)])"
+        ],
+        [
+          1695,
+          "rows.append([InlineKeyboardButton(\"← Отмена\", callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          1717,
+          "await q.message.reply_text(text, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('← Вернуться к карточке', callback_data='car_open:%d' % cid)]]))"
+        ],
+        [
+          1733,
+          "[InlineKeyboardButton(\"Да, удалить\", callback_data=\"car_delok:%d\" % cid)],"
+        ],
+        [
+          1734,
+          "[InlineKeyboardButton(\"← Отмена\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          1754,
+          "await q.message.reply_text(text, reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton('← Все автомобили', callback_data='cards_cars')]]))"
+        ],
+        [
+          1798,
+          "def menu_header(text):"
+        ],
+        [
+          1812,
+          "HIDE = {\"inbox_list\", \"audit_list\", \"ai_stop\", \"ai_resume\", \"search_start\"}"
+        ],
+        [
+          1815,
+          "MORE = {\"review_list\", \"stats\", \"staff_list\", \"cards_clients\"}"
+        ],
+        [
+          1818,
+          "def with_stats_button(markup):"
+        ],
+        [
+          1827,
+          "if getattr(b, \"callback_data\", None) not in HIDE"
+        ],
+        [
+          1828,
+          "and getattr(b, \"callback_data\", None) not in MORE]"
+        ],
+        [
+          1834,
+          "async def more_screen(update: Update, context: ContextTypes.DEFAULT_TYPE):"
+        ],
+        [
+          1839,
+          "[InlineKeyboardButton(\"Клиенты\", callback_data=\"cards_clients\")],"
+        ],
+        [
+          1840,
+          "[InlineKeyboardButton(\"Заявки из бота\", callback_data=\"crm_leads\")],"
+        ],
+        [
+          1841,
+          "[InlineKeyboardButton(\"На проверке\", callback_data=\"review_list\")],"
+        ],
+        [
+          1842,
+          "[InlineKeyboardButton(\"Сводка по базе\", callback_data=\"stats\")],"
+        ],
+        [
+          1843,
+          "[InlineKeyboardButton(\"Сотрудники\", callback_data=\"staff_list\")],"
+        ],
+        [
+          1844,
+          "[InlineKeyboardButton(\"Поиск\", callback_data=\"search_start\")],"
+        ],
+        [
+          1845,
+          "[InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")],"
+        ],
+        [
+          1884,
+          "[InlineKeyboardButton(\"Отчёт по клиентам\", callback_data=\"crm_stats\")],"
+        ],
+        [
+          1885,
+          "[InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")]]))"
+        ],
+        [
+          1901,
+          "[InlineKeyboardButton(\"За неделю\", callback_data=\"crm_stats_week\")],"
+        ],
+        [
+          1902,
+          "[InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")]]))"
+        ],
+        [
+          1917,
+          "[InlineKeyboardButton(\"Полный отчёт\", callback_data=\"crm_stats\")],"
+        ],
+        [
+          1918,
+          "[InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")]]))"
+        ],
+        [
+          2122,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          2123,
+          "\"Повторить\", callback_data=\"crm_optimize\")]]))"
+        ],
+        [
+          2130,
+          "[InlineKeyboardButton(\"Показать цифры, по которым считал\","
+        ],
+        [
+          2131,
+          "callback_data=\"crm_svodka\")],"
+        ],
+        [
+          2132,
+          "[InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")]]))"
+        ],
+        [
+          2142,
+          "[InlineKeyboardButton(\"Запуск оптимизации\","
+        ],
+        [
+          2143,
+          "callback_data=\"crm_optimize\")],"
+        ],
+        [
+          2144,
+          "[InlineKeyboardButton(\"← Назад\", callback_data=\"menu\")]]))"
+        ],
+        [
+          2320,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          2321,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]])"
+        ],
+        [
+          2629,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          2630,
+          "\"Открыть карточку\", callback_data=\"car_open:%d\" % data[\"card_id\"])]]))"
+        ],
+        [
+          2889,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          2890,
+          "\"🎤 Повторить голосовое\", callback_data=\"car_open:%d\" % active_id)]]))"
+        ],
+        [
+          2898,
+          "rows = [[InlineKeyboardButton(\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % wait[\"card_id\"])]]"
+        ],
+        [
+          2963,
+          "[InlineKeyboardButton(\"↩️ Отменить изменение\","
+        ],
+        [
+          2964,
+          "callback_data=\"car_vundo:%d:%s\" % ("
+        ],
+        [
+          2966,
+          "[InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          2967,
+          "callback_data=\"car_open:%d\" % card[\"id\"])],"
+        ],
+        [
+          3003,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3004,
+          "\"← К покупателю\", callback_data=\"car_client:%d\" % wait[\"card_id\"])],"
+        ],
+        [
+          3005,
+          "[InlineKeyboardButton(\"← К карточке авто\","
+        ],
+        [
+          3006,
+          "callback_data=\"car_open:%d\" % wait[\"card_id\"])]]))"
+        ],
+        [
+          3010,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3011,
+          "\"← К покупателю\", callback_data=\"car_client:%d\" % wait[\"card_id\"])],"
+        ],
+        [
+          3012,
+          "[InlineKeyboardButton(\"← К карточке авто\","
+        ],
+        [
+          3013,
+          "callback_data=\"car_open:%d\" % wait[\"card_id\"])]]))"
+        ],
+        [
+          3032,
+          "rows = [[InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          3033,
+          "callback_data=\"car_open:%d\" % wait[\"card_id\"])]]"
+        ],
+        [
+          3039,
+          "rows.insert(0, [InlineKeyboardButton("
+        ],
+        [
+          3041,
+          "callback_data=\"car_setf:%d:condition_text\" % wait[\"card_id\"])])"
+        ],
+        [
+          3047,
+          "rows.insert(0, [InlineKeyboardButton("
+        ],
+        [
+          3048,
+          "\"Отмена\", callback_data=\"car_open:%d\" % wait[\"card_id\"])])"
+        ],
+        [
+          3147,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3148,
+          "\"\\u2190 Назад\", callback_data=\"car_media:%d\" % cid)]]))"
+        ],
+        [
+          3155,
+          "[InlineKeyboardButton(\"Да, удалить\","
+        ],
+        [
+          3156,
+          "callback_data=\"car_vidvseok:%d\" % cid)],"
+        ],
+        [
+          3157,
+          "[InlineKeyboardButton(\"Отмена\", callback_data=\"car_media:%d\" % cid)]]))"
+        ],
+        [
+          3191,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3192,
+          "\"\\u2190 К карточке\", callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          3201,
+          "[InlineKeyboardButton(\"\\u2190 Фото и видео\","
+        ],
+        [
+          3202,
+          "callback_data=\"car_media:%d\" % cid)],"
+        ],
+        [
+          3203,
+          "[InlineKeyboardButton(\"\\u2190 К карточке\","
+        ],
+        [
+          3204,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          3218,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3219,
+          "\"\\u2190 К диагностике\", callback_data=\"car_cond:%d\" % cid)]]))"
+        ],
+        [
+          3229,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3230,
+          "\"\\u2190 К диагностике\", callback_data=\"car_cond:%d\" % cid)]]))"
+        ],
+        [
+          3244,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3245,
+          "\"\\u2190 К диагностике\", callback_data=\"car_cond:%d\" % cid)]]))"
+        ],
+        [
+          3255,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3256,
+          "\"\\u2190 К диагностике\", callback_data=\"car_cond:%d\" % cid)]]))"
+        ],
+        [
+          3283,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3284,
+          "\"\\u2190 К диагностике\", callback_data=\"car_cond:%s\" % cid)]]))"
+        ],
+        [
+          3292,
+          "[InlineKeyboardButton(\"Да, удалить\","
+        ],
+        [
+          3293,
+          "callback_data=\"diag_clr:%s:%s\" % (cid, pole))],"
+        ],
+        [
+          3294,
+          "[InlineKeyboardButton(\"Отмена\","
+        ],
+        [
+          3295,
+          "callback_data=\"car_cond:%s\" % cid)]]))"
+        ],
+        [
+          3417,
+          "app.add_handler(CallbackQueryHandler(clients_screen, pattern=r\"^cards_clients$\"), group=g)"
+        ],
+        [
+          3731,
+          "back = InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3732,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)]])"
+        ],
+        [
+          3740,
+          "[InlineKeyboardButton(\"Дозаполнить\", callback_data=\"car_edit:%d\" % cid)],"
+        ],
+        [
+          3741,
+          "[InlineKeyboardButton(\"← Вернуться к карточке\","
+        ],
+        [
+          3742,
+          "callback_data=\"car_open:%d\" % cid)]]))"
+        ],
+        [
+          3810,
+          "spec_row = [InlineKeyboardButton("
+        ],
+        [
+          3811,
+          "\"📐 Дополнительная спецификация\", callback_data=\"car_spec:%d\" % cid"
+        ],
+        [
+          3813,
+          "if not any(any(str(getattr(button, \"callback_data\", \"\") or \"\").startswith(\"car_spec:\") for button in row) for row in rows):"
+        ],
+        [
+          3815,
+          "if any(str(getattr(button, \"callback_data\", \"\") or \"\").startswith(\"car_cond:\")"
+        ],
+        [
+          3836,
+          "return InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3837,
+          "\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % int(cid)"
+        ],
+        [
+          3856,
+          "keyboard.append([InlineKeyboardButton("
+        ],
+        [
+          3858,
+          "callback_data=\"car_spec_item:%d:%d\" % (cid, int(item[\"id\"])))])"
+        ],
+        [
+          3861,
+          "keyboard.append([InlineKeyboardButton(\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          3894,
+          "[InlineKeyboardButton(\"Скрыть\" if int(item[\"is_visible\"]) else \"Показать\","
+        ],
+        [
+          3895,
+          "callback_data=\"car_spec_vis:%s:%s\" % (cid, spec_id)),"
+        ],
+        [
+          3896,
+          "InlineKeyboardButton(\"Изменить значение\","
+        ],
+        [
+          3897,
+          "callback_data=\"car_spec_edit:%s:%s\" % (cid, spec_id))],"
+        ],
+        [
+          3898,
+          "[InlineKeyboardButton(\"Изменить категорию\","
+        ],
+        [
+          3899,
+          "callback_data=\"car_spec_cat:%s:%s\" % (cid, spec_id))],"
+        ],
+        [
+          3900,
+          "[InlineKeyboardButton(\"← К списку\", callback_data=\"car_spec:%s\" % cid)],"
+        ],
+        [
+          3917,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3918,
+          "\"← К дополнительной спецификации\", callback_data=\"car_spec:%s\" % cid)]]))"
+        ],
+        [
+          3935,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3936,
+          "\"Отмена\", callback_data=\"car_spec:%s\" % cid)]]))"
+        ],
+        [
+          3966,
+          "parse_mode=\"HTML\", reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3967,
+          "\"← К дополнительной спецификации\", callback_data=\"car_spec:%d\" % cid)]]))"
+        ],
+        [
+          3980,
+          "buttons.append([InlineKeyboardButton("
+        ],
+        [
+          3982,
+          "callback_data=\"car_spec_setcat:%s:%s:%s\" % (cid, spec_id, category))])"
+        ],
+        [
+          3983,
+          "buttons.append([InlineKeyboardButton(\"← Назад\", callback_data=\"car_spec_item:%s:%s\" % (cid, spec_id))])"
+        ],
+        [
+          3995,
+          "reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("
+        ],
+        [
+          3996,
+          "\"← К дополнительной спецификации\", callback_data=\"car_spec:%s\" % cid)]]))"
+        ],
+        [
+          4045,
+          "keyboard.append([InlineKeyboardButton("
+        ],
+        [
+          4047,
+          "callback_data=\"car_spec_item:%d:%d\" % (cid, int(item[\"id\"])))])"
+        ],
+        [
+          4050,
+          "keyboard.append([InlineKeyboardButton(\"← Вернуться к карточке\", callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          4157,
+          "if data in ('cards_cars', 'cars_cards'):"
+        ],
+        [
+          4158,
+          "rows = [[InlineKeyboardButton('%s · %d' % (title, len(groups[key])),"
+        ],
+        [
+          4159,
+          "callback_data='ua122_cars:%s:0' % key)]"
+        ],
+        [
+          4162,
+          "rows.append([InlineKeyboardButton('← Назад', callback_data='menu')])"
+        ],
+        [
+          4185,
+          "rows.append([InlineKeyboardButton(_ua082_title_button(card),"
+        ],
+        [
+          4186,
+          "callback_data='car_open:%d' % card['id'])])"
+        ],
+        [
+          4189,
+          "nav.append(InlineKeyboardButton('←', callback_data='ua122_cars:%s:%d' % (folder, page - 1)))"
+        ],
+        [
+          4191,
+          "nav.append(InlineKeyboardButton('→', callback_data='ua122_cars:%s:%d' % (folder, page + 1)))"
+        ],
+        [
+          4195,
+          "rows.append([InlineKeyboardButton('← Автомобили', callback_data='cards_cars')])"
+        ],
+        [
+          4205,
+          "InlineKeyboardButton('← Автомобили', callback_data='cards_cars')]]))"
+        ],
+        [
+          4216,
+          "[InlineKeyboardButton('← ' + _UA122_LABELS[folder],"
+        ],
+        [
+          4217,
+          "callback_data='ua122_cars:%s:0' % folder)"
+        ],
+        [
+          4218,
+          "if getattr(button, 'callback_data', None) in ('cards_cars', 'cars_cards')"
+        ],
+        [
+          4248,
+          "for root in ('video', 'site'):"
+        ],
+        [
+          4251,
+          "for root in ('video', 'site'):"
+        ],
+        [
+          4429,
+          "def with_stats_button(markup):"
+        ],
+        [
+          4477,
+          "# FINANCE-001: «Кредиты и лизинг» in «Клиенты» (module ua_finance_crm)."
+        ],
+        [
+          4478,
+          "_ua_finance_crm_register = register"
+        ],
+        [
+          4482,
+          "_ua_finance_crm_register(app)"
+        ],
+        [
+          4484,
+          "import ua_finance_crm"
+        ],
+        [
+          4485,
+          "ua_finance_crm.register(app)"
+        ],
+        [
+          4487,
+          "log.warning('ua_finance_crm не подключён: %s', e)"
+        ],
+        [
+          4494,
+          "def with_stats_button(markup):"
+        ],
+        [
+          4534,
+          "def with_stats_button(markup):"
+        ],
+        [
+          4647,
+          "def with_stats_button(markup):"
+        ]
+      ],
+      "sha256": "55a60f41d36f591c3c955f1d3a8b71d9fa9c7c28e5bf105c532a9e48f90bf9b7"
+    },
+    "lead_bot.py": {
+      "lines": [
+        [
+          226,
+          "return InlineKeyboardButton("
+        ],
+        [
+          229,
+          "return InlineKeyboardButton(MANAGER_BTN_TEXT, callback_data=\"contact_manager\")"
+        ],
+        [
+          235,
+          "rows = [[InlineKeyboardButton(\"📝 Оставить заявку\", callback_data=\"lead_start\")]]"
+        ],
+        [
+          237,
+          "rows.append([InlineKeyboardButton(CATALOG_BTN_TEXT, callback_data=\"show_cars\")])"
+        ],
+        [
+          241,
+          "bottom.append(InlineKeyboardButton(TERMS_BTN_TEXT, callback_data=\"show_terms\"))"
+        ],
+        [
+          253,
+          "InlineKeyboardButton(CATALOG_BTN_TEXT, callback_data=\"show_cars\"),"
+        ],
+        [
+          254,
+          "InlineKeyboardButton(ORDER_BTN_TEXT, callback_data=\"custom_order\"),"
+        ],
+        [
+          256,
+          "[InlineKeyboardButton(transit_btn_label(), callback_data=\"show_transit\")],"
+        ],
+        [
+          258,
+          "InlineKeyboardButton(TERMS_BTN_TEXT, callback_data=\"show_terms\"),"
+        ],
+        [
+          267,
+          "[InlineKeyboardButton(\"➕ Добавить машину\", callback_data=\"adm_addcar\")],"
+        ],
+        [
+          268,
+          "[InlineKeyboardButton(\"🔄 Сменить статус\", callback_data=\"adm_editstatus\")],"
+        ],
+        [
+          269,
+          "[InlineKeyboardButton(\"🔒 Закрепить за покупателем\", callback_data=\"adm_reserve\")],"
+        ],
+        [
+          270,
+          "[InlineKeyboardButton(\"📋 Активные машины\", callback_data=\"adm_mycars\")],"
+        ],
+        [
+          271,
+          "[InlineKeyboardButton(\"❌ Пометить проданной\", callback_data=\"adm_sold\")],"
+        ],
+        [
+          272,
+          "[InlineKeyboardButton(\"📦 Архив\", callback_data=\"adm_archive\")],"
+        ],
+        [
+          273,
+          "[InlineKeyboardButton(\"📊 Заявки (лиды)\", callback_data=\"adm_leads\")],"
+        ],
+        [
+          654,
+          "[InlineKeyboardButton(\"✅ Взял в работу\", callback_data=f\"lead_taken:{lead_id}\")]"
+        ],
+        [
+          848,
+          "InlineKeyboardButton(\"Подробно\", callback_data=\"stats_full\"),"
+        ],
+        [
+          849,
+          "InlineKeyboardButton(\"За неделю\", callback_data=\"stats_week\"),"
+        ],
+        [
+          879,
+          "[InlineKeyboardButton(\"🚗 Готовое авто в Украине\", callback_data=\"ready\")],"
+        ],
+        [
+          880,
+          "[InlineKeyboardButton(\"📦 Под заказ из Кореи\", callback_data=\"custom_order\")],"
+        ],
+        [
+          1206,
+          "[InlineKeyboardButton(\"📝 Оставить заявку\", callback_data=\"lead_start\")],"
+        ],
+        [
+          1207,
+          "[InlineKeyboardButton(transit_btn_label(), callback_data=\"show_transit\")],"
+        ],
+        [
+          1209,
+          "InlineKeyboardButton(TERMS_BTN_TEXT, callback_data=\"show_terms\"),"
+        ],
+        [
+          1310,
+          "buttons.append([InlineKeyboardButton("
+        ],
+        [
+          1314,
+          "buttons.append([InlineKeyboardButton(\"🔎 Проверить VIN\", url=vin_check_link(car[\"vin\"]))])"
+        ],
+        [
+          1316,
+          "buttons.append([InlineKeyboardButton(buy_button_label(car), callback_data=f\"buycar:{car['id']}\")])"
+        ],
+        [
+          1691,
+          "[InlineKeyboardButton(f\"#{c['id']} {c['model']}\", callback_data=f\"es_pick:{c['id']}\")]"
+        ],
+        [
+          1705,
+          "[InlineKeyboardButton(label, callback_data=f\"es_status:{key}\")]"
+        ],
+        [
+          1810,
+          "[InlineKeyboardButton(f\"#{c['id']} {c['model']}\", callback_data=f\"rs_pick:{c['id']}\")]"
+        ],
+        [
+          1877,
+          "buttons.append([InlineKeyboardButton(\"📦 Отметить «Выдано»\", callback_data=f\"issue:{c['id']}\")])"
+        ],
+        [
+          1903,
+          "[InlineKeyboardButton(f\"#{c['id']} {c['model']} — {c.get('price','-')}\", callback_data=f\"sold:{c['id']}\")]"
+        ],
+        [
+          2237,
+          "InlineKeyboardButton(\"За неделю\", callback_data=\"stats_week\")]]))"
+        ],
+        [
+          2248,
+          "InlineKeyboardButton(\"Сегодня\", callback_data=\"stats_full\")]]))"
+        ],
+        [
+          2257,
+          "InlineKeyboardButton(\"За неделю\", callback_data=\"stats_week\")]]))"
+        ]
+      ],
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff"
+    },
+    "team_bot.py": {
+      "lines": [
+        [
+          101,
+          "def main_menu(staff) -> InlineKeyboardMarkup:"
+        ],
+        [
+          111,
+          "rows.append([InlineKeyboardButton(label, callback_data=\"inbox_list\")])"
+        ],
+        [
+          115,
+          "rows.append([InlineKeyboardButton(label, callback_data=\"review_list\")])"
+        ],
+        [
+          118,
+          "InlineKeyboardButton(\"🚗 Автомобили\", callback_data=\"cards_cars\"),"
+        ],
+        [
+          119,
+          "InlineKeyboardButton(\"👤 Клиенты\", callback_data=\"cards_clients\"),"
+        ],
+        [
+          121,
+          "rows.append([InlineKeyboardButton(\"🔎 Поиск\", callback_data=\"search_start\")])"
+        ],
+        [
+          124,
+          "rows.append([InlineKeyboardButton(\"📊 Сводка\", callback_data=\"stats\")])"
+        ],
+        [
+          126,
+          "rows.append([InlineKeyboardButton(\"👥 Сотрудники\", callback_data=\"staff_list\")])"
+        ],
+        [
+          127,
+          "rows.append([InlineKeyboardButton(\"📋 Журнал действий\", callback_data=\"audit_list\")])"
+        ],
+        [
+          132,
+          "rows.append([InlineKeyboardButton(\"▶️ Включить ИИ\", callback_data=\"ai_resume\")])"
+        ],
+        [
+          134,
+          "rows.append([InlineKeyboardButton(\"🛑 Остановить ИИ\", callback_data=\"ai_stop\")])"
+        ],
+        [
+          188,
+          "return InlineKeyboardButton(\"⬅️ Назад\", callback_data=target)"
+        ],
+        [
+          411,
+          "rows = [[InlineKeyboardButton(\"✅ Сохранить карточку\", callback_data=\"ai_ok\")], ["
+        ],
+        [
+          412,
+          "InlineKeyboardButton(\"✏️ Дополнить\", callback_data=\"ai_edit\"),"
+        ],
+        [
+          413,
+          "InlineKeyboardButton(\"❌ Отменить\", callback_data=\"ai_no\"),"
+        ],
+        [
+          462,
+          "knopki.append([InlineKeyboardButton("
+        ],
+        [
+          464,
+          "callback_data=\"car_saveai:%d\" % cid)])"
+        ],
+        [
+          465,
+          "knopki.append([InlineKeyboardButton("
+        ],
+        [
+          467,
+          "callback_data=\"car_open:%d\" % cid)])"
+        ],
+        [
+          604,
+          "rows.append([InlineKeyboardButton(\"✅ Сохранить\", callback_data=\"ai_ok\")])"
+        ],
+        [
+          606,
+          "InlineKeyboardButton(\"✏️ Поправить ещё\", callback_data=\"ai_edit\"),"
+        ],
+        [
+          607,
+          "InlineKeyboardButton(\"❌ Не то\", callback_data=\"ai_no\"),"
+        ],
+        [
+          658,
+          "InlineKeyboardButton(\"Открыть\", callback_data=f\"inbox_open:{inbox_id}\")"
+        ],
+        [
+          684,
+          "rows.append([InlineKeyboardButton("
+        ],
+        [
+          685,
+          "f\"{mark} #{it['id']} {preview}\", callback_data=f\"inbox_open:{it['id']}\""
+        ],
+        [
+          736,
+          "[InlineKeyboardButton(\"🚗 Создать карточку авто\", callback_data=f\"mk_car:{inbox_id}\")],"
+        ],
+        [
+          737,
+          "[InlineKeyboardButton(\"👤 Создать карточку клиента\", callback_data=f\"mk_client:{inbox_id}\")],"
+        ],
+        [
+          738,
+          "[InlineKeyboardButton(\"❓ Запросить уточнение\", callback_data=f\"inbox_ask:{inbox_id}\")],"
+        ],
+        [
+          740,
+          "InlineKeyboardButton(\"🗂 Дубликат\", callback_data=f\"inbox_dup:{inbox_id}\"),"
+        ],
+        [
+          741,
+          "InlineKeyboardButton(\"🚫 Неактуально\", callback_data=f\"inbox_skip:{inbox_id}\"),"
+        ],
+        [
+          876,
+          "InlineKeyboardButton(\"Открыть\", callback_data=f\"card_open:{table}:{card_id}\")"
+        ],
+        [
+          931,
+          "rows.append([InlineKeyboardButton(\"✅ Подтвердить\","
+        ],
+        [
+          932,
+          "callback_data=f\"card_ok:{table}:{card_id}\")])"
+        ],
+        [
+          933,
+          "rows.append([InlineKeyboardButton(\"↩️ Вернуть на доработку\","
+        ],
+        [
+          934,
+          "callback_data=f\"card_back:{table}:{card_id}\")])"
+        ],
+        [
+          935,
+          "rows.append([InlineKeyboardButton(\"❌ Отклонить\","
+        ],
+        [
+          936,
+          "callback_data=f\"card_no:{table}:{card_id}\")])"
+        ],
+        [
+          937,
+          "rows.append([InlineKeyboardButton(\"📋 История изменений\","
+        ],
+        [
+          938,
+          "callback_data=f\"card_log:{table}:{card_id}\")])"
+        ],
+        [
+          984,
+          "InlineKeyboardButton(\"Открыть\", callback_data=f\"card_open:{table}:{card_id}\")"
+        ],
+        [
+          1025,
+          "rows = [[InlineKeyboardButton("
+        ],
+        [
+          1026,
+          "db.card_title(table, c), callback_data=f\"card_open:{table}:{c['id']}\""
+        ],
+        [
+          1044,
+          "rows.append([InlineKeyboardButton("
+        ],
+        [
+          1046,
+          "callback_data=f\"card_open:{table}:{c['id']}\""
+        ],
+        [
+          1075,
+          "rows.append([InlineKeyboardButton("
+        ],
+        [
+          1077,
+          "callback_data=f\"staff_toggle:{p['user_id']}\""
+        ],
+        [
+          1086,
+          "rows.append([InlineKeyboardButton(\"➕ Добавить администратора\","
+        ],
+        [
+          1087,
+          "callback_data=f\"invite:{db.ROLE_ADMIN}\")])"
+        ],
+        [
+          1088,
+          "rows.append([InlineKeyboardButton(\"➕ Добавить менеджера\","
+        ],
+        [
+          1089,
+          "callback_data=f\"invite:{db.ROLE_MANAGER}\")])"
+        ],
+        [
+          1151,
+          "rows.append([InlineKeyboardButton("
+        ],
+        [
+          1152,
+          "f\"🚗 {db.card_title('cars', c)}\", callback_data=f\"card_open:cars:{c['id']}\")])"
+        ],
+        [
+          1156,
+          "rows.append([InlineKeyboardButton("
+        ],
+        [
+          1157,
+          "f\"👤 {db.card_title('clients', c)}\", callback_data=f\"card_open:clients:{c['id']}\")])"
+        ],
+        [
+          1212,
+          "async def menu_cb(update: Update, context: ContextTypes.DEFAULT_TYPE):"
+        ]
+      ],
+      "sha256": "e649743e4b63299749182d54f1e247ed4c415a94f03335892c1a86f4f176fe48"
+    },
+    "ua_auction_clients_bot.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"Auction clients in the CRM bot (JPAUTO-KOREA-001, owner [N]/11): «🔨 Клиенты аукциона» in the main menu"
+        ],
+        [
+          31,
+          "BACK = view.HOME[1]  # «Назад» from the client list: the «🔨 Клиенты аукциона» screen"
+        ],
+        [
+          36,
+          "клиента» and «👥 Клиенты с доступом» only in «🔨 Клиенты аукциона», no duplicates). ua_crm_orders still asks.\"\"\""
+        ],
+        [
+          43,
+          "return M([[B(label, url=data) if data.startswith('https://') else B(label, callback_data=data) for label, data in row]"
+        ],
+        [
+          85,
+          "\"\"\"«🔨 Клиенты аукциона» with «🔔 Автопоиск» and «🧑‍💼 Менеджеры сайта» (AUTOSEARCH-003).\"\"\""
+        ],
+        [
+          165,
+          "elif action in ('cancel', 'list'):"
+        ],
+        [
+          175,
+          "elif action in ('block', 'unblock'):"
+        ]
+      ],
+      "sha256": "a564a89956f3d54480b7c8c9e11ddec14617854f3cb74a1d01564caec4da55c0"
+    },
+    "ua_auction_clients_view.py": {
+      "lines": [
+        [
+          3,
+          "Buttons are (label, callback_data). Callback data: 'ac:home' («🤝 Оптовые клиенты», main menu), 'ac:new' (start),"
+        ],
+        [
+          14,
+          "NEW = ('➕ Создать клиента', 'ac:new')"
+        ],
+        [
+          16,
+          "HOME = ('🤝 Оптовые клиенты', 'ac:home')"
+        ],
+        [
+          17,
+          "DAYS = ('📋 Ставки по датам', 'ac:days')"
+        ],
+        [
+          18,
+          "MANAGERS = ('👔 По менеджерам', 'ac:mgrs')"
+        ],
+        [
+          25,
+          "MENU = ('← Меню', 'menu')"
+        ],
+        [
+          53,
+          "return {'text': '\\n'.join(lines), 'buttons': [[('✅ Создать', 'ac:ok'), ('✖ Отмена', 'ac:cancel')]]}"
+        ],
+        [
+          129,
+          "def home(numbers):"
+        ],
+        [
+          238,
+          "[('✅ Поставил', 'ac:bidok'), ('✖ Отмена', 'ac:c:' + client['phone'])]]}"
+        ]
+      ],
+      "sha256": "571aeb5c98ef23687362b1c74481e7154b663d65c9e84aeda9c2a9edd08625a0"
+    },
+    "ua_auction_stats.py": {
+      "lines": [
+        [
+          27,
+          "\"\"\"Numbers for the «🔨 Клиенты аукциона» screen.\"\"\""
+        ]
+      ],
+      "sha256": "8104933d12d4779a5674c8e12277564d2a03cd6b0779a34a839f1d5f2ebbb8b7"
+    },
+    "ua_crm_orders.py": {
+      "lines": [
+        [
+          38,
+          "def _extra_rows():"
+        ],
+        [
+          39,
+          "rows = [[('Поиск клиента', 'search_start')]]"
+        ],
+        [
+          41,
+          "import ua_finance_crm  # FINANCE-001: visits to the finance partners"
+        ],
+        [
+          42,
+          "rows.append([(ua_finance_crm.BUTTON, ua_finance_crm.CALLBACK)])"
+        ],
+        [
+          44,
+          "log.warning('ua_finance_crm: кнопка не добавлена: %s', exc)"
+        ],
+        [
+          45,
+          "rows.append([('← Назад', 'menu')])"
+        ],
+        [
+          51,
+          "return InlineKeyboardMarkup([[InlineKeyboardButton(b[0], callback_data=b[1]) for b in row] for row in buttons if row])"
+        ],
+        [
+          54,
+          "def home_screen():"
+        ],
+        [
+          55,
+          "return view.home(_book().all(), time.time(), cal.KYIV, _extra_rows())"
+        ]
+      ],
+      "sha256": "2b4e2319e75cad1c72e62b31f9e6d7c911153c66b1183c989689c9b1dcbe1feb"
+    },
+    "ua_crm_orders_view.py": {
+      "lines": [
+        [
+          3,
+          "An order is a ua_order_book row. Buttons are (label, callback_data) tuples. Callback data: 'co:g:<group>', 'co:f:<folder>',"
+        ],
+        [
+          4,
+          "'co:o:<id>', 'co:next:<id>:<stage seen>', 'co:note:<id>', 'co:file:<id>'; the screen itself is 'cards_clients'."
+        ],
+        [
+          12,
+          "HOME = 'cards_clients'"
+        ],
+        [
+          35,
+          "def home(orders, now, zone, extra_rows):"
+        ],
+        [
+          38,
+          "buttons = [[('%s · %d' % (folders.group_label(group), sum(counts[f] for f in members)), 'co:g:' + group)]"
+        ],
+        [
+          40,
+          "return {'text': stats(orders, now, zone), 'buttons': buttons + list(extra_rows)}"
+        ],
+        [
+          55,
+          "buttons.append([('К папкам', 'co:g:' + folders.group_of(folder))])"
+        ]
+      ],
+      "sha256": "030c3963f385823c12492073e673bbe94893b5ad136b33529b0568ab677a5352"
+    },
+    "ua_finance_crm.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"CRM bot: «Клиенты» → «Кредиты и лизинг» — visits to the finance partners (FINANCE-001)."
+        ],
+        [
+          21,
+          "CALLBACK = 'finance:visits'"
+        ],
+        [
+          22,
+          "BUTTON = 'Кредиты и лизинг'"
+        ],
+        [
+          23,
+          "BACK = 'cards_clients'"
+        ],
+        [
+          60,
+          "lines = ['<b>Кредиты и лизинг</b> — переходы с сайта к партнёрам', '']"
+        ],
+        [
+          100,
+          "log.warning('ua_finance_crm: отчёт недоступен: %s', error)"
+        ],
+        [
+          101,
+          "text = '<b>Кредиты и лизинг</b>\\n\\nДанные временно недоступны, попробуйте позже.'"
+        ],
+        [
+          102,
+          "markup = InlineKeyboardMarkup([[InlineKeyboardButton('Обновить', callback_data=CALLBACK),"
+        ],
+        [
+          103,
+          "InlineKeyboardButton('В меню', callback_data=BACK)]])"
+        ]
+      ],
+      "sha256": "f107a940f3e4b702a88b561c54f91c16072bdfd689f3f315808208eb4cf59e61"
+    },
+    "ua_finance_partners.py": {
+      "lines": [
+        [
+          4,
+          "buttons and the CRM bot screen (ua_finance_crm) all read this one list: a new lender or credit offer is a"
+        ],
+        [
+          15,
+          "BUTTON = {'uk': 'Кредити та лізинг', 'ru': 'Кредиты и лизинг', 'ka': 'კრედიტი და ლიზინგი'}"
+        ]
+      ],
+      "sha256": "7d3ef729bb90c7c1093d32f3128e3dfc4d6baac7688bd2d49f2518cd3bd8756d"
+    },
+    "ua_home_photo_bot.py": {
+      "lines": [
+        [
+          20,
+          "BUTTON = '🖼 Фото главной страницы'"
+        ],
+        [
+          37,
+          "def with_button(original, menu):"
+        ],
+        [
+          41,
+          "if any(getattr(b, 'callback_data', None) == OWNER_MENU_MARK for row in original.inline_keyboard for b in row):"
+        ],
+        [
+          42,
+          "return InlineKeyboardMarkup(rows + [[InlineKeyboardButton(BUTTON, callback_data='home_photo')]])"
+        ],
+        [
+          55,
+          "return InlineKeyboardMarkup([[InlineKeyboardButton(text, callback_data=data)] for text, data in buttons])"
+        ],
+        [
+          66,
+          "await query.message.reply_text(ASK, reply_markup=_keyboard(('Отмена', 'home_photo_cancel')))"
+        ],
+        [
+          103,
+          "await message.reply_text(ERRORS[str(exc)], reply_markup=_keyboard(('Отмена', 'home_photo_cancel')))"
+        ],
+        [
+          111,
+          "('✅ Поставить на главную', 'home_photo_ok'), ('🔄 Другое фото', 'home_photo'), ('Отмена', 'home_photo_cancel')))"
+        ]
+      ],
+      "sha256": "4c337f24f62f1fedf8ad52bb672d1724b220b5f7a7894cdb3ff4a697c93bf50a"
+    },
+    "ua_korea_home.py": {
+      "lines": [
+        [
+          24,
+          "BADGE = ('<span class=\"ua-kr-live\" data-uk=\"● Аукціони онлайн\" data-ru=\"● Аукционы онлайн\" '"
+        ],
+        [
+          45,
+          "PICK_TO = ('<a class=\"button gold\" href=\"podbor.html\" data-ru=\"Индивидуальный заказ\" data-uk=\"Індивідуальне замовлення\" '"
+        ],
+        [
+          67,
+          "+ _t('div', '● Аукціони онлайн · Корея · незабаром Японія', '● Аукционы онлайн · Корея · скоро Япония',"
+        ]
+      ],
+      "sha256": "2549a9289919abbd55316208e2d28a11bfa3d98da22e33ab634056032dcff96e"
+    },
+    "ua_lead_desk.py": {
+      "lines": [
+        [
+          28,
+          "return InlineKeyboardMarkup([[InlineKeyboardButton(b[0], callback_data=b[1]) for b in row] for row in buttons if row])"
+        ],
+        [
+          120,
+          "screen = {'text': 'Лид не найден', 'buttons': [[('К папкам', 'ld:home')]]}"
+        ],
+        [
+          180,
+          "if kind in ('last_day', 'overdue') and self.store.claim_reminder(lead.key, kind):"
+        ]
+      ],
+      "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df"
+    },
+    "ua_lead_desk_view.py": {
+      "lines": [
+        [
+          3,
+          "A lead is ua_lead_sources.Lead; its state comes from ua_lead_desk_store. Buttons are (label, callback_data) tuples."
+        ],
+        [
+          69,
+          "\"\"\"«📥 Лиды»: the two groups — «Индивидуальный заказ» and «Аукционы онлайн» (owner [N]).\"\"\""
+        ],
+        [
+          73,
+          "buttons.append([('Обновить', 'ld:home')])"
+        ],
+        [
+          82,
+          "buttons.append([('К разделам', 'ld:home')])"
+        ]
+      ],
+      "sha256": "bd9b085ee3070df8f11e0df43d962fce2b1a4d998ce9ab3fca85211d55a2ffe5"
+    },
+    "ua_lead_folders.py": {
+      "lines": [
+        [
+          5,
+          "Two groups on top (JPAUTO-KOREA-001, owner [N]): «Индивидуальный заказ» holds all the folders above;"
+        ],
+        [
+          6,
+          "«Аукционы онлайн» holds the online-auction access requests by auction country."
+        ],
+        [
+          23,
+          "GROUP_LABELS = {ORDER_GROUP: '🧾 Индивидуальный заказ', AUCTION_GROUP: '🔨 Аукционы онлайн'}"
+        ]
+      ],
+      "sha256": "7f8bcdd715977bba71dd915b70f56dad174fffd6aed4fa16cd440b7788e904f2"
+    },
+    "ua_lot_alerts_bot.py": {
+      "lines": [
+        [
+          39,
+          "return InlineKeyboardMarkup([[InlineKeyboardButton(label, url=url) if url else"
+        ],
+        [
+          40,
+          "InlineKeyboardButton(label, callback_data=data) for label, url, data in row]"
+        ],
+        [
+          99,
+          "InlineKeyboardMarkup([[InlineKeyboardButton(text.REVIEW_BUTTON, url=text.REVIEW_URL % token)]]))"
+        ],
+        [
+          157,
+          "if state in ('left', 'kicked'):"
+        ]
+      ],
+      "sha256": "a7b1328bf15b8e1ef25a1d05de16da0d4c44691763f2922cdb5dc419efc30783"
+    },
+    "ua_lot_alerts_view.py": {
+      "lines": [
+        [
+          6,
+          "- with_card: в карточке клиента аукциона — лоты, которые он открывал на сайте (карточка — как до AUTOSEARCH-002)."
+        ],
+        [
+          53,
+          "\"\"\"Карточка клиента аукциона с лотами, которые он открывал на сайте.\"\"\""
+        ]
+      ],
+      "sha256": "590cf881056b6c8aba206a78e7365d0657e0aae5549fd27d8bef8c8e7239c33c"
+    },
+    "ua_menu_extra.py": {
+      "lines": [
+        [
+          9,
+          "RESTORED = ('cards_clients', 'staff_list')"
+        ],
+        [
+          10,
+          "AUCTION = ('🤝 Оптовые клиенты', 'ac:home')  # ua_auction_clients_view.HOME"
+        ],
+        [
+          11,
+          "AFTER = 'cards_clients'"
+        ],
+        [
+          14,
+          "def with_buttons(full, menu):"
+        ],
+        [
+          18,
+          "present = {getattr(b, 'callback_data', None) for row in rows for b in row}"
+        ],
+        [
+          22,
+          "button = next((b for row in full.inline_keyboard for b in row if getattr(b, 'callback_data', None) == data), None)"
+        ],
+        [
+          25,
+          "datas = [[getattr(b, 'callback_data', None) for b in row] for row in rows]"
+        ],
+        [
+          28,
+          "rows.insert(at + 1, [InlineKeyboardButton(AUCTION[0], callback_data=AUCTION[1])])"
+        ]
+      ],
+      "sha256": "8207c9dee7db5f7063512865c352ad85c995e670abb1891fe6e164ccd5b95f26"
+    },
+    "ua_order/auction.py": {
+      "lines": [
+        [
+          67,
+          "return 'Аукционы онлайн: ' + {'korea': 'Корея'}.get(data.get('purchase_country_code'), '—')"
+        ]
+      ],
+      "sha256": "861ea733f64a25cc4ad1842fc152d8dd9f0a06faaee1cd351fe724da621cecc0"
+    },
+    "ua_pay_bot.py": {
+      "lines": [
+        [
+          57,
+          "for key in ('value', 'rate'):"
+        ],
+        [
+          88,
+          "return InlineKeyboardMarkup([[InlineKeyboardButton(b[0], callback_data=b[1]) for b in row] for row in rows if row])"
+        ],
+        [
+          165,
+          "kind = max(open_kinds, key=lambda k: (rules.state(payments[k], today) in ('late', 'final'), k))"
+        ],
+        [
+          190,
+          "screen = {'text': 'Заказ или платёж не найден', 'buttons': [[('К папкам', 'cards_clients')]]}"
+        ]
+      ],
+      "sha256": "519b887a52c37e559e0bea872a75b4583981552422aeb3a842e5dc42d7c1b7cd"
+    },
+    "ua_search_home.py": {
+      "lines": [
+        [
+          37,
+          "'ey': ('● Аукціони онлайн · Корея · Японія · Америка', '● Аукционы онлайн · Корея · Япония · Америка',"
+        ]
+      ],
+      "sha256": "e34214fc24d2a4c76aee08019888c6752d1bd6aaac62a67474c53106f0963e8f"
+    },
+    "ua_site_managers.py": {
+      "lines": [
+        [
+          1,
+          "\"\"\"Менеджеры сайта (AUTOSEARCH-003, владелец 17.11): отдельные логины, создаются в CRM-боте как клиенты аукционов."
+        ]
+      ],
+      "sha256": "bf4e7b675b82380bcc40c5265566ca69a4d47be2ad2689b71802c4a25ad5662f"
+    },
+    "ua_site_managers_bot.py": {
+      "lines": [
+        [
+          5,
+          "«🔨 Клиенты аукциона» (ua_crm_orders.allowed); показ экранов — как у клиентов аукциона (ua_auction_clients_bot._show)."
+        ],
+        [
+          7,
+          "раньше обработчиков клиентов аукциона и пропускает дальше всё, что не его."
+        ],
+        [
+          90,
+          "elif action in ('block', 'unblock'):"
+        ],
+        [
+          139,
+          "\"\"\"Обработчики в группе `group` (раньше обработчиков клиентов аукциона).\"\"\""
+        ]
+      ],
+      "sha256": "ea5ebdc3e304fc3b6dee43eb7492b053454e48f0d2f2e5a567ec2741f9e0a200"
+    }
+  },
+  "mode": "probe",
+  "owner_login": {
+    "admin": true,
+    "admins_count": 1,
+    "client_login": true,
+    "issued_to_owner": [
+      {
+        "at": "2026-11-29T17:47:51+00:00",
+        "by": "установка",
+        "kind": "new"
+      }
+    ],
+    "manager_login": true,
+    "telegram_known": true
+  },
+  "remote_write_count": 0,
+  "run_id": "46299351340",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "WHOLESALE-PROBE-20261129-R5"
+}

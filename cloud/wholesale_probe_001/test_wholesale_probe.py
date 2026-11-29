@@ -69,6 +69,19 @@ class OwnerLoginTests(unittest.TestCase):
             self.assertEqual(before, {p: p.read_bytes() for p in home.rglob('*') if p.is_file()})
 
 
+class MenuTests(unittest.TestCase):
+    def test_menu_runs_without_writes_and_reports_errors(self):
+        self.assertIn('RLIMIT_FSIZE, (0, 0)', remote.MENU)
+        self.assertIn('SIGXFSZ', remote.MENU)
+        self.assertNotIn('open(', remote.MENU)
+        import types
+        with patch.object(remote.subprocess if hasattr(remote, 'subprocess') else __import__('subprocess'), 'run',
+                          return_value=types.SimpleNamespace(returncode=1, stdout='', stderr='boom +380991112233')):
+            self.assertEqual(remote.main_menu(), {'error': 'boom [N]'})
+        with patch('subprocess.run', return_value=types.SimpleNamespace(returncode=0, stdout='x\n{"ROLE_OWNER": []}', stderr='')):
+            self.assertEqual(remote.main_menu(), {'ROLE_OWNER': []})
+
+
 class ControllerTests(unittest.TestCase):
     TASK = 'WHOLESALE-PROBE-20261129'
 

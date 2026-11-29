@@ -1,0 +1,317 @@
+"""The site menu: one source of the site's sections, the same menu on every page (SITE-MENU-001, session 49).
+
+Owner 2026-11-29: «Справа вверху у нас типа меню. И скелет сайта сделай грамотно…»; «Особистий кабінет / Личный кабинет»
+first in the menu, top right (owner via coordinator, chat 51 event 2895ecb1); the menu follows the site by itself.
+
+apply(html) writes one block into the page header, right before the RU / UA / GE switch (after the «Головна» / «Назад»
+buttons of ua_header_nav): on a phone a ☰ button top right opening a drawer (native <dialog>), on a computer the sections
+in a row with an «Аукціони онлайн» drop-down (native <details>) and the «Особистий кабінет» button. The links are plain
+HTML (search engines and any phone see them); labels carry data-uk / data-ru / data-ka like the rest of the site, so the
+site's language switch translates them. The header's old three-link nav (.desktop-nav, the source of the old ☰ that
+i18n-home-ge.js builds) is taken out: the old ☰ is not built any more.
+Items come only from ITEMS / COUNTRIES; an item is shown only while its page exists under VIDEO (a new country page shows
+up by itself, a removed one disappears). The current page gets aria-current="page" (a dot, not the open-parent mark).
+The login button is <a href="/video/kabinet.html" data-ua-login>: the shared login window (ua-login.js) opens on it for a
+visitor who is not logged in; without the script it is a plain link to the cabinet.
+Pages without a brand header (privacy) are returned unchanged. remove(html) takes the block out (the old .desktop-nav is
+not written back: a page rollback restores files from the backup).
+"""
+import html as _html
+import os
+import re
+
+START = '<!--UA-SITE-MENU-V1-->'
+END = '<!--/UA-SITE-MENU-V1-->'
+VIDEO = os.environ.get('UA_SITE_MENU_VIDEO', '/home/Carix/video')
+LOGIN = '/video/kabinet.html'
+# The one login window of the site (data-ua-login opens it); the menu block loads it on every page.
+LOGIN_JS = '<script src="/video/order/ua-login.js?v=site-menu-1" defer></script>'
+
+# (key, href, uk, ru, ka, short uk, short ru, short ka) — short labels stand in the computer row.
+ITEMS = (
+    ('home', '/video/index.html', 'Головна', 'Главная', 'მთავარი', '', '', ''),
+    ('auctions', '', 'Аукціони онлайн', 'Аукционы онлайн', 'ონლაინ აუქციონები',
+     'Аукціони онлайн', 'Аукционы онлайн', 'ონლაინ აუქციონები'),
+    ('katalog', '/video/katalog.html', 'Автомобілі в наявності', 'Автомобили в наличии', 'ავტომობილები მარაგში',
+     'В наявності', 'В наличии', 'მარაგში'),
+    ('podbor', '/video/podbor.html', 'Замовити авто', 'Заказать авто', 'ავტომობილის შეკვეთა',
+     'Замовити авто', 'Заказать авто', 'შეკვეთა'),
+    ('info', '/video/info.html', 'Умови купівлі та доставки', 'Условия покупки и доставки',
+     'ყიდვისა და მიწოდების პირობები', 'Умови', 'Условия', 'პირობები'),
+)
+# The countries the home page already names (data-ua-country): a country is listed while video/<slug>.html exists.
+COUNTRIES = (
+    ('korea', 'Корея', 'Корея', 'კორეა'), ('japan', 'Японія', 'Япония', 'იაპონია'),
+    ('usa', 'Америка', 'Америка', 'აშშ'), ('europe', 'Європа', 'Европа', 'ევროპა'),
+    ('china', 'Китай', 'Китай', 'ჩინეთი'), ('canada', 'Канада', 'Канада', 'კანადა'),
+    ('uae', 'ОАЕ', 'ОАЭ', 'ემირატები'), ('georgia', 'Грузія', 'Грузия', 'საქართველო'),
+)
+CABINET = ('Особистий кабінет', 'Личный кабинет', 'პირადი კაბინეტი')
+MENU = ('Меню', 'Меню', 'მენიუ')
+CLOSE = ('Закрити меню', 'Закрыть меню', 'მენიუს დახურვა')
+CONTACTS = (
+    ('call', 'tel:+380992222002', ('Зателефонувати +380 99 222 20 02', 'Позвонить +380 99 222 20 02',
+                                   'დარეკვა +380 99 222 20 02')),
+    ('', 'https://wa.me/380992222002', ('WhatsApp',) * 3),
+    ('', 'https://t.me/UA_artcompany_LLC_bot', ('Telegram',) * 3),
+    ('', 'viber://chat?number=%2B380992222002', ('Viber',) * 3),
+    ('', 'https://maps.app.goo.gl/8T9A5H8YCtSs5eHH8', ('Офіс на мапі', 'Офис на карте', 'ოფისი რუკაზე')),
+)
+_LANGS = ('uk', 'ru', 'ka')
+_HEADER = re.compile(r'<a [^>]*class="brand"|<div class=[\'"]logo[\'"]>')
+_SWITCH = re.compile(r'<(?:div|nav) class="lang-toggle[^"]*"')
+_SVYAZ = re.compile(r'<div class=[\'"]svyaz[\'"]>')
+_HNAV_END = '<!--/UA-HEADER-NAV-V1-->'
+_OLD_NAV = re.compile(r'<nav class="desktop-nav".*?</nav>', re.S)
+_LANG = re.compile(r'<html[^>]*\slang=["\']?([a-z]{2})', re.I)
+_CANONICAL = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)["\']', re.I)
+_ICON = {
+    'menu': '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" '
+            'stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    'close': '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" '
+             'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    'user': '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" '
+            'stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 '
+            '2 8 6"/></svg>',
+}
+
+
+def _esc(value):
+    return _html.escape(value, quote=True)
+
+
+def _t(labels, lang, tag='span', attrs=''):
+    """A label the site's language switch translates (data-uk / data-ru / data-ka), shown in the page language."""
+    text = labels[_LANGS.index(lang)]
+    return '<%s%s data-uk="%s" data-ru="%s" data-ka="%s">%s</%s>' % (
+        tag, attrs, _esc(labels[0]), _esc(labels[1]), _esc(labels[2]), _esc(text), tag)
+
+
+def _aria(labels, lang, name='aria-label'):
+    return ' %s="%s" data-uk-aria="%s" data-ru-aria="%s" data-ka-aria="%s"' % (
+        name, _esc(labels[_LANGS.index(lang)]), _esc(labels[0]), _esc(labels[1]), _esc(labels[2]))
+
+
+def exists(href, root=None):
+    """The page behind a /video/… link is on the server."""
+    return os.path.isfile(os.path.join(root or VIDEO, href[len('/video/'):]))
+
+
+def countries(root=None):
+    """(slug, uk, ru, ka) of the countries whose page exists, in the fixed order."""
+    return tuple(c for c in COUNTRIES if exists('/video/%s.html' % c[0], root))
+
+
+def items(root=None):
+    """The menu as it stands now: (key, href, labels, short labels) of the items whose page exists."""
+    out = []
+    for key, href, uk, ru, ka, suk, sru, ska in ITEMS:
+        if key == 'auctions':
+            if not countries(root):
+                continue
+        elif not exists(href, root):
+            continue
+        out.append((key, href, (uk, ru, ka), (suk or uk, sru or ru, ska or ka)))
+    return tuple(out)
+
+
+def state(root=None):
+    """What the menu shows, for the daily check: item keys and country slugs."""
+    return {'items': [i[0] for i in items(root)], 'countries': [c[0] for c in countries(root)],
+            'cabinet': exists(LOGIN, root)}
+
+
+def _country_href(slug, lang, root):
+    ru = '/video/ru/%s.html' % slug
+    return ru if lang == 'ru' and exists(ru, root) else '/video/%s.html' % slug
+
+
+def _current(href, path):
+    return ' aria-current="page"' if href and path == href else ''
+
+
+def render(lang='uk', path='', root=None):
+    """The menu block for a page in `lang` (uk / ru / ka) whose address is `path` (/video/…)."""
+    lang = lang if lang in _LANGS else 'uk'
+    menu = items(root)
+    land = [(_country_href(c[0], lang, root), c[1:]) for c in countries(root)]
+    in_auctions = any(path == href or path == href.replace('/video/ru/', '/video/') for href, _ in land)
+    cabinet = exists(LOGIN, root)
+    login = ('<a class="ua-sm-login" href="%s" data-ua-login>%s%s</a>' % (LOGIN, _ICON['user'], _t(CABINET, lang))
+             if cabinet else '')
+    # Computer row.
+    row = []
+    for key, href, labels, short in menu:
+        if key == 'home':
+            continue
+        if key == 'auctions':
+            links = ''.join('<a href="%s"%s>%s</a>' % (h, _current(h, path), _t(names, lang)) for h, names in land)
+            row.append('<details class="ua-sm-dd"><summary%s>%s</summary><div class="ua-sm-drop">%s</div></details>' % (
+                ' class="ua-sm-here"' if in_auctions else '', _t(short, lang), links))
+        else:
+            row.append('<a href="%s"%s>%s</a>' % (href, _current(href, path), _t(short, lang)))
+    desk = '<nav class="ua-sm-row"%s>%s</nav>' % (_aria(MENU, lang), ''.join(row)) + login.replace(
+        'class="ua-sm-login"', 'class="ua-sm-login ua-sm-desk"')
+    # Phone drawer.
+    lis = []
+    for key, href, labels, short in menu:
+        if key == 'auctions':
+            links = ''.join('<a href="%s"%s>%s</a>' % (h, _current(h, path), _t(names, lang)) for h, names in land)
+            lis.append('<li><details%s><summary>%s</summary><div class="ua-sm-sub">%s</div></details></li>' % (
+                ' open' if in_auctions else '', _t(labels, lang), links))
+        else:
+            lis.append('<li><a href="%s"%s>%s</a></li>' % (href, _current(href, path), _t(labels, lang)))
+    contacts = ''.join('<a%s href="%s"%s>%s</a>' % (
+        ' class="ua-sm-call"' if cls else '', _esc(href),
+        ' target="_blank" rel="noopener noreferrer"' if href.startswith('https:') else '', _t(names, lang))
+        for cls, href, names in CONTACTS)
+    drawer = ('<dialog class="ua-sm-drawer" id="ua-sm-drawer"%s><div class="ua-sm-head">%s'
+              '<button type="button" class="ua-sm-x"%s>%s</button></div>%s<ul class="ua-sm-list">%s</ul>'
+              '<div class="ua-sm-foot">%s</div></dialog>') % (
+        _aria(MENU, lang), _t(MENU, lang, 'b'), _aria(CLOSE, lang), _ICON['close'], login, ''.join(lis), contacts)
+    button = ('<button type="button" class="ua-sm-btn" aria-haspopup="dialog" aria-controls="ua-sm-drawer" '
+              'aria-expanded="false"%s>%s</button>') % (_aria(MENU, lang), _ICON['menu'])
+    # ua-sm-br: on a wide brand header the line break before «Головна» / «Назад» and the cabinet button.
+    return (START + '<div class="ua-sm">' + desk + '<i class="ua-sm-br" aria-hidden="true"></i>' + button + drawer
+            + '</div>' + JS + (LOGIN_JS if cabinet else '') + END)
+
+
+# Opens / closes the drawer (native <dialog>: Esc, focus and the backdrop come with it) and the computer drop-down.
+JS = ('<script>(function(){var b=document.querySelector(".ua-sm-btn"),d=document.getElementById("ua-sm-drawer");'
+      'if(!b||!d||!d.showModal)return;function x(){d.close()}'
+      # The card / order headers open the home page on a click: clicks in the menu stay in the menu.
+      'b.parentNode.addEventListener("click",function(e){e.stopPropagation()});'
+      'b.addEventListener("click",function(){d.showModal();b.setAttribute("aria-expanded","true")});'
+      'd.addEventListener("close",function(){b.setAttribute("aria-expanded","false")});'
+      'd.querySelector(".ua-sm-x").addEventListener("click",x);'
+      'd.addEventListener("click",function(e){if(e.target===d||e.target.closest("a"))x()});'
+      'document.addEventListener("click",function(e){document.querySelectorAll(".ua-sm-dd[open]").forEach(function(o)'
+      '{if(!o.contains(e.target))o.removeAttribute("open")})});'
+      'document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".ua-sm-dd[open]")'
+      '.forEach(function(o){o.removeAttribute("open")})})})();</script>')
+
+GOLD = '#efa938'
+WIDE = 1200  # from this width the sections stand in a row; below it the ☰ drawer (the row does not fit)
+CSS = (
+    # ☰ top right of the header (the headers are sticky or at the page top: no position is changed here).
+    '.ua-sm{display:contents}'
+    '.ua-sm-btn{position:absolute;top:12px;right:16px;z-index:5;display:grid;place-items:center;width:44px;height:44px;'
+    'margin:0;padding:0;border:1px solid rgba(239,169,56,.75);border-radius:12px;background:#0a1728;color:' + GOLD + ';'
+    'cursor:pointer}'
+    '.ua-sm-row,.ua-sm-desk,.ua-sm-br{display:none!important}'
+    # The card's «Поділитися» circle stands top right too: it moves left of ☰.
+    '@media (max-width:%dpx){.v171_knopka{right:68px!important}}' % (WIDE - 1)
+    + '@media (min-width:901px) and (max-width:%dpx){.header-main>.ua-sm .ua-sm-btn{position:static;order:6;'
+    'margin-left:auto}}' % (WIDE - 1)
+    + '.ua-sm-drawer{position:fixed;inset:0 0 0 auto;width:min(86vw,360px);max-width:none;height:100%;max-height:none;'
+    'margin:0;padding:0;border:0;border-left:1px solid #263d59;background:#0a1728;color:#f5f7fb;'
+    'font:15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow:auto}'
+    '.ua-sm-drawer[open]{display:flex;flex-direction:column}'
+    '.ua-sm-drawer::backdrop{background:rgba(3,8,15,.72)}'
+    '.ua-sm-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;'
+    'border-bottom:1px solid #263d59}'
+    '.ua-sm-head b{font-size:13px;letter-spacing:.12em;color:#a8b5c8;text-transform:uppercase}'
+    '.ua-sm-x{display:grid;place-items:center;width:44px;height:44px;border:1px solid ' + GOLD + ';border-radius:12px;'
+    'background:none;color:' + GOLD + ';cursor:pointer}'
+    '.ua-sm-login{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:10px 16px 4px;'
+    'border:1px solid ' + GOLD + ';border-radius:12px;color:' + GOLD + '!important;font-weight:700;font-size:16px;'
+    'text-decoration:none!important}'
+    '.ua-sm-list{list-style:none;margin:0;padding:6px 0;flex:1}'
+    '.ua-sm-list>li>a,.ua-sm-list summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;'
+    'padding:0 18px;border-bottom:1px solid rgba(38,61,89,.6);color:#f5f7fb!important;font-size:17px;font-weight:600;'
+    'text-decoration:none!important;cursor:pointer;list-style:none}'
+    '.ua-sm-list summary::-webkit-details-marker{display:none}'
+    '.ua-sm-list>li>a::after{content:"\\203A";color:' + GOLD + '}'
+    '.ua-sm-list summary::after{content:"\\2304";color:' + GOLD + '}'
+    '.ua-sm-list details[open]>summary{background:#12243a}'
+    '.ua-sm-list details[open]>summary::after{content:"\\2303"}'
+    '.ua-sm-sub{background:#0e1d31}'
+    '.ua-sm-sub a{display:flex;align-items:center;min-height:40px;padding:0 18px 0 34px;'
+    'border-bottom:1px solid rgba(38,61,89,.6);color:#a8b5c8!important;font-size:16px;text-decoration:none!important}'
+    '.ua-sm [aria-current="page"]{color:' + GOLD + '!important}'
+    '.ua-sm [aria-current="page"]>span::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 2px 0;'
+    'border-radius:50%;background:' + GOLD + '}'
+    '.ua-sm-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 14px;border-top:1px solid #263d59}'
+    '.ua-sm-foot a{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #263d59;'
+    'border-radius:12px;color:#f5f7fb!important;font-size:14px;font-weight:600;text-decoration:none!important}'
+    '.ua-sm-foot .ua-sm-call{grid-column:1/-1;border-color:' + GOLD + ';color:' + GOLD + '!important}'
+    # Wide screen: the row and the cabinet button; the drop-down under «Аукціони онлайн»; no ☰.
+    '@media (min-width:%dpx){' % WIDE
+    + '.ua-sm-btn{display:none}'
+    '.ua-sm-row{display:flex!important;align-items:center;gap:16px;margin-left:auto;font:600 14px/1.2 -apple-system,'
+    'BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap}'
+    '.ua-sm-row>a,.ua-sm-row summary{padding:10px 0;color:#f5f7fb!important;text-decoration:none!important;cursor:pointer;'
+    'list-style:none}'
+    '.ua-sm-row summary::-webkit-details-marker{display:none}'
+    '.ua-sm-row summary::after{content:" \\2304";color:' + GOLD + '}'
+    '.ua-sm-dd{position:relative}'
+    '.ua-sm-dd[open]>summary,.ua-sm-row summary.ua-sm-here{color:' + GOLD + '!important;box-shadow:inset 0 -2px 0 ' + GOLD
+    + '}'
+    '.ua-sm-dd[open]>summary::after{content:" \\2303"}'
+    '.ua-sm-drop{position:absolute;top:calc(100% + 10px);left:-14px;z-index:20;min-width:220px;padding:8px;'
+    'border:1px solid #263d59;border-radius:14px;background:#0a1728;box-shadow:0 24px 70px rgba(0,0,0,.45)}'
+    '.ua-sm-drop::before{content:"";position:absolute;top:-8px;left:34px;width:14px;height:14px;background:#0a1728;'
+    'border-left:1px solid #263d59;border-top:1px solid #263d59;transform:rotate(45deg)}'
+    '.ua-sm-drop a{display:block;padding:12px 14px;border-radius:10px;color:#f5f7fb!important;font-weight:500;'
+    'text-decoration:none!important}'
+    '.ua-sm-drop a:hover{background:#12243a}'
+    '.ua-sm-desk{display:flex!important;margin:0;padding:0 14px;min-height:40px;font-size:14px;white-space:nowrap}'
+    # Brand headers (home, catalogue, auctions, landings): logo, sections, switch; on the next row «Головна» / «Назад»
+    # left and the cabinet button right (all of it does not fit one row of the 1110 px header).
+    '.header-main:has(>.ua-sm){flex-wrap:wrap;row-gap:10px}'
+    '.header-main>.ua-sm .ua-sm-br{display:block!important;order:8;flex-basis:100%;height:0}'
+    '.header-main>.ua-hnav{order:9}'
+    '.header-main>.ua-sm .ua-sm-desk{order:10;margin-left:auto}'
+    # Card / order / terms headers: the row and the cabinet button on the logo's row, right (left of «Поділитися»).
+    '.shapka>.ua-sm{position:absolute;top:14px;right:16px;display:flex;align-items:center;gap:16px;height:41px}'
+    '.shapka>.ua-sm .ua-sm-row{margin:0}.shapka>.ua-sm .ua-sm-desk{margin:0}'
+    'body:has(.v171_knopka) .shapka>.ua-sm{right:76px}'
+    '}'
+)
+
+
+def _lang(html):
+    m = _LANG.search(html)
+    lang = (m.group(1).lower() if m else 'uk')
+    return 'uk' if lang not in _LANGS else lang
+
+
+def _path(html):
+    m = _CANONICAL.search(html)
+    if not m:
+        return ''
+    href = m.group(1)
+    at = href.find('/video/')
+    path = href[at:] if at >= 0 else ''
+    return '/video/index.html' if path == '/video/' else path.split('?')[0].split('#')[0]
+
+
+def apply(html, root=None):
+    """The menu written into the header (once, fresh); a page without a brand header and switch is unchanged."""
+    if not isinstance(html, str):
+        return html
+    html = remove(html)
+    header = _HEADER.search(html, max(html.find('<body'), 0))
+    if header is None:
+        return html
+    nav = _OLD_NAV.search(html, header.start())
+    anchor = _SWITCH.search(html, header.end()) or _SVYAZ.search(html, header.end())
+    if anchor is None:
+        return html
+    if nav is not None and nav.end() <= anchor.start():
+        html = html[:nav.start()] + html[nav.end():]
+        anchor = _SWITCH.search(html, header.end()) or _SVYAZ.search(html, header.end())
+    at = anchor.start()
+    hnav = html.rfind(_HNAV_END, header.end(), at)
+    if hnav >= 0 and html[hnav + len(_HNAV_END):at].strip() == '':
+        at = hnav + len(_HNAV_END)
+    return html[:at] + render(_lang(html), _path(html), root) + html[at:]
+
+
+def remove(html):
+    """The block taken out (the old .desktop-nav is not written back)."""
+    if not isinstance(html, str):
+        return html
+    start = html.find(START)
+    end = html.find(END, start) if start >= 0 else -1
+    return html if end < 0 else html[:start] + html[end + len(END):]

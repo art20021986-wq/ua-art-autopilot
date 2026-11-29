@@ -69,6 +69,37 @@ def owner_login():
                                 if isinstance(x, dict) and x.get('phone') == OWNER_PHONE][:5]}
 
 
+# R6: the CRM bot main menu exactly as the bot builds it (cars_ui.with_stats_button(team_bot.main_menu(staff))), for the
+# owner, the managing administrator and a manager — button labels and callbacks only. A separate python3.10 with file
+# writes disabled (RLIMIT_FSIZE 0, SIGXFSZ ignored): importing the bot modules cannot change a file. No CRM row is shown.
+MENU = r"""
+import json, resource, signal, sys
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+sys.path.insert(0, sys.argv[1])
+import db, team_bot, cars_ui
+def flat(markup):
+    return [[[b.text, b.callback_data or b.url or ''] for b in row] for row in markup.inline_keyboard]
+value = {}
+for name in ('ROLE_OWNER', 'ROLE_ADMIN', 'ROLE_MANAGER'):
+    staff = {'role': getattr(db, name), 'user_id': 0, 'active': 1, 'name': ''}
+    value[name] = flat(cars_ui.with_stats_button(team_bot.main_menu(staff)))
+print(json.dumps(value, ensure_ascii=False))
+"""
+
+
+def main_menu():
+    import subprocess
+    try:
+        result = subprocess.run(['python3.10', '-B', '-c', MENU, str(HOME)], capture_output=True, text=True, timeout=120,
+                                check=False, cwd=str(HERE))
+    except (OSError, subprocess.SubprocessError) as error:
+        return {'error': type(error).__name__}
+    if result.returncode != 0:
+        return {'error': LONG_NUMBER.sub('[N]', result.stderr.strip()[-400:])}
+    return json.loads(result.stdout.strip().splitlines()[-1])
+
+
 def report():
     hits = {}
     for path in files():
@@ -82,7 +113,7 @@ def report():
                 if WORDS.search(line) or (menu and MENU_WORDS.search(line))]
         if rows:
             hits[name] = {'sha256': hashlib.sha256(data).hexdigest(), 'lines': rows[:400 if menu else 80]}
-    return {'status': 'PASS', 'files': hits, 'owner_login': owner_login()}
+    return {'status': 'PASS', 'files': hits, 'owner_login': owner_login(), 'main_menu': main_menu()}
 
 
 def main():

@@ -1,0 +1,57 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/WHOLESALE-PROBE-20261129-R6.1c2d78cd5aa9266cf11d8c29a4bf0b7f85191051eb82bf0a8ccb525791a008a6.json",
+  "autostart_ledger_sha256": "3d29750fd0ca5ef1dce050b2d378a9515d39560ee0c0d731a2866c4d427eee03",
+  "autostart_source_commit": "7836a083b3287038c04d847ee71cb2388d89277a",
+  "created_at": "2026-11-29T19:20:45Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T19:25:03Z",
+  "heartbeat_at": "2026-11-29T19:25:03Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46300188141",
+    "task_id": "WHOLESALE-PROBE-20261129-R6",
+    "task_sha256": "1c2d78cd5aa9266cf11d8c29a4bf0b7f85191051eb82bf0a8ccb525791a008a6"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-569c84ccb012d8ed-1de9a376f002b9b9",
+  "receipt_path": "state/receipts/WHOLESALE-PROBE-20261129-R6.json",
+  "receipt_sha256": "f2a8d9f245f5aa9a402b8e5c0736a62be1bc3add0386bd8dc9246d9369bcfcee",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/WHOLESALE-PROBE-20261129-R6.json",
+  "request_sha256": "1c2d78cd5aa9266cf11d8c29a4bf0b7f85191051eb82bf0a8ccb525791a008a6",
+  "resource_locks": [
+    "PATH_SCOPE:569c84ccb012d8ed"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "be9f26e15b1ad99a1ee85e5419a593d051a0a882",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90851479552,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.373
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "e0c7ae2f1a962833a8de57284168f5b1550cc3591177a4242db3a7f3bb4df654",
+    "file_sha256": {
+      "cloud/wholesale_probe_001/bootstrap.py": "47a7a2fd2b0df3c7b4bbf2d748c77d241be5de5f34faf0354ae1dd6885ba8f00",
+      "cloud/wholesale_probe_001/make_request.py": "0c8b4e6ef258e81a0e04ab94e70f09c44dbcd0e34fe47f845cfa6fb29f6c51dd",
+      "cloud/wholesale_probe_001/source_remote.py": "fdf727408312332ca9d2b6dcaf357742f97973309b42fdcaf3dc38fd3de3227b",
+      "cloud/wholesale_probe_001/test_wholesale_probe.py": "fd801f02ead3f6d926a039ebe012f79de249f9af69d325acfd8a89452fac2af0",
+      "cloud/wholesale_probe_001/transport.py": "8ec1d4cf257ad41f02b404ff81f6c5afa4892f55e0d26b8d1a0ae235f436e5bb"
+    }
+  },
+  "updated_at": "2026-11-29T19:25:03Z"
+}
