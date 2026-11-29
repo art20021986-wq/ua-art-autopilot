@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-LOTS-FIX6-INSTALL-20261128.7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371.json",
+  "autostart_ledger_sha256": "ecc7d03ed58e4dce435b9ebed888f9abc79da65e16f313a1bee7473b7606f46e",
+  "autostart_source_commit": "235921d93ebd1d7931052ae324154473167adcb5",
+  "created_at": "2026-11-29T07:00:38Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46235884500",
+    "task_id": "USA-LOTS-FIX6-INSTALL-20261128",
+    "task_sha256": "7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-7c56b4f74034067a-47debfd1819ac8aa",
+  "request_path": "tasks/requests/USA-LOTS-FIX6-INSTALL-20261128.json",
+  "resource_locks": [
+    "PATH_SCOPE:7c56b4f74034067a"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
