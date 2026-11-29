@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "7b41994c9a11024987eea3a95ce3fc175747c0f44ddd685f97ace151809dc18f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T10:10:19Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-11-29T10:27:21Z",
+  "heartbeat_at": "2026-11-29T10:27:21Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46250383201",
     "task_id": "AUCTION-LOGIN-INSTALL-20261129",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 564.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 178.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46250383201-a611a31c15eebe6f",
   "production_transaction_path": "state/transactions/AUCTION-LOGIN-INSTALL-20261129.a611a31c15eebe6fef1ab515f8339baca2af54285da125f53ac6224b52226292.46250383201.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-c70b6da172ee4ef7-670679a0b2c43338",
   "receipt_path": "state/receipts/AUCTION-LOGIN-INSTALL-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "0c23145b4557c8129a6ef0059a0968b5004991ef44570722dc835fdf1839d22a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUCTION-LOGIN-INSTALL-20261129.json",
   "request_sha256": "a611a31c15eebe6fef1ab515f8339baca2af54285da125f53ac6224b52226292",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
     "file_sha256": {
@@ -88,5 +111,5 @@
       "cloud/glovis_lotte_001/ua_auction_login.py": "3826b4135bcb34e7d576e6ad1ea4549ef40488ef4b577304f1dd100493df3603"
     }
   },
-  "updated_at": "2026-11-29T10:10:19Z"
+  "updated_at": "2026-11-29T10:27:21Z"
 }
