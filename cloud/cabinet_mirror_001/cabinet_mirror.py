@@ -54,6 +54,8 @@ TEXT = {
     'edit': ['✏ Авто клієнта', '✏ Авто клиента', '✏ კლიენტის ავტო'],
     'hint': ['Оберіть клієнта — тут буде його кабінет, як бачить він.',
              'Выберите клиента — здесь будет его кабинет, как видит он.', 'აირჩიეთ კლიენტი.'],
+    'f_search_limit': ['Скільки пошуків авто можна (1–10)', 'Сколько поисков авто можно (1–10)', 'ძიებების რაოდენობა (1–10)'],
+    'of': ['з', 'из', '/'], 'searches': ['пошуків', 'поисков', 'ძიება'],
     'f_title': ['Модель', 'Модель', 'მოდელი'], 'f_year': ['Рік', 'Год', 'წელი'], 'f_km': ['Пробіг, км', 'Пробег, км', 'გარბენი'],
     'f_fuel': ['Паливо', 'Топливо', 'საწვავი'], 'f_auction': ['Аукціон', 'Аукцион', 'აუქციონი'], 'f_lot': ['Лот', 'Лот', 'ლოტი'],
     'f_photo': ['Фото (посилання https://…)', 'Фото (ссылка https://…)', 'ფოტო (https://…)'],
@@ -80,7 +82,8 @@ TEXT = {
 BLOCKS = ('me', 'search', 'future', 'path', 'cars', 'bids')  # «me» is always shown (the client's «Вийти» is there)
 # step key, days after the previous point (before the purchase: from the contract; after: from the purchase)
 STEPS = (('s1', 0), ('s2', 0), ('s3', 10), ('s4', 7), ('s5', 60), ('s6', 15), ('s7', 1))
-FIELDS = ('title', 'year', 'km', 'fuel', 'auction', 'lot', 'photo', 'price_usd', 'contract_date', 'purchase_date')
+FIELDS = ('search_limit', 'title', 'year', 'km', 'fuel', 'auction', 'lot', 'photo', 'price_usd', 'contract_date',
+          'purchase_date')
 
 STYLE = ('<style id="ua-cab-mirror-v1">'
          '#cab-future:empty,#cab-search:empty{display:none}.cs-box{background:#0B1524;border:1px solid #2a3b55;border-radius:18px;'
@@ -174,7 +177,7 @@ SCRIPT = (
     't("block")+" "+(i+1)+" · "+t("b_"+k)),els[0]);});}'
     'function search(s){var box=$("cab-search");if(!box)return;box.textContent="";var lang=L()===1?"ru":"uk";'
     'box.appendChild(el("h2","cs-title",t("search")));var card=el("div","cs-box");box.appendChild(card);'
-    'if(!s){card.appendChild(el("p",null,t("no_search")));return;}card.appendChild(el("div","cs-h",t("requests")));'
+    'if(!s){card.appendChild(el("p",null,t("no_search")));return;}card.appendChild(el("div","cs-h",t("requests")+" · "+t("searches")+": "+s.requests.length+" "+t("of")+" "+s.limit));'
     's.requests.forEach(function(r){card.appendChild(el("div","cs-req",r[lang],[el("small",null,r["where_"+lang]+" · "'
     '+t("sent_n")+" "+r.sent)]));});if(!s.lots.length)return;card.appendChild(el("div","cs-h",t("found")));'
     'var grid=el("div","cs-lots");s.lots.forEach(function(x){var a=el("a","cs-lot");a.href=x.url;var i=el("i");'
@@ -205,7 +208,7 @@ SCRIPT = (
     'edit.id="mm-edit-b";var bar=el("div","mm-bar",null,[el("span","mm-brand",t("boss")),sel,work,edit]);'
     'main.insertBefore(bar,main.firstChild.nextSibling);'
     'var form=el("form","mm-edit");form.id="mm-edit";form.hidden=true;FIELDS.forEach(function(k){var i=el("input");i.id="mm-"+k;'
-    'i.type=/date/.test(k)?"date":/year|km|price/.test(k)?"number":k==="photo"?"url":"text";'
+    'i.type=/date/.test(k)?"date":/year|km|price|limit/.test(k)?"number":k==="photo"?"url":"text";if(k==="search_limit"){i.min=1;i.max=10;}'
     'form.appendChild(el("label",null,t("f_"+k),[i]));});var fs=el("fieldset","mm-blocks",null,[el("legend",null,t("blocks"))]);'
     'BLOCKS.forEach(function(k,i){var c=el("input");c.type="checkbox";c.id="mm-b-"+k;c.checked=true;if(!i)c.disabled=true;'
     'fs.appendChild(el("label",null,null,[c,el("span",null,t("block")+" "+(i+1)+" · "+t("b_"+k)+(i?"":" ("+t("always")+")"))]));});'

@@ -126,6 +126,14 @@ def _team(people, every):
     return sorted(rows, key=lambda r: (-r['clients'], r['name']))
 
 
+def _limit(contact_id):
+    """CABINET-MIRROR-001: сколько поисков авто можно клиенту — управляющие задают каждому (1–10)."""
+    import ua_client_future as future
+    client = alerts.contact(contact_id)
+    if client and client['phone'] and len(alerts.requests(contact_id=client['id'])) >= future.search_limit(client['phone']):
+        raise alerts.AlertError('limit')
+
+
 def _mirror(action, data, user):
     """Кабинет клиента ровно таким, каким его видит клиент (тот же ответ, что /api/auction/my), и его будущее авто."""
     import ua_auction_clients as store
@@ -186,6 +194,7 @@ def handle(action, data, user):
         elif action == 'alerts/tglogin':
             work.sign_in(data.get('code'), data.get('password'))
         elif action == 'alerts/add':
+            _limit(data['contact_id'])
             alerts.add_request(me, data['contact_id'], data)
         elif action == 'alerts/delete':
             alerts.delete_request(data['id'])
