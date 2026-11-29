@@ -1,32 +1,22 @@
 #!/usr/bin/env python3
-"""Release-specific checks: pinned input, the tail on the live source and the preview smoke (CRM-REVIEW-LINK-001)."""
+"""Release-specific checks: pinned input and the preview smoke (CRM-THREE-BUTTONS-001)."""
 import json
-from pathlib import Path
 import types
 import unittest
 from unittest.mock import patch
 
 import candidate_builder
 import deployment_remote as remote
-import edit_crm_orders
 
-HERE = Path(__file__).resolve().parent
-GOOD = {'tail': True, 'register_uses_callback': True, 'stage_before_delivered': 'ukraine', 'becomes_delivered': True,
-        'other_stage': False, 'text_has_link': True}
+GOOD = {'callbacks': ['search_start', 'menu'], 'text': True, 'home_used': True, 'groups_open': True, 'view_file': True}
 
 
 class BuildTests(unittest.TestCase):
-    def test_builder_pins_the_live_module(self):
-        self.assertEqual(candidate_builder.SOURCE_FILES, ('ua_crm_orders.py',))
+    def test_builder_pins_the_live_modules(self):
+        self.assertEqual(candidate_builder.SOURCE_FILES, ('ua_crm_orders_view.py',))
+        self.assertEqual(set(candidate_builder.DEPENDENCY_SHA256), {'ua_crm_orders.py', 'ua_finance_crm.py'})
         with self.assertRaisesRegex(ValueError, 'INPUT_HASH'):
-            candidate_builder.build({'ua_crm_orders.py': b'other'}, {})
-
-    def test_tail_on_the_live_source(self):
-        source = (HERE / 'fixture_ua_crm_orders.txt').read_bytes()
-        result = edit_crm_orders.build(source)
-        compile(result, 'ua_crm_orders.py', 'exec')
-        self.assertEqual(result[:len(source.rstrip(b'\n'))], source.rstrip(b'\n'))
-        self.assertEqual(result.count(b'async def callback('), 2)
+            candidate_builder.build({'ua_crm_orders_view.py': b'other'}, {})
 
 
 class SmokeTests(unittest.TestCase):
@@ -43,14 +33,16 @@ class SmokeTests(unittest.TestCase):
     def test_rejects_failure_or_wrong_result(self):
         with self.assertRaisesRegex(remote.DeploymentError, 'SMOKE:Traceback: boom'):
             self.run_smoke('', 1)
-        for key, value in (('tail', False), ('register_uses_callback', False), ('becomes_delivered', False),
-                           ('other_stage', True), ('text_has_link', False)):
+        for key, value in (('callbacks', ['co:g:order', 'search_start', 'menu']),
+                           ('callbacks', ['search_start', 'finance:visits', 'menu']), ('text', False),
+                           ('home_used', False), ('groups_open', False), ('view_file', False)):
             with self.assertRaisesRegex(remote.DeploymentError, 'SMOKE_RESULT'):
                 self.run_smoke(json.dumps({**GOOD, key: value}))
 
     def test_smoke_reads_no_crm_and_writes_nothing(self):
         self.assertIn('RLIMIT_FSIZE, (0, 0)', remote.SMOKE)
         self.assertNotIn('crm.db', remote.SMOKE)
+        self.assertNotIn('_book', remote.SMOKE)
         self.assertNotIn('write', remote.SMOKE)
 
 

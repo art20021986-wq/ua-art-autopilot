@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Write the CRM-REVIEW-LINK-001 (review text after the car is handed over) preview request, then (after the preview) the install request set (run from the repo root).
+"""Write the CRM-THREE-BUTTONS-001 (three buttons off the CRM «Клиенты» screen) preview request, then (after the preview) the install request set (run from the repo root).
 
-Usage: python3 cloud/crm_review_link_001/make_release.py preview [SUFFIX]   # PR, merge, then: launch preview
-       python3 cloud/crm_review_link_001/make_release.py launch TASK_ID
-       python3 cloud/crm_review_link_001/make_release.py install [SUFFIX]   # only after the owner's «да»: writes gate,
+Usage: python3 cloud/crm_three_buttons_001/make_release.py preview [SUFFIX]   # PR, merge, then: launch preview
+       python3 cloud/crm_three_buttons_001/make_release.py launch TASK_ID
+       python3 cloud/crm_three_buttons_001/make_release.py install [SUFFIX]   # only after the owner's «да»: writes gate,
                                                                        # manifest, approval, storage probe, request, launch
 Task names come from release_constants.py.
 """
@@ -17,21 +17,19 @@ sys.path.insert(0, 'automation')
 import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
-sys.path.insert(0, 'cloud/crm_review_link_001')
+sys.path.insert(0, 'cloud/crm_three_buttons_001')
 from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
-P = 'cloud/crm_review_link_001/'
+P = 'cloud/crm_three_buttons_001/'
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'edit_crm_orders.py', 'make_release.py', 'release_constants.py', 'ua_review_link.py')]
-TESTS = [P + n for n in ('test_deployment.py', 'test_release.py', 'test_review_link.py')]
+                                'edit_orders_view.py', 'make_release.py', 'release_constants.py')]
+TESTS = [P + n for n in ('test_deployment.py', 'test_release.py', 'test_three_buttons.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Live data the install must not touch, besides the source files pinned in the plan.
 LIVE_DATA = ['.crm_publish_requests', 'crm.db']
 # Owner's words in chat, filled in when the owner says «да».
-APPROVAL = ('«Да» in chat 2026-11-29 04:32Z (session 44, event 6c7647fe-e9aa-45d8-93bb-45b3e830abf7, answer to: when an '
-            'order is marked «Видано клієнту» the bot sends the owner and the manager a ready text with the review link '
-            'https://g.page/r/CWGxIufFnrBdEBM/review to forward to the client); coordinator «можно» 2026-11-29 05:29Z')
+APPROVAL = ('«Да» in chat (filled in when the owner answers the «было → станет» picture); coordinator «можно»')
 
 
 def sha(path):
@@ -73,17 +71,17 @@ def preview(suffix):
     task = PREVIEW_TASK + suffix
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'CRM-REVIEW-LINK-001 (owner «Да» 2026-11-29): when an order is marked «Видано клієнту» the CRM '
-                            'bot sends the person who marked it, every owner and the order manager a ready text for the client '
-                            'with the Google review link. Bounded preview in the existing private inbox: build the candidate '
-                            'from installed sources (new ua_review_link.py, a tail on ua_crm_orders.callback; the live '
-                            'ua_crm_orders.py hash pinned), record hashes and account storage; in python3.10 with file writes '
-                            'disabled, import the candidate ua_crm_orders and ua_review_link with the live server modules and '
-                            'check the tail, register() and the stage before «delivered». No CRM read, no application source, '
+             'description': 'CRM-THREE-BUTTONS-001 (owner 2026-11-29): the CRM bot «Клиенты» screen loses three buttons — '
+                            '«Индивидуальный заказ», «Аукционы онлайн», «Кредиты и лизинг»; the data and their screens stay. '
+                            'Bounded preview in the existing private inbox: build the candidate from installed sources (one '
+                            'exact edit of ua_crm_orders_view.home; live hashes of ua_crm_orders_view.py, ua_crm_orders.py and '
+                            'ua_finance_crm.py pinned), record hashes and account storage; in python3.10 with file writes '
+                            'disabled, build the «Клиенты» screen from the live extra rows and check only «Поиск клиента» and '
+                            '«← Назад» are left and every order group screen still opens. No CRM read, no application source, '
                             'CRM, HTML, media or bot state changes. 60 CPU seconds cap.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 67108864, 'task_id': task,
-             'title': 'Preview CRM review link'}
+             'title': 'Preview CRM three buttons off'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -113,7 +111,7 @@ def install(suffix):
     storage_path = write('state/storage/%s.json' % task, json.dumps(storage, sort_keys=True, separators=(',', ':')))
     operations = [{'action': 'replace' if item['before'] else 'create', 'expected_after_sha256': item['after'],
                    **({'expected_before_sha256': item['before']} if item['before'] else {}),
-                   'path': 'production/crmreview/' + name} for name, item in sorted(plan['files'].items())]
+                   'path': 'production/crm3btn/' + name} for name, item in sorted(plan['files'].items())]
     manifest = {'backup_required': True, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'crm_write': False,
                 'live_verify_required': True, 'operations': operations, 'pending_requests_preserved': True,
                 'protected_paths': sorted(LIVE_DATA + list(plan['protected'])), 'rollback_required': True, 'site_write': True,
@@ -138,16 +136,16 @@ def install(suffix):
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved (%s) CRM-REVIEW-LINK-001: the review text for the client once the car is '
-                              'handed over. New ua_review_link.py and a tail on ua_crm_orders.callback; the bot restarts '
-                              'with them after the pause. No CRM row, schema, page or catalog change. Existing backup, bot '
-                              'pause (stop/start wait 480 s), writer locks, data-preservation, rollback and public health '
-                              'checks are kept.' % APPROVAL,
+               'description': 'Owner approved (%s) CRM-THREE-BUTTONS-001: the CRM bot «Клиенты» screen loses «Индивидуальный '
+                              'заказ», «Аукционы онлайн» and «Кредиты и лизинг»; orders, folders, finance data and their '
+                              'screens stay. One edit of ua_crm_orders_view.home; the bot restarts with it after the pause. '
+                              'No CRM row, schema, page or catalog change. Existing backup, bot pause (stop/start wait 480 s), '
+                              'writer locks, data-preservation, rollback and public health checks are kept.' % APPROVAL,
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/index.html', 'https://www.uaart.com.ua/video/katalog.html'],
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 134217728, 'task_id': task, 'title': 'Install CRM review link'}
+               'storage_required_bytes': 134217728, 'task_id': task, 'title': 'Install CRM three buttons off'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),
