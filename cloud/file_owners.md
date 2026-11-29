@@ -1,0 +1,17 @@
+# Чей файл (правило владельца 29.11, coordinator.md п.10)
+
+У каждого установленного файла одна сессия-владелец. Чужая правка передаётся владельцу файла.
+
+| Файл / область | Сессия-владелец |
+|---|---|
+| video/korea.html, video/japan.html, video/usa.html, video/order/lot-card.css, video/order/photo-strip.js | 40 |
+| korea_auction/collect.py, public.py, names.py; japan_auction/*; lotte_auction/*, lotte_job.py | 40 |
+| korea_auction/ticker.py; usa_auction/*, usa_ticker_job.py | 45 |
+| ua_auction_login.py (форма «🔑 Доступ к аукционам») | 40 |
+| ua_korea_login.py, общий ua-login.js, шапка/меню ☰, site_menu | 49 |
+| ua_home_blocks.py, ua_own_strip.py, video/index.html | 50 |
+| ua_auction_web.py, ua_lot_alerts*.py, ua_site_managers*.py, ua_work_tg.py, video/kabinet.html, ua_auction_clients_bot/view, ua_menu_extra.py | 51 |
+| cars_ui.py (CRM-бот, общий файл) | очередь: сначала 50 (кнопка «Фото главной»), затем 51 (оптовые клиенты, 3 кнопки); каждая сессия — только свой блок с маркером |
+| ua_crm_orders.py, ua_review_link.py; cloud/gsc_report/*; SEO-посадочные | 44 |
+| Google Ads (ads_*), ua_google_tag | 37 |
+| cloud/carriers_list_002/*, рассылка Gmail | 42 |
