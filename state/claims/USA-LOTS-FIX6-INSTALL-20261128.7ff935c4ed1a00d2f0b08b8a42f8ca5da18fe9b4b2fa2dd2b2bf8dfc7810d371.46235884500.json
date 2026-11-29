@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "53961e116f87df6ce4193b5f190d74d864c4671146f1cdff9cfb1bade7486595",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T07:02:06Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T07:05:11Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46235884500",
     "task_id": "USA-LOTS-FIX6-INSTALL-20261128",
@@ -67,7 +67,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46235884500-7ff935c4ed1a00d2",
   "production_transaction_path": "state/transactions/USA-LOTS-FIX6-INSTALL-20261128.7ff935c4ed1a00d2f0b08b8a42f8ca5da18fe9b4b2fa2dd2b2bf8dfc7810d371.46235884500.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-7c56b4f74034067a-47debfd1819ac8aa",
   "receipt_path": "state/receipts/USA-LOTS-FIX6-INSTALL-20261128.json",
   "receipt_validation_status": "PENDING",
@@ -116,5 +116,5 @@
       "cloud/usa_lots_fix_006/usa_auction/views.py": "f904f912f241ce46246855b4634acb3b5cf0fd0392965c27662f345815013768"
     }
   },
-  "updated_at": "2026-11-29T07:02:06Z"
+  "updated_at": "2026-11-29T07:05:11Z"
 }
