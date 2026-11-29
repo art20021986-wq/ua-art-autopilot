@@ -1,0 +1,614 @@
+{
+  "accounts": 2,
+  "glovis_login_page": {
+    "/login.do": {
+      "http": 200,
+      "shape": {
+        "calls": [],
+        "forms": [],
+        "second_step": "",
+        "selects": [],
+        "tables": [],
+        "text": "Skip to content --> 오토벨 스마트 옥션 회원님의 안전한 스마트옥션 거래를 위해 로그인 후 1시간 동안 서비스 이용이 없어 세션 타임아웃이 되었습니다. 서비스 이용 필요 시 메인화면에서 재접속 시도 부탁드립니다. 감사합니다. For your safe Smart Auction transaction, your session has timed out due to 1 hour of inactivity after login. If you need to continue using the service, please try reconnecting from the main screen. Thank you. 이전 페이지로 바로가기 -->",
+        "title": "현대글로비스"
+      },
+      "url": "/login.do"
+    },
+    "/robots.txt": {
+      "http": 200,
+      "shape": {
+        "calls": [],
+        "forms": [],
+        "second_step": "",
+        "selects": [],
+        "tables": [],
+        "text": "User-agent: * Disallow: /",
+        "title": ""
+      },
+      "url": "/robots.txt"
+    },
+    "requests": 2
+  },
+  "login_attempted": {},
+  "lotte": [
+    {
+      "account": "31***",
+      "lotte": {
+        "check_extra": {
+          "auPswdUptEndYn": "N",
+          "feeEndDtType": "isIncluded"
+        },
+        "list": {
+          "calls": [
+            "/cm/cmm/downImgFile.do",
+            "/cmm/actionLogout.do",
+            "/cmm/viewLoginLpointUsr.do",
+            "/cmm/viewLoginUsr.do",
+            "/hp/auct/cmm/actionLogout.do",
+            "/hp/auct/cmm/selectAuctMemPwdChkAjax.do",
+            "/hp/auct/cmm/selectAuctSchdlList.do",
+            "/hp/auct/cmm/updateAuctMemPswdAfterAjax.do",
+            "/hp/auct/cmm/uptPersonAgreeYn.do",
+            "/hp/auct/cmm/viewMain.do",
+            "/hp/auct/myp/entry/deleteHpConcList.do",
+            "/hp/auct/myp/entry/insertHpConcList.do",
+            "/hp/auct/myp/entry/insertOrDeleteMypEntryConcernInfo.do",
+            "/hp/auct/myp/entry/selectMultiComboVehi.do",
+            "/hp/auct/myp/entry/selectMypEntryList.do",
+            "/hp/auct/myp/entry/selectMypEntryListExcelAjax.do",
+            "/hp/cmm/actionMenuLinkPage.do",
+            "/hp/cmm/buy/cert/viewAuctCertPreview.do",
+            "/hp/cmm/buy/dirc/viewAuctDircPreview.do",
+            "/hp/cmm/checkAuthAjax.do",
+            "/hp/cmm/checkSessionTimeOutAjax.do",
+            "/hp/pub/cmm/viewMain.do"
+          ],
+          "forms": [
+            {
+              "action": "",
+              "fields": [
+                "baseMenuNo",
+                "link",
+                "popHeight",
+                "popWidth",
+                "redirectMode",
+                "subMenuNo",
+                "subSubMenuNo",
+                "tmp_menuNm"
+              ],
+              "id": "menuListForm"
+            },
+            {
+              "action": "",
+              "fields": [
+                "searchExhiRegiSeq",
+                "searchMngDivCd",
+                "searchMngNo"
+              ],
+              "id": "popupForm"
+            },
+            {
+              "action": "",
+              "fields": [
+                "ab_maker",
+                "ab_mdlIni",
+                "excelDiv",
+                "pageIndex",
+                "searchAuctDt",
+                "searchLaneDiv",
+                "searchPageUnit",
+                "search_batteryYn",
+                "search_concVal",
+                "search_endKm",
+                "search_endKm_s",
+                "search_endPrice",
+                "search_endPrice_s",
+                "search_endYyyy",
+                "search_exhiNo",
+                "search_fuelCd",
+                "search_grntVal",
+                "search_preVal",
+                "search_startKm",
+                "search_startKm_s",
+                "search_startPrice",
+                "search_startPrice_s",
+                "search_startYyyy"
+              ],
+              "id": "listForm"
+            },
+            {
+              "action": "",
+              "fields": [
+                "membPwdTemp",
+                "membPwdTempChange",
+                "membPwdTempChangeChk"
+              ],
+              "id": "pwdChangeForm"
+            }
+          ],
+          "second_step": "",
+          "selects": [
+            {
+              "name": "search_startYyyy",
+              "options": 34
+            },
+            {
+              "name": "search_endYyyy",
+              "options": 34
+            },
+            {
+              "name": "search_fuelCd",
+              "options": 11
+            },
+            {
+              "name": "",
+              "options": 5
+            },
+            {
+              "name": "",
+              "options": 3
+            },
+            {
+              "name": "",
+              "options": 3
+            },
+            {
+              "name": "",
+              "options": 5
+            },
+            {
+              "name": "",
+              "options": 5
+            }
+          ],
+          "tables": [
+            {
+              "columns": [
+                "구 분",
+                "할인율(온라인 할인률)",
+                "비 고",
+                "평일",
+                "휴일(주말)"
+              ],
+              "rows": 3,
+              "sample": [
+                [
+                  "일반회원",
+                  "35%(40%)",
+                  "30%(35%)",
+                  "사이버 지점 예약 시 추가 5% 할인 적용 평일 : 일요일 정오(12:00)부터 금요일 정오(12:00)까지"
+                ],
+                [
+                  "골드회원",
+                  "40%(45%)",
+                  "35%(40%)"
+                ],
+                [
+                  "더블골드회원",
+                  "45%(50%)",
+                  "40%(45%)"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "서비스 내용",
+                "비 고"
+              ],
+              "rows": 8,
+              "sample": [
+                [
+                  "IoT 고급형",
+                  "고객이 선택한 자동차 임대차 계약서 상의 정비 항목 제공",
+                  ""
+                ],
+                [
+                  "[IoT 진단 서비스 제공] - 차량의 주요 고장코드에 대한 알림 전송 ※ 알림은 고장코드에 대한 안내형 문",
+                  ""
+                ],
+                [
+                  "IoT 일반형",
+                  "[IoT 정비 서비스 제공] - 차량의 주행 거리 별 교체가 필요한 주요 소모품 항목에 대한 알림 전송 - ",
+                  ""
+                ],
+                [
+                  "[정비제휴 할인 혜택] (세부사항 신차장 멤버십 참고)",
+                  ""
+                ],
+                [
+                  "[단기렌터카 (대여기간 1개월 미만) 할인] -년 3회 24시간 무료이용 (2,000cc 이하 국산 승용 전",
+                  ""
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "필수 수집항목",
+                "선택 수집항목 (고객 동의 시)"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "시동 ON/OFF, RPM, 조항각, 기어위치, 트립정보, 연비항목, 전기차 충전정보, 고장코드, 충격감지 ",
+                  "위치정보, 위치정보 ON/OFF"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "제공항목",
+                "서비스 내용"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "개인정보위치주체 또는 대여차량의 실시간 위치확인 및 위치정보 ON/OFF",
+                  "차량 이동경로 확인 서비스 등 위치 정보 수집을 통해 정비 및 멤버십 서비스 제공 편의성 향상"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "할인율(온라인 할인률)",
+                "비 고",
+                "평일",
+                "휴일(주말)"
+              ],
+              "rows": 3,
+              "sample": [
+                [
+                  "일반회원",
+                  "35%(40%)",
+                  "30%(35%)",
+                  "사이버 지점 예약 시 추가 5% 할인 적용 평일 : 일요일 정오(12:00)부터 금요일 정오(12:00)까지"
+                ],
+                [
+                  "골드회원",
+                  "40%(45%)",
+                  "35%(40%)"
+                ],
+                [
+                  "더블골드회원",
+                  "45%(50%)",
+                  "40%(45%)"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "서비스 내용",
+                "비 고"
+              ],
+              "rows": 8,
+              "sample": [
+                [
+                  "IoT 고급형",
+                  "고객이 선택한 자동차 임대차 계약서 상의 정비 항목 제공",
+                  ""
+                ],
+                [
+                  "[IoT 진단 서비스 제공] - 차량의 주요 고장코드에 대한 알림 전송 ※ 알림은 고장코드에 대한 안내형 문",
+                  ""
+                ],
+                [
+                  "IoT 일반형",
+                  "[IoT 정비 서비스 제공] - 차량의 주행 거리 별 교체가 필요한 주요 소모품 항목에 대한 알림 전송 - ",
+                  ""
+                ],
+                [
+                  "[정비제휴 할인 혜택] (세부사항 신차장 멤버십 참고)",
+                  ""
+                ],
+                [
+                  "[단기렌터카 (대여기간 1개월 미만) 할인] -년 3회 24시간 무료이용 (2,000cc 이하 국산 승용 전",
+                  ""
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "필수 수집항목",
+                "선택 수집항목 (고객 동의 시)"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "시동 ON/OFF, RPM, 조항각, 기어위치, 트립정보, 연비항목, 전기차 충전정보, 고장코드, 충격감지 ",
+                  "위치정보, 위치정보 ON/OFF"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "제공항목",
+                "서비스 내용"
+              ],
+              "rows": 1,
+              "sample": [
+                [
+                  "개인정보위치주체 또는 대여차량의 실시간 위치확인 및 위치정보 ON/OFF",
+                  "차량 이동경로 확인 서비스 등 위치 정보 수집을 통해 정비 및 멤버십 서비스 제공 편의성 향상"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "할인율(온라인 할인률)",
+                "비 고",
+                "평일",
+                "휴일(주말)"
+              ],
+              "rows": 3,
+              "sample": [
+                [
+                  "일반회원",
+                  "35%(40%)",
+                  "30%(35%)",
+                  "사이버 지점 예약 시 추가 5% 할인 적용 평일 : 일요일 정오(12:00)부터 금요일 정오(12:00)까지"
+                ],
+                [
+                  "골드회원",
+                  "40%(45%)",
+                  "35%(40%)"
+                ],
+                [
+                  "더블골드회원",
+                  "45%(50%)",
+                  "40%(45%)"
+                ]
+              ]
+            },
+            {
+              "columns": [
+                "구 분",
+                "서비스 내용",
+                "적용대상",
+                "비 고"
+              ],
+              "rows": 4,
+              "sample": [
+                [
+                  "Car Life",
+                  "[주유할인 및 세차 서비스] - 휘발유/경유 : 40원/L, LPG : 30원/L ※ GS칼텍스 전 주유소 ",
+                  "개인 및 개인사업자",
+                  ""
+                ],
+                [
+                  "Enjoy Life",
+                  "[인천공항 주차 서비스] - 계약기간 내 1회 무료 주차 및 발렛 서비스 제공 - 신차장기 고객에 한하며, ",
+                  "개인 및 개인사업자",
+                  ""
+                ],
+                [
+                  "[인천공항 주차 서비스] - 당사 신차장기 이용대수에 따라 법인고객별 차등 적용 ? 50대 이상 : 연 20",
+                  "법인"
+                ],
+                [
+                  "[골프/리조트 서비스] - 롯데스카이힐(제주, 김해, 부여) 최대 주중 30%, 주말 20% 그린피 할인 ※",
+                  "개인 및 개인사업자"
+                ]
+              ]
+            }
+          ],
+          "text": "롯데오토옥션1 공지사항 롯데오토옥션소개 내 정보 로그아웃 경매회원가입 가입안내 대기회원등록 대기회원등록조회 경매현황 출품차량 경매출품현황 인터넷경매참여 통합입찰리스트 양수도리스트 유찰리스트 선호모델알림등록 위탁출품 출품 상담신청 서비스 안내 내차팔기 내차바로팔기 서비스 안내 고객센터 공지사항 이벤트 자주묻는 질문 자료실 경매장 주차도 주요 연락처 경매 가이드 인터넷경매참여 내 경매 경매입찰내역 통합입찰내역 SMS받은문자내역 위탁출품내역 전체 메뉴 보기 경매현황 출품차량 경매출품현황 인터넷경매참여 통합입찰리스트 양수도리스트 유찰리스트 선호모델알림등록 위탁출품 출품 상담신청 서비스 안내 내차팔기 내차바로팔기 서비스 안내 고객센터 공지사항 이벤트 자주묻는 질문 자료실 경매장 주차도 주요 연락처 경매 가이드 LUPI 닫기 출품차량 경매까지 D-1 이번 주 경매일 11월 30일 (월) 13시 일정 일정 보기 경매일정 닫기 이전 달 경매일정 다음 달 일 월 화 수 목 금 토 총 출품대수 711대 검색 제조사 대표모델 제조사를 선택해 주세요. 모델 대표모델을 선택해 주세요. 등급 모델을 선택해 주세요. 상세등급 등급을 선택해 주세요. 연식 전체 2026년 2025년 20",
+          "title": ""
+        },
+        "list_form": [
+          [
+            "searchPageUnit",
+            "20"
+          ],
+          [
+            "pageIndex",
+            "1"
+          ],
+          [
+            "search_grntVal",
+            ""
+          ],
+          [
+            "search_concVal",
+            ""
+          ],
+          [
+            "search_preVal",
+            ""
+          ],
+          [
+            "searchAuctDt",
+            "[N]"
+          ],
+          [
+            "excelDiv",
+            ""
+          ],
+          [
+            "searchLaneDiv",
+            ""
+          ],
+          [
+            "ab_maker",
+            ""
+          ],
+          [
+            "ab_mdlIni",
+            ""
+          ],
+          [
+            "search_startPrice",
+            ""
+          ],
+          [
+            "search_endPrice",
+            ""
+          ],
+          [
+            "search_startKm",
+            ""
+          ],
+          [
+            "search_endKm",
+            ""
+          ],
+          [
+            "search_exhiNo",
+            ""
+          ],
+          [
+            "search_startKm_s",
+            ""
+          ],
+          [
+            "search_endKm_s",
+            ""
+          ],
+          [
+            "search_startPrice_s",
+            ""
+          ],
+          [
+            "search_endPrice_s",
+            ""
+          ],
+          [
+            "search_startYyyy",
+            ""
+          ],
+          [
+            "search_endYyyy",
+            ""
+          ],
+          [
+            "search_fuelCd",
+            ""
+          ]
+        ],
+        "list_get": {
+          "area": "총 출품대수 <strong>711대</strong></p>\n\t\t</div>\n\t\t<div class=\"exhibition-keyword\">\n\t\t\t<input type=\"text\" name=\"search_exhiNo\" id=\"search_exhiNo\" maxlength=\"10\" placeholder=\"차량번호 · 출품번호 입력\" onkeyup=\"enterkey();\"/>\n\t\t\t<button type=\"button\" onclick=\"fnSearch(1);\"><i class=\"svg--search\" data-color=\"black\">검색</i></button>\n\t\t</div>\n\t</div>\n\t<div class=\"exhibition-search\">\n\t\t<div class=\"exhibition-search__tree\">\n\t\t\t<dl>\n\t\t\t\t<dt>제조사</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_maker\"></ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>대표모델</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_mdlIni\">\n\t\t\t\t\t\t<li>제조사를 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>모델</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_mdl\">\n\t\t\t\t\t\t<li>대표모델을 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>등급</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_ser\">\n\t\t\t\t\t\t<li>모델을 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>상세등급</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_sdtl\">\n\t\t\t\t\t\t<li>등급을 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t</div>\n\t\t<div class=\"exhibition-search__form\">\n\t\t\t<dl>\n\t\t\t\t<dt>연식</dt>\n\t\t\t\t<dd class=\"input--wrap--flex\">\n<select id=\"search_startYyyy\" name=\"search_startYyyy\"  \n class=\"select--box size--small\" \n   >\n\t<option value=\"\">전체</option>\n\t\t\t<option value=\"2026\">2026년</option>\n\t\t\t<option value=\"2025\">2025년</option>\n\t\t\t<option value=\"2024\">2024년</option>\n\t\t\t<option value=\"2023\">2023년</option>\n\t\t\t<option value=\"2022\">2022년</option>\n\t\t\t<option value=\"2021\">2021년</option>\n\t\t\t<option value=\"2020\">2020년</option>\n\t\t\t<option value=\"2019\">2019년</option>\n\t\t\t<option value=\"2018\">2018년</option>\n\t\t\t<option value=\"2017\">2017년</option>\n\t\t\t<option value=\"2016\">2016년</option>\n\t\t\t<option value=\"2015\">2015년</option>\n\t\t\t<option value=\"2014\">2014년</option>\n\t\t\t<option value=\"2013\">2013년</option>\n\t\t\t<option value=\"2012\">2012년</option>\n\t\t\t<option value=\"2011\">2011년</option>\n\t\t\t<option value=\"2010\">2010년</option>\n\t\t\t<option value=\"2009\">2009년</option>\n\t\t\t<option value=\"2008\">2008년</option>\n\t\t\t<option value=\"2007\">2007년</option>\n\t\t\t<option value=\"2006\">2006년</option>\n\t\t\t<option value=\"2005\">2005년</option>\n\t\t\t<option value=\"2004\">2004년</option>\n\t\t\t<option value=\"2003\">2003년</option>\n\t\t\t<option value=\"2002\">2002년</option>\n\t\t\t<option value=\"2001\">2001년</option>\n\t\t\t<option value=\"2000\">2000년</option>\n\t\t\t<option value=\"1999\">1999년</option>\n\t\t\t<option value=\"1998\">1998년</option>\n\t\t\t<option value=\"1997\">1997년</option>\n\t\t\t<option value=\"1996\">1996년</option>\n\t\t\t<option value=\"1995\">1995년</option>\n\t\t\t<option value=\"1994\">1994년</option>\n</select>\n\t\t\t\t\t<span>~</span>\n<select id=\"search_endYyyy\" name=\"search_endYyyy\"  \n class=\"select--box size--small\" \n   >\n\t<option value=\"\">전체</option>\n\t\t\t<option value=\"2026\">2026년</option>\n\t\t\t<option value=\"2025\">2025년</option>\n\t\t\t<option value=\"2024\">2024년</option>\n\t\t\t<option value=\"2023\">2023년</option>\n\t\t\t<option value=\"2022\">2022년</option>\n\t\t\t<option value=\"2021\">2021년</option>\n\t\t\t<option value=\"2020\">2020년</option>\n\t\t\t<option value=\"2019\">2019년</option>\n\t\t\t<option value=\"2018\">2018년</option>\n\t\t\t<option value=\"2017\">2017년</option>\n\t\t\t<option value=\"2016\">2016년</option>\n\t\t\t<option value=\"2015\">2015년</option>\n\t\t\t<option value=\"2014\">2014년</option>\n\t\t\t<option value=\"2013\">2013년</option>\n\t\t\t<option value=\"2012\">2012년</option>\n\t\t\t<option value=\"2011\">2011년</option>\n\t\t\t<option value=\"2010\">2010년</option>\n\t\t\t<option value=\"2009\">2009년</option>\n\t\t\t<option value=\"2008\">2008년</option>\n\t\t\t<option value=\"2007\">2007년</option>\n\t\t\t<option value=\"2006\">2006년</option>\n\t\t\t<option value=\"2005\">2005년</option>\n\t\t\t<option value=\"2004\">2004년</option>\n\t\t\t<option value=\"2003\">2003년</option>\n\t\t\t<option value=\"2002\">2002년</option>\n\t\t\t<option value=\"2001\">2001년</option>\n\t\t\t<option value=\"2000\">2000년</option>\n\t\t\t<option value=\"1999\">1999년</option>\n\t\t\t<option value=\"1998\">1998년</option>\n\t\t\t<option value=\"1997\">1997년</option>\n\t\t\t<option value=\"1996\">1996년</option>\n\t\t\t<option value=\"1995\">1995년</option>\n\t\t\t<option value=\"1994\">1994년</option>\n</select>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>주행거리</dt>\n\t\t\t\t<dd class=\"input--wrap--flex\">\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_startKm_s\" id=\"search_startKm_s\"><label for=\"\">Km</label>\n\t\t\t\t\t<span>~</span>\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_endKm_s\" id=\"search_endKm_s\"><label for=\"\">Km</label>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>연료</dt>\n\t\t\t\t<dd>\n<select id=\"search_fuelCd\" name=\"search_fuelCd\"  \n class=\"select--box size--small\" \n   >\n\t<option value=\"\">전체</option>\n\t\t\t<option value=\"G\">가솔린</option>\n\t\t\t<option value=\"D\">디젤</option>\n\t\t\t<option value=\"K\">가솔린하이브리드</option>\n\t\t\t<option value=\"I\">LPI하이브리드</option>\n\t\t\t<option value=\"L\">LPG</option>\n\t\t\t<option value=\"T\">디젤하이브리드</option>\n\t\t\t<option value=\"E\">전기</option>\n\t\t\t<option value=\"H\">가솔린/LPG</option>\n\t\t\t<option value=\"H1\">수소</option>\n\t\t\t<option value=\"H2\">수소/전기차</option>\n</select>\n\t\t\t\t\t<div id=\"batteryCheckGroup\">\n\t\t\t\t\t\t<span>배터리 성능점검</span>\n\t\t\t\t\t\t<span class=\"radio--wrap\">\n\t\t\t\t\t\t\t<input type=\"radio\" class=\"input--radio size--small\" name=\"search_batteryYn\" id=\"search_batteryYn_Y\" value=\"Y\"><label for=\"search_batteryYn_Y\" class=\"input--label size--small\">Y</label>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"radio--wrap\">\n\t\t\t\t\t\t\t<input type=\"radio\" class=\"input--radio size--small\" name=\"search_batteryYn\" id=\"search_batteryYn_N\" value=\"N\"><label for=\"search_batteryYn_N\" class=\"input--label size--small\">N</label>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>시작가</dt>\n\t\t\t\t<dd class=\"input--wrap--flex\">\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_startPrice_s\" id=\"search_startPrice_s\"><label for=\"\">만원</label>\n\t\t\t\t\t<span>~</span>\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_endPrice_s\" id=\"search_endPrice_s\"><label for=\"\">만원</label>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t</div>\n\t</div>\n</div>\n        </form>\n        <div class=\"button--group\">\n            <div class=\"button--group--row\">\n                <button class=\"button--text--gray size--small\" type=\"button\" onclick=\"initSearch();\"><i class=\"svg--refresh size--small\">초기화</i>초기화</button>\n                <button class=\"button--solid--primary size--large\" type=\"button\" onclick=\"fnSearch(1);\">검색하기</button>\n            </div>\n            <button id=\"btnSearchFold\" class=\"button--text--gray size--small\" type=\"button\"><span class=\"exhibition-search__fold-txt\">검색 닫기</span><i class=\"svg--arrow--top size--small\">접기</i></button>\n        </div>\n    </div>\n    <div class=\"exhibition-excel\">\n                        <p class=\"exhibition-excel__title\"><i class=\"svg--excel\">엑셀</i>엑셀 다운로드</p>\n                        <button type=\"button\" class=\"button--outlined--gray size--xsmall\" onclick=\"fn_excelDown('all');\"><i class=\"svg--download\"></i>전체</button>\n                        <button type=\"button\" class=\"button--outlined--gray size--xsmall\" onclick=\"fn_excelDown('now');\"><i class=\"svg--download\"></i>현재 리스트</button>\n                        <button type=\"button\" class=\"button--outlined--gray size--xsmall\" onclick=\"fn_excelDown('fav');\"><i class=\"svg--download\"></i>관심차량</button>\n                    </div>\n                    <div class=\"flex--between\">\n                        <div class=\"flex--start gap--20\">\n                            <p class=\"exhibition-count\">총 <strong>711</strong> 대</p>\n                            <div class=\"flex--start gap--16\">\n                                <span class=\"exhibition-filter\"><input type=\"checkbox\" class=\"input--checkbox size--medium\" id=\"chkListFilterFav\"  onclick=\"fn_changeListFilter('fav');\"><label for=\"chkListFilterFav\" class=\"input--label size--medium\">관심차량만</label></span>\n                                <span class=\"exhibition-filter\"><input type=\"checkbox\" class=\"input--checkbox size--medium\" id=\"chkListFilterPre\"  onclick=\"fn_changeListFilter('pre');\"><label for=\"chkListFilterPre\" class=\"input--label size--medium\">선호모델만</label></span>\n                            </div>\n                        </div>\n                        <div class=\"flex--between gap--8\">\n                            <select id=\"selectLaneDiv\" class=\"select--box size--small weight--bold\" onchange=\"fnSearchLaneDiv();\" title=\"레인 선택\">\n                                <option value=\"\">레인별</option>\n                                <option value=\"A\" >A 레인</option>\n                                <option value=\"B\" >B 레인</option>\n                                <option value=\"C\" >C 레인</option>\n                                <option value=\"D\" >D 레인</option>\n                            </select>\n                            <select id=\"recordCount\" data-page-unit=\"20\" class=\"select--box size--small weight--bold\" onchange=\"fn_changeRecordCount();\" title=\"목록 개수\">\n                                <option value=\"20\">20개씩 보기</option>\n                                <option value=\"50\">50개씩 보기</option>\n                                <option value=\"100\">100개씩 보기</option>\n                            </select>\n                        </div>\n                    </div>\n    <!-- 차량 목록 -->\n    <ul class=\"exhibition-car-list\" data-conc-url=\"/hp/auct/myp/entry/insertOrDeleteMypEntryConcernInfo.do\" data-err-msg=\"요청처리를 실패하였습니다.\" data-noimg=\"/cm/cmm/downImgFile.do?ggbn=pub&sgbn=NOIMG&sysFileNm=none.JPG\">\n                            <li class=\"exhibition-car\">\n                                <span class=\"exhibition-car__thumb\" onclick='fnPopupCarView(\"SA\",\"SA[N]\",\"2\"); return false;' style=\"cursor:pointer;\"><img src=\"https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/[N]/SA[N].JPG\" alt=\"차량 이미지\" loading=\"lazy\" onerror=\"fnThumbErr(this);\"></span>\n                                <div class=\"exhibition-car__info\">\n                                    <div class=\"exhibition-car__badges\">\n                                        <span class=\"exhibition-car__plate\">0001</span>\n                                        <span class=\"exhibition-car__no\">330노5135</span>\n                                            <span class=\"badge--lane--a\"></span>\n                                    </div>\n                                    <a href=\"javascript:;\" class=\"exhibition-car__name\" onclick='fnPopupCarView(\"SA\",\"SA[N]\",\"2\"); return false;'>[KG모빌리티(쌍용)] 액티언(J120) 1.5 T-GDI 2WD S7</a>\n                                        <p class=\"exhibition-car__sub\">ACTYON (G)1.5T S7 5인 2WD AT</p>\n                                    <p class=\"exhibition-car__meta\">\n                                        2025 · 33,608km ·\n                                            기타\n                                        · <strong>평가 A/C</strong>\n                                    </p>\n                                </div>\n                                <div class=\"exhibition-car__side\">\n                                    <p class=\"exhibition-car__price\">\n                                            <i class=\"badge--auction--ready\"></i>\n                                        <span>시작가</span>\n                                        <strong>2,020만원</strong>\n                                    </p>\n                                    <button type=\"button\" class=\"exhibition-like\"\n                                        data-mng-no=\"SA[N]\" data-mng-div-cd=\"SA\" data-exhi-regi-seq=\"2\"\n                                        aria-pressed=\"false\" title=\"관심차량\" onclick=\"fnToggleConcern(this);\">\n                                        <i class=\"svg--heart\">관심차량</i>\n                                    </button>\n                                </div>\n                            </li>\n                            <li class=\"exhibition-car\">\n                                <span class=\"exhibition-car__thumb\" onclick='fnPopupCarView(\"KS\",\"KS[N]\",\"1\"); return false;' style=\"cursor:pointer;\"><img src=\"https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/[N]/KS[N].JPG\" alt=\"차량 이미지\" loading=\"lazy\" onerror=\"fnThumbErr(this);\"></span>\n                      ",
+          "images": [
+            "/img/mo/infographic/f_carfloor01.jpg",
+            "/img/mo/infographic/f_carfloor02.jpg",
+            "/img/mo/infographic/f_carfloor03.jpg",
+            "/img/mo/infographic/f_carfloor04.jpg",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202610/SA20261028001221.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124003521.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124005621.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124009521.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124010021.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261125000321.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261125001121.JPG",
+            "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261125002821.JPG"
+          ],
+          "onclicks": [
+            "fnAfter3Days(); return false;",
+            "fnAfterAuUpdate(); return false;",
+            "fnAuCancel('pwdChange'); return false;",
+            "fnSearch(1);",
+            "fnSearch(1);return false; ",
+            "fnSearch(10);return false; ",
+            "fnSearch(11);return false; ",
+            "fnSearch(2);return false; ",
+            "fnSearch(3);return false; ",
+            "fnSearch(36);return false; ",
+            "fnSearch(4);return false; ",
+            "fnSearch(5);return false; ",
+            "fnSearch(6);return false; ",
+            "fnSearch(7);return false; ",
+            "fnSearch(8);return false; ",
+            "fnSearch(9);return false; ",
+            "fnToggleConcern(this);",
+            "fnUpdateAuPswd(); return false;",
+            "fn_changeListFilter('fav');",
+            "fn_changeListFilter('pre');",
+            "fn_excelDown('all');",
+            "fn_excelDown('fav');",
+            "fn_excelDown('now');",
+            "initSearch();",
+            "javascript:fn_MovePage('[N]')",
+            "window.open(this.href, '', 'toolbar=no,scrollbars=yes,resizable=no,top=50,left=500,width=750,height=700'); return false;"
+          ],
+          "scripts": [
+            " var commNoticMsgOntimeMsg = \"\"; $(window).on(\"load\", function(){ //공통메시지 처리 var msg = \"\"; if(commNoticMsgOntimeMsg != null && commNoticMsgOntimeMsg != \"\"){ if(\"fail_noAuthority\" == commNoticMsgOntimeMsg){ msg = \"회원님께서는 해당 메뉴의 접근 권한이 없습니다.\"; alert(msg); } } }); if($.datepicker != null){ $.datepicker.setDefaults({ // jQuery UI 1.13 교체: 기존 jquery-ui.js 안에 직접 수정돼 있던 한글 기본값 이동 (2026-10-12) closeText: \"닫기\", prevText: \"이전 달\", nextText: \"다음 달\", currentText: \"오늘\", monthNames: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], monthNamesShort: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], dayNames: [ \"일요일\", \"월요일\", \"화요일\", \"수요일\", \"목요일\", \"금요일\", \"토요일\" ], dayNamesShort: [ \"일\", \"월\", \"화\", \"수\", \"목\", \"금\", \"토\" ], dayNamesMin: [ \"일\", \"월\", \"화\", \"수\", \"목\", \"금\", \"토\" ], showMonthAfterYear: true, yearSuffix: \"년\", buttonText: \"날짜선택\", buttonImageOnly: true, buttonImage: \"/img/hp/btn/btn-date.png\" }); } function actionLogout(ggbn) { if(ggbn == null)ggbn = \"pub\"; history.replaceState({}, null, '/hp/pub/cmm/viewMain.do'); document.location.href = \"/hp/\"+ggbn+\"/cmm/actionLogout.do\"; } //isReturnCurrentPage true:로그인 이후 현재 페이지 유지, false or Null:로그인 이후 메인페이지 이동 function actionLogin(isReturnCurrentPage) { var contextDiv = \"pub\"; var currentGetUrl = \"%2Fhp%2Fauct%2Fmyp%2Fentry%2FselectMypEntryList.do%3F\"; if(\"auct\" == \"auct\")contextDiv = \"auct\" if(isReturnCurrentPage != null && isReturnCurrentPage){ if(contextDiv == \"pub\"){ document.location.href = \"/hp/\"+",
+            " $(document).ready(function(){ CarSearchFilter.init(); // 차량 검색 필터 공통 모듈 }) /* ******************************************************** * 출품리스트 검색 ******************************************************** */ function fnSearch( pageNo ){ CarSearchFilter.saveScroll(pageNo); // 검색 후 스크롤 위치 유지 $(\"#pageIndex\").val(pageNo); CarSearchFilter.syncHidden(); // 시작가/주행거리 입력값(쉼표 제거) -> hidden var data = $(\"#listForm\").serialize(); $(\"#searchLaneDiv\").val($(\"#selectLaneDiv\").val()); document.listForm.action = \"/hp/auct/myp/entry/selectMypEntryList.do\"; document.listForm.submit(); } /* ******************************************************** * 검색박스 초기화 ******************************************************** */ function initSearch(){ CarSearchFilter.reset(); } // (제조사~세부차종 콤보 관련 함수는 /js/hp/auct/carSearchFilter.js 로 이동) /* ******************************************************** * 리스트 엑셀 다운로드 ******************************************************** */ function fn_excelDown(excelDiv){ $(\"#excelDiv\").val(excelDiv); fn_cmm_ajaxDownloadUForm('/hp/auct/myp/entry/selectMypEntryListExcelAjax.do',document.listForm); } /* ******************************************************** * 관심차량 등록 ******************************************************** */ function fn_insertFav(){ var concList = \"\"; var list = $(\".chk_list:checked\"); if(list.length == 0){ alert(\"등록할 차량을 선택해주세요.\"); return false; } for(var i=0; i<list.length; i++){ var id = list[i].id.split(\"_\"); concList += id[1]+\"-\"+id[2]+\",\"; } $.ajax({ type: ",
+            " /* ******************************************************** * 임시 비밀번호 사용자 체크 ******************************************************** */ $(window).on(\"load\", function(){ $(\".btn-more\").on(\"click\",function(){ // 전문보기 $(this).siblings(\".btn-view\").click(); }); $(\".btn-view\").on(\"click\",function(){ // 전문보기 $(this).parents(\"li\").toggleClass(\"on\"); }); $(\"input[id*=Pwd]\").keyup(function(){ fn_inputCheck(this); }); $(\"input[id*=Pwd]\").focus(function(){ fn_inputCheck(this); }); if(\"AUCT\" == \"AUCT\"){ //경매회원 if(\"\" != \"Y\"){ // 회원사 : 개인정보수집이용 동의여부 $(\"#btnUsePersAgree\").trigger(\"click\"); } if(\"N\" == \"Y\"){ $(\"#btnPwdTemp\").trigger(\"click\"); }else{ //if(\"N\" == \"Y\" ){ if(getCookie(\"auPswdUptEndYn\") == \"Y\"){ fnSetCookie_(\"auPswdUptEndYn\", \"N\", -1); $(\"#btnPwdChange\").trigger(\"click\"); } } /* 3일간 보지 않기 여부 체크 */ if(getCookie(\"saleEdProdAlert\") != 'no'){ //로그인 회원사 상품 기간만료 예정인 경우 팝업 호출 var prodSaleEdExpCnt = ''; /* 건수가 0이 아닌 경우 안내팝업창 호출 */ /* HpAuctMainController에서 해당 데이터 셋팅 */ if(prodSaleEdExpCnt != 0){ $('#btnAlertSaleEd').trigger(\"click\"); } } } }); /* ******************************************************** * 쿠키에 저장 ******************************************************** */ function fnSetCookie_(name,value,expiredays) { var todayDate = new Date(); todayDate.setDate( todayDate.getDate() + expiredays ); document.cookie = name + \"=\" + escape( value ) + \"; path=/; expires=\" + todayDate.toGMTString() ; } /* ******************************************************** * 쿠키 가져오기 *********************"
+          ]
+        },
+        "list_http": 200,
+        "list_path": "/hp/auct/myp/entry/selectMypEntryList.do",
+        "list_post": {
+          "detail": {
+            "area": "총 출품대수 <strong>711대</strong></p>\n\t\t</div>\n\t\t<div class=\"exhibition-keyword\">\n\t\t\t<input type=\"text\" name=\"search_exhiNo\" id=\"search_exhiNo\" maxlength=\"10\" placeholder=\"차량번호 · 출품번호 입력\" onkeyup=\"enterkey();\"/>\n\t\t\t<button type=\"button\" onclick=\"fnSearch(1);\"><i class=\"svg--search\" data-color=\"black\">검색</i></button>\n\t\t</div>\n\t</div>\n\t<div class=\"exhibition-search\">\n\t\t<div class=\"exhibition-search__tree\">\n\t\t\t<dl>\n\t\t\t\t<dt>제조사</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_maker\"></ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>대표모델</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_mdlIni\">\n\t\t\t\t\t\t<li>제조사를 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>모델</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_mdl\">\n\t\t\t\t\t\t<li>대표모델을 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>등급</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_ser\">\n\t\t\t\t\t\t<li>모델을 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>상세등급</dt>\n\t\t\t\t<dd>\n\t\t\t\t\t<ul id=\"search_sdtl\">\n\t\t\t\t\t\t<li>등급을 선택해 주세요.</li>\n\t\t\t\t\t</ul>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t</div>\n\t\t<div class=\"exhibition-search__form\">\n\t\t\t<dl>\n\t\t\t\t<dt>연식</dt>\n\t\t\t\t<dd class=\"input--wrap--flex\">\n<select id=\"search_startYyyy\" name=\"search_startYyyy\"  \n class=\"select--box size--small\" \n   >\n\t<option value=\"\">전체</option>\n\t\t\t<option value=\"2026\">2026년</option>\n\t\t\t<option value=\"2025\">2025년</option>\n\t\t\t<option value=\"2024\">2024년</option>\n\t\t\t<option value=\"2023\">2023년</option>\n\t\t\t<option value=\"2022\">2022년</option>\n\t\t\t<option value=\"2021\">2021년</option>\n\t\t\t<option value=\"2020\">2020년</option>\n\t\t\t<option value=\"2019\">2019년</option>\n\t\t\t<option value=\"2018\">2018년</option>\n\t\t\t<option value=\"2017\">2017년</option>\n\t\t\t<option value=\"2016\">2016년</option>\n\t\t\t<option value=\"2015\">2015년</option>\n\t\t\t<option value=\"2014\">2014년</option>\n\t\t\t<option value=\"2013\">2013년</option>\n\t\t\t<option value=\"2012\">2012년</option>\n\t\t\t<option value=\"2011\">2011년</option>\n\t\t\t<option value=\"2010\">2010년</option>\n\t\t\t<option value=\"2009\">2009년</option>\n\t\t\t<option value=\"2008\">2008년</option>\n\t\t\t<option value=\"2007\">2007년</option>\n\t\t\t<option value=\"2006\">2006년</option>\n\t\t\t<option value=\"2005\">2005년</option>\n\t\t\t<option value=\"2004\">2004년</option>\n\t\t\t<option value=\"2003\">2003년</option>\n\t\t\t<option value=\"2002\">2002년</option>\n\t\t\t<option value=\"2001\">2001년</option>\n\t\t\t<option value=\"2000\">2000년</option>\n\t\t\t<option value=\"1999\">1999년</option>\n\t\t\t<option value=\"1998\">1998년</option>\n\t\t\t<option value=\"1997\">1997년</option>\n\t\t\t<option value=\"1996\">1996년</option>\n\t\t\t<option value=\"1995\">1995년</option>\n\t\t\t<option value=\"1994\">1994년</option>\n</select>\n\t\t\t\t\t<span>~</span>\n<select id=\"search_endYyyy\" name=\"search_endYyyy\"  \n class=\"select--box size--small\" \n   >\n\t<option value=\"\">전체</option>\n\t\t\t<option value=\"2026\">2026년</option>\n\t\t\t<option value=\"2025\">2025년</option>\n\t\t\t<option value=\"2024\">2024년</option>\n\t\t\t<option value=\"2023\">2023년</option>\n\t\t\t<option value=\"2022\">2022년</option>\n\t\t\t<option value=\"2021\">2021년</option>\n\t\t\t<option value=\"2020\">2020년</option>\n\t\t\t<option value=\"2019\">2019년</option>\n\t\t\t<option value=\"2018\">2018년</option>\n\t\t\t<option value=\"2017\">2017년</option>\n\t\t\t<option value=\"2016\">2016년</option>\n\t\t\t<option value=\"2015\">2015년</option>\n\t\t\t<option value=\"2014\">2014년</option>\n\t\t\t<option value=\"2013\">2013년</option>\n\t\t\t<option value=\"2012\">2012년</option>\n\t\t\t<option value=\"2011\">2011년</option>\n\t\t\t<option value=\"2010\">2010년</option>\n\t\t\t<option value=\"2009\">2009년</option>\n\t\t\t<option value=\"2008\">2008년</option>\n\t\t\t<option value=\"2007\">2007년</option>\n\t\t\t<option value=\"2006\">2006년</option>\n\t\t\t<option value=\"2005\">2005년</option>\n\t\t\t<option value=\"2004\">2004년</option>\n\t\t\t<option value=\"2003\">2003년</option>\n\t\t\t<option value=\"2002\">2002년</option>\n\t\t\t<option value=\"2001\">2001년</option>\n\t\t\t<option value=\"2000\">2000년</option>\n\t\t\t<option value=\"1999\">1999년</option>\n\t\t\t<option value=\"1998\">1998년</option>\n\t\t\t<option value=\"1997\">1997년</option>\n\t\t\t<option value=\"1996\">1996년</option>\n\t\t\t<option value=\"1995\">1995년</option>\n\t\t\t<option value=\"1994\">1994년</option>\n</select>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>주행거리</dt>\n\t\t\t\t<dd class=\"input--wrap--flex\">\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_startKm_s\" id=\"search_startKm_s\"><label for=\"\">Km</label>\n\t\t\t\t\t<span>~</span>\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_endKm_s\" id=\"search_endKm_s\"><label for=\"\">Km</label>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>연료</dt>\n\t\t\t\t<dd>\n<select id=\"search_fuelCd\" name=\"search_fuelCd\"  \n class=\"select--box size--small\" \n   >\n\t<option value=\"\">전체</option>\n\t\t\t<option value=\"G\">가솔린</option>\n\t\t\t<option value=\"D\">디젤</option>\n\t\t\t<option value=\"K\">가솔린하이브리드</option>\n\t\t\t<option value=\"I\">LPI하이브리드</option>\n\t\t\t<option value=\"L\">LPG</option>\n\t\t\t<option value=\"T\">디젤하이브리드</option>\n\t\t\t<option value=\"E\">전기</option>\n\t\t\t<option value=\"H\">가솔린/LPG</option>\n\t\t\t<option value=\"H1\">수소</option>\n\t\t\t<option value=\"H2\">수소/전기차</option>\n</select>\n\t\t\t\t\t<div id=\"batteryCheckGroup\">\n\t\t\t\t\t\t<span>배터리 성능점검</span>\n\t\t\t\t\t\t<span class=\"radio--wrap\">\n\t\t\t\t\t\t\t<input type=\"radio\" class=\"input--radio size--small\" name=\"search_batteryYn\" id=\"search_batteryYn_Y\" value=\"Y\"><label for=\"search_batteryYn_Y\" class=\"input--label size--small\">Y</label>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t\t<span class=\"radio--wrap\">\n\t\t\t\t\t\t\t<input type=\"radio\" class=\"input--radio size--small\" name=\"search_batteryYn\" id=\"search_batteryYn_N\" value=\"N\"><label for=\"search_batteryYn_N\" class=\"input--label size--small\">N</label>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</div>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t\t<dl>\n\t\t\t\t<dt>시작가</dt>\n\t\t\t\t<dd class=\"input--wrap--flex\">\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_startPrice_s\" id=\"search_startPrice_s\"><label for=\"\">만원</label>\n\t\t\t\t\t<span>~</span>\n\t\t\t\t\t<input type=\"text\" class=\"input--textbox size--small validate[custom[comNumber],numMaxSize[3]]\" name=\"search_endPrice_s\" id=\"search_endPrice_s\"><label for=\"\">만원</label>\n\t\t\t\t</dd>\n\t\t\t</dl>\n\t\t</div>\n\t</div>\n</div>\n        </form>\n        <div class=\"button--group\">\n            <div class=\"button--group--row\">\n                <button class=\"button--text--gray size--small\" type=\"button\" onclick=\"initSearch();\"><i class=\"svg--refresh size--small\">초기화</i>초기화</button>\n                <button class=\"button--solid--primary size--large\" type=\"button\" onclick=\"fnSearch(1);\">검색하기</button>\n            </div>\n            <button id=\"btnSearchFold\" class=\"button--text--gray size--small\" type=\"button\"><span class=\"exhibition-search__fold-txt\">검색 닫기</span><i class=\"svg--arrow--top size--small\">접기</i></button>\n        </div>\n    </div>\n    <div class=\"exhibition-excel\">\n                        <p class=\"exhibition-excel__title\"><i class=\"svg--excel\">엑셀</i>엑셀 다운로드</p>\n                        <button type=\"button\" class=\"button--outlined--gray size--xsmall\" onclick=\"fn_excelDown('all');\"><i class=\"svg--download\"></i>전체</button>\n                        <button type=\"button\" class=\"button--outlined--gray size--xsmall\" onclick=\"fn_excelDown('now');\"><i class=\"svg--download\"></i>현재 리스트</button>\n                        <button type=\"button\" class=\"button--outlined--gray size--xsmall\" onclick=\"fn_excelDown('fav');\"><i class=\"svg--download\"></i>관심차량</button>\n                    </div>\n                    <div class=\"flex--between\">\n                        <div class=\"flex--start gap--20\">\n                            <p class=\"exhibition-count\">총 <strong>711</strong> 대</p>\n                            <div class=\"flex--start gap--16\">\n                                <span class=\"exhibition-filter\"><input type=\"checkbox\" class=\"input--checkbox size--medium\" id=\"chkListFilterFav\"  onclick=\"fn_changeListFilter('fav');\"><label for=\"chkListFilterFav\" class=\"input--label size--medium\">관심차량만</label></span>\n                                <span class=\"exhibition-filter\"><input type=\"checkbox\" class=\"input--checkbox size--medium\" id=\"chkListFilterPre\"  onclick=\"fn_changeListFilter('pre');\"><label for=\"chkListFilterPre\" class=\"input--label size--medium\">선호모델만</label></span>\n                            </div>\n                        </div>\n                        <div class=\"flex--between gap--8\">\n                            <select id=\"selectLaneDiv\" class=\"select--box size--small weight--bold\" onchange=\"fnSearchLaneDiv();\" title=\"레인 선택\">\n                                <option value=\"\">레인별</option>\n                                <option value=\"A\" >A 레인</option>\n                                <option value=\"B\" >B 레인</option>\n                                <option value=\"C\" >C 레인</option>\n                                <option value=\"D\" >D 레인</option>\n                            </select>\n                            <select id=\"recordCount\" data-page-unit=\"20\" class=\"select--box size--small weight--bold\" onchange=\"fn_changeRecordCount();\" title=\"목록 개수\">\n                                <option value=\"20\">20개씩 보기</option>\n                                <option value=\"50\">50개씩 보기</option>\n                                <option value=\"100\">100개씩 보기</option>\n                            </select>\n                        </div>\n                    </div>\n    <!-- 차량 목록 -->\n    <ul class=\"exhibition-car-list\" data-conc-url=\"/hp/auct/myp/entry/insertOrDeleteMypEntryConcernInfo.do\" data-err-msg=\"요청처리를 실패하였습니다.\" data-noimg=\"/cm/cmm/downImgFile.do?ggbn=pub&sgbn=NOIMG&sysFileNm=none.JPG\">\n                            <li class=\"exhibition-car\">\n                                <span class=\"exhibition-car__thumb\" onclick='fnPopupCarView(\"SA\",\"SA[N]\",\"2\"); return false;' style=\"cursor:pointer;\"><img src=\"https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/[N]/SA[N].JPG\" alt=\"차량 이미지\" loading=\"lazy\" onerror=\"fnThumbErr(this);\"></span>\n                                <div class=\"exhibition-car__info\">\n                                    <div class=\"exhibition-car__badges\">\n                                        <span class=\"exhibition-car__plate\">0001</span>\n                                        <span class=\"exhibition-car__no\">330노5135</span>\n                                            <span class=\"badge--lane--a\"></span>\n                                    </div>\n                                    <a href=\"javascript:;\" class=\"exhibition-car__name\" onclick='fnPopupCarView(\"SA\",\"SA[N]\",\"2\"); return false;'>[KG모빌리티(쌍용)] 액티언(J120) 1.5 T-GDI 2WD S7</a>\n                                        <p class=\"exhibition-car__sub\">ACTYON (G)1.5T S7 5인 2WD AT</p>\n                                    <p class=\"exhibition-car__meta\">\n                                        2025 · 33,608km ·\n                                            기타\n                                        · <strong>평가 A/C</strong>\n                                    </p>\n                                </div>\n                                <div class=\"exhibition-car__side\">\n                                    <p class=\"exhibition-car__price\">\n                                            <i class=\"badge--auction--ready\"></i>\n                                        <span>시작가</span>\n                                        <strong>2,020만원</strong>\n                                    </p>\n                                    <button type=\"button\" class=\"exhibition-like\"\n                                        data-mng-no=\"SA[N]\" data-mng-div-cd=\"SA\" data-exhi-regi-seq=\"2\"\n                                        aria-pressed=\"false\" title=\"관심차량\" onclick=\"fnToggleConcern(this);\">\n                                        <i class=\"svg--heart\">관심차량</i>\n                                    </button>\n                                </div>\n                            </li>\n                            <li class=\"exhibition-car\">\n                                <span class=\"exhibition-car__thumb\" onclick='fnPopupCarView(\"KS\",\"KS[N]\",\"1\"); return false;' style=\"cursor:pointer;\"><img src=\"https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/[N]/KS[N].JPG\" alt=\"차량 이미지\" loading=\"lazy\" onerror=\"fnThumbErr(this);\"></span>\n                      ",
+            "images": [
+              "/img/mo/infographic/f_carfloor01.jpg",
+              "/img/mo/infographic/f_carfloor02.jpg",
+              "/img/mo/infographic/f_carfloor03.jpg",
+              "/img/mo/infographic/f_carfloor04.jpg",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202610/SA20261028001221.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124003521.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124005621.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124009521.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124010021.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261125000321.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261125001121.JPG",
+              "https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261125002821.JPG"
+            ],
+            "onclicks": [
+              "fnAfter3Days(); return false;",
+              "fnAfterAuUpdate(); return false;",
+              "fnAuCancel('pwdChange'); return false;",
+              "fnSearch(1);",
+              "fnSearch(1);return false; ",
+              "fnSearch(10);return false; ",
+              "fnSearch(11);return false; ",
+              "fnSearch(2);return false; ",
+              "fnSearch(3);return false; ",
+              "fnSearch(36);return false; ",
+              "fnSearch(4);return false; ",
+              "fnSearch(5);return false; ",
+              "fnSearch(6);return false; ",
+              "fnSearch(7);return false; ",
+              "fnSearch(8);return false; ",
+              "fnSearch(9);return false; ",
+              "fnToggleConcern(this);",
+              "fnUpdateAuPswd(); return false;",
+              "fn_changeListFilter('fav');",
+              "fn_changeListFilter('pre');",
+              "fn_excelDown('all');",
+              "fn_excelDown('fav');",
+              "fn_excelDown('now');",
+              "initSearch();",
+              "javascript:fn_MovePage('[N]')",
+              "window.open(this.href, '', 'toolbar=no,scrollbars=yes,resizable=no,top=50,left=500,width=750,height=700'); return false;"
+            ],
+            "scripts": [
+              " var commNoticMsgOntimeMsg = \"\"; $(window).on(\"load\", function(){ //공통메시지 처리 var msg = \"\"; if(commNoticMsgOntimeMsg != null && commNoticMsgOntimeMsg != \"\"){ if(\"fail_noAuthority\" == commNoticMsgOntimeMsg){ msg = \"회원님께서는 해당 메뉴의 접근 권한이 없습니다.\"; alert(msg); } } }); if($.datepicker != null){ $.datepicker.setDefaults({ // jQuery UI 1.13 교체: 기존 jquery-ui.js 안에 직접 수정돼 있던 한글 기본값 이동 (2026-10-12) closeText: \"닫기\", prevText: \"이전 달\", nextText: \"다음 달\", currentText: \"오늘\", monthNames: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], monthNamesShort: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], dayNames: [ \"일요일\", \"월요일\", \"화요일\", \"수요일\", \"목요일\", \"금요일\", \"토요일\" ], dayNamesShort: [ \"일\", \"월\", \"화\", \"수\", \"목\", \"금\", \"토\" ], dayNamesMin: [ \"일\", \"월\", \"화\", \"수\", \"목\", \"금\", \"토\" ], showMonthAfterYear: true, yearSuffix: \"년\", buttonText: \"날짜선택\", buttonImageOnly: true, buttonImage: \"/img/hp/btn/btn-date.png\" }); } function actionLogout(ggbn) { if(ggbn == null)ggbn = \"pub\"; history.replaceState({}, null, '/hp/pub/cmm/viewMain.do'); document.location.href = \"/hp/\"+ggbn+\"/cmm/actionLogout.do\"; } //isReturnCurrentPage true:로그인 이후 현재 페이지 유지, false or Null:로그인 이후 메인페이지 이동 function actionLogin(isReturnCurrentPage) { var contextDiv = \"pub\"; var currentGetUrl = \"%2Fhp%2Fauct%2Fmyp%2Fentry%2FselectMypEntryList.do%3FsearchPageUnit%3D20%26pageIndex%3D1%26search_grntVal%3D%26search_concVal%3D%26search_preVal%3D%26searchAuctDt%3D[N]%26excelDiv%3D%26searchLaneDiv%3D%26ab_ma",
+              " $(document).ready(function(){ CarSearchFilter.init(); // 차량 검색 필터 공통 모듈 }) /* ******************************************************** * 출품리스트 검색 ******************************************************** */ function fnSearch( pageNo ){ CarSearchFilter.saveScroll(pageNo); // 검색 후 스크롤 위치 유지 $(\"#pageIndex\").val(pageNo); CarSearchFilter.syncHidden(); // 시작가/주행거리 입력값(쉼표 제거) -> hidden var data = $(\"#listForm\").serialize(); $(\"#searchLaneDiv\").val($(\"#selectLaneDiv\").val()); document.listForm.action = \"/hp/auct/myp/entry/selectMypEntryList.do\"; document.listForm.submit(); } /* ******************************************************** * 검색박스 초기화 ******************************************************** */ function initSearch(){ CarSearchFilter.reset(); } // (제조사~세부차종 콤보 관련 함수는 /js/hp/auct/carSearchFilter.js 로 이동) /* ******************************************************** * 리스트 엑셀 다운로드 ******************************************************** */ function fn_excelDown(excelDiv){ $(\"#excelDiv\").val(excelDiv); fn_cmm_ajaxDownloadUForm('/hp/auct/myp/entry/selectMypEntryListExcelAjax.do',document.listForm); } /* ******************************************************** * 관심차량 등록 ******************************************************** */ function fn_insertFav(){ var concList = \"\"; var list = $(\".chk_list:checked\"); if(list.length == 0){ alert(\"등록할 차량을 선택해주세요.\"); return false; } for(var i=0; i<list.length; i++){ var id = list[i].id.split(\"_\"); concList += id[1]+\"-\"+id[2]+\",\"; } $.ajax({ type: ",
+              " /* ******************************************************** * 임시 비밀번호 사용자 체크 ******************************************************** */ $(window).on(\"load\", function(){ $(\".btn-more\").on(\"click\",function(){ // 전문보기 $(this).siblings(\".btn-view\").click(); }); $(\".btn-view\").on(\"click\",function(){ // 전문보기 $(this).parents(\"li\").toggleClass(\"on\"); }); $(\"input[id*=Pwd]\").keyup(function(){ fn_inputCheck(this); }); $(\"input[id*=Pwd]\").focus(function(){ fn_inputCheck(this); }); if(\"AUCT\" == \"AUCT\"){ //경매회원 if(\"\" != \"Y\"){ // 회원사 : 개인정보수집이용 동의여부 $(\"#btnUsePersAgree\").trigger(\"click\"); } if(\"N\" == \"Y\"){ $(\"#btnPwdTemp\").trigger(\"click\"); }else{ //if(\"N\" == \"Y\" ){ if(getCookie(\"auPswdUptEndYn\") == \"Y\"){ fnSetCookie_(\"auPswdUptEndYn\", \"N\", -1); $(\"#btnPwdChange\").trigger(\"click\"); } } /* 3일간 보지 않기 여부 체크 */ if(getCookie(\"saleEdProdAlert\") != 'no'){ //로그인 회원사 상품 기간만료 예정인 경우 팝업 호출 var prodSaleEdExpCnt = ''; /* 건수가 0이 아닌 경우 안내팝업창 호출 */ /* HpAuctMainController에서 해당 데이터 셋팅 */ if(prodSaleEdExpCnt != 0){ $('#btnAlertSaleEd').trigger(\"click\"); } } } }); /* ******************************************************** * 쿠키에 저장 ******************************************************** */ function fnSetCookie_(name,value,expiredays) { var todayDate = new Date(); todayDate.setDate( todayDate.getDate() + expiredays ); document.cookie = name + \"=\" + escape( value ) + \"; path=/; expires=\" + todayDate.toGMTString() ; } /* ******************************************************** * 쿠키 가져오기 *********************"
+            ]
+          },
+          "http": 200,
+          "path": "/hp/auct/myp/entry/selectMypEntryList.do"
+        },
+        "no_bid_placed": true,
+        "requests": 5,
+        "status": "PASS"
+      }
+    },
+    {
+      "account": "13***",
+      "lotte": {
+        "result": "refused",
+        "status": "ALREADY_TRIED"
+      }
+    }
+  ],
+  "mode": "probe",
+  "run_id": "46274269591",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUCTION-PROBE-20261129-R3"
+}
