@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "88a2d3ed5424f8ab6f7cda2c45bbf48b29cf02267ec33ce7f3894ed30043b22a",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-29T09:25:30Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-29T09:29:40Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46247032785",
     "task_id": "AUTOSEARCH4-INSTALL-20261129",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46247032785-30d595bf715de501",
   "production_transaction_path": "state/transactions/AUTOSEARCH4-INSTALL-20261129.30d595bf715de501bc809cefd88f96a70b1dce1edd57309eaf51b369a49bb383.46247032785.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-b532d58475be3fde-a63276ffd527247e",
   "receipt_path": "state/receipts/AUTOSEARCH4-INSTALL-20261129.json",
   "receipt_validation_status": "PENDING",
@@ -109,5 +109,5 @@
       "cloud/autosearch_004/ua_tg_nick.py": "5a9f98e83faf078d2a1f1575e2780343a20d3f97e3cca5ebb655b8cb354e9c4a"
     }
   },
-  "updated_at": "2026-11-29T09:25:30Z"
+  "updated_at": "2026-11-29T09:29:40Z"
 }
