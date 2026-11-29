@@ -7,18 +7,18 @@ const CSS = `
 .mk-dim{position:fixed;inset:0;background:rgba(3,8,15,.72);z-index:9998}
 .mk-panel{position:fixed;top:0;right:0;bottom:0;width:86%;max-width:360px;background:#0a1728;border-left:1px solid #263d59;
  z-index:9999;display:flex;flex-direction:column;font-family:inherit;color:#f5f7fb;box-shadow:-20px 0 60px rgba(0,0,0,.45)}
-.mk-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #263d59}
+.mk-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #263d59}
 .mk-head b{font-size:13px;letter-spacing:.12em;color:#a8b5c8}
 .mk-x{width:44px;height:44px;border:1px solid #efa938;border-radius:12px;color:#efa938;display:grid;place-items:center;font-size:20px}
 .mk-list{list-style:none;margin:0;padding:6px 0;flex:1;overflow:auto}
-.mk-list li>a,.mk-list li>span{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 18px;
+.mk-list li>a,.mk-list li>span{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 18px;
  font-size:17px;font-weight:600;color:#f5f7fb;text-decoration:none;border-bottom:1px solid rgba(38,61,89,.6)}
 .mk-list .on{color:#efa938;box-shadow:inset 3px 0 0 #efa938}
 .mk-sub{background:#0e1d31}
-.mk-sub a{min-height:44px!important;padding-left:34px!important;font-size:16px!important;font-weight:500!important;color:#a8b5c8!important}
+.mk-sub a{min-height:38px!important;padding-left:34px!important;font-size:16px!important;font-weight:500!important;color:#a8b5c8!important}
 .mk-arrow{color:#efa938;font-size:15px}
-.mk-foot{padding:12px 16px 18px;border-top:1px solid #263d59;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mk-foot a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #263d59;border-radius:12px;
+.mk-foot{padding:10px 16px 12px;border-top:1px solid #263d59;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mk-foot a{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #263d59;border-radius:12px;
  color:#f5f7fb;text-decoration:none;font-size:14px;font-weight:600}
 .mk-foot a.call{grid-column:1/-1;border-color:#efa938;color:#efa938}
 .mk-lang{grid-column:1/-1;display:flex;justify-content:center;gap:18px;color:#a8b5c8;font-size:14px;padding-top:4px}
@@ -90,6 +90,7 @@ async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}`
   const label = (t) => `<div class="mk-label">${t}</div>`;
 
   // A: шторка справа (как сейчас «☰», но полная и на всех страницах)
+  await add(label('A'), 'body'); await shot(p, 'variant_A_closed.png');
   await add(PANEL + label('A'), 'body'); await shot(p, 'variant_A_menu_open.png');
   // B: нижняя панель + «Меню»
   await add(TABBAR('k') + label('B'), 'body');
@@ -99,6 +100,7 @@ async function shot(page, file) { await page.screenshot({ path: `${OUT}/${file}`
   await p.evaluate(() => { const f = document.querySelector('.floating-chat,.mcf-chat'); if (f) f.style.bottom = ''; });
   // C: строка разделов под шапкой
   await add(STRIP + label('C'), 'afterheader'); await shot(p, 'variant_C_strip.png');
+  await add(STRIP + PANEL + label('C'), 'afterheader'); await shot(p, 'variant_C_menu_open.png');
   await mob.close();
 
   // Компьютер 1280: видимое меню в шапке + выпадающий список «Аукціони»
