@@ -26,3 +26,5 @@ https://g.page/r/CWGxIufFnrBdEBM/review
 - Код: cloud/crm_review_link_001 — новый ua_review_link.py (текст, ссылка, отправка один раз на заказ — таблица
   crm_review_sent), хвост к ua_crm_orders.callback (edit_crm_orders.py). Тесты 5/5.
 - Проба (только чтение) cloud/crm_review_probe_001 — живые ua_crm_orders.py, ua_order_book.py, db.py; затем установщик.
+
+## УСТАНОВЛЕНО 29.11 06:50Z — CRM-REVIEW-INSTALL-20261129 FINISHED (backup/live_verify PASS, CRM без изменений, бот running).
