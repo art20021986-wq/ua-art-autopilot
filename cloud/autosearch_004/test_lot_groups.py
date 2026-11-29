@@ -287,7 +287,10 @@ class BotTests(Base):
 
     def test_brand_sets_title_photo_link_and_survives_no_rights(self):
         fake = FakeBot(fail={'set_chat_photo': TelegramError('not enough rights')})
-        with patch.object(bot, 'PHOTO', HERE / 'ua_lot_alerts_photo.jpg'):
+        import group_photo
+        photo = self.root / 'ua_lot_alerts_photo.jpg'
+        photo.write_bytes(group_photo.PHOTO)
+        with patch.object(bot, 'PHOTO', photo):
             run(bot.brand(fake, alerts.contact(self.client)))
         self.assertEqual(self.names(fake), ['set_chat_title', 'set_chat_photo', 'set_chat_description',
                                             'create_chat_invite_link'])
@@ -360,6 +363,84 @@ class TextTests(unittest.TestCase):
 
     def test_title_limit(self):
         self.assertEqual(len(tg.title('Я' * 300)), 128)
+
+
+class JoinTests(unittest.TestCase):
+    """Owner and managing admin: own number by the contact button, then e-mail, then the shared password works."""
+
+    def setUp(self):
+        import hashlib
+        import ua_auction_clients as clients
+        import ua_site_managers as managers
+        import ua_site_managers_join as join
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        root = Path(folder.name)
+        self.join, self.managers = join, managers
+        salt = b'0123456789abcdef'
+        for target, name, value in ((clients, 'DB', root / 'clients.db'), (managers, 'DB', root / 'managers.db'),
+                                    (join, 'INVITES', root / 'invites.json'), (join, 'SALT', salt),
+                                    (join, 'PASSWORD_HASH', hashlib.scrypt(b'Shared2026xy', salt=salt, n=2 ** 14, r=8,
+                                                                           p=1, dklen=32))):
+            patcher = patch.object(target, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        full = types.ModuleType('ua_full_access')
+        full.ids = lambda: [7, 8]
+        patcher = patch.dict(sys.modules, {'ua_full_access': full})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_shared_password_login(self):
+        answer = self.join.create(7, '+380 99 000 0011', 'Артём', '', 'a@example.com')
+        self.assertIn('Логин: +380990000011', answer)
+        self.assertIsNotNone(self.managers.verify('+380990000011', 'Shared2026xy'))
+        self.assertIsNone(self.managers.verify('+380990000011', 'wrong'))
+        self.assertIn('уже есть вход', self.join.create(7, '+380990000011', 'Артём', '', 'a@example.com'))
+        self.assertEqual(self.managers.get('+380990000011')['surname'], 'Артём')
+
+    def test_live_constants_shape(self):
+        import importlib
+        fresh = importlib.reload(self.join)
+        self.assertEqual((len(fresh.SALT), len(fresh.PASSWORD_HASH)), (16, 32))
+
+    def test_invite_once_and_own_number_only(self):
+        sent = []
+
+        class Bot:
+            async def send_message(self, chat, textual, **kwargs):
+                sent.append(chat)
+        context = types.SimpleNamespace(bot=Bot(), user_data={})
+        keyboard = types.SimpleNamespace()
+        telegram.KeyboardButton = lambda label, request_contact=False: (label, request_contact)
+        telegram.ReplyKeyboardMarkup = lambda rows, **kwargs: rows
+        telegram.ReplyKeyboardRemove = lambda: None
+        run(self.join.invite(context))
+        run(self.join.invite(context))
+        self.assertEqual(sent, [7, 8])
+        replies = []
+
+        async def reply(textual, **kwargs):
+            replies.append(textual)
+        message = types.SimpleNamespace(contact=types.SimpleNamespace(user_id=99, phone_number='+380990000011',
+                                                                      first_name='X', last_name=''),
+                                        reply_text=reply, text='')
+        update = types.SimpleNamespace(effective_user=types.SimpleNamespace(id=7), effective_message=message)
+        with self.assertRaises(Stop):
+            run(self.join.contact(update, context))
+        self.assertIn('собственный номер', replies[-1])
+        message.contact.user_id = 7
+        with self.assertRaises(Stop):
+            run(self.join.contact(update, context))
+        message.text = 'nomail'
+        with self.assertRaises(Stop):
+            run(self.join.text(update, context))
+        message.text = 'a@example.com'
+        with self.assertRaises(Stop):
+            run(self.join.text(update, context))
+        self.assertIn('Вход готов', replies[-1])
+        stranger = types.SimpleNamespace(effective_user=types.SimpleNamespace(id=5), effective_message=message)
+        self.assertIsNone(run(self.join.contact(stranger, context)))
 
 
 class CabinetTests(unittest.TestCase):
