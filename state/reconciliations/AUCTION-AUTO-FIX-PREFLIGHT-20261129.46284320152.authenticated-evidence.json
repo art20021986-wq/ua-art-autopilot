@@ -1,0 +1,17 @@
+{
+  "cause": "package file cloud/lotte_fix_001/make_release.py changed in main (#2676) while the read-only preview was running",
+  "claim_before_sha256": "9e4da98ab5f98a2dfa9b737d0ab8fd3c89d52ff3d18523e9b360db805d509186",
+  "error": "DEPENDENCY_SHA_MISMATCH -> persist failed",
+  "failed_step": "persist (after read-only preview)",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96): read-only stale claims are cleared by the coordinator without asking",
+  "precedent": "state/reconciliations/AUCTION-CARDS-PREFLIGHT-20261129-R2.46237371248.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-29T16:47:00+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "AUCTION-AUTO-FIX-PREFLIGHT-20261129-R2",
+  "run_id": "46284320152",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "AUCTION-AUTO-FIX-PREFLIGHT-20261129"
+}
