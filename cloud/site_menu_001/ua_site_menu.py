@@ -216,6 +216,10 @@ CSS = (
     '.ua-sm-login{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:10px 16px 4px;'
     'border:1px solid ' + GOLD + ';border-radius:12px;color:' + GOLD + '!important;font-weight:700;font-size:16px;'
     'text-decoration:none!important}'
+    # The cabinet's «Увійти» button (opens the one login window).
+    '.ua-sm-enter{display:inline-flex;align-items:center;min-height:44px;margin:4px 16px 10px 0;padding:0 22px;'
+    'border:1px solid ' + GOLD + ';border-radius:12px;background:none;color:' + GOLD + ';font-weight:700;font-size:16px;'
+    'cursor:pointer}'
     '.ua-sm-list{list-style:none;margin:0;padding:6px 0;flex:1}'
     '.ua-sm-list>li>a,.ua-sm-list summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;'
     'padding:0 18px;border-bottom:1px solid rgba(38,61,89,.6);color:#f5f7fb!important;font-size:17px;font-weight:600;'

@@ -334,11 +334,13 @@ class RewrittenPageRollbackTests(unittest.TestCase):
     def test_rewind_takes_out_the_menu(self):
         import candidate_builder
         fixtures = Path(__file__).resolve().parent/'fixtures'
-        for name in ('index', 'katalog', 'korea', 'ru_korea', 'podbor', 'ua_UA-0001', 'seo_ua_kia-k5-koreya-kyiv'):
+        for name in ('index', 'katalog', 'korea', 'ru_korea', 'podbor', 'ua_UA-0001', 'seo_ua_kia-k5-koreya-kyiv',
+                     'kabinet'):
             with self.subTest(name):
                 before = (fixtures/(name + '.html')).read_bytes()
                 newer = before.decode('utf-8').replace('</body>', '<p>new</p></body>', 1)  # a writer's edit since
-                rewritten = candidate_builder.page(newer).encode('utf-8')
+                fresh = candidate_builder.cabinet(newer) if name == 'kabinet' else newer
+                rewritten = candidate_builder.page(fresh).encode('utf-8')
                 self.assertTrue(remote.rows_once(rewritten.decode('utf-8')))
                 self.assertNotEqual(rewritten, newer.encode('utf-8'))
                 self.assertEqual(remote.rewind_row(rewritten, before), newer.encode('utf-8'))
