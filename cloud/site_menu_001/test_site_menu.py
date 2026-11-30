@@ -236,7 +236,9 @@ class DailyTests(unittest.TestCase):
         self.run_daily()
         before = self.page.read_text(encoding='utf-8')
         (self.root/'video/leasing.html').write_text('x')
-        (self.root/'video/UA-0099.html').write_text('x')  # a card: not a section
+        for service in ('UA-0099.html', 'UA-0099-00cf71c0.html', 'otchet_v190_1234abcd.html', 'proba3-index.html',
+                        'google609494476a22f741.html'):  # cards, share copies, reports, tests: not sections
+            (self.root/'video'/service).write_text('x')
         result = self.run_daily()
         self.assertEqual((result['status'], result['new_pages'], result['pages_written']), ('NEW_PAGES', ['leasing.html'], 0))
         self.assertEqual(self.page.read_text(encoding='utf-8'), before)
