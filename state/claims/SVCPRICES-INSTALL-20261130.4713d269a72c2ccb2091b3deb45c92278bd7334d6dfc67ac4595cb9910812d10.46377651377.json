@@ -5,20 +5,45 @@
   "autostart_ledger_sha256": "ed412e35b885a29ec5a0e40041c3de87050591f15cb717a2e5ccda73a3ee6d74",
   "autostart_source_commit": "b8793809e5817755facfc3a419df2e42cff5fafd",
   "created_at": "2026-11-30T07:58:48Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "4cfe46b062da94374b189f5211086da5ddf74a9b6cdb4e1f7ad8b0731a20eaa2",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T07:58:48Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-11-30T08:00:23Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46377651377",
     "task_id": "SVCPRICES-INSTALL-20261130",
     "task_sha256": "4713d269a72c2ccb2091b3deb45c92278bd7334d6dfc67ac4595cb9910812d10"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 122.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 119.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46377651377-4713d269a72c2ccb",
+  "production_transaction_path": "state/transactions/SVCPRICES-INSTALL-20261130.4713d269a72c2ccb2091b3deb45c92278bd7334d6dfc67ac4595cb9910812d10.46377651377.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-cc7fae8075eb6961-f24c024f137cfefa",
   "receipt_path": "state/receipts/SVCPRICES-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +54,39 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "3962a1d09fd7c8ab5bb7cc38e80a18387029db5d",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 425.837,
+    "allowed": true,
+    "evidence_path": "state/storage/SVCPRICES-INSTALL-20261130.json",
+    "evidence_sha256": "6d9718a5d299d3b42dd681a078cd2da1f027d6bc04cddae735675382c5665ad5",
+    "free_bytes": 15878352384,
+    "heavy": true,
+    "measured_at": "2026-11-30T07:53:14.975856+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 134217728,
+    "status": "PASS",
+    "usage_percent": 54.63327890285714
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T07:58:48Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "29be0d787f4819aab9bef758860ff4897ec5773df1189c40682cd3d0ce34135d",
+    "file_sha256": {
+      "cloud/service_prices_001/candidate_builder.py": "26d2cb61827fba8b8580125c473d401504232895d7b0252d276ee4363fe7ac00",
+      "cloud/service_prices_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/service_prices_001/deployment_bootstrap.py": "ffcb89c9753ee5465e40cce40cfde801f1158f90c3113d9c13a92073a7e523a9",
+      "cloud/service_prices_001/deployment_remote.py": "cd1c36a38212fcd3d67ddfeb31020bbd72ea41d43f825f028c0e4b95f423c771",
+      "cloud/service_prices_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/service_prices_001/deployment_transport.py": "8863c8aeabbc0aa9f144326f570888ea4f95796f6f6a7f5ce04e08ca422e2e5e",
+      "cloud/service_prices_001/make_release.py": "8ad965365e325576ffdbf8c53909ef302984d9e8b50d6aa7216116fa55022373",
+      "cloud/service_prices_001/release_constants.py": "fd62695ca0acd11815686fec2ec7dc28454b76f2e2bdef087e574bd4e86225d3",
+      "cloud/service_prices_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/service_prices_001/test_release.py": "6d0ce933007c5fa897fc07917ea765322297d9229cd083119dbb620888246811",
+      "cloud/service_prices_001/test_service_prices.py": "2746ae571cf4c97281c4aabb0118b25afc8a22851f11e57e0ff9ba641399d87b",
+      "cloud/service_prices_001/ua_kr_prices_bot.py": "30f3e20f14121b302e40506627bc449a8416ff099402e8d830348e6d2b84eb6f",
+      "cloud/service_prices_001/ua_service_prices.py": "30a883e16d6b002367fa7792f4a1708239b1bc5512754d75b365bd43f8b924c5"
+    }
+  },
+  "updated_at": "2026-11-30T08:00:23Z"
 }
