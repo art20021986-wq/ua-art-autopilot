@@ -143,7 +143,7 @@ def install():
                'description': 'Owner (2026-11-30, CABINET-FIX-001 stage 2, picture 1 = mockup 75 «да»; install «Да» ' + APPROVAL
                               + '): «🔎 Автопідбір» is the owner\'s purchase — a group with his title and up to 5 '
                               'Telegram @nicks (the work account makes it, else the bot link), more cars into the same '
-                              'group, «➕ Створити ще групу»; countries on top and the condition grade per chosen country '
+                              'group (one chat for now); countries on top and the condition grade per chosen country '
                               '(Korea letters, Japan 6…R, USA run & drive and damage); Lotte lots in the search; Oleg runs '
                               'it only from the owner\'s cabinet; nobody sees himself in «👥 Люди». Replaced ua_lot_alerts.py, '
                               'ua_lot_sources.py, ua_lot_alerts_bot.py, ua_lot_alerts_telegram.py, ua_work_tg.py, '
