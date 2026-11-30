@@ -149,6 +149,8 @@ def run(operation=None):
         raise RuntimeError('INSTALL_OR_RESUME_INCOMPLETE')
     if value.get('seo_refresh', {}).get('status') != 'PASS':
         raise RuntimeError('SEO_REFRESH_INCOMPLETE')
+    if value.get('daily', {}).get('job', {}).get('interval') != 'daily':
+        raise RuntimeError('MENU_DAILY_JOB_MISSING')
     verified = api.run('verify', run_id, bundle, plan_sha, backup_sha)
     accepted(verified, 'verify', run_id, backup_sha)
     if verified.get('code_sha256') != {name: item['after'] for name, item in plan['files'].items()}:
@@ -162,7 +164,7 @@ def run(operation=None):
                'protected_files_unchanged': True, 'crm_unchanged': True,
                'public_checks':public,'restart':value['crm_resume'],
                'code_sha256':verified['code_sha256'],
-               'seo_refresh':value['seo_refresh'],
+               'seo_refresh':value['seo_refresh'],'menu_daily':value['daily'],
                'acceptance_scope':'FILES_INSTALLATION_LANDING_REFRESH_BOT_RESUME_AND_PUBLIC_CHANGES',
                'full_publication_acceptance':False,'database_migration_executed':False,
                'data_preservation_scope':value['preservation_scope']}

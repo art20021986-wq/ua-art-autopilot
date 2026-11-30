@@ -20,7 +20,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 SERVER = Path('/home/Carix')
-NEW_MODULES = ('ua_site_menu.py',)
+NEW_MODULES = ('ua_site_menu.py', 'ua_site_menu_daily.py')
 REPLACED = {
     # LOGO-001 (LOGO-INSTALL-20261128-R2 plan, = cloud/logo_site_001 on main).
     'ua_brand_home.py': '7e296af87c9b6d74a0cb67b8a78a6e5ce3f7ce28d400ac205ae80a3ff8760e74',
