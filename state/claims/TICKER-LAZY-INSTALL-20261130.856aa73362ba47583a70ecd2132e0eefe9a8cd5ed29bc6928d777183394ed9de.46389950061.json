@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/TICKER-LAZY-INSTALL-20261130.856aa73362ba47583a70ecd2132e0eefe9a8cd5ed29bc6928d777183394ed9de.json",
+  "autostart_ledger_sha256": "3cfa73fe780fd7e5df6172a5c7c79494eeac7c2bad66e2ff22f2cab7532ffcde",
+  "autostart_source_commit": "2c33a565a098203977666b470f918c2a1a6608dd",
+  "created_at": "2026-11-30T09:25:04Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T09:25:04Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46389950061",
+    "task_id": "TICKER-LAZY-INSTALL-20261130",
+    "task_sha256": "856aa73362ba47583a70ecd2132e0eefe9a8cd5ed29bc6928d777183394ed9de"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-5aff6a4609a909f6-8541391397c333db",
+  "receipt_path": "state/receipts/TICKER-LAZY-INSTALL-20261130.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/TICKER-LAZY-INSTALL-20261130.json",
+  "request_sha256": "856aa73362ba47583a70ecd2132e0eefe9a8cd5ed29bc6928d777183394ed9de",
+  "resource_locks": [
+    "PATH_SCOPE:5aff6a4609a909f6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "4eaf033128a844c14b805c80122cf4c30b36b3b9",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-30T09:25:04Z"
+}
