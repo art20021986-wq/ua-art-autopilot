@@ -195,7 +195,8 @@ def smoke(directory):
     value['stages'] = [line for line in result.stderr.splitlines() if line.startswith('STAGE ')][-12:]
     page = (directory/'after'/'video'/'kabinet.html').read_text(encoding='utf-8')
     value['cabinet'] = (all(page.count(mark) == 1 for mark in ('id="ua-manager-v6-js"', 'id="ua-cab-mirror-v2-js"',
-                                                                'id="mr-nav"', 'window.uaCabShow=', 'ua-cab-head'))
+                                                                'id="mr-nav"', 'window.uaCabShow=',
+                                                                '<header class="site-header ua-cab-head">'))
                         and not any(old in page for old in ('ua-manager-v5', 'ua-cab-mirror-v1', 'mr-wtg', 'mr-stats')))
     expected = {'labels': ['👑 Владелец', 'Управляющий'], 'autosearch': [True, False, False], 'options': [True, False],
                 'gone': [], 'refused': ['403 Forbidden', '403 Forbidden'],

@@ -386,6 +386,13 @@ class SmokeVerdictTests(unittest.TestCase):
         with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:autosearch,refused:'):
             self.run_smoke(dict(self.GOOD, autosearch=[True, True, False], refused=['200 OK', '403 Forbidden']))
 
+    def test_the_real_built_page_passes(self):
+        """CABFIX1-PREFLIGHT 30.11 fell on a marker that the live page carries nine times (its styles): check the page
+        the builder really makes from the live one."""
+        import candidate_builder as builder
+        live = (Path(controller.HERE)/'fixtures'/'kabinet.html').read_text(encoding='utf-8')
+        self.assertTrue(self.run_smoke(dict(self.GOOD), builder.page(live))['cabinet'])
+
     def test_old_page_parts_fail(self):
         with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:cabinet:'):
             self.run_smoke(dict(self.GOOD), self.PAGE + '<div id="mr-wtg"></div>')
