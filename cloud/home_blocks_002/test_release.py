@@ -79,6 +79,7 @@ class StripTests(unittest.TestCase):
         self.assertIn('href="https://www.uaart.com.ua/video/UA-', value)
         self.assertIn("#ua-own-strip .korea-ticker", value)  # its own slider, bound to this strip only
         self.assertNotIn("querySelectorAll('.korea-ticker')", value)
+        self.assertEqual(value.count('<img loading="lazy" '), 18)  # photos load when they near the screen
 
     def test_written_once_and_empty_catalogue_empty_file(self):
         value = ua_own_strip.build(self.root)
