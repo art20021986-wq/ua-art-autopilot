@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-AUTO-FIX2-INSTALL-20261130.d6fef53d285b66783080462938ecb9d48491b5e9c757180a3d32c995291f368b.json",
+  "autostart_ledger_sha256": "c7863372868add4f924bda351f6070f71ca8bd3e663231abb9fec32ac6f63ef6",
+  "autostart_source_commit": "5fd5a665d11faa33ba75da1d73007147214b072e",
+  "created_at": "2026-11-30T00:07:32Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T00:07:32Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46326835267",
+    "task_id": "AUCTION-AUTO-FIX2-INSTALL-20261130",
+    "task_sha256": "d6fef53d285b66783080462938ecb9d48491b5e9c757180a3d32c995291f368b"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-07517334b362c516-7dcc39e63b513b22",
+  "receipt_path": "state/receipts/AUCTION-AUTO-FIX2-INSTALL-20261130.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/AUCTION-AUTO-FIX2-INSTALL-20261130.json",
+  "request_sha256": "d6fef53d285b66783080462938ecb9d48491b5e9c757180a3d32c995291f368b",
+  "resource_locks": [
+    "PATH_SCOPE:07517334b362c516"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "bd4d34deb61a2368b1d666441373f03b62739590",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-30T00:07:32Z"
+}
