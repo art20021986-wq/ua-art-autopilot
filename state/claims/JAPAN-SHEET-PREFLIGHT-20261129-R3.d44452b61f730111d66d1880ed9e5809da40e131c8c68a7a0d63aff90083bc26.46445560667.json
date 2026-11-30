@@ -7,21 +7,23 @@
   "created_at": "2026-11-30T15:03:55Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T15:03:55Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-30T15:10:04Z",
+  "heartbeat_at": "2026-11-30T15:10:04Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46445560667",
     "task_id": "JAPAN-SHEET-PREFLIGHT-20261129-R3",
     "task_sha256": "d44452b61f730111d66d1880ed9e5809da40e131c8c68a7a0d63aff90083bc26"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-3d9529fac9366a18-a78d5516c5cc4030",
   "receipt_path": "state/receipts/JAPAN-SHEET-PREFLIGHT-20261129-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "924f12115305f76ffc08356a0c734e674454c87ff3c8df97c11f3bf6e089258d",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/JAPAN-SHEET-PREFLIGHT-20261129-R3.json",
   "request_sha256": "d44452b61f730111d66d1880ed9e5809da40e131c8c68a7a0d63aff90083bc26",
   "resource_locks": [
@@ -29,8 +31,41 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "9d7af834090627ccec1b30471f93998e2aea1e63",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 94436028416,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 39.06
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T15:03:55Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
+    "file_sha256": {
+      "cloud/japan_sheet_001/candidate_builder.py": "93535979c311d27063a73d6532431dc8b0e5d426c9e20c71d118e0632c108183",
+      "cloud/japan_sheet_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/japan_sheet_001/deployment_bootstrap.py": "768571254c660eb00be0cc92afe8751f6b22f37b05900c979b058f6648523479",
+      "cloud/japan_sheet_001/deployment_remote.py": "487bb887c0de7ffb487d74f40557cabb2617d5355559bfd528bd259139762c29",
+      "cloud/japan_sheet_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/japan_sheet_001/deployment_transport.py": "eb66de5436d77d7c2633a7435128a61618645d7da0b0a1eb733e062e5c902f0e",
+      "cloud/japan_sheet_001/make_release.py": "9d010b3a4073b03020eb265706a04eccfef6fe31087abcf72212e243d35ff413",
+      "cloud/japan_sheet_001/release_constants.py": "3333aeb2d137eb80771f594308b4208e8d63dc86d6c23c3d9613e52e649d2930",
+      "cloud/japan_sheet_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/japan_sheet_001/test_japan_bot.py": "36092517cf71a0a079670ca89209b652b74b0df4b6dfb97111c8e46108f680e7",
+      "cloud/japan_sheet_001/test_japan_card.py": "3edc3e3cd3cc5dcf12601bb9f0b7901d38911712cea0a43712563c47d33a684c",
+      "cloud/japan_sheet_001/test_release.py": "fc68321f629b4e39177763511d758e630f746ebe6fcec00facea5ba4ed9195a1",
+      "cloud/japan_sheet_001/test_sheet.py": "1830b439b3477ade96de2dbd4e9de0ea7352bb3fe07c68bacb0cf778231ca3ab",
+      "cloud/japan_sheet_001/ua_car_photo.py": "64cf1746afac016553796fc774af1b471dde019a7c2f110c3cdd00066471fc17",
+      "cloud/japan_sheet_001/ua_japan_bot.py": "1fd15e670bb89109ab2f755f68163630105ad02478e66da9e5bcd071298372b4",
+      "cloud/japan_sheet_001/ua_japan_card.py": "d82234d3412bb2bcf3a2d88538ef0e105928563be9547a6f83c62dafa7896c04",
+      "cloud/japan_sheet_001/ua_japan_draft.py": "e3f37cc9515493054a69525ed935a2608339d5ab5c53e2d81f8988dfc6feb1c7",
+      "cloud/japan_sheet_001/ua_new_car_bot.py": "22e71b8489df2a48d83f41a58fb1505e7fabdecd842415387e2ff12c15bad627",
+      "cloud/japan_sheet_001/ua_sheet_ai.py": "a689a0db201916367d65f1a2f6cb19ba77f4f1343bd41b48b0a88d5d7ed6b602"
+    }
+  },
+  "updated_at": "2026-11-30T15:10:04Z"
 }
