@@ -1,0 +1,15 @@
+import sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, sys.argv[1]); sys.path.insert(1, '/home/user/ua-art-autopilot/cloud/site_menu_001')
+import ua_site_menu as m, ua_korea_login as kl
+MAIL = ('<a class="pochta" href="mailto:uaartcompanyllc@gmail.com">✉️ uaartcompanyllc@gmail.com</a>')
+for src in (HERE/'src').glob('*.html'):
+    html = src.read_text(encoding='utf-8')
+    out = m.apply(kl.apply(html), root=str(HERE.parent/'video'))
+    out = out.replace('</head>', '<style>' + m.CSS + '.svyaz .pochta{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #263d59;border-radius:12px;color:#f5f7fb;text-decoration:none}</style></head>', 1)
+    if sys.argv[2] == 'after' and src.name == 'info.html':
+        at = out.find("<a class='karta'")
+        end = out.find('</a>', at) + 4
+        out = out[:end] + MAIL + out[end:]
+    (HERE/'out'/(sys.argv[2] + '_' + src.name)).write_text(out, encoding='utf-8')
