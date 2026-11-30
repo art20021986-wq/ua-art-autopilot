@@ -29,7 +29,7 @@ QUOTA_BYTES = 35 * 10**9
 # The home page the writers produce now carries the V2 style once and the three headings and the strip slot.
 ROW = '<!--UA-HOME-BLOCKS-V2-->'
 SECTION = '<!--UA-HOME-SECTION-V2-->'
-SECTIONS = 4  # three headings and the strip slot
+SECTIONS = 8  # six headings, the strip slot and the terms by country
 STRIP = 'video/home/own.html'  # written by the hourly strip task, not part of the plan
 
 
@@ -145,7 +145,7 @@ def smoke(directory):
              'pages_with_row_once': sum(rows_once(text(n)) for n in pages),
              'pages_revert_exact': sum(rewind_row(read(after/n), read(directory/'before'/n)) == read(directory/'before'/n)
                                        for n in pages),
-             'headings_in_order': home.count('class="hb-head hb-') == 3
+             'headings_in_order': home.count('class="hb-head hb-') == 6
                                   and home.index('class="hb-head hb-auc"') < home.index('class="ua-kr-auc"')
                                   < home.index('class="hb-head hb-ord"') < home.index('class="hero ua-order-first"')
                                   < home.index('class="hb-head hb-own"') < home.index('id="stages"')
