@@ -93,8 +93,10 @@ LABELS = (('📄 Договір', '📄 Договор', '📄 ხელშე�
 
 
 def _cell(label, value, note=None, cls=''):
-    return '<div>%s%s%s</div>' % (_t('small', *label), _t('b', *value, attrs=cls),
-                                  _t('em', *note) if note else '')
+    """Label, value and note apart by a space: the styles set them as lines, and without the styles (a browser that
+    has not applied them, a reader mode, a translator) they still read as words, not glued together."""
+    return '<div>%s</div>' % ' '.join([_t('small', *label), _t('b', *value, attrs=cls)]
+                                      + ([_t('em', *note)] if note else []))
 
 
 def _terms(country):
