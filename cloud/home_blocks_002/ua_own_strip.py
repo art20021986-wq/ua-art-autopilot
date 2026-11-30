@@ -5,7 +5,8 @@ their main photos turning by themselves like the auction strip above; and take t
 
 One job: the published catalogue (video/katalog.html, read from disk; the CRM is not read) -> video/home/own.html,
 a slider of the catalogue cars ordered by stage (Kyiv, Georgia, ferry, bought), each with its main photo, stage,
-turnkey price and link to its card. The cards and their look are the auction strip's own (korea_auction.catalog,
+turnkey price and link to its card; a card's photo loads only when it nears the screen (loading="lazy", owner
+2026-11-30: «photos only when scrolled to»). The cards and their look are the auction strip's own (korea_auction.catalog,
 korea_auction.ticker, imported, not copied); only the slider script is this module's, bound to this strip alone
 (the auction strip's script binds every .korea-ticker on the page at once). The file is written only when it
 changes; an empty catalogue writes an empty file (the home page then shows no strip).
@@ -65,7 +66,12 @@ def render(own, ticker):
             '<div class="kt-track">%s</div>'
             '<button class="kt-arrow kt-next" type="button" aria-label="›">›</button>'
             '</div><script>%s</script></section>') % (
-        escape(TITLE[0]), ticker.CSS, ''.join(ticker._own(car) for car in own), JS)
+        escape(TITLE[0]), ticker.CSS, ''.join(_lazy(ticker._own(car)) for car in own), JS)
+
+
+def _lazy(card):
+    """The card's photo loads when it nears the screen (the card keeps its width and height, so nothing jumps)."""
+    return card.replace('<img ', '<img loading="lazy" ', 1) if card.count('<img ') == 1 else card
 
 
 def build(root=ROOT):
