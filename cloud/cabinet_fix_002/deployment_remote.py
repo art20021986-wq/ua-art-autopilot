@@ -1,4 +1,4 @@
-"""Bounded CABINET-FIX-001 stage 2 release (the owner's purchase groups with up to 5 @nicks, grade per country, Lotte in
+"""Bounded CABINET-FIX-001 stage 2 release (the owner's purchase groups with up to 6 @nicks, grade per country, Lotte in
 the search, no self in «Люди»); preserve live data and pending requests. alerts.db gets only a new empty table
 (members) on first use; existing clients, requests and posts stay."""
 import argparse
@@ -121,7 +121,7 @@ def prepare(directory):
     # CRM/page snapshots are captured again under locks at the write boundary.
     plan = {'schema_version':'CABFIX2-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'CABINET-FIX-001 stage 2: «🔎 Автопідбір» — the owner\'s purchase groups (title, up to 5 @nicks, made by the work account or the bot link; more cars into the same group), countries on top and grade per chosen country, Lotte lots in the search, no self in «Люди»; replaced ua_lot_alerts.py, ua_lot_sources.py, ua_lot_alerts_bot.py, ua_lot_alerts_telegram.py, ua_work_tg.py, ua_lot_alerts_web.py, ua_cab_people.py, video/kabinet.html; bot paused and resumed, web app reloaded; no CRM or client record change',
+            'site_scope':'CABINET-FIX-001 stage 2: «🔎 Автопідбір» — the owner\'s purchase groups (title, up to 6 @nicks, made by the work account or the bot link; more cars into the same group), countries on top and grade per chosen country, Lotte lots in the search, no self in «Люди»; replaced ua_lot_alerts.py, ua_lot_sources.py, ua_lot_alerts_bot.py, ua_lot_alerts_telegram.py, ua_work_tg.py, ua_lot_alerts_web.py, ua_cab_people.py, video/kabinet.html; bot paused and resumed, web app reloaded; no CRM or client record change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan

@@ -120,7 +120,7 @@ class PurchaseTests(Base):
     def test_unknown_nick_and_too_many(self):
         status, body = web.handle('alerts/buy', dict(CAR, nicks=['@nobody_here']), self.owner)
         self.assertEqual((status, body), ('400 Bad Request', {'error': 'nick_missing', 'nicks': ['@nobody_here']}))
-        status, body = web.handle('alerts/buy', dict(CAR, nicks=['@abcde%d' % i for i in range(6)]), self.owner)
+        status, body = web.handle('alerts/buy', dict(CAR, nicks=['@abcde%d' % i for i in range(7)]), self.owner)
         self.assertEqual((status, body), ('400 Bad Request', {'error': 'members'}))
 
     def test_group_title_needed(self):
