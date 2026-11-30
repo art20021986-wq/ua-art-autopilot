@@ -1,4 +1,4 @@
-"""Bounded PythonAnywhere transport for the JAPAN-FAQ-TERMS site release only."""
+"""Bounded PythonAnywhere transport for the JAPAN-FAQ-SUMMARY release only."""
 import hashlib
 import io
 import json
@@ -16,6 +16,9 @@ BASE = 'https://www.pythonanywhere.com/api/v0/user/Carix/'
 INBOX = '/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin'
 BOT_ID = 266084
 BOT_COMMAND = 'python3.10 /home/Carix/start_safe.py'
+LOTTE_JOB_COMMAND = 'python3.10 /home/Carix/lotte_job.py'
+LOTTE_JOB_MINUTE = 23
+DESCRIPTIONS = {LOTTE_JOB_COMMAND: 'UA ART Lotte auction cars (Korea page)'}
 HERE = Path(__file__).resolve().parent
 
 
@@ -91,6 +94,37 @@ class API:
         """The web app imports the order package; a reload makes it use the installed files."""
         self.request('POST', 'webapps/www.uaart.com.ua/reload/', b'', allowed=(200,))
 
+    def jobs(self, command=LOTTE_JOB_COMMAND):
+        """Scheduled tasks running the Lotte job (the only one this release creates or removes)."""
+        if command not in DESCRIPTIONS:
+            raise TransportError('JOB_COMMAND')
+        return [task for task in self.json('GET', 'schedule/') if task.get('command') == command]
+
+    def ensure_job(self, command=LOTTE_JOB_COMMAND, minute=LOTTE_JOB_MINUTE):
+        found = self.jobs(command)
+        if not found:
+            self.json('POST', 'schedule/', {'command': command, 'enabled': 'true', 'interval': 'hourly',
+                                            'minute': minute, 'description': DESCRIPTIONS[command]}, (200, 201))
+            found = self.jobs(command)
+        if len(found) != 1 or found[0].get('interval') != 'hourly' or found[0].get('enabled') is not True:
+            raise TransportError('JOB_STATE')
+        return {'id': found[0]['id'], 'interval': 'hourly', 'minute': found[0].get('minute'), 'enabled': True}
+
+    def run_soon(self, now=None, delay=4, command=LOTTE_JOB_COMMAND):
+        """The hourly job at `delay` minutes from now, so its first run comes right after the install."""
+        import datetime
+        now = now or datetime.datetime.now(datetime.timezone.utc)
+        minute = (now.minute + delay) % 60
+        (job,) = self.jobs(command)
+        self.json('PATCH', 'schedule/%d/' % job['id'], {'minute': minute})
+        return {'id': job['id'], 'minute': minute}
+
+    def remove_job(self, command=LOTTE_JOB_COMMAND):
+        for task in self.jobs(command):
+            self.request('DELETE', 'schedule/%d/' % task['id'], allowed=(200, 202, 204, 404))
+        if self.jobs(command):
+            raise TransportError('JOB_LEFT')
+
     def file(self, path, missing=False):
         if not str(path).startswith(INBOX+'/') or '..' in PurePosixPath(path).parts:
             raise TransportError('INBOX_SCOPE')
@@ -104,7 +138,7 @@ class API:
     def upload(self, path, payload):
         if not str(path).startswith(INBOX+'/') or '..' in PurePosixPath(path).parts:
             raise TransportError('INBOX_SCOPE')
-        boundary = '----jpfaq-'+uuid.uuid4().hex
+        boundary = '----lfix-'+uuid.uuid4().hex
         content = ('--'+boundary+'\r\nContent-Disposition: form-data; name="content"; filename="'+PurePosixPath(path).name+'"\r\nContent-Type: application/octet-stream\r\n\r\n').encode()+payload+('\r\n--'+boundary+'--\r\n').encode()
         self.request('POST', 'files/path'+urllib.parse.quote(path, safe='/'), content,
                      'multipart/form-data; boundary='+boundary, (200, 201))
@@ -117,14 +151,14 @@ class API:
         for value in (bundle_sha, plan_sha, backup_sha):
             if value and not re.fullmatch(r'[0-9a-f]{64}', value):
                 raise TransportError('RUN_HASH')
-        receipt = INBOX+'/jpfaq-'+bundle_sha+'/runs/'+run_id+'/receipt-'+mode+'.json'
+        receipt = INBOX+'/lfix-'+bundle_sha+'/runs/'+run_id+'/receipt-'+mode+'.json'
         prior = self.file(receipt, missing=True)
         if prior:
             return json.loads(prior)
-        args = ['python3.10', INBOX+'/jpfaq_bootstrap.py', '--bundle', bundle_sha,
+        args = ['python3.10', INBOX+'/lfix_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
         trigger = self.json('POST', 'always_on/', {'command': shlex.join(args),
-                   'description': 'japan faq '+mode+' '+run_id, 'enabled': 'true'}, (200, 201, 202))
+                   'description': 'auction auto fix '+mode+' '+run_id, 'enabled': 'true'}, (200, 201, 202))
         trigger_id = trigger.get('id')
         if type(trigger_id) is not int or trigger_id == BOT_ID:
             raise TransportError('TRIGGER_IDENTITY')
@@ -154,6 +188,6 @@ def upload_package(api):
                 archive.writestr(entry, path.read_bytes())
     payload = output.getvalue()
     digest = sha(payload)
-    api.upload(INBOX+'/jpfaq-'+digest+'.zip', payload)
-    api.upload(INBOX+'/jpfaq_bootstrap.py', (HERE/'deployment_bootstrap.py').read_bytes())
+    api.upload(INBOX+'/lfix-'+digest+'.zip', payload)
+    api.upload(INBOX+'/lfix_bootstrap.py', (HERE/'deployment_bootstrap.py').read_bytes())
     return digest

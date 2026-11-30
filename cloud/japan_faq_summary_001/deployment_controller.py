@@ -10,12 +10,23 @@ from deployment_transport import API, HERE, canonical, sha, upload_package
 
 ROOT = HERE.parents[1]
 from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
-# Public evidence: the Japan page carries the block once with its lot card; the Korea page keeps its own FAQ.
+# Public evidence: the Korea page reads the Lotte list next to its own and a Lotte gallery from its folder; the home
+# page carries none of it.
+# Public evidence: the summary is served and the pages it feeds answer (the new numbers come with the next hourly run).
+def summary(body):
+    try:
+        value = json.loads(body)
+    except ValueError:
+        return False
+    return isinstance(value.get('countries'), dict) and 'korea' in value['countries']
+
+
 from candidate_builder import MARK
 
 
-EXPECTED = {'/video/japan.html': lambda body: body.count(MARK) == 1 and body.count('id="faq"') == 1 and 'id="kl-card"' in body,
-            '/video/korea.html': lambda body: MARK not in body and 'id="faq"' in body,
+EXPECTED = {'/video/auctions/summary.json': summary,
+            '/video/japan.html': lambda body: body.count(MARK) == 1 and body.count('id="faq"') == 1 and 'id="kl-card"' in body,
+            '/video/korea.html': lambda body: MARK not in body and 'id="kl-card"' in body,
             '/video/index.html': lambda body: MARK not in body}
 
 
@@ -58,7 +69,7 @@ def public_verify(api, bundle, backup_sha, plan):
     results={}
     for path,expected in EXPECTED.items():
         url='https://www.uaart.com.ua'+path
-        request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'UAART-JapanFaq-Verify/1'})
+        request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'UAART-AuctionAuto-Verify/1'})
         with urllib.request.urlopen(request,timeout=30) as response:
             final=urllib.parse.urlsplit(response.url)
             if response.status!=200 or (final.scheme,final.netloc,final.path)!=('https','www.uaart.com.ua',path):

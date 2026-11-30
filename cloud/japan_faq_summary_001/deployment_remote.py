@@ -1,4 +1,5 @@
-"""Bounded JAPAN-FAQ-TERMS release (the Japan page's delivery time block); preserve live data and pending requests."""
+"""Bounded JAPAN-FAQ-SUMMARY release (video/japan.html delivery time block; ua_auction_summary.py: Korea + Lotte);
+preserve live data and pending requests."""
 import argparse
 import datetime
 from contextlib import closing, contextmanager
@@ -18,7 +19,7 @@ import tempfile
 import time
 
 from deployment_transport import API, canonical, sha
-from candidate_builder import BLOCK, DEPENDENCY_SHA256, MARK, PAGES, build, is_page, unpage, targets
+from candidate_builder import ANCHOR, BLOCK, DEPENDENCY_SHA256, EDITS, INSTALLED_MODULE, MARK, MODULE, NEW, NEW_BYTES, PAGES, REPLACED, build, is_page, targets, undo, unpage
 
 ROOT = Path('/home/Carix')
 HERE = Path(__file__).resolve().parent
@@ -42,7 +43,7 @@ def read(path):
 
 def atomic(path, value, mode=0o600):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix='.jpfaq-')
+    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix='.lauto-')
     temporary = Path(name)
     try:
         with os.fdopen(descriptor, 'wb') as handle:
@@ -110,28 +111,58 @@ def prepare(directory):
         atomic(directory/'after'/name,value,mode)
     # A source-only plan stays valid across legitimate operator edits. Actual
     # CRM/page snapshots are captured again under locks at the write boundary.
-    plan = {'schema_version':'JAPAN-FAQ-INSTALL-1','files':files,
+    plan = {'schema_version':'JAPAN-FAQ-SUMMARY-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'video/japan.html: one «Часті питання» block with the delivery time (before the «Для автобізнесу» card); no other page, card, module or CRM change',
+            'site_scope':'video/japan.html: one «Часті питання» block with the delivery time (before the «Для автобізнесу» card); ua_auction_summary.py: Korea = Korea + Lotte lists, total = every car; no other page, bot, task or CRM change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
 
 
+# Runs in a separate python3.10 (the bot's interpreter) with the candidate first on the path and the live server root,
+# file writes disabled (RLIMIT_FSIZE 0): the candidate module builds the summary from the live lists, nothing written.
+SMOKE = r"""
+import importlib.util, json, resource, sys
+resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+after, root = sys.argv[1], sys.argv[2]
+spec = importlib.util.spec_from_file_location('candidate_summary', after + '/ua_auction_summary.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+from pathlib import Path
+value = module.build(Path(root))
+size = lambda rel: len((module.read(Path(root), rel) or []))
+print(json.dumps({'korea': value['countries'].get('korea', {}).get('total'), 'korea_list': size('video/korea/lots.json'),
+                  'lotte_list': size('video/lotte/lots.json'), 'total': value['total'],
+                  'countries': sorted(value['countries'])}))
+"""
+
+
 def smoke(directory):
-    """The Japan page gets the block once, right before the «Для автобізнесу» card, and nothing else; the block taken out
-    gives the page back byte for byte; the lot card stays."""
+    """The Japan page gets the block once before the business card and nothing else (taken out: the page as it was); the
+    candidate module compiles and, with writes disabled, counts Korea as the Korea list plus the Lotte list."""
     plan = json.loads(read(directory/'plan.json'))
-    names = sorted(plan['files'])
-    after, before = directory/'after', directory/'before'
+    after = directory/'after'
+    for name in plan['files']:
+        if name.endswith('.py'):
+            compile(read(after/name), name, 'exec')
+    before = directory/'before'
     text = lambda folder, name: read(folder/name).decode('utf-8')
-    value = {'files': names,
-             'block_once': sum(text(after, n).count(MARK) == 1 and text(after, n).count('id="faq"') == 1 for n in names),
-             'before_biz': sum((BLOCK + '<section class="kr-sec"><div class="kr-card kr-biz">') in text(after, n) for n in names),
-             'only_the_block': sum(unpage(text(after, n)) == text(before, n) for n in names),
-             'lot_card': sum(text(after, n).count('id="kl-card"') == 1 for n in names)}
-    if names != sorted(PAGES) or any(value[k] != len(PAGES) for k in value if k != 'files'):
-        raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:300])
+    page_value = {'block_once': all(text(after, n).count(MARK) == 1 and text(after, n).count('id="faq"') == 1 for n in PAGES),
+                  'before_biz': all((BLOCK + ANCHOR) in text(after, n) for n in PAGES),
+                  'only_the_block': all(unpage(text(after, n)) == text(before, n) for n in PAGES),
+                  'lot_card': all(text(after, n).count('id="kl-card"') == 1 for n in PAGES)}
+    if not all(page_value.values()):
+        raise DeploymentError('SMOKE_PAGE:' + json.dumps(page_value))
+    result = subprocess.run(['python3.10', '-B', '-c', SMOKE, str(after), str(ROOT)], capture_output=True, text=True,
+                            timeout=120, check=False, cwd=str(directory))
+    if result.returncode != 0:
+        raise DeploymentError('SMOKE:' + result.stderr.strip()[-300:])
+    run = json.loads(result.stdout.strip().splitlines()[-1])
+    value = {'files': sorted(plan['files']), 'run': run, 'page': page_value}
+    if (value['files'] != sorted(tuple(REPLACED) + PAGES) or plan['files'][MODULE]['before'] != INSTALLED_MODULE
+            or run['korea'] != run['korea_list'] + run['lotte_list'] or not run['lotte_list']
+            or 'korea' not in run['countries']):
+        raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:400])
     return value
 
 
@@ -219,7 +250,7 @@ def writer_exclusion():
         lock.close()
 
 
-JOB_LOCKS = ('.korea_auction_job.lock', '.japan_auction_job.lock', '.usa_auction_job.lock')
+JOB_LOCKS = ('.korea_auction_job.lock', '.japan_auction_job.lock', '.usa_auction_job.lock', '.lotte_auction_job.lock')
 
 
 @contextmanager
@@ -266,7 +297,8 @@ def no_bot_processes():
         time.sleep(1)
 
 
-def restore(directory, plan):
+def restore(directory, plan, api=None):
+    # SUMMARY-LOTTE-001: the hourly task stays; only the module goes back
     for relative,digest in plan['protected'].items():
         if sha(read(ROOT/relative)) != digest:
             raise DeploymentError('PROTECTED_CHANGED:'+relative)
@@ -306,7 +338,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             with jobs_stopped(), writer_exclusion():
                 before=protected_data(plan)
                 if mode=='rollback' or applied:
-                    restore(directory,plan)
+                    restore(directory,plan,api)
                     result={'status':'PASS' if mode=='rollback' else 'FAIL',
                             'restored':True,'interrupted_install':applied}
                 else:
@@ -320,7 +352,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                         if protected_data(plan)!=before: raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_INSTALL')
                         result={'status':'PASS','installed':True}
                     except BaseException:
-                        restore(directory,plan);applied=False
+                        restore(directory,plan,api);applied=False
                         raise
                 if protected_data(plan)!=before:
                     raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_OPERATION')
@@ -331,7 +363,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             result={'status':'FAIL','error':type(error).__name__+':'+str(error)[:180]}
             if applied:
                 try:
-                    with jobs_stopped(), writer_exclusion(): restore(directory,plan)
+                    with jobs_stopped(), writer_exclusion(): restore(directory,plan,api)
                     result['restored']=True
                 except Exception as restore_error:
                     result['rollback_error']=type(restore_error).__name__+':'+str(restore_error)[:160]
