@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-TERMS-PREFLIGHT-20261130-R2.d9d5317d45884ef57fd5d88232009587efe1f4b16372d3142d82a8b85670b978.json",
+  "autostart_ledger_sha256": "489e1d6ec94251f9a66346e25f2b174df7614a46b99a8179c27419de53a13efe",
+  "autostart_source_commit": "1bd7ab6d09c0074da7f50505254d5f84168f19c2",
+  "created_at": "2026-11-30T16:46:45Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46465367105",
+    "task_id": "JAPAN-TERMS-PREFLIGHT-20261130-R2",
+    "task_sha256": "d9d5317d45884ef57fd5d88232009587efe1f4b16372d3142d82a8b85670b978"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-33d5608ff44d87a2-0e6a14e3353b2f82",
+  "request_path": "tasks/requests/JAPAN-TERMS-PREFLIGHT-20261130-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:33d5608ff44d87a2"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
