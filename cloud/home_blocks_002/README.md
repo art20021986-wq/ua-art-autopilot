@@ -185,3 +185,5 @@ H1 «АВТО ПІД ЗАМОВЛЕННЯ · УКРАЇНА ТА ГРУЗІЯ» 
 - 30.11 09:15Z превью R5 (run 46388777259) — FAIL на validate: DEPENDENCY_SHA_MISMATCH release_constants.py (сессия 50
   влила заявку R6 и изменила release_constants.py, пока R5 ждало в очереди). Ничего не выполнялось. Урок: пока
   заявка в полёте — файлы пакета не менять. Дальше: после FINISHED TICKER-LAZY-INSTALL (45) — превью R6 → install.
+- 30.11 ~10:05Z УСТАНОВЛЕНО: HOME-BLOCKS2-INSTALL-20261129 FINISHED (run 46394887368), live_verify PASS, бот running, CRM без
+  изменений. Живая проверка и фото: cloud/photos/50-HOME-BLOCKS2-live-phone.jpg, -pc.jpg.
