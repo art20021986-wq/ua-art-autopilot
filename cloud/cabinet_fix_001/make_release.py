@@ -29,7 +29,8 @@ DEPENDENCIES = [P + n for n in ('cabinet_manager.py', 'cabinet_mirror.py', 'cand
 TESTS = [P + n for n in ('test_deployment.py', 'test_cabinet_fix.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # The owner's words in this chat, filled in when the owner says «Да» to the install (event uuid; coordinator «можно»).
-APPROVAL = 'PENDING'
+APPROVAL = ('2026-11-30 09:20:11Z in chat 51, event f8ff14ce-68c6-47b5-a18e-f0a49acd6032, «Первый да, второй да, конечно, '
+            'либо я, либо Олег» (install stage 1 by the screenshots 80-CABFIX1-*; «✏ Авто клієнта» kept for the managing users)')
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
