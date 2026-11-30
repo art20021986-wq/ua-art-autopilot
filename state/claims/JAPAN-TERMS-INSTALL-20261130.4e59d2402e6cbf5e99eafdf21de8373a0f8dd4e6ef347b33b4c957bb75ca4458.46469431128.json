@@ -1,0 +1,93 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-TERMS-INSTALL-20261130.4e59d2402e6cbf5e99eafdf21de8373a0f8dd4e6ef347b33b4c957bb75ca4458.json",
+  "autostart_ledger_sha256": "ad22456c52a63d363424c22a7d3215dc95aa9cddaf8606a11a17694b61ce14bc",
+  "autostart_source_commit": "5b3f3cb45eadfebd7b44bd71f210d5ea8012d032",
+  "created_at": "2026-11-30T17:08:02Z",
+  "critical_gate_evidence_sha256": "f18197ceb8a74ac0fdbbff2c721961fbb76cf234adeb6bf3970e12f91aaded42",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T17:09:42Z",
+  "heartbeat_sequence": 6,
+  "identity": {
+    "run_id": "46469431128",
+    "task_id": "JAPAN-TERMS-INSTALL-20261130",
+    "task_sha256": "4e59d2402e6cbf5e99eafdf21de8373a0f8dd4e6ef347b33b4c957bb75ca4458"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 260.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 237.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46469431128-4e59d2402e6cbf5e",
+  "production_transaction_path": "state/transactions/JAPAN-TERMS-INSTALL-20261130.4e59d2402e6cbf5e99eafdf21de8373a0f8dd4e6ef347b33b4c957bb75ca4458.46469431128.json",
+  "production_transaction_status": "PREPARING",
+  "queue_key": "catalog_renderer-575f1c34b9ed81f8",
+  "receipt_path": "state/receipts/JAPAN-TERMS-INSTALL-20261130.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/JAPAN-TERMS-INSTALL-20261130.json",
+  "request_sha256": "4e59d2402e6cbf5e99eafdf21de8373a0f8dd4e6ef347b33b4c957bb75ca4458",
+  "resource_locks": [
+    "CATALOG_RENDERER"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "4bba4740ddc5dec0efe955f1c5689b095a29650f",
+  "storage_preflight": {
+    "age_seconds": 452.25,
+    "allowed": true,
+    "evidence_path": "state/storage/JAPAN-TERMS-INSTALL-20261130.json",
+    "evidence_sha256": "1cf8986c5255e39bf1862ba89d1b631c7e01fd7e44be280535bb62e9bce39eab",
+    "free_bytes": 14848077312,
+    "heavy": true,
+    "measured_at": "2026-11-30T17:02:08.249131+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 134217728,
+    "status": "PASS",
+    "usage_percent": 57.576921965714284
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
+    "file_sha256": {
+      "cloud/japan_terms_001/candidate_builder.py": "fe613057eb69f9a91cfc7e9735f508f8830887271239c770abd594195e791e7c",
+      "cloud/japan_terms_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/japan_terms_001/deployment_bootstrap.py": "4b707289a0d1ca02edc952833a95ae2847e83cdd12345797007bf3faf90977d0",
+      "cloud/japan_terms_001/deployment_remote.py": "907faa7eabd9ed689181de26364103c74cb3ceb9e19d7bc9ea4b1f7e4d49ae0f",
+      "cloud/japan_terms_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/japan_terms_001/deployment_transport.py": "abec9e111516a2239bc6d616699c5cbfd2434e60138ec468679061a0014f035d",
+      "cloud/japan_terms_001/edit_terms.py": "9f87b1226551096a80156b648b433d52d218e913ca0a238869bc099c76510ba4",
+      "cloud/japan_terms_001/edits.py": "265393a467603c880a9a616f6760dabae7962c2898eabbd6cf794ec91c9490ef",
+      "cloud/japan_terms_001/make_release.py": "8d05b33fb74a57aaabe4a217b826281e2bc2af512c5a1135505ea9a208873b85",
+      "cloud/japan_terms_001/release_constants.py": "edd630956b5f024ec75b9a22d88b087a3b27c0c4c7961fa7b140afdaec8e3e35",
+      "cloud/japan_terms_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/japan_terms_001/test_release.py": "81ac46810ef47db4e8ccc90220a4094c3c2dcd9b98bd7200f278d7b541c101ab",
+      "cloud/japan_terms_001/test_terms.py": "10365dddf178440ae985712a3cb22830f198cabb6c37b6260410a328bb725dbc",
+      "cloud/japan_terms_001/ua_country_terms.py": "738406ce255e3222e28eb73c06b3c1a0736282e055427af8afde5ece9d73ab28"
+    }
+  },
+  "updated_at": "2026-11-30T17:09:42Z"
+}
