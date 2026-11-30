@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "e196ed961914580e9f6dff97bb881cefc5e0282267471f3621442536e3de2b2b",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T13:28:34Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-30T13:35:05Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46428088224",
     "task_id": "AUCTION-SEO-INSTALL-20261130",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46428088224-24c6a402514b49cf",
   "production_transaction_path": "state/transactions/AUCTION-SEO-INSTALL-20261130.24c6a402514b49cf1992e78ee117dadefc36c0b57657fbd132dc831684ce47f1.46428088224.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-64fe05a3c68d8cbf-e0a159782525bd58",
   "receipt_path": "state/receipts/AUCTION-SEO-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -96,5 +96,5 @@
       "cloud/auction_seo_001/ua_auction_schema.py": "db758eb1efb4165026a4f318c23a90cf73af665f3f23898b84f06c904916b20a"
     }
   },
-  "updated_at": "2026-11-30T13:28:34Z"
+  "updated_at": "2026-11-30T13:35:05Z"
 }
