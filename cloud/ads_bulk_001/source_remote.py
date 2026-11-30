@@ -15,6 +15,12 @@
    request's keyword_limit, up to MAX_LIMIT). Above PER_DAY all missing USA groups are created in the same run. The API
    does not tell the developer token level, so a quota answer (HTTP 429 / RESOURCE_EXHAUSTED / quotaError) stops all
    sending at once, without a failure: status PASS_PARTIAL, access_level_hint EXPLORER_LIMIT_REACHED.
+6. 2026-11-29 (KOREA-KW-MILLION): the Korea plan's source is a parameter of the run (--korea-source, --korea-top; the
+   request's korea_source / korea_top): 'plan' (default, as before) or 'million' = keywords.korea_order (the plan, then
+   the best N of the million generator strictly by score: each night the next most relevant; owner 30.11 «да»). With
+   'million' Korea is checked by keyword TEXT across the whole campaign (a text already in any group is never added
+   to another), and the new groups (in the order of their best keyword) are created with one ad each, at most
+   MILLION_NEW_GROUPS a night (MILLION_NEW_GROUPS_BASIC above PER_DAY) — the same pattern as the USA groups.
 State before and after in the report; budget and other settings unchanged. No site, CRM or bot change.
 """
 import argparse
@@ -43,6 +49,16 @@ AUCTION_HEAD = {'uk': ['Лоти аукціонів Кореї щодня', 'Ц�
                        'Курс НБУ щодня'],
                 'ru': ['Лоты аукционов Кореи ежедневно', 'Цены и фото каждого лота', 'Фильтр: марка, модель, год',
                        'Курс НБУ каждый день']}
+# A default night: 2 400 keywords + 200 group/ad operations + 80 USA + reads stays under Explorer's 2 880. Basic (limit
+# above PER_DAY): 12 000 keywords + 400 + 228 (all USA groups) + ~60 reads ≈ 12 700 of 15 000 — the 194 new groups of the
+# best 60 000 are created in one night.
+MILLION_NEW_GROUPS = 100
+MILLION_NEW_GROUPS_BASIC = 200
+# Words not to use in the new groups' ads (refused or flagged by Google: gambling, «offer» CTA, rates, «lots daily»).
+FLAGGED = re.compile(r'(?i)\bставк|отримайте пропозицію|получите предложение|курс нбу'
+                     r'|лот\w*\b.*\b(щодня|ежедневно|каждый день)')
+CITY = {'uk': 'Місто — ', 'ru': 'Город — '}
+GENERAL = {'UA — Корея — загальні': 'Авто з Кореї у Києві', 'RU — Корея — общие': 'Авто из Кореи в Киеве'}
 HUB = {'uk': plan.SITE + 'seo/ua/avto-z-korei-do-kyieva-pid-kluch.html',
        'ru': plan.SITE + 'seo/ru/avto-iz-korei-v-kiev-pod-kluch.html'}
 CAMPAIGN = ("SELECT campaign.resource_name, campaign.target_spend.cpc_bid_ceiling_micros, campaign_budget.amount_micros "
@@ -97,21 +113,55 @@ def state(customer, headers, opener=urllib.request.urlopen, names=NAMES):
             'with_ads': {r['adGroup']['name'] for r in read(customer, headers, ADS % names, opener)}}
 
 
-def ad_texts(group):
+def base(group):
+    """The group without its part number: «UA — Hyundai Starex — 2» → «UA — Hyundai Starex»."""
+    found = keywords.PART.fullmatch(group)
+    return found.group(1) if found else group
+
+
+def ad_texts(group, new=False):
+    """(lang, headlines, descriptions). new: a group of the million source (city «UA — Місто — Львів», general «UA —
+    Корея — загальні», model «UA — Kia Morning», parts «… — 2»): the same approved texts, without the FLAGGED ones."""
     lang = 'uk' if group.startswith('UA') else 'ru'
     auction = group.startswith(tuple(keywords.AUCTION.values()))
-    brand = group.rsplit(' — ', 1)[1] if auction else group.split(' — ', 1)[1]
+    name = base(group) if new else group
+    brand = name.rsplit(' — ', 1)[1] if auction else name.split(' — ', 1)[1]
+    korea = 'з Кореї' if lang == 'uk' else 'из Кореи'
     first = {'Інші марки з Кореї': 'Будь-яка марка з Кореї', 'Другие марки из Кореи': 'Любая марка из Кореи'}.get(
-        brand, '%s %s' % (brand, 'з Кореї' if lang == 'uk' else 'из Кореи'))
+        brand, '%s %s' % (brand, korea))
+    if new and name in GENERAL:
+        first = GENERAL[name]
+    elif new and brand.startswith(CITY[lang]):
+        first = '%s %s' % ('Авто з Кореї' if lang == 'uk' else 'Авто из Кореи', brand[len(CITY[lang]):])
+    elif new and len(first) > 30:  # «Renault Samsung Arkana з Кореї»: the model alone
+        make = next((m for m in keywords.BRANDS if brand.startswith(m + ' ')), '')
+        first = '%s %s' % (brand[len(make):].strip(), korea)
     head = ([first, 'Авто з Кореї під ключ'] + plan.UK_HEAD) if lang == 'uk' else \
         ([first, 'Авто из Кореи под ключ'] + plan.RU_HEAD)
     if auction:
         head = [first] + AUCTION_HEAD[lang] + head[1:]
-    head = [h for n, h in enumerate(head) if len(h) <= 30 and h not in head[:n]][:15]
-    return lang, head, plan.UK_DESC if lang == 'uk' else plan.RU_DESC
+    head = [h for n, h in enumerate(head) if len(h) <= 30 and h not in head[:n] and not (new and FLAGGED.search(h))]
+    return lang, head[:15], plan.UK_DESC if lang == 'uk' else plan.RU_DESC
 
 
-def first_operations(customer, current):
+def landing(group, lang, new=False):
+    """Auction groups → the lots page; a new group of a model with its own page (plan.MODELS, also its parts) → that
+    page; the rest → the «під ключ» hub of the language."""
+    if group.startswith(tuple(keywords.AUCTION.values())):
+        return AUCTION_PAGE
+    if new:
+        model = base(group).split(' — ', 1)[1]
+        for entry in plan.MODELS:
+            if entry[1] == model:
+                return plan.SITE + ('seo/ua/%s.html' % entry[4] if lang == 'uk' else 'seo/ru/%s.html' % entry[5])
+    return HUB[lang]
+
+
+def first_operations(customer, current, korea=None, cap=MILLION_NEW_GROUPS):
+    """Ceiling, negatives, the missing Korea groups with one ad each (korea: keywords.korea_order(…) — the groups not in
+    keywords.plan() in the order of their best keyword, at most cap a night) and an ad for a group without one."""
+    old = keywords.plan()
+    korea = list(old) if korea is None else list(dict.fromkeys(g for g, _ in korea))
     campaign = current['campaign']
     ops = []
     if int(campaign.get('targetSpend', {}).get('cpcBidCeilingMicros', 0)) != CEILING_MICROS:
@@ -122,32 +172,46 @@ def first_operations(customer, current):
                                                        'keyword': {'text': w, 'matchType': 'PHRASE'}}}}
             for w in keywords.NEGATIVE_MORE if w not in current['negatives']]
     def ad(group, ad_group):
-        lang, head, desc = ad_texts(group)
-        auction = group.startswith(tuple(keywords.AUCTION.values()))
+        lang, head, desc = ad_texts(group, group not in old)
         return {'adGroupAdOperation': {'create': {'adGroup': ad_group, 'status': 'ENABLED', 'ad': {
-            'finalUrls': [AUCTION_PAGE if auction else HUB[lang]],
+            'finalUrls': [landing(group, lang, group not in old)],
             'responsiveSearchAd': {'headlines': [{'text': h} for h in head],
                                    'descriptions': [{'text': d} for d in desc],
                                    'path1': 'korea', 'path2': 'kyiv' if lang == 'uk' else 'kiev'}}}}}
-    for n, group in enumerate(g for g in keywords.plan() if g not in current['groups']):
+    missing = [g for g in korea if g not in current['groups']]
+    missing = [g for g in missing if g in old] + [g for g in missing if g not in old][:cap]
+    for n, group in enumerate(missing):
         temp = 'customers/%s/adGroups/-%d' % (customer, 700 + n)
         ops.append({'adGroupOperation': {'create': {'resourceName': temp, 'name': group, 'status': 'ENABLED',
                                                     'campaign': campaign['resourceName'], 'type': 'SEARCH_STANDARD'}}})
         ops.append(ad(group, temp))
     # 2026-11-27: groups that exist without an ad (the refused ones) get one.
-    ops += [ad(g, current['groups'][g]) for g in keywords.plan()
+    ops += [ad(g, current['groups'][g]) for g in korea
             if g in current['groups'] and g not in current.get('with_ads', set(current['groups']))]
     return ops
 
 
-def keyword_operations(current, limit=None, groups=None):
-    """Korea by default; for USA groups=usa.waiting(current) limited to the groups that exist (nothing twice by text)."""
+def waiting(current, korea):
+    """[(group, keyword)] of korea (keywords.korea_order) not yet anywhere in the campaign (by text, across all groups),
+    in its order."""
+    texts = {keywords.norm(k) for _, k in current['keywords']}
+    return [(g, k) for g, k in korea if keywords.norm(k) not in texts]
+
+
+def keyword_operations(current, limit=None, groups=None, korea=None):
+    """Korea by default; for USA groups=usa.waiting(current) (round robin); for the million korea=keywords.korea_order(…):
+    the next `limit` strictly in its order (by relevance). Both by text, limited to the groups that exist."""
+    limit = keywords.PER_DAY if limit is None else limit
+    if korea is not None:
+        return [{'adGroupCriterionOperation': {'create': {'adGroup': current['groups'][g], 'status': 'ENABLED',
+                                                          'keyword': {'text': k, 'matchType': 'PHRASE'}}}}
+                for g, k in [p for p in waiting(current, korea) if p[0] in current['groups']][:limit]]
     have = current['keywords'] if groups is None else frozenset()
     if groups is not None:
         groups = {g: ks for g, ks in groups.items() if g in current['groups']}
     return [{'adGroupCriterionOperation': {'create': {'adGroup': current['groups'][g], 'status': 'ENABLED',
                                                       'keyword': {'text': k, 'matchType': 'PHRASE'}}}}
-            for g, k in keywords.today(have, keywords.PER_DAY if limit is None else limit, groups)
+            for g, k in keywords.today(have, limit, groups)
             if g in current['groups']]
 
 
@@ -236,11 +300,13 @@ KEYWORD_ROWS = ("SELECT ad_group.name, ad_group_criterion.resource_name, ad_grou
 GENERIC = ('UA — Будь-яка модель з Кореї', 'RU — Любая модель из Кореи', 'UA — Корея під ключ', 'RU — Корея под ключ')
 
 
-def redundant(rows):
+def redundant(rows, korea=None):
     """Resource names of duplicate keywords (Google's «remove redundant keywords», owner «сделай все, как хочет Google»):
     an exact keyword whose text is also a phrase keyword in the same group, and the same text and match type in more than
-    one group (the copy kept: the group the plan puts it in, else a specific group over a generic one)."""
-    plan_group = {k: g for g, ks in keywords.plan().items() for k in ks}
+    one group (the copy kept: the group the plan puts it in, else a specific group over a generic one). korea: the order
+    of the run (keywords.korea_order — unique by text, so every text has one place)."""
+    plan_group = {k: g for g, ks in keywords.plan().items() for k in ks} if korea is None else \
+        {k: g for g, k in korea}
     by_group, by_text = {}, {}
     for r in rows:
         g, c = r['adGroup']['name'], r['adGroupCriterion']
@@ -281,22 +347,25 @@ def summary(current):
             'negatives': len(current['negatives']), 'groups_without_ad': sorted(set(groups) - current.get('with_ads', set(groups)))}
 
 
-def run(keys, opener=urllib.request.urlopen, limit=None):
+def run(keys, opener=urllib.request.urlopen, limit=None, source='plan', top=None):
     limit = keywords.PER_DAY if limit is None else limit
+    top = (keywords.MILLION_TOP if top is None else top) if source == 'million' else None
+    korea = keywords.korea_order(source, top) if source == 'million' else None  # None: keywords.plan() as before
     token, _ = check.access_token(keys, opener)
     headers = {'Authorization': 'Bearer ' + token, 'developer-token': keys['developer_token'],
                'login-customer-id': keys['login_customer_id'], 'Content-Type': 'application/json'}
     customer = keys['customer_id']
     before = state(customer, headers, opener)
-    value = {'limit': limit, 'before': summary(before), 'steps': [], 'duplicates_removed': 0,
-             'usa': {'steps': []}}
+    value = {'limit': limit, 'korea_source': source, 'korea_top': top, 'before': summary(before), 'steps': [],
+             'duplicates_removed': 0, 'usa': {'steps': []}}
     sent = {'korea': [0, 0], 'usa': [0, 0]}  # [operations sent, refused by Google] of the keywords
     try:
-        first = first_operations(customer, before)
+        first = first_operations(customer, before, korea,
+                                 MILLION_NEW_GROUPS if limit <= keywords.PER_DAY else MILLION_NEW_GROUPS_BASIC)
         if first:
             stop(value['steps'], 'first', mutate(customer, headers, first, opener,
                                                   {r: n for n, r in before['groups'].items()}))
-        remove = redundant(read(customer, headers, KEYWORD_ROWS % NAMES, opener))
+        remove = redundant(read(customer, headers, KEYWORD_ROWS % NAMES, opener), korea)
         for start in range(0, len(remove), CHUNK):
             result = stop(value['steps'], 'duplicates_%d' % start, mutate(
                 customer, headers, [{'adGroupCriterionOperation': {'remove': r}} for r in remove[start:start + CHUNK]],
@@ -312,11 +381,12 @@ def run(keys, opener=urllib.request.urlopen, limit=None):
             stop(value['usa']['steps'], 'groups', mutate(customer, headers, new_groups, opener,
                                                           {r: n for n, r in usa_before['groups'].items()}))
         middle, usa_middle = state(customer, headers, opener), state(customer, headers, opener, usa.NAMES)
-        korea_part, usa_part = keywords.split(len(keyword_operations(middle, 10 ** 6)),
+        korea_part, usa_part = keywords.split(len(keyword_operations(middle, 10 ** 6, korea=korea)),
                                               len(keyword_operations(usa_middle, 10 ** 6, usa.waiting(usa_middle))),
                                               limit)
         value['split'] = {'korea': korea_part, 'usa': usa_part}
-        send(customer, headers, keyword_operations(middle, korea_part), value['steps'], opener, sent['korea'])
+        send(customer, headers, keyword_operations(middle, korea_part, korea=korea), value['steps'], opener,
+             sent['korea'])
         send(customer, headers, keyword_operations(usa_middle, usa_part, usa.waiting(usa_middle)),
              value['usa']['steps'], opener, sent['usa'])
     except QuotaStop as error:
@@ -337,8 +407,10 @@ def run(keys, opener=urllib.request.urlopen, limit=None):
     value['after'], value['usa']['after'] = summary(after), summary(usa_after)
     usa_start = value['usa'].get('before', value['usa']['after'])
     value['added_now'] = value['after']['keywords'] - value['before']['keywords'] + value['duplicates_removed']
-    value['plan_total'] = sum(map(len, keywords.plan().values()))
-    value['left_for_next_run'] = len(keyword_operations(after, limit=10 ** 6))
+    value['plan_total'] = sum(map(len, keywords.plan().values())) if korea is None else len(korea)
+    # the million: also the keywords of the groups still to be created
+    value['left_for_next_run'] = len(keyword_operations(after, limit=10 ** 6)) if korea is None else \
+        len(waiting(after, korea))
     usa_added = value['usa']['after']['keywords'] - usa_start['keywords']
     value['countries'] = {
         'korea': {'added_tonight': value['added_now'], 'refused_by_google': sent['korea'][1],
@@ -376,15 +448,16 @@ def send(customer, headers, ops, steps, opener, counts):
         counts[1] += result['refused']
 
 
-def report(path=check.KEYS_PATH, opener=urllib.request.urlopen, limit=None):
+def report(path=check.KEYS_PATH, opener=urllib.request.urlopen, limit=None, source='plan', top=None):
     keys = json.loads(Path(path).read_text(encoding='utf-8'))
     if not all(keys.get(n) for n in check.KEY_NAMES + ('login_customer_id', 'customer_id')):
         return json.dumps({'status': 'KEYS_INCOMPLETE'})
     try:
-        value = run(keys, opener, limit)
+        value = run(keys, opener, limit, source, top)
     except QuotaStop as error:  # the quota answered the first read: nothing was sent, nothing changed
         value = {'status': 'PASS_PARTIAL', 'limit': limit or keywords.PER_DAY, 'quota_stop': str(error)[:300],
-                 'operations_accepted': 0, 'access_level_hint': 'EXPLORER_LIMIT_REACHED'}
+                 'operations_accepted': 0, 'access_level_hint': 'EXPLORER_LIMIT_REACHED', 'korea_source': source,
+                 'korea_top': (top or keywords.MILLION_TOP) if source == 'million' else None}
     except check.CheckError as error:
         value = {'status': 'FAIL', 'error': str(error)}
     return check.clean(value, keys)
@@ -394,11 +467,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--run', required=True)
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--korea-source', choices=keywords.SOURCES, default='plan')
+    parser.add_argument('--korea-top', type=int)
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+', args.run):
         raise SystemExit('RUN_ID')
     if args.limit is not None and not 1 <= args.limit <= MAX_LIMIT:
         raise SystemExit('LIMIT')
+    if args.korea_top is not None and (args.korea_source != 'million' or not 1 <= args.korea_top <= keywords.MAX_TOP):
+        raise SystemExit('KOREA_TOP')
     resource.setrlimit(resource.RLIMIT_CPU, (240, 250))
     work = HERE / 'runs' / args.run
     work.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -406,7 +483,7 @@ def main():
     if receipt.exists():
         return 0
     try:
-        value = json.loads(report(limit=args.limit))
+        value = json.loads(report(limit=args.limit, source=args.korea_source, top=args.korea_top))
     except Exception as error:
         value = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
     value.update(run_id=args.run, mode='probe', safe_to_stop=True, remote_write_count=1)

@@ -6,7 +6,13 @@ Renault Korea / Samsung, SsangYong / KGM, and the imports there) × buyer phrasi
 Cyrillic spellings as people type them. One group per brand and language; the five models with their own page keep
 their groups. PER_DAY is the default night (Explorer API level: about 2 880 operations a day); a run may carry its own
 limit (source_remote --limit, Basic access).
+
+2026-11-29 (KOREA-KW-MILLION): korea_plan(source, top) — 'plan' (default) is plan() as before; 'million' is plan() and
+after it the best `top` keywords of korea_million.py (a copy of cloud/korea_kw_million_001/generator.py) whose text is
+not already in plan() (8 241 of the million are). Pure and deterministic.
 """
+import functools
+import re
 BRANDS = {
     'Hyundai': (['hyundai', 'хюндай', 'хендай', 'хундай', 'хьюндай'],
                 ['sonata', 'avante', 'elantra', 'grandeur', 'tucson', 'santa fe', 'palisade', 'kona', 'venue', 'casper',
@@ -144,3 +150,57 @@ def split(left_korea, left_usa, total=None):
     total = PER_DAY if total is None else total
     korea = min(left_korea, max(total // 2, total - left_usa))
     return korea, min(left_usa, total - korea)
+
+
+SOURCES = ('plan', 'million')
+MILLION_TOP = 60000  # cloud/korea_kw_million_001/README.md: the best 60 000 by score (55 070 not in plan())
+MAX_TOP = 2000000  # above the million's size = all of it
+GROUP_LIMIT = 20000  # Google: keywords (targeting items) in one ad group
+PART = re.compile(r'(.+) — ([0-9]+)')  # a part of a split group: «UA — Hyundai Sonata — 2»
+
+
+def norm(text):
+    return ' '.join(str(text).lower().replace('ё', 'е').split())
+
+
+@functools.lru_cache(maxsize=2)
+def _million(top):
+    """((group, keyword), …) of the generator's best `top`, the highest score first (ties: generation order) — the same
+    rows as korea_million.plan_groups(top=top)."""
+    import korea_million
+    return tuple((r['group'], r['keyword']) for r in korea_million.ranked(korea_million.generate())[:top])
+
+
+def korea_order(source='million', top=MILLION_TOP):
+    """[(group, keyword)] in loading order (owner 30.11 «да»: by relevance): plan() first (round robin, as today()),
+    then the million strictly by generator score, without a text already taken; a group that would pass GROUP_LIMIT
+    with the old keywords spills into its next part «— 2», «— 3»…"""
+    if source != 'million' or type(top) is not int or not 1 <= top <= MAX_TOP:
+        raise ValueError('KOREA_SOURCE')
+    current = plan()
+    pairs = today(frozenset(), 10 ** 9, current)
+    seen = {norm(k) for _, k in pairs}
+    sizes = {g: len(ks) for g, ks in current.items()}
+    for group, word in _million(top):
+        if norm(word) in seen:
+            continue
+        seen.add(norm(word))
+        target = group
+        base, part = (PART.fullmatch(group) or PART.fullmatch(group + ' — 1')).groups()
+        part = int(part)
+        while sizes.get(target, 0) >= GROUP_LIMIT:
+            part += 1
+            target = '%s — %d' % (base, part)
+        sizes[target] = sizes.get(target, 0) + 1
+        pairs.append((target, word))
+    return pairs
+
+
+def korea_plan(source='plan', top=MILLION_TOP):
+    """{group: [keyword]}: plan(), and for 'million' korea_order() grouped (groups in the order of their best keyword)."""
+    if source == 'plan':
+        return plan()
+    groups = {}
+    for group, word in korea_order(source, top):
+        groups.setdefault(group, []).append(word)
+    return groups

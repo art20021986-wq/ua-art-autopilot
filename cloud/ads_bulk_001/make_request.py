@@ -4,6 +4,8 @@
 Usage: python3 cloud/ads_bulk_001/make_request.py request 20261025[-R2]   # after merge to main:
        python3 cloud/ads_bulk_001/make_request.py launch 20261025[-R2]
        python3 cloud/ads_bulk_001/make_request.py request 20261128-BIG --limit 12000   # one big run (Basic access)
+       python3 cloud/ads_bulk_001/make_request.py request 20261130-KOREA60K --limit 12000 --korea-source million \
+           --korea-top 60000   # Korea from the million generator: the plan + its best 60 000
 """
 import argparse
 import datetime
@@ -11,7 +13,7 @@ import hashlib
 import json
 
 P = 'cloud/ads_bulk_001/'
-DEPENDENCIES = [P + 'source_remote.py', P + 'source_check.py', P + 'plan.py', P + 'keywords.py', P + 'keywords_jpus.py', P + 'usa.py', P + 'bootstrap.py', P + 'make_request.py', P + 'transport.py']
+DEPENDENCIES = [P + 'source_remote.py', P + 'source_check.py', P + 'plan.py', P + 'keywords.py', P + 'keywords_jpus.py', P + 'usa.py', P + 'bootstrap.py', P + 'make_request.py', P + 'transport.py', P + 'korea_million.py']
 TESTS = [P + 'test_ads_bulk.py']
 
 
@@ -19,7 +21,7 @@ def sha(path):
     return hashlib.sha256(open(path, 'rb').read()).hexdigest()
 
 
-def request(day, limit=None):
+def request(day, limit=None, korea_source=None, korea_top=None):
     task = 'ADS-BULK-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
@@ -47,6 +49,20 @@ def request(day, limit=None):
                                  'shared by the same rule, and all missing USA groups with their ad are created now; a '
                                  'quota answer from Google stops sending at once (PASS_PARTIAL, EXPLORER_LIMIT_REACHED). '
                                  'Japan not included.' % limit)
+    if korea_source == 'million':
+        top = 60000 if korea_top is None else korea_top
+        if not 1 <= top <= 2000000:
+            raise SystemExit('KOREA_TOP')
+        value['korea_source'], value['korea_top'] = 'million', top
+        value['title'] += ', Korea plan + best %d of the million' % top
+        value['description'] += (' KOREA-KW-MILLION (korea_source million, korea_top %d): the Korea plan is the current '
+                                 'one and then the best %d of korea_million.py (a copy of cloud/korea_kw_million_001/'
+                                 'generator.py) loaded strictly by score (owner 30.11 «да»: each night the next most '
+                                 'relevant), checked by keyword text across the whole campaign (never a second '
+                                 'group); its new groups with one ad each, at most 100 a night (200 above 2 400).'
+                                 % (top, top))
+    elif korea_top is not None:
+        raise SystemExit('KOREA_TOP')
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))
@@ -74,5 +90,8 @@ if __name__ == '__main__':
     parser.add_argument('action', choices=('request', 'launch'))
     parser.add_argument('day')
     parser.add_argument('--limit', type=int)
+    parser.add_argument('--korea-source', choices=('plan', 'million'))
+    parser.add_argument('--korea-top', type=int)
     args = parser.parse_args()
-    print(request(args.day, args.limit) if args.action == 'request' else launch(args.day))
+    print(request(args.day, args.limit, args.korea_source, args.korea_top) if args.action == 'request'
+          else launch(args.day))
