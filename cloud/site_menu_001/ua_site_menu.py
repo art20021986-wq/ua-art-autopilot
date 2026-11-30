@@ -56,6 +56,8 @@ CONTACTS = (
     ('', 'https://t.me/UA_artcompany_LLC_bot', ('Telegram',) * 3),
     ('', 'viber://chat?number=%2B380992222002', ('Viber',) * 3),
     ('', 'https://maps.app.goo.gl/8T9A5H8YCtSs5eHH8', ('Офіс на мапі', 'Офис на карте', 'ოფისი რუკაზე')),
+    # SITE-EMAIL-001 (owner 2026-11-30): the company's work email.
+    ('mail', 'mailto:uaartcompanyllc@gmail.com', ('✉️ uaartcompanyllc@gmail.com',) * 3),
 )
 _LANGS = ('uk', 'ru', 'ka')
 _HEADER = re.compile(r'<a [^>]*class="brand"|<div class=[\'"]logo[\'"]>')
@@ -162,7 +164,7 @@ def render(lang='uk', path='', root=None):
         else:
             lis.append('<li><a href="%s"%s>%s</a></li>' % (href, _current(href, path), _t(labels, lang)))
     contacts = ''.join('<a%s href="%s"%s>%s</a>' % (
-        ' class="ua-sm-call"' if cls else '', _esc(href),
+        {'call': ' class="ua-sm-call"', 'mail': ' class="ua-sm-mail"'}.get(cls, ''), _esc(href),
         ' target="_blank" rel="noopener noreferrer"' if href.startswith('https:') else '', _t(names, lang))
         for cls, href, names in CONTACTS)
     drawer = ('<dialog class="ua-sm-drawer" id="ua-sm-drawer"%s><div class="ua-sm-head">%s'
@@ -238,6 +240,10 @@ CSS = (
     '.ua-sm-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 14px;border-top:1px solid #263d59}'
     '.ua-sm-foot a{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #263d59;'
     'border-radius:12px;color:#f5f7fb!important;font-size:14px;font-weight:600;text-decoration:none!important}'
+    '.ua-sm-foot .ua-sm-mail{grid-column:1/-1}'
+    # The email in the card / order / terms header contacts (SITE-EMAIL-001, the terms page).
+    '.svyaz .ua-mail{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;'
+    'border:1px solid #263d59;border-radius:12px;color:#f5f7fb!important;text-decoration:none!important;flex-basis:100%}'
     '.ua-sm-foot .ua-sm-call{grid-column:1/-1;border-color:' + GOLD + ';color:' + GOLD + '!important}'
     # Wide screen: the row and the cabinet button; the drop-down under «Аукціони онлайн»; no ☰.
     '@media (min-width:%dpx){' % WIDE

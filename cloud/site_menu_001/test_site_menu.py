@@ -248,5 +248,20 @@ class DailyTests(unittest.TestCase):
         self.assertEqual(self.sent, [])
 
 
+class EmailTests(unittest.TestCase):
+    """SITE-EMAIL-001: the work email in the menu contacts (every page) and in the terms page's header contacts."""
+
+    def test_email(self):
+        import candidate_builder
+        block = menu.render('uk', '', site(*LIVE))
+        self.assertIn('<a class="ua-sm-mail" href="mailto:uaartcompanyllc@gmail.com">', block)
+        html = (FIX / 'info.html').read_text(encoding='utf-8')
+        out = candidate_builder.info(html)
+        self.assertEqual(out.count(candidate_builder.INFO_MAIL), 1)
+        self.assertEqual(out.replace(candidate_builder.INFO_MAIL, '', 1), html)
+        self.assertEqual(candidate_builder.info(out), out)
+        self.assertLess(out.index("<a class='karta'"), out.index(candidate_builder.INFO_MAIL))
+
+
 if __name__ == '__main__':
     unittest.main()

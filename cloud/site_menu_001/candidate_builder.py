@@ -38,6 +38,9 @@ GOLDEN = 'catalog_design_golden.html'
 PAGES = ('video/index.html', 'video/katalog.html', 'video/podbor.html', 'video/info.html', 'video/privacy.html',
          'video/korea.html', 'video/ru/korea.html', 'video/japan.html', 'video/usa.html', 'video/kabinet.html')
 KABINET = 'video/kabinet.html'
+INFO = 'video/info.html'
+# SITE-EMAIL-001 (owner 2026-11-30): the work email in the terms page's header contacts, after «Офіс на мапі».
+INFO_MAIL = ('<a class="ua-mail" href="mailto:uaartcompanyllc@gmail.com">✉️ uaartcompanyllc@gmail.com</a>')
 # The cabinet (session 51's page, agreed 2026-11-29 21:05Z): its «not logged in» line pointed to the Korea page's old
 # login line; now it says only that and an «Увійти» button opens the one login window (data-ua-login). Nothing else of
 # the cabinet (51's blocks and scripts) changes; its header gets the menu through ua_brand_home like every page.
@@ -108,6 +111,17 @@ def cabinet(html):
     return html.replace(CABINET_TEXT_SLOT, CABINET_TEXT_SLOT + CABINET_BUTTON)
 
 
+def info(html):
+    """The terms page with the email after «Офіс на мапі» in the header contacts (once)."""
+    if INFO_MAIL in html:
+        return html
+    at = html.find("<a class='karta'")
+    end = html.find('</a>', at) + 4 if at >= 0 else -1
+    if end < 4 or html.count("<a class='karta'") != 1:
+        raise ValueError('SITE_EMAIL_INFO_SLOT')
+    return html[:end] + INFO_MAIL + html[end:]
+
+
 def page(html):
     """A public page (and the golden catalogue) as the page writers will now produce it."""
     return release('ua_brand_home').apply(release('ua_korea_login').apply(html))
@@ -134,7 +148,7 @@ def build(source, dependencies):
             result[name] = edit(name, value)
             continue
         html = value.decode('utf-8')
-        changed = page(cabinet(html) if name == KABINET else html).encode('utf-8')
+        changed = page(cabinet(html) if name == KABINET else info(html) if name == INFO else html).encode('utf-8')
         if name == GOLDEN and changed == value:
             raise ValueError('SITE_MENU_GOLDEN_UNCHANGED')
         if changed != value:

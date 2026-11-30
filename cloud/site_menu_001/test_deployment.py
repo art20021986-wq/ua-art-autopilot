@@ -344,11 +344,12 @@ class RewrittenPageRollbackTests(unittest.TestCase):
         import candidate_builder
         fixtures = Path(__file__).resolve().parent/'fixtures'
         for name in ('index', 'katalog', 'korea', 'ru_korea', 'podbor', 'ua_UA-0001', 'seo_ua_kia-k5-koreya-kyiv',
-                     'kabinet'):
+                     'kabinet', 'info'):
             with self.subTest(name):
                 before = (fixtures/(name + '.html')).read_bytes()
                 newer = before.decode('utf-8').replace('</body>', '<p>new</p></body>', 1)  # a writer's edit since
-                fresh = candidate_builder.cabinet(newer) if name == 'kabinet' else newer
+                fresh = (candidate_builder.cabinet(newer) if name == 'kabinet' else candidate_builder.info(newer)
+                         if name == 'info' else newer)
                 rewritten = candidate_builder.page(fresh).encode('utf-8')
                 self.assertTrue(remote.rows_once(rewritten.decode('utf-8')))
                 self.assertNotEqual(rewritten, newer.encode('utf-8'))

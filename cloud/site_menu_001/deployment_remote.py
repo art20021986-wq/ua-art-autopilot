@@ -19,7 +19,7 @@ import tempfile
 import time
 
 from deployment_transport import API, canonical, sha
-from candidate_builder import (CABINET_BUTTON, CABINET_TEXTS, DEPENDENCY_SHA256, GOLDEN, build, golden_page, is_page,
+from candidate_builder import (CABINET_BUTTON, CABINET_TEXTS, INFO_MAIL, DEPENDENCY_SHA256, GOLDEN, build, golden_page, is_page,
                                page as current_page, release, targets)
 
 ROOT = Path('/home/Carix')
@@ -246,6 +246,8 @@ def rewind_row(value, before):
     hnav = brand.ua_header_nav  # the installed one ua_brand_home uses
     if hnav.START in text and hnav.START not in old:  # a page that had no buttons before (the cabinet)
         text = hnav.remove(text)
+    if INFO_MAIL in text and INFO_MAIL not in old:  # the terms page without the email
+        text = text.replace(INFO_MAIL, '', 1)
     if CABINET_BUTTON in text and CABINET_BUTTON not in old:  # the cabinet's login card back
         text = text.replace(CABINET_BUTTON, '', 1)
         for previous_text, new_text in CABINET_TEXTS:
