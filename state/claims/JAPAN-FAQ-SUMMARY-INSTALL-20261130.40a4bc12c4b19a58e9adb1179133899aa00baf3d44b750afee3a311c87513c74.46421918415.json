@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-FAQ-SUMMARY-INSTALL-20261130.40a4bc12c4b19a58e9adb1179133899aa00baf3d44b750afee3a311c87513c74.json",
+  "autostart_ledger_sha256": "a67ead8ff6a61daa47cf2d4d1ba0ee00258d6ac98d6959a28ab81d25195ab6f3",
+  "autostart_source_commit": "8a1d77149bf11f75ca51027e1f5971f6baebdadb",
+  "created_at": "2026-11-30T12:49:06Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T12:49:06Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46421918415",
+    "task_id": "JAPAN-FAQ-SUMMARY-INSTALL-20261130",
+    "task_sha256": "40a4bc12c4b19a58e9adb1179133899aa00baf3d44b750afee3a311c87513c74"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-63105ed4b63b14e0-0dd80e8764e655ad",
+  "receipt_path": "state/receipts/JAPAN-FAQ-SUMMARY-INSTALL-20261130.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/JAPAN-FAQ-SUMMARY-INSTALL-20261130.json",
+  "request_sha256": "40a4bc12c4b19a58e9adb1179133899aa00baf3d44b750afee3a311c87513c74",
+  "resource_locks": [
+    "PATH_SCOPE:63105ed4b63b14e0"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "ae30c2cfd0a9123d58e16f56567a11c580543cd4",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-30T12:49:06Z"
+}
