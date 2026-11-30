@@ -7,9 +7,9 @@ Telegram glue only, after «Создать новое объявление» →
    ua_sheet_ai reads them all at once;
 2. the draft shows every line (ua_japan_draft) with a «❌» button to drop it, «✏️» for a missing required field and
    for the trim; «✅ Сохранить черновик» saves only when the required fields are there;
-3. ua_japan_card creates the unpublished card (country Japan) and adds the car photos prepared by ua_car_photo
-   (seller's strip cut, mirrored if the owner chose it); the photos are first sent to this chat, which gives Telegram
-   file ids, the way every CRM photo is stored;
+   the car photos prepared by ua_car_photo (seller's strip cut, mirrored) are shown in the chat with the draft, so the
+   owner sees them before saving (that also gives the Telegram file ids, the way every CRM photo is stored);
+3. ua_japan_card creates the unpublished card (country Japan; stages as for Korea) and adds those photos;
 4. the owner and the managing admins (ua_full_access) get «🆕 Новое авто готово — укажите цену» with «💵 Указать
    цену» (the CRM's own price input) and «← Открыть карточку». Publishing stays the CRM's own button.
 While the input is open the photos do not reach the CRM's photo intake. Any other button or command ends it.
@@ -31,7 +31,7 @@ NO_KEY = 'Ключ ИИ не задан: пришлите его боту одн
 ASK_VALUE = 'Введите: %s'
 ASK_GRADE = 'Введите комплектацию.'
 SAVING = '💾 Сохраняю карточку и фото…'
-NOTICE = '🆕 <b>Новое авто готово — укажите цену</b>\n%s · 🇯🇵 %s\nНа сайте не опубликовано.'
+NOTICE = '🆕 <b>Новое авто готово — укажите цену ($)</b>\n%s · 🇯🇵 %s\nНа сайте не опубликовано.'
 log = logging.getLogger(__name__)
 
 
@@ -112,11 +112,28 @@ async def _read_job(context):
         await note.edit_text(NO_SHEET)
         return
     import ua_japan_draft
-    state.update(busy=False, draft=ua_japan_draft.build(sheet),
-                 cars=[(p, sheet['bottom_strip'][n], data[n]) for n, p in enumerate(photos)
-                       if n != sheet['sheet_index']])
+    cars = [(sheet['bottom_strip'][n], data[n]) for n in range(len(photos)) if n != sheet['sheet_index']]
+    state.update(draft=ua_japan_draft.build(sheet), cars=await _show_photos(bot, chat, cars))
+    state['busy'] = False
     text, markup = _draft_view(state)
     await note.edit_text(text, parse_mode='HTML', reply_markup=markup)
+
+
+async def _show_photos(bot, chat, cars):
+    """The car photos as they will be on the site (strip cut, mirrored), sent to the chat before saving (owner
+    2026-11-30: «присылай, чтобы я видел, как ты их сделал»); returns their Telegram ids for the card."""
+    from telegram import InputMediaPhoto
+    import ua_car_photo
+    items = []
+    try:
+        for start in range(0, len(cars), 10):  # Telegram albums hold up to 10 photos
+            media = [InputMediaPhoto(await asyncio.to_thread(ua_car_photo.prepare, data, strip))
+                     for strip, data in cars[start:start + 10]]
+            sent = await bot.send_media_group(chat, media)
+            items += [(m.photo[-1].file_id, m.photo[-1].file_unique_id, m.message_id) for m in sent if m.photo]
+    except Exception:
+        log.exception('Japanese car photos not prepared')
+    return items
 
 
 def _draft_view(state):
@@ -193,7 +210,6 @@ async def on_text(update, context):
 
 
 async def _save(query, context, state):
-    from telegram import InputMediaPhoto
     import ua_japan_draft as D
     if D.missing(state['draft']):
         await query.answer('Сначала заполните: ' + ', '.join(D.LABELS[k] for k in D.missing(state['draft'])),
@@ -224,15 +240,8 @@ async def _save(query, context, state):
     context.user_data['car_last'] = card_id
     added = 0
     try:
-        import ua_car_photo
-        cars = state.get('cars', [])
-        for start in range(0, len(cars), 10):  # Telegram albums hold up to 10 photos
-            chunk = cars[start:start + 10]
-            media = [InputMediaPhoto(await asyncio.to_thread(ua_car_photo.prepare, data, strip))
-                     for _, strip, data in chunk]
-            sent = await context.bot.send_media_group(query.message.chat_id, media)
-            items = [(m.photo[-1].file_id, m.photo[-1].file_unique_id, m.message_id) for m in sent if m.photo]
-            added += await asyncio.to_thread(ua_japan_card.add_photos, card_id, items, actor)
+        if state.get('cars'):
+            added = await asyncio.to_thread(ua_japan_card.add_photos, card_id, state['cars'], actor)
     except Exception:
         log.exception('Japanese card photos not added card=%s', card_id)
     await note.edit_text('✅ Создана карточка <b>%s</b> (на сайте не опубликована), фото: %d.' % (number, added),
