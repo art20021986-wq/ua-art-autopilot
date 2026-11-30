@@ -1,0 +1,17 @@
+{
+  "cause": "transient: disk-usage probe (du) hit a temp file that the CRM guard renamed mid-scan",
+  "claim_before_sha256": "493750080e4e39963bffb223b18b26ac5cf924257838614e739324a8a0105fb4",
+  "error": "REMOTE_PREVIEW:DeploymentError:ACCOUNT_USAGE:du: cannot access '/home/Carix/..crm_guard_status.json.<tmp>': No such file or directory",
+  "failed_step": "execute / standard / execute",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-TERMS-PREFLIGHT-20261130.46463040053.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-30T16:54:09+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "JAPAN-TERMS-PREFLIGHT-20261130-R3 (session 52)",
+  "run_id": "46465367105",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "JAPAN-TERMS-PREFLIGHT-20261130-R2"
+}
