@@ -78,11 +78,11 @@ SECTION = (
     + '</b><form id="mr-form" class="mr-grid">'
     + _field('Назва групи', 'Название группы', 'ჯგუფის სახელი',
              '<input id="mr-gtitle" maxlength="120" placeholder="Автоподбор UA ART · Kia K5">', 'mr-wide mr-new-only')
-    + '<div class="mr-wide mr-new-only"><span class="mr-lbl">' + _t('Учасники групи — до 5 Telegram @ніків',
-                                                                    'Участники группы — до 5 Telegram @ников',
-                                                                    'ჯგუფის წევრები — 5-მდე Telegram @ნიკი')
+    + '<div class="mr-wide mr-new-only"><span class="mr-lbl">' + _t('Учасники групи — до 6 Telegram @ніків',
+                                                                    'Участники группы — до 6 Telegram @ников',
+                                                                    'ჯგუფის წევრები — 6-მდე Telegram @ნიკი')
     + '</span><div class="mr-nicks">' + ''.join(
-        '<input id="mr-n%d" maxlength="33" placeholder="@nick" autocomplete="off">' % i for i in range(1, 6))
+        '<input id="mr-n%d" maxlength="33" placeholder="@nick" autocomplete="off">' % i for i in range(1, 7))
     + '</div><span id="mr-nick-st" class="mr-st"></span></div>'
     '<p id="mr-addto" class="mr-ok mr-wide" hidden></p>'
     + '<div class="mr-wide mr-ai"><b>🤖 ' + _t('ШІ-пошук', 'ИИ-поиск', 'AI-ძიება') + '</b>'
@@ -279,7 +279,7 @@ TEXT = {
     'color_yellow': ['жовтий', 'желтый', 'ყვითელი'],
     'color_orange': ['помаранчевий', 'оранжевый', 'ნარინჯისფერი'],
     'color_other': ['інший', 'другой', 'სხვა'],
-    'members': ['Не більше 5 @ніків.', 'Не больше 5 @ников.', 'არაუმეტეს 5 @ნიკისა.'],
+    'members': ['Не більше 6 @ніків.', 'Не больше 6 @ников.', 'არაუმეტეს 6 @ნიკისა.'],
     'grades': ['Оцінка обрана неправильно.', 'Оценка выбрана неправильно.', 'შეფასება არასწორია.'],
 }
 
@@ -478,13 +478,13 @@ SCRIPT = (
     'color:$("mr-color").value,wish:$("mr-wish").value.trim(),grades:chosen()};'
     'if(!v.auctions.length){msg("auctions");return;}if(!v.maker&&!v.title){msg("maker");return;}'
     'if(addTo)v.contact_id=addTo;else{v.group=$("mr-gtitle").value.trim();if(!v.group){msg("name");return;}'
-    'v.nicks=[1,2,3,4,5].map(function(i){return $("mr-n"+i).value.trim();}).filter(Boolean);}'
+    'v.nicks=[1,2,3,4,5,6].map(function(i){return $("mr-n"+i).value.trim();}).filter(Boolean);}'
     'call(addTo?"add":"buy",v).then(function(d){'
     'if(d.made){$("mr-msg").textContent=t("made_g",{n:d.made.title});if(d.made.missing.length)$("mr-link").appendChild('
     'el("p","mr-hint",t("made_missing",{n:d.made.missing.join(", ")})));$("mr-link").appendChild(invite(d.made.invite));}'
     'else if(d.link){msg(d.made_error?"made_failed_g":"created_g");var b=el("a","mr-tg",t("connect"));b.href=d.link.url;'
     '$("mr-link").appendChild(b);}else msg("saved");$("mr-wish").value="";photo=null;status("mr-ai-st","");'
-    'if(!addTo){$("mr-gtitle").value="";[1,2,3,4,5].forEach(function(i){$("mr-n"+i).value="";});}})'
+    'if(!addTo){$("mr-gtitle").value="";[1,2,3,4,5,6].forEach(function(i){$("mr-n"+i).value="";});}})'
     '.catch(function(e){if(e&&e.nicks)status("mr-nick-st",t("nick_missing_g",{n:e.nicks.join(", ")}),"bad");});});'
     'if(window.MutationObserver)new MutationObserver(function(){if(st){lists();render();}})'
     '.observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}'
