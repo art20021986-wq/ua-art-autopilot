@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-30T11:00:27Z",
+  "created_at": "2026-11-30T10:59:16Z",
+  "expires_at": "2026-11-30T12:49:16Z",
+  "launch_path": "tasks/launch/AUTO-CABFIX1-PREFLIGHT-20261130-R2-20261130T105916Z.json",
+  "launch_sha256": "aa908a0d53a4300f083e9714e8894e7041bfb26a4db674b13e11830e59bb0214",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "cabfix1-preflight-20261130-r2-20261130t105916z",
+  "nonce_reservation_path": "state/autostart_nonces/cabfix1-preflight-20261130-r2-20261130t105916z.json",
+  "nonce_reservation_sha256": "7c1b53df5862852cf6f8e5c1800f9c15b1b10f3b43583111ea64694192094fd2",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CABFIX1-PREFLIGHT-20261130-R2.json",
+  "request_sha256": "4b4a2ea1b839833500269f020ee95db944def82743fc266f0b0fec6d03c19f50",
+  "request_subject_sha256": "",
+  "run_id": "46405075295",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "231391c045577ce7f7d77fa28bdb097cc2ee67b4",
+  "status": "CONSUMED",
+  "task_id": "CABFIX1-PREFLIGHT-20261130-R2"
+}
