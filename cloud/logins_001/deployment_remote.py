@@ -155,37 +155,37 @@ def smoke(directory):
 
 
 OWNER_PHONE = '+380992222002'  # the company number, the owner's login (AUTOSEARCH-008)
+OLEG_LOGIN = '+380000000002'  # owner 30.11: «логин и пароль, какой хочешь» — the CRM has no phone for Oleg
+# Owner 30.11: «пришли сюда логин и пароль… мне и Олегу». The passwords were made in the session and given to the owner in
+# the chat; only their salts and scrypt hashes (ua_auction_clients._SCRYPT) are here — the repository never has a password.
+KNOWN = {'owner': ('cdd931b0327e995657a87694d55a0846', 'b5c81c55f784b248bef1ff2bbe137087de8e0d85da186105dc07a748f472be7d'), 'oleg': ('380c728fdcfcf36fe0434f4bf0565817', '8330792e8b792d2d06338ebd63b4226138f9b947b494c815f96af413f9776328')}
 ISSUE = r"""
-import json, sys, urllib.parse, urllib.request
-root, owner_phone = sys.argv[1], sys.argv[2]
+import json, sys
+root, owner_phone, oleg_login, known = sys.argv[1], sys.argv[2], sys.argv[3], json.loads(sys.argv[4])
 sys.path.insert(0, root)
-import db, ua_site_managers_join as join
-owners = [int(i) for i in db.staff_ids_by_role(db.ROLE_OWNER)]
-if len(owners) != 1:
-    raise SystemExit('OWNER_CHATS:%d' % len(owners))
-mine = join.personal(owner_phone, 'Артём', 'Бровинский', owners[0])
-lines = ['🔑 <b>Ваш новый пароль в «Мій кабінет»</b>', '', 'Логин: <b>%s</b>' % owner_phone, 'Пароль: <code>%s</code>' % mine,
-         '', 'Вход: %s → «Увійти» / «Вхід для клієнтів».' % join.SITE, 'Старый личный пароль больше не работает.', '',
-         'Олегу бот отправил кнопку «📱 Отправить мой номер». Как только он нажмёт — его логин и пароль придут и сюда.']
-token = open(root + '/team_token.txt', encoding='utf-8').read().strip()
-data = urllib.parse.urlencode({'chat_id': owners[0], 'text': '\n'.join(lines), 'parse_mode': 'HTML',
-                               'disable_web_page_preview': 'true'}).encode()
-sent = 0
-try:
-    with urllib.request.urlopen('https://api.telegram.org/bot%s/sendMessage' % token, data, timeout=20) as answer:
-        sent = int(json.loads(answer.read()).get('ok') is True)
-except Exception as error:
-    sys.stderr.write('SEND:%s\n' % type(error).__name__)
-print(json.dumps({'owner': True, 'sent': sent}))
+import db, ua_site_managers as managers, ua_site_managers_join as join, ua_site_roles as roles
+admins = [int(i) for i in db.staff_ids_by_role(db.ROLE_ADMIN)]
+if len(admins) != 1:
+    raise SystemExit('ADMINS:%d' % len(admins))
+if managers.get(owner_phone) is None:
+    raise SystemExit('NO_OWNER_LOGIN')
+managers.set_password_hash(owner_phone, bytes.fromhex(known['owner'][0]), bytes.fromhex(known['owner'][1]))
+new = managers.get(oleg_login) is None
+if new:
+    managers.create('Олег', 'Олег', oleg_login, join.NO_EMAIL, join.CITY, 0)
+managers.set_password_hash(oleg_login, bytes.fromhex(known['oleg'][0]), bytes.fromhex(known['oleg'][1]))
+join.remember_telegram(oleg_login, admins[0])
+roles.issued('установка', 'Артём Бровинский', owner_phone, 'password')
+roles.issued('установка', 'Олег', oleg_login, 'new' if new else 'password')
+print(json.dumps({'owner': True, 'oleg': True, 'oleg_new': new, 'admins': roles.refresh()}))
 """
-
 
 def issue(backup_sha):
     marker = HERE/'backups'/backup_sha/'issued.json'
-    if marker.exists():  # once per install: a retry never makes a new password
+    if marker.exists():  # once per install
         return json.loads(read(marker))
-    result = subprocess.run(['python3.10', '-B', '-c', ISSUE, str(ROOT), OWNER_PHONE], capture_output=True, text=True,
-                            timeout=120, check=False, cwd=str(ROOT))
+    result = subprocess.run(['python3.10', '-B', '-c', ISSUE, str(ROOT), OWNER_PHONE, OLEG_LOGIN, json.dumps(KNOWN)],
+                            capture_output=True, text=True, timeout=120, check=False, cwd=str(ROOT))
     if result.returncode != 0:
         value = {'issued': False, 'error': (result.stderr.strip().splitlines() or [''])[-1][-200:]}
     else:

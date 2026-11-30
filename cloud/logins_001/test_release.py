@@ -38,9 +38,14 @@ class SmokeTests(unittest.TestCase):
             with self.assertRaisesRegex(remote.DeploymentError, 'SMOKE_RESULT'):
                 self.run_smoke(json.dumps(value))
 
-    def test_owner_password_only_to_the_one_owner_chat_and_never_in_the_receipt(self):
-        self.assertIn('len(owners) != 1', remote.ISSUE)
-        self.assertEqual(remote.ISSUE.split('print(')[-1].strip(), "json.dumps({'owner': True, 'sent': sent}))")
+    def test_known_hashes_only_and_no_password_in_the_receipt(self):
+        for salt, digest in remote.KNOWN.values():
+            self.assertEqual((len(bytes.fromhex(salt)), len(bytes.fromhex(digest))), (16, 32))
+        self.assertIn('len(admins) != 1', remote.ISSUE)
+        self.assertIn('set_password_hash', remote.ISSUE)
+        self.assertNotIn('sendMessage', remote.ISSUE)
+        self.assertNotIn('reset_password', remote.ISSUE)
+        self.assertTrue(remote.ISSUE.split('print(')[-1].startswith("json.dumps({'owner': True, 'oleg': True"))
 
     def test_smoke_reads_no_crm_and_writes_nothing(self):
         self.assertIn('RLIMIT_FSIZE, (0, 0)', remote.SMOKE)

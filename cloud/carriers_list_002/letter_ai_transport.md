@@ -1,4 +1,4 @@
-# Письмо перевозчикам — ООО «АИ Транспорт Компани» (текст владельца, утверждён 30.11.2026: «Все, текст я утвердил»)
+# Письмо перевозчикам — ООО «АИ Транспорт Компани» (текст владельца 30.11.2026, правка: «Если Вам не интересен маршрут…», подпись «С ув. Зинаида»)
 Отправка — только после «Да» владельца в чате сессии 42. Только общие адреса компаний.
 Каждое письмо — два текста: сначала на языке страны получателя, ниже на английском. Тема — две темы через « / ».
 
@@ -29,12 +29,13 @@
 У нас выходит 2-3 автовоза в неделю, в каждом 8-9 машин. Грузим в Рустави, дальше паромом в Болгарию или Румынию и потом в Одессу или Киев. За автовоз платим 4500 долларов с учетом парома. Документы на машины делаем сами, с T1 и TIR тоже можем помочь.
 Автовозы ведём от погрузки до выгрузки.
 
-Если вам это интересно, напишите, пожалуйста, когда сможете дать первый автовоз, какие документы от нас нужны и как удобнее с вами рассчитываться.
+Если вам это интересно, напишите, пожалуйста, когда сможете дать первый автовоз, какие документы от нас нужны и как удобнее с Вами рассчитываться.
 
-Если не подходит, ответьте просто «нет», чтобы мы больше не писали.
+Если Вам не интересен маршрут, ответьте просто «нет», чтобы мы больше Вам не писали.
 
 Спасибо!
-Зинаида, ООО «АИ Транспорт Компани»
+ООО «АИ Транспорт Компани»
+С ув. Зинаида
 
 ---
 
@@ -52,10 +53,11 @@ We follow the car carriers from loading to unloading.
 
 If you are interested, please let us know when you could provide the first car carrier, what documents you need from us and how you prefer to be paid.
 
-If this is not for you, just reply "no" and we will not write again.
+If this route is not of interest to you, just reply "no" and we will not write to you again.
 
 Thank you!
-Zinaida, AI Transport Company LLC
+AI Transport Company LLC
+Best regards, Zinaida
 
 ---
 
@@ -73,10 +75,11 @@ Zinaida, AI Transport Company LLC
 
 Якщо вам це цікаво, напишіть, будь ласка, коли зможете дати перший автовоз, які документи від нас потрібні і як вам зручніше розраховуватися.
 
-Якщо не підходить, просто дайте відповідь «ні», щоб ми більше не писали.
+Якщо Вам не цікавий цей маршрут, просто дайте відповідь «ні», щоб ми більше Вам не писали.
 
 Дякуємо!
-Зінаїда, ТОВ «АІ Транспорт Компані»
+ТОВ «АІ Транспорт Компані»
+З повагою, Зінаїда
 
 ---
 
@@ -94,10 +97,11 @@ Zinaida, AI Transport Company LLC
 
 თუ დაინტერესებული ხართ, გთხოვთ მოგვწეროთ, როდის შეძლებთ პირველი ავტომზიდის მოწოდებას, რა დოკუმენტები გჭირდებათ ჩვენგან და როგორ არის თქვენთვის მოსახერხებელი ანგარიშსწორება.
 
-თუ არ გაწყობთ, უბრალოდ გვიპასუხეთ „არა“ და აღარ მოგწერთ.
+თუ ეს მარშრუტი არ გაინტერესებთ, უბრალოდ გვიპასუხეთ „არა“ და აღარ მოგწერთ.
 
 გმადლობთ!
-ზინაიდა, შპს „AI Transport Company“
+შპს „AI Transport Company“
+პატივისცემით, ზინაიდა
 
 ---
 
@@ -115,10 +119,11 @@ Avem 2-3 autotransportoare pe săptămână, fiecare cu 8-9 mașini. Încărcare
 
 Dacă sunteți interesați, vă rugăm să ne scrieți când puteți pune la dispoziție primul autotransportor, ce documente vă trebuie de la noi și cum vă este mai comod să facem plata.
 
-Dacă nu vă interesează, răspundeți simplu „nu” și nu vă mai scriem.
+Dacă ruta nu vă interesează, răspundeți simplu „nu” și nu vă mai scriem.
 
 Mulțumim!
-Zinaida, AI Transport Company LLC
+AI Transport Company LLC
+Cu stimă, Zinaida
 
 ---
 
@@ -136,10 +141,11 @@ Oto taşıyıcıları yüklemeden boşaltmaya kadar takip ediyoruz.
 
 İlgilenirseniz, ilk oto taşıyıcıyı ne zaman verebileceğinizi, bizden hangi belgelere ihtiyacınız olduğunu ve ödemenin sizin için nasıl daha uygun olacağını yazar mısınız?
 
-Uygun değilse, sadece "hayır" yazmanız yeterli, size bir daha yazmayız.
+Bu güzergâh ilginizi çekmiyorsa, sadece "hayır" yazmanız yeterli, size bir daha yazmayız.
 
 Teşekkürler!
-Zinaida, AI Transport Company LLC
+AI Transport Company LLC
+Saygılarımızla, Zinaida
 
 ---
 
@@ -157,10 +163,11 @@ Autotransportery nadzorujemy od załadunku do rozładunku.
 
 Jeśli są Państwo zainteresowani, prosimy o informację, kiedy mogą Państwo podstawić pierwszy autotransporter, jakich dokumentów od nas potrzebują i jaka forma rozliczeń jest dla Państwa wygodna.
 
-Jeśli to Państwa nie interesuje, wystarczy odpisać „nie”, a nie będziemy więcej pisać.
+Jeśli ta trasa Państwa nie interesuje, wystarczy odpisać „nie”, a nie będziemy więcej do Państwa pisać.
 
 Dziękujemy!
-Zinaida, AI Transport Company LLC
+AI Transport Company LLC
+Z poważaniem, Zinaida
 
 ---
 
@@ -178,10 +185,11 @@ Autovežius lydime nuo pakrovimo iki iškrovimo.
 
 Jei jus tai domina, parašykite, kada galėtumėte pateikti pirmąjį autovežį, kokių dokumentų iš mūsų reikia ir kaip jums patogiau atsiskaityti.
 
-Jei netinka, tiesiog atsakykite „ne“, ir mes daugiau nerašysime.
+Jei šis maršrutas jūsų nedomina, tiesiog atsakykite „ne“, ir mes jums daugiau nerašysime.
 
 Ačiū!
-Zinaida, AI Transport Company LLC
+AI Transport Company LLC
+Pagarbiai, Zinaida
 
 ---
 
@@ -199,10 +207,11 @@ Wir begleiten die Autotransporter von der Beladung bis zur Entladung.
 
 Wenn Sie Interesse haben, schreiben Sie uns bitte, wann Sie den ersten Autotransporter stellen können, welche Unterlagen Sie von uns benötigen und wie Sie die Abrechnung bevorzugen.
 
-Falls es nicht passt, antworten Sie einfach mit „Nein“, dann schreiben wir Ihnen nicht mehr.
+Falls diese Route für Sie nicht interessant ist, antworten Sie einfach mit „Nein“, dann schreiben wir Ihnen nicht mehr.
 
 Vielen Dank!
-Zinaida, AI Transport Company LLC
+AI Transport Company LLC
+Mit freundlichen Grüßen, Zinaida
 
 ---
 
@@ -220,7 +229,8 @@ Zinaida, AI Transport Company LLC
 
 Ако ви е интересно, моля, пишете ни кога можете да осигурите първия автовоз, какви документи са ви нужни от нас и как ви е по-удобно да се разплащаме.
 
-Ако не ви подхожда, просто отговорете „не“ и няма да ви пишем повече.
+Ако маршрутът не Ви интересува, просто отговорете „не“ и няма да Ви пишем повече.
 
 Благодарим!
-Зинаида, AI Transport Company LLC
+AI Transport Company LLC
+С уважение, Зинаида

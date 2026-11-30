@@ -87,11 +87,14 @@ class API:
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 
-    def run(self, mode, run_id, bundle_sha, limit=None):
+    def run(self, mode, run_id, bundle_sha, limit=None, korea_source=None, korea_top=None):
         if mode != 'probe' or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
         if limit is not None and (type(limit) is not int or not 1 <= limit <= 12000):
             raise TransportError('RUN_LIMIT')
+        if korea_source not in (None, 'million') or (korea_top is not None and (
+                korea_source is None or type(korea_top) is not int or not 1 <= korea_top <= 2000000)):
+            raise TransportError('RUN_KOREA_SOURCE')
         if not re.fullmatch(r'[0-9a-f]{64}', bundle_sha):
             raise TransportError('RUN_HASH')
         receipt = INBOX+'/adsbulk-'+bundle_sha+'/runs/'+run_id+'/receipt-'+mode+'.json'
@@ -99,7 +102,9 @@ class API:
         if prior:
             return json.loads(prior)
         args = ['python3.10', INBOX+'/adsbulk_bootstrap.py', '--bundle', bundle_sha,
-                '--run', run_id] + ([] if limit is None else ['--limit', str(limit)])
+                '--run', run_id] + ([] if limit is None else ['--limit', str(limit)]) \
+            + ([] if korea_source is None else ['--korea-source', korea_source]) \
+            + ([] if korea_top is None else ['--korea-top', str(korea_top)])
         trigger = self.json('POST', 'always_on/', {'command': shlex.join(args),
                    'description': 'Google Ads bulk '+mode+' '+run_id, 'enabled': 'true'}, (200, 201, 202))
         trigger_id = trigger.get('id')

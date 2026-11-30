@@ -27,7 +27,7 @@ LIVE_DATA = ['.crm_publish_requests', 'crm.db']
 # Owner's words in chat, filled in when the owner says «да».
 APPROVAL = ('«Да» in chat 2026-11-30 02:41:43Z (session 51, event a6b4285a-5fcc-4593-a259-652a8532a11f, answer to: Oleg '
             'becomes a managing user, new personal passwords for the owner and Oleg in the CRM bot, the old ones stop); '
-            'owner 30.11: no emails, faster; coordinator «можно»')
+            'owner 30.11: «пришли сюда логин и пароль, какой хочешь, мне и Олегу»; coordinator «можно»')
 
 
 def sha(path):
@@ -132,12 +132,12 @@ def install(suffix):
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved (%s) LOGINS-001: edits of ua_site_managers_join.py (invite once more to '
-                              'full-access people without a site login; own number -> login at once, no email; a copy to the '
-                              'owners); the bot restarts with it after the pause; then the owner gets a new personal site '
-                              'password in one CRM bot message (the old one stops). No CRM row, schema, page or catalog change. '
-                              'Existing backup, bot pause (stop/start wait 480 s), writer locks, data-preservation, rollback '
-                              'and public health checks are kept.' % APPROVAL,
+               'description': 'Owner approved (%s) LOGINS-001: edits of ua_site_managers_join.py (no email; a copy to the '
+                              'owners); the bot restarts with it after the pause; then the owner\'s site password and a new '
+                              'login for Oleg (managing user, his CRM Telegram mapped) are set from salts and scrypt hashes in '
+                              'the package (the passwords were given to the owner in the chat, never in the repository). No '
+                              'CRM row, schema, page or catalog change. Existing backup, bot pause (stop/start wait 480 s), '
+                              'writer locks, data-preservation, rollback and public health checks are kept.' % APPROVAL,
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/index.html', 'https://www.uaart.com.ua/video/katalog.html'],
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',

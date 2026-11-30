@@ -1,0 +1,64 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOGINS-PREFLIGHT-20261130-R3.d36d5740bd3d34f0b8742059f68c76f6e80d5e4624746476e8ddfa2affa6b64b.json",
+  "autostart_ledger_sha256": "6eb0c67f42497473244a2fc249dea5e6da9fbb412f99c243f1e470300b86a6eb",
+  "autostart_source_commit": "5445588ae13f009fac1992b0c0a3157957acf9e7",
+  "created_at": "2026-11-30T04:08:14Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T04:14:01Z",
+  "heartbeat_at": "2026-11-30T04:14:01Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46351118593",
+    "task_id": "LOGINS-PREFLIGHT-20261130-R3",
+    "task_sha256": "d36d5740bd3d34f0b8742059f68c76f6e80d5e4624746476e8ddfa2affa6b64b"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-b119d9533271bf86-1ee72f800e02400e",
+  "receipt_path": "state/receipts/LOGINS-PREFLIGHT-20261130-R3.json",
+  "receipt_sha256": "c3ed16c70c04b96d224d6e2414fdc4d88c7ea73a2e4f7ea0c65da22753672565",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/LOGINS-PREFLIGHT-20261130-R3.json",
+  "request_sha256": "d36d5740bd3d34f0b8742059f68c76f6e80d5e4624746476e8ddfa2affa6b64b",
+  "resource_locks": [
+    "PATH_SCOPE:b119d9533271bf86"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "8390605e5280d55dae456caadb003b2cd0822258",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90825457664,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.39
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "2b0f6377af2ca43fe002cb5ccbd9bc83eeb2481950b4e448b01b719043ce511c",
+    "file_sha256": {
+      "cloud/logins_001/candidate_builder.py": "841d39c49e009b49b6dde6745418b274c0b4fcfbb3eaa49c93da6acdc6d76b48",
+      "cloud/logins_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/logins_001/deployment_bootstrap.py": "ea981d77ff7b8f4023c32def7bf1f272d6599a7fa944de0d41fb5b3b2c24407e",
+      "cloud/logins_001/deployment_remote.py": "b73dfa1eacee90a0aaa89b13da29c24d9372ec5a583227fa48ee80a38a282228",
+      "cloud/logins_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/logins_001/deployment_transport.py": "4c41305ae364c59825fdf9d4ae242ceae381a53a6f8b21cec452692290fa4cd4",
+      "cloud/logins_001/edit_join.py": "b2855a0bf3cdb607734748c021e82a91496985f514128a60e2e39bdcbfbafbb8",
+      "cloud/logins_001/make_release.py": "38df7425d781d96ed26c614cb1050c6d183c89f786b9e9e286871171eb012d05",
+      "cloud/logins_001/release_constants.py": "dcc0a8ae557c7598d67df8aa82a51a8c11f648f009dadac248e7e38aa2e9d023",
+      "cloud/logins_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/logins_001/test_join.py": "1011841682ce978f785648567e7b2b38a107e687e9c41cd6164bf51b28014967",
+      "cloud/logins_001/test_release.py": "af133ab8939a27990ad4e687c9d779f669894b5a1565f8d610851ea1749194a0"
+    }
+  },
+  "updated_at": "2026-11-30T04:14:01Z"
+}
