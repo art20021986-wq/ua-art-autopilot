@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "c4fb1671f566bc8ad0644eb5c1c4589f299cffe8ff865321a9bb37730e212a6f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T00:09:09Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-30T00:13:21Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46326835267",
     "task_id": "AUCTION-AUTO-FIX2-INSTALL-20261130",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46326835267-d6fef53d285b6678",
   "production_transaction_path": "state/transactions/AUCTION-AUTO-FIX2-INSTALL-20261130.d6fef53d285b66783080462938ecb9d48491b5e9c757180a3d32c995291f368b.46326835267.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-07517334b362c516-7dcc39e63b513b22",
   "receipt_path": "state/receipts/AUCTION-AUTO-FIX2-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -90,5 +90,5 @@
       "cloud/lotte_fix_002/test_lotte.py": "7d3a064acdaa3a0fbdefde852031687234f391c69bb8f7cf3b93497db06dfa5e"
     }
   },
-  "updated_at": "2026-11-30T00:09:09Z"
+  "updated_at": "2026-11-30T00:13:21Z"
 }
