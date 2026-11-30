@@ -19,7 +19,7 @@ import tempfile
 import time
 
 from deployment_transport import API, canonical, sha
-from candidate_builder import DEPENDENCY_SHA256, build, is_page, page as current_page, release_blocks, targets
+from candidate_builder import DEPENDENCY_SHA256, build, is_page, page as current_page, rewind as page_rewind, targets
 
 ROOT = Path('/home/Carix')
 HERE = Path(__file__).resolve().parent
@@ -101,7 +101,7 @@ def prepare(directory):
         'start_safe.py','run_all.py','team_bot.py','lead_bot.py','db.py',
         'publication_fence.py','ua_public_freshness.py',
         'ua_site_counters.py','catalog_design_guard.py','cars_schema.py',
-        'stranica.py','master_card.py','publish_transaction_guard.py','ua_korea_home.py','ua_search_home.py',
+        'stranica.py','master_card.py','publish_transaction_guard.py','ua_korea_home.py','korea_auction/ticker.py',
         'ua_layout_reserve.py','site_ge_inject.py','ua_head_block.py','ua_home_photo_bot.py','ua_home_photo_site.py',
         'ua_home_photo_crop.py','korea_auction/ticker.py','korea_auction/catalog.py','korea_auction/collect.py',
     }
@@ -153,18 +153,32 @@ def smoke(directory):
              'h1': home.count('<h1') == 1 and '>Авто під замовлення</h1>' in home,
              'photo_gone': '<!--UA-HOME-PHOTO-V1-->' not in home,
              'v1_style_gone': '<!--UA-HOME-BLOCKS-V1-->' not in home,
-             'search_kept': home.count('<!--UA-SEARCH-HOME-V1-->') == 1,
+             'search_title_only': home.count('<!--UA-SEARCH-HOME-V1-->') == 1 and 'sh-form' not in home
+                                  and 'sh-today' not in home,
+             'tile': tile_ok(after),
              'cars_ui': 'ua_home_photo' not in cars_ui and compiles(cars_ui),
              'strip': strip_ok(after),
              'card_unchanged': bool(cards) and current_page(read(cards[0]).decode('utf-8')) == read(cards[0]).decode('utf-8')}
     total = len(pages)
     if (pages != ['video/index.html'] or value['pages_current'] != total or value['pages_with_row_once'] != total
             or value['pages_revert_exact'] != total or not all(value[k] for k in (
-                'headings_in_order', 'h1', 'photo_gone', 'v1_style_gone', 'search_kept', 'cars_ui', 'strip',
+                'headings_in_order', 'h1', 'photo_gone', 'v1_style_gone', 'search_title_only', 'tile', 'cars_ui', 'strip',
                 'card_unchanged'))
-            or sorted(n for n in names if n.endswith('.py')) != ['cars_ui.py', 'ua_home_blocks.py', 'ua_own_strip.py']):
+            or sorted(n for n in names if n.endswith('.py')) != ['cars_ui.py', 'korea_auction/country_tabs.py',
+                                                                  'ua_home_blocks.py', 'ua_own_strip.py',
+                                                                  'ua_search_home.py']):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:300])
     return value
+
+
+def tile_ok(after):
+    """The candidate week tile: the cars on the auctions now, four country buttons with their counts (all countries,
+    Korea selected, America, Japan) and «Знайти авто»."""
+    import datetime as dt
+    module = load(after/'korea_auction/country_tabs.py', 'hblocks2_candidate_tabs')
+    value = module.wrap('<span class="kt-wd">x</span>', dt.datetime.now(dt.timezone.utc), None)
+    return (value.count('role="tab"') == 4 and 'data-kt-n="total"' in value and 'class="kt-find"' in value
+            and 'id="kt-tab-korea" aria-controls="kt-panel-korea" aria-selected="true"' in value)
 
 
 def compiles(source):
@@ -209,7 +223,7 @@ def has_row(path):
 def rewind_row(value, before):
     """A page with this release taken out (rollback of a page another writer rewrote since the install): the
     HOME-BLOCKS-001 style, the H1 and the photo come back from the pre-install copy."""
-    return release_blocks().remove(value.decode('utf-8'), before.decode('utf-8')).encode('utf-8')
+    return page_rewind(value.decode('utf-8'), before.decode('utf-8')).encode('utf-8')
 
 
 def load_backup(digest):
@@ -311,6 +325,25 @@ def write_strip():
     return {'cars': value.count('class="kt-item kt-own"'), 'bytes': len(value.encode('utf-8'))}
 
 
+def redraw_ticker():
+    """The auction strip page (video/korea/ticker.html) drawn again from its saved cars with the installed modules
+    (korea_auction.job.roll, the strip's own day-change redraw: no auction access). Not fatal: the hourly job redraws
+    it anyway."""
+    import datetime as dt
+    for name in [n for n in sys.modules if n == 'korea_auction' or n.startswith('korea_auction.')]:
+        del sys.modules[name]
+    sys.path.insert(0, str(ROOT))
+    try:
+        job = importlib.import_module('korea_auction.job')
+        job.roll(dt.datetime.now(job.JST))
+        page = ROOT/'video/korea/ticker.html'
+        return {'status': 'PASS', 'tile': 'class="kt-find"' in page.read_text('utf-8', 'replace')}
+    except Exception as error:
+        return {'status': 'SKIPPED', 'error': type(error).__name__ + ':' + str(error)[:120]}
+    finally:
+        sys.path.remove(str(ROOT))
+
+
 def drop_strip(api=None):
     """Rollback: the strip task and its file go with the release."""
     if api is not None:
@@ -392,6 +425,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                         refreshed=seo_refresh()
                         strip=write_strip()  # HOME-BLOCKS-002: the strip of our cars at once
                         strip['job']=api.ensure_strip_job()
+                        strip['ticker']=redraw_ticker()  # the week tile with the counts at once
                         if protected_data(plan)!=before: raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_INSTALL')
                         result={'status':'PASS','installed':True,'seo_refresh':refreshed,'strip':strip}
                     except BaseException:
@@ -447,6 +481,7 @@ def restore_all(directory, plan):
         installed_modules()[0].refresh(ROOT/'video')
     except Exception:
         pass  # the next publication renews the pages; the restored files are what matters
+    redraw_ticker()  # the strip with the restored week tile
 
 
 def protected_data(plan):

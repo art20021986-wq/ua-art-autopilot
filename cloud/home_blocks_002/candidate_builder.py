@@ -19,6 +19,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 NEW_MODULES = ('ua_own_strip.py',)
 REPLACED_MODULES = ('ua_home_blocks.py',)
+# HOME-BLOCKS-002 steps 2-3 (owner 2026-11-30; coordinator: in this release, with session 40's «ok»): the auction
+# week tile gets the counts, «Усі країни» and «Знайти авто»; the search block above it keeps only its title.
+# {server path: (package file, sha256 of the installed version these copies are built on)}
+OTHER_MODULES = {
+    'ua_search_home.py': ('ua_search_home.py', 'e34214fc24d2a4c76aee08019888c6752d1bd6aaac62a67474c53106f0963e8f'),
+    'korea_auction/country_tabs.py': ('country_tabs.py',
+                                      '100334b589f8b8e59e78860207ac296dbccece42c357fc2cbee545a520db15c4'),
+}
 PAGES = ('video/index.html',)
 EDITS = ('cars_ui.py',)
 DEPENDENCY_SHA256 = {}
@@ -59,7 +67,7 @@ def sha(value):
 
 def targets(root):
     """Existing files the candidate replaces (the new module is added beside them)."""
-    return EDITS + REPLACED_MODULES + tuple(name for name in PAGES if (Path(root)/name).is_file())
+    return EDITS + REPLACED_MODULES + tuple(OTHER_MODULES) + tuple(name for name in PAGES if (Path(root)/name).is_file())
 
 
 def edit_cars_ui(value):
@@ -76,29 +84,47 @@ def edit_cars_ui(value):
     return result.encode('utf-8')
 
 
-def release_blocks():
-    """This release's ua_home_blocks (loaded from the package by file: the installed module has the same name)."""
+def _release(file):
+    """This release's copy of a module (loaded from the package by file: the installed one has the same name)."""
     import importlib.util
     import sys
-    name = 'hblocks2_release_home_blocks'
+    name = 'hblocks2_release_' + file[:-3]
     if name not in sys.modules:
-        spec = importlib.util.spec_from_file_location(name, HERE/'ua_home_blocks.py')
+        spec = importlib.util.spec_from_file_location(name, HERE/file)
         module = importlib.util.module_from_spec(spec)
         sys.modules[name] = module
         spec.loader.exec_module(module)
     return sys.modules[name]
 
 
+def release_blocks():
+    return _release('ua_home_blocks.py')
+
+
+def release_search():
+    return _release('ua_search_home.py')
+
+
 def page(html):
-    """The home page as the page writers will now produce it (any other page is unchanged)."""
-    return release_blocks().apply(html)
+    """The home page as the page writers will now produce it (site_ge_inject: the HOME-BLOCKS wrapper, then the
+    SEARCH-HOME one); any other page is unchanged."""
+    return release_search().apply(release_blocks().apply(html))
+
+
+def rewind(html, before):
+    """The page with this release taken out, the moved parts back from the pre-install copy `before`."""
+    return release_blocks().remove(release_search().remove(html, before), before)
 
 
 def build(source, dependencies):
     """{name: new bytes}."""
     result = {name: (HERE/name).read_bytes() for name in NEW_MODULES + REPLACED_MODULES}
+    for name, (file, installed) in OTHER_MODULES.items():
+        if name not in source or sha(source[name]) != installed:
+            raise ValueError('OTHER_MODULE_CHANGED:' + name)  # built on that exact version; a newer one needs a rebuild
+        result[name] = (HERE/file).read_bytes()
     for name, value in source.items():
-        if name in REPLACED_MODULES:
+        if name in REPLACED_MODULES or name in OTHER_MODULES:
             continue
         if name in EDITS:
             result[name] = edit_cars_ui(value)
