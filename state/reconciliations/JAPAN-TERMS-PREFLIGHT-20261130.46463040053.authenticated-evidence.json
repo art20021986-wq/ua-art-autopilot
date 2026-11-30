@@ -1,0 +1,17 @@
+{
+  "cause": "session 52's preview smoke crashed in dataclasses on server python3.10 (module loaded without sys.modules registration or 3.11-only feature); fix in R2",
+  "claim_before_sha256": "9adf103b26da3091b1ed8591781d0fab1ffdd987987122102e3a83943321eb05",
+  "error": "REMOTE_PREVIEW:DeploymentError:SMOKE: traceback in dataclasses._process_class/_is_type",
+  "failed_step": "execute / standard / execute",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-SHEET-PREFLIGHT-20261129-R2.46432597600.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-30T16:43:32+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "JAPAN-TERMS-PREFLIGHT-20261130-R2 (session 52)",
+  "run_id": "46463040053",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "JAPAN-TERMS-PREFLIGHT-20261130"
+}
