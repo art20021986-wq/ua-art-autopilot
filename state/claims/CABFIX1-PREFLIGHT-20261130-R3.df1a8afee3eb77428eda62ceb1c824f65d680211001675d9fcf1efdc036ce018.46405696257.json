@@ -7,21 +7,23 @@
   "created_at": "2026-11-30T11:05:18Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T11:05:18Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-30T11:12:34Z",
+  "heartbeat_at": "2026-11-30T11:12:34Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46405696257",
     "task_id": "CABFIX1-PREFLIGHT-20261130-R3",
     "task_sha256": "df1a8afee3eb77428eda62ceb1c824f65d680211001675d9fcf1efdc036ce018"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-08623e2664a2614c-a94e354a83328c61",
   "receipt_path": "state/receipts/CABFIX1-PREFLIGHT-20261130-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "b8ce5ea7b6d61a781c08b7104872983a5c865c057e4ac4589e5686f9dc011305",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CABFIX1-PREFLIGHT-20261130-R3.json",
   "request_sha256": "df1a8afee3eb77428eda62ceb1c824f65d680211001675d9fcf1efdc036ce018",
   "resource_locks": [
@@ -29,8 +31,41 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "b479fc14c963512bea8ebb3619feefbdfdca1a7c",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 94445838336,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.054
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T11:05:18Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "66631e8ea22b3a79a78f8b695a1e421c26d2d1c80cc7def60dc1141aefe93a39",
+    "file_sha256": {
+      "cloud/cabinet_fix_001/cabinet_manager.py": "8591cbae532d8e79882fa4442c89613719676afb4dd0410768dcb37c4f94a13c",
+      "cloud/cabinet_fix_001/cabinet_mirror.py": "fdc65b6fada2c8fd473eb676dc76a5bede91af391a59cf72ac5ccf3ec621d27d",
+      "cloud/cabinet_fix_001/candidate_builder.py": "b7955ba982d13e97dcc607ca8ae8f8c358fc858e5e6a0304809cec63be68850e",
+      "cloud/cabinet_fix_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_fix_001/deployment_bootstrap.py": "297c8f30c98f51181b956e31cbfcf693f476fd4a122438204a0198779dc457dc",
+      "cloud/cabinet_fix_001/deployment_remote.py": "9b95f3baa9a75507a0fcf0a4715cd7f1da79a6d9884c5cb8dc7bf892bb48cd9d",
+      "cloud/cabinet_fix_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_fix_001/deployment_transport.py": "4841f1cf52f6db376510d8a1d860108aded5bd100a2e48106ac762ad414b74ae",
+      "cloud/cabinet_fix_001/make_release.py": "488c1a3afe425c755dcad114400673939fbd9b473e2704b592a386c192c51b2a",
+      "cloud/cabinet_fix_001/manager_previous.py": "c3e72a8bee35d700961af0f21e4e1e42969848d9f6f4641b5629aca66e8907c5",
+      "cloud/cabinet_fix_001/mirror_previous.py": "d8274f656fc62235ee6033b6bb8ef7a249a6a8b56b8832f926a90c68163137d8",
+      "cloud/cabinet_fix_001/page_strip.py": "7b7331f91b5c4c4c75550f6eea34d6333b857a8672403f8a41a5c2c9af408ff4",
+      "cloud/cabinet_fix_001/release_constants.py": "5e93e5fcf8aeb54a4c29bce89255298a9d4f617bd20857c91631d5e41a6f38ee",
+      "cloud/cabinet_fix_001/test_cabinet_fix.py": "4a2837824560fdc7056860cf9e1d7e5a3402fd65e21fd0234e011cbb9390883a",
+      "cloud/cabinet_fix_001/test_deployment.py": "fb16c3b22bf94857b241b67ad276257ddfdf5dd3eeae8a8cdabd956435e768b1",
+      "cloud/cabinet_fix_001/ua_auction_web.py": "64e2682122e108808df72dc3add4c3fe9cec20df2688acb653a2c4d6db5928af",
+      "cloud/cabinet_fix_001/ua_cab_people.py": "8417e68b57baaaa037b38535108e4f0c72af2221a5fcf3c9ea31339ea0e8e846",
+      "cloud/cabinet_fix_001/ua_lot_alerts_web.py": "3244ece762f6ac068205c36dd095cc90a6ed87977d99e11444f15c6341bdcae0",
+      "cloud/cabinet_fix_001/ua_site_roles.py": "1bd072bff2fa27e4d48ecb6273409453922298629faea2dd9db4bf7b42916488"
+    }
+  },
+  "updated_at": "2026-11-30T11:12:34Z"
 }
