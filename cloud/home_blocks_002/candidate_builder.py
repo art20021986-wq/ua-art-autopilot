@@ -66,13 +66,17 @@ def sha(value):
 
 
 def targets(root):
-    """Existing files the candidate replaces (the new module is added beside them)."""
-    return EDITS + REPLACED_MODULES + tuple(OTHER_MODULES) + tuple(name for name in PAGES if (Path(root)/name).is_file())
+    """Existing files the candidate may replace (a new module not yet on the server is added beside them). An update
+    over an earlier install of this package reads the installed new modules too, so an unchanged one stays out."""
+    return (EDITS + REPLACED_MODULES + tuple(OTHER_MODULES)
+            + tuple(name for name in NEW_MODULES + PAGES if (Path(root)/name).is_file()))
 
 
 def edit_cars_ui(value):
     """cars_ui.py without the home photo button: the HOME-PHOTO-001 block out, nothing else."""
     text = value.decode('utf-8')
+    if text.count(PHOTO_BLOCK) == 0 and 'ua_home_photo' not in text:
+        return value  # taken out by an earlier install of this package
     if text.count(PHOTO_BLOCK) != 1:
         raise ValueError('CARS_UI_PHOTO_BLOCK:%d' % text.count(PHOTO_BLOCK))
     result = text.replace(PHOTO_BLOCK, '', 1)
@@ -120,11 +124,12 @@ def build(source, dependencies):
     """{name: new bytes}."""
     result = {name: (HERE/name).read_bytes() for name in NEW_MODULES + REPLACED_MODULES}
     for name, (file, installed) in OTHER_MODULES.items():
-        if name not in source or sha(source[name]) != installed:
+        ours = (HERE/file).read_bytes()
+        if name not in source or sha(source[name]) not in (installed, sha(ours)):
             raise ValueError('OTHER_MODULE_CHANGED:' + name)  # built on that exact version; a newer one needs a rebuild
-        result[name] = (HERE/file).read_bytes()
+        result[name] = ours
     for name, value in source.items():
-        if name in REPLACED_MODULES or name in OTHER_MODULES:
+        if name in REPLACED_MODULES or name in OTHER_MODULES or name in NEW_MODULES:
             continue
         if name in EDITS:
             result[name] = edit_cars_ui(value)
@@ -132,6 +137,7 @@ def build(source, dependencies):
         changed = page(value.decode('utf-8')).encode('utf-8')
         if changed != value:
             result[name] = changed
+    result = {name: value for name, value in result.items() if source.get(name) != value}  # only what changes
     if 'video/index.html' not in result:
         raise ValueError('HOME_BLOCKS2_PAGE_UNCHANGED')
     return result

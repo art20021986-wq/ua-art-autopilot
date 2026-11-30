@@ -122,8 +122,7 @@ class CandidateTests(unittest.TestCase):
         self.assertNotIn('ua_home_photo', result)
         self.assertEqual(result, self.CARS_UI.rstrip('\n') + '\n' + self.LATER)
         compile(result, 'cars_ui.py', 'exec')
-        with self.assertRaisesRegex(ValueError, 'CARS_UI_PHOTO_BLOCK:0'):
-            candidate_builder.edit_cars_ui(result.encode())
+        self.assertEqual(candidate_builder.edit_cars_ui(result.encode()), result.encode())  # already taken out
 
     def source(self):
         installed = (self.CARS_UI.rstrip('\n') + '\n' + candidate_builder.PHOTO_BLOCK).encode()
@@ -145,6 +144,26 @@ class CandidateTests(unittest.TestCase):
         source['korea_auction/country_tabs.py'] += b'# newer'
         with self.assertRaisesRegex(ValueError, 'OTHER_MODULE_CHANGED:korea_auction/country_tabs.py'):
             candidate_builder.build(source, {})
+
+
+class UpdateTests(unittest.TestCase):
+    """HOME-BLOCKS-002 update (owner 2026-12-01: the steps follow the auction country) over the installed version."""
+
+    def test_only_the_module_and_the_page_change(self):
+        live = (HERE/'fixtures/index_live_v2.html').read_text(encoding='utf-8')  # the live page 30.11, built by V2
+        cars_ui = CandidateTests.CARS_UI.encode()
+        source = {'cars_ui.py': cars_ui, 'ua_home_blocks.py': b'# installed V2', 'video/index.html': live.encode(),
+                  'ua_search_home.py': (HERE/'ua_search_home.py').read_bytes(),
+                  'korea_auction/country_tabs.py': (HERE/'country_tabs.py').read_bytes(),
+                  'ua_own_strip.py': (HERE/'ua_own_strip.py').read_bytes()}
+        result = candidate_builder.build(source, {})
+        self.assertEqual(sorted(result), ['ua_home_blocks.py', 'video/index.html'])
+        page = result['video/index.html'].decode()
+        self.assertIn("e.target.closest('#ua-korea-ticker [role=tab]')", page)  # the steps follow the auction country
+        self.assertEqual(candidate_builder.page(page), page)
+        self.assertEqual(candidate_builder.rewind(page, live), live)
+        newer = page.replace('</main>', '<p>new</p></main>', 1)
+        self.assertEqual(candidate_builder.rewind(newer, live), live.replace('</main>', '<p>new</p></main>', 1))
 
 
 class AuctionTileTests(unittest.TestCase):

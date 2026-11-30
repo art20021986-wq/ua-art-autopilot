@@ -139,7 +139,7 @@ def smoke(directory):
     pages = [n for n in names if plan['files'][n]['page']]
     cards = sorted(ROOT.glob('video/UA-[0-9][0-9][0-9][0-9].html'))
     home = text('video/index.html')
-    cars_ui = text('cars_ui.py')
+    cars_ui = read(current(after, 'cars_ui.py')).decode('utf-8')  # the candidate, or the installed one when unchanged
     value = {'modules': [n for n in names if n.endswith('.py')], 'pages': pages,
              'pages_current': sum(current_page(text(n)) == text(n) for n in pages),
              'pages_with_row_once': sum(rows_once(text(n)) for n in pages),
@@ -164,18 +164,30 @@ def smoke(directory):
             or value['pages_revert_exact'] != total or not all(value[k] for k in (
                 'headings_in_order', 'h1', 'photo_gone', 'v1_style_gone', 'search_title_only', 'tile', 'cars_ui', 'strip',
                 'card_unchanged'))
-            or sorted(n for n in names if n.endswith('.py')) != ['cars_ui.py', 'korea_auction/country_tabs.py',
-                                                                  'ua_home_blocks.py', 'ua_own_strip.py',
-                                                                  'ua_search_home.py']):
+            or 'ua_home_blocks.py' not in names
+            or not set(n for n in names if n.endswith('.py')) <= {'cars_ui.py', 'korea_auction/country_tabs.py',
+                                                                 'ua_home_blocks.py', 'ua_own_strip.py',
+                                                                 'ua_search_home.py'}):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:300])
     return value
+
+
+def current(after, name):
+    """The candidate file when the plan changes it, else the installed one (an update leaves it as it is)."""
+    return after/name if (after/name).is_file() else ROOT/name
+
+
+def strip_is_new(plan):
+    """The strip task and file belong to this release only when it brings ua_own_strip.py (an update does not)."""
+    item = plan['files'].get('ua_own_strip.py')
+    return item is not None and item['before'] is None
 
 
 def tile_ok(after):
     """The candidate week tile: the cars on the auctions now, four country buttons with their counts (all countries,
     Korea selected, America, Japan) and «Знайти авто»."""
     import datetime as dt
-    module = load(after/'korea_auction/country_tabs.py', 'hblocks2_candidate_tabs')
+    module = load(current(after, 'korea_auction/country_tabs.py'), 'hblocks2_candidate_tabs')
     value = module.wrap('<span class="kt-wd">x</span>', dt.datetime.now(dt.timezone.utc), None)
     return (value.count('role="tab"') == 4 and 'data-kt-n="total"' in value and 'class="kt-find"' in value
             and 'id="kt-tab-korea" aria-controls="kt-panel-korea" aria-selected="true"' in value)
@@ -203,7 +215,7 @@ def verify_files(plan, after):
 
 def strip_ok(after):
     """The candidate's strip module reads the live catalogue (read only, nothing written): our cars are there."""
-    module = load(after/'ua_own_strip.py', 'hblocks2_candidate_strip')
+    module = load(current(after, 'ua_own_strip.py'), 'hblocks2_candidate_strip')
     value = module.build(ROOT)
     return value.count('class="kt-item kt-own"') > 0 and 'id="ua-own-strip"' not in value and len(value) < 300000
 
@@ -344,8 +356,10 @@ def redraw_ticker():
         sys.path.remove(str(ROOT))
 
 
-def drop_strip(api=None):
-    """Rollback: the strip task and its file go with the release."""
+def drop_strip(api=None, new=True):
+    """Rollback: the strip task and its file go with the release that brought them (not with a later update)."""
+    if not new:
+        return
     if api is not None:
         api.remove_strip_job()
     path = ROOT/STRIP
@@ -411,7 +425,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             with writer_exclusion():
                 before=protected_data(plan)
                 if mode=='rollback' or applied:
-                    restore_all(directory,plan); drop_strip(api)
+                    restore_all(directory,plan); drop_strip(api if strip_is_new(plan) else None, strip_is_new(plan))
                     result={'status':'PASS' if mode=='rollback' else 'FAIL',
                             'restored':True,'interrupted_install':applied}
                 else:
@@ -429,7 +443,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                         if protected_data(plan)!=before: raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_INSTALL')
                         result={'status':'PASS','installed':True,'seo_refresh':refreshed,'strip':strip}
                     except BaseException:
-                        restore_all(directory,plan);drop_strip(api);applied=False
+                        restore_all(directory,plan);drop_strip(api if strip_is_new(plan) else None, strip_is_new(plan));applied=False
                         raise
                 if protected_data(plan)!=before:
                     raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_OPERATION')
@@ -440,7 +454,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             result={'status':'FAIL','error':type(error).__name__+':'+str(error)[:180]}
             if applied:
                 try:
-                    with writer_exclusion(): restore_all(directory,plan); drop_strip(api)
+                    with writer_exclusion(): restore_all(directory,plan); drop_strip(api if strip_is_new(plan) else None, strip_is_new(plan))
                     result['restored']=True
                 except Exception as restore_error:
                     result['rollback_error']=type(restore_error).__name__+':'+str(restore_error)[:160]

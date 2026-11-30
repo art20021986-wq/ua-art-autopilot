@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "f18197ceb8a74ac0fdbbff2c721961fbb76cf234adeb6bf3970e12f91aaded42",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T17:09:42Z",
-  "heartbeat_sequence": 6,
+  "finished_at": "2026-11-30T17:24:59Z",
+  "heartbeat_at": "2026-11-30T17:24:59Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46469431128",
     "task_id": "JAPAN-TERMS-INSTALL-20261130",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 698.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 287.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46469431128-4e59d2402e6cbf5e",
   "production_transaction_path": "state/transactions/JAPAN-TERMS-INSTALL-20261130.4e59d2402e6cbf5e99eafdf21de8373a0f8dd4e6ef347b33b4c957bb75ca4458.46469431128.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "FINISHED",
   "queue_key": "catalog_renderer-575f1c34b9ed81f8",
   "receipt_path": "state/receipts/JAPAN-TERMS-INSTALL-20261130.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "9d50f4d6139445dc833bd8f5ecc5de58c02ecb043f03e55e37fa5cb81829ff5f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/JAPAN-TERMS-INSTALL-20261130.json",
   "request_sha256": "4e59d2402e6cbf5e99eafdf21de8373a0f8dd4e6ef347b33b4c957bb75ca4458",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
     "file_sha256": {
@@ -89,5 +112,5 @@
       "cloud/japan_terms_001/ua_country_terms.py": "738406ce255e3222e28eb73c06b3c1a0736282e055427af8afde5ece9d73ab28"
     }
   },
-  "updated_at": "2026-11-30T17:09:42Z"
+  "updated_at": "2026-11-30T17:25:00Z"
 }
