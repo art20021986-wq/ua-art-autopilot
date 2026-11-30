@@ -7,21 +7,23 @@
   "created_at": "2026-11-30T07:49:00Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T07:49:00Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-30T07:55:55Z",
+  "heartbeat_at": "2026-11-30T07:55:55Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46376391325",
     "task_id": "SVCPRICES-PREFLIGHT-20261130-R2",
     "task_sha256": "7aaf79e7c7a55d2d1309728a88a2fdc69d5473fb6063b83e224ec48388a17778"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-7ee9a936546d6752-ab7fc10a0f02d0cf",
   "receipt_path": "state/receipts/SVCPRICES-PREFLIGHT-20261130-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "7a0765f9f75a2eb76a3c4a208bc75421fc10adaac073f2e3d05d2b467f80e5d6",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/SVCPRICES-PREFLIGHT-20261130-R2.json",
   "request_sha256": "7aaf79e7c7a55d2d1309728a88a2fdc69d5473fb6063b83e224ec48388a17778",
   "resource_locks": [
@@ -29,8 +31,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "b590f7fc3ca0210298f31901f0cf53219b4dbb97",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90793365504,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.41
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T07:49:00Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "29be0d787f4819aab9bef758860ff4897ec5773df1189c40682cd3d0ce34135d",
+    "file_sha256": {
+      "cloud/service_prices_001/candidate_builder.py": "26d2cb61827fba8b8580125c473d401504232895d7b0252d276ee4363fe7ac00",
+      "cloud/service_prices_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/service_prices_001/deployment_bootstrap.py": "ffcb89c9753ee5465e40cce40cfde801f1158f90c3113d9c13a92073a7e523a9",
+      "cloud/service_prices_001/deployment_remote.py": "cd1c36a38212fcd3d67ddfeb31020bbd72ea41d43f825f028c0e4b95f423c771",
+      "cloud/service_prices_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/service_prices_001/deployment_transport.py": "8863c8aeabbc0aa9f144326f570888ea4f95796f6f6a7f5ce04e08ca422e2e5e",
+      "cloud/service_prices_001/make_release.py": "8ad965365e325576ffdbf8c53909ef302984d9e8b50d6aa7216116fa55022373",
+      "cloud/service_prices_001/release_constants.py": "fd62695ca0acd11815686fec2ec7dc28454b76f2e2bdef087e574bd4e86225d3",
+      "cloud/service_prices_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/service_prices_001/test_release.py": "6d0ce933007c5fa897fc07917ea765322297d9229cd083119dbb620888246811",
+      "cloud/service_prices_001/test_service_prices.py": "2746ae571cf4c97281c4aabb0118b25afc8a22851f11e57e0ff9ba641399d87b",
+      "cloud/service_prices_001/ua_kr_prices_bot.py": "30f3e20f14121b302e40506627bc449a8416ff099402e8d830348e6d2b84eb6f",
+      "cloud/service_prices_001/ua_service_prices.py": "30a883e16d6b002367fa7792f4a1708239b1bc5512754d75b365bd43f8b924c5"
+    }
+  },
+  "updated_at": "2026-11-30T07:55:55Z"
 }
