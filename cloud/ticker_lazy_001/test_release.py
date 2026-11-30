@@ -116,7 +116,7 @@ class CandidateTests(unittest.TestCase):
     def test_release_constants(self):
         import release_constants
         self.assertEqual((release_constants.PREVIEW_TASK, release_constants.INSTALL_TASK, release_constants.PACKAGE),
-                         ('TICKER-LAZY-PREVIEW-20261130', 'TICKER-LAZY-INSTALL-20261130', 'cloud/ticker_lazy_001'))
+                         ('TICKER-LAZY-PREVIEW-20261130-R2', 'TICKER-LAZY-INSTALL-20261130', 'cloud/ticker_lazy_001'))
 
     def _tmp(self):
         import tempfile
