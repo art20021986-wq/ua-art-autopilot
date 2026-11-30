@@ -23,7 +23,8 @@ from release_constants import HEALTH_CHECKS, INSTALL_TASK, PREVIEW_TASK  # noqa:
 
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'make_release.py', 'release_constants.py', 'ua_head_block.py', 'ua_home_blocks.py', 'ua_own_strip.py')]
+                                'make_release.py', 'release_constants.py', 'ua_head_block.py', 'ua_home_blocks.py', 'ua_own_strip.py',
+                                'country_tabs.py', 'ua_search_home.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
