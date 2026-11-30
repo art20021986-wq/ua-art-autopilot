@@ -29,9 +29,10 @@ ROOT = Path('/home/Carix')
 STATE = 'ua_site_menu_state.json'
 GOLDEN = 'catalog_design_golden.html'
 TOKEN = 'team_token.txt'
-# Top-level pages that are not menu sections on purpose (cards, their diagnostics, the cabinet, privacy, the language
-# copies' folders are below video/ and not listed here).
-KNOWN = re.compile(r'^(?:UA-\d{4}(?:-diag)?|privacy|kabinet|404)\.html$')
+# Top-level pages that are not menu sections on purpose: cards, their diagnostics and share copies (UA-0001-00cf71c0),
+# the cabinet, privacy, the Google site check, service reports and test pages (seen by the preview 2026-11-30).
+KNOWN = re.compile(r'^(?:UA-\d{4}(?:-diag|-[0-9a-f]{8})?|privacy|kabinet|404|google[0-9a-f]+|otchet_[\w-]+|proba[\w-]*'
+                   r'|proverka|izmeritel)\.html$')
 NAMES = {'home': 'Головна', 'auctions': 'Аукціони онлайн', 'katalog': 'Автомобілі в наявності',
          'podbor': 'Замовити авто', 'info': 'Умови купівлі та доставки', 'cabinet': 'Особистий кабінет'}
 
