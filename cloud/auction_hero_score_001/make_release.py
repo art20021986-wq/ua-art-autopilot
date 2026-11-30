@@ -24,7 +24,7 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'hero_edits.py', 'deploy
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
                                 'make_release.py', 'release_constants.py', 'lauc_listing.py', 'lauc_site.py',
                                 'lauc_accounts.py', 'lauc_check.py', 'lauc_job.py')]
-TESTS = [P + n for n in ('test_deployment.py', 'test_lotte.py')]
+TESTS = [P + n for n in ('test_deployment.py', 'test_lotte.py', 'test_pages.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
              'master_card.py', 'publication_fence.py', 'publikaciya.py', 'run_all.py',
