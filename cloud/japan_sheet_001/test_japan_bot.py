@@ -175,6 +175,7 @@ class FlowTests(unittest.TestCase):
         asyncio.run(callback(job_context))
         self.assertEqual([data for _, data in self.answers[0]], [b'sheet', b'car1', b'car2', b'car3'])
         draft = self.user_data[bot.STATE]['draft']
+        self.assertEqual(len(self.bot.media), 1)  # the prepared photos are shown before saving
         self.assertEqual(draft['card']['vin'], 'NE12-212514')
         run(bot.on_button(self.update(Query(bot.PREFIX + 'x:lot_ref', menu)), self.context))
         self.assertNotIn('lot_ref', draft['extra'])
