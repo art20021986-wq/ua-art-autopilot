@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """ADS-BULK: 1 UAH ceiling, buyer keywords uk+ru only, in parts, nothing twice, ads within Google limits; Korea + USA."""
+import functools
 import io
 import json
 from pathlib import Path
@@ -16,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bootstrap  # noqa: E402
 import controller as c  # noqa: E402
 import keywords  # noqa: E402
+import make_request  # noqa: E402
 import source_remote as remote  # noqa: E402
 import transport  # noqa: E402
 import usa  # noqa: E402
@@ -529,8 +531,15 @@ TOP = keywords.MILLION_TOP
 
 
 def million():
-    """The run's Korea plan with the million source, best 60 000 (generated once per test process, ~10 s)."""
+    """The run's Korea plan with the million source, best 60 000 (from korea_million_top.py)."""
     return keywords.korea_plan('million', TOP)
+
+
+@functools.lru_cache(maxsize=1)
+def generated():
+    """(the generator module, its rows): generated once per test process, ~10 s."""
+    gen = make_request.generator()
+    return gen, gen.generate()
 
 
 def new_groups():
@@ -564,9 +573,13 @@ class MillionSourceTests(unittest.TestCase):
         self.assertEqual(remote.first_operations('1', empty_korea()),
                          remote.first_operations('1', empty_korea(), None, 0))
 
-    def test_generator_copy_is_the_source(self):
-        self.assertEqual((HERE / 'korea_million.py').read_bytes(),
-                         (HERE.parent / 'korea_kw_million_001' / 'generator.py').read_bytes())
+    def test_data_module_rebuilds_byte_for_byte(self):
+        """korea_million_top.py = make_request.million_top() from cloud/korea_kw_million_001/generator.py."""
+        gen, rows = generated()
+        self.assertEqual(make_request.million_top(TOP, rows).encode(), (HERE / 'korea_million_top.py').read_bytes())
+        self.assertEqual(list(keywords._million(TOP)), [(r['group'], r['keyword']) for r in gen.ranked(rows)[:TOP]])
+        self.assertEqual(gen.plan_groups(rows, top=TOP), {g: [k for h, k in keywords._million(TOP) if h == g]
+                                                          for g in dict.fromkeys(g for g, _ in keywords._million(TOP))})
 
     def test_top_n_plan(self):
         plan, old = million(), keywords.plan()
@@ -584,8 +597,7 @@ class MillionSourceTests(unittest.TestCase):
 
     def test_order_strictly_by_score(self):
         """Owner 30.11 «да»: by relevance — after the current plan, the million strictly by generator score."""
-        import korea_million
-        score = {r['keyword']: r['score'] for r in korea_million.generate()}
+        score = {r['keyword']: r['score'] for r in generated()[1]}
         order, old = keywords.korea_order('million', TOP), keywords.plan()
         size = sum(map(len, old.values()))
         self.assertEqual(sorted(order[:size]), sorted((g, k) for g, ks in old.items() for k in ks))
@@ -699,7 +711,7 @@ class MillionSourceTests(unittest.TestCase):
         self.assertLessEqual(2 * remote.MILLION_NEW_GROUPS_BASIC + 2 * len(usa.plan()) + remote.MAX_LIMIT + 300, 15000)
         self.assertGreaterEqual(remote.MILLION_NEW_GROUPS_BASIC, new)  # Basic: all 194 in one night
 
-    def test_generator_imports_inside_the_bundle(self):
+    def test_data_module_inside_the_bundle(self):
         class Inbox:
             files = {}
 
@@ -711,18 +723,37 @@ class MillionSourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
                 names = bundle.namelist()
-                self.assertIn('korea_million.py', names)
+                self.assertIn('korea_million_top.py', names)
+                self.assertNotIn('korea_million.py', names)
                 self.assertTrue(all(re.fullmatch(r'[a-z_]+\.(?:py|sql)', n) for n in names))  # bootstrap's rule
+                self.assertLess(bundle.getinfo('korea_million_top.py').file_size, 1048576)  # bootstrap's entry limit
                 bundle.extractall(temp)
-            code = ('import time; t = time.process_time(); import source_remote, keywords; '
+            code = ('import resource, sys, time; t = time.process_time(); import source_remote, keywords; '
                     'p = keywords.korea_plan("million", 60000); '
-                    'print(sum(map(len, p.values())), round(time.process_time() - t, 1))')
+                    'assert not [m for m in sys.modules if "generator" in m or m == "korea_million"]; '
+                    'print(sum(map(len, p.values())), round(time.process_time() - t, 1), '
+                    'resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)')
             done = subprocess.run([sys.executable, '-B', '-c', code], cwd=temp, capture_output=True, text=True,
                                   timeout=200, env={'PATH': '/usr/bin:/bin', 'PYTHONDONTWRITEBYTECODE': '1'})
         self.assertEqual(done.returncode, 0, done.stderr[-500:])
-        total, seconds = done.stdout.split()
+        total, seconds, megabytes = done.stdout.split()
         self.assertEqual(int(total), sum(map(len, million().values())))
-        self.assertLess(float(seconds), 120)  # remote: RLIMIT_CPU 240 s for the whole run
+        self.assertLess(float(seconds), 10)  # remote: RLIMIT_CPU 240 s for the whole run
+        self.assertLess(int(megabytes), 150)  # was ~490 MB with the generator at run time
+
+    def test_top_above_the_data_refused(self):
+        size = keywords.million_size()
+        self.assertEqual(size, TOP)
+        with self.assertRaisesRegex(ValueError, 'KOREA_TOP_ABOVE_DATA:%d>%d' % (size + 1, size)):
+            keywords.korea_order('million', size + 1)
+        with tempfile.TemporaryDirectory() as temp:
+            google = Google()
+            night = json.loads(remote.report(self.keys_file(temp), google, 12000, 'million', size + 1))
+        self.assertEqual(night['status'], 'FAIL')
+        self.assertIn('KOREA_TOP_ABOVE_DATA', night['error'])
+        self.assertEqual(google.mutates, [])  # nothing sent
+        with self.assertRaisesRegex(SystemExit, 'KOREA_TOP'), patch.object(make_request, 'sha', lambda p: '0' * 64):
+            make_request.request('20261130-KOREA60K', 12000, 'million', size + 1)
 
     def test_source_passed_controller_transport_bootstrap(self):
         task = 'ADS-BULK-20261130-KOREA60K'
@@ -730,7 +761,8 @@ class MillionSourceTests(unittest.TestCase):
                  ({'korea_source': 'million'}, {'korea_source': 'million', 'korea_top': 60000}),
                  ({'korea_source': 'plan'}, {}), ({}, {}), ({'korea_source': 'all'}, 'KOREA_SOURCE'),
                  ({'korea_top': 60000}, 'KOREA_SOURCE'),
-                 ({'korea_source': 'million', 'korea_top': '60000'}, 'KOREA_SOURCE'))
+                 ({'korea_source': 'million', 'korea_top': '60000'}, 'KOREA_SOURCE'),
+                 ({'korea_source': 'million', 'korea_top': 60001}, 'KOREA_TOP_ABOVE_DATA'))
         for fields, expected in cases:
             with tempfile.TemporaryDirectory() as temp:
                 request = Path(temp) / 'tasks/requests' / (task + '.json')

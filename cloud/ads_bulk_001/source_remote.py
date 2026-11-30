@@ -452,6 +452,10 @@ def report(path=check.KEYS_PATH, opener=urllib.request.urlopen, limit=None, sour
     keys = json.loads(Path(path).read_text(encoding='utf-8'))
     if not all(keys.get(n) for n in check.KEY_NAMES + ('login_customer_id', 'customer_id')):
         return json.dumps({'status': 'KEYS_INCOMPLETE'})
+    if source == 'million' and (top or keywords.MILLION_TOP) > keywords.million_size():
+        return json.dumps({'status': 'FAIL', 'korea_source': source, 'korea_top': top, 'error': (
+            'KOREA_TOP_ABOVE_DATA: korea_top %d > the %d ranked keywords in korea_million_top.py; nothing sent '
+            '(rebuild it: make_request.py million-top --korea-top N)' % (top, keywords.million_size()))})
     try:
         value = run(keys, opener, limit, source, top)
     except QuotaStop as error:  # the quota answered the first read: nothing was sent, nothing changed

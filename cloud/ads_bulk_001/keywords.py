@@ -8,8 +8,8 @@ their groups. PER_DAY is the default night (Explorer API level: about 2 880 oper
 limit (source_remote --limit, Basic access).
 
 2026-11-29 (KOREA-KW-MILLION): korea_plan(source, top) — 'plan' (default) is plan() as before; 'million' is plan() and
-after it the best `top` keywords of korea_million.py (a copy of cloud/korea_kw_million_001/generator.py) whose text is
-not already in plan() (8 241 of the million are). Pure and deterministic.
+after it the best `top` keywords of korea_million_top.py (precomputed from cloud/korea_kw_million_001/generator.py)
+whose text is not already in plan() (8 241 of the million are). Pure and deterministic.
 """
 import functools
 import re
@@ -165,10 +165,19 @@ def norm(text):
 
 @functools.lru_cache(maxsize=2)
 def _million(top):
-    """((group, keyword), …) of the generator's best `top`, the highest score first (ties: generation order) — the same
-    rows as korea_million.plan_groups(top=top)."""
-    import korea_million
-    return tuple((r['group'], r['keyword']) for r in korea_million.ranked(korea_million.generate())[:top])
+    """((group, keyword), …) of the generator's best `top`, the highest score first (ties: generation order) — the rows
+    of generator.plan_groups(top=top), precomputed in korea_million_top.py (no generation at run time)."""
+    if top > million_size():
+        raise ValueError('KOREA_TOP_ABOVE_DATA:%d>%d (rebuild korea_million_top.py: make_request.py million-top)'
+                         % (top, million_size()))
+    import korea_million_top
+    return tuple(korea_million_top.rows()[:top])
+
+
+def million_size():
+    """How many ranked keywords korea_million_top.py holds: korea_top may not be larger."""
+    import korea_million_top
+    return korea_million_top.TOP
 
 
 def korea_order(source='million', top=MILLION_TOP):

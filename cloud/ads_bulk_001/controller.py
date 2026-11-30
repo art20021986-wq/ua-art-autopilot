@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 
+import korea_million_top
 from transport import API, upload_package
 
 TASK = re.compile(r'ADS-BULK-(20[0-9]{6}(?:-BIG|-KOREA60K)?(?:-R[0-9]{1,2})?)')
@@ -52,6 +53,8 @@ def validate_identity(env, root):
     if source not in (None, 'plan', 'million') or (top is not None and (
             source != 'million' or type(top) is not int or not 1 <= top <= MAX_TOP)):
         raise ProbeError('KOREA_SOURCE')
+    if source == 'million' and (MILLION_TOP if top is None else top) > korea_million_top.TOP:
+        raise ProbeError('KOREA_TOP_ABOVE_DATA:%d' % korea_million_top.TOP)  # rebuild korea_million_top.py first
     korea = {'korea_source': source, 'korea_top': MILLION_TOP if top is None else top} if source == 'million' else {}
     return expected, env['UAART_RUN_ID'], limit, korea
 
