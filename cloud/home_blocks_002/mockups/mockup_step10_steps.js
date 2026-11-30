@@ -25,6 +25,7 @@ const dev=process.argv[2]||'phone';
   .mk-terms small{display:block;color:#9fb0c4;font:600 12px/1.2 system-ui}
   .mk-terms b{display:block;margin-top:4px;color:#fff;font:800 17px/1.2 system-ui}
   .mk-terms b.y{color:#3ddc84}
+  .mk-terms em{display:block;margin-top:4px;color:#ffd200;font:600 12px/1.3 system-ui;font-style:normal}
  `});
  await p.evaluate(()=>{const f=document.querySelector('#kredyt-lizynh');const d=document.createElement('div');d.className='hb-head hb-fin';
   d.innerHTML='<span class="hb-n">4</span><h2>Кредит і лізинг</h2><p>Купуйте авто в кредит або лізинг — на авто в дорозі та під замовлення.</p>';f.parentNode.insertBefore(d,f);
@@ -33,7 +34,7 @@ const dev=process.argv[2]||'phone';
   const names=[['korea','Корея'],['japan','Японія'],['usa','Америка'],['europe','Європа'],['china','Китай'],['canada','Канада'],['uae','ОАЕ'],['georgia','Грузія']];
   const fl=document.createElement('div');fl.className='mk-flags';fl.innerHTML=names.map((n,i)=>'<a class="'+(i?'':'on')+'"><img src="/video/order/flags/'+n[0]+'.svg" alt="">'+n[1]+'</a>').join('');
   const t=document.createElement('div');t.className='mk-terms';
-  t.innerHTML='<div><small>📄 Договір</small><b class="y">Так</b></div><div><small>💼 Послуга супроводу</small><b>600 $</b></div><div><small>💳 Передоплата</small><b>1 000 $</b></div><div><small>⏱ Термін доставки</small><b>до 4 міс.</b></div>';
+  t.innerHTML='<div><small>📄 Договір</small><b class="y">Так</b></div><div><small>💼 Послуга супроводу</small><b>600 $</b><em>авто до 15 000 $; дорожче — +100 $ за кожні наступні 10 000 $</em></div><div><small>💳 Передоплата</small><b>1 000 $</b></div><div><small>⏱ Термін доставки</small><b>до 4 міс.</b></div>';
   const cc=how.querySelector('.ua-cc');cc.after(fl);fl.after(t);
   document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed')e.style.setProperty('display','none','important')});});
  await p.waitForTimeout(800);
