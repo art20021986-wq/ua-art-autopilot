@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "68f3638981b4d0741b054fd8e6bdbb1c70a15d570e73ed8536287c4ac98f715d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T09:26:41Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-30T09:31:52Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46389950061",
     "task_id": "TICKER-LAZY-INSTALL-20261130",
@@ -67,7 +67,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46389950061-856aa73362ba4758",
   "production_transaction_path": "state/transactions/TICKER-LAZY-INSTALL-20261130.856aa73362ba47583a70ecd2132e0eefe9a8cd5ed29bc6928d777183394ed9de.46389950061.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-5aff6a4609a909f6-8541391397c333db",
   "receipt_path": "state/receipts/TICKER-LAZY-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -113,5 +113,5 @@
       "cloud/ticker_lazy_001/test_release.py": "6d8ebd849c047f41f002b48e4ae2523e9d1cf1ddbae6de36410baa169115d287"
     }
   },
-  "updated_at": "2026-11-30T09:26:41Z"
+  "updated_at": "2026-11-30T09:31:52Z"
 }
