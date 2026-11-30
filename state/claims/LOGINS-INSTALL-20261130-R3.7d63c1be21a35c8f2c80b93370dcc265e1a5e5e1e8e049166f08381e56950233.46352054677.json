@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "471a8bb1b14e044490d6a63675bc078911793a02dcdc17499d0d36f3819bbb9d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T04:18:26Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-30T04:22:28Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46352054677",
     "task_id": "LOGINS-INSTALL-20261130-R3",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46352054677-7d63c1be21a35c8f",
   "production_transaction_path": "state/transactions/LOGINS-INSTALL-20261130-R3.7d63c1be21a35c8f2c80b93370dcc265e1a5e5e1e8e049166f08381e56950233.46352054677.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-9f89ffddd82a3ce5-de1f6bf1e7e3c4b1",
   "receipt_path": "state/receipts/LOGINS-INSTALL-20261130-R3.json",
   "receipt_validation_status": "PENDING",
@@ -87,5 +87,5 @@
       "cloud/logins_001/test_release.py": "af133ab8939a27990ad4e687c9d779f669894b5a1565f8d610851ea1749194a0"
     }
   },
-  "updated_at": "2026-11-30T04:18:26Z"
+  "updated_at": "2026-11-30T04:22:28Z"
 }
