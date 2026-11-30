@@ -1,0 +1,64 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-FAQ-SUMMARY-PREFLIGHT-20261130.a92c6edf42e39f4dfdc9c50819f2146aa7397e46c3f0e607a4d32d77676ba815.json",
+  "autostart_ledger_sha256": "af409db95e31e1a84e0c655d17127f36ba63278589f5b6ad4270edcd0743eeff",
+  "autostart_source_commit": "02ebae1958f36543a1f4a3f2f613efe3496e0a08",
+  "created_at": "2026-11-30T12:39:29Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T12:45:39Z",
+  "heartbeat_at": "2026-11-30T12:45:39Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46420460846",
+    "task_id": "JAPAN-FAQ-SUMMARY-PREFLIGHT-20261130",
+    "task_sha256": "a92c6edf42e39f4dfdc9c50819f2146aa7397e46c3f0e607a4d32d77676ba815"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-43c4773bdf2e7bbf-2d48c3b775a55817",
+  "receipt_path": "state/receipts/JAPAN-FAQ-SUMMARY-PREFLIGHT-20261130.json",
+  "receipt_sha256": "48e444a739f273ff5f6a1032b560244a1731c6c4c3b2ad9b4bb927c43f684d2b",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/JAPAN-FAQ-SUMMARY-PREFLIGHT-20261130.json",
+  "request_sha256": "a92c6edf42e39f4dfdc9c50819f2146aa7397e46c3f0e607a4d32d77676ba815",
+  "resource_locks": [
+    "PATH_SCOPE:43c4773bdf2e7bbf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "90a7c6ca56a4948331786788b8c64f745c3271c8",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89935560704,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.964
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "64aec8e9ae6c9d48850c3b055d44b0259d93df820bace1a41d6d5f7e9754bb6f",
+    "file_sha256": {
+      "cloud/japan_faq_summary_001/candidate_builder.py": "b915ffcdddb2ba597b1d31f267cb2f4c06c80d8a33dd809cdd256733aec355cc",
+      "cloud/japan_faq_summary_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/japan_faq_summary_001/deployment_bootstrap.py": "39aa3eb9f4012fd847305db80ada3395dcf6ca2ff7c9c72e6e79cb91f10ec3fc",
+      "cloud/japan_faq_summary_001/deployment_remote.py": "7f9fbc0ba7b07b424752f28262cac3a65a6b236af4c0b72a64b4beb6eb853b69",
+      "cloud/japan_faq_summary_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/japan_faq_summary_001/deployment_transport.py": "cb8d7dbac15473cb4897050a4f94597e85c8a8fa7a986a8a021dfcab1b3b17f6",
+      "cloud/japan_faq_summary_001/make_release.py": "cab59cbd7287c6a0608ae23449821421c34c94ed38cc2dec80fff2a6cd958f0e",
+      "cloud/japan_faq_summary_001/release_constants.py": "8857e077da9680bbc0deaeb03414baee3841512d0fdd147623f33d2b5bc2b207",
+      "cloud/japan_faq_summary_001/test_deployment.py": "7b65210c54aa93a373594cd1e5881bcaea92c83733939ce28b981c27e43a9488",
+      "cloud/japan_faq_summary_001/test_page.py": "38179db45635da9ed355e3b63d9060fa1b6a94c1bd9fdecf530692fe448fd1f9",
+      "cloud/japan_faq_summary_001/test_summary.py": "29ada6e20e367f5988a6f8c1a629a575374674579b77aa2304945343fcb5a963",
+      "cloud/japan_faq_summary_001/ua_auction_summary.py": "83ba92d48d8c496b744add2932b54c45191c78f8154aa6fbcf54083ab61ddbad"
+    }
+  },
+  "updated_at": "2026-11-30T12:45:39Z"
+}
