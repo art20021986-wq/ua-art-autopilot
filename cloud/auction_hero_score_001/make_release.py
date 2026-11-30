@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write the AUCTION-AUTO-FIX preview request, then (after the preview) the install request set (run from the repo root).
 
-Usage: python3 cloud/lotte_fix_003/make_release.py preview   # PR, merge, then: launch preview
-       python3 cloud/lotte_fix_003/make_release.py launch TASK_ID
-       python3 cloud/lotte_fix_003/make_release.py install   # after the owner's «да» on the install
+Usage: python3 cloud/auction_hero_score_001/make_release.py preview   # PR, merge, then: launch preview
+       python3 cloud/auction_hero_score_001/make_release.py launch TASK_ID
+       python3 cloud/auction_hero_score_001/make_release.py install   # after the owner's «да» on the install
 AUCTION-AUTO-001 follow-up (owner «Да» 586dd6d6): the Lotte list reading corrected after the first live run.
 """
 import datetime
@@ -13,18 +13,18 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, 'automation')
-sys.path.insert(0, 'cloud/lotte_fix_003')
+sys.path.insert(0, 'cloud/auction_hero_score_001')
 import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
-P = 'cloud/lotte_fix_003/'
+P = 'cloud/auction_hero_score_001/'
 from release_constants import HEALTH_CHECKS, INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
-DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
+DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'hero_edits.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
                                 'make_release.py', 'release_constants.py', 'lauc_listing.py', 'lauc_site.py',
                                 'lauc_accounts.py', 'lauc_check.py', 'lauc_job.py')]
-TESTS = [P + n for n in ('test_deployment.py', 'test_lotte.py')]
+TESTS = [P + n for n in ('test_deployment.py', 'test_lotte.py', 'test_pages.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
              'master_card.py', 'publication_fence.py', 'publikaciya.py', 'run_all.py',
@@ -72,10 +72,10 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of LOTTE-SCORE-001 (owner «Да» 30.11 03:14Z event 1a0c0ed5-66d1-4c4b-b4d1-2d1fee937ac9: the Lotte grade «A/C» written «AC» like the Korea lots; listing.py only). Earlier AUCTION-AUTO-FIX2 (AUCTION-AUTO-FIX follow-up, owner «Да» 39fcc463, coordinator 29.11 23:42Z: 13 cars named only by the English line, probe LOTTE-NAMES-PROBE-20261130): builds the candidate (lotte_auction/listing.py replaced; the installed one pinned), loads it on the server in python3.10 with writes disabled together with the live collector and reads the hard names of the first live list (maker by model, Korean words, model after the year), measures storage. No application source, CRM, HTML, media, scheduled task or bot state changes.',
+             'description': 'Preview of AUCTION-HERO-SCORE (AUCTION-HERO-001 owner 30.11 04:13:39Z event 1571c6ca-fc10-4616-8d15-b35dc8518dcf + LOTTE-SCORE-001 owner «Да» 03:14Z event 1a0c0ed5-66d1-4c4b-b4d1-2d1fee937ac9): builds the candidate (video/korea.html, video/japan.html, video/usa.html without the yellow strip and the hero, h1 and paragraph kept, country switcher first in section#lots; lotte_auction/listing.py grade AC; the installed listing pinned), smoke-tests it on the server (pages give back byte for byte without the edits; listing with the live collector) and measures storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
-             'title': 'Preview auction auto fix (Lotte list)'}
+             'title': 'Preview auction pages switcher and Lotte grade'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -128,12 +128,12 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'LOTTE-SCORE-001: owner «Да» 2026-11-30T03:14:14Z (session 40 chat, ios, event 1a0c0ed5-66d1-4c4b-b4d1-2d1fee937ac9) to «Писать оценку Lotte слитно, как у остальных (AC вместо A/C)?»; only the grade spelling in lotte_auction/listing.py changes. Earlier: AUCTION-AUTO-FIX2, follow-up of AUCTION-AUTO-FIX within the same approval (coordinator 29.11 23:42Z: the 13 cars without a name, their name is the English line). Owner approved 2026-11-29 16:32:08Z (coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96, «Да, ставим» to «Ставить исправление машин Lotte (марки, без корейских букв, название без года впереди)?»; AUCTION-AUTO-001 follow-up, its «Да» 586dd6d6; coordinator «можно»): the first live run showed 45 cars without a maker, Korean words in trims and 19 cars without a model; lotte_auction/listing.py replaced (maker by model, Korean words in Latin or dropped, model after the year). The existing hourly task runs within minutes so the list is read again. No page, bot code, CRM or other module change. Existing backup, bot pause (waits for stopped, 480 s), auction job and writer locks, data-preservation, rollback (listing.py back; the task stays) and public health checks are kept.',
+               'description': 'Owner approved, one install as the owner asked: AUCTION-HERO-001 (owner 2026-11-30T04:13:39Z in the coordinator chat, ios, event 1571c6ca-fc10-4616-8d15-b35dc8518dcf: «убрать и поставить возможность выбора аукциона над аукционом… флаги», mockup v2) — on video/korea.html, video/japan.html, video/usa.html the yellow strip and the picture hero go, the hero h1 and its paragraph stay first in the lot section, then the switcher «Корея / Японія / США»; LOTTE-SCORE-001 (owner «Да» 2026-11-30T03:14:14Z, session 40 chat, event 1a0c0ed5-66d1-4c4b-b4d1-2d1fee937ac9) — the Lotte grade written «AC» like the Korea lots (lotte_auction/listing.py). Coordinator «можно». No other page, card, module or CRM change. Existing backup, bot pause, auction job and writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install auction auto fix (Lotte list)'}
+               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install auction pages switcher and Lotte grade'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),

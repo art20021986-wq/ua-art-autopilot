@@ -273,8 +273,12 @@ class PublicVerificationTests(unittest.TestCase):
     def response(self,request,timeout):
         url=request.full_url
         import candidate_builder as cb
+        hero=('<section id="lots">'+cb.MARK+'</style><h1>x</h1><nav class="ua-cty"></nav></section>'
+              '<dialog id="kl-card"></dialog>')
         if url.endswith('/korea.html'):
-            body='<html><body><dialog id="kl-card"></dialog>'+'x'*300+'<script>'+cb.LOAD[1]+cb.GALLERY[1]+'</script></html>'
+            body='<html><body>'+hero+'x'*300+'<script>'+cb.LOAD[1]+cb.GALLERY[1]+'</script></html>'
+        elif url.endswith(('/japan.html','/usa.html')):
+            body='<html><body>'+hero+'x'*300+'</body></html>'
         else:
             body='<html><body>'+'x'*300+'</body></html>'
         response=BytesIO(body.encode())
@@ -366,15 +370,21 @@ class SmokeTests(unittest.TestCase):
             installed = (here/'fixture_listing_installed.txt').read_bytes()
             self.assertEqual(hashlib.sha256(installed).hexdigest(), cb.INSTALLED_LISTING)
             (root/cb.LISTING).write_bytes(installed)
+            for name in cb.PAGES:
+                (root/name).parent.mkdir(parents=True, exist_ok=True)
+                (root/name).write_bytes((here/'fixtures'/(Path(name).stem + '_live.html')).read_bytes())
             plan = remote.prepare(root/'work')
             value = remote.smoke(root/'work')
             self.assertTrue(value['run']['job_uses_new_listing'])
+            self.assertEqual(value['pages']['undo_exact'], 3)
             self.assertEqual(plan['files'][cb.LISTING]['before'], cb.INSTALLED_LISTING)
             for relative in plan['files']:
                 remote.atomic(root/relative, remote.read(root/'work'/'after'/relative))
             remote.verify_files(plan, True)
             remote.restore(root/'work', plan)
             self.assertEqual((root/cb.LISTING).read_bytes(), installed)
+            for name in cb.PAGES:
+                self.assertEqual((root/name).read_bytes(), (here/'fixtures'/(Path(name).stem + '_live.html')).read_bytes())
 
 
 if __name__ == '__main__':

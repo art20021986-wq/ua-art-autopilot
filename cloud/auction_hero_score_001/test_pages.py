@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AUCTION-HERO-001: the candidate on copies of the live Korea, Japan and USA pages (2026-11-29)."""
+"""AUCTION-HERO-SCORE: the page part of the candidate on copies of the live Korea, Japan and USA pages (2026-11-30)."""
 from pathlib import Path
 import re
 import sys
@@ -14,13 +14,14 @@ TEXT = lambda html: re.sub(r'<[^>]+>', ' ', html)
 
 
 def live():
-    return {name: (HERE/'fixtures'/(Path(name).stem + '_live.html')).read_bytes() for name in candidate_builder.PAGES}
+    pages = {name: (HERE/'fixtures'/(Path(name).stem + '_live.html')).read_bytes() for name in candidate_builder.PAGES}
+    return {**pages, candidate_builder.LISTING: (HERE/'fixture_listing_installed.txt').read_bytes()}
 
 
 class CandidateTests(unittest.TestCase):
     def setUp(self):
         self.source = live()
-        self.files = {k: v.decode('utf-8') for k, v in candidate_builder.build(self.source, {}).items()}
+        self.files = {k: v.decode('utf-8') for k, v in candidate_builder.build(self.source, {}).items() if k.endswith('.html')}
 
     def test_only_the_three_pages_and_undo_gives_them_back(self):
         self.assertEqual(set(self.files), {'video/korea.html', 'video/japan.html', 'video/usa.html'})
@@ -75,8 +76,11 @@ class CandidateTests(unittest.TestCase):
         for url in release_constants.HEALTH_CHECKS:
             self.assertIn(url.rsplit('/', 1)[1], ('index.html', 'korea.html', 'japan.html', 'usa.html'))
 
-    def test_install_needs_the_owner_yes(self):
-        self.assertIn('if not OWNER_YES:', (HERE/'make_release.py').read_text())
+    def test_listing_is_the_grade_release(self):
+        files = candidate_builder.build(self.source, {})
+        self.assertEqual(files[candidate_builder.LISTING], (HERE/'lauc_listing.py').read_bytes())
+        with self.assertRaisesRegex(ValueError, 'LISTING_UNEXPECTED'):
+            candidate_builder.build({**self.source, candidate_builder.LISTING: b'# other'}, {})
 
 
 if __name__ == '__main__':

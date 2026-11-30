@@ -1,4 +1,4 @@
-"""Verify and unpack the fixed AUCTION-AUTO-FIX deployment package."""
+"""Verify and unpack the fixed AUCTION-HERO-SCORE deployment package."""
 import argparse
 import hashlib
 import os

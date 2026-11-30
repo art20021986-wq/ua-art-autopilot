@@ -1,4 +1,4 @@
-"""Bounded PythonAnywhere transport for the AUCTION-AUTO-FIX release only."""
+"""Bounded PythonAnywhere transport for the AUCTION-HERO-SCORE release only."""
 import hashlib
 import io
 import json

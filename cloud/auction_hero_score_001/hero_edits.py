@@ -1,4 +1,4 @@
-"""AUCTION-HERO-001: the exact edits of the three auction pages, taken from the live pages of 2026-11-29 (fixtures/).
+"""AUCTION-HERO-001: the exact edits of the three auction pages, taken from the live pages of 2026-11-30 (fixtures/).
 Each pair is (text on the live page, text after the install); each live text occurs exactly once.
 """
 EDITS = {
