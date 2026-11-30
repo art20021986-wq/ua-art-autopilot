@@ -5,9 +5,7 @@ const dev=process.argv[2]||'phone';const mock=process.argv[3]!=='now';
  await p.goto('https://www.uaart.com.ua/video/index.html',{waitUntil:'load',timeout:90000});await p.waitForTimeout(3000);
  if(mock) await p.addStyleTag({content:`
   .site-footer{display:flex!important;flex-direction:column!important;align-items:center!important;gap:14px!important;margin:72px 12px 24px!important;padding:24px 16px!important;border:1px solid rgba(232,200,125,.55)!important;border-radius:22px!important;background:linear-gradient(160deg,#1f1706,#0b1524 60%)!important;text-align:center!important}
-  .site-footer .signature{order:-2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:0!important;color:#fff}
-  .site-footer .signature::before{content:"BA";display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:2px solid #e8c87d;color:#e8c87d;font:800 24px/1 system-ui;letter-spacing:.04em}
-  .site-footer .signature::after{content:"Created by Artem Borovinsky";font:700 18px/1.2 system-ui;color:#fff}
+  .site-footer .signature{order:-2;font-size:24px!important;margin:4px 0 2px!important}
   .site-footer .ua-social{order:-1;display:grid!important;grid-template-columns:1fr 1fr;gap:10px;width:100%}
   .site-footer .ua-social a{display:flex!important;align-items:center;justify-content:center;gap:8px;width:auto!important;height:auto!important;padding:12px!important;border-radius:14px!important;background:#13233a!important;border:1px solid rgba(255,255,255,.12)!important;color:#fff!important;text-decoration:none;font:700 15px/1 system-ui}
   .site-footer .ua-social a::after{content:attr(title)}
