@@ -370,7 +370,6 @@ class CandidateTests(unittest.TestCase):
         cloud = here.parent
         fixtures = here/'fixtures'
         source = {'ua_brand_home.py': (cloud/'logo_site_001/ua_brand_home.py').read_bytes(),
-                  'ua_korea_login.py': (cloud/'korea_card_001/ua_korea_login.py').read_bytes(),
                   'ua_seo_metadata.py': b"X = 1\nSEO_REVISION = 'LOGO-CARD-001'\n",
                   'catalog_design_golden.html': (fixtures/'katalog.html').read_bytes(),
                   'video/index.html': (fixtures/'index.html').read_bytes(),
@@ -384,7 +383,7 @@ class CandidateTests(unittest.TestCase):
         import candidate_builder
         source, dependencies = self.source()
         result = candidate_builder.build(source, dependencies)
-        self.assertEqual(sorted(result), sorted(['ua_brand_home.py', 'ua_korea_login.py', 'ua_site_menu.py',
+        self.assertEqual(sorted(result), sorted(['ua_brand_home.py', 'ua_site_menu.py',
                                                  'ua_site_menu_daily.py',
                                                  'video/order/ua-login.js', 'ua_seo_metadata.py',
                                                  'catalog_design_golden.html', 'video/index.html', 'video/korea.html',
@@ -397,7 +396,7 @@ class CandidateTests(unittest.TestCase):
     def test_unexpected_installed_module_refused(self):
         import candidate_builder
         source, dependencies = self.source()
-        for changed in ('ua_brand_home.py', 'ua_korea_login.py'):
+        for changed in ('ua_brand_home.py',):
             with self.subTest(changed):
                 wrong = dict(source, **{changed: source[changed] + b'#'})
                 with self.assertRaisesRegex(ValueError, 'SITE_MENU_LIVE_MODULE_UNEXPECTED:' + changed):

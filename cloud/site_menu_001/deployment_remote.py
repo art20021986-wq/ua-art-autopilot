@@ -126,7 +126,7 @@ def prepare(directory):
     # CRM/page snapshots are captured again under locks at the write boundary.
     plan = {'schema_version':'SITE-MENU-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'the site menu (ua_site_menu.py new: one list of sections, items only while their page exists; ☰ drawer on a phone, the sections in a row on a wide screen; «Особистий кабінет» first), written by ua_brand_home (replaced, already in every page writer) into every brand header; the old three-link .desktop-nav out; ua_korea_login.py: the Korea page loses its old login line; video/order/ua-login.js new: the one login window (👁, password saving); the golden catalogue and the static public pages now, landings by the landing refresh, cards republished once by the CRM sync (SEO_REVISION); no CRM data change',
+            'site_scope':'the site menu (ua_site_menu.py new: one list of sections, items only while their page exists; ☰ drawer on a phone, the sections in a row on a wide screen; «Особистий кабінет» first), written by ua_brand_home (replaced, already in every page writer) into every brand header; the old three-link .desktop-nav out; the Korea pages lose their old login line (build helper ua_korea_login.py, not installed); video/order/ua-login.js new: the one login window (👁, password saving); the golden catalogue and the static public pages now, landings by the landing refresh, cards republished once by the CRM sync (SEO_REVISION); no CRM data change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
@@ -177,8 +177,7 @@ def smoke(directory):
             or value['catalog_audit_after'] != 'PASS'
             or not {'home', 'auctions', 'katalog', 'podbor', 'info'} <= set(state['items'])
             or not {'korea', 'japan', 'usa'} <= set(state['countries']) or state['cabinet'] is not True
-            or value['modules'] != ['ua_brand_home.py', 'ua_korea_login.py', 'ua_seo_metadata.py', 'ua_site_menu.py',
-                                    'ua_site_menu_daily.py']
+            or value['modules'] != ['ua_brand_home.py', 'ua_seo_metadata.py', 'ua_site_menu.py', 'ua_site_menu_daily.py']
             or value['daily'].get('items') != state['items']):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:300])
     return value
