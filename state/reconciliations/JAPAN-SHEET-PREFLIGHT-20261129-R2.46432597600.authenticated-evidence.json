@@ -1,0 +1,17 @@
+{
+  "cause": "session 52's preview smoke script crashed (dict comprehension unpack, line 16); fix in R3",
+  "claim_before_sha256": "35fec0ea25a71bdabdc1433c0df5e80622f7930c2f15581c91827a3cf2b6a89e",
+  "error": "REMOTE_PREVIEW:DeploymentError:SMOKE: ValueError: too many values to unpack (expected 2)",
+  "failed_step": "execute / standard / execute",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-SHEET-PREFLIGHT-20261129.46425494532.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-30T13:59:21+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "JAPAN-SHEET-PREFLIGHT-20261129-R3 (session 52)",
+  "run_id": "46432597600",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "JAPAN-SHEET-PREFLIGHT-20261129-R2"
+}
