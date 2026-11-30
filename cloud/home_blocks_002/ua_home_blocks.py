@@ -107,7 +107,13 @@ def _terms(country):
 TERMS_JS = ("<script>document.addEventListener('click',function(e){var b=e.target.closest&&"
             "e.target.closest('.ua-cc [data-ua-country]');if(!b)return;var c=b.getAttribute('data-ua-country');"
             "document.querySelectorAll('[data-hb-terms]').forEach(function(n){n.hidden=n.getAttribute('data-hb-terms')!==c;});"
-            "});</script>")
+            "});"
+            # owner 2026-12-01: a country chosen in «Онлайн-аукціони» (the week tile tabs, korea_auction/country_tabs)
+            # chooses the same country in «5 кроків», so the steps and terms under it are that country's
+            "document.addEventListener('click',function(e){var t=e.target.closest&&"
+            "e.target.closest('#ua-korea-ticker [role=tab]');if(!t)return;"
+            "var b=document.querySelector('.ua-cc [data-ua-country=\"'+(t.id||'').replace('kt-tab-','')+'\"]');"
+            "if(b&&b.getAttribute('aria-pressed')!=='true')b.click();});</script>")
 TERMS_BLOCK = OPEN + ''.join(_terms(c) for c in TERMS) + TERMS_JS + CLOSE
 CTA = '</div><a class="outline-cta"'
 STAGE_STEP_MS, STAGE_PAUSE_MS = 4000, 8000  # the stage strip turns slowly; a touch pauses it
@@ -319,10 +325,60 @@ def _lower(html):
     return html
 
 
+def _refresh(html):
+    """A page this module already built: each inserted block (known by its own id or data attribute) is brought to
+    this version in place, so a change of a heading, the terms or a script reaches pages written before it."""
+    current = {'id="razdil-auc"': HEAD_AUC, 'id="razdil-ord"': HEAD_ORD, 'id="razdil-own"': HEAD_OWN,
+               'id="razdil-fin"': HEAD_FIN, 'id="razdil-how"': HEAD_HOW, 'id="razdil-rev"': HEAD_REV,
+               'id="ua-own-strip"': STRIP, 'data-hb-terms=': TERMS_BLOCK}
+    out, at = [], 0
+    while True:
+        start = html.find(OPEN, at)
+        if start < 0:
+            break
+        end = html.index(CLOSE, start) + len(CLOSE)
+        block = html[start:end]
+        new = next((value for sign, value in current.items() if sign in block), block)
+        out.append(html[at:start] + new)
+        at = end
+    return ''.join(out) + html[at:]
+
+
 def apply(html):
     if not isinstance(html, str) or HOME not in html:
         return html
+    if OPEN in html:
+        html = _refresh(html)
     return ua_head_block.put(ua_head_block.take(_sections(html), OLD_MARK), MARK, STYLE)
+
+
+def _blocks(html):
+    """{signature: block} of the blocks this module inserted on a page."""
+    signs = ('id="razdil-auc"', 'id="razdil-ord"', 'id="razdil-own"', 'id="razdil-fin"', 'id="razdil-how"',
+             'id="razdil-rev"', 'id="ua-own-strip"', 'data-hb-terms=')
+    found, at = {}, 0
+    while True:
+        start = html.find(OPEN, at)
+        if start < 0:
+            return found
+        end = html.index(CLOSE, start) + len(CLOSE)
+        block = html[start:end]
+        sign = next((x for x in signs if x in block), None)
+        if sign:
+            found[sign] = block
+        at = end
+
+
+def _back_to(html, before):
+    """Rollback of an upgrade: the page gets back the earlier version's blocks and style (from the pre-install copy);
+    a block the earlier version did not have goes."""
+    old = _blocks(before)
+    for sign, block in _blocks(html).items():
+        html = html.replace(block, old.get(sign, ''), 1)
+    style = _between(before, '<!--%s-->' % MARK, '<!--/%s-->' % MARK)
+    if style is not None:
+        html = ua_head_block.put(html, MARK, before[style[0] + len('<!--%s-->' % MARK):style[1] - len('<!--/%s-->' % MARK)])
+    return html
 
 
 def remove(html, before):
@@ -330,6 +386,8 @@ def remove(html, before):
     and the photo block come back from the pre-install copy `before`; the headings and the strip slot go."""
     if not isinstance(html, str) or OPEN not in html:
         return ua_head_block.take(html, MARK) if isinstance(html, str) else html
+    if OPEN in before:
+        return _back_to(html, before)  # the pre-install page was built by an earlier version of this module
     while OPEN in html:
         part = _between(html, OPEN, CLOSE)
         html = html[:part[0]] + html[part[1]:]

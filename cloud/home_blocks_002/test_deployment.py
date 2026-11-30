@@ -129,7 +129,23 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(remote.crm_rows()[0]['price'], 99999)
         self.assertEqual((self.root/'db.py').read_bytes(), b'original')
 
+    def with_strip_module(self):
+        self.plan['files']['ua_own_strip.py'] = {'before': None, 'after': sha(b'strip'), 'mode': 0o644}
+        remote.atomic(self.saved/'after'/'ua_own_strip.py', b'strip')
+        self.plan_sha = sha(canonical(self.plan))
+        self.manifest = {'plan': self.plan, 'plan_sha256': self.plan_sha, 'run_id': '123'}
+
+    def test_update_rollback_keeps_the_strip_of_the_earlier_install(self):
+        self.strip_jobs = 1
+        (self.root/'video/home').mkdir(parents=True)
+        (self.root/'video/home/own.html').write_text('<section class="korea-ticker ua-own-strip"></section>')
+        self.lifecycle('install')
+        self.lifecycle('rollback')
+        self.assertEqual(self.strip_jobs, 1)
+        self.assertTrue((self.root/'video/home/own.html').exists())
+
     def test_strip_task_comes_with_the_install_and_goes_with_the_rollback(self):
+        self.with_strip_module()
         result = self.lifecycle('install')
         self.assertEqual(result['strip']['job']['interval'], 'hourly')
         self.assertEqual(self.strip_jobs, 1)
