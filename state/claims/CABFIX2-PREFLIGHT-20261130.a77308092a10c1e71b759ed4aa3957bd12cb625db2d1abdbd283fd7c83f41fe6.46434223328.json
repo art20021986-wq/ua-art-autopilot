@@ -7,21 +7,23 @@
   "created_at": "2026-11-30T14:02:36Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T14:02:36Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-30T14:06:33Z",
+  "heartbeat_at": "2026-11-30T14:06:33Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46434223328",
     "task_id": "CABFIX2-PREFLIGHT-20261130",
     "task_sha256": "a77308092a10c1e71b759ed4aa3957bd12cb625db2d1abdbd283fd7c83f41fe6"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-6c7fc5de425e6ebf-1b87264cadec7943",
   "receipt_path": "state/receipts/CABFIX2-PREFLIGHT-20261130.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "5a64f0041d1f2aaadc6d282a4448a4386db55c832e165f1464163781e0c07d08",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CABFIX2-PREFLIGHT-20261130.json",
   "request_sha256": "a77308092a10c1e71b759ed4aa3957bd12cb625db2d1abdbd283fd7c83f41fe6",
   "resource_locks": [
@@ -29,8 +31,42 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "9ea02cf0b969ef9a8d55a123bc76639c88a8ac80",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90770518016,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.425
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T14:02:36Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "3b1e7753fbd40a165550c48444093d0a75947be5d317480c72fe7f81500e85d6",
+    "file_sha256": {
+      "cloud/cabinet_fix_002/cabinet_manager.py": "48772ca703bb8d8186ef52d760e989fbbf3da659f79fc832944a85e21f083fce",
+      "cloud/cabinet_fix_002/candidate_builder.py": "18537b73330e0b27e494c2e13cf4c5a5891a6244bfadbed2af68a7233d7be8b2",
+      "cloud/cabinet_fix_002/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_fix_002/deployment_bootstrap.py": "1d2c7f838d329e642275d876a11485807f64b784a4017caf343467d6e49bf7a0",
+      "cloud/cabinet_fix_002/deployment_remote.py": "286fdc7292ee914962a6b321240e955c91008f305ae5cd53b5e0a837c4cf005c",
+      "cloud/cabinet_fix_002/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_fix_002/deployment_transport.py": "1e18c92105031ba8759e12ec2abcda7c550962c0d5fd4ba48002ae1b791a2790",
+      "cloud/cabinet_fix_002/make_release.py": "60d921d7572e0f8581660ec41eb0e909e62731b7fe6cbf85f99f05172f212907",
+      "cloud/cabinet_fix_002/manager_previous.py": "8591cbae532d8e79882fa4442c89613719676afb4dd0410768dcb37c4f94a13c",
+      "cloud/cabinet_fix_002/page_strip.py": "da860eb9f15bbd786e32c61407ee8b9b42ee94a9e98057e3cd7d53ecac704449",
+      "cloud/cabinet_fix_002/release_constants.py": "da2f807fabf31ace9152f9b678e8fdf209f9496235c6e1c34f4c30ee2869c46e",
+      "cloud/cabinet_fix_002/test_deployment.py": "e2edf8823ad0425f30254563da83c2bae8477f8bc7d0a10e7d60793724b31ea4",
+      "cloud/cabinet_fix_002/test_purchase.py": "a661fbea2733c39f549879f711e1d3b53c54b2332cf4791d9423b95f1b3fb59e",
+      "cloud/cabinet_fix_002/ua_cab_people.py": "646dc6d37ecccf6be80fe508ee2aa45cf542962562458393f35810ea8c8c216c",
+      "cloud/cabinet_fix_002/ua_lot_alerts.py": "25c273cf00adf0b1f720d35cbfdcada9c3073b50de2c14cfeb3becef17f97d53",
+      "cloud/cabinet_fix_002/ua_lot_alerts_bot.py": "0e552a5d876b7357d226c1c45f35d99f880f556b5a5850a4dab8d42921278e6e",
+      "cloud/cabinet_fix_002/ua_lot_alerts_telegram.py": "5f4b3ea278bf496e16df2524e9ea3d7d09a3cf2d2b3da9ea8eed8f58b87430ac",
+      "cloud/cabinet_fix_002/ua_lot_alerts_web.py": "26fa0d34149724e1a7b55806191d39b8c3bdee1c0a6cb68e2815cd7d3e88760e",
+      "cloud/cabinet_fix_002/ua_lot_sources.py": "9a9bc6aa8312cd8e64a8980e15c5c64755ac7ee898cbf5e3a4475b1003ba729b",
+      "cloud/cabinet_fix_002/ua_work_tg.py": "1529ac5d918758025c3f8a29cecefbed58bb7c6e6f51d7321d6d44502dd484e5"
+    }
+  },
+  "updated_at": "2026-11-30T14:06:33Z"
 }
