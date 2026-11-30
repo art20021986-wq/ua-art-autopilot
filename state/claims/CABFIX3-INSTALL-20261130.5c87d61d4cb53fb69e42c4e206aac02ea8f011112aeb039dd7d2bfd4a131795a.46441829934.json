@@ -1,0 +1,142 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABFIX3-INSTALL-20261130.5c87d61d4cb53fb69e42c4e206aac02ea8f011112aeb039dd7d2bfd4a131795a.json",
+  "autostart_ledger_sha256": "11b783cc59f054287f86177a3395bbd7aa6348929efba34dd4c502b77f321bba",
+  "autostart_source_commit": "63b96169d6f3d460b1374e34e13aff9920f6ebaf",
+  "created_at": "2026-11-30T14:43:37Z",
+  "critical_gate_evidence_sha256": "c4eec0c869e7c4905db31ca9b439f84591cae5ebdce8066d948d329901efd0f4",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T15:00:41Z",
+  "heartbeat_at": "2026-11-30T15:00:41Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46441829934",
+    "task_id": "CABFIX3-INSTALL-20261130",
+    "task_sha256": "5c87d61d4cb53fb69e42c4e206aac02ea8f011112aeb039dd7d2bfd4a131795a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 686.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 166.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 193.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 115.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 93.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 60.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46441829934-5c87d61d4cb53fb6",
+  "production_transaction_path": "state/transactions/CABFIX3-INSTALL-20261130.5c87d61d4cb53fb69e42c4e206aac02ea8f011112aeb039dd7d2bfd4a131795a.46441829934.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-67d7aa0e8a51cbff-44b5ea6c20a4f305",
+  "receipt_path": "state/receipts/CABFIX3-INSTALL-20261130.json",
+  "receipt_sha256": "56b9f0789a62340013b3b8a20dfdd18560a2bcba7c57c3f975c3d4ead66dd8bb",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CABFIX3-INSTALL-20261130.json",
+  "request_sha256": "5c87d61d4cb53fb69e42c4e206aac02ea8f011112aeb039dd7d2bfd4a131795a",
+  "resource_locks": [
+    "PATH_SCOPE:67d7aa0e8a51cbff"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "bb96e39cb4ae52b02dffbf53c933cc8e8e444059",
+  "storage_preflight": {
+    "age_seconds": 352.55,
+    "allowed": true,
+    "evidence_path": "state/storage/CABFIX3-INSTALL-20261130.json",
+    "evidence_sha256": "8374819fddd63e3d25089d3d0294095cdeba7139aafa3548faa95b092178ab41",
+    "free_bytes": 14869065216,
+    "heavy": true,
+    "measured_at": "2026-11-30T14:39:11.151120+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 57.516956525714285
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c037c3b6d789f742009887b612cd5dd92494e6f6ac7c984cb54e5c419d089789",
+    "file_sha256": {
+      "cloud/cabinet_fix_003/cabinet_join.py": "0463736caf5e0381ad53e45d87c063fb88e42e0954c80bfb7242fcee16649be4",
+      "cloud/cabinet_fix_003/cabinet_manager.py": "f798d4f29496b5dd31c2c3d7315cb9671022e335f8c9dea0983f03ddc7dc82f5",
+      "cloud/cabinet_fix_003/cabinet_mirror.py": "b070d77871c89faf5999317c2a152bff7993b358e79a46bcc037af5c870d2f4d",
+      "cloud/cabinet_fix_003/candidate_builder.py": "fbab621735dff1dada4baded50f32c04ec3af249adb1f2f9321b7c1757dfeda9",
+      "cloud/cabinet_fix_003/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_fix_003/deployment_bootstrap.py": "1acb290379cc8b5c3f185eca63622927f44a97d1744efaa83e632cb11cd195d1",
+      "cloud/cabinet_fix_003/deployment_remote.py": "a4d976ff4fa2aac7c9d320771074163e52212ac07277013eca5d8c2aaaf23138",
+      "cloud/cabinet_fix_003/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_fix_003/deployment_transport.py": "1ec7d5a5ee7bf8cfc0e842fa03c89344a2b36b49c8a76a580543e2e52f0a51cc",
+      "cloud/cabinet_fix_003/make_release.py": "15b3d8f5109d967b6afc7df500d4dac2d4b4d23f292aed3c3981960164814efb",
+      "cloud/cabinet_fix_003/manager_previous.py": "48772ca703bb8d8186ef52d760e989fbbf3da659f79fc832944a85e21f083fce",
+      "cloud/cabinet_fix_003/mirror_previous.py": "fdc65b6fada2c8fd473eb676dc76a5bede91af391a59cf72ac5ccf3ec621d27d",
+      "cloud/cabinet_fix_003/page_strip.py": "612a1c2e5f1c0a397b940814728b317af9ac225ee3d6cad6d38e1b4f0996ad9e",
+      "cloud/cabinet_fix_003/release_constants.py": "0acd43a95ae3757724e7dd3392d92f5ba2509eb5d7125de3776e69dd686c0564",
+      "cloud/cabinet_fix_003/test_deployment.py": "5c21e9299bb317f6dd1be0963b85bc8682f33ca7a4780e8d67cbf908bd1ec5c6",
+      "cloud/cabinet_fix_003/test_invite.py": "bebd635f7b01c0e0a25f484b7cc703cf8a9dc3dafea312d49b4d15fa2a617678",
+      "cloud/cabinet_fix_003/ua_auction_web.py": "d2ce283e37fbac0762388c97f38a43d4a2bb2d8ebfae69a28a65381ddd921cc0",
+      "cloud/cabinet_fix_003/ua_client_invite.py": "9fcd8afe58f9c3cbe6808f0529a6dd439f8979f4f3a3b4cec10a10cfb4374981",
+      "cloud/cabinet_fix_003/ua_client_join.py": "fa866c4b4c88aff244baeaee3a8cf5ea9e4c1c568459ce5005bdf317d181bf1e",
+      "cloud/cabinet_fix_003/ua_google_id.py": "a2cef7025ffffd2c95efb5311c23dd9a800bcdf621fc306a681b039d19c2148e",
+      "cloud/cabinet_fix_003/ua_lot_alerts.py": "41ee8088de712be395a5c33e67e620e2dda192016ff250655244c52e1871050c",
+      "cloud/cabinet_fix_003/ua_lot_alerts_telegram.py": "a94f78087f50b1cb526f125382aff7e2dd9e4acd0bc93cab9637a39560cb5ba6",
+      "cloud/cabinet_fix_003/ua_lot_alerts_web.py": "ffa3b5e31cfb83d9e99207520e4f44f462779e873bdf3b26407f1d89d6f70491",
+      "cloud/cabinet_fix_003/ua_work_tg.py": "0369abc7fbbdd482556726ae437bc4218cc834dcce04c8efc414c6abcd462048"
+    }
+  },
+  "updated_at": "2026-11-30T15:00:41Z"
+}

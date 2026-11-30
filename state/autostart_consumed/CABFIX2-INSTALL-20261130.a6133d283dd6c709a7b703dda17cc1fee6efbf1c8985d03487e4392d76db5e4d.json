@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-30T14:08:22Z",
+  "created_at": "2026-11-30T14:07:08Z",
+  "expires_at": "2026-11-30T15:57:08Z",
+  "launch_path": "tasks/launch/AUTO-CABFIX2-INSTALL-20261130-20261130T140708Z.json",
+  "launch_sha256": "4a4e549f41cf4c7a8a2e686840fac1746dc8f21de659558f3d45b7171a0b6b54",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "cabfix2-install-20261130-20261130t140708z",
+  "nonce_reservation_path": "state/autostart_nonces/cabfix2-install-20261130-20261130t140708z.json",
+  "nonce_reservation_sha256": "388378dad9dfc6347cfabba38efd54925873fdf503492b0399a787f5ffe028c9",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CABFIX2-INSTALL-20261130.production.json",
+  "production_approval_sha256": "fe243b9c3bc8f547bd84bf86c12ba0d8ceb7b4f93c31e56471b7ccb3ad461fb9",
+  "production_required": true,
+  "request_path": "tasks/requests/CABFIX2-INSTALL-20261130.json",
+  "request_sha256": "a6133d283dd6c709a7b703dda17cc1fee6efbf1c8985d03487e4392d76db5e4d",
+  "request_subject_sha256": "e18a760048b24fb938bffe216c5a649032291830bbcb4d34f091d7d8d3aafdf1",
+  "run_id": "46435470860",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "e37ee8b4f17080190459b619cbf99f107912b4fd",
+  "status": "CONSUMED",
+  "task_id": "CABFIX2-INSTALL-20261130"
+}

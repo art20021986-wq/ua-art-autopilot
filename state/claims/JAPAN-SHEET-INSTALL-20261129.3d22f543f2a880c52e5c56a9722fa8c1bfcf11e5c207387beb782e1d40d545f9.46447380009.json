@@ -1,0 +1,121 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-SHEET-INSTALL-20261129.3d22f543f2a880c52e5c56a9722fa8c1bfcf11e5c207387beb782e1d40d545f9.json",
+  "autostart_ledger_sha256": "56454ae12a45273f209332877886eda0e5484dae5834fdd8d94b601ae9c007df",
+  "autostart_source_commit": "3311897439179d89f0d25d1d25ef5efd73d80b45",
+  "created_at": "2026-11-30T15:13:14Z",
+  "critical_gate_evidence_sha256": "8c6e57acc2596cda2a81ea9f30bcef96ad49d451597a89e586be1ae4dd133399",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T15:31:05Z",
+  "heartbeat_at": "2026-11-30T15:31:05Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46447380009",
+    "task_id": "JAPAN-SHEET-INSTALL-20261129",
+    "task_sha256": "3d22f543f2a880c52e5c56a9722fa8c1bfcf11e5c207387beb782e1d40d545f9"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 690.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 266.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 146.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 223.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46447380009-3d22f543f2a880c5",
+  "production_transaction_path": "state/transactions/JAPAN-SHEET-INSTALL-20261129.3d22f543f2a880c52e5c56a9722fa8c1bfcf11e5c207387beb782e1d40d545f9.46447380009.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-9918cb22b45c14fd-91f38032279c5cb9",
+  "receipt_path": "state/receipts/JAPAN-SHEET-INSTALL-20261129.json",
+  "receipt_sha256": "72485404a9a084ba4dd57e80a405db4ed1562e1bb1461b647e2f29ef305e710a",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/JAPAN-SHEET-INSTALL-20261129.json",
+  "request_sha256": "3d22f543f2a880c52e5c56a9722fa8c1bfcf11e5c207387beb782e1d40d545f9",
+  "resource_locks": [
+    "PATH_SCOPE:9918cb22b45c14fd"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "9cfef62903df3ff186236a6a6998b3f520c59d7d",
+  "storage_preflight": {
+    "age_seconds": 446.296,
+    "allowed": true,
+    "evidence_path": "state/storage/JAPAN-SHEET-INSTALL-20261129.json",
+    "evidence_sha256": "f26e05adc67dd54ba0a4cdda045c721e5b96b575aaff202f2d0d5115b3c4f4b0",
+    "free_bytes": 14862056960,
+    "heavy": true,
+    "measured_at": "2026-11-30T15:07:29.223332+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 134217728,
+    "status": "PASS",
+    "usage_percent": 57.53698011428571
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
+    "file_sha256": {
+      "cloud/japan_sheet_001/candidate_builder.py": "93535979c311d27063a73d6532431dc8b0e5d426c9e20c71d118e0632c108183",
+      "cloud/japan_sheet_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/japan_sheet_001/deployment_bootstrap.py": "768571254c660eb00be0cc92afe8751f6b22f37b05900c979b058f6648523479",
+      "cloud/japan_sheet_001/deployment_remote.py": "487bb887c0de7ffb487d74f40557cabb2617d5355559bfd528bd259139762c29",
+      "cloud/japan_sheet_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/japan_sheet_001/deployment_transport.py": "eb66de5436d77d7c2633a7435128a61618645d7da0b0a1eb733e062e5c902f0e",
+      "cloud/japan_sheet_001/make_release.py": "9d010b3a4073b03020eb265706a04eccfef6fe31087abcf72212e243d35ff413",
+      "cloud/japan_sheet_001/release_constants.py": "3333aeb2d137eb80771f594308b4208e8d63dc86d6c23c3d9613e52e649d2930",
+      "cloud/japan_sheet_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/japan_sheet_001/test_japan_bot.py": "36092517cf71a0a079670ca89209b652b74b0df4b6dfb97111c8e46108f680e7",
+      "cloud/japan_sheet_001/test_japan_card.py": "3edc3e3cd3cc5dcf12601bb9f0b7901d38911712cea0a43712563c47d33a684c",
+      "cloud/japan_sheet_001/test_release.py": "fc68321f629b4e39177763511d758e630f746ebe6fcec00facea5ba4ed9195a1",
+      "cloud/japan_sheet_001/test_sheet.py": "1830b439b3477ade96de2dbd4e9de0ea7352bb3fe07c68bacb0cf778231ca3ab",
+      "cloud/japan_sheet_001/ua_car_photo.py": "64cf1746afac016553796fc774af1b471dde019a7c2f110c3cdd00066471fc17",
+      "cloud/japan_sheet_001/ua_japan_bot.py": "1fd15e670bb89109ab2f755f68163630105ad02478e66da9e5bcd071298372b4",
+      "cloud/japan_sheet_001/ua_japan_card.py": "d82234d3412bb2bcf3a2d88538ef0e105928563be9547a6f83c62dafa7896c04",
+      "cloud/japan_sheet_001/ua_japan_draft.py": "e3f37cc9515493054a69525ed935a2608339d5ab5c53e2d81f8988dfc6feb1c7",
+      "cloud/japan_sheet_001/ua_new_car_bot.py": "22e71b8489df2a48d83f41a58fb1505e7fabdecd842415387e2ff12c15bad627",
+      "cloud/japan_sheet_001/ua_sheet_ai.py": "a689a0db201916367d65f1a2f6cb19ba77f4f1343bd41b48b0a88d5d7ed6b602"
+    }
+  },
+  "updated_at": "2026-11-30T15:31:05Z"
+}
