@@ -152,10 +152,11 @@ cut = Image.open(io.BytesIO(ua_car_photo.prepare(data.getvalue(), 0.1, mirror=Tr
 def has(module, *names):
     value = importlib.import_module(module)
     return [name for name in names if not hasattr(value, name)]
-missing = {name: has(name, *fields) for name, fields in (
+missing = {item[0]: has(*item) for item in (
     ('photo_card', 'create_card'), ('ai_filter', 'find_by_vin'), ('ai_fast_schema', 'clean_car', 'parsed_from_data'),
     ('db', 'update_card_field', 'get_card', 'get_staff'), ('ua_car_country', 'set_country', 'JAPAN'),
     ('ua_full_access', 'ids'))}
+missing = {k: v for k, v in missing.items() if v}
 tree = ast.parse(open(os.path.join(root, 'cars_ui.py'), encoding='utf-8').read())
 defined = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
 enqueue = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == '_v165_spool_enqueue']
