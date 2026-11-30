@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "a0b24d3727a1bc45"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-11-30T07:11:25+00:00",
+      "class": "PREVIEW_EXECUTE_FAILED",
+      "evidence_path": "state/reconciliations/SVCPRICES-PREFLIGHT-20261130.46360987113.authenticated-evidence.json",
+      "message": "Read-only preview failed in 'execute / standard / execute' (run 46360987113); nothing written to the site or CRM. Cleared under owner rule coordinator.md p.9 (event 39fcc463); session 51 re-runs a fixed preview.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-11-30T05:40:50Z",
@@ -42,6 +51,6 @@
   "source_commit": "d5301fd3e9745e3e100b6f4e5671e89cad011a49",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-11-30T05:43:05Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-11-30T07:11:25+00:00"
 }
