@@ -24,9 +24,13 @@ class HomeSectionsTests(unittest.TestCase):
         self.before = home()
         self.page = ua_home_blocks.apply(self.before)
 
-    def test_three_headings_in_order_and_once(self):
+    def test_six_headings_in_order_and_once(self):
         page = self.page
-        self.assertEqual(page.count('class="hb-head hb-'), 3)
+        self.assertEqual(page.count('class="hb-head hb-'), 6)
+        lower = ['id="razdil-own"', 'id="razdil-fin"', 'id="kredyt-lizynh"', 'id="razdil-how"',
+                 '<section class="ua-how section-frame"', 'data-hb-terms="korea"', 'id="razdil-rev"', 'id="vidguky"',
+                 '<footer']
+        self.assertEqual([page.index(k) for k in lower], sorted(page.index(k) for k in lower))
         order = ['class="hb-head hb-auc"', 'class="ua-kr-auc"', 'class="hb-head hb-ord"', 'class="hero ua-order-first"',
                  'class="hb-head hb-own"', 'id="stages"', 'class="stage-list"', 'id="ua-own-strip"',
                  'class="outline-cta"']
@@ -48,8 +52,8 @@ class HomeSectionsTests(unittest.TestCase):
         self.assertNotIn('<!--UA-HOME-BLOCKS-V1-->', self.page)
         self.assertEqual(self.page.count('<!--UA-HOME-BLOCKS-V2-->'), 1)
         self.assertEqual(self.page.count('<!--UA-SEARCH-HOME-V1-->'), 1)
-        tail = self.before[self.before.index('<a class="outline-cta"'):]
-        self.assertTrue(self.page.endswith(tail))  # from the «all cars» button down unchanged
+        tail = self.before[self.before.index('<footer'):]
+        self.assertTrue(self.page.endswith(tail))  # the footer and below unchanged (styled only)
         start = self.before.index('<section id="stages"')
         stages = self.before[start:self.before.index('<a class="outline-cta"') - len('</div>')]
         self.assertIn(stages, self.page)  # the stage cards themselves unchanged (only styled as a strip)
@@ -58,6 +62,17 @@ class HomeSectionsTests(unittest.TestCase):
         self.assertEqual(ua_home_blocks.remove(self.page, self.before), self.before)
         newer = self.before.replace('</main>', '<p>new</p></main>', 1)  # a CRM edit after the install
         self.assertEqual(ua_home_blocks.remove(ua_home_blocks.apply(newer), self.before), newer)
+
+    def test_terms_by_country_from_the_terms_file(self):
+        korea = self.page[self.page.index('data-hb-terms="korea"'):self.page.index('data-hb-terms="japan"')]
+        japan = self.page[self.page.index('data-hb-terms="japan"'):]
+        japan = japan[:japan.index('</div></div>') + 12]
+        for text in ('600 $', 'до 4 міс.', '1 000 $', 'дорожче — +100 $ за кожні наступні 10 000 $'):
+            self.assertIn(text, korea)
+        for text in ('≈ 6 міс.', 'пором 2 міс.', 'до України 3 тиж.', 'дорожче — +100 $ за кожні наступні 10 000 $'):
+            self.assertIn(text, japan)
+        self.assertIn('data-hb-terms="japan" hidden', self.page)
+        self.assertNotIn('data-hb-terms="usa"', self.page)  # no figures in cloud/terms_by_country.md — no card
 
     def test_other_pages_unchanged(self):
         card = '<html><head></head><body><h1 class="eyebrow">x</h1><section id="stages"></section></body></html>'
