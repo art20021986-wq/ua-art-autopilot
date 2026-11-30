@@ -230,8 +230,9 @@ class PolicyRefusalTests(unittest.TestCase):
             'field': 'ad_group_ad_operation.create.ad.responsive_search_ad.headlines[1].text',
             'text': remote.ad_texts('UA — Корея під ключ')[1][1],
             'topics': [{'topic': 'GAMBLING', 'type': 'PROHIBITED', 'evidence': ['Лоти аукціонів Кореї щодня']}]}])
-        self.assertNotIn('policy_refusals', night['steps'][0]['first'])
-        self.assertEqual(night['steps'][0]['first']['refused'], 1)
+        firsts = [r for step in night['steps'] for k, r in step.items() if k.split('_')[0] == 'first']
+        self.assertTrue(all('policy_refusals' not in r for r in firsts))
+        self.assertEqual(sum(r['refused'] for r in firsts), 1)
 
     def test_new_group_named_and_odd_shapes_ignored(self):
         ops = [{'adGroupOperation': {'create': {'resourceName': 'customers/1/adGroups/-700',
@@ -810,3 +811,21 @@ class MillionSourceTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FirstChunksTests(unittest.TestCase):
+    def test_group_and_its_ad_stay_together(self):
+        import source_remote
+        ops = [{'campaignCriterionOperation': {}}] * 3
+        for n in range(194):
+            ops += [{'adGroupOperation': {'create': {'resourceName': 'g%d' % n}}},
+                    {'adGroupAdOperation': {'create': {'adGroup': 'g%d' % n}}}]
+        parts = source_remote.first_chunks(ops)
+        self.assertEqual(sum(map(len, parts)), len(ops))
+        self.assertTrue(all(len(p) <= source_remote.FIRST_CHUNK + 1 for p in parts))
+        for p in parts:
+            self.assertNotIn('adGroupAdOperation', p[0]) if 'adGroupOperation' not in p[0] else None
+            for i, op in enumerate(p):
+                if 'adGroupOperation' in op:
+                    self.assertIn('adGroupAdOperation', p[i + 1])
+        self.assertEqual(source_remote.first_chunks([]), [])

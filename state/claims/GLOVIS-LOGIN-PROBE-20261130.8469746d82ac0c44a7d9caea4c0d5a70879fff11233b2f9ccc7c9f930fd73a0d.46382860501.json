@@ -1,0 +1,57 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GLOVIS-LOGIN-PROBE-20261130.8469746d82ac0c44a7d9caea4c0d5a70879fff11233b2f9ccc7c9f930fd73a0d.json",
+  "autostart_ledger_sha256": "1d7d63257f6b2f841310483ca02404f124f5c760130ffcb3d36669e8511c2760",
+  "autostart_source_commit": "95faa2671417cf98fd3b2932dfc35ce94a7e5da3",
+  "created_at": "2026-11-30T08:36:14Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T08:42:07Z",
+  "heartbeat_at": "2026-11-30T08:42:07Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46382860501",
+    "task_id": "GLOVIS-LOGIN-PROBE-20261130",
+    "task_sha256": "8469746d82ac0c44a7d9caea4c0d5a70879fff11233b2f9ccc7c9f930fd73a0d"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-cc3f8cb7d0f8101a-9895990f15f88d41",
+  "receipt_path": "state/receipts/GLOVIS-LOGIN-PROBE-20261130.json",
+  "receipt_sha256": "6bd8c47027018a4dabab5821362a5a317ed978d4daf728623b839131f62b4d3a",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/GLOVIS-LOGIN-PROBE-20261130.json",
+  "request_sha256": "8469746d82ac0c44a7d9caea4c0d5a70879fff11233b2f9ccc7c9f930fd73a0d",
+  "resource_locks": [
+    "PATH_SCOPE:cc3f8cb7d0f8101a"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "878c4ce2a6b18e406142920e94bc757f0a19e011",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90784440320,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.416
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c51ca7c6924a29e0ff0283a9c1eac6e17e26c87e3af36ec4ae7bfd1dd99e01e2",
+    "file_sha256": {
+      "cloud/glovis_login_probe_001/bootstrap.py": "cf3bcc93b9b00ac6c6f98de5748c95e336c972ba8216615e6dd810bac92b5603",
+      "cloud/glovis_login_probe_001/make_request.py": "5b13e346a105c719c7b9562e2bb7dc0e6f856bb0334031aedcbd899b2c4763b3",
+      "cloud/glovis_login_probe_001/source_remote.py": "8d5bd95049a3d08bc74961b87ec1840b550b24beccc0b9ddda9d37f9b4292556",
+      "cloud/glovis_login_probe_001/test_glovis_probe.py": "6726fb1cef288d8353b60c32999e6958e1c14d6ffd9cba6078e799ff595f9d7e",
+      "cloud/glovis_login_probe_001/transport.py": "c76beee594bb8bbfc5ec3587973036bc1396312f954493a9de4b093f2d29cc7a"
+    }
+  },
+  "updated_at": "2026-11-30T08:42:07Z"
+}

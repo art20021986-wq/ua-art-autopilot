@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-30T07:48:10Z",
+  "created_at": "2026-11-30T07:46:56Z",
+  "expires_at": "2026-11-30T09:36:56Z",
+  "launch_path": "tasks/launch/AUTO-SVCPRICES-PREFLIGHT-20261130-R2-20261130T074656Z.json",
+  "launch_sha256": "70acb8788e14cca4afa5c9e2144053e8768c72f510bb3a7539d52d0d63911136",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "svcprices-preflight-20261130-r2-20261130t074656z",
+  "nonce_reservation_path": "state/autostart_nonces/svcprices-preflight-20261130-r2-20261130t074656z.json",
+  "nonce_reservation_sha256": "40f8e8fb50601a3db80d168979eb2d29e12b822e43e24cd6acf462e08695d716",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/SVCPRICES-PREFLIGHT-20261130-R2.json",
+  "request_sha256": "7aaf79e7c7a55d2d1309728a88a2fdc69d5473fb6063b83e224ec48388a17778",
+  "request_subject_sha256": "",
+  "run_id": "46376391325",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "e03be0ac5667127804cb1a584f05a68daf5b0041",
+  "status": "CONSUMED",
+  "task_id": "SVCPRICES-PREFLIGHT-20261130-R2"
+}

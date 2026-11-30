@@ -1,0 +1,387 @@
+"""Read-only probe on the server: one login to Hyundai Glovis (Autobell Smart Auction) with the owner's account and one
+read of the next auction's exhibited-car list.
+
+Owner 2026-11-30T07:24:09Z (session 40 chat, event dceaeefd): Glovis allowed our site to log in automatically with his
+account and take the car list. Coordinator conditions: one login attempt; stop on an SMS code, captcha or lock without
+retry; honest client name; read only, the account is not changed; the password only from /home/Carix/auction_logins.json
+and never written anywhere.
+
+The site's own steps (autobell.co.kr, read from its public scripts 30.11): the password is encrypted in the browser
+(CryptoJS AES with the passphrase from the site's public config); POST /api/auth/checkMemberType.do tells the member
+type — 0010/0120 (or noneCimember) go straight in, any other type gets an SMS/e-mail code, where this probe stops and
+sends no code; POST /api/auth/token.do gives the access token (sent back in the «authorization» header, as the site
+does); GET /api/autoauction/selectNextAuctionInfo.do and selectExhibitCarList.do?auctId= are the auction's own lists.
+Which account: one with a 3–6 digit member number not yet tried on Glovis, never the Lotte-working one; one per run. Where it was
+tried is kept in /home/Carix/auction_login_sites.json next to the Lotte mark (that mark stays).
+The report holds no login or password (masked), only the list's shape and a few cleaned rows.
+"""
+import argparse
+import base64
+import hashlib
+import http.cookiejar
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+
+HERE = Path(__file__).resolve().parent
+HOME = Path('/home/Carix')
+LOGINS = HOME / 'auction_logins.json'
+SITES = HOME / 'auction_login_sites.json'
+BASE = 'https://autobell.co.kr'
+UA = 'UAART-AuctionLots/1 (+https://www.uaart.com.ua)'
+PAUSE = 2
+MEMBER = re.compile(r'[0-9]{3,6}')  # the site's own test for an auction member number
+DIRECT = ('0010', '0120')
+DONE = ('ok', 'refused', 'captcha')
+
+
+class Stop(RuntimeError):
+    pass
+
+
+# --- AES-CBC (FIPS-197), enough for CryptoJS compatibility; no third-party module needed -------------------------------
+def _xt(a):
+    return ((a << 1) ^ 0x1B) & 0xFF if a & 0x80 else a << 1
+
+
+def _sbox():
+    box, p, q = [0] * 256, 1, 1
+    while True:
+        p = p ^ ((p << 1) & 0xFF) ^ (0x1B if p & 0x80 else 0)
+        q ^= q << 1
+        q ^= q << 2
+        q ^= q << 4
+        q &= 0xFF
+        if q & 0x80:
+            q ^= 0x09
+        box[p] = q ^ (((q << 1) | (q >> 7)) & 0xFF) ^ (((q << 2) | (q >> 6)) & 0xFF) ^ \
+            (((q << 3) | (q >> 5)) & 0xFF) ^ (((q << 4) | (q >> 4)) & 0xFF) ^ 0x63
+        if p == 1:
+            break
+    box[0] = 0x63
+    return box
+
+
+SBOX = _sbox()
+INV = [0] * 256
+for _i, _v in enumerate(SBOX):
+    INV[_v] = _i
+
+
+def _mul(a, b):
+    r = 0
+    while b:
+        if b & 1:
+            r ^= a
+        a, b = _xt(a), b >> 1
+    return r
+
+
+def _keys(key):
+    n, rounds = len(key) // 4, {16: 10, 24: 12, 32: 14}[len(key)]
+    w = [list(key[4 * i:4 * i + 4]) for i in range(n)]
+    rcon = 1
+    for i in range(n, 4 * (rounds + 1)):
+        t = list(w[i - 1])
+        if i % n == 0:
+            t = [SBOX[b] for b in t[1:] + t[:1]]
+            t[0] ^= rcon
+            rcon = _xt(rcon)
+        elif n > 6 and i % n == 4:
+            t = [SBOX[b] for b in t]
+        w.append([a ^ b for a, b in zip(w[i - n], t)])
+    return [sum(w[4 * r:4 * r + 4], []) for r in range(rounds + 1)]
+
+
+def _shift(s, inv=False):
+    return [s[((c + (-r if inv else r)) % 4) * 4 + r] for c in range(4) for r in range(4)]
+
+
+def _mix(s, m):
+    out = []
+    for c in range(4):
+        col = s[4 * c:4 * c + 4]
+        out += [_mul(col[0], m[r][0]) ^ _mul(col[1], m[r][1]) ^ _mul(col[2], m[r][2]) ^ _mul(col[3], m[r][3])
+                for r in range(4)]
+    return out
+
+
+MIX = ((2, 3, 1, 1), (1, 2, 3, 1), (1, 1, 2, 3), (3, 1, 1, 2))
+UNMIX = ((14, 11, 13, 9), (9, 14, 11, 13), (13, 9, 14, 11), (11, 13, 9, 14))
+
+
+def _block(data, keys, decrypt=False):
+    s = [a ^ b for a, b in zip(data, keys[-1 if decrypt else 0])]
+    rounds = len(keys) - 1
+    for r in range(1, rounds + 1):
+        if decrypt:
+            s = [INV[b] for b in _shift(s, True)]
+            s = [a ^ b for a, b in zip(s, keys[rounds - r])]
+            if r != rounds:
+                s = _mix(s, UNMIX)
+        else:
+            s = _shift([SBOX[b] for b in s])
+            if r != rounds:
+                s = _mix(s, MIX)
+            s = [a ^ b for a, b in zip(s, keys[r])]
+    return bytes(s)
+
+
+def cbc_encrypt(key, iv, data):
+    keys, pad = _keys(key), 16 - len(data) % 16
+    data, out, prev = data + bytes([pad]) * pad, b'', iv
+    for i in range(0, len(data), 16):
+        prev = _block([a ^ b for a, b in zip(data[i:i + 16], prev)], keys)
+        out += prev
+    return out
+
+
+def cbc_decrypt(key, iv, data):
+    keys, out, prev = _keys(key), b'', iv
+    for i in range(0, len(data), 16):
+        block = data[i:i + 16]
+        out += bytes(a ^ b for a, b in zip(_block(list(block), keys, True), prev))
+        prev = block
+    if not out or not 1 <= out[-1] <= 16:
+        raise ValueError('PADDING')
+    return out[:-out[-1]]
+
+
+def cryptojs_encrypt(text, passphrase, salt=None):
+    """CryptoJS.AES.encrypt(text, 'passphrase').toString(): OpenSSL «Salted__», EVP_BytesToKey(MD5), AES-256-CBC."""
+    salt = salt or os.urandom(8)
+    material, block = b'', b''
+    while len(material) < 48:
+        block = hashlib.md5(block + passphrase.encode() + salt).digest()
+        material += block
+    body = cbc_encrypt(material[:32], material[32:48], text.encode('utf-8'))
+    return base64.b64encode(b'Salted__' + salt + body).decode()
+
+
+# --- accounts ---------------------------------------------------------------------------------------------------------
+def digest(value):
+    return hashlib.sha256(value.encode('utf-8')).hexdigest()[:16]
+
+
+def mask(login):
+    return login[:2] + '***' if len(login) > 2 else '***'
+
+
+def load(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return default
+
+
+def accounts(path=LOGINS):
+    value = load(path, {})
+    found = value.get('accounts') if isinstance(value, dict) else None
+    return [a for a in (found or []) if isinstance(a, dict) and a.get('login') and a.get('password')]
+
+
+def choose(found, memory):
+    """One account per run (coordinator 30.11 07:27Z): a member number not yet tried on Glovis, never the account that
+    works on Lotte (that one only by a separate run on the coordinator's «можно»)."""
+    usable = [a for a in found if MEMBER.fullmatch(a['login'])
+              and (memory.get(digest(a['login'])) or {}).get('glovis') not in DONE
+              and (memory.get(digest(a['login'])) or {}).get('lotte') != 'ok']
+    return usable[0] if usable else None
+
+
+def remember(account, result, path=SITES, clock=time.time):
+    """The Glovis mark next to the login's other marks (the Lotte mark stays); atomic, mode 600."""
+    memory = load(path, {})
+    item = memory.setdefault(digest(account['login']), {})
+    item.update(glovis=result, glovis_at=int(clock()))
+    item.setdefault('pw', digest(account['password']))
+    temporary = Path(path).with_name('.auction-sites-glovis.tmp')
+    descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(descriptor, 'w', encoding='utf-8') as handle:
+        json.dump(memory, handle)
+    os.replace(temporary, path)
+
+
+# --- the site ---------------------------------------------------------------------------------------------------------
+class Browser:
+    def __init__(self, pause=PAUSE, sleep=time.sleep):
+        self.opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        self.requests, self.pause, self.sleep, self.token = 0, pause, sleep, ''
+
+    def fetch(self, path, body=None):
+        if self.requests:
+            self.sleep(self.pause)
+        self.requests += 1
+        headers = {'User-Agent': UA, 'Accept-Language': 'ko,en;q=0.8', 'Referer': BASE + '/login'}
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode()
+            headers.update({'Content-Type': 'application/json;charset=UTF-8', 'Origin': BASE,
+                            'Accept': 'application/json, text/plain, */*'})
+        if self.token:
+            headers['authorization'] = self.token
+        request = urllib.request.Request(urllib.parse.urljoin(BASE, path), data=data, headers=headers)
+        try:
+            with self.opener.open(request, timeout=60) as response:
+                return response.status, response.read(8 * 1024 * 1024).decode('utf-8', 'replace')
+        except urllib.error.HTTPError as error:
+            return error.code, error.read(1024 * 1024).decode('utf-8', 'replace')
+
+
+def site_config(browser):
+    """The passphrases of the site's public browser config (the production block of its Next.js bundle)."""
+    status, html = browser.fetch('/login')
+    if status != 200:
+        raise Stop('LOGIN_PAGE:%s' % status)
+    if re.search(r'(?i)g-recaptcha|hcaptcha', html):
+        raise Stop('CAPTCHA_ON_PAGE')
+    for path in sorted(set(re.findall(r'/_next/static/[\w/.-]+\.js', html)))[:40]:
+        status, script = browser.fetch(path)
+        block = re.search(r'production:\{[^}]*value1:"([^"]+)",value2:"([^"]+)",iv:"([^"]+)"', script)
+        if block:
+            return block.groups()
+    raise Stop('CONFIG_NOT_FOUND')
+
+
+def answer(text):
+    try:
+        value = json.loads(text)
+    except ValueError:
+        raise Stop('NOT_JSON')
+    info = value.get('statusinfo') or {}
+    return value, str(info.get('returncd', ''))
+
+
+def clean(value, secrets):
+    text = str(value)
+    for secret in secrets:
+        if secret:
+            text = text.replace(secret, '[SECRET]')
+    text = re.sub(r'\b0\d{1,2}-?\d{3,4}-?\d{4}\b', '[PHONE]', text)
+    text = re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+', '[EMAIL]', text)
+    return text[:60]
+
+
+def shape(rows, secrets, keep=3):
+    if not isinstance(rows, list):
+        return {'type': type(rows).__name__}
+    first = rows[0] if rows and isinstance(rows[0], dict) else {}
+    return {'count': len(rows), 'keys': sorted(first)[:80],
+            'rows': [{k: clean(v, secrets) for k, v in row.items() if not isinstance(v, (dict, list))}
+                     for row in rows[:keep] if isinstance(row, dict)]}
+
+
+def lists(value):
+    """The list-valued fields of an API answer (where the cars are), by name."""
+    found = {}
+    for key, item in (value.items() if isinstance(value, dict) else ()):
+        if isinstance(item, list):
+            found[key] = item
+        elif isinstance(item, dict):
+            found.update({key + '.' + k: v for k, v in lists(item).items()})
+    return found
+
+
+def login(browser, account, secrets):
+    value1, value2, iv = site_config(browser)
+    body = {'mbId': account['login'], 'mbPwdEnc': cryptojs_encrypt(account['password'], value1), 'auctMb': '0120',
+            'jCaptcha': False}
+    status, text = browser.fetch('/api/auth/checkMemberType.do', body)
+    value, code = answer(text)
+    if code != '000':
+        return {'step': 'checkMemberType', 'http': status, 'returncd': clean(code, secrets)}, 'refused'
+    info = value.get('statusinfo') or {}
+    try:
+        member = cbc_decrypt(value2.encode(), iv.encode(), base64.b64decode(info.get('membertype', ''))).decode()
+    except Exception:
+        member = '?'
+    if member not in DIRECT and info.get('mbCi') != 'noneCimember':
+        return {'step': 'checkMemberType', 'member_type': clean(member, secrets), 'stopped': 'SECOND_STEP_CODE'}, 'captcha'
+    status, text = browser.fetch('/api/auth/token.do', dict(body, uuid=str(uuid.uuid4())))
+    value, code = answer(text)
+    if code != '000' or not value.get('accessToken'):
+        return {'step': 'token', 'http': status, 'returncd': clean(code, secrets), 'member_type': member}, 'refused'
+    browser.token = value['accessToken']
+    return {'step': 'token', 'member_type': member, 'token': True}, 'ok'
+
+
+def auction(browser, secrets):
+    status, text = browser.fetch('/api/autoauction/selectNextAuctionInfo.do')
+    value, code = answer(text)
+    found = {'next': {'http': status, 'returncd': code, 'keys': sorted(value)[:40],
+                      'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}}
+    auct = re.search(r'"auctId"\s*:\s*"?([\w-]+)', text)
+    if not auct:
+        found['exhibit'] = {'skipped': 'NO_AUCT_ID'}
+        return found
+    status, text = browser.fetch('/api/autoauction/selectExhibitCarList.do?auctId=' + urllib.parse.quote(auct.group(1)))
+    value, code = answer(text)
+    found['exhibit'] = {'http': status, 'returncd': code, 'auct_id': clean(auct.group(1), secrets),
+                        'keys': sorted(value)[:40], 'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}
+    return found
+
+
+def report(logins=LOGINS, sites=SITES, browser=None):
+    found = accounts(logins)
+    if not found:
+        return {'status': 'NO_ACCOUNTS'}
+    account = choose(found, load(sites, {}))
+    if not account:
+        return {'status': 'NO_ACCOUNT_TO_TRY', 'accounts': len(found)}
+    secrets = [x for a in found for x in (a['login'], a['password'])]
+    browser = browser or Browser()
+    value = {'account': mask(account['login']), 'accounts': len(found)}
+    try:
+        value['login'], result = login(browser, account, secrets)
+    except Stop as stop:
+        value.update(status='STOPPED', reason=str(stop), requests=browser.requests)
+        return value  # nothing was sent with the password: not an attempt
+    remember(account, result, sites)
+    if result != 'ok':
+        value.update(status={'refused': 'REFUSED', 'captcha': 'STOPPED_SECOND_STEP'}[result], requests=browser.requests)
+        return value
+    try:
+        value['auction'] = auction(browser, secrets)
+        value['status'] = 'PASS'
+    except Stop as stop:
+        value.update(status='LOGGED_IN_LIST_FAILED', reason=str(stop))
+    value['requests'] = browser.requests
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run', required=True)
+    args = parser.parse_args()
+    if not re.fullmatch(r'[0-9]+', args.run):
+        raise SystemExit('RUN_ID')
+    resource.setrlimit(resource.RLIMIT_CPU, (150, 160))
+    work = HERE / 'runs' / args.run
+    work.mkdir(parents=True, exist_ok=True, mode=0o700)
+    receipt = work / 'receipt-probe.json'
+    if receipt.exists():
+        return 0
+    try:
+        value = report()
+    except Exception as error:
+        value = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:160]}
+    data = json.dumps(value, ensure_ascii=False, sort_keys=True)
+    if any(s and s in data for a in accounts() for s in (a['login'], a['password'])):
+        value = {'status': 'FAIL', 'error': 'SECRET_IN_REPORT'}
+    value.update(run_id=args.run, mode='probe', safe_to_stop=True)
+    temporary = work / '.receipt-probe.tmp'
+    temporary.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True), encoding='utf-8')
+    os.chmod(temporary, 0o600)
+    os.replace(temporary, receipt)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,145 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/SITE-EMAIL-INSTALL-20261130.e1ee974dbdb45a45edb56fa7544397a9c5c4ba89668bb596826d611e41742c3d.json",
+  "autostart_ledger_sha256": "c7dc18cf58244cd0618e009586cad511e780f650f47548dd45a05dace4478395",
+  "autostart_source_commit": "557baef984a71fcfd40a2aff0765f1804e5dd6c0",
+  "created_at": "2026-11-30T07:25:25Z",
+  "critical_gate_evidence_sha256": "199cc076bb0bc9f1aee3aa80aa6c4a809d9c7c963ebeca85a90057b1707c7788",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T07:44:47Z",
+  "heartbeat_at": "2026-11-30T07:44:47Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46373293113",
+    "task_id": "SITE-EMAIL-INSTALL-20261130",
+    "task_sha256": "e1ee974dbdb45a45edb56fa7544397a9c5c4ba89668bb596826d611e41742c3d"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 805.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 286.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 262.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/info.html",
+        "http_status": 200,
+        "latency_ms": 310.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/info.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 114.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 146.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 91.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/info.html",
+        "http_status": 200,
+        "latency_ms": 96.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/info.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46373293113-e1ee974dbdb45a45",
+  "production_transaction_path": "state/transactions/SITE-EMAIL-INSTALL-20261130.e1ee974dbdb45a45edb56fa7544397a9c5c4ba89668bb596826d611e41742c3d.46373293113.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "catalog_renderer-516734deb9ea5607",
+  "receipt_path": "state/receipts/SITE-EMAIL-INSTALL-20261130.json",
+  "receipt_sha256": "085b7273404f8530775fa668bab25b39356fb2a51f2ae4cb8cfceb94ca2b12c5",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/SITE-EMAIL-INSTALL-20261130.json",
+  "request_sha256": "e1ee974dbdb45a45edb56fa7544397a9c5c4ba89668bb596826d611e41742c3d",
+  "resource_locks": [
+    "CATALOG_RENDERER",
+    "HOMEPAGE"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "286c2bb316ccd1bbe6e3543cf4a1b414ef2301d3",
+  "storage_preflight": {
+    "age_seconds": 458.828,
+    "allowed": true,
+    "evidence_path": "state/storage/SITE-EMAIL-INSTALL-20261130.json",
+    "evidence_sha256": "c045b3fbb677679bda10ad8658ceff685cd2bf82cf996b099f7d57d41c628dcd",
+    "free_bytes": 15934860800,
+    "heavy": true,
+    "measured_at": "2026-11-30T07:19:15.460927+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 54.471826285714286
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "12932e69a347e215b71f6aa2a6cbdbfe685721617a4c89bb230b2a31d62c3513",
+    "file_sha256": {
+      "cloud/site_email_001/candidate_builder.py": "9c5b5a45c6a1157cba7046085535bccc76f5289c034f78081343a0b0e344f93f",
+      "cloud/site_email_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/site_email_001/deployment_bootstrap.py": "d47ca009cceba1e88bc414b797587f12d4a55e88b4d349c0d6f7f609e53082d1",
+      "cloud/site_email_001/deployment_remote.py": "5a54e67f5783f4411da402013a74223dcb429c8e7630bf2ca4ce25a3f11d4c32",
+      "cloud/site_email_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/site_email_001/deployment_transport.py": "4c01f288d17d979f961c1e8ea32e5fbe419a3efe6d217e1312dc33da1290eb4c",
+      "cloud/site_email_001/make_release.py": "77c3dd9f17af319955b2ce4674b9ffb2b3083ad202776eebfd661c40b8da3ef1",
+      "cloud/site_email_001/release_constants.py": "c298d1a42fe08220d44fc1b8239c0028aef8c8128540e8c87611e9d847566320",
+      "cloud/site_email_001/test_deployment.py": "3aa67ab0d9ab05a16118369f60d434b7b572b0be54bca116a398ef1b3eea391a",
+      "cloud/site_email_001/ua_site_menu.py": "a3e91e08b79a0aedd57c1628e59863ec6a740b7c2a9134e69b5e3eef5a616882"
+    }
+  },
+  "updated_at": "2026-11-30T07:44:47Z"
+}

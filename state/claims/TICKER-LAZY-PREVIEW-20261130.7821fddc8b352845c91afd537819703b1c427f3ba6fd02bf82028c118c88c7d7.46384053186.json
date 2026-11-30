@@ -1,0 +1,66 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/TICKER-LAZY-PREVIEW-20261130.7821fddc8b352845c91afd537819703b1c427f3ba6fd02bf82028c118c88c7d7.json",
+  "autostart_ledger_sha256": "ca663747a578c8c8154056595612db3ff5d9b4a5dcd16746da91147d8dcfd676",
+  "autostart_source_commit": "5691f8a9a3d1de7dc88a870f62e155f60613f91b",
+  "created_at": "2026-11-30T08:44:40Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T08:50:10Z",
+  "heartbeat_at": "2026-11-30T08:50:10Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46384053186",
+    "task_id": "TICKER-LAZY-PREVIEW-20261130",
+    "task_sha256": "7821fddc8b352845c91afd537819703b1c427f3ba6fd02bf82028c118c88c7d7"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-3f323377c7357c17-f95440b9d79e326e",
+  "receipt_path": "state/receipts/TICKER-LAZY-PREVIEW-20261130.json",
+  "receipt_sha256": "a776973bdef3eff2ccb4087cbd159dbe9cc1a80494e2a63e64b926cafd5745dd",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/TICKER-LAZY-PREVIEW-20261130.json",
+  "request_sha256": "7821fddc8b352845c91afd537819703b1c427f3ba6fd02bf82028c118c88c7d7",
+  "resource_locks": [
+    "PATH_SCOPE:3f323377c7357c17"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "aaf2ce48250ec8702f3066b5907f96e5ea28ac27",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90784329728,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.416
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "4b8546f8ac325fea384d2f82f8483e04c5bd772f16fa6870ec5417ebf7919f34",
+    "file_sha256": {
+      "cloud/ticker_lazy_001/candidate_builder.py": "d35df1384df00587574140fb5440a63c2dd3e69f6a1f3a3804d100a718d2ab09",
+      "cloud/ticker_lazy_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/ticker_lazy_001/deployment_bootstrap.py": "e0836181299fb19b766a4dc2e2e5c2c1611697445d233eb0eb742b6bb1ed5300",
+      "cloud/ticker_lazy_001/deployment_remote.py": "e80a6730f411959a402fba3fca056d87ed63359a629d481edce48a41cb08f586",
+      "cloud/ticker_lazy_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/ticker_lazy_001/deployment_transport.py": "ab46b8223fe731e418290296b9fc8264140a8f68a415be2e30b508909d7c9e22",
+      "cloud/ticker_lazy_001/korea_auction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cloud/ticker_lazy_001/korea_auction/country_tabs.py": "100334b589f8b8e59e78860207ac296dbccece42c357fc2cbee545a520db15c4",
+      "cloud/ticker_lazy_001/korea_auction/fuel.py": "4a51b053b72dec115e5a5468f843199071598229a0bdce56ee46562404e8c676",
+      "cloud/ticker_lazy_001/korea_auction/ticker.py": "1201cf743d065e8821f41cd3f181ae05adc085dbc45cc9e673beaba7a7f9d8d4",
+      "cloud/ticker_lazy_001/make_release.py": "b565ccede9c46c4e1c743d22654d6f699be5ba03ef8271fe4e3ef661beae33c3",
+      "cloud/ticker_lazy_001/release_constants.py": "74016117aad1d4f3696e70c58729f4209a34a623648baf4739bbaddbcfd91020",
+      "cloud/ticker_lazy_001/test_deployment.py": "a8ca1f958d4954344399ddcc37f6aab9412497bce224f52454c5e9cd8015d0ef",
+      "cloud/ticker_lazy_001/test_release.py": "1fc882a1923ed15e64037235f4b891ab37ef937c4f5fc378aefe8ba77fa9f172"
+    }
+  },
+  "updated_at": "2026-11-30T08:50:10Z"
+}

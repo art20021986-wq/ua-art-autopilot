@@ -191,6 +191,20 @@ def first_operations(customer, current, korea=None, cap=MILLION_NEW_GROUPS):
     return ops
 
 
+FIRST_CHUNK = 100
+
+
+def first_chunks(ops, size=FIRST_CHUNK):
+    """ops in parts of at most size (+1), never splitting an adGroupOperation from the ad that follows it."""
+    parts, part = [], []
+    for op in ops:
+        if len(part) >= size and not ('adGroupAdOperation' in op and part and 'adGroupOperation' in part[-1]):
+            parts.append(part)
+            part = []
+        part.append(op)
+    return parts + ([part] if part else [])
+
+
 def waiting(current, korea):
     """[(group, keyword)] of korea (keywords.korea_order) not yet anywhere in the campaign (by text, across all groups),
     in its order."""
@@ -362,9 +376,11 @@ def run(keys, opener=urllib.request.urlopen, limit=None, source='plan', top=None
     try:
         first = first_operations(customer, before, korea,
                                  MILLION_NEW_GROUPS if limit <= keywords.PER_DAY else MILLION_NEW_GROUPS_BASIC)
-        if first:
-            stop(value['steps'], 'first', mutate(customer, headers, first, opener,
-                                                  {r: n for n, r in before['groups'].items()}))
+        # 2026-11-30: 194 new groups + ads in one request (~390 ops) timed out at 40 s (ADS-BULK-20261130-BIG):
+        # sent in parts of FIRST_CHUNK, a group's create never split from its ad (same temporary resource name).
+        for n, part in enumerate(first_chunks(first)):
+            stop(value['steps'], 'first' if n == 0 else 'first_%d' % n, mutate(
+                customer, headers, part, opener, {r: n for n, r in before['groups'].items()}))
         remove = redundant(read(customer, headers, KEYWORD_ROWS % NAMES, opener), korea)
         for start in range(0, len(remove), CHUNK):
             result = stop(value['steps'], 'duplicates_%d' % start, mutate(

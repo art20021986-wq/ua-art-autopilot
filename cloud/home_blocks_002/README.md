@@ -179,3 +179,9 @@ H1 «АВТО ПІД ЗАМОВЛЕННЯ · УКРАЇНА ТА ГРУЗІЯ» 
   8 вставок, повторная сборка не меняет, откат байт в байт; CLS 0; снимки questions/built-*-lower.jpg. Тесты OK.
   У Японии под карточкой — прежний текст «Незабаром тут з’явиться детальна інформація» (шагов Японии на сайте нет).
 - Итоговое фото всей главной (телефон, 3 колонки): questions/final-phone-overview.jpg — для «Да» владельца на установку.
+- ВЛАДЕЛЕЦ «Да» НА УСТАНОВКУ (чат 50, event deb1090b, 2026-11-30 07:38:09Z) по фото всей главной
+  (questions/final-phone-overview.jpg). Дальше: FINISHED TICKER-LAZY (45) → «можно» координатора → превью
+  HOME-BLOCKS2-PREFLIGHT-20261130-R5 → make_release install (production_allowed:true) → живая проверка.
+- 30.11 09:15Z превью R5 (run 46388777259) — FAIL на validate: DEPENDENCY_SHA_MISMATCH release_constants.py (сессия 50
+  влила заявку R6 и изменила release_constants.py, пока R5 ждало в очереди). Ничего не выполнялось. Урок: пока
+  заявка в полёте — файлы пакета не менять. Дальше: после FINISHED TICKER-LAZY-INSTALL (45) — превью R6 → install.
