@@ -1,0 +1,85 @@
+<html><body><form id="listForm" name="listForm" method="post"><input type="hidden" name="searchPageUnit" id="searchPageUnit" value="20"><input type="hidden" name="pageIndex" id="pageIndex" value="1"><input type="hidden" name="searchAuctDt" id="searchAuctDt" value="20261130"><input type="hidden" name="ab_maker" value=""></form><p>이번 주 경매일 11월 30일 (월) 13시 일정</p><p class="exhibition-count">총 <strong>3</strong> 대</p><ul class="exhibition-car-list"><li class="exhibition-car">
+                                <span class="exhibition-car__thumb" onclick='fnPopupCarView("SA","SA20261028001221","2"); return false;' style="cursor:pointer;"><img src="https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/SA20261028001221.JPG" alt="차량 이미지" loading="lazy" onerror="fnThumbErr(this);"></span>
+                                <div class="exhibition-car__info">
+                                    <div class="exhibition-car__badges">
+                                        <span class="exhibition-car__plate">0001</span>
+                                        <span class="exhibition-car__no">330노5135</span>
+                                            <span class="badge--lane--a"></span>
+                                    </div>
+                                    <a href="javascript:;" class="exhibition-car__name" onclick='fnPopupCarView("SA","SA20261028001221","2"); return false;'>[KG모빌리티(쌍용)] 액티언(J120) 1.5 T-GDI 2WD S7</a>
+                                        <p class="exhibition-car__sub">ACTYON (G)1.5T S7 5인 2WD AT</p>
+                                    <p class="exhibition-car__meta">
+                                        2025 · 33,608km ·
+                                            기타
+                                        · <strong>평가 A/C</strong>
+                                    </p>
+                                </div>
+                                <div class="exhibition-car__side">
+                                    <p class="exhibition-car__price">
+                                            <i class="badge--auction--ready"></i>
+                                        <span>시작가</span>
+                                        <strong>2,020만원</strong>
+                                    </p>
+                                    <button type="button" class="exhibition-like"
+                                        data-mng-no="SA20261028001221" data-mng-div-cd="SA" data-exhi-regi-seq="2"
+                                        aria-pressed="false" title="관심차량" onclick="fnToggleConcern(this);">
+                                        <i class="svg--heart">관심차량</i>
+                                    </button>
+                                </div>
+                            </li><li class="exhibition-car">
+                                <span class="exhibition-car__thumb" onclick='fnPopupCarView("KS","KS20261124003521","1"); return false;' style="cursor:pointer;"><img src="https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/KS20261124003521.JPG" alt="차량 이미지" loading="lazy" onerror="fnThumbErr(this);"></span>
+                                <div class="exhibition-car__info">
+                                    <div class="exhibition-car__badges">
+                                        <span class="exhibition-car__plate">0002</span>
+                                        <span class="exhibition-car__no">330노5135</span>
+                                            <span class="badge--lane--a"></span>
+                                    </div>
+                                    <a href="javascript:;" class="exhibition-car__name" onclick='fnPopupCarView("KS","KS20261124003521","1"); return false;'>[현대] 그랜저(GN7) 2.5 가솔린 프리미엄</a>
+                                        <p class="exhibition-car__sub">GRANDEUR (G)2.5 PREMIUM 5인 2WD AT</p>
+                                    <p class="exhibition-car__meta">
+                                        2023 · 41,200km ·
+                                            검정색
+                                        · <strong>평가 A/C</strong>
+                                    </p>
+                                </div>
+                                <div class="exhibition-car__side">
+                                    <p class="exhibition-car__price">
+                                            <i class="badge--auction--ready"></i>
+                                        <span>시작가</span>
+                                        <strong>2,850만원</strong>
+                                    </p>
+                                    <button type="button" class="exhibition-like"
+                                        data-mng-no="KS20261124003521" data-mng-div-cd="KS" data-exhi-regi-seq="1"
+                                        aria-pressed="false" title="관심차량" onclick="fnToggleConcern(this);">
+                                        <i class="svg--heart">관심차량</i>
+                                    </button>
+                                </div>
+                            </li><li class="exhibition-car">
+                                <span class="exhibition-car__thumb" onclick='fnPopupCarView("SA","SA20261101000077","1"); return false;' style="cursor:pointer;"><img src="https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/202611/SA20261101000077.JPG" alt="차량 이미지" loading="lazy" onerror="fnThumbErr(this);"></span>
+                                <div class="exhibition-car__info">
+                                    <div class="exhibition-car__badges">
+                                        <span class="exhibition-car__plate">0003</span>
+                                        <span class="exhibition-car__no">330노5135</span>
+                                            <span class="badge--lane--a"></span>
+                                    </div>
+                                    <a href="javascript:;" class="exhibition-car__name" onclick='fnPopupCarView("SA","SA20261101000077","1"); return false;'>[기아] 쏘렌토 MQ4 2.2 디젤 4WD</a>
+                                        <p class="exhibition-car__sub">SORENTO (D)2.2 NOBLESSE 7인 4WD AT</p>
+                                    <p class="exhibition-car__meta">
+                                        2021 · 98,010km ·
+                                            흰색
+                                        · <strong>평가 A/C</strong>
+                                    </p>
+                                </div>
+                                <div class="exhibition-car__side">
+                                    <p class="exhibition-car__price">
+                                            <i class="badge--auction--ready"></i>
+                                        <span>시작가</span>
+                                        <strong>1,990만원</strong>
+                                    </p>
+                                    <button type="button" class="exhibition-like"
+                                        data-mng-no="SA20261101000077" data-mng-div-cd="SA" data-exhi-regi-seq="1"
+                                        aria-pressed="false" title="관심차량" onclick="fnToggleConcern(this);">
+                                        <i class="svg--heart">관심차량</i>
+                                    </button>
+                                </div>
+                            </li></ul></body></html>
