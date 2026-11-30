@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "8b76f4915893d21918cc0c917eb5fc8519400dfe356e2b9228feb74daad64ae1",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T11:21:51Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-11-30T11:37:20Z",
+  "heartbeat_at": "2026-11-30T11:37:20Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46407294608",
     "task_id": "CABFIX1-INSTALL-20261130",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 673.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 281.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 269.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46407294608-0e4b283962a41e3c",
   "production_transaction_path": "state/transactions/CABFIX1-INSTALL-20261130.0e4b283962a41e3cc7a260f046e606e671c4ab27c3b64ab6917417dcb2eae3bd.46407294608.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-ed773ff0fcc4c81f-f695c6ec093c39ef",
   "receipt_path": "state/receipts/CABFIX1-INSTALL-20261130.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "d38f585ed389aeab8370b269c788e1e105305d2b02ad5b5470efea66a068653a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CABFIX1-INSTALL-20261130.json",
   "request_sha256": "0e4b283962a41e3cc7a260f046e606e671c4ab27c3b64ab6917417dcb2eae3bd",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "66631e8ea22b3a79a78f8b695a1e421c26d2d1c80cc7def60dc1141aefe93a39",
     "file_sha256": {
@@ -102,5 +133,5 @@
       "cloud/cabinet_fix_001/ua_site_roles.py": "1bd072bff2fa27e4d48ecb6273409453922298629faea2dd9db4bf7b42916488"
     }
   },
-  "updated_at": "2026-11-30T11:21:51Z"
+  "updated_at": "2026-11-30T11:37:20Z"
 }
