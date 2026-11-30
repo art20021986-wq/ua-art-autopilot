@@ -1,0 +1,17 @@
+{
+  "cause": "package test imports PIL (Pillow), not installed in the isolated runner; fix: stdlib-only test",
+  "claim_before_sha256": "f173872f8c3bd68d134a5801835113caf67ef8ddd204674b792972912dff9321",
+  "error": "ExecutionContractError: TEST_FAILED:cloud/japan_sheet_001/test_sheet.py (ModuleNotFoundError: No module named 'PIL')",
+  "failed_step": "execute / standard / execute",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/CABFIX1-PREFLIGHT-20261130.46398813084.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-30T13:12:54+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "JAPAN-SHEET-PREFLIGHT-20261129-R2 (session 52)",
+  "run_id": "46425494532",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "JAPAN-SHEET-PREFLIGHT-20261129"
+}
