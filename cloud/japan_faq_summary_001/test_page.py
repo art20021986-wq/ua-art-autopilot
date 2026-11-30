@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""JAPAN-FAQ-TERMS: the block on a copy of the live Japan page (2026-11-30), the owner's schedule word for word."""
+"""JAPAN-FAQ-SUMMARY (page part): the block on a copy of the live Japan page (2026-11-30), the owner's schedule word for word."""
 from pathlib import Path
 import re
 import sys
@@ -14,7 +14,8 @@ LIVE = (HERE/'fixtures'/'japan_live.html').read_bytes()
 
 class CandidateTests(unittest.TestCase):
     def setUp(self):
-        self.page = cb.build({cb.PAGE: LIVE}, {})[cb.PAGE].decode('utf-8')
+        installed = (HERE.parent/'search_home_b_001'/'ua_auction_summary.py').read_bytes()
+        self.page = cb.build({cb.PAGE: LIVE, cb.MODULE: installed}, {})[cb.PAGE].decode('utf-8')
 
     def test_one_block_before_the_business_card_and_nothing_else(self):
         self.assertEqual(self.page.count(cb.MARK), 1)

@@ -1,11 +1,19 @@
-"""Build the JAPAN-FAQ-TERMS candidate: the Japan page gets the delivery time in a «Часті питання» block, as the Korea
-page has it (owner 30.11: «зафиксировать сроки Японии во всю структуру сайта, как у Кореи»; coordinator rule 19).
+"""Build the JAPAN-FAQ-SUMMARY package: two changes in one install (coordinator 30.11 07:32Z).
 
-video/japan.html: one block, the Korea page's FAQ markup (section#faq, uk/ru), right before the «Для автобізнесу» card,
-where Korea has it; one question — «Скільки триває доставка до Києва?» with the owner's Japan schedule from
-cloud/terms_by_country.md (купівля → відправка 1 місяць, пором 2 місяці, Грузія 1 місяць, Грузія → Україна 3 тижні,
-≈ 6 місяців). Every other byte stays; the page without the block is the page as it was.
+1. JAPAN-FAQ-TERMS (owner 30.11: «зафиксировать сроки Японии во всю структуру сайта, как у Кореи»; coordinator rule 19):
+   video/japan.html gets the Korea page's «Часті питання» block with one question, the delivery time by stage from
+   cloud/terms_by_country.md, right before the «Для автобізнесу» card; the page without the block is the page as it was.
+2. SUMMARY-LOTTE-001 (owner «да» 2026-11-30T07:24:09Z, event dceaeefd): ua_auction_summary.py counts Korea as the Korea
+   list plus the Lotte list and a country total as every car; the installed module must be SEARCH-HOME-001 B's.
 """
+import hashlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MODULE = 'ua_auction_summary.py'
+REPLACED = {MODULE: 'ua_auction_summary.py'}
+NEW, NEW_BYTES, EDITS = {}, {}, {}
+INSTALLED_MODULE = 'cc2894e593a733db1595f27acec34880858c097f896299720d94af139a8c242b'  # SEARCH-HOME-001 B (cloud/search_home_b_001)
 PAGE = 'video/japan.html'
 PAGES = (PAGE,)
 ANCHOR = '<section class="kr-sec"><div class="kr-card kr-biz">'
@@ -23,8 +31,7 @@ DEPENDENCY_SHA256 = {}
 
 
 def targets(root):
-    """Existing files the candidate replaces."""
-    return PAGES
+    return tuple(REPLACED) + PAGES
 
 
 def page(html):
@@ -41,9 +48,17 @@ def unpage(html):
     return html.replace(BLOCK, '', 1)
 
 
+
+def undo(text, pairs):
+    return text
+
+
 def build(source, dependencies):
-    """{name: new bytes}."""
-    return {PAGE: page(source[PAGE].decode('utf-8')).encode('utf-8')}
+    if hashlib.sha256(source[MODULE]).hexdigest() != INSTALLED_MODULE:
+        raise ValueError('SUMMARY_MODULE_UNEXPECTED')
+    result = {name: (HERE/local).read_bytes() for name, local in REPLACED.items()}
+    result[PAGE] = page(source[PAGE].decode('utf-8')).encode('utf-8')
+    return result
 
 
 def is_page(name):

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Write the JAPAN-FAQ-TERMS preview request, then (after the preview) the install request set (run from the repo root).
+"""Write the JAPAN-FAQ-SUMMARY preview request, then (after the preview) the install request set (run from the repo root).
 
-Usage: python3 cloud/japan_faq_001/make_release.py preview   # PR, merge, then: launch preview
-       python3 cloud/japan_faq_001/make_release.py launch TASK_ID
-       python3 cloud/japan_faq_001/make_release.py install   # after the owner's «да» on the install
-Owner 2026-11-30: the Japan delivery schedule fixed «во всю структуру сайта, как у Кореи» (coordinator rule 19).
+Usage: python3 cloud/japan_faq_summary_001/make_release.py preview   # PR, merge, then: launch preview
+       python3 cloud/japan_faq_summary_001/make_release.py launch TASK_ID
+       python3 cloud/japan_faq_summary_001/make_release.py install   # after the owner's «да» on the install
+Owner «да» 2026-11-30T07:24:09Z (event dceaeefd): the home page Korea count includes the Lotte cars.
 """
 import datetime
 import hashlib
@@ -13,17 +13,15 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, 'automation')
-sys.path.insert(0, 'cloud/japan_faq_001')
+sys.path.insert(0, 'cloud/japan_faq_summary_001')
 import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
-P = 'cloud/japan_faq_001/'
+P = 'cloud/japan_faq_summary_001/'
 from release_constants import HEALTH_CHECKS, INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
-DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
-                                'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'make_release.py', 'release_constants.py')]
-TESTS = [P + n for n in ('test_deployment.py', 'test_release.py')]
+DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py', 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py', 'make_release.py', 'release_constants.py', 'ua_auction_summary.py')]
+TESTS = [P + n for n in ('test_deployment.py', 'test_page.py', 'test_summary.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
              'master_card.py', 'publication_fence.py', 'publikaciya.py', 'run_all.py',
@@ -71,10 +69,10 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of JAPAN-FAQ-TERMS (owner 2026-11-30, chats 50/52: the Japan delivery schedule «во всю структуру сайта, как у Кореи»; numbers from cloud/terms_by_country.md; coordinator rule 19): builds the candidate (video/japan.html with one «Часті питання» block — «Скільки триває доставка до Києва?», ≈6 months by stage — before the «Для автобізнесу» card, as on the Korea page), smoke-tests it on the server (only that block added, taken out gives the page back) and measures storage. No application source, CRM, HTML, media or bot state changes.',
+             'description': 'Preview of JAPAN-FAQ-SUMMARY (JAPAN-FAQ-TERMS, owner 30.11 «зафиксировать сроки Японии во всю структуру сайта, как у Кореи», coordinator rule 19; SUMMARY-LOTTE-001, owner «да» 2026-11-30T07:24:09Z event dceaeefd-f447-4e8f-b146-b6ec971243c3): builds the candidate (video/japan.html with one «Часті питання» block before the «Для автобізнесу» card; ua_auction_summary.py replaced, the installed one pinned), smoke-tests it on the server (the page gives back byte for byte without the block; the module counts Korea + Lotte against the live lists with writes disabled) and measures storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
-             'title': 'Preview Japan delivery time'}
+             'title': 'Preview Japan delivery time and home Korea count'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -102,7 +100,7 @@ def install():
     storage_path = write('state/storage/%s.json' % task, json.dumps(storage, sort_keys=True, separators=(',', ':')))
     operations = [{'action': 'replace' if item['before'] else 'create', 'expected_after_sha256': item['after'],
                    **({'expected_before_sha256': item['before']} if item['before'] else {}),
-                   'path': 'production/japan_faq/' + name} for name, item in sorted(plan['files'].items())]
+                   'path': 'production/japan_faq_summary/' + name} for name, item in sorted(plan['files'].items())]
     manifest = {'backup_required': True, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'crm_write': False,
                 'live_verify_required': True, 'operations': operations, 'pending_requests_preserved': True,
                 'protected_paths': PROTECTED, 'rollback_required': True, 'site_write': True, 'task_class': 'CRITICAL',
@@ -127,12 +125,12 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner instruction 2026-11-30 (chats 50/52, coordinator rule 19: «зафиксировать сроки Японии во всю структуру сайта, как у Кореи» is the place and the look): video/japan.html gets the Korea page\'s «Часті питання» block with one question, «Скільки триває доставка до Києва?» — «Близько 6 місяців: купівля → відправка — 1 місяць, пором — 2 місяці, Грузія — 1 місяць, Грузія → Україна — 3 тижні.» (uk/ru), before the «Для автобізнесу» card. No other page, card, module or CRM change. Existing backup, bot pause (waits for stopped), auction job and writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'One install of two owner-approved changes (coordinator 30.11 07:32Z): JAPAN-FAQ-TERMS — owner 2026-11-30 (chats 50/52) «зафиксировать сроки Японии во всю структуру сайта, как у Кореи» (coordinator rule 19: that is the place and the look): video/japan.html gets the Korea page\'s «Часті питання» block, «Скільки триває доставка до Києва?» — «Близько 6 місяців: купівля → відправка — 1 місяць, пором — 2 місяці, Грузія — 1 місяць, Грузія → Україна — 3 тижні.» (uk/ru), before the «Для автобізнесу» card; SUMMARY-LOTTE-001 — owner «да» 2026-11-30T07:24:09Z (session 40 chat, ios, event dceaeefd-f447-4e8f-b146-b6ec971243c3): ua_auction_summary.py counts Korea as the Korea list plus the Lotte list, a country total as every car; the hourly task writes the new numbers on its next run. Coordinator «можно». No other page, card, module, task or CRM change. Existing backup, bot pause, auction job and writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install Japan delivery time'}
+               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install Japan delivery time and home Korea count'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),

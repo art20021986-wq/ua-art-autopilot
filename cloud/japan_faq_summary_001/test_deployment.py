@@ -1,4 +1,6 @@
 """Recovery rehearsal against temporary files and a temporary CRM database."""
+import hashlib
+import json
 from contextlib import nullcontext
 from io import BytesIO
 from pathlib import Path
@@ -54,6 +56,14 @@ class RecoveryTests(unittest.TestCase):
                 self.enabled = enabled
                 outer.events.append(enabled)
                 return self.bot()
+            def ensure_job(self, command, minute):
+                outer.jobs.add(command)
+                return {'id': 7, 'interval': 'hourly', 'minute': minute, 'enabled': True}
+            def run_soon(self, delay, command):
+                return {'id': 7, 'minute': delay}
+            def remove_job(self, command):
+                outer.jobs.discard(command)
+        self.jobs = set()
         self.api = FakeAPI
 
     def lifecycle(self, mode):
@@ -67,12 +77,14 @@ class RecoveryTests(unittest.TestCase):
     def test_install_and_real_file_rollback(self):
         result = self.lifecycle('install')
         self.assertTrue(result['installed'])
+        self.assertEqual(self.jobs, set())  # SUMMARY-LOTTE-001: no scheduled task is touched
         remote.verify_files(self.plan, True)
         result = self.lifecycle('rollback')
         self.assertTrue(result['restored'])
         self.assertTrue(result['crm_unchanged'])
         remote.verify_files(self.plan, False)
         self.assertEqual(self.events, [False, True, False, True])
+        self.assertEqual(self.jobs, set())
 
     def test_interrupted_install_restores_and_resumes(self):
         remote.atomic(self.root/'new_module.py', b'policy')
@@ -261,10 +273,13 @@ class TransportTests(unittest.TestCase):
 class PublicVerificationTests(unittest.TestCase):
     def response(self,request,timeout):
         url=request.full_url
+        import candidate_builder as cb
         if url.endswith('/japan.html'):
             body='<html><body>'+controller.MARK+'<section id="faq"></section><dialog id="kl-card"></dialog>'+'x'*300+'</body></html>'
+        elif url.endswith('/summary.json'):
+            body='{"countries":{"korea":{"total":3774}},"total":3838}'+' '*100
         elif url.endswith('/korea.html'):
-            body='<html><body><section id="faq"></section><dialog id="kl-card"></dialog>'+'x'*300+'</body></html>'
+            body='<html><body><dialog id="kl-card"></dialog>'+'x'*300+'</body></html>'
         else:
             body='<html><body>'+'x'*300+'</body></html>'
         response=BytesIO(body.encode())
@@ -283,7 +298,7 @@ class PublicVerificationTests(unittest.TestCase):
             response.url=request.full_url;response.status=200
             return response
         with patch.object(controller.urllib.request,'urlopen',side_effect=old):
-            with self.assertRaisesRegex(RuntimeError,'PUBLIC_CHANGE_MISSING:/video/japan.html'):
+            with self.assertRaisesRegex(RuntimeError,'PUBLIC_CHANGE_MISSING:/video/auctions/summary.json'):
                 controller.public_verify(None,'a'*64,'b'*64,{})
 
     def test_redirect_is_not_success(self):
@@ -318,29 +333,44 @@ class AccountUsageTests(unittest.TestCase):
 
 
 class SmokeTests(unittest.TestCase):
-    """The server smoke on a prepared candidate from copies of the live pages."""
+    """The server smoke on a prepared candidate from the installed module (python3.10 -> this interpreter)."""
 
-    def test_smoke_passes_on_the_live_pages_and_rollback_gives_them_back(self):
-        import candidate_builder
-        with tempfile.TemporaryDirectory() as folder, patch.object(remote, 'ROOT', Path(folder)):
+    def test_smoke_counts_korea_with_lotte_and_rollback_gives_it_back(self):
+        import subprocess
+        import sys
+        import candidate_builder as cb
+        here = Path(__file__).resolve().parent
+        real = subprocess.run
+
+        def run(args, **kwargs):
+            return real([sys.executable] + list(args[1:]), **kwargs)
+        with tempfile.TemporaryDirectory() as folder, patch.object(remote, 'ROOT', Path(folder)), \
+                patch.object(remote.subprocess, 'run', side_effect=run):
             root = Path(folder)
-            for name in candidate_builder.PAGES:
-                (root/name).parent.mkdir(parents=True, exist_ok=True)
-                (root/name).write_bytes((Path(__file__).resolve().parent/'fixtures'/(Path(name).stem+'_live.html')).read_bytes())
             for name in ('start_safe.py', 'run_all.py', 'team_bot.py', 'lead_bot.py', 'db.py', 'publication_fence.py',
                          'ua_public_freshness.py', 'ua_site_counters.py', 'catalog_design_guard.py', 'cars_schema.py',
                          'stranica.py', 'master_card.py', 'publish_transaction_guard.py'):
                 (root/name).write_bytes(b'# protected ' + name.encode())
+            for country, lots in (('korea', [{'maker': 'Kia', 'title': 'Kia K5'}, {'maker': '', 'title': ''}]),
+                                  ('lotte', [{'maker': 'Kia', 'title': 'Kia K8'}] * 3),
+                                  ('japan', [{'maker': 'Toyota', 'title': 'Toyota Prius'}])):
+                (root/'video'/country).mkdir(parents=True)
+                (root/'video'/country/'lots.json').write_text(json.dumps({'lots': lots}))
+            installed = (here.parent/'search_home_b_001'/'ua_auction_summary.py').read_bytes()
+            self.assertEqual(hashlib.sha256(installed).hexdigest(), cb.INSTALLED_MODULE)
+            (root/cb.MODULE).write_bytes(installed)
+            (root/cb.PAGE).write_bytes((here/'fixtures'/'japan_live.html').read_bytes())
             plan = remote.prepare(root/'work')
             value = remote.smoke(root/'work')
-            self.assertEqual((value['block_once'], value['before_biz'], value['only_the_block']), (1, 1, 1))
-            self.assertEqual(sorted(plan['files']), ['video/japan.html'])
+            self.assertEqual((value['run']['korea'], value['run']['korea_list'], value['run']['lotte_list']), (5, 2, 3))
+            self.assertFalse((root/'video/auctions/summary.json').exists())  # the smoke writes nothing
+            self.assertTrue(all(value['page'].values()))
             for relative in plan['files']:
                 remote.atomic(root/relative, remote.read(root/'work'/'after'/relative))
             remote.verify_files(plan, True)
             remote.restore(root/'work', plan)
-            self.assertEqual((root/'video/japan.html').read_bytes(),
-                             (Path(__file__).resolve().parent/'fixtures'/'japan_live.html').read_bytes())
+            self.assertEqual((root/cb.MODULE).read_bytes(), installed)
+            self.assertEqual((root/cb.PAGE).read_bytes(), (here/'fixtures'/'japan_live.html').read_bytes())
 
 
 if __name__ == '__main__':
