@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/TICKER-LAZY-PREVIEW-20261130-R2.b9cc2c781d8159d18438a2effa9ca100bd85e99df3514ff14e7a8457ef0a5199.json",
+  "autostart_ledger_sha256": "b794f2dee69239e0af58f8398537ffd69bfadeff1de3260007bfccfc49824d10",
+  "autostart_source_commit": "a3148f79cbba890744803775767206f84c0df2c9",
+  "created_at": "2026-11-30T09:16:58Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T09:16:58Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46388751960",
+    "task_id": "TICKER-LAZY-PREVIEW-20261130-R2",
+    "task_sha256": "b9cc2c781d8159d18438a2effa9ca100bd85e99df3514ff14e7a8457ef0a5199"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-3f323377c7357c17-f95440b9d79e326e",
+  "receipt_path": "state/receipts/TICKER-LAZY-PREVIEW-20261130-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/TICKER-LAZY-PREVIEW-20261130-R2.json",
+  "request_sha256": "b9cc2c781d8159d18438a2effa9ca100bd85e99df3514ff14e7a8457ef0a5199",
+  "resource_locks": [
+    "PATH_SCOPE:3f323377c7357c17"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "327dce649ebcc5f8b15cd2b38a86021c7c874d5a",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-30T09:16:58Z"
+}
