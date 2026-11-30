@@ -11,7 +11,7 @@ The site's own steps (autobell.co.kr, read from its public scripts 30.11): the p
 type — 0010/0120 (or noneCimember) go straight in, any other type gets an SMS/e-mail code, where this probe stops and
 sends no code; POST /api/auth/token.do gives the access token (sent back in the «authorization» header, as the site
 does); GET /api/autoauction/selectNextAuctionInfo.do and selectExhibitCarList.do?auctId= are the auction's own lists.
-Which account: one with a 3–6 digit member number not yet tried on Glovis, the Lotte-working one last. Where it was
+Which account: one with a 3–6 digit member number not yet tried on Glovis, never the Lotte-working one; one per run. Where it was
 tried is kept in /home/Carix/auction_login_sites.json next to the Lotte mark (that mark stays).
 The report holds no login or password (masked), only the list's shape and a few cleaned rows.
 """
@@ -188,10 +188,11 @@ def accounts(path=LOGINS):
 
 
 def choose(found, memory):
-    """One account: a member number not yet tried on Glovis; the Lotte-working one last."""
+    """One account per run (coordinator 30.11 07:27Z): a member number not yet tried on Glovis, never the account that
+    works on Lotte (that one only by a separate run on the coordinator's «можно»)."""
     usable = [a for a in found if MEMBER.fullmatch(a['login'])
-              and (memory.get(digest(a['login'])) or {}).get('glovis') not in DONE]
-    usable.sort(key=lambda a: (memory.get(digest(a['login'])) or {}).get('lotte') == 'ok')
+              and (memory.get(digest(a['login'])) or {}).get('glovis') not in DONE
+              and (memory.get(digest(a['login'])) or {}).get('lotte') != 'ok']
     return usable[0] if usable else None
 
 

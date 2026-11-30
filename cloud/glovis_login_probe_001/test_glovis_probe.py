@@ -98,8 +98,8 @@ class ProbeTests(unittest.TestCase):
         self.assertNotIn('/api/auth/token.do', [p for p, _ in browser.log])
         self.assertNotIn('/api/auth/sendOtp.do', [p for p, _ in browser.log])
         again = FakeBrowser()
-        self.assertEqual(self.run_report(again)['account'], '31***')  # the other account, never the same twice
-        self.assertEqual(self.run_report(FakeBrowser())['status'], 'NO_ACCOUNT_TO_TRY')
+        self.assertEqual(self.run_report(again)['status'], 'NO_ACCOUNT_TO_TRY')  # never the same twice
+        self.assertEqual(again.log, [])  # and never the Lotte-working account (coordinator 30.11)
 
     def test_refusal_is_one_attempt(self):
         browser = FakeBrowser(check='MBR4001')
@@ -112,6 +112,12 @@ class ProbeTests(unittest.TestCase):
         value = self.run_report(browser)
         self.assertEqual((value['status'], value['reason']), ('STOPPED', 'CONFIG_NOT_FOUND'))
         self.assertNotIn('glovis', json.loads(self.sites.read_text()).get(s.digest('13579'), {}))
+
+    def test_lotte_account_is_never_tried(self):
+        self.logins.write_text(json.dumps({'accounts': [ACCOUNTS[0]]}))
+        browser = FakeBrowser()
+        self.assertEqual(self.run_report(browser)['status'], 'NO_ACCOUNT_TO_TRY')
+        self.assertEqual(browser.log, [])
 
     def test_only_member_numbers(self):
         self.logins.write_text(json.dumps({'accounts': [{'login': 'owner-id', 'password': 'x'}]}))
