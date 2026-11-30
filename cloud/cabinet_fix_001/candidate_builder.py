@@ -25,7 +25,7 @@ SOURCE_SHA256 = {
     'ua_auction_web.py': '4d0e0408b262809da07dbab57877f4feb1487c94220c8bca670ab4bde3bb80a9',
     'ua_lot_alerts_web.py': 'b9fe096096c23841358a7c5007cf7e6231b5b7844c33b242f77b69285027f948',
     'ua_site_roles.py': '13ff282999eaf9e44ac5e31fbedfe459e36289ae5c2b06b2d611f6d0d176a784',
-    CABINET: '5de362c5d1d1e5361f1eb203d7262d35e2151c0792a87b4e3b7efe0e59281f57',
+    CABINET: '4aa57db3be87719d8a4ababf2f2daf69ac5fc764e397dff1f3576125327a6aa8',
 }
 DEPENDENCY_SHA256 = {
     'ua_auction_clients.py': 'b11af703b02c2b078db7e4bea55e95643f0c0d5a8232e259582664dbf312a797',
