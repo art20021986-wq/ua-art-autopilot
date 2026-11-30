@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "a67ead8ff6a61daa47cf2d4d1ba0ee00258d6ac98d6959a28ab81d25195ab6f3",
   "autostart_source_commit": "8a1d77149bf11f75ca51027e1f5971f6baebdadb",
   "created_at": "2026-11-30T12:49:06Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "69014fcdc998026c2ede0fd6843975e38e76b749ec30292582364ce33f424f5e",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T12:49:06Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-11-30T12:50:39Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46421918415",
     "task_id": "JAPAN-FAQ-SUMMARY-INSTALL-20261130",
     "task_sha256": "40a4bc12c4b19a58e9adb1179133899aa00baf3d44b750afee3a311c87513c74"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 43.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 37.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 75.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46421918415-40a4bc12c4b19a58",
+  "production_transaction_path": "state/transactions/JAPAN-FAQ-SUMMARY-INSTALL-20261130.40a4bc12c4b19a58e9adb1179133899aa00baf3d44b750afee3a311c87513c74.46421918415.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-63105ed4b63b14e0-0dd80e8764e655ad",
   "receipt_path": "state/receipts/JAPAN-FAQ-SUMMARY-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,38 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "ae30c2cfd0a9123d58e16f56567a11c580543cd4",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 404.087,
+    "allowed": true,
+    "evidence_path": "state/storage/JAPAN-FAQ-SUMMARY-INSTALL-20261130.json",
+    "evidence_sha256": "6d8f49b84f084d192a912e98111b3dbf0bee5eab9606b626258534dbb0f0078f",
+    "free_bytes": 14898646528,
+    "heavy": true,
+    "measured_at": "2026-11-30T12:43:52.880638+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 57.43243849142857
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T12:49:06Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "64aec8e9ae6c9d48850c3b055d44b0259d93df820bace1a41d6d5f7e9754bb6f",
+    "file_sha256": {
+      "cloud/japan_faq_summary_001/candidate_builder.py": "b915ffcdddb2ba597b1d31f267cb2f4c06c80d8a33dd809cdd256733aec355cc",
+      "cloud/japan_faq_summary_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/japan_faq_summary_001/deployment_bootstrap.py": "39aa3eb9f4012fd847305db80ada3395dcf6ca2ff7c9c72e6e79cb91f10ec3fc",
+      "cloud/japan_faq_summary_001/deployment_remote.py": "7f9fbc0ba7b07b424752f28262cac3a65a6b236af4c0b72a64b4beb6eb853b69",
+      "cloud/japan_faq_summary_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/japan_faq_summary_001/deployment_transport.py": "cb8d7dbac15473cb4897050a4f94597e85c8a8fa7a986a8a021dfcab1b3b17f6",
+      "cloud/japan_faq_summary_001/make_release.py": "cab59cbd7287c6a0608ae23449821421c34c94ed38cc2dec80fff2a6cd958f0e",
+      "cloud/japan_faq_summary_001/release_constants.py": "8857e077da9680bbc0deaeb03414baee3841512d0fdd147623f33d2b5bc2b207",
+      "cloud/japan_faq_summary_001/test_deployment.py": "7b65210c54aa93a373594cd1e5881bcaea92c83733939ce28b981c27e43a9488",
+      "cloud/japan_faq_summary_001/test_page.py": "38179db45635da9ed355e3b63d9060fa1b6a94c1bd9fdecf530692fe448fd1f9",
+      "cloud/japan_faq_summary_001/test_summary.py": "29ada6e20e367f5988a6f8c1a629a575374674579b77aa2304945343fcb5a963",
+      "cloud/japan_faq_summary_001/ua_auction_summary.py": "83ba92d48d8c496b744add2932b54c45191c78f8154aa6fbcf54083ab61ddbad"
+    }
+  },
+  "updated_at": "2026-11-30T12:50:39Z"
 }
