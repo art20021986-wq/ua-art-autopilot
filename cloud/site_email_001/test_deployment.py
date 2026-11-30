@@ -402,5 +402,41 @@ class CandidateTests(unittest.TestCase):
             candidate_builder.build(source, dict(dependencies, **{'ua_brand_home.py': b'x'}))
 
 
+class MenuChangeTests(unittest.TestCase):
+    """Owner 2026-11-30: the 8 countries strip in the drawer (as on the home page), the iPhone tap fix, the email."""
+
+    def setUp(self):
+        self.menu = candidate_builder.brand().ua_site_menu
+        self.root = str(_VIDEO)
+
+    def test_flags_strip(self):
+        block = self.menu.render('uk', '/video/katalog.html', self.root)
+        drawer = block[block.index('<dialog'):]
+        strip = drawer[drawer.index('ua-sm-flags'):]
+        self.assertEqual(strip.count('class="ua-sm-flag'), 8)
+        self.assertLess(drawer.index('ua-sm-flags'), drawer.index('href="/video/info.html"'))
+        for slug in ('korea', 'japan', 'usa'):
+            self.assertIn('class="ua-sm-flag ua-sm-on" href="/video/%s.html"' % slug, drawer)
+        for slug in ('europe', 'china', 'canada', 'uae', 'georgia'):
+            self.assertIn('class="ua-sm-flag" href="/video/podbor.html?strana=%s"' % slug, drawer)
+            self.assertIn('/video/order/flags/%s.svg' % slug, drawer)
+
+    def test_russian_link_only_from_a_russian_page(self):
+        self.assertIn('href="/video/korea.html"', self.menu.render('ru', '/video/katalog.html', self.root))
+        self.assertNotIn('/video/ru/korea.html', self.menu.render('ru', '/video/katalog.html', self.root))
+        self.assertIn('href="/video/ru/korea.html"', self.menu.render('ru', '/video/ru/korea.html', self.root))
+
+    def test_tap_fix(self):
+        js = self.menu.JS
+        self.assertIn('document.body.appendChild(d)', js)  # the drawer out of the header
+        self.assertNotIn('e.target.closest("a")', js)  # a link is not closed under the finger
+        self.assertIn('e.target.closest("[data-ua-login]")', js)
+
+    def test_email_last_in_contacts(self):
+        block = self.menu.render('uk', '', self.root)
+        foot = block[block.index('ua-sm-foot'):]
+        self.assertGreater(foot.index('mailto:uaartcompanyllc@gmail.com'), foot.index('maps.app.goo.gl'))
+
+
 if __name__ == '__main__':
     unittest.main()
