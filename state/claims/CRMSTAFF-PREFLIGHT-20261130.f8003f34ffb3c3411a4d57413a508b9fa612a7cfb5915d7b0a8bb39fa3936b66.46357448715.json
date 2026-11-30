@@ -7,21 +7,23 @@
   "created_at": "2026-11-30T05:09:04Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T05:09:04Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-11-30T05:16:05Z",
+  "heartbeat_at": "2026-11-30T05:16:05Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46357448715",
     "task_id": "CRMSTAFF-PREFLIGHT-20261130",
     "task_sha256": "f8003f34ffb3c3411a4d57413a508b9fa612a7cfb5915d7b0a8bb39fa3936b66"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRMSTAFF-PREFLIGHT-20261130.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "8c75750bea39df3c5c8a3a98754058ca2fc0fac0b03cc49256754b3aa2ec9681",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRMSTAFF-PREFLIGHT-20261130.json",
   "request_sha256": "f8003f34ffb3c3411a4d57413a508b9fa612a7cfb5915d7b0a8bb39fa3936b66",
   "resource_locks": [
@@ -29,8 +31,34 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "d029da470e4a8d8d79b03c3d47836a41024c5289",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90814083072,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.397
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-11-30T05:09:04Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "2b0f6377af2ca43fe002cb5ccbd9bc83eeb2481950b4e448b01b719043ce511c",
+    "file_sha256": {
+      "cloud/crm_staff_btn_001/candidate_builder.py": "0280c380199f6461172de1a203c8eb564e27e0f492ff567f9773c692c9739e21",
+      "cloud/crm_staff_btn_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_staff_btn_001/deployment_bootstrap.py": "ea981d77ff7b8f4023c32def7bf1f272d6599a7fa944de0d41fb5b3b2c24407e",
+      "cloud/crm_staff_btn_001/deployment_remote.py": "267362313cf175be931971d534251d1c8db6e1be5908d6337250142df5e5dd0d",
+      "cloud/crm_staff_btn_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_staff_btn_001/deployment_transport.py": "4c41305ae364c59825fdf9d4ae242ceae381a53a6f8b21cec452692290fa4cd4",
+      "cloud/crm_staff_btn_001/edit_team_bot.py": "5f1c1aec71709db0d41590b8eebeff05dd685349333284cc6c93d38cafadf557",
+      "cloud/crm_staff_btn_001/make_release.py": "2eb043910c63704146ff7d293baf1597b4f6a164f96cb3e4ea058518c396bebf",
+      "cloud/crm_staff_btn_001/release_constants.py": "412aa2712e82803510b862baba58498da0d04d49b56ddb4f05bda645dae5f7ea",
+      "cloud/crm_staff_btn_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/crm_staff_btn_001/test_release.py": "b4f0d2a49a952b038a80eb9fca13a09a7a9248426c334a6188bacd884c21a5bd",
+      "cloud/crm_staff_btn_001/test_team_bot.py": "ddefc0cff3b474c7d9127aff960aefd45ac1efb3b21bc08a024d6920074b4eb4"
+    }
+  },
+  "updated_at": "2026-11-30T05:16:05Z"
 }
