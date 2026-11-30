@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABFIX2-INSTALL-20261130.a6133d283dd6c709a7b703dda17cc1fee6efbf1c8985d03487e4392d76db5e4d.json",
+  "autostart_ledger_sha256": "7bd37acccb535e7dabe9ff07a87c2452ec0d37f66519cc60e2e1e4098acc0699",
+  "autostart_source_commit": "e37ee8b4f17080190459b619cbf99f107912b4fd",
+  "created_at": "2026-11-30T14:09:29Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46435470860",
+    "task_id": "CABFIX2-INSTALL-20261130",
+    "task_sha256": "a6133d283dd6c709a7b703dda17cc1fee6efbf1c8985d03487e4392d76db5e4d"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-a15608ad687c40a6-6fb92cf1487c004d",
+  "request_path": "tasks/requests/CABFIX2-INSTALL-20261130.json",
+  "resource_locks": [
+    "PATH_SCOPE:a15608ad687c40a6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
