@@ -3,6 +3,11 @@ site contacts), on top of SITE-MENU-001 as SITE-MENU-INSTALL-20261130 installed 
 
 - ua_site_menu.py (replaced: SITE-MENU-001 -> + the email): the menu's contacts get «✉️ uaartcompanyllc@gmail.com»
   (mailto) last, on every page; its style also places the email in the terms page's header contacts;
+- the same ua_site_menu.py (owner 2026-11-30 via the coordinator): the drawer gets the 8 countries strip of the home
+  page above «Умови купівлі та доставки» (a country with its own page: «● онлайн», opens it; the others: «під
+  замовлення», open the order form for it); the drawer moves to the end of <body> at start and a link in it is not
+  closed under the finger (an iPhone tap on «Головна» opened the map under it); the Russian copy of a country page is
+  linked only from a Russian page (/ru/ in the address);
 - video/info.html: the email after «Офіс на мапі» in the header contacts;
 - ua_seo_metadata.py SEO_REVISION: the CRM sync republishes every card once (their menu gets the email); the landings
   are rebuilt by the install's landing refresh; the golden catalogue and the static public pages get it now.

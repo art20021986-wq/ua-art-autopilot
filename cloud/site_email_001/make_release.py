@@ -71,7 +71,7 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of SITE-EMAIL-001 (owner 2026-11-30): builds the candidate on top of SITE-MENU-001 (ua_site_menu.py with the work email uaartcompanyllc@gmail.com last in the menu contacts; the terms page header contacts; SEO_REVISION; the golden catalogue and the static public pages), smoke-tests it on the server (every page as the writers will produce it, back byte for byte on rollback, the catalogue guard, a live card) and measures storage. No application source, CRM, HTML, media or bot state changes.',
+             'description': 'Preview of SITE-EMAIL-001 (owner 2026-11-30): builds the candidate on top of SITE-MENU-001 (ua_site_menu.py with the work email uaartcompanyllc@gmail.com last in the menu contacts, the 8 countries strip in the drawer, the iPhone tap fix (drawer out of the header) and Russian links only from Russian pages; the terms page header contacts; SEO_REVISION; the golden catalogue and the static public pages), smoke-tests it on the server (every page as the writers will produce it, back byte for byte on rollback, the catalogue guard, a live card) and measures storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview the work email in the site contacts'}
@@ -127,7 +127,7 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved SITE-EMAIL-001 (2026-11-30, 15d3f62d): the work email uaartcompanyllc@gmail.com (mailto) last in the menu contacts on every page and after «Офіс на мапі» in the terms page header contacts. Cards are republished once by the CRM sync, landings by the landing refresh. No CRM data change. Existing backup, bot pause (until «stopped», 480 s), writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'Owner approved SITE-EMAIL-001 (2026-11-30, 15d3f62d): the work email uaartcompanyllc@gmail.com (mailto) last in the menu contacts on every page and after «Офіс на мапі» in the terms page header contacts; in the same menu module (owner 2026-11-30 via the coordinator): the 8 countries strip of the home page in the drawer above the terms item, the iPhone tap fix (the drawer moves out of the header; links are not closed under the finger) and Russian country links only from Russian pages. Cards are republished once by the CRM sync, landings by the landing refresh. No CRM data change. Existing backup, bot pause (until «stopped», 480 s), writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
