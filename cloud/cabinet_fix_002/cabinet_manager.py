@@ -408,7 +408,7 @@ SCRIPT = (
     ':null]);b.type="button";b.setAttribute("data-g",k);return b;}'
     'function row(key,list,on){var r=el("div","mr-grow");list.forEach(function(x){r.appendChild(tog(key+x[0],'
     'on.indexOf(x[0])>=0,x[1]&&key.indexOf("usa")===0?x[1][L()]:x[0],key.indexOf("usa")===0?null:x[1][L()]));});return r;}'
-    'function draw(){if(!gs)return;Array.prototype.forEach.call(document.querySelectorAll("#mr .mr-cty"),function(b){'
+    'function draw(){if(!gs)return;Array.prototype.forEach.call(document.querySelectorAll("#mr .mr-cty[data-c]"),function(b){'
     'var c=b.getAttribute("data-c");b.classList.toggle("on",c==="all"?cs.length===3:cs.indexOf(c)>=0);});'
     'var box=$("mr-grades");box.textContent="";if(cs.indexOf("korea")>=0){box.appendChild(el("div","mr-gt","🇰🇷 "+t("g_korea")));'
     '["first","second"].forEach(function(r){box.appendChild(el("div","mr-lbl",t("g_"+r)));'

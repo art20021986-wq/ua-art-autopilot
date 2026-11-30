@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS invites (code TEXT PRIMARY KEY, surname TEXT NOT NULL
                                     nick TEXT NOT NULL DEFAULT '', kind TEXT NOT NULL, search_limit INTEGER NOT NULL,
                                     created_by TEXT NOT NULL, created_at TEXT NOT NULL, until TEXT NOT NULL,
                                     used_at TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS kinds (phone TEXT PRIMARY KEY, kind TEXT NOT NULL, at TEXT NOT NULL, by TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS identities (provider TEXT NOT NULL, subject TEXT NOT NULL, phone TEXT NOT NULL UNIQUE,
                                        email TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (provider, subject));
 '''
@@ -117,10 +118,21 @@ def phone_of(provider, subject, db=None):
 
 
 def kinds(db=None):
-    """{телефон: 'wholesale'|'retail'} по последнему приглашению — для «🗂 Клієнти та групи»."""
+    """{телефон: 'wholesale'|'retail'}: изменённое управляющим, иначе из последнего приглашения."""
     with closing(_connect(db)) as connection:
         rows = connection.execute('SELECT phone, kind FROM invites ORDER BY created_at').fetchall()
-    return {row['phone']: row['kind'] for row in rows}
+        changed = connection.execute('SELECT phone, kind FROM kinds').fetchall()
+    value = {row['phone']: row['kind'] for row in rows}
+    value.update({row['phone']: row['kind'] for row in changed})
+    return value
+
+
+def set_kind(phone, kind, by, db=None):
+    """Опт/Роздріб клиента (владелец 30.11, макет 83: переключатель в «🗂 Клієнти та групи»)."""
+    if kind not in KINDS:
+        raise InviteError('kind')
+    with closing(_connect(db)) as connection, connection:
+        connection.execute('INSERT OR REPLACE INTO kinds VALUES (?,?,?,?)', (phone, kind, _now(), str(by)[:80]))
 
 
 def pending(db=None):

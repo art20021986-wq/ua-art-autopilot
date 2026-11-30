@@ -95,6 +95,20 @@ SECTION = (
     '<div class="cab-card cab-in"><b>⏳ ' + _t('Ще не увійшли', 'Ещё не вошли', 'ჯერ არ შესულან') + '</b>'
     '<div id="mr-i-wait"></div></div>'
     '</div><div data-panel="auto" hidden>'
+    # владелец 30.11: подключение рабочего Telegram (создаёт чат) — только ему и только пока не подключён
+    '<div id="mr-wtg" class="cab-card cab-in" hidden><b>📱 ' + _t('Робочий Telegram для чату', 'Рабочий Telegram для чата',
+                                                              'სამუშაო Telegram') + '</b><div class="mr-grid">'
+    + _field('Номер робочого Telegram', 'Номер рабочего Telegram', 'სამუშაო Telegram-ის ნომერი',
+             '<input id="mr-w-phone" type="tel" inputmode="tel" maxlength="20" placeholder="+380…" autocomplete="off">',
+             'mr-wide')
+    + '<button type="button" id="mr-w-send" class="mr-tg">📨 ' + _t('Надіслати код', 'Отправить код', 'კოდის გაგზავნა')
+    + '</button>'
+    + _field('Код з Telegram', 'Код из Telegram', 'კოდი Telegram-იდან',
+             '<input id="mr-w-code" inputmode="numeric" maxlength="12" autocomplete="one-time-code">')
+    + _field('Хмарний пароль (якщо є)', 'Облачный пароль (если есть)', 'ღრუბლოვანი პაროლი',
+             '<input id="mr-w-pass" type="password" maxlength="200" autocomplete="off">')
+    + '<button type="button" id="mr-w-go" class="mr-tg">✅ ' + _t('Підключити', 'Подключить', 'დაკავშირება') + '</button>'
+    '<p id="mr-w-st" class="mr-st mr-wide" role="status"></p></div></div>'
     # CABINET-FIX-001 этап 2 (картинка 2): автопокупка владельца — группа с названием и до 5 @ников, авто в неё
     '<div class="cab-card cab-in"><b id="mr-form-h">➕ ' + _t('Новий автопідбір', 'Новый автоподбор', 'ახალი ავტოშერჩევა')
     + '</b><form id="mr-form" class="mr-grid">'
@@ -181,12 +195,13 @@ STYLE = ('<style id="ua-manager-v8">.mr-sub{margin:0 0 10px;opacity:.85}.mr-grid
          'html.mr-staff h2:has(+#cab-cars),html.mr-staff h2:has(+#cab-bids){display:none!important}.mr-lbl{display:block;font-size:13px;margin:6px 0 5px;opacity:.85}.mr-nicks{display:grid;grid-template-columns:1fr 1fr;gap:6px}'
          '.mr-nicks input{padding:9px 10px;border-radius:10px;border:1px solid #2a3b55;background:#0B1524;color:#fff;font:inherit;min-width:0}'
          '.mr-ctys,.mr-grow{display:flex;flex-wrap:wrap;gap:6px}.mr-cty{padding:8px 12px;border-radius:12px;border:1px solid #2a3b55;'
-         'background:#13233a;color:#fff;font:inherit;cursor:pointer}.mr-cty.on,.mr-g.on{border:2px solid #f2b544;background:#3a3016;color:#f2c867}'
+         'background:#13233a;color:#fff;font:inherit;cursor:pointer}#mr .mr-cty.on,#mr .mr-g.on{border:2px solid #f2b544;background:#3a3016;color:#f2c867}'
          '.mr-g{min-width:48px;padding:6px 8px;border-radius:10px;border:1px solid #2a3b55;background:#13233a;color:#fff;font:inherit;'
          'cursor:pointer;text-align:center}.mr-g b{display:block;font-size:15px}.mr-g small{display:block;font-size:10.5px;opacity:.8}'
          '.mr-gt{font-weight:800;margin:12px 0 2px}.mr-gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}'
          '.mr-grp{border-top:1px solid #2a3b55;padding:10px 0;display:grid;gap:6px}.mr-grp>b{font-size:16px}'
-         '.mr-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mr-nav button{padding:9px 14px;border-radius:99px;border:1px solid #2a3b55;background:#13233a;color:#fff;font:inherit;font-size:15px;cursor:pointer}.mr-nav button.on{border:2px solid #f2b544;background:#3a3016;color:#f2c867;font-weight:700}.mr-ph{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c8;font-weight:800;padding:10px 0 6px;border-bottom:1px solid #2a3b55}.mr-pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #2a3b55}.mr-pr:last-child{border-bottom:0}.mr-pr b{display:block;font-size:16px}.mr-pr small{opacity:.75}.mr-open{background:none;border:0;color:#f2c867;font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}</style>')
+         '.mr-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}.mr-lim{min-width:28px;text-align:center;'
+         'color:#f2c867;font-size:16px}#mr-wtg[hidden]{display:none!important}.mr-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.mr-nav button{padding:9px 14px;border-radius:99px;border:1px solid #2a3b55;background:#13233a;color:#fff;font:inherit;font-size:15px;cursor:pointer}.mr-nav button.on{border:2px solid #f2b544;background:#3a3016;color:#f2c867;font-weight:700}.mr-ph{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c8;font-weight:800;padding:10px 0 6px;border-bottom:1px solid #2a3b55}.mr-pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #2a3b55}.mr-pr:last-child{border-bottom:0}.mr-pr b{display:block;font-size:16px}.mr-pr small{opacity:.75}.mr-open{background:none;border:0;color:#f2c867;font:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}</style>')
 
 # CABINET-FIX-001 (картинки 77, 78): отметки оценки по странам — [код, [uk, ru, ka]]
 GRADES = {
@@ -210,6 +225,15 @@ GRADES = {
 
 # [uk, ru, ka] for the texts the script writes
 TEXT = {
+    'w_sent': ['✅ Код надіслано в Telegram робочого акаунта.', '✅ Код отправлен в Telegram рабочего аккаунта.', '✅ კოდი გაიგზავნა.'],
+    'w_wait': ['Зачекайте…', 'Подождите…', 'მოიცადეთ…'], 'limit_n': ['автопідбори', 'автоподборы', 'ავტოშერჩევა'],
+    'tg_phone': ['Номер не підходить. Приклад: +380991112233', 'Номер не подходит. Пример: +380991112233', 'ნომერი არასწორია.'],
+    'tg_code': ['❌ Невірний код.', '❌ Неверный код.', '❌ კოდი არასწორია.'],
+    'tg_expired': ['Код застарів — надішліть ще раз.', 'Код устарел — отправьте ещё раз.', 'კოდი ვადაგასულია.'],
+    'tg_password': ['Потрібен хмарний пароль.', 'Нужен облачный пароль.', 'საჭიროა პაროლი.'],
+    'tg_password_bad': ['❌ Невірний хмарний пароль.', '❌ Неверный облачный пароль.', '❌ პაროლი არასწორია.'],
+    'tg_flood': ['Telegram просить зачекати. Спробуйте пізніше.', 'Telegram просит подождать. Попробуйте позже.', 'მოიცადეთ.'],
+    'tg_failed': ['Telegram не відповів. Спробуйте ще раз.', 'Telegram не ответил. Попробуйте ещё раз.', 'Telegram-მა არ უპასუხა.'],
     'kind_wholesale': ['опт', 'опт', 'საბითუმო'], 'kind_retail': ['роздріб', 'розница', 'საცალო'],
     'i_kind': ['Оберіть: Опт або Роздріб.', 'Выберите: Опт или Розница.', 'აირჩიეთ: საბითუმო ან საცალო.'],
     'i_ready': ['Перешліть клієнту в Telegram або Viber. Посилання діє {n} днів.',
@@ -406,6 +430,7 @@ SCRIPT = (
     'var box=el("div",null,c.name+" · "+contact(c),[el("small",null,(c.added_by?t("added_by")+": "+c.added_by+" · ":"")'
     '+t("reqs")+" "+reqs.length),chips]);if(c.group){box.appendChild(el("div","mr-ok","✅ "+t("group")+": «"+c.group+"»"));'
     'if(c.invite)box.appendChild(invite(c.invite));}else box.appendChild(connectBtn(c.id));'
+    'if(c.phone&&st.admin)box.appendChild(controls(c));'
     'pb.appendChild(el("div","mr-row",null,[box]));});'
     'if(!shown)pb.appendChild(el("div","mr-row",t(st.clients.length?"nothing":"none")));}'
     # CABINET-FIX-001: «👥 Люди» (вход от лица), журнал входов от лица, разделы сверху; не владельцу формы и запросов нет
@@ -441,7 +466,7 @@ SCRIPT = (
     ':null]);b.type="button";b.setAttribute("data-g",k);return b;}'
     'function row(key,list,on){var r=el("div","mr-grow");list.forEach(function(x){r.appendChild(tog(key+x[0],'
     'on.indexOf(x[0])>=0,x[1]&&key.indexOf("usa")===0?x[1][L()]:x[0],key.indexOf("usa")===0?null:x[1][L()]));});return r;}'
-    'function draw(){if(!gs)return;Array.prototype.forEach.call(document.querySelectorAll("#mr .mr-cty"),function(b){'
+    'function draw(){if(!gs)return;Array.prototype.forEach.call(document.querySelectorAll("#mr .mr-cty[data-c]"),function(b){'
     'var c=b.getAttribute("data-c");b.classList.toggle("on",c==="all"?cs.length===3:cs.indexOf(c)>=0);});'
     'var box=$("mr-grades");box.textContent="";if(cs.indexOf("korea")>=0){box.appendChild(el("div","mr-gt","🇰🇷 "+t("g_korea")));'
     '["first","second"].forEach(function(r){box.appendChild(el("div","mr-lbl",t("g_"+r)));'
@@ -482,6 +507,20 @@ SCRIPT = (
     '$("mr-i-link").appendChild(invite(d.invite.url));m.textContent=t("i_ready",{n:d.invite.days});'
     '["mr-i-surname","mr-i-name","mr-i-phone","mr-i-nick"].forEach(function(i){$(i).value="";});kind="";kinds();'
     '$("mr-i-limit").value="1";}).catch(function(e){var k=e&&e.error;m.textContent=t(T[k]?k:"error");});});}'
+    # владелец 30.11 (макет 83, вариант 1): опт/роздріб и «− N +» автопідборів прямо в списке; рабочий Telegram
+    'function edit(c,body){body.phone=c.phone;call("client_edit",body).catch(function(){});}'
+    'function controls(c){var seg=el("div","mr-ctys");["wholesale","retail"].forEach(function(k){var b=el("button",'
+    '"mr-cty"+(c.kind===k?" on":""),(k==="wholesale"?"🤝 ":"🙋 ")+t("kind_"+k));b.type="button";b.addEventListener("click",'
+    'function(){edit(c,{kind:k});});seg.appendChild(b);});var minus=el("button","mr-g","−"),plus=el("button","mr-g","+");'
+    'minus.type=plus.type="button";minus.disabled=c.limit<=1;plus.disabled=c.limit>=10;minus.addEventListener("click",'
+    'function(){edit(c,{search_limit:c.limit-1});});plus.addEventListener("click",function(){edit(c,{search_limit:c.limit+1});});'
+    'return el("div","mr-ctl",null,[seg,el("div","mr-ctys",null,[minus,el("b","mr-lim",String(c.limit)),plus]),'
+    'el("small",null,t("limit_n"))]);}'
+    'function wtg(){var w=st.work_tg;$("mr-wtg").hidden=!st.autosearch||!w||!!w.connected;}'
+    'function wtgCall(a,b,ok){["mr-w-send","mr-w-go"].forEach(function(i){$(i).disabled=true;});'
+    'status("mr-w-st",t("w_wait"));post(a,b).then(function(d){st=fix(d);lists();render();status("mr-w-st",ok?t(ok):"","ok");})'
+    '.catch(function(e){status("mr-w-st",err(e),"bad");}).then(function(){["mr-w-send","mr-w-go"].forEach('
+    'function(i){$(i).disabled=false;});});}'
     # AUTOSEARCH-008: the managers' card, «👥 Команда» and the login journal only when the API sends «admin»
     'function boss(){var a=st.admin,on=!!a;$("mr-boss").hidden=!on;$("mr-team").hidden=!on;'
     'document.querySelector("#mr .mr-sub").hidden=on;if(!on)return;'
@@ -496,7 +535,7 @@ SCRIPT = (
     'function render(){if(!st)return;document.documentElement.classList.add("mr-staff");$("mr").hidden=false;$("mr-me").textContent=st.manager;$("mr-ai-go").disabled=!st.ai;boss();tabs();'
     'if(!st.ai&&!$("mr-ai-st").textContent)status("mr-ai-st",t("ai_key"));'
     '$("mr-count").textContent=st.clients.length;people();'
-    'groups();if((st.groups||[]).length&&!addTo)target(st.groups[0].id,st.groups[0].title,true);draw();waiting();}'
+    'wtg();groups();if((st.groups||[]).length&&!addTo)target(st.groups[0].id,st.groups[0].title,true);draw();waiting();}'
     'function msg(k){$("mr-msg").textContent=k?t(k):"";}'
     'function call(a,b){return fetch(API+"/"+a,{method:"POST",credentials:"same-origin",'
     'headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})}).then(function(r){'
@@ -518,6 +557,9 @@ SCRIPT = (
     '$("mr-form").addEventListener("click",function(e){var b=e.target.closest("button[data-c],button[data-g]");if(!b)return;'
     'if(b.hasAttribute("data-c"))country(b.getAttribute("data-c"));else grade(b.getAttribute("data-g"));});'
     'resetForm();inviteForm();'
+    '$("mr-w-send").addEventListener("click",function(){wtgCall("tgcode",{phone:$("mr-w-phone").value},"w_sent");});'
+    '$("mr-w-go").addEventListener("click",function(){wtgCall("tglogin",{code:$("mr-w-code").value,'
+    'password:$("mr-w-pass").value});$("mr-w-pass").value="";});'
     '$("mr-ai-photo").addEventListener("change",function(e){readPhoto(e.target.files[0]);});'
     '$("mr-form").addEventListener("submit",function(e){e.preventDefault();msg("");$("mr-link").textContent="";'
     'var v={auctions:cs.slice(),maker:$("mr-maker").value,title:$("mr-title").value,year_from:$("mr-year-from").value,'

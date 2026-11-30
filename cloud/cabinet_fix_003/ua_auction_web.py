@@ -177,7 +177,13 @@ def _cabinet(client):
     return {'client': dict(_public(client), deposit_usd=client['deposit_usd']),
             'bids': [{k: row.get(k) for k in BID_FIELDS} for row in stats.of_client(client['phone'])],
             'cars': cars.purchased(client['phone']), 'future': future.get(client['phone']),
-            'search': search.of_client(client['phone'])}
+            'search': search.of_client(client['phone']),
+            **({'kind': _kind(client['phone'])} if client.get('acting_by') else {})}  # «✏ Змінити»: опт/роздріб
+
+
+def _kind(phone):
+    import ua_client_invite as invites
+    return invites.kinds().get(phone, '')
 
 
 def _set_cookie(value, max_age, name=COOKIE):

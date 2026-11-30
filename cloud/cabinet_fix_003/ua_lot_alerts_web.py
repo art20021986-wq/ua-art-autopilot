@@ -44,7 +44,7 @@ import ua_work_tg as work
 REVIEW = 'https://g.page/r/CWGxIufFnrBdEBM/review'  # отзывы UA ART в Google (как CRM-REVIEW-LINK-001)
 
 GET = ('alerts',)
-POST = ('alerts/invite', 'alerts/buy', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/check', 'alerts/ai', 'alerts/seen',
+POST = ('alerts/invite', 'alerts/client_edit', 'alerts/buy', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/check', 'alerts/ai', 'alerts/seen',
         'alerts/tgcode', 'alerts/tglogin', 'alerts/future')
 # CABINET-FIX-001: только владельцу (и не от чужого лица): поиски, выбор авто, группы, рабочий аккаунт
 OWNER_ONLY = ('alerts/buy', 'alerts/add', 'alerts/delete', 'alerts/group', 'alerts/check', 'alerts/ai',
@@ -98,6 +98,35 @@ def _invite(data, user):
     return '200 OK', _state(user, {'invite': {'url': SITE + '/video/kabinet.html?i=' + code, 'days': invites.CODE_DAYS}})
 
 
+def _client_edit(data, user):
+    """Макет 83: Опт/Роздріб и «Скільки автопідборів можна» клиента — управляющим (владелец и Олег)."""
+    import ua_auction_clients as store
+    import ua_client_future as future
+    import ua_client_invite as invites
+    actor = user.get('acting_by') or user
+    if not roles.is_admin(actor['phone']):
+        return '403 Forbidden', {'error': 'admin'}
+    try:
+        client = store.get(str(data.get('phone') or ''))
+    except store.ClientError:
+        client = None
+    target = user if user.get('role') != 'manager' else None  # «✏ Змінити» из кабинета клиента
+    if client is None and target is None:
+        return '404 Not Found', {'error': 'client'}
+    phone, who = (client or target)['phone'], '%s %s' % (actor['name'], actor['surname'])
+    try:
+        if data.get('kind'):
+            invites.set_kind(phone, data['kind'], who)
+        if data.get('search_limit') not in (None, ''):
+            future.save(phone, dict(future.get(phone) or {}, search_limit=data['search_limit']), who)
+    except (invites.InviteError, future.FutureError) as error:
+        return '400 Bad Request', {'error': str(error)}
+    if target is not None:
+        import ua_auction_web as site
+        return '200 OK', dict(site._cabinet(target), kind=invites.kinds().get(phone, ''))
+    return '200 OK', _state(user)
+
+
 def autosearch(user):
     """Автоподбор и выбор авто: кабинет владельца — он сам или управляющий от его лица (Олег сам по себе — нет)."""
     actor = user.get('acting_by') or user
@@ -126,11 +155,14 @@ def _state(user, extra=None):
     idle = set(stats['idle_requests'])
     import ua_client_invite as invites
     kinds = invites.kinds()
+    import ua_client_future as future
     for row in clients:
         row['kind'] = kinds.get(row['phone'], '')
+        row['limit'] = future.search_limit(row['phone']) if row['phone'] else 0
     value = {'manager': cab.full_name(user), 'role': roles.label(user['phone']), 'clients': clients,
              'autosearch': autosearch(user)}
     if value['autosearch']:  # форма и запросы — только владельцу
+        value['work_tg'] = work.status()  # блок подключения рабочего Telegram — пока не подключён (владелец 30.11: «ок»)
         value.update(limit=alerts.MAX_REQUESTS, ai=ai.available(), options=options(sources.lots()),
                      requests=[{'id': r['id'], 'contact': c['id'], 'client_name': c['name'], 'criteria': r['criteria'],
                                 'sent': counts.get(r['id'], 0), 'likes': liked.get(r['id'], []), 'idle': r['id'] in idle}
@@ -202,10 +234,14 @@ def handle(action, data, user):
             return '200 OK', {'ok': True}
         if action == 'alerts/future':  # CABINET-FIX-001: от лица клиента
             return _future(data, user)
+        if action == 'alerts/client_edit' and user.get('role') != 'manager':  # «✏ Змінити» в кабинете клиента
+            return _client_edit(data, user)
         if user.get('role') != 'manager':
             return '403 Forbidden', {'error': 'manager'}
         if action == 'alerts/invite':
             return _invite(data, user)
+        if action == 'alerts/client_edit':
+            return _client_edit(data, user)
         if action in OWNER_ONLY and not autosearch(user):  # CABINET-FIX-001: Олег авто не выбирает
             return '403 Forbidden', {'error': 'owner'}
         me, extra = user['phone'], {}
