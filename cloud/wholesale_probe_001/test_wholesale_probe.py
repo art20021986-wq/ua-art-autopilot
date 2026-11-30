@@ -82,6 +82,13 @@ class MenuTests(unittest.TestCase):
             self.assertEqual(remote.main_menu(), {'ROLE_OWNER': []})
 
 
+class StaffTests(unittest.TestCase):
+    def test_no_writes_no_phones(self):
+        self.assertIn('RLIMIT_FSIZE, (0, 0)', remote.STAFF)
+        self.assertIn('mode=ro', remote.STAFF)
+        self.assertNotIn("'phone':", remote.STAFF)
+
+
 class ControllerTests(unittest.TestCase):
     TASK = 'WHOLESALE-PROBE-20261129'
 
