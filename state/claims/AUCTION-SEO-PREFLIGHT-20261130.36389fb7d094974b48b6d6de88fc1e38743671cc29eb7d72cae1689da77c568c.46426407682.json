@@ -1,0 +1,65 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-SEO-PREFLIGHT-20261130.36389fb7d094974b48b6d6de88fc1e38743671cc29eb7d72cae1689da77c568c.json",
+  "autostart_ledger_sha256": "e0449b3bbbb920419ac0607c65c9eaeee2c80675ea5cdb832256bc746cd0c29f",
+  "autostart_source_commit": "b8cb5c03084b1a1053e2ae65f157f332f1e9e3a9",
+  "created_at": "2026-11-30T13:16:34Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T13:23:39Z",
+  "heartbeat_at": "2026-11-30T13:23:39Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46426407682",
+    "task_id": "AUCTION-SEO-PREFLIGHT-20261130",
+    "task_sha256": "36389fb7d094974b48b6d6de88fc1e38743671cc29eb7d72cae1689da77c568c"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-a1d6792906e9001d-3640eab9d5652311",
+  "receipt_path": "state/receipts/AUCTION-SEO-PREFLIGHT-20261130.json",
+  "receipt_sha256": "c9ede7c863d20a6247dc2314e3ab3411fdf17635080a8e9f8c80677deacb1061",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUCTION-SEO-PREFLIGHT-20261130.json",
+  "request_sha256": "36389fb7d094974b48b6d6de88fc1e38743671cc29eb7d72cae1689da77c568c",
+  "resource_locks": [
+    "PATH_SCOPE:a1d6792906e9001d"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "cc3011812036992456618dfcbf3d38f249858619",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90773426176,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.423
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "bbe99f5664ea4c6e596dfff03e7d990a9e173cd3323bdc128dc6a071da5460a6",
+    "file_sha256": {
+      "cloud/auction_seo_001/candidate_builder.py": "3e6f6373e4d88939d56eef98bfb29d58d4a14cbce7f42fccdaf94eff39836e2f",
+      "cloud/auction_seo_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/auction_seo_001/deployment_bootstrap.py": "75a7a4789fa26e1d6fc2942e7b9400cf944807efcc3a8946594b6c51caf992f4",
+      "cloud/auction_seo_001/deployment_remote.py": "8c83b58c6a44feae3d8304a60446ec50857d32cf43028822ab052a9654b07687",
+      "cloud/auction_seo_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/auction_seo_001/deployment_transport.py": "8a00f9baab3d86fcaa582919b54c8e8512d4cc91b63038d3b9d8e1ba44b46328",
+      "cloud/auction_seo_001/edits.py": "dbc5fb3f104322b0e5b68e93d7ebb8cf87ab2b1592366f7ba51ea709b648c65e",
+      "cloud/auction_seo_001/make_release.py": "f0adf52695bf3b1053e2263d14a470e652c89963643caa786c2516e0b4d88f3d",
+      "cloud/auction_seo_001/release_constants.py": "550a0b9d2fd19ce1a4907829482bcd1610190ffed55e4c536af4a7e84c77ed76",
+      "cloud/auction_seo_001/test_auction_schema.py": "ad78a743f338e6302926ce13d2998c775f8be802bbebcc8f2d81d5a76ede5067",
+      "cloud/auction_seo_001/test_deployment.py": "65b6e1d7a0af1a1363e96a6f30375a179277942731243235f927aee783b62363",
+      "cloud/auction_seo_001/test_release.py": "b39df9e7bd58645e3b0fdf1cff7dac3dd64761e1c2ea2f5c4d5bf70b14ed00f9",
+      "cloud/auction_seo_001/ua_auction_schema.py": "db758eb1efb4165026a4f318c23a90cf73af665f3f23898b84f06c904916b20a"
+    }
+  },
+  "updated_at": "2026-11-30T13:23:39Z"
+}
