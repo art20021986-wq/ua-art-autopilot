@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JAPAN-SHEET-PREFLIGHT-20261129-R3.d44452b61f730111d66d1880ed9e5809da40e131c8c68a7a0d63aff90083bc26.json",
+  "autostart_ledger_sha256": "4d2d6f3f5af94d720dbc2e6d5b0ad18c667735a83ec3218b5d7669e7c95cab5d",
+  "autostart_source_commit": "3b25fa95ee673249eeb6b37321201e6959c35519",
+  "created_at": "2026-11-30T15:03:55Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T15:03:55Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46445560667",
+    "task_id": "JAPAN-SHEET-PREFLIGHT-20261129-R3",
+    "task_sha256": "d44452b61f730111d66d1880ed9e5809da40e131c8c68a7a0d63aff90083bc26"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-3d9529fac9366a18-a78d5516c5cc4030",
+  "receipt_path": "state/receipts/JAPAN-SHEET-PREFLIGHT-20261129-R3.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/JAPAN-SHEET-PREFLIGHT-20261129-R3.json",
+  "request_sha256": "d44452b61f730111d66d1880ed9e5809da40e131c8c68a7a0d63aff90083bc26",
+  "resource_locks": [
+    "PATH_SCOPE:3d9529fac9366a18"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "9d7af834090627ccec1b30471f93998e2aea1e63",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-30T15:03:55Z"
+}
