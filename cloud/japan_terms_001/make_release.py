@@ -30,8 +30,10 @@ OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Live data the install must not touch, besides the source files pinned in the plan.
 LIVE_DATA = ['.crm_publish_requests', 'crm.db']
 # Owner's words in chat, filled in when the owner says «да».
-APPROVAL = ('owner 2026-11-30 (chat 50, via the coordinator, cloud/terms_by_country.md): «зафиксирую во всю структуру '
-            'сайта» the Japan terms; coordinator 30.11 07:24Z: no separate «Да» needed when the view is as for Korea')
+APPROVAL = ('«Да» in chat 52 2026-11-30 16:30:55Z (event 43301543-003f-462d-b2c0-cedb8921c31c), answer to: «Ставить сроки '
+            'японских машин на карточки сайта (дизайн как у Кореи, корейские без изменений)?» with the picture '
+            'cloud/photos/52-JAPAN-TERMS-mockup.png; terms: cloud/terms_by_country.md (owner 30.11)')
+
 
 
 
