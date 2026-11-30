@@ -28,8 +28,8 @@ class HomeSectionsTests(unittest.TestCase):
         page = self.page
         self.assertEqual(page.count('class="hb-head hb-'), 3)
         order = ['class="hb-head hb-auc"', 'class="ua-kr-auc"', 'class="hb-head hb-ord"', 'class="hero ua-order-first"',
-                 'class="hb-head hb-own"', 'id="ua-own-strip"',
-                 'id="stages"']
+                 'class="hb-head hb-own"', 'id="stages"', 'class="stage-list"', 'id="ua-own-strip"',
+                 'class="outline-cta"']
         self.assertEqual([page.index(k) for k in order], sorted(page.index(k) for k in order))
         self.assertEqual(ua_home_blocks.apply(page), page)
 
@@ -48,8 +48,11 @@ class HomeSectionsTests(unittest.TestCase):
         self.assertNotIn('<!--UA-HOME-BLOCKS-V1-->', self.page)
         self.assertEqual(self.page.count('<!--UA-HOME-BLOCKS-V2-->'), 1)
         self.assertEqual(self.page.count('<!--UA-SEARCH-HOME-V1-->'), 1)
-        tail = self.before[self.before.index('<section id="stages"'):]
-        self.assertTrue(self.page.endswith(tail))  # cars in stock and below unchanged
+        tail = self.before[self.before.index('<a class="outline-cta"'):]
+        self.assertTrue(self.page.endswith(tail))  # from the «all cars» button down unchanged
+        start = self.before.index('<section id="stages"')
+        stages = self.before[start:self.before.index('<a class="outline-cta"') - len('</div>')]
+        self.assertIn(stages, self.page)  # the stage cards themselves unchanged (only styled as a strip)
 
     def test_rollback_gives_the_page_back(self):
         self.assertEqual(ua_home_blocks.remove(self.page, self.before), self.before)
@@ -80,6 +83,8 @@ class StripTests(unittest.TestCase):
         self.assertIn("#ua-own-strip .korea-ticker", value)  # its own slider, bound to this strip only
         self.assertNotIn("querySelectorAll('.korea-ticker')", value)
         self.assertEqual(value.count('<img loading="lazy" '), 18)  # photos load when they near the screen
+        self.assertEqual(value.count('class="kt-where kt-where-'), 18)  # where each car is, on its photo
+        self.assertIn('data-uk="⛴ На поромі"', value)
 
     def test_written_once_and_empty_catalogue_empty_file(self):
         value = ua_own_strip.build(self.root)
