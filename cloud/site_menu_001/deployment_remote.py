@@ -166,7 +166,8 @@ def smoke(directory):
                              and b'[data-ua-login]' in read(after/LOGIN_JS),
              'card': cards[0].name if cards else None,
              'card_menu': bool(card) and card.count(MENU) == 1 and rows_once(card),
-             'menu_state': menu.state()}
+             'menu_state': menu.state(),
+             'daily': daily_preview(after, menu)}
     state = value['menu_state']
     total = len(pages)
     if (value['pages_current'] != total or value['pages_with_menu_once'] != total
@@ -176,9 +177,19 @@ def smoke(directory):
             or value['catalog_audit_after'] != 'PASS'
             or not {'home', 'auctions', 'katalog', 'podbor', 'info'} <= set(state['items'])
             or not {'korea', 'japan', 'usa'} <= set(state['countries']) or state['cabinet'] is not True
-            or value['modules'] != ['ua_brand_home.py', 'ua_korea_login.py', 'ua_seo_metadata.py', 'ua_site_menu.py']):
+            or value['modules'] != ['ua_brand_home.py', 'ua_korea_login.py', 'ua_seo_metadata.py', 'ua_site_menu.py',
+                                    'ua_site_menu_daily.py']
+            or value['daily'].get('items') != state['items']):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:300])
     return value
+
+
+def daily_preview(after, menu):
+    """The candidate's daily check, read only: what it would record today (with the candidate's menu module) and the
+    top-level pages it would ask the owner about."""
+    sys.modules['ua_site_menu'] = menu
+    module = load(after/'ua_site_menu_daily.py', 'sitemenu1_candidate_daily')
+    return module.snapshot(ROOT)
 
 
 def compiles(source):
@@ -340,6 +351,26 @@ def no_bot_processes():
         time.sleep(1)
 
 
+def daily_start(api):
+    """Today's menu state with the installed module (nothing to report on its first run), then the daily task."""
+    for name in ('ua_site_menu', 'ua_site_menu_daily'):
+        sys.modules.pop(name, None)
+    module = load(ROOT/'ua_site_menu_daily.py', 'sitemenu1_installed_daily')
+    value = module.run(ROOT)
+    if value.get('status') != 'BASELINE':
+        raise DeploymentError('MENU_DAILY_BASELINE:' + str(value.get('status')))
+    return {'state': value['state'], 'job': api.ensure_menu_job()}
+
+
+def daily_stop(api=None):
+    """Rollback: the daily task and its state file go with the release."""
+    if api is not None:
+        api.remove_menu_job()
+    path = ROOT/'ua_site_menu_state.json'
+    if path.is_file() and not path.is_symlink():
+        path.unlink()
+
+
 def restore(directory, plan):
     for relative,digest in plan['protected'].items():
         if sha(read(ROOT/relative)) != digest:
@@ -394,7 +425,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             with writer_exclusion():
                 before=protected_data(plan)
                 if mode=='rollback' or applied:
-                    restore_all(directory,plan)
+                    restore_all(directory,plan); daily_stop(api)
                     result={'status':'PASS' if mode=='rollback' else 'FAIL',
                             'restored':True,'interrupted_install':applied}
                 else:
@@ -406,10 +437,11 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                             atomic(ROOT/relative,read(directory/'after'/relative),plan['files'][relative]['mode'])
                         verify_files(plan,True)
                         refreshed=seo_refresh()
+                        daily=daily_start(api)  # the menu's daily check: today's state, then the daily task
                         if protected_data(plan)!=before: raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_INSTALL')
-                        result={'status':'PASS','installed':True,'seo_refresh':refreshed}
+                        result={'status':'PASS','installed':True,'seo_refresh':refreshed,'daily':daily}
                     except BaseException:
-                        restore_all(directory,plan);applied=False
+                        restore_all(directory,plan);daily_stop(api);applied=False
                         raise
                 if protected_data(plan)!=before:
                     raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_OPERATION')
@@ -420,7 +452,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             result={'status':'FAIL','error':type(error).__name__+':'+str(error)[:180]}
             if applied:
                 try:
-                    with writer_exclusion(): restore_all(directory,plan)
+                    with writer_exclusion(): restore_all(directory,plan); daily_stop(api)
                     result['restored']=True
                 except Exception as restore_error:
                     result['rollback_error']=type(restore_error).__name__+':'+str(restore_error)[:160]

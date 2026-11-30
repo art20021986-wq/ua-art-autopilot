@@ -60,14 +60,21 @@ class RecoveryTests(unittest.TestCase):
                 self.enabled = enabled
                 outer.events.append(enabled)
                 return self.bot()
+            def ensure_menu_job(self):
+                outer.menu_jobs = 1
+                return {'id': 9, 'interval': 'daily', 'hour': 1, 'minute': 37, 'enabled': True}
+            def remove_menu_job(self):
+                outer.menu_jobs = 0
         self.api = FakeAPI
+        self.menu_jobs = 0
 
     def lifecycle(self, mode):
         with patch.object(remote, 'API', self.api), \
              patch.object(remote, 'load_backup', return_value=(self.saved, self.manifest)), \
              patch.object(remote, 'writer_exclusion', side_effect=nullcontext), \
              patch.object(remote, 'no_bot_processes'), \
-             patch.object(remote, 'seo_refresh', side_effect=self.refresh):
+             patch.object(remote, 'seo_refresh', side_effect=self.refresh), \
+             patch.object(remote, 'daily_start', side_effect=lambda api: {'job': api.ensure_menu_job()}):
             return remote.lifecycle(mode, '123', self.plan_sha, 'a'*64)
 
     def refresh(self):
@@ -77,12 +84,14 @@ class RecoveryTests(unittest.TestCase):
     def test_install_and_real_file_rollback(self):
         result = self.lifecycle('install')
         self.assertTrue(result['installed'])
+        self.assertEqual((result['daily']['job']['interval'], self.menu_jobs), ('daily', 1))
         self.assertEqual(result['seo_refresh'], {'status': 'PASS'})
         remote.verify_files(self.plan, True)
         result = self.lifecycle('rollback')
         self.assertTrue(result['restored'])
         self.assertTrue(result['crm_unchanged'])
         remote.verify_files(self.plan, False)
+        self.assertEqual(self.menu_jobs, 0)  # the daily task goes with the release
         self.assertEqual(self.events, [False, 'refresh', True, False, True])
 
     def test_interrupted_install_restores_and_resumes(self):
@@ -376,6 +385,7 @@ class CandidateTests(unittest.TestCase):
         source, dependencies = self.source()
         result = candidate_builder.build(source, dependencies)
         self.assertEqual(sorted(result), sorted(['ua_brand_home.py', 'ua_korea_login.py', 'ua_site_menu.py',
+                                                 'ua_site_menu_daily.py',
                                                  'video/order/ua-login.js', 'ua_seo_metadata.py',
                                                  'catalog_design_golden.html', 'video/index.html', 'video/korea.html',
                                                  'video/privacy.html']))
@@ -394,6 +404,28 @@ class CandidateTests(unittest.TestCase):
                     candidate_builder.build(wrong, dependencies)
         with self.assertRaisesRegex(ValueError, 'SITE_MENU_LIVE_MODULE_UNEXPECTED:ua_header_nav.py'):
             candidate_builder.build(source, dict(dependencies, **{'ua_header_nav.py': b'x'}))
+
+
+class DailyTaskTests(unittest.TestCase):
+    """The daily menu task: one task, daily; created once, removed on rollback."""
+
+    def test_job_created_once_and_removed(self):
+        api = API('test-token')
+        jobs = []
+        def answer(method, endpoint, fields=None, allowed=(200,)):
+            if method == 'GET':
+                return list(jobs)
+            jobs.append({'id': 7, 'command': fields['command'], 'interval': fields['interval'],
+                         'hour': fields['hour'], 'minute': fields['minute'], 'enabled': True})
+            return jobs[-1]
+        with patch.object(api, 'json', side_effect=answer), patch.object(api, 'request',
+                side_effect=lambda *a, **k: jobs.clear()):
+            self.assertEqual(api.ensure_menu_job()['interval'], 'daily')
+            api.ensure_menu_job()
+            self.assertEqual(len(jobs), 1)
+            self.assertEqual(jobs[0]['command'], 'python3.10 /home/Carix/ua_site_menu_daily.py')
+            api.remove_menu_job()
+            self.assertEqual(jobs, [])
 
 
 if __name__ == '__main__':
