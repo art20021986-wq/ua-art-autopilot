@@ -47,6 +47,11 @@ COUNTRIES = (
     ('uae', 'ОАЕ', 'ОАЭ', 'ემირატები'), ('georgia', 'Грузія', 'Грузия', 'საქართველო'),
 )
 CABINET = ('Особистий кабінет', 'Личный кабинет', 'პირადი კაბინეტი')
+# The 8 countries as on the home page (owner 2026-11-30): a country whose page exists is «● онлайн» and opens it; the
+# others are «під замовлення» and open the order form for that country. Flags: /video/order/flags/<slug>.svg.
+ONLINE = ('● онлайн', '● онлайн', '● ონლაინ')
+TO_ORDER = ('під замовлення', 'под заказ', 'შეკვეთით')
+FLAGS_BEFORE = 'info'  # the strip stands right above this item
 MENU = ('Меню', 'Меню', 'მენიუ')
 CLOSE = ('Закрити меню', 'Закрыть меню', 'მენიუს დახურვა')
 CONTACTS = (
@@ -123,20 +128,36 @@ def state(root=None):
             'cabinet': exists(LOGIN, root)}
 
 
-def _country_href(slug, lang, root):
+def _country_href(slug, path, root):
+    """The Russian copy of a country page only from a Russian page (an address with /ru/): the html lang of a page is
+    not its visible language (the catalogue is marked ru and shown in Ukrainian by default)."""
     ru = '/video/ru/%s.html' % slug
-    return ru if lang == 'ru' and exists(ru, root) else '/video/%s.html' % slug
+    return ru if '/ru/' in path and exists(ru, root) else '/video/%s.html' % slug
 
 
 def _current(href, path):
     return ' aria-current="page"' if href and path == href else ''
 
 
+def _flags(lang, path, root):
+    """The countries strip of the drawer (8 tiles, 4 per row)."""
+    tiles = []
+    for slug, uk, ru, ka in COUNTRIES:
+        page = '/video/%s.html' % slug
+        online = exists(page, root)
+        href = _country_href(slug, path, root) if online else '/video/podbor.html?strana=' + slug
+        tiles.append('<a class="ua-sm-flag%s" href="%s"><img src="/video/order/flags/%s.svg" width="32" height="21" '
+                     'alt="" loading="lazy">%s%s</a>' % (' ua-sm-on' if online else '', _esc(href), slug,
+                                                       _t((uk, ru, ka), lang, 'b'),
+                                                       _t(ONLINE if online else TO_ORDER, lang, 'small')))
+    return '<li class="ua-sm-flags">' + ''.join(tiles) + '</li>'
+
+
 def render(lang='uk', path='', root=None):
     """The menu block for a page in `lang` (uk / ru / ka) whose address is `path` (/video/…)."""
     lang = lang if lang in _LANGS else 'uk'
     menu = items(root)
-    land = [(_country_href(c[0], lang, root), c[1:]) for c in countries(root)]
+    land = [(_country_href(c[0], path, root), c[1:]) for c in countries(root)]
     in_auctions = any(path == href or path == href.replace('/video/ru/', '/video/') for href, _ in land)
     cabinet = exists(LOGIN, root)
     login = ('<a class="ua-sm-login" href="%s" data-ua-login>%s%s</a>' % (LOGIN, _ICON['user'], _t(CABINET, lang))
@@ -157,6 +178,8 @@ def render(lang='uk', path='', root=None):
     # Phone drawer.
     lis = []
     for key, href, labels, short in menu:
+        if key == FLAGS_BEFORE:
+            lis.append(_flags(lang, path, root))
         if key == 'auctions':
             links = ''.join('<a href="%s"%s>%s</a>' % (h, _current(h, path), _t(names, lang)) for h, names in land)
             lis.append('<li><details%s><summary>%s</summary><div class="ua-sm-sub">%s</div></details></li>' % (
@@ -179,14 +202,17 @@ def render(lang='uk', path='', root=None):
 
 
 # Opens / closes the drawer (native <dialog>: Esc, focus and the backdrop come with it) and the computer drop-down.
+# The drawer is moved to the end of <body> at start (out of the header: a tap on a drawer item must never reach the
+# header under it — owner 2026-11-30, «Головна» opened the map on an iPhone); a link in it is not closed under the
+# finger (the page changes anyway), only the login button closes it (the login window opens instead).
 JS = ('<script>(function(){var b=document.querySelector(".ua-sm-btn"),d=document.getElementById("ua-sm-drawer");'
-      'if(!b||!d||!d.showModal)return;function x(){d.close()}'
+      'if(!b||!d||!d.showModal)return;document.body.appendChild(d);function x(){d.close()}'
       # The card / order headers open the home page on a click: clicks in the menu stay in the menu.
       'b.parentNode.addEventListener("click",function(e){e.stopPropagation()});'
       'b.addEventListener("click",function(){d.showModal();b.setAttribute("aria-expanded","true")});'
       'd.addEventListener("close",function(){b.setAttribute("aria-expanded","false")});'
       'd.querySelector(".ua-sm-x").addEventListener("click",x);'
-      'd.addEventListener("click",function(e){if(e.target===d||e.target.closest("a"))x()});'
+      'd.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-ua-login]"))x()});'
       'document.addEventListener("click",function(e){document.querySelectorAll(".ua-sm-dd[open]").forEach(function(o)'
       '{if(!o.contains(e.target))o.removeAttribute("open")})});'
       'document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".ua-sm-dd[open]")'
@@ -223,20 +249,30 @@ CSS = (
     'border:1px solid ' + GOLD + ';border-radius:12px;background:none;color:' + GOLD + ';font-weight:700;font-size:16px;'
     'cursor:pointer}'
     '.ua-sm-list{list-style:none;margin:0;padding:6px 0;flex:1}'
-    '.ua-sm-list>li>a,.ua-sm-list summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;'
+    '.ua-sm-list>li>a:not(.ua-sm-flag),.ua-sm-list summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;'
     'padding:0 18px;border-bottom:1px solid rgba(38,61,89,.6);color:#f5f7fb!important;font-size:17px;font-weight:600;'
     'text-decoration:none!important;cursor:pointer;list-style:none}'
     '.ua-sm-list summary::-webkit-details-marker{display:none}'
-    '.ua-sm-list>li>a::after{content:"\\203A";color:' + GOLD + '}'
+    '.ua-sm-list>li>a:not(.ua-sm-flag)::after{content:"\\203A";color:' + GOLD + '}'
     '.ua-sm-list summary::after{content:"\\2304";color:' + GOLD + '}'
     '.ua-sm-list details[open]>summary{background:#12243a}'
     '.ua-sm-list details[open]>summary::after{content:"\\2303"}'
     '.ua-sm-sub{background:#0e1d31}'
     '.ua-sm-sub a{display:flex;align-items:center;min-height:40px;padding:0 18px 0 34px;'
     'border-bottom:1px solid rgba(38,61,89,.6);color:#a8b5c8!important;font-size:16px;text-decoration:none!important}'
-    '.ua-sm [aria-current="page"]{color:' + GOLD + '!important}'
-    '.ua-sm [aria-current="page"]>span::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 2px 0;'
+    '.ua-sm [aria-current="page"],.ua-sm-drawer [aria-current="page"]{color:' + GOLD + '!important}'
+    '.ua-sm [aria-current="page"]>span::before,.ua-sm-drawer [aria-current="page"]>span::before{content:"";display:inline-block;width:7px;height:7px;margin:0 10px 2px 0;'
     'border-radius:50%;background:' + GOLD + '}'
+    '.ua-sm-flags{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px;'
+    'border-bottom:1px solid rgba(38,61,89,.6)}'
+    '.ua-sm-flag{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:64px;padding:6px 2px;'
+    'border:1px solid #263d59;border-radius:10px;background:#0e1d31;color:#f5f7fb!important;text-decoration:none!important;'
+    'text-align:center}'
+    '.ua-sm-flag img{width:32px;height:21px;border-radius:3px;object-fit:cover}'
+    '.ua-sm-flag b{font-size:12px;font-weight:700;line-height:1.1}'
+    '.ua-sm-flag small{font-size:10px;line-height:1.1;color:#a8b5c8}'
+    '.ua-sm-flag.ua-sm-on{border-color:rgba(239,169,56,.7)}'
+    '.ua-sm-flag.ua-sm-on small{color:#5fd289;font-weight:700}'
     '.ua-sm-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 14px;border-top:1px solid #263d59}'
     '.ua-sm-foot a{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #263d59;'
     'border-radius:12px;color:#f5f7fb!important;font-size:14px;font-weight:600;text-decoration:none!important}'
