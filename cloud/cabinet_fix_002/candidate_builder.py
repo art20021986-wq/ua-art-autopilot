@@ -2,7 +2,7 @@
 
 Owner 30.11 (tasks/CABINET-FIX-001.md, picture 2 = mockup 76, 77, 78 «да»; answers «Да, Олег тоже, да, может»):
 «🔎 Автопідбір» is the owner's purchase: a group with his title and up to 6 Telegram @nicks, made by itself, more cars into
-the same group, «➕ Створити ще групу»; countries on top, condition grade per chosen country; Lotte lots in the search;
+the same group (one chat for now); countries on top, condition grade per chosen country; Lotte lots in the search;
 in «👥 Люди» nobody sees himself and the staff are not among the clients.
 - replaced: ua_lot_alerts.py (members, add_group, grades), ua_lot_sources.py (score, damage, runs, Lotte),
   ua_lot_alerts_bot.py and ua_lot_alerts_telegram.py (the purchase group keeps its title, no review ask),
