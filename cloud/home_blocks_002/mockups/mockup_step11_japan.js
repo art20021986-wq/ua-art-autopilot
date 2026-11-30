@@ -34,7 +34,7 @@ const dev=process.argv[2]||'phone';
   const names=[['korea','Корея'],['japan','Японія'],['usa','Америка'],['europe','Європа'],['china','Китай'],['canada','Канада'],['uae','ОАЕ'],['georgia','Грузія']];
   const fl=document.createElement('div');fl.className='mk-flags';fl.innerHTML=names.map((n,i)=>'<a class="'+(i==1?'on':'')+'"><img src="/video/order/flags/'+n[0]+'.svg" alt="">'+n[1]+'</a>').join('');
   const t=document.createElement('div');t.className='mk-terms';
-  t.innerHTML='<div><small>📄 Договір</small><b class="y">Так</b></div><div><small>💼 Послуга супроводу</small><b>1 000 $</b></div><div><small>💳 Передоплата</small><b>1 000 $</b><em>як у Кореї?</em></div><div><small>⏱ Термін доставки</small><b>до 4 міс.</b><em>як у Кореї?</em></div>';
+  t.innerHTML='<div><small>📄 Договір</small><b class="y">Так</b></div><div><small>💼 Послуга супроводу</small><b>1 000 $</b><em>авто до 15 000 $; дорожче — +100 $ за кожні наступні 10 000 $</em></div><div><small>💳 Передоплата</small><b>?</b></div><div><small>⏱ Термін доставки</small><b>?</b></div>';
   const cc=how.querySelector('.ua-cc');cc.after(fl);fl.after(t);
   document.querySelectorAll('body *').forEach(e=>{if(getComputedStyle(e).position==='fixed')e.style.setProperty('display','none','important')});});
  await p.waitForTimeout(800);
