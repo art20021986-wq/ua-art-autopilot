@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "e5949f992614ea45170022372219b0485977d9ca429b45a6b080d2486c9086a7",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T04:47:05Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-30T04:51:09Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46355092826",
     "task_id": "AUCTION-HERO-SCORE-INSTALL-20261130",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46355092826-86a5722559d77c0d",
   "production_transaction_path": "state/transactions/AUCTION-HERO-SCORE-INSTALL-20261130.86a5722559d77c0da056cd7f57cd46677706b9d2e81d0e1229451f54be87ba0f.46355092826.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-07517334b362c516-7dcc39e63b513b22",
   "receipt_path": "state/receipts/AUCTION-HERO-SCORE-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -108,5 +108,5 @@
       "cloud/auction_hero_score_001/test_pages.py": "285eecf2022a12c6292924f6b860b527c39e5718a5516dccf1574d5c8eb58eee"
     }
   },
-  "updated_at": "2026-11-30T04:47:05Z"
+  "updated_at": "2026-11-30T04:51:09Z"
 }
