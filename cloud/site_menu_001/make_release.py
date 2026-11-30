@@ -24,7 +24,7 @@ from release_constants import HEALTH_CHECKS, INSTALL_TASK, PREVIEW_TASK  # noqa:
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
                                 'make_release.py', 'release_constants.py', 'ua_brand_home.py', 'ua_korea_login.py',
-                                'ua_login_js.py', 'ua_site_menu.py')]
+                                'ua_login_js.py', 'ua_site_menu.py', 'ua_site_menu_daily.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_site_menu.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
@@ -73,7 +73,7 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of SITE-MENU-001 (owner 2026-11-29): builds the candidate (ua_site_menu.py new: one list of the site sections, an item only while its page exists, ☰ drawer on a phone and the sections in a row on a wide screen, «Особистий кабінет» first; ua_brand_home.py writes it into every brand header; ua_korea_login.py: the Korea page loses its old login line; video/order/ua-login.js new: the one login window with the eye and password saving; SEO_REVISION; the golden catalogue and the static public pages), smoke-tests it on the server (every page as the writers will produce it, back byte for byte on rollback, the catalogue guard, a live card) and measures storage. No application source, CRM, HTML, media or bot state changes.',
+             'description': 'Preview of SITE-MENU-001 (owner 2026-11-29): builds the candidate (ua_site_menu.py new: one list of the site sections, an item only while its page exists, ☰ drawer on a phone and the sections in a row on a wide screen, «Особистий кабінет» first; ua_site_menu_daily.py new: the daily check that keeps the menu matching the site and reports changes to the CRM bot; ua_brand_home.py writes it into every brand header; the Korea pages lose their old login line (build helper ua_korea_login.py, not installed); video/order/ua-login.js new: the one login window with the eye and password saving; SEO_REVISION; the golden catalogue and the static public pages), smoke-tests it on the server (every page as the writers will produce it, back byte for byte on rollback, the catalogue guard, a live card) and measures storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview the site menu and the login window'}
@@ -129,7 +129,7 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved SITE-MENU-001 (2026-11-29): one site menu on every page (☰ top right on a phone, the sections in a row on a wide screen: Головна, Аукціони онлайн with the countries whose pages exist, Автомобілі в наявності, Замовити авто, Умови купівлі та доставки; «Особистий кабінет» first), from one list of sections (ua_site_menu.py), written by ua_brand_home into every brand header; the old three-link nav goes; the Korea page loses its old login line; one login window (video/order/ua-login.js: 👁, password saving). Cards are republished once by the CRM sync, landings by the landing refresh. No CRM data change. Existing backup, bot pause (until «stopped», 480 s), writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'Owner approved SITE-MENU-001 (2026-11-29): one site menu on every page (☰ top right on a phone, the sections in a row on a wide screen: Головна, Аукціони онлайн with the countries whose pages exist, Автомобілі в наявності, Замовити авто, Умови купівлі та доставки; «Особистий кабінет» first), from one list of sections (ua_site_menu.py), written by ua_brand_home into every brand header; a daily task (ua_site_menu_daily.py) keeps the menu matching the site pages and tells the owner, admins and managers in the CRM bot only when it changes or a new page waits for a decision; the old three-link nav goes; the Korea page loses its old login line; one login window (video/order/ua-login.js: 👁, password saving). Cards are republished once by the CRM sync, landings by the landing refresh. No CRM data change. Existing backup, bot pause (until «stopped», 480 s), writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',

@@ -14,6 +14,8 @@ import zipfile
 
 BASE = 'https://www.pythonanywhere.com/api/v0/user/Carix/'
 INBOX = '/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin'
+# SITE-MENU-001: the site menu's daily check (ua_site_menu_daily.py).
+MENU_COMMAND = 'python3.10 /home/Carix/ua_site_menu_daily.py'
 BOT_ID = 266084
 # The remote lifecycle may wait for the bot twice (stop, start), up to 480 s each: the trigger and the bootstrap allow
 # both plus the work.
@@ -113,6 +115,29 @@ class API:
                      'multipart/form-data; boundary='+boundary, (200, 201))
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
+
+    def menu_jobs(self):
+        """Scheduled tasks running the site menu's daily check (only these are created or removed by this release)."""
+        return [task for task in self.json('GET', 'schedule/') if task.get('command') == MENU_COMMAND]
+
+    def ensure_menu_job(self):
+        """The daily menu check at a quiet hour (01:37 UTC = 03:37 Kyiv, 08:37 Thailand)."""
+        found = self.menu_jobs()
+        if not found:
+            self.json('POST', 'schedule/', {'command': MENU_COMMAND, 'enabled': 'true', 'interval': 'daily',
+                                            'hour': 1, 'minute': 37,
+                                            'description': 'UA ART site menu daily check (SITE-MENU-001)'}, (200, 201))
+            found = self.menu_jobs()
+        if len(found) != 1 or found[0].get('interval') != 'daily' or found[0].get('enabled') is not True:
+            raise TransportError('MENU_JOB_STATE')
+        return {'id': found[0]['id'], 'interval': 'daily', 'hour': found[0].get('hour'),
+                'minute': found[0].get('minute'), 'enabled': True}
+
+    def remove_menu_job(self):
+        for task in self.menu_jobs():
+            self.request('DELETE', 'schedule/%d/' % task['id'], allowed=(200, 202, 204, 404))
+        if self.menu_jobs():
+            raise TransportError('MENU_JOB_LEFT')
 
     def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):

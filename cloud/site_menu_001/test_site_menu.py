@@ -3,6 +3,7 @@ import importlib.util
 import os
 from pathlib import Path
 import re
+import sqlite3
 import sys
 import tempfile
 import unittest
@@ -180,6 +181,69 @@ class CabinetTests(unittest.TestCase):
         self.assertEqual(out[out.index('<main class="cab">'):],
                          candidate_builder.cabinet(main))  # after the header: only the login card differs
         self.assertEqual(candidate_builder.cabinet(candidate_builder.cabinet(html)), candidate_builder.cabinet(html))
+
+
+class DailyTests(unittest.TestCase):
+    """The daily check: the menu follows the site's pages by itself; the CRM bot hears only of changes."""
+
+    def setUp(self):
+        import ua_site_menu_daily as daily
+        self.daily = daily
+        self.root = Path(tempfile.mkdtemp())
+        video = self.root/'video'
+        for page in LIVE:
+            (video/page).parent.mkdir(parents=True, exist_ok=True)
+            (video/page).write_text('x')
+        self.page = video/'katalog.html'
+        self.page.write_text(menu.apply((FIX/'katalog.html').read_text(encoding='utf-8'), str(video)), encoding='utf-8')
+        (self.root/'catalog_design_golden.html').write_text(self.page.read_text(encoding='utf-8'), encoding='utf-8')
+        (self.root/'publication_fence.py').write_text(
+            'from contextlib import contextmanager\n@contextmanager\ndef publication_fence(timeout):\n    yield\n')
+        sqlite3.connect(self.root/'crm.db').close()
+        (self.root/'team_token.txt').write_text('TOKEN')
+        self.sent = []
+
+    def run_daily(self):
+        return self.daily.run(self.root, deliver=lambda t, c, m: self.sent.append((t, c, m)),
+                              people=lambda root: [1, 2, 3])
+
+    def test_first_run_records_only(self):
+        self.assertEqual(self.run_daily()['status'], 'BASELINE')
+        self.assertEqual(self.sent, [])
+        self.assertEqual(self.run_daily()['status'], 'SAME')
+        self.assertEqual(self.sent, [])
+
+    def test_new_country_page_updates_the_menu_everywhere(self):
+        self.run_daily()
+        before = self.page.read_text(encoding='utf-8')
+        self.assertNotIn('/video/europe.html', before)
+        (self.root/'video/europe.html').write_text('x')
+        result = self.run_daily()
+        self.assertEqual(result['status'], 'CHANGED')
+        self.assertEqual(result['pages_written'], 2)  # the catalogue and the golden copy
+        after = self.page.read_text(encoding='utf-8')
+        self.assertIn('href="/video/europe.html"', after)
+        self.assertEqual(menu.remove(after), menu.remove(before))  # only the block changed
+        self.assertEqual(after, (self.root/'catalog_design_golden.html').read_text(encoding='utf-8'))
+        self.assertEqual([c for _, c, _ in self.sent], [1, 2, 3])
+        self.assertIn('➕ Аукціони онлайн → Європа', self.sent[0][2])
+        self.assertEqual(self.run_daily()['status'], 'SAME')
+        (self.root/'video/europe.html').unlink()
+        self.assertIn('➖ Аукціони онлайн → Європа', self.run_daily()['changes'])
+        self.assertNotIn('/video/europe.html', self.page.read_text(encoding='utf-8'))
+
+    def test_unknown_page_is_asked_not_added(self):
+        self.run_daily()
+        before = self.page.read_text(encoding='utf-8')
+        (self.root/'video/leasing.html').write_text('x')
+        (self.root/'video/UA-0099.html').write_text('x')  # a card: not a section
+        result = self.run_daily()
+        self.assertEqual((result['status'], result['new_pages'], result['pages_written']), ('NEW_PAGES', ['leasing.html'], 0))
+        self.assertEqual(self.page.read_text(encoding='utf-8'), before)
+        self.assertIn('https://www.uaart.com.ua/video/leasing.html', self.sent[0][2])
+        self.sent.clear()
+        self.assertEqual(self.run_daily()['status'], 'SAME')  # asked once
+        self.assertEqual(self.sent, [])
 
 
 if __name__ == '__main__':

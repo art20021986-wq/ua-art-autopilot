@@ -6,8 +6,10 @@
 - ua_brand_home.py (replaced: LOGO-001 -> SITE-MENU-001): already in every page writer's chain (site_ge_inject:
   cards, catalogue, home, order, Korea/Japan/USA; ua_seo_index: landings); its <head> block also carries the menu style
   and it writes the menu into the header. No page writer is edited;
-- ua_korea_login.py (replaced): the Korea page's old «Вхід для клієнтів» line and window go (the Korea writer keeps
-  calling it); video/order/ua-login.js (new, the text of ua_login_js.py): the one login window of the site;
+- the Korea pages' old «Вхід для клієнтів» line and window go (ua_korea_login.py of this package, a build helper only:
+  the Korea packages put that block into the page once and the lot list keeps whatever sits inside it, so nothing on
+  the server writes it again; preview 2026-11-30 run 46343527631: /home/Carix/ua_korea_login.py does not exist);
+  video/order/ua-login.js (new, the text of ua_login_js.py): the one login window of the site;
 - ua_seo_metadata.py SEO_REVISION: the CRM sync republishes every card once; the landings are rebuilt by the install's
   landing refresh; the golden catalogue and the static public pages get it now. Rollback restores them byte for byte.
 Texts, links, photos, the language switch, the logo and CRM data do not change.
@@ -20,12 +22,10 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 SERVER = Path('/home/Carix')
-NEW_MODULES = ('ua_site_menu.py',)
+NEW_MODULES = ('ua_site_menu.py', 'ua_site_menu_daily.py')
 REPLACED = {
     # LOGO-001 (LOGO-INSTALL-20261128-R2 plan, = cloud/logo_site_001 on main).
     'ua_brand_home.py': '7e296af87c9b6d74a0cb67b8a78a6e5ce3f7ce28d400ac205ae80a3ff8760e74',
-    # JPAUTO-KOREA-001 / AUCTION-CLIENTS-001 (= cloud/korea_card_001 and cloud/auction_clients_001 on main).
-    'ua_korea_login.py': '2dca8d9533438786c1e929e4f184c395ed5460ae2787841cae7b41d113b1f420',
 }
 LOGIN_JS = 'video/order/ua-login.js'  # served path; the text is ua_login_js.JS
 # The installed neighbours the new ua_brand_home imports (read from the server, checked, not changed).

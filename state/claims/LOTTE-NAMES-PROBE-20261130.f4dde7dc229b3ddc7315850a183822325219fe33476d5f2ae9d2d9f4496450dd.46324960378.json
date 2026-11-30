@@ -1,0 +1,57 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOTTE-NAMES-PROBE-20261130.f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd.json",
+  "autostart_ledger_sha256": "8598ce72020b53f75b6489f21ef696913e05dbf342aece5af824b18376ee30e8",
+  "autostart_source_commit": "86b3354ff8c41ab2276029401b58c3b4f7663f3a",
+  "created_at": "2026-11-29T23:46:33Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-29T23:54:40Z",
+  "heartbeat_at": "2026-11-29T23:54:40Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46324960378",
+    "task_id": "LOTTE-NAMES-PROBE-20261130",
+    "task_sha256": "f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-b67422a4ca7dc78e-4704268d57c1e201",
+  "receipt_path": "state/receipts/LOTTE-NAMES-PROBE-20261130.json",
+  "receipt_sha256": "591dc7f8cefc258b59e0181684b78726f204f7a185c101a8f2a66eb3673904af",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/LOTTE-NAMES-PROBE-20261130.json",
+  "request_sha256": "f4dde7dc229b3ddc7315850a183822325219fe33476d5f2ae9d2d9f4496450dd",
+  "resource_locks": [
+    "PATH_SCOPE:b67422a4ca7dc78e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0c899702d277d39f25a2ef3402f0cd27c93ffef3",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90845564928,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.377
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "ca2f18f2e117c1aa24a115ef6b2629630f528c95206a5fe2c05111184fdf61f8",
+    "file_sha256": {
+      "cloud/lotte_names_probe_001/bootstrap.py": "950d129ed2301d7c93357f4761fc86bb440688060bb957b5b5fa64cde4a4e524",
+      "cloud/lotte_names_probe_001/make_request.py": "041133feb977f0e47e99d3de960a662e66a9f9ffe949d3c6ee5ee7a8c711fa43",
+      "cloud/lotte_names_probe_001/source_remote.py": "4f717b4817fd998e8731b86a6c5913f683a782af067361af8b3149b2171c8e6b",
+      "cloud/lotte_names_probe_001/test_names_probe.py": "3a0a5e6856c2ea45b83009f553e796177c703775522e9292ad64f9f55d73eb7e",
+      "cloud/lotte_names_probe_001/transport.py": "162f145109ddfc0ef869dc842cbcd22bd841d659835c0c74a9b9759d2ab88957"
+    }
+  },
+  "updated_at": "2026-11-29T23:54:40Z"
+}

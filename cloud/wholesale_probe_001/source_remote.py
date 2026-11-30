@@ -100,6 +100,57 @@ def main_menu():
     return json.loads(result.stdout.strip().splitlines()[-1])
 
 
+# R7 (owner 30.11 «да»: Oleg becomes a managing user like the owner): who has full rights in the CRM (owner, managing
+# administrator) and whether each one has a site manager login and a Telegram mapping — first names and yes/no only, no
+# phone, id or password. A separate python3.10 with file writes disabled.
+STAFF = r"""
+import json, resource, signal, sqlite3, sys
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+root = sys.argv[1]
+sys.path.insert(0, root)
+import db
+try:
+    telegram = json.load(open(root + '/auction_clients/manager_telegram.json', encoding='utf-8'))
+except Exception:
+    telegram = {}
+by_id = {}
+for phone, tg in telegram.items():
+    by_id.setdefault(int(tg), []).append(phone)
+connection = sqlite3.connect('file:%s/auction_clients/managers.db?mode=ro' % root, uri=True)
+managers = {row[0]: row[1] for row in connection.execute('SELECT phone, name FROM clients')}
+connection.close()
+out = []
+for role in ('ROLE_OWNER', 'ROLE_ADMIN'):
+    for i in db.staff_ids_by_role(getattr(db, role)):
+        staff = db.get_staff(int(i))
+        row = dict(staff) if staff is not None else {}
+        name = next((str(row[k]).split()[0] for k in ('name', 'first_name', 'full_name') if row.get(k)), '')
+        phones = by_id.get(int(i), [])
+        out.append({'role': role, 'name': name, 'active': bool(row.get('active', 1)), 'telegram_mapped': bool(phones),
+                    'manager_login': any(p in managers for p in phones)})
+olegs = [p for p, n in managers.items() if str(n).strip().lower().startswith('олег')]
+full = set()
+for role in ('ROLE_OWNER', 'ROLE_ADMIN'):
+    full |= {int(i) for i in db.staff_ids_by_role(getattr(db, role))}
+print(json.dumps({'full_access': out, 'site_managers_named_oleg': [
+    {'telegram_mapped': p in telegram, 'telegram_is_full_access': int(telegram.get(p, 0)) in full} for p in olegs]},
+    ensure_ascii=False))
+"""
+
+
+def staff():
+    import subprocess
+    try:
+        result = subprocess.run(['python3.10', '-B', '-c', STAFF, str(HOME)], capture_output=True, text=True, timeout=120,
+                                check=False, cwd=str(HERE))
+    except (OSError, subprocess.SubprocessError) as error:
+        return {'error': type(error).__name__}
+    if result.returncode != 0:
+        return {'error': LONG_NUMBER.sub('[N]', result.stderr.strip()[-400:])}
+    return json.loads(result.stdout.strip().splitlines()[-1])
+
+
 def report():
     hits = {}
     for path in files():
@@ -113,7 +164,7 @@ def report():
                 if WORDS.search(line) or (menu and MENU_WORDS.search(line))]
         if rows:
             hits[name] = {'sha256': hashlib.sha256(data).hexdigest(), 'lines': rows[:400 if menu else 80]}
-    return {'status': 'PASS', 'files': hits, 'owner_login': owner_login(), 'main_menu': main_menu()}
+    return {'status': 'PASS', 'files': hits, 'owner_login': owner_login(), 'main_menu': main_menu(), 'staff': staff()}
 
 
 def main():
