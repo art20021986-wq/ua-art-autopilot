@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "acecf9b78f12d29a6e19b82765169f776b03af43107b23c2eb22553c3113d126",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T14:11:18Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-11-30T14:17:32Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46435470860",
     "task_id": "CABFIX2-INSTALL-20261130",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46435470860-a6133d283dd6c709",
   "production_transaction_path": "state/transactions/CABFIX2-INSTALL-20261130.a6133d283dd6c709a7b703dda17cc1fee6efbf1c8985d03487e4392d76db5e4d.46435470860.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-a15608ad687c40a6-6fb92cf1487c004d",
   "receipt_path": "state/receipts/CABFIX2-INSTALL-20261130.json",
   "receipt_validation_status": "PENDING",
@@ -103,5 +103,5 @@
       "cloud/cabinet_fix_002/ua_work_tg.py": "1529ac5d918758025c3f8a29cecefbed58bb7c6e6f51d7321d6d44502dd484e5"
     }
   },
-  "updated_at": "2026-11-30T14:11:18Z"
+  "updated_at": "2026-11-30T14:17:32Z"
 }
