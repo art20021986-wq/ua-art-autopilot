@@ -35,3 +35,14 @@
   «2025 · 33,608km · 기타 · 평가 A/C», цена `__price` «시작가 2,020만원», полоса (badge--lane--a), фото
   https://imgmk.lotteautoauction.net/AU_CAR_IMG_ORG_HP/<YYYYMM>/<mngNo>.JPG, карточка — fnPopupCarView(div, mngNo, seq).
 - Excel-выгрузку и «관심차량» не трогаем (кнопки, меняющие что-то в аккаунте, не нажимаем).
+
+## Glovis — настоящий вход (30.11, сессия 40, только открытые страницы и скрипты сайта)
+- auction.autobell.co.kr/ и любые /login.do показывают только «сессия истекла» — вход в Smart Auction идёт через главный
+  сайт autobell.co.kr (Next.js): страница /login (поля user-id_common, user-pw; капчи на странице нет).
+- Номер участника аукциона (3–6 цифр): POST /api/auth/checkMemberType.do {mbId, mbPwdEnc, auctMb:"0120", jCaptcha:false};
+  пароль шифруется в браузере CryptoJS.AES.encrypt(пароль, ключ из их JS). Тип 0010/0120 или noneCimember — сразу вход,
+  иначе СМС/почта-код (sendOtp/checkOtp). Вход: POST /api/auth/token.do → accessToken/refreshToken (куки).
+- Аукцион: /autoAuction/auctionGate; список машин — /api/autoauction/selectExhibitCarList.do?auctId=…,
+  /api/autoauction/selectNextAuctionInfo.do, selectAuctInfo.do. robots.txt auction.autobell.co.kr: Disallow: /.
+- Прямые запросы к этим адресам из облачной сессии заблокированы защитой сессии (нужно явное подтверждение владельца,
+  что Glovis разрешил автоматический вход и чтение списка его аккаунтом).
