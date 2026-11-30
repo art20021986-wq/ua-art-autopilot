@@ -29,7 +29,7 @@
 
 Маршрут: погрузка в Рустави (Грузия), далее перевозка паромом в Болгарию или Румынию, с последующей доставкой в Одессу или Киев.
 
-Стоимость перевозки — $4500 за один рейс автовоза, включая паром.
+Стоимость перевозки — $6000 за один рейс автовоза, включая паром.
 
 Документы на автомобили оформляем самостоятельно. При необходимости готовы оказать содействие в оформлении T1 и TIR.
 
@@ -66,7 +66,7 @@ Our volume is 2–3 car carriers per week, 8–9 cars each.
 
 Route: loading in Rustavi (Georgia), then by ferry to Bulgaria or Romania, with onward delivery to Odesa or Kyiv.
 
-Rate: USD 4,500 per car carrier trip, ferry included.
+Rate: USD 6,000 per car carrier trip, ferry included.
 
 We handle the car documents ourselves. If needed, we can assist with T1 and TIR.
 
@@ -103,7 +103,7 @@ Zinaida
 
 მარშრუტი: დატვირთვა რუსთავში (საქართველო), შემდეგ ბორნით ბულგარეთში ან რუმინეთში, შემდგომი მიწოდებით ოდესაში ან კიევში.
 
-გადაზიდვის ღირებულება — $4500 ავტომზიდის ერთ რეისზე, ბორნის ჩათვლით.
+გადაზიდვის ღირებულება — $6000 ავტომზიდის ერთ რეისზე, ბორნის ჩათვლით.
 
 ავტომობილების დოკუმენტებს თავად ვაფორმებთ. საჭიროების შემთხვევაში მზად ვართ დაგეხმაროთ T1-ისა და TIR-ის გაფორმებაში.
 
@@ -140,7 +140,7 @@ Zinaida
 
 Маршрут: завантаження в Руставі (Грузія), далі поромом до Болгарії або Румунії з подальшою доставкою до Одеси чи Києва.
 
-Вартість перевезення — $4500 за один рейс автовоза, включно з поромом.
+Вартість перевезення — $6000 за один рейс автовоза, включно з поромом.
 
 Документи на автомобілі оформлюємо самостійно. За потреби готові допомогти з оформленням T1 і TIR.
 
@@ -177,7 +177,7 @@ Volumul nostru — 2–3 autotransportoare pe săptămână, câte 8–9 autotur
 
 Ruta: încărcare la Rustavi (Georgia), apoi cu feribotul în Bulgaria sau România, cu livrare mai departe la Odesa sau Kiev.
 
-Tariful — 4.500 USD pentru o cursă de autotransportor, inclusiv feribotul.
+Tariful — 6.000 USD pentru o cursă de autotransportor, inclusiv feribotul.
 
 Documentele autoturismelor le întocmim noi. La nevoie, vă putem ajuta cu T1 și TIR.
 
@@ -214,7 +214,7 @@ Hacmimiz — haftada 2–3 oto taşıyıcı, her birinde 8–9 araç.
 
 Güzergâh: Rustavi'de (Gürcistan) yükleme, ardından feribotla Bulgaristan veya Romanya'ya, oradan Odessa veya Kiev'e teslimat.
 
-Taşıma ücreti — feribot dahil, oto taşıyıcı seferi başına 4.500 USD.
+Taşıma ücreti — feribot dahil, oto taşıyıcı seferi başına 6.000 USD.
 
 Araç evraklarını kendimiz hazırlıyoruz. Gerekirse T1 ve TIR işlemlerinde yardımcı olabiliriz.
 
@@ -251,7 +251,7 @@ Nasz wolumen — 2–3 autotransportery tygodniowo, po 8–9 samochodów na każ
 
 Trasa: załadunek w Rustawi (Gruzja), dalej promem do Bułgarii lub Rumunii, z dalszą dostawą do Odessy lub Kijowa.
 
-Stawka — 4500 USD za jeden kurs autotransportera, łącznie z promem.
+Stawka — 6000 USD za jeden kurs autotransportera, łącznie z promem.
 
 Dokumenty na samochody przygotowujemy sami. W razie potrzeby pomożemy z T1 i TIR.
 
@@ -288,7 +288,7 @@ Mūsų apimtis – 2–3 autovežiai per savaitę, kiekviename po 8–9 automobi
 
 Maršrutas: pakrovimas Rustavyje (Gruzija), toliau keltu į Bulgariją arba Rumuniją ir pristatymas į Odesą arba Kyjivą.
 
-Kaina – 4500 USD už vieną autovežio reisą, įskaitant keltą.
+Kaina – 6000 USD už vieną autovežio reisą, įskaitant keltą.
 
 Automobilių dokumentus tvarkome patys. Prireikus galime padėti su T1 ir TIR.
 
@@ -325,7 +325,7 @@ Unser Volumen: 2–3 Autotransporter pro Woche mit jeweils 8–9 Fahrzeugen.
 
 Route: Beladung in Rustawi (Georgien), dann per Fähre nach Bulgarien oder Rumänien und weiter nach Odessa oder Kiew.
 
-Frachtpreis: 4.500 USD pro Autotransporter-Fahrt, inklusive Fähre.
+Frachtpreis: 6.000 USD pro Autotransporter-Fahrt, inklusive Fähre.
 
 Die Fahrzeugpapiere erstellen wir selbst. Bei Bedarf unterstützen wir bei T1 und TIR.
 
@@ -362,7 +362,7 @@ Zinaida
 
 Маршрут: товарене в Рустави (Грузия), след това с ферибот до България или Румъния и доставка до Одеса или Киев.
 
-Цена на превоза — 4500 USD за един курс на автовоз, включително ферибота.
+Цена на превоза — 6000 USD за един курс на автовоз, включително ферибота.
 
 Документите на автомобилите оформяме сами. При нужда можем да съдействаме с T1 и TIR.
 
