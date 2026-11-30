@@ -19,7 +19,8 @@ import tempfile
 import time
 
 from deployment_transport import API, canonical, sha
-from candidate_builder import (DEPENDENCY_SHA256, GOLDEN, INFO, INFO_MAIL, MAIL, brand, build, golden_page, is_page,
+from candidate_builder import (CABINET_BACK, CABINET_HEAD, DEPENDENCY_SHA256, GOLDEN, INFO, INFO_MAIL, MAIL, brand, build,
+                               golden_page, is_page,
                                page as current_page, targets)
 
 ROOT = Path('/home/Carix')
@@ -221,6 +222,8 @@ def rewind_row(value, before):
             text = text[:current.start()] + previous.group(0) + text[current.end():]
     if INFO_MAIL in text and INFO_MAIL not in old:
         text = text.replace(INFO_MAIL, '', 1)
+    if CABINET_BACK in text and CABINET_BACK not in old:  # the cabinet's site header back
+        text = text.replace(CABINET_BACK, '', 1).replace(CABINET_HEAD[1], CABINET_HEAD[0], 1)
     return text.encode('utf-8')
 
 

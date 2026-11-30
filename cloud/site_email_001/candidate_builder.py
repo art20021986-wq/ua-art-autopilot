@@ -36,6 +36,13 @@ GOLDEN = 'catalog_design_golden.html'
 PAGES = ('video/index.html', 'video/katalog.html', 'video/podbor.html', 'video/info.html', 'video/privacy.html',
          'video/korea.html', 'video/ru/korea.html', 'video/japan.html', 'video/usa.html', 'video/kabinet.html')
 INFO = 'video/info.html'
+KABINET = 'video/kabinet.html'
+# The cabinet's own compact header (owner 2026-11-30 ~05:20Z: «Когда ты в кабинете, ты должен понимать, что ты в
+# кабинете»): logo, «← На сайт» and ☰ only — no contacts, no «Головна / Назад», no switch (ua_site_menu CSS for
+# .ua-cab-head). The cabinet's body (session 51) is not touched.
+CABINET_HEAD = ('<header class="site-header">', '<header class="site-header ua-cab-head">')
+CABINET_BACK = ('<a class="ua-cab-back" href="/video/index.html"><span data-uk="← На сайт" data-ru="← На сайт" '
+                'data-ka="← საიტზე">← На сайт</span></a>')
 INFO_MAIL = '<a class="ua-mail" href="mailto:uaartcompanyllc@gmail.com">✉️ uaartcompanyllc@gmail.com</a>'
 MAIL = 'mailto:uaartcompanyllc@gmail.com'
 TAG = 'SITE-EMAIL-001'
@@ -97,6 +104,20 @@ def info(html):
     return html[:end] + INFO_MAIL + html[end:]
 
 
+def cabinet_head(html):
+    """The cabinet with its compact header (once): the header marked, «← На сайт» right after the logo."""
+    if CABINET_BACK in html:
+        return html
+    if html.count(CABINET_HEAD[0]) != 1:
+        raise ValueError('SITE_EMAIL_CABINET_HEADER')
+    html = html.replace(CABINET_HEAD[0], CABINET_HEAD[1])
+    brand = html.find('class="brand"')
+    end = html.find('</a>', brand) + 4
+    if brand < 0 or end < 4:
+        raise ValueError('SITE_EMAIL_CABINET_BRAND')
+    return html[:end] + CABINET_BACK + html[end:]
+
+
 def page(html):
     """A public page (and the golden catalogue) as the page writers will now produce it."""
     return brand().apply(html)
@@ -122,7 +143,7 @@ def build(source, dependencies):
             result[name] = edit(name, value)
             continue
         html = value.decode('utf-8')
-        changed = page(info(html) if name == INFO else html).encode('utf-8')
+        changed = page(info(html) if name == INFO else cabinet_head(html) if name == KABINET else html).encode('utf-8')
         if name == GOLDEN and changed == value:
             raise ValueError('SITE_EMAIL_GOLDEN_UNCHANGED')
         if changed != value:

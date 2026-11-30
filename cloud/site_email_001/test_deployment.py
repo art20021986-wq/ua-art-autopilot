@@ -351,7 +351,8 @@ class RewrittenPageRollbackTests(unittest.TestCase):
             with self.subTest(name):
                 before = (fixtures/(name + '.html')).read_bytes()
                 newer = before.decode('utf-8').replace('</body>', '<p>new</p></body>', 1)  # a writer's edit since
-                fresh = candidate_builder.info(newer) if name == 'info' else newer
+                fresh = (candidate_builder.info(newer) if name == 'info' else
+                         candidate_builder.cabinet_head(newer) if name == 'kabinet' else newer)
                 rewritten = candidate_builder.page(fresh).encode('utf-8')
                 self.assertTrue(remote.rows_once(rewritten.decode('utf-8')))
                 if name != 'privacy':
@@ -393,6 +394,26 @@ class CandidateTests(unittest.TestCase):
         style = re.compile(r'<!--UA-BRAND-HOME-V1-->.*?<!--/UA-BRAND-HOME-V1-->', re.S)
         self.assertEqual(style.sub('', menu.remove(index)), style.sub('', menu.remove(before)))
         self.assertNotIn(b'mailto:', result['video/privacy.html'])
+
+    def test_cabinet_compact_header(self):
+        """Owner 2026-11-30: the cabinet's header is the logo, «← На сайт» and ☰ only; its body (51) is untouched."""
+        source, dependencies = self.source()
+        before = (Path(__file__).resolve().parent/'fixtures/kabinet.html').read_bytes()
+        result = candidate_builder.build(dict(source, **{'video/kabinet.html': before}), dependencies)
+        cabinet = result['video/kabinet.html'].decode('utf-8')
+        self.assertEqual(cabinet.count(candidate_builder.CABINET_BACK), 1)
+        self.assertEqual(cabinet.count(candidate_builder.CABINET_HEAD[1]), 1)
+        self.assertLess(cabinet.index('class="brand"'), cabinet.index(candidate_builder.CABINET_BACK))
+        self.assertEqual(candidate_builder.cabinet_head(cabinet), cabinet)  # once
+        old = before.decode('utf-8')
+        body = old[old.index('</header>'):]
+        menu = candidate_builder.brand().ua_site_menu
+        self.assertIn(menu.remove(body), menu.remove(cabinet))  # everything after the header as it was
+        index = result['video/index.html'].decode('utf-8')
+        self.assertNotIn(candidate_builder.CABINET_HEAD[1], index)  # only the cabinet
+        self.assertNotIn('ua-cab-back" href', index)
+        with self.assertRaisesRegex(ValueError, 'SITE_EMAIL_CABINET_HEADER'):
+            candidate_builder.cabinet_head('<p>no header</p>')
 
     def test_unexpected_installed_module_refused(self):
         source, dependencies = self.source()

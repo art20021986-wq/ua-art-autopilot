@@ -273,6 +273,17 @@ CSS = (
     '.ua-sm-flag small{font-size:10px;line-height:1.1;color:#a8b5c8}'
     '.ua-sm-flag.ua-sm-on{border-color:rgba(239,169,56,.7)}'
     '.ua-sm-flag.ua-sm-on small{color:#5fd289;font-weight:700}'
+    # The cabinet's compact header (owner 2026-11-30): logo, «← На сайт», ☰ on every width; nothing else of the site
+    # header (contacts, «Головна / Назад», switch, the sections row).
+    '.ua-cab-head .header-contacts,.ua-cab-head .ua-hnav,.ua-cab-head .lang-toggle,.ua-cab-head .ua-sm-row,'
+    '.ua-cab-head .ua-sm-desk,.ua-cab-head .ua-sm-br{display:none!important}'
+    '.ua-cab-head .header-main{display:flex!important;align-items:center;flex-wrap:nowrap!important;gap:10px;'
+    'padding-right:72px!important}'
+    '.ua-cab-head .ua-sm-btn{display:grid!important;position:absolute!important;top:50%!important;right:16px!important;'
+    'margin:0!important;transform:translateY(-50%)}'
+    '.ua-cab-back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid '
+    'rgba(232,200,125,.6);border-radius:999px;color:#e8c87d!important;font-size:14px;font-weight:600;white-space:nowrap;'
+    'text-decoration:none!important}'
     '.ua-sm-foot{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 14px;border-top:1px solid #263d59}'
     '.ua-sm-foot a{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #263d59;'
     'border-radius:12px;color:#f5f7fb!important;font-size:14px;font-weight:600;text-decoration:none!important}'
