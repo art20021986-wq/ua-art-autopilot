@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-30T07:23:59Z",
+  "created_at": "2026-11-30T07:22:11Z",
+  "expires_at": "2026-11-30T09:12:11Z",
+  "launch_path": "tasks/launch/AUTO-SITE-EMAIL-INSTALL-20261130-20261130T072211Z.json",
+  "launch_sha256": "7e668178b8e5dfe360a2b9703f2e8b67fd53ae50e98032e876b77d767f1b941d",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "site-email-install-20261130-20261130t072211z",
+  "nonce_reservation_path": "state/autostart_nonces/site-email-install-20261130-20261130t072211z.json",
+  "nonce_reservation_sha256": "3be0ed8e930f7c38d758006894bd162ef9a469732579983a51c567e331dd4c16",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/SITE-EMAIL-INSTALL-20261130.production.json",
+  "production_approval_sha256": "07f193fe548d40b85834637b6202a9be5ba51658441e446c6aa5b2689a122338",
+  "production_required": true,
+  "request_path": "tasks/requests/SITE-EMAIL-INSTALL-20261130.json",
+  "request_sha256": "e1ee974dbdb45a45edb56fa7544397a9c5c4ba89668bb596826d611e41742c3d",
+  "request_subject_sha256": "3355ce881624cf79c6b63ba18cd3d58e6640ac033ddbefefeceb2b6230ad0483",
+  "run_id": "46373293113",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "557baef984a71fcfd40a2aff0765f1804e5dd6c0",
+  "status": "CONSUMED",
+  "task_id": "SITE-EMAIL-INSTALL-20261130"
+}

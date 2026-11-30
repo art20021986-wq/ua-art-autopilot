@@ -17,7 +17,7 @@ ROW = '<!--UA-HOME-BLOCKS-V2-->'
 
 
 def home(body):
-    return (body.count(ROW) == 1 and body.count('<!--UA-HOME-SECTION-V2-->') == 4 and 'id="ua-own-strip"' in body
+    return (body.count(ROW) == 1 and body.count('<!--UA-HOME-SECTION-V2-->') == 8 and 'id="ua-own-strip"' in body
             and '>Авто під замовлення</h1>' in body and '<!--UA-HOME-PHOTO-V1-->' not in body)
 
 

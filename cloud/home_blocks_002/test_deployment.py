@@ -269,7 +269,7 @@ class PublicVerificationTests(unittest.TestCase):
         head='<!--UA-HOME-BLOCKS-V2--><style></style><!--/UA-HOME-BLOCKS-V2-->' if home else ''
         section='<!--UA-HOME-SECTION-V2-->x<!--/UA-HOME-SECTION-V2-->'
         main=(section+'<section class="ua-kr-auc"></section>'+section.replace('x','<h1>Авто під замовлення</h1>')
-              +section+section.replace('x','<div id="ua-own-strip"></div>')) if home else ''
+              +section+section.replace('x','<div id="ua-own-strip"></div>')+section*4) if home else ''
         body='<html><head>'+head+'</head><body>'+main+'x'*300+'</body></html>'
         if request.full_url.endswith('/video/home/own.html'):
             body='<section class="korea-ticker ua-own-strip"><a class="kt-item kt-own"></a></section>'+' '*100

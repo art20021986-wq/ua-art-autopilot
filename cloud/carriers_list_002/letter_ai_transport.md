@@ -1,6 +1,6 @@
-# Письмо перевозчикам — ООО «АИ Транспорт Компани» (текст владельца 30.11.2026, правка: «Если Вам не интересен маршрут…», подпись «С ув. Зинаида»)
-Отправка — только после «Да» владельца в чате сессии 42. Только общие адреса компаний.
-Каждое письмо — два текста: сначала на языке страны получателя, ниже на английском. Тема — две темы через « / ».
+# Письмо перевозчикам — ООО «АИ Транспорт Компани» (новый текст владельца 30.11.2026, 14:00 по Таиланду)
+Владелец: «Добавь новый текст на 10:00 по всем странам. Запускай на все почты. Нет времени ждать.»
+Каждое письмо — два текста: сначала на языке страны получателя, ниже на английском. Тема — «тема на языке страны / английская тема».
 
 | Страна получателя | Первый текст | Второй текст |
 |---|---|---|
@@ -17,220 +17,370 @@
 
 ---
 
-## RU (оригинал владельца)
+## RU
 
-Тема: Перевозка машин из Грузии в Украину
+Тема: Регулярные перевозки автомобилей из Грузии в Украину
 
 Здравствуйте!
 
-Мы компания ООО «АИ Транспорт Компани» из Грузии.
-Ищем перевозчика с автовозами, чтобы возить легковые машины в Украину на постоянной основе.
+Мы — ООО «АИ Транспорт Компани», грузинская компания. Ищем транспортных партнёров с автовозами для регулярных перевозок легковых автомобилей из Грузии в Украину.
 
-У нас выходит 2-3 автовоза в неделю, в каждом 8-9 машин. Грузим в Рустави, дальше паромом в Болгарию или Румынию и потом в Одессу или Киев. За автовоз платим 4500 долларов с учетом парома. Документы на машины делаем сами, с T1 и TIR тоже можем помочь.
-Автовозы ведём от погрузки до выгрузки.
+Наш объём — 2–3 автовоза в неделю, по 8–9 автомобилей на каждом.
 
-Если вам это интересно, напишите, пожалуйста, когда сможете дать первый автовоз, какие документы от нас нужны и как удобнее с Вами рассчитываться.
+Маршрут: погрузка в Рустави (Грузия), далее перевозка паромом в Болгарию или Румынию, с последующей доставкой в Одессу или Киев.
 
-Если Вам не интересен маршрут, ответьте просто «нет», чтобы мы больше Вам не писали.
+Стоимость перевозки — $4500 за один рейс автовоза, включая паром.
+
+Документы на автомобили оформляем самостоятельно. При необходимости готовы оказать содействие в оформлении T1 и TIR.
+
+Со своей стороны координируем перевозку и сопровождаем автовоз от момента погрузки до выгрузки.
+
+Заинтересованы в постоянном и долгосрочном сотрудничестве.
+
+Если вам интересен данный маршрут, просим сообщить:
+
+- Когда вы готовы отправить первый автовоз?
+- Какие документы и данные необходимы от нас для организации перевозки?
+- Какой порядок и способ расчётов вам удобен?
+
+Если данный маршрут вам неинтересен, просто ответьте «нет», чтобы мы больше не беспокоили вас по этому вопросу.
 
 Спасибо!
+
 ООО «АИ Транспорт Компани»
-С ув. Зинаида
+
+С уважением,
+Зинаида
 
 ---
 
 ## EN
 
-Subject: Car transport from Georgia to Ukraine
+Subject: Regular car transport from Georgia to Ukraine
 
 Hello,
 
-We are AI Transport Company LLC from Georgia.
-We are looking for a carrier with car carriers to transport passenger cars to Ukraine on a regular basis.
+We are AI Transport Company LLC, a Georgian company. We are looking for transport partners with car carriers for regular transport of passenger cars from Georgia to Ukraine.
 
-We have 2-3 car carriers a week, 8-9 cars in each. Loading is in Rustavi, then by ferry to Bulgaria or Romania and on to Odesa or Kyiv. We pay 4,500 USD per car carrier, ferry included. We prepare the car documents ourselves and can also help with T1 and TIR.
-We follow the car carriers from loading to unloading.
+Our volume is 2–3 car carriers per week, 8–9 cars each.
 
-If you are interested, please let us know when you could provide the first car carrier, what documents you need from us and how you prefer to be paid.
+Route: loading in Rustavi (Georgia), then by ferry to Bulgaria or Romania, with onward delivery to Odesa or Kyiv.
 
-If this route is not of interest to you, just reply "no" and we will not write to you again.
+Rate: USD 4,500 per car carrier trip, ferry included.
+
+We handle the car documents ourselves. If needed, we can assist with T1 and TIR.
+
+On our side, we coordinate the transport and accompany the car carrier from loading to unloading.
+
+We are interested in permanent, long-term cooperation.
+
+If this route is of interest to you, please let us know:
+
+- When are you ready to send the first car carrier?
+- What documents and information do you need from us to organise the transport?
+- What payment terms and method are convenient for you?
+
+If this route is not of interest to you, just reply "no" and we will not trouble you about it again.
 
 Thank you!
+
 AI Transport Company LLC
-Best regards, Zinaida
 
----
-
-## UK
-
-Тема: Перевезення автомобілів з Грузії в Україну
-
-Добрий день!
-
-Ми компанія ТОВ «АІ Транспорт Компані» з Грузії.
-Шукаємо перевізника з автовозами, щоб на постійній основі возити легкові автомобілі в Україну.
-
-У нас виходить 2-3 автовози на тиждень, у кожному 8-9 машин. Вантажимо в Руставі, далі поромом до Болгарії або Румунії, а потім до Одеси чи Києва. За автовоз платимо 4500 доларів з урахуванням порому. Документи на машини робимо самі, з T1 і TIR теж можемо допомогти.
-Автовози супроводжуємо від завантаження до розвантаження.
-
-Якщо вам це цікаво, напишіть, будь ласка, коли зможете дати перший автовоз, які документи від нас потрібні і як вам зручніше розраховуватися.
-
-Якщо Вам не цікавий цей маршрут, просто дайте відповідь «ні», щоб ми більше Вам не писали.
-
-Дякуємо!
-ТОВ «АІ Транспорт Компані»
-З повагою, Зінаїда
+Best regards,
+Zinaida
 
 ---
 
 ## KA
 
-თემა: ავტომობილების გადაზიდვა საქართველოდან უკრაინაში
+თემა: ავტომობილების რეგულარული გადაზიდვა საქართველოდან უკრაინაში
 
 გამარჯობა!
 
-ჩვენ ვართ შპს „AI Transport Company“ საქართველოდან.
-ვეძებთ ავტომზიდების მქონე გადამზიდავს, რომ მუდმივად გადავზიდოთ მსუბუქი ავტომობილები უკრაინაში.
+ჩვენ ვართ შპს „AI Transport Company“, ქართული კომპანია. ვეძებთ ავტომზიდების მქონე სატრანსპორტო პარტნიორებს მსუბუქი ავტომობილების საქართველოდან უკრაინაში რეგულარული გადაზიდვისთვის.
 
-კვირაში გვაქვს 2-3 ავტომზიდი, თითოეულში 8-9 მანქანა. ვტვირთავთ რუსთავში, შემდეგ ბორნით ბულგარეთში ან რუმინეთში და შემდეგ ოდესაში ან კიევში. თითო ავტომზიდში ვიხდით 4500 დოლარს ბორნის ჩათვლით. მანქანების დოკუმენტებს თავად ვამზადებთ, ასევე შეგვიძლია დაგეხმაროთ T1-სა და TIR-ში.
-ავტომზიდებს თან ვახლავართ დატვირთვიდან გადმოტვირთვამდე.
+ჩვენი მოცულობა — კვირაში 2–3 ავტომზიდი, თითოეულზე 8–9 ავტომობილი.
 
-თუ დაინტერესებული ხართ, გთხოვთ მოგვწეროთ, როდის შეძლებთ პირველი ავტომზიდის მოწოდებას, რა დოკუმენტები გჭირდებათ ჩვენგან და როგორ არის თქვენთვის მოსახერხებელი ანგარიშსწორება.
+მარშრუტი: დატვირთვა რუსთავში (საქართველო), შემდეგ ბორნით ბულგარეთში ან რუმინეთში, შემდგომი მიწოდებით ოდესაში ან კიევში.
 
-თუ ეს მარშრუტი არ გაინტერესებთ, უბრალოდ გვიპასუხეთ „არა“ და აღარ მოგწერთ.
+გადაზიდვის ღირებულება — $4500 ავტომზიდის ერთ რეისზე, ბორნის ჩათვლით.
+
+ავტომობილების დოკუმენტებს თავად ვაფორმებთ. საჭიროების შემთხვევაში მზად ვართ დაგეხმაროთ T1-ისა და TIR-ის გაფორმებაში.
+
+ჩვენი მხრიდან ვკოორდინირებთ გადაზიდვას და თან ვახლავართ ავტომზიდს დატვირთვიდან გადმოტვირთვამდე.
+
+დაინტერესებული ვართ მუდმივი და გრძელვადიანი თანამშრომლობით.
+
+თუ ეს მარშრუტი გაინტერესებთ, გთხოვთ შეგვატყობინოთ:
+
+- როდის ხართ მზად პირველი ავტომზიდის გამოსაგზავნად?
+- რა დოკუმენტები და მონაცემები გჭირდებათ ჩვენგან გადაზიდვის ორგანიზებისთვის?
+- ანგარიშსწორების რა წესი და საშუალებაა თქვენთვის მოსახერხებელი?
+
+თუ ეს მარშრუტი არ გაინტერესებთ, უბრალოდ გვიპასუხეთ „არა“ და ამ საკითხზე აღარ შეგაწუხებთ.
 
 გმადლობთ!
+
 შპს „AI Transport Company“
-პატივისცემით, ზინაიდა
+
+პატივისცემით,
+ზინაიდა
+
+---
+
+## UK
+
+Тема: Регулярні перевезення автомобілів з Грузії в Україну
+
+Добрий день!
+
+Ми — ТОВ «АІ Транспорт Компані», грузинська компанія. Шукаємо транспортних партнерів з автовозами для регулярних перевезень легкових автомобілів з Грузії в Україну.
+
+Наш обсяг — 2–3 автовози на тиждень, по 8–9 автомобілів на кожному.
+
+Маршрут: завантаження в Руставі (Грузія), далі поромом до Болгарії або Румунії з подальшою доставкою до Одеси чи Києва.
+
+Вартість перевезення — $4500 за один рейс автовоза, включно з поромом.
+
+Документи на автомобілі оформлюємо самостійно. За потреби готові допомогти з оформленням T1 і TIR.
+
+Зі свого боку координуємо перевезення і супроводжуємо автовоз від завантаження до розвантаження.
+
+Зацікавлені в постійній і довгостроковій співпраці.
+
+Якщо вам цікавий цей маршрут, просимо повідомити:
+
+- Коли ви готові відправити перший автовоз?
+- Які документи та дані потрібні від нас для організації перевезення?
+- Який порядок і спосіб розрахунків вам зручний?
+
+Якщо цей маршрут вам не цікавий, просто дайте відповідь «ні», щоб ми більше не турбували вас із цього питання.
+
+Дякуємо!
+
+ТОВ «АІ Транспорт Компані»
+
+З повагою,
+Зінаїда
 
 ---
 
 ## RO
 
-Subiect: Transport de autoturisme din Georgia în Ucraina
+Subiect: Transport regulat de autoturisme din Georgia în Ucraina
 
 Bună ziua,
 
-Suntem compania AI Transport Company LLC din Georgia.
-Căutăm un transportator cu autotransportoare pentru transportul regulat de autoturisme în Ucraina.
+Suntem AI Transport Company LLC, o companie din Georgia. Căutăm parteneri de transport cu autotransportoare pentru transportul regulat de autoturisme din Georgia în Ucraina.
 
-Avem 2-3 autotransportoare pe săptămână, fiecare cu 8-9 mașini. Încărcarea are loc la Rustavi, apoi cu feribotul în Bulgaria sau România și mai departe la Odesa sau Kiev. Plătim 4.500 USD pe autotransportor, inclusiv feribotul. Documentele mașinilor le pregătim noi și putem ajuta și cu T1 și TIR.
-Însoțim autotransportoarele de la încărcare până la descărcare.
+Volumul nostru — 2–3 autotransportoare pe săptămână, câte 8–9 autoturisme fiecare.
 
-Dacă sunteți interesați, vă rugăm să ne scrieți când puteți pune la dispoziție primul autotransportor, ce documente vă trebuie de la noi și cum vă este mai comod să facem plata.
+Ruta: încărcare la Rustavi (Georgia), apoi cu feribotul în Bulgaria sau România, cu livrare mai departe la Odesa sau Kiev.
 
-Dacă ruta nu vă interesează, răspundeți simplu „nu” și nu vă mai scriem.
+Tariful — 4.500 USD pentru o cursă de autotransportor, inclusiv feribotul.
 
-Mulțumim!
+Documentele autoturismelor le întocmim noi. La nevoie, vă putem ajuta cu T1 și TIR.
+
+Din partea noastră coordonăm transportul și însoțim autotransportorul de la încărcare până la descărcare.
+
+Suntem interesați de o colaborare permanentă și pe termen lung.
+
+Dacă ruta vă interesează, vă rugăm să ne comunicați:
+
+- Când sunteți gata să trimiteți primul autotransportor?
+- Ce documente și date aveți nevoie de la noi pentru organizarea transportului?
+- Ce modalitate și mod de plată vă este convenabil?
+
+Dacă ruta nu vă interesează, răspundeți simplu „nu” și nu vă vom mai deranja în această privință.
+
+Vă mulțumim!
+
 AI Transport Company LLC
-Cu stimă, Zinaida
+
+Cu stimă,
+Zinaida
 
 ---
 
 ## TR
 
-Konu: Gürcistan'dan Ukrayna'ya araç taşımacılığı
+Konu: Gürcistan'dan Ukrayna'ya düzenli araç taşımacılığı
 
 Merhaba,
 
-Biz Gürcistan'dan AI Transport Company LLC firmasıyız.
-Ukrayna'ya düzenli olarak binek araç taşıyacak, oto taşıyıcısı olan bir nakliye firması arıyoruz.
+Biz Gürcistan merkezli AI Transport Company LLC firmasıyız. Gürcistan'dan Ukrayna'ya düzenli binek araç taşımacılığı için oto taşıyıcısı olan nakliye ortakları arıyoruz.
 
-Haftada 2-3 oto taşıyıcı çıkıyor, her birinde 8-9 araç. Yükleme Rustavi'de, ardından feribotla Bulgaristan veya Romanya'ya, oradan da Odessa veya Kiev'e. Oto taşıyıcı başına feribot dahil 4.500 USD ödüyoruz. Araç evraklarını kendimiz hazırlıyoruz, T1 ve TIR konusunda da yardımcı olabiliriz.
-Oto taşıyıcıları yüklemeden boşaltmaya kadar takip ediyoruz.
+Hacmimiz — haftada 2–3 oto taşıyıcı, her birinde 8–9 araç.
 
-İlgilenirseniz, ilk oto taşıyıcıyı ne zaman verebileceğinizi, bizden hangi belgelere ihtiyacınız olduğunu ve ödemenin sizin için nasıl daha uygun olacağını yazar mısınız?
+Güzergâh: Rustavi'de (Gürcistan) yükleme, ardından feribotla Bulgaristan veya Romanya'ya, oradan Odessa veya Kiev'e teslimat.
 
-Bu güzergâh ilginizi çekmiyorsa, sadece "hayır" yazmanız yeterli, size bir daha yazmayız.
+Taşıma ücreti — feribot dahil, oto taşıyıcı seferi başına 4.500 USD.
+
+Araç evraklarını kendimiz hazırlıyoruz. Gerekirse T1 ve TIR işlemlerinde yardımcı olabiliriz.
+
+Kendi tarafımızda taşımayı koordine ediyor, oto taşıyıcıya yüklemeden boşaltmaya kadar eşlik ediyoruz.
+
+Kalıcı ve uzun vadeli iş birliği ile ilgileniyoruz.
+
+Bu güzergâh ilginizi çekiyorsa, lütfen bize bildirin:
+
+- İlk oto taşıyıcıyı ne zaman gönderebilirsiniz?
+- Taşımanın organizasyonu için bizden hangi belgeler ve bilgiler gerekiyor?
+- Hangi ödeme şekli ve yöntemi sizin için uygun?
+
+Bu güzergâh ilginizi çekmiyorsa, sadece "hayır" yazmanız yeterli; bu konuda sizi bir daha rahatsız etmeyiz.
 
 Teşekkürler!
+
 AI Transport Company LLC
-Saygılarımızla, Zinaida
+
+Saygılarımızla,
+Zinaida
 
 ---
 
 ## PL
 
-Temat: Transport samochodów z Gruzji na Ukrainę
+Temat: Regularny transport samochodów z Gruzji na Ukrainę
 
 Dzień dobry,
 
-Jesteśmy firmą AI Transport Company LLC z Gruzji.
-Szukamy przewoźnika z autotransporterami do stałego przewozu samochodów osobowych na Ukrainę.
+Jesteśmy AI Transport Company LLC, firmą z Gruzji. Szukamy partnerów transportowych z autotransporterami do regularnego przewozu samochodów osobowych z Gruzji na Ukrainę.
 
-Mamy 2-3 autotransportery tygodniowo, po 8-9 aut w każdym. Załadunek w Rustawi, dalej promem do Bułgarii lub Rumunii, a potem do Odessy lub Kijowa. Za autotransporter płacimy 4500 USD, wliczając prom. Dokumenty na samochody przygotowujemy sami, możemy też pomóc z T1 i TIR.
-Autotransportery nadzorujemy od załadunku do rozładunku.
+Nasz wolumen — 2–3 autotransportery tygodniowo, po 8–9 samochodów na każdym.
 
-Jeśli są Państwo zainteresowani, prosimy o informację, kiedy mogą Państwo podstawić pierwszy autotransporter, jakich dokumentów od nas potrzebują i jaka forma rozliczeń jest dla Państwa wygodna.
+Trasa: załadunek w Rustawi (Gruzja), dalej promem do Bułgarii lub Rumunii, z dalszą dostawą do Odessy lub Kijowa.
 
-Jeśli ta trasa Państwa nie interesuje, wystarczy odpisać „nie”, a nie będziemy więcej do Państwa pisać.
+Stawka — 4500 USD za jeden kurs autotransportera, łącznie z promem.
+
+Dokumenty na samochody przygotowujemy sami. W razie potrzeby pomożemy z T1 i TIR.
+
+Ze swojej strony koordynujemy przewóz i towarzyszymy autotransporterowi od załadunku do rozładunku.
+
+Jesteśmy zainteresowani stałą i długoterminową współpracą.
+
+Jeśli ta trasa Państwa interesuje, prosimy o informację:
+
+- Kiedy są Państwo gotowi wysłać pierwszy autotransporter?
+- Jakich dokumentów i danych potrzebują Państwo od nas do organizacji przewozu?
+- Jaki sposób i tryb rozliczeń jest dla Państwa wygodny?
+
+Jeśli ta trasa Państwa nie interesuje, wystarczy odpisać „nie”, a nie będziemy więcej niepokoić w tej sprawie.
 
 Dziękujemy!
+
 AI Transport Company LLC
-Z poważaniem, Zinaida
+
+Z poważaniem,
+Zinaida
 
 ---
 
 ## LT
 
-Tema: Automobilių pervežimas iš Gruzijos į Ukrainą
+Tema: Reguliarus automobilių pervežimas iš Gruzijos į Ukrainą
 
 Laba diena,
 
-Mes esame AI Transport Company LLC iš Gruzijos.
-Ieškome vežėjo su autovežiais, kuris nuolat vežtų lengvuosius automobilius į Ukrainą.
+Mes esame AI Transport Company LLC – Gruzijos įmonė. Ieškome transporto partnerių su autovežiais reguliariam lengvųjų automobilių pervežimui iš Gruzijos į Ukrainą.
 
-Per savaitę turime 2-3 autovežius, kiekviename po 8-9 automobilius. Pakrovimas Rustavyje, toliau keltu į Bulgariją arba Rumuniją ir tada į Odesą arba Kyjivą. Už autovežį mokame 4500 USD, įskaitant keltą. Automobilių dokumentus tvarkome patys, taip pat galime padėti su T1 ir TIR.
-Autovežius lydime nuo pakrovimo iki iškrovimo.
+Mūsų apimtis – 2–3 autovežiai per savaitę, kiekviename po 8–9 automobilius.
 
-Jei jus tai domina, parašykite, kada galėtumėte pateikti pirmąjį autovežį, kokių dokumentų iš mūsų reikia ir kaip jums patogiau atsiskaityti.
+Maršrutas: pakrovimas Rustavyje (Gruzija), toliau keltu į Bulgariją arba Rumuniją ir pristatymas į Odesą arba Kyjivą.
 
-Jei šis maršrutas jūsų nedomina, tiesiog atsakykite „ne“, ir mes jums daugiau nerašysime.
+Kaina – 4500 USD už vieną autovežio reisą, įskaitant keltą.
+
+Automobilių dokumentus tvarkome patys. Prireikus galime padėti su T1 ir TIR.
+
+Savo ruožtu koordinuojame pervežimą ir lydime autovežį nuo pakrovimo iki iškrovimo.
+
+Esame suinteresuoti nuolatiniu ir ilgalaikiu bendradarbiavimu.
+
+Jei šis maršrutas jus domina, prašome pranešti:
+
+- Kada esate pasirengę išsiųsti pirmąjį autovežį?
+- Kokių dokumentų ir duomenų iš mūsų reikia pervežimui organizuoti?
+- Kokia atsiskaitymo tvarka ir būdas jums patogūs?
+
+Jei šis maršrutas jūsų nedomina, tiesiog atsakykite „ne“, ir šiuo klausimu daugiau jūsų netrukdysime.
 
 Ačiū!
+
 AI Transport Company LLC
-Pagarbiai, Zinaida
+
+Pagarbiai,
+Zinaida
 
 ---
 
 ## DE
 
-Betreff: Fahrzeugtransport von Georgien in die Ukraine
+Betreff: Regelmäßiger Fahrzeugtransport von Georgien in die Ukraine
 
 Guten Tag,
 
-wir sind die AI Transport Company LLC aus Georgien.
-Wir suchen ein Transportunternehmen mit Autotransportern für den regelmäßigen Transport von Pkw in die Ukraine.
+wir sind die AI Transport Company LLC, ein Unternehmen aus Georgien. Wir suchen Transportpartner mit Autotransportern für den regelmäßigen Transport von Pkw von Georgien in die Ukraine.
 
-Wir haben 2-3 Autotransporter pro Woche mit jeweils 8-9 Fahrzeugen. Beladung in Rustawi, dann per Fähre nach Bulgarien oder Rumänien und weiter nach Odessa oder Kiew. Pro Autotransporter zahlen wir 4.500 USD inklusive Fähre. Die Fahrzeugpapiere erstellen wir selbst, bei T1 und TIR können wir ebenfalls helfen.
-Wir begleiten die Autotransporter von der Beladung bis zur Entladung.
+Unser Volumen: 2–3 Autotransporter pro Woche mit jeweils 8–9 Fahrzeugen.
 
-Wenn Sie Interesse haben, schreiben Sie uns bitte, wann Sie den ersten Autotransporter stellen können, welche Unterlagen Sie von uns benötigen und wie Sie die Abrechnung bevorzugen.
+Route: Beladung in Rustawi (Georgien), dann per Fähre nach Bulgarien oder Rumänien und weiter nach Odessa oder Kiew.
 
-Falls diese Route für Sie nicht interessant ist, antworten Sie einfach mit „Nein“, dann schreiben wir Ihnen nicht mehr.
+Frachtpreis: 4.500 USD pro Autotransporter-Fahrt, inklusive Fähre.
+
+Die Fahrzeugpapiere erstellen wir selbst. Bei Bedarf unterstützen wir bei T1 und TIR.
+
+Unsererseits koordinieren wir den Transport und begleiten den Autotransporter von der Beladung bis zur Entladung.
+
+Wir sind an einer dauerhaften, langfristigen Zusammenarbeit interessiert.
+
+Wenn diese Route für Sie interessant ist, teilen Sie uns bitte mit:
+
+- Wann können Sie den ersten Autotransporter schicken?
+- Welche Unterlagen und Angaben benötigen Sie von uns für die Organisation des Transports?
+- Welche Zahlungsweise und -bedingungen sind für Sie geeignet?
+
+Falls diese Route für Sie nicht interessant ist, antworten Sie einfach mit „Nein“, dann werden wir Sie dazu nicht mehr kontaktieren.
 
 Vielen Dank!
+
 AI Transport Company LLC
-Mit freundlichen Grüßen, Zinaida
+
+Mit freundlichen Grüßen
+Zinaida
 
 ---
 
 ## BG
 
-Тема: Превоз на автомобили от Грузия до Украйна
+Тема: Редовен превоз на автомобили от Грузия до Украйна
 
 Здравейте,
 
-Ние сме фирма AI Transport Company LLC от Грузия.
-Търсим превозвач с автовози за редовен превоз на леки автомобили до Украйна.
+Ние сме AI Transport Company LLC, грузинска компания. Търсим транспортни партньори с автовози за редовен превоз на леки автомобили от Грузия до Украйна.
 
-Имаме 2-3 автовоза седмично, във всеки по 8-9 коли. Товарим в Рустави, после с ферибот до България или Румъния и след това до Одеса или Киев. За автовоз плащаме 4500 долара, включително ферибота. Документите на колите подготвяме сами, можем да помогнем и с T1 и TIR.
-Придружаваме автовозите от товаренето до разтоварването.
+Нашият обем — 2–3 автовоза седмично, по 8–9 автомобила на всеки.
 
-Ако ви е интересно, моля, пишете ни кога можете да осигурите първия автовоз, какви документи са ви нужни от нас и как ви е по-удобно да се разплащаме.
+Маршрут: товарене в Рустави (Грузия), след това с ферибот до България или Румъния и доставка до Одеса или Киев.
 
-Ако маршрутът не Ви интересува, просто отговорете „не“ и няма да Ви пишем повече.
+Цена на превоза — 4500 USD за един курс на автовоз, включително ферибота.
+
+Документите на автомобилите оформяме сами. При нужда можем да съдействаме с T1 и TIR.
+
+От наша страна координираме превоза и придружаваме автовоза от товаренето до разтоварването.
+
+Заинтересовани сме от постоянно и дългосрочно сътрудничество.
+
+Ако този маршрут Ви интересува, моля, съобщете ни:
+
+- Кога сте готови да изпратите първия автовоз?
+- Какви документи и данни са Ви нужни от нас за организиране на превоза?
+- Какъв ред и начин на плащане Ви е удобен?
+
+Ако този маршрут не Ви интересува, просто отговорете „не“ и няма да Ви безпокоим повече по този въпрос.
 
 Благодарим!
+
 AI Transport Company LLC
-С уважение, Зинаида
+
+С уважение,
+Зинаида

@@ -7,7 +7,7 @@ from release_constants import NEW_MODULES
 
 HERE = Path(__file__).resolve().parent
 SOURCE_FILES = ('ua_kr_prices_bot.py',)
-LIVE_SHA256 = {'ua_kr_prices_bot.py': '34783cd46945577ad3952a4748bf9deeed36ad8a21d3fb24949b75756a0f8640'}
+LIVE_SHA256 = {'ua_kr_prices_bot.py': '01aa696eff097320861731562b194bad4a57fe9fc80775fca43c41b363f2a92f'}
 DEPENDENCY_SHA256 = {
     'ua_kr_prices_store.py': '15cdc9a6b23fa12d023134fd8046a0b5d642b7974d794d0c5b653baba70d56f4',
     'cars_ui.py': '55a60f41d36f591c3c955f1d3a8b71d9fa9c7c28e5bf105c532a9e48f90bf9b7',
