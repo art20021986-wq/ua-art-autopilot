@@ -1,4 +1,5 @@
-"""Bounded AUCTION-HERO-001 release (the auction pages without the strip and the hero, with a country switcher); preserve live data and pending requests."""
+"""Bounded AUCTION-HERO-SCORE release (the three auction pages: country switcher; lotte_auction/listing.py: grade AC);
+preserve live data and pending requests."""
 import argparse
 import datetime
 from contextlib import closing, contextmanager
@@ -17,8 +18,8 @@ import sys
 import tempfile
 import time
 
-from deployment_transport import API, canonical, sha
-from candidate_builder import DEPENDENCY_SHA256, MARK, PAGES, build, is_page, undo, targets
+from deployment_transport import API, LOTTE_JOB_COMMAND, LOTTE_JOB_MINUTE, canonical, sha
+from candidate_builder import DEPENDENCY_SHA256, INSTALLED_LISTING, LISTING, MARK, NEW, NEW_BYTES, PAGES, REPLACED, build, is_page, targets, undo
 
 ROOT = Path('/home/Carix')
 HERE = Path(__file__).resolve().parent
@@ -42,7 +43,7 @@ def read(path):
 
 def atomic(path, value, mode=0o600):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix='.ahero-')
+    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix='.lauto-')
     temporary = Path(name)
     try:
         with os.fdopen(descriptor, 'wb') as handle:
@@ -110,35 +111,78 @@ def prepare(directory):
         atomic(directory/'after'/name,value,mode)
     # A source-only plan stays valid across legitimate operator edits. Actual
     # CRM/page snapshots are captured again under locks at the write boundary.
-    plan = {'schema_version':'AUCTION-HERO-INSTALL-1','files':files,
+    plan = {'schema_version':'AUCTION-HERO-SCORE-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'auction pages video/korea.html, video/japan.html, video/usa.html: yellow strip and hero removed, the hero h1 and paragraph kept first in section#lots, country switcher; no other page, card, module or CRM change',
+            'site_scope':'auction pages video/korea.html, video/japan.html, video/usa.html: yellow strip and hero removed, hero h1 and paragraph kept first in section#lots, country switcher; lotte_auction/listing.py: Lotte grade written like Korea (A/C -> AC); no other page, bot, task or CRM change',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
 
 
+# Runs in a separate python3.10 (the bot's interpreter) with the candidate first on the path and the live server root,
+# file writes disabled (RLIMIT_FSIZE 0): lotte_auction imports with the live korea_auction (names, nbu, job) and reads a
+# list card; the new form imports, its screen text builds from the live files, its result texts are there. No network.
+SMOKE = r"""
+import importlib.util, json, resource, sys
+resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+after, root = sys.argv[1], sys.argv[2]
+sys.path[:0] = [root]
+import lotte_auction
+spec = importlib.util.spec_from_file_location('lotte_auction.listing', after + '/lotte_auction/listing.py')
+listing = importlib.util.module_from_spec(spec)
+sys.modules['lotte_auction.listing'] = listing
+spec.loader.exec_module(listing)
+from lotte_auction import job
+cases = [('[쉐보레(GM대우)] 더 뉴 말리부', '더 뉴 MALIBU (G)1.35T LT 5인 2WD AT'),
+         ('[KG모빌리티(쌍용)] 티볼리', '2023 TIVOLI (G) 1.5 에어 A5 2WD AT'),
+         ('[현대] 팰리세이드', 'PALISADE (D)2.2 프레스티지 4WD AT'),
+         ('K8 (G) 2.5 노블레스', ''), ('GENESIS GV80 (D) 3.0 4WD 5인승', ''), ('BENZ NEW E250 EXCLUSIVE (G) 2.0', '')]
+out = [listing.meta('2025 · 33,608km · 기타 · 평가 A/C')[3]]
+for name, sub in cases:
+    brand, model, fuel, cc, trim, gear = listing.read_name(name, sub)
+    out.append([brand, model, cc, trim])
+lot = job.view({'id': '7100000000000001', 'title': 'x', 'maker': 'Kia', 'transmission': 'AT', 'start_krw': 10000,
+                'photo_url': 'u'}, {'USD': 41.0, 'KRW': 0.0287, 'date': 'x'}, 'a.jpg')
+print(json.dumps({'cases': out, 'job_uses_new_listing': job.listing is listing, 'view': lot['gear_tr'] is not None},
+                 ensure_ascii=False))
+"""
+
+
 def smoke(directory):
-    """Each auction page loses the strip (and Korea/Japan the hero), keeps one h1 and its lot card, gets the switcher once
-    first in section#lots; the edits taken out give the page back byte for byte."""
+    """listing.py compiles and, loaded from the candidate with the live collector, reads the hard names and writes the
+    grade «AC»; each auction page loses the strip (Korea/Japan the hero), keeps one h1 and its lot card, gets the switcher
+    once first in section#lots, and the edits taken out give the page back byte for byte."""
     plan = json.loads(read(directory/'plan.json'))
-    names = sorted(plan['files'])
     after, before = directory/'after', directory/'before'
+    for name in plan['files']:
+        if name.endswith('.py'):
+            compile(read(after/name), name, 'exec')
     text = lambda folder, name: read(folder/name).decode('utf-8')
-    pages = [n for n in names if plan['files'][n]['page']]
-    value = {'files': names, 'pages': pages,
-             'switcher_once': sum(text(after, n).count(MARK) == 1 and text(after, n).count('<nav class="ua-cty"') == 1
-                                  for n in pages),
-             'first_in_lots': sum(('id="lots">' + MARK) in text(after, n) for n in pages),
-             'no_strip': sum('ua-korea-offer' not in text(after, n) and 'class="ua-us-offer"' not in text(after, n)
-                             for n in pages),
-             'no_hero': sum('class="kr-hero"' not in text(after, n) for n in pages),
-             'one_h1': sum(text(after, n).count('<h1') == 1 for n in pages),
-             'lot_card': sum(text(after, n).count('id="kl-card"') == 1 for n in pages),
-             'undo_exact': sum(undo(text(after, n), n) == text(before, n) for n in pages)}
-    total = len(PAGES)
-    if pages != sorted(PAGES) or names != sorted(PAGES) or any(value[k] != total for k in value if k not in ('files', 'pages')):
-        raise DeploymentError('SMOKE_RESULT:' + json.dumps(value)[:300])
+    pages = sorted(n for n in plan['files'] if plan['files'][n]['page'])
+    checks = {'switcher_once': lambda n: text(after, n).count(MARK) == 1 and text(after, n).count('<nav class="ua-cty"') == 1,
+              'first_in_lots': lambda n: ('id="lots">' + MARK) in text(after, n),
+              'no_strip': lambda n: 'ua-korea-offer' not in text(after, n) and 'class="ua-us-offer"' not in text(after, n),
+              'no_hero': lambda n: 'class="kr-hero"' not in text(after, n),
+              'one_h1': lambda n: text(after, n).count('<h1') == 1,
+              'lot_card': lambda n: text(after, n).count('id="kl-card"') == 1,
+              'undo_exact': lambda n: undo(text(after, n), n) == text(before, n)}
+    page_value = {key: sum(check(n) for n in pages) for key, check in checks.items()}
+    if pages != sorted(PAGES) or any(v != len(PAGES) for v in page_value.values()):
+        raise DeploymentError('SMOKE_PAGES:' + json.dumps(page_value))
+    result = subprocess.run(['python3.10', '-B', '-c', SMOKE, str(after), str(ROOT)], capture_output=True, text=True,
+                            timeout=120, check=False, cwd=str(directory))
+    if result.returncode != 0:
+        raise DeploymentError('SMOKE:' + result.stderr.strip()[-300:])
+    run = json.loads(result.stdout.strip().splitlines()[-1])
+    value = {'files': sorted(plan['files']), 'run': run, 'pages': page_value}
+    if (value['files'] != sorted(tuple(REPLACED) + PAGES) or plan['files'][LISTING]['before'] != INSTALLED_LISTING
+            or run['cases'] != ['AC', ['Chevrolet', 'The New Malibu', 1350, '1.35T LT 2WD'],
+                                ['KG Mobility (SsangYong)', 'Tivoli', 1500, '1.5 Air A5 2WD'],
+                                ['Hyundai', 'Palisade', 2200, '2.2 Prestige 4WD'],
+                                ['Kia', 'K8', 2500, '2.5 Noblesse'], ['Genesis', 'GV80', 3000, '3.0 4WD'],
+                                ['Mercedes-Benz', 'New E250 Exclusive', 2000, '2.0']]
+            or run['job_uses_new_listing'] is not True or run['view'] is not True):
+        raise DeploymentError('SMOKE_RESULT:' + json.dumps(value, ensure_ascii=False)[:400])
     return value
 
 
@@ -226,7 +270,7 @@ def writer_exclusion():
         lock.close()
 
 
-JOB_LOCKS = ('.korea_auction_job.lock', '.japan_auction_job.lock', '.usa_auction_job.lock')
+JOB_LOCKS = ('.korea_auction_job.lock', '.japan_auction_job.lock', '.usa_auction_job.lock', '.lotte_auction_job.lock')
 
 
 @contextmanager
@@ -273,7 +317,8 @@ def no_bot_processes():
         time.sleep(1)
 
 
-def restore(directory, plan):
+def restore(directory, plan, api=None):
+    # AUCTION-AUTO-FIX: the collector and its hourly task stay (AUCTION-AUTO-001's); only listing.py goes back
     for relative,digest in plan['protected'].items():
         if sha(read(ROOT/relative)) != digest:
             raise DeploymentError('PROTECTED_CHANGED:'+relative)
@@ -313,7 +358,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             with jobs_stopped(), writer_exclusion():
                 before=protected_data(plan)
                 if mode=='rollback' or applied:
-                    restore(directory,plan)
+                    restore(directory,plan,api)
                     result={'status':'PASS' if mode=='rollback' else 'FAIL',
                             'restored':True,'interrupted_install':applied}
                 else:
@@ -324,10 +369,13 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                         for relative in plan['files']:
                             atomic(ROOT/relative,read(directory/'after'/relative),plan['files'][relative]['mode'])
                         verify_files(plan,True)
+                        # AUCTION-AUTO-FIX: the existing hourly task runs within minutes, so the list is read again
+                        job=api.ensure_job(LOTTE_JOB_COMMAND, LOTTE_JOB_MINUTE)
+                        job['run_soon']=api.run_soon(delay=4, command=LOTTE_JOB_COMMAND)
                         if protected_data(plan)!=before: raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_INSTALL')
-                        result={'status':'PASS','installed':True}
+                        result={'status':'PASS','installed':True,'job':job}
                     except BaseException:
-                        restore(directory,plan);applied=False
+                        restore(directory,plan,api);applied=False
                         raise
                 if protected_data(plan)!=before:
                     raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_OPERATION')
@@ -338,7 +386,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             result={'status':'FAIL','error':type(error).__name__+':'+str(error)[:180]}
             if applied:
                 try:
-                    with jobs_stopped(), writer_exclusion(): restore(directory,plan)
+                    with jobs_stopped(), writer_exclusion(): restore(directory,plan,api)
                     result['restored']=True
                 except Exception as restore_error:
                     result['rollback_error']=type(restore_error).__name__+':'+str(restore_error)[:160]

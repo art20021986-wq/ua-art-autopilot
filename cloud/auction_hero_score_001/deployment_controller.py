@@ -10,21 +10,22 @@ from deployment_transport import API, HERE, canonical, sha, upload_package
 
 ROOT = HERE.parents[1]
 from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
-# Public evidence: each auction page carries the switcher once, no strip and no hero, one h1 and its lot card; the home
-# page is untouched.
-from candidate_builder import MARK
+# Public evidence: the Korea page reads the Lotte list next to its own and a Lotte gallery from its folder; the home
+# page carries none of it.
+from candidate_builder import GALLERY, LOAD, MARK
 
 
-def page(body):
+def hero(body):
     return (body.count(MARK) == 1 and body.count('<nav class="ua-cty"') == 1 and 'ua-korea-offer' not in body
             and 'class="ua-us-offer"' not in body and 'class="kr-hero"' not in body and body.count('<h1') == 1
             and 'id="kl-card"' in body)
 
 
-EXPECTED = {'/video/korea.html': page,
-            '/video/japan.html': page,
-            '/video/usa.html': page,
-            '/video/index.html': lambda body: MARK not in body}
+EXPECTED = {'/video/korea.html': lambda body: (hero(body) and body.count(LOAD[1]) == 1 and body.count(GALLERY[1]) == 1
+                                                and LOAD[0] not in body),
+            '/video/japan.html': hero,
+            '/video/usa.html': hero,
+            '/video/index.html': lambda body: '/video/lotte/' not in body and MARK not in body}
 
 
 def context():
@@ -66,7 +67,7 @@ def public_verify(api, bundle, backup_sha, plan):
     results={}
     for path,expected in EXPECTED.items():
         url='https://www.uaart.com.ua'+path
-        request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'UAART-AuctionHero-Verify/1'})
+        request=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'UAART-AuctionAuto-Verify/1'})
         with urllib.request.urlopen(request,timeout=30) as response:
             final=urllib.parse.urlsplit(response.url)
             if response.status!=200 or (final.scheme,final.netloc,final.path)!=('https','www.uaart.com.ua',path):
