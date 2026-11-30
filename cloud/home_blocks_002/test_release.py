@@ -28,8 +28,8 @@ class HomeSectionsTests(unittest.TestCase):
         page = self.page
         self.assertEqual(page.count('class="hb-head hb-'), 3)
         order = ['class="hb-head hb-auc"', 'class="ua-kr-auc"', 'class="hb-head hb-ord"', 'class="hero ua-order-first"',
-                 'class="hb-head hb-own"', 'id="ua-own-strip"',
-                 'id="stages"']
+                 'class="hb-head hb-own"', 'id="stages"', 'class="stage-list"', 'id="ua-own-strip"',
+                 'class="outline-cta"']
         self.assertEqual([page.index(k) for k in order], sorted(page.index(k) for k in order))
         self.assertEqual(ua_home_blocks.apply(page), page)
 
@@ -48,8 +48,11 @@ class HomeSectionsTests(unittest.TestCase):
         self.assertNotIn('<!--UA-HOME-BLOCKS-V1-->', self.page)
         self.assertEqual(self.page.count('<!--UA-HOME-BLOCKS-V2-->'), 1)
         self.assertEqual(self.page.count('<!--UA-SEARCH-HOME-V1-->'), 1)
-        tail = self.before[self.before.index('<section id="stages"'):]
-        self.assertTrue(self.page.endswith(tail))  # cars in stock and below unchanged
+        tail = self.before[self.before.index('<a class="outline-cta"'):]
+        self.assertTrue(self.page.endswith(tail))  # from the «all cars» button down unchanged
+        start = self.before.index('<section id="stages"')
+        stages = self.before[start:self.before.index('<a class="outline-cta"') - len('</div>')]
+        self.assertIn(stages, self.page)  # the stage cards themselves unchanged (only styled as a strip)
 
     def test_rollback_gives_the_page_back(self):
         self.assertEqual(ua_home_blocks.remove(self.page, self.before), self.before)
@@ -80,6 +83,8 @@ class StripTests(unittest.TestCase):
         self.assertIn("#ua-own-strip .korea-ticker", value)  # its own slider, bound to this strip only
         self.assertNotIn("querySelectorAll('.korea-ticker')", value)
         self.assertEqual(value.count('<img loading="lazy" '), 18)  # photos load when they near the screen
+        self.assertEqual(value.count('class="kt-where kt-where-'), 18)  # where each car is, on its photo
+        self.assertIn('data-uk="⛴ На поромі"', value)
 
     def test_written_once_and_empty_catalogue_empty_file(self):
         value = ua_own_strip.build(self.root)
@@ -105,13 +110,53 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'CARS_UI_PHOTO_BLOCK:0'):
             candidate_builder.edit_cars_ui(result.encode())
 
-    def test_build(self):
+    def source(self):
         installed = (self.CARS_UI.rstrip('\n') + '\n' + candidate_builder.PHOTO_BLOCK).encode()
-        source = {'cars_ui.py': installed, 'ua_home_blocks.py': b'# V1', 'video/index.html': home().encode()}
-        result = candidate_builder.build(source, {})
-        self.assertEqual(sorted(result), ['cars_ui.py', 'ua_home_blocks.py', 'ua_own_strip.py', 'video/index.html'])
+        return {'cars_ui.py': installed, 'ua_home_blocks.py': b'# V1', 'video/index.html': home().encode(),
+                'ua_search_home.py': (HERE.parent/'search_home_b_001/ua_search_home.py').read_bytes(),
+                'korea_auction/country_tabs.py': (KOREA/'korea_auction/country_tabs.py').read_bytes()}
+
+    def test_build(self):
+        result = candidate_builder.build(self.source(), {})
+        self.assertEqual(sorted(result), ['cars_ui.py', 'korea_auction/country_tabs.py', 'ua_home_blocks.py',
+                                          'ua_own_strip.py', 'ua_search_home.py', 'video/index.html'])
+        self.assertNotIn(b'sh-form', result['video/index.html'])
         self.assertEqual(result['ua_home_blocks.py'], (HERE/'ua_home_blocks.py').read_bytes())
         self.assertEqual(candidate_builder.page(result['video/index.html'].decode()), result['video/index.html'].decode())
+        self.assertEqual(candidate_builder.rewind(result['video/index.html'].decode(), home()), home())
+
+    def test_other_module_changed_is_refused(self):
+        source = self.source()
+        source['korea_auction/country_tabs.py'] += b'# newer'
+        with self.assertRaisesRegex(ValueError, 'OTHER_MODULE_CHANGED:korea_auction/country_tabs.py'):
+            candidate_builder.build(source, {})
+
+
+class AuctionTileTests(unittest.TestCase):
+    def test_tile_counts_all_countries_and_find(self):
+        import datetime
+        import country_tabs
+        value = country_tabs.wrap('<span class="kt-wd">KOREA</span>', datetime.datetime(2026, 11, 30, tzinfo=datetime.timezone.utc))
+        self.assertEqual(value.count('role="tab"'), 4)
+        self.assertEqual([value.index('id="kt-tab-%s"' % k) for k in ('all', 'korea', 'usa', 'japan')],
+                         sorted(value.index('id="kt-tab-%s"' % k) for k in ('all', 'korea', 'usa', 'japan')))
+        self.assertIn('id="kt-tab-korea" aria-controls="kt-panel-korea" aria-selected="true"', value)
+        self.assertIn('id="kt-panel-all" aria-labelledby="kt-tab-all" hidden', value)
+        self.assertIn('<a class="kt-find" href="korea.html#lots">', value)
+        self.assertIn('data-kt-page="usa.html"', value)
+        for key in ('total', 'all', 'korea', 'usa', 'japan'):
+            self.assertIn('data-kt-n="%s"' % key, value)
+        self.assertIn('KOREA', value)
+        self.assertNotIn('kt-cty-h', value)  # «Розклад торгів · оберіть країну» gives way to «Зараз на торгах»
+
+    def test_search_block_keeps_only_the_title(self):
+        import ua_search_home
+        page = ua_search_home.apply(home())
+        self.assertNotIn('sh-form', page)
+        self.assertNotIn('sh-today', page)
+        self.assertIn('Пошук авто на аукціонах світу', page)
+        self.assertEqual(ua_search_home.apply(page), page)
+        self.assertEqual(ua_search_home.remove(page, home()), home())
 
 
 if __name__ == '__main__':

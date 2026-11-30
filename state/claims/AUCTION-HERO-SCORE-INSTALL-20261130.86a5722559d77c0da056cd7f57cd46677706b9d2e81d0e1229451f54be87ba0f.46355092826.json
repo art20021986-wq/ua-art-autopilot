@@ -1,0 +1,151 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-HERO-SCORE-INSTALL-20261130.86a5722559d77c0da056cd7f57cd46677706b9d2e81d0e1229451f54be87ba0f.json",
+  "autostart_ledger_sha256": "330ffea4e6f2c06cffa34f93bd4494a78f5e88f6990c53a3db292cf5a12b9bdf",
+  "autostart_source_commit": "9ba14c1298a9d526b69124966fd6722b6c63f664",
+  "created_at": "2026-11-30T04:45:38Z",
+  "critical_gate_evidence_sha256": "e5949f992614ea45170022372219b0485977d9ca429b45a6b080d2486c9086a7",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-11-30T05:05:16Z",
+  "heartbeat_at": "2026-11-30T05:05:16Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "46355092826",
+    "task_id": "AUCTION-HERO-SCORE-INSTALL-20261130",
+    "task_sha256": "86a5722559d77c0da056cd7f57cd46677706b9d2e81d0e1229451f54be87ba0f"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 383.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 147.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 64.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 77.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 39.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 26.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 30.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 23.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46355092826-86a5722559d77c0d",
+  "production_transaction_path": "state/transactions/AUCTION-HERO-SCORE-INSTALL-20261130.86a5722559d77c0da056cd7f57cd46677706b9d2e81d0e1229451f54be87ba0f.46355092826.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-07517334b362c516-7dcc39e63b513b22",
+  "receipt_path": "state/receipts/AUCTION-HERO-SCORE-INSTALL-20261130.json",
+  "receipt_sha256": "45fb8e0c3d6c2c95b2346d962f517102c5c65ecdf7339fad405a96a90ac883ef",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUCTION-HERO-SCORE-INSTALL-20261130.json",
+  "request_sha256": "86a5722559d77c0da056cd7f57cd46677706b9d2e81d0e1229451f54be87ba0f",
+  "resource_locks": [
+    "PATH_SCOPE:07517334b362c516"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "ffcf27c1494035fa213a0a4ab6a9408a72ff2e91",
+  "storage_preflight": {
+    "age_seconds": 400.893,
+    "allowed": true,
+    "evidence_path": "state/storage/AUCTION-HERO-SCORE-INSTALL-20261130.json",
+    "evidence_sha256": "b29c5e1b5971e6991267a9a13bff73192786ea19889856c17095c43305420356",
+    "free_bytes": 15970835968,
+    "heavy": true,
+    "measured_at": "2026-11-30T04:40:23.310052+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 54.36904009142857
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "a11ba39b819b3ba57515959d63bbee70e73011bd899df1ea4794e5f1032217a9",
+    "file_sha256": {
+      "cloud/auction_hero_score_001/candidate_builder.py": "92e28847b48fc30698dd8c3dc6fccb5c56f7b89440c4efe5980b2644bd855a6e",
+      "cloud/auction_hero_score_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/auction_hero_score_001/deployment_bootstrap.py": "2b408d2180f6b6d9967471e7bf35b9f85afdefaa5c02e959996fb192ef4784be",
+      "cloud/auction_hero_score_001/deployment_remote.py": "89fca8e61f754ed4292369cf072d26095ce4f4747494a937284d9fb4ae1a0753",
+      "cloud/auction_hero_score_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/auction_hero_score_001/deployment_transport.py": "28065ad57d29777c562bc1b3620ec4e7efc33188f0688b90323325599fd9550a",
+      "cloud/auction_hero_score_001/hero_edits.py": "d7021de9067c2b8173b29c79bbb6513873e7aa29feebf4bf437db73bf8178ec6",
+      "cloud/auction_hero_score_001/lauc_accounts.py": "e031a2de9c7c4b7f2ac7583a7082fd966a60bfe6c37c3fc4174f261cf8ac86f6",
+      "cloud/auction_hero_score_001/lauc_check.py": "a10ebd832cc55d50d512c31e8a2200094385b2d4d48f583d59387304a4177810",
+      "cloud/auction_hero_score_001/lauc_job.py": "6e03b2be5dc9e6b4e9c3f8de7861fa14acfaf18c5ce86f42a2408a0acbf0271e",
+      "cloud/auction_hero_score_001/lauc_listing.py": "40aaf684336dbe8b0e82950b603479707556f986e8084b96fc76b0c325a27808",
+      "cloud/auction_hero_score_001/lauc_site.py": "5bacb22bcf81daef72ed7b029a5a4fe19f6d554961378b94e0b4b10fc07dc77c",
+      "cloud/auction_hero_score_001/make_release.py": "b3be7916e122791334bcea1e32908d204fa9d2ae1142f5ae8e0d4563cb471071",
+      "cloud/auction_hero_score_001/release_constants.py": "307e6a4a20930f4ff438df329f90aba652bd4f7a6acddc3110e0f75775a433ec",
+      "cloud/auction_hero_score_001/test_deployment.py": "b0c6ea9f0f972d3e241288f77ec973df26443cbd788689077bc2c295e23a481d",
+      "cloud/auction_hero_score_001/test_lotte.py": "59a4907cefb7e87487606421692d08310648cb94a15e70eab6b3841289ed70fa",
+      "cloud/auction_hero_score_001/test_pages.py": "285eecf2022a12c6292924f6b860b527c39e5718a5516dccf1574d5c8eb58eee"
+    }
+  },
+  "updated_at": "2026-11-30T05:05:16Z"
+}

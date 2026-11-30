@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-30T05:17:55Z",
+  "created_at": "2026-11-30T05:16:24Z",
+  "expires_at": "2026-11-30T07:06:24Z",
+  "launch_path": "tasks/launch/AUTO-CRMSTAFF-INSTALL-20261130-20261130T051624Z.json",
+  "launch_sha256": "b003abf06a0b8b4bd0c5b1d4185b3ce4dbe9beadba38520652dcaf3d27fc4483",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crmstaff-install-20261130-20261130t051624z",
+  "nonce_reservation_path": "state/autostart_nonces/crmstaff-install-20261130-20261130t051624z.json",
+  "nonce_reservation_sha256": "794126d0a1c3318fa96396504935c9ea7dba3a23208fb9d48de5a456edec12d4",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRMSTAFF-INSTALL-20261130.production.json",
+  "production_approval_sha256": "c6937631665ac648979a7f168517d0c694cc6f9ce21ddd6cf0bb05d8e372f1b5",
+  "production_required": true,
+  "request_path": "tasks/requests/CRMSTAFF-INSTALL-20261130.json",
+  "request_sha256": "9dc75e2e51eb1774207843d275c7cbeb32c64df286ef1023b58ace582bfe3bce",
+  "request_subject_sha256": "352a36374f09574d24afe2257b670e7b3fd294b68f7e27443c55f234baec5ce5",
+  "run_id": "46358529709",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "1dbd1b8cf5a9249e1d2da18f78be0b6b8d99baeb",
+  "status": "CONSUMED",
+  "task_id": "CRMSTAFF-INSTALL-20261130"
+}

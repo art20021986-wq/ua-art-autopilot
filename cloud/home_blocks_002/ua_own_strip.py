@@ -23,6 +23,11 @@ OUT = 'video/home/own.html'
 STAGES = ('kiev', 'georgia', 'sea', 'korea')  # the order on the strip: in Kyiv first, bought last
 STEP_MS, PAUSE_MS = 2000, 6000  # as the auction strip: a card every 2 s, a touch pauses for 6 s
 TITLE = ('Наші авто в наявності та в дорозі', 'Наши авто в наличии и в пути', 'ჩვენი ავტომობილები ადგილზე და გზაში')
+# where the car is now, large on its photo (owner 2026-11-30: «the most important — where they are»)
+WHERE = {'kiev': ('📍 У Києві', '📍 В Киеве', '📍 კიევში'),
+         'georgia': ('🇬🇪 У Грузії', '🇬🇪 В Грузии', '🇬🇪 საქართველოში'),
+         'sea': ('⛴ На поромі', '⛴ На пароме', '⛴ ბორანზე'),
+         'korea': ('✅ Викуплено', '✅ Выкуплено', '✅ შეძენილია')}
 
 JS = (
     "(function(){var box=document.querySelector('#ua-own-strip .korea-ticker');if(!box)return;"
@@ -66,7 +71,16 @@ def render(own, ticker):
             '<div class="kt-track">%s</div>'
             '<button class="kt-arrow kt-next" type="button" aria-label="›">›</button>'
             '</div><script>%s</script></section>') % (
-        escape(TITLE[0]), ticker.CSS, ''.join(_lazy(ticker._own(car)) for car in own), JS)
+        escape(TITLE[0]), ticker.CSS, ''.join(_where(_lazy(ticker._own(car)), car) for car in own), JS)
+
+
+def _where(card, car):
+    """The card with a label of where the car is now, right after the card's opening tag (styled by the home page)."""
+    stage = car['stage'] if car['stage'] in WHERE else 'sea'
+    uk, ru, ka = WHERE[stage]
+    label = '<span class="kt-where kt-where-%s" data-uk="%s" data-ru="%s" data-ka="%s">%s</span>' % (stage, uk, ru, ka, uk)
+    at = card.find('>') + 1
+    return card[:at] + label + card[at:]
 
 
 def _lazy(card):

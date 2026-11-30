@@ -54,7 +54,18 @@ HEAD_OWN = _head('own', 3, _t('h2', 'Наші авто в наявності т�
     'p', 'Вже куплені нами — можна оглянути в Києві або забронювати в дорозі.',
     'Уже купленные нами — можно осмотреть в Киеве или забронировать в пути.',
     'უკვე ჩვენ მიერ შეძენილი — შეგიძლიათ ნახოთ კიევში ან დაჯავშნოთ გზაში.'))
-STRIP = (OPEN + '<div id="ua-own-strip"></div><script>(function(){var s=document.getElementById(\'ua-own-strip\');'
+CTA = '</div><a class="outline-cta"'
+STAGE_STEP_MS, STAGE_PAUSE_MS = 4000, 8000  # the stage strip turns slowly; a touch pauses it
+STAGE_JS = (
+    "<script>(function(){var t=document.querySelector('#stages .stage-list');if(!t)return;var hold=0;"
+    "function w(){var c=t.children[0];return c?c.getBoundingClientRect().width+10:300;}"
+    "['pointerdown','wheel','touchstart','mouseenter','focusin'].forEach(function(e){t.addEventListener(e,function(){"
+    "hold=Date.now()+" + str(STAGE_PAUSE_MS) + ";},{passive:true});});"
+    "if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
+    "setInterval(function(){if(document.hidden||Date.now()<hold)return;"
+    "if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4){t.scrollTo({left:0,behavior:'smooth'});}"
+    "else{t.scrollBy({left:w(),behavior:'smooth'});}}," + str(STAGE_STEP_MS) + ");})();</script>")
+STRIP = (OPEN + STAGE_JS + '<div id="ua-own-strip"></div><script>(function(){var s=document.getElementById(\'ua-own-strip\');'
          'fetch(\'' + STRIP_SRC + '\',{cache:\'no-cache\'}).then(function(r){return r.ok?r.text():\'\';})'
          '.then(function(h){if(!h){s.hidden=true;return;}var t=document.createElement(\'template\');t.innerHTML=h;'
          't.content.querySelectorAll(\'script\').forEach(function(o){var n=document.createElement(\'script\');'
@@ -78,7 +89,7 @@ STYLE = (
     '.hb-ord{border-color:#e8c87d}.hb-ord .hb-n{background:#e8c87d;color:#2a1a00}'
     '.hb-own{border-color:#8fb3ff}.hb-own .hb-n{background:#8fb3ff;color:#0a1a3a}'
     # the captions the headings replace
-    '.ua-kr-auc .ey,#stages .section-kicker{display:none}'
+    '#stages .section-kicker{display:none}'
     # panels: auctions (search + its strip), the order, our cars (strip + stages), each in its own colour
     '.ua-kr-auc,.hero.ua-order-first,#stages{position:relative;margin:0 12px}'
     '.ua-kr-auc{' + FRAME % GREEN + ';border-bottom:0;border-radius:22px 22px 0 0;box-shadow:none;'
@@ -87,13 +98,22 @@ STYLE = (
     '.hero.ua-order-first{display:block;overflow:visible;' + FRAME % GOLD + ';'
     'background:linear-gradient(160deg,#2a1c05,#0f1828 60%)}.hero.ua-order-first .ua-order-shade{display:none}'
     '.hero.ua-order-first .ua-order-copy{max-width:none;width:auto}'
-    '#ua-own-strip{margin:0 12px;' + FRAME % BLUE + ';border-bottom:0;border-radius:22px 22px 0 0;box-shadow:none;'
-    'overflow:hidden;background:#0e1f45;min-height:calc(64.5vw + 136px)}'
-    '#ua-own-strip[hidden]{display:none}#ua-own-strip[hidden]~#stages{border-top:1px solid ' + BLUE + ';'
-    'border-radius:22px}'
-    '#ua-own-strip .korea-ticker{padding:14px 0 16px;background:#0e1f45}#ua-own-strip .kt-own{background:#13233a}'
-    '#stages{padding:22px 12px 26px;' + FRAME % BLUE + ';border-top:0;border-radius:0 0 22px 22px;'
-    'background:linear-gradient(180deg,#0e1f45,#0a1626 60%)}'
+    '#stages{padding:14px 12px 16px;' + FRAME % BLUE + ';background:linear-gradient(180deg,#0e1f45,#0a1626 60%)}'
+    # the owner's stage photos as a strip that turns slowly by itself (a finger moves it faster), owner 2026-11-30
+    '#stages .section-heading{display:none}'
+    '#stages .stage-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;'
+    'grid-template-columns:none;padding:0}#stages .stage-list::-webkit-scrollbar{display:none}'
+    '#stages .stage-list .stage-card{flex:0 0 88%;scroll-snap-align:start;margin:0;min-height:136px!important}'
+    # under it the strip of our cars: where each car is, large on its photo; the country small on the right
+    '#ua-own-strip{margin:12px -12px 0;min-height:calc(64.5vw + 87px)}#ua-own-strip[hidden]{display:none}'
+    '#ua-own-strip .korea-ticker{padding:0;background:transparent}#ua-own-strip .kt-own{background:#13233a}'
+    '#ua-own-strip .kt-star{display:none}'
+    '#ua-own-strip .kt-flag{left:auto;right:14px;padding:2px 8px 2px 6px;font-size:11px}'
+    '#ua-own-strip .kt-where{position:absolute;top:14px;left:14px;z-index:2;padding:6px 12px;border-radius:10px;'
+    'font-weight:800;font-size:15px;line-height:1.1;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}'
+    '.kt-where-kiev{background:#1f9d55}.kt-where-georgia{background:#c0392b}.kt-where-sea{background:#1e6fd9}'
+    '.kt-where-korea{background:#8e44ad}'
+    '#stages .outline-cta{margin-top:12px}'
     # the score legend tile (yellow, as large as a car card) goes to the end of the auction strip, small and dark:
     # the cars and their photos come first (owner 2026-11-30); it keeps a card's width on a phone and at least half a
     # card on a computer, so the strip's step (the first child's width) still moves one card on
@@ -106,28 +126,35 @@ STYLE = (
     # the auction week (yellow, half a phone screen above the first car) as a small dark list: day and car count;
     # the auction names stay on the country pages (owner 2026-11-30: «the plaque must be small, the photos large»)
     + K + '.kt-week{background:#13233a;color:#e9eef6;border:1px solid rgba(255,210,0,.35);padding:8px 12px;gap:4px}'
-    + K + '.kt-week .kt-cty-h,' + K + '.kt-week .kt-houses{display:none}'
-    + K + '.kt-week .kt-cty button{padding:4px 10px;font-size:12px;min-height:0;background:transparent;color:#e9eef6;'
+    + K + '.kt-week .kt-houses{display:none}'
+    + K + '.kt-week .kt-now{color:#3ddc84}'
+    + K + '.kt-week .kt-cty button{min-height:0;padding:6px 2px;font-size:12px;background:transparent;color:#e9eef6;'
     'border:1px solid rgba(255,210,0,.35)}'
+    + K + '.kt-week .kt-cty-n{color:#ffd200}'
     + K + '.kt-week .kt-cty button[aria-selected=true]{background:#ffd200;color:#0B1524}'
+    + K + '.kt-week .kt-cty button[aria-selected=true] .kt-cty-n{color:#0B1524}'
     + K + '.kt-week .kt-time{padding-bottom:2px;font-size:12px;color:#c9d3e0}'
     + K + '.kt-week .kt-wd{padding:3px 0;font-size:13px;color:#c9d3e0;border-top:1px solid rgba(255,255,255,.08)}'
     + K + '.kt-week .kt-wd .kt-num b{font-size:15px;color:#ffd200}'
-    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:calc(64.5vw + 424px)}'
-    '@media (min-width:601px){html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:480px}}'
-    '@media (min-width:601px){#ua-own-strip{min-height:228px}}'
+    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:calc(64.5vw + 540px)}'
+    '@media (min-width:601px){html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:586px}}'
+    '@media (min-width:601px){#ua-own-strip{min-height:200px}}'
     '@media (min-width:900px){'
     '.hb-head{margin:110px 40px 18px}.hb-head.hb-auc{margin-top:30px}'
     '.hb-head h1,.hb-head h2{font-size:34px}.hb-head p{font-size:17px}'
-    '.ua-kr-auc,.hero.ua-order-first,#stages,' + K.strip() + ',#ua-own-strip{margin:0 40px}'
-    '#stages{padding:30px 34px 40px}#ua-own-strip{min-height:419px}'
+    '.ua-kr-auc,.hero.ua-order-first,#stages,' + K.strip() + '{margin:0 40px}'
+    '#stages{padding:24px 34px 28px}#stages .stage-card{flex-basis:calc(50% - 5px)}'
+    '#ua-own-strip{margin:16px 0 0;min-height:370px}'
     # the auction week as one thin dark row: country buttons, then seven days with the car count
-    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:540px}'
-    + K + '.kt-week{max-width:none;margin:0 56px 16px;padding:8px 14px;display:flex;flex-direction:row;'
-    'align-items:center;gap:14px}'
+    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:646px}'
+    # first row: cars on the auctions now and the four country buttons with counts; then the week; then «Знайти авто»
+    + K + '.kt-week{max-width:none;margin:0 56px 16px;padding:10px 14px;display:flex;flex-flow:row wrap;'
+    'align-items:center;gap:8px 14px}'
     + K + '.kt-week .kt-time,' + K + '.kt-week .kt-jp-only{display:none}'
-    + K + '.kt-week .kt-cty{flex:0 0 auto;gap:4px;margin:0}'
-    + K + '.kt-week>[role=tabpanel]:not([hidden]){flex:1;display:flex;align-items:center;min-width:0}'
+    + K + '.kt-week .kt-cty{grid-template-columns:repeat(4,110px);margin:0}'
+    + K + '.kt-week>[role=tabpanel]:not([hidden]){flex:1 0 100%;display:flex;align-items:center;min-width:0;'
+    'border-top:1px solid rgba(255,255,255,.1);padding-top:6px}'
+    + K + '.kt-week .kt-find{flex:1 0 100%;margin:2px 0 0}'
     + K + '.kt-week .kt-wd{display:flex;flex-direction:column;align-items:center;flex:1;border:0;'
     'border-left:1px solid rgba(255,255,255,.12);padding:0 6px;font-size:12px;font-weight:600;line-height:1.2}'
     + K + '.kt-week .kt-wd .kt-num{text-align:center;font-size:11px}'
@@ -158,14 +185,16 @@ def _sections(html):
     if OPEN in html or html.count(AUCTIONS) != 1 or html.count(HERO) != 1 or html.count(STAGES) != 1:
         return html
     h1 = _between(html, H1_START, '</h1>')
-    if h1 is None or not html.index(HERO) < h1[0] < html.index(STAGES):
+    if h1 is None or not html.index(HERO) < h1[0] < html.index(STAGES) or html.find(CTA, html.index(STAGES)) < 0:
         return html
     html = html[:h1[0]] + html[h1[1]:]
     photo = _between(html, PHOTO, PHOTO_END)
     if photo is not None:
         html = html[:photo[0]] + html[photo[1]:]
     at = html.index(STAGES)
-    html = html[:at] + HEAD_OWN + STRIP + html[at:]
+    cta = html.find(CTA, at)
+    html = html[:cta + len('</div>')] + STRIP + html[cta + len('</div>'):]
+    html = html[:at] + HEAD_OWN + html[at:]
     at = html.index(HERO)
     html = html[:at] + HEAD_ORD + html[at:]
     at = html.index(AUCTIONS)
