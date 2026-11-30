@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "8c6e57acc2596cda2a81ea9f30bcef96ad49d451597a89e586be1ae4dd133399",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-11-30T15:18:05Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-11-30T15:31:05Z",
+  "heartbeat_at": "2026-11-30T15:31:05Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46447380009",
     "task_id": "JAPAN-SHEET-INSTALL-20261129",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 690.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 266.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46447380009-3d22f543f2a880c5",
   "production_transaction_path": "state/transactions/JAPAN-SHEET-INSTALL-20261129.3d22f543f2a880c52e5c56a9722fa8c1bfcf11e5c207387beb782e1d40d545f9.46447380009.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-9918cb22b45c14fd-91f38032279c5cb9",
   "receipt_path": "state/receipts/JAPAN-SHEET-INSTALL-20261129.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "72485404a9a084ba4dd57e80a405db4ed1562e1bb1461b647e2f29ef305e710a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/JAPAN-SHEET-INSTALL-20261129.json",
   "request_sha256": "3d22f543f2a880c52e5c56a9722fa8c1bfcf11e5c207387beb782e1d40d545f9",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "13c50f437050e4da5060cb8f303ea9adfbd1bde568a75a372ed62d39922183ec",
     "file_sha256": {
@@ -94,5 +117,5 @@
       "cloud/japan_sheet_001/ua_sheet_ai.py": "a689a0db201916367d65f1a2f6cb19ba77f4f1343bd41b48b0a88d5d7ed6b602"
     }
   },
-  "updated_at": "2026-11-30T15:18:05Z"
+  "updated_at": "2026-11-30T15:31:05Z"
 }
