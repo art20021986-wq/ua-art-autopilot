@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABFIX2-PREFLIGHT-20261130.a77308092a10c1e71b759ed4aa3957bd12cb625db2d1abdbd283fd7c83f41fe6.json",
+  "autostart_ledger_sha256": "d18162702f0886dd8509acfc290b4126fd69606c8fbca0c4f4ba81f9def4b4cf",
+  "autostart_source_commit": "805d847efa3334e039048821960c2e52d44daaf2",
+  "created_at": "2026-11-30T14:02:36Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-11-30T14:02:36Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46434223328",
+    "task_id": "CABFIX2-PREFLIGHT-20261130",
+    "task_sha256": "a77308092a10c1e71b759ed4aa3957bd12cb625db2d1abdbd283fd7c83f41fe6"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-6c7fc5de425e6ebf-1b87264cadec7943",
+  "receipt_path": "state/receipts/CABFIX2-PREFLIGHT-20261130.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CABFIX2-PREFLIGHT-20261130.json",
+  "request_sha256": "a77308092a10c1e71b759ed4aa3957bd12cb625db2d1abdbd283fd7c83f41fe6",
+  "resource_locks": [
+    "PATH_SCOPE:6c7fc5de425e6ebf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "9ea02cf0b969ef9a8d55a123bc76639c88a8ac80",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-11-30T14:02:36Z"
+}
