@@ -4,18 +4,8 @@ the next auction's car list (owner 30.11 07:24:09Z, event dceaeefd: Glovis allow
 
 Uploads this package to the existing private inbox, runs source_remote.py once in a
 temporary always-on task (removed after its receipt) and saves its report. No site,
-CRM, source or bot change."""Read-only probe (AUCTION-AUTO-FIX follow-up): the Lotte list as the installed collector reads it, for the cars whose
-name it cannot read; no bid is placed.
-
-Uploads this package to the existing private inbox, runs source_remote.py once in a
-temporary always-on task (removed after its receipt) and saves its report. No site,
 CRM, source or bot change.
-"""Read-only probe: one login to Hyundai Glovis (Autobell Smart Auction) with the owner's account and one read of
-the next auction's car list (owner 30.11 07:24:09Z, event dceaeefd: Glovis allowed it); no bid is placed.
-
-Uploads this package to the existing private inbox, runs source_remote.py once in a
-temporary always-on task (removed after its receipt) and saves its report. No site,
-CRM, source or bot change."""
+"""
 import hashlib
 import json
 import os
