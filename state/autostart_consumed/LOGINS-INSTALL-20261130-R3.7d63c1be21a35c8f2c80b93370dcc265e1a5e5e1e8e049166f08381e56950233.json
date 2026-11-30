@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-11-30T04:16:04Z",
+  "created_at": "2026-11-30T04:14:25Z",
+  "expires_at": "2026-11-30T06:04:25Z",
+  "launch_path": "tasks/launch/AUTO-LOGINS-INSTALL-20261130-R3-20261130T041425Z.json",
+  "launch_sha256": "d1c5e7b554d2a5794c5013045ee5509f43643bd57be9ba53018960ea1ae0dddf",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "logins-install-20261130-r3-20261130t041425z",
+  "nonce_reservation_path": "state/autostart_nonces/logins-install-20261130-r3-20261130t041425z.json",
+  "nonce_reservation_sha256": "3cab26d6fdb035a391215fb6abce448418e229a3d8fd157180a5b2f913830082",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/LOGINS-INSTALL-20261130-R3.production.json",
+  "production_approval_sha256": "f22afb58bc4b16e350ffeac6b6fb89938f7daad376fd4efba5929c75d8440204",
+  "production_required": true,
+  "request_path": "tasks/requests/LOGINS-INSTALL-20261130-R3.json",
+  "request_sha256": "7d63c1be21a35c8f2c80b93370dcc265e1a5e5e1e8e049166f08381e56950233",
+  "request_subject_sha256": "2845662602c6b30e886b9de828052ca22fe4771c0f14e62a64030038ab30f45a",
+  "run_id": "46352054677",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "68f6d0ec8376551671fa4a7a70e6abdf6184a399",
+  "status": "CONSUMED",
+  "task_id": "LOGINS-INSTALL-20261130-R3"
+}
