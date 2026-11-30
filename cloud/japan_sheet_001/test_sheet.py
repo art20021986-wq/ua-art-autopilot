@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """JAPAN-SHEET-001: sheet answer checking, request shape, photo strip and mirror."""
+import importlib.util
 import io
 import json
 from pathlib import Path
 import sys
 import unittest
 
-from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ua_car_photo as photo  # noqa: E402
@@ -26,6 +26,7 @@ def reply(answer, stop='end_turn'):
 
 
 def jpeg(width=200, height=100, left=(255, 0, 0)):
+    from PIL import Image
     image = Image.new('RGB', (width, height), (255, 255, 255))
     for x in range(width // 2):
         for y in range(height):
@@ -72,14 +73,17 @@ class SheetTests(unittest.TestCase):
             self.assertEqual(str(error.exception), code)
 
 
+@unittest.skipUnless(importlib.util.find_spec('PIL'), 'Pillow exists on the server (preview smoke checks it), not in CI')
 class PhotoTests(unittest.TestCase):
     def test_strip_cut_and_mirror(self):
+        from PIL import Image
         out = Image.open(io.BytesIO(photo.prepare(jpeg(), strip=0.1, mirror=True)))
         self.assertEqual(out.size, (200, 90))
         self.assertLess(out.getpixel((190, 40))[1], 60)
         self.assertGreater(out.getpixel((10, 40))[1], 200)
 
     def test_no_mirror_and_cut_limit(self):
+        from PIL import Image
         out = Image.open(io.BytesIO(photo.prepare(jpeg(), strip=0.9, mirror=False)))
         self.assertEqual(out.size, (200, 70))
         self.assertLess(out.getpixel((10, 40))[1], 60)
