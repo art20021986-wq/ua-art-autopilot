@@ -120,9 +120,9 @@ STYLE = (
     '.hb-head{margin:110px 40px 18px}.hb-head.hb-auc{margin-top:30px}'
     '.hb-head h1,.hb-head h2{font-size:34px}.hb-head p{font-size:17px}'
     '.ua-kr-auc,.hero.ua-order-first,#stages,' + K.strip() + ',#ua-own-strip{margin:0 40px}'
-    '#stages{padding:30px 34px 40px}#ua-own-strip{min-height:378px}'
+    '#stages{padding:30px 34px 40px}#ua-own-strip{min-height:419px}'
     # the auction week as one thin dark row: country buttons, then seven days with the car count
-    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:456px}'
+    'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:540px}'
     + K + '.kt-week{max-width:none;margin:0 56px 16px;padding:8px 14px;display:flex;flex-direction:row;'
     'align-items:center;gap:14px}'
     + K + '.kt-week .kt-time,' + K + '.kt-week .kt-jp-only{display:none}'
@@ -132,9 +132,14 @@ STYLE = (
     'border-left:1px solid rgba(255,255,255,.12);padding:0 6px;font-size:12px;font-weight:600;line-height:1.2}'
     + K + '.kt-week .kt-wd .kt-num{text-align:center;font-size:11px}'
     # the photos are what matters: larger strip photos on a computer (both strips)
+    # cards as on the big car sites: the photo on top, the description under it, three cars in a row, no empty space
+    # (owner 2026-11-30); the score tile at the end is a card's width, so the strip still steps one car
+    '#ua-korea-ticker .kt-item,#ua-own-strip .kt-item{flex-direction:column;align-items:stretch;width:360px;'
+    'padding:8px;box-sizing:border-box}'
     '#ua-korea-ticker .korea-ticker .kt-item img,#ua-own-strip .korea-ticker .kt-item img'
-    '{width:440px!important;height:330px!important}'
-    + K + '.kt-track>.kt-lead{width:400px}'
+    '{width:100%!important;height:auto!important;aspect-ratio:4/3}'
+    '#ua-korea-ticker .kt-body,#ua-own-strip .kt-body{min-width:0;padding:4px 6px 6px}'
+    + K + '.kt-track>.kt-lead{width:360px;box-sizing:border-box}'
     '#ua-korea-ticker .kt-body strong,#ua-own-strip .kt-body strong{font-size:20px}}'
     '</style>')
 
