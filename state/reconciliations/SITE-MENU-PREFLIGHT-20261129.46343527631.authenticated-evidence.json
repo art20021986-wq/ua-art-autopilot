@@ -1,0 +1,17 @@
+{
+  "cause": "preview expected /home/Carix/ua_korea_login.py on the server; the file is not installed (Korea packages only used it at build time)",
+  "claim_before_sha256": "c51919316d31e98f50b41854c037eb838e03ec11a3053066b9f90c7f8aceabb5",
+  "error": "remote read: missing file -> STANDARD execution failed",
+  "failed_step": "preview (remote read)",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96): read-only stale claims are cleared by the coordinator without asking",
+  "precedent": "state/reconciliations/AUCTION-AUTO-FIX-PREFLIGHT-20261129.46284320152.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-30T03:09:57+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "SITE-MENU-PREFLIGHT-20261130",
+  "run_id": "46343527631",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "SITE-MENU-PREFLIGHT-20261129"
+}
