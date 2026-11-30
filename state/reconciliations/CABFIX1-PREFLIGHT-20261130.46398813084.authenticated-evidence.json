@@ -1,0 +1,17 @@
+{
+  "cause": "read-only preview smoke check returned cabinet:false — session 51's smoke counted class 'ua-cab-head' exactly once, live page has it 9 times; fixed in R2",
+  "claim_before_sha256": "decc79f8a4ca9bdde6e7a7240854ec62a454bdda07df4c2f732584106c4a5309",
+  "error": "REMOTE_PREVIEW:DeploymentError:SMOKE_RESULT:cabinet:{\"cabinet\": false}",
+  "failed_step": "execute / standard / execute",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/SVCPRICES-PREFLIGHT-20261130.46360987113.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-11-30T11:01:59+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "CABFIX1-PREFLIGHT-20261130-R2 (session 51)",
+  "run_id": "46398813084",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "CABFIX1-PREFLIGHT-20261130"
+}
