@@ -148,8 +148,8 @@ def smoke(directory):
              'headings_in_order': home.count('class="hb-head hb-') == 3
                                   and home.index('class="hb-head hb-auc"') < home.index('class="ua-kr-auc"')
                                   < home.index('class="hb-head hb-ord"') < home.index('class="hero ua-order-first"')
-                                  < home.index('class="hb-head hb-own"') < home.index('id="ua-own-strip"')
-                                  < home.index('id="stages"'),
+                                  < home.index('class="hb-head hb-own"') < home.index('id="stages"')
+                                  < home.index('id="ua-own-strip"') < home.index('class="outline-cta"'),
              'h1': home.count('<h1') == 1 and '>Авто під замовлення</h1>' in home,
              'photo_gone': '<!--UA-HOME-PHOTO-V1-->' not in home,
              'v1_style_gone': '<!--UA-HOME-BLOCKS-V1-->' not in home,
