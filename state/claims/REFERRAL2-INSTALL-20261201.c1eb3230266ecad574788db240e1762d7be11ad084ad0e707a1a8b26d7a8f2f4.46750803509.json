@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "c6d64416ff90059d5e34aea5764fe8c84eb3f7128edf5564b6aec61bd76179e0",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T21:46:57Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-01T22:01:47Z",
+  "heartbeat_at": "2026-12-01T22:01:47Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46750803509",
     "task_id": "REFERRAL2-INSTALL-20261201",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 537.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 208.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 129.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46750803509-c1eb3230266ecad5",
   "production_transaction_path": "state/transactions/REFERRAL2-INSTALL-20261201.c1eb3230266ecad574788db240e1762d7be11ad084ad0e707a1a8b26d7a8f2f4.46750803509.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-298e049ced260143-9f180192b12f4b9a",
   "receipt_path": "state/receipts/REFERRAL2-INSTALL-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "153d834ec36cdc1ada5654c04fd26c4df49aa70d43ca4c3910c435a15ee38a8e",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/REFERRAL2-INSTALL-20261201.json",
   "request_sha256": "c1eb3230266ecad574788db240e1762d7be11ad084ad0e707a1a8b26d7a8f2f4",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "4e2dd6d84cc25885709f9126db51966bd6762bfc5b693b9274f57224f14ee3a7",
     "file_sha256": {
@@ -101,5 +132,5 @@
       "cloud/referral_002/ua_referrals_bot.py": "257d32158a027f56dc0e2d68ee1531743a2c6845fff199a3176e2912626c058b"
     }
   },
-  "updated_at": "2026-12-01T21:46:57Z"
+  "updated_at": "2026-12-01T22:01:47Z"
 }
