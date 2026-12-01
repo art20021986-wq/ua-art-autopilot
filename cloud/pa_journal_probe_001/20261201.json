@@ -1,0 +1,253 @@
+{
+  "always_on": {
+    "bot": {
+      "command_ok": true,
+      "enabled": true,
+      "http": 200,
+      "state": "Running"
+    },
+    "http": 200,
+    "tasks": [
+      {
+        "crm_bot_command": true,
+        "enabled": true,
+        "id": 266084,
+        "state": "Running"
+      },
+      {
+        "crm_bot_command": false,
+        "enabled": true,
+        "id": 270984,
+        "state": "Running"
+      },
+      {
+        "crm_bot_command": false,
+        "enabled": true,
+        "id": 285742,
+        "state": "Starting"
+      },
+      {
+        "crm_bot_command": false,
+        "enabled": true,
+        "id": 286223,
+        "state": "Running"
+      },
+      {
+        "crm_bot_command": false,
+        "enabled": true,
+        "id": 286266,
+        "state": "Running"
+      }
+    ]
+  },
+  "bot_github": {
+    "enabled": true,
+    "id_ok": true,
+    "state": "Running"
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 404.286664,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "github_token_sha8": "cb9958c0",
+  "journals": {
+    "cabfix4-0fa8654fe93ab877c2e8a64aaa4b96f1ec0fc40cc32630f4e7e5a27c9a5ea487/runs/46603268258/receipt-preview.json": {
+      "mode": "preview",
+      "mtime": "2026-12-01T08:09:16Z",
+      "run_id": "46603268258",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-3e37bae0007b68f4c1d29f4d4db0032e47ceebe999e68912044846cde5e5e4ad/runs/46608783194/receipt-preview.json": {
+      "mode": "preview",
+      "mtime": "2026-12-01T08:45:56Z",
+      "run_id": "46608783194",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-3e37bae0007b68f4c1d29f4d4db0032e47ceebe999e68912044846cde5e5e4ad/runs/46610458405/receipt-backup.json": {
+      "mode": "backup",
+      "mtime": "2026-12-01T08:56:45Z",
+      "run_id": "46610458405",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-727534b557d65be515cd505304c84f15b99aa21272d5a41e6846fdd48f5b1e8d/backups/b6689f98b53345ff82a5522739334d1a022326154717f89f97b0b54007a87622/journal-instal": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mtime": "2026-12-01T10:31:49Z",
+      "stage": "FINISHED",
+      "status": "FAIL"
+    },
+    "cabfix4-727534b557d65be515cd505304c84f15b99aa21272d5a41e6846fdd48f5b1e8d/backups/b6689f98b53345ff82a5522739334d1a022326154717f89f97b0b54007a87622/journal-rollba": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mtime": "2026-12-01T10:37:42Z",
+      "stage": "FINISHED",
+      "status": "FAIL"
+    },
+    "cabfix4-727534b557d65be515cd505304c84f15b99aa21272d5a41e6846fdd48f5b1e8d/runs/46623493746/receipt-preview.json": {
+      "mode": "preview",
+      "mtime": "2026-12-01T10:17:41Z",
+      "run_id": "46623493746",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-727534b557d65be515cd505304c84f15b99aa21272d5a41e6846fdd48f5b1e8d/runs/46625541655/receipt-backup.json": {
+      "mode": "backup",
+      "mtime": "2026-12-01T10:26:11Z",
+      "run_id": "46625541655",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-727534b557d65be515cd505304c84f15b99aa21272d5a41e6846fdd48f5b1e8d/runs/46625541655/receipt-install.json": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mode": "install",
+      "mtime": "2026-12-01T10:31:49Z",
+      "run_id": "46625541655",
+      "stage": null,
+      "status": "FAIL"
+    },
+    "cabfix4-727534b557d65be515cd505304c84f15b99aa21272d5a41e6846fdd48f5b1e8d/runs/46625541655/receipt-rollback.json": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mode": "rollback",
+      "mtime": "2026-12-01T10:37:42Z",
+      "run_id": "46625541655",
+      "stage": null,
+      "status": "FAIL"
+    },
+    "cabfix4-ab2866455457430e1ec48b33dbf3b689efb3b99a65eb0150b8b7ae21fe96b9b6/backups/49274ebd5f19f96f863875abd0ecf31123e75c378bcb644bb8b9c2dc2d428f25/journal-instal": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mtime": "2026-12-01T11:39:51Z",
+      "stage": "FINISHED",
+      "status": "FAIL"
+    },
+    "cabfix4-ab2866455457430e1ec48b33dbf3b689efb3b99a65eb0150b8b7ae21fe96b9b6/backups/49274ebd5f19f96f863875abd0ecf31123e75c378bcb644bb8b9c2dc2d428f25/journal-rollba": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mtime": "2026-12-01T11:44:19Z",
+      "stage": "FINISHED",
+      "status": "FAIL"
+    },
+    "cabfix4-ab2866455457430e1ec48b33dbf3b689efb3b99a65eb0150b8b7ae21fe96b9b6/runs/46635169347/receipt-preview.json": {
+      "mode": "preview",
+      "mtime": "2026-12-01T11:25:40Z",
+      "run_id": "46635169347",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-ab2866455457430e1ec48b33dbf3b689efb3b99a65eb0150b8b7ae21fe96b9b6/runs/46636591263/receipt-backup.json": {
+      "mode": "backup",
+      "mtime": "2026-12-01T11:36:08Z",
+      "run_id": "46636591263",
+      "stage": null,
+      "status": "PASS"
+    },
+    "cabfix4-ab2866455457430e1ec48b33dbf3b689efb3b99a65eb0150b8b7ae21fe96b9b6/runs/46636591263/receipt-install.json": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mode": "install",
+      "mtime": "2026-12-01T11:39:51Z",
+      "run_id": "46636591263",
+      "stage": null,
+      "status": "FAIL"
+    },
+    "cabfix4-ab2866455457430e1ec48b33dbf3b689efb3b99a65eb0150b8b7ae21fe96b9b6/runs/46636591263/receipt-rollback.json": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "error": "TransportError:HTTP_403",
+      "mode": "rollback",
+      "mtime": "2026-12-01T11:44:19Z",
+      "run_id": "46636591263",
+      "stage": null,
+      "status": "FAIL"
+    },
+    "googleid-ab7b203ab77fae2281c9eceed977e617e6a62e5c3a0edc6de4e13549e9a9423e/backups/b9aca7d3f7b6969066f82b71c361d2d57587c53381b80623b6d353456c9e5337/journal-insta": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "installed": true,
+      "mtime": "2026-12-01T07:48:03Z",
+      "stage": "FINISHED",
+      "status": "PASS"
+    },
+    "googleid-ab7b203ab77fae2281c9eceed977e617e6a62e5c3a0edc6de4e13549e9a9423e/runs/46597239672/receipt-preview.json": {
+      "mode": "preview",
+      "mtime": "2026-12-01T07:23:27Z",
+      "run_id": "46597239672",
+      "stage": null,
+      "status": "PASS"
+    },
+    "googleid-ab7b203ab77fae2281c9eceed977e617e6a62e5c3a0edc6de4e13549e9a9423e/runs/46598700792/receipt-backup.json": {
+      "mode": "backup",
+      "mtime": "2026-12-01T07:37:45Z",
+      "run_id": "46598700792",
+      "stage": null,
+      "status": "PASS"
+    },
+    "googleid-ab7b203ab77fae2281c9eceed977e617e6a62e5c3a0edc6de4e13549e9a9423e/runs/46598700792/receipt-install.json": {
+      "crm_resume": {
+        "enabled": true,
+        "id": 266084,
+        "state": "running"
+      },
+      "installed": true,
+      "mode": "install",
+      "mtime": "2026-12-01T07:48:03Z",
+      "run_id": "46598700792",
+      "stage": null,
+      "status": "PASS"
+    },
+    "googleid-ab7b203ab77fae2281c9eceed977e617e6a62e5c3a0edc6de4e13549e9a9423e/runs/46598700792/receipt-verify.json": {
+      "mode": "verify",
+      "mtime": "2026-12-01T07:51:56Z",
+      "run_id": "46598700792",
+      "stage": null,
+      "status": "PASS"
+    }
+  },
+  "mode": "probe",
+  "now": "2026-12-01T11:59:33Z",
+  "remote_write_count": 0,
+  "run_id": "46640833642",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "PAJOURNAL-PROBE-20261201"
+}
