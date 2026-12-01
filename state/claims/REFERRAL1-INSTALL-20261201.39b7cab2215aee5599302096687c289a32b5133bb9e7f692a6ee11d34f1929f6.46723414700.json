@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "87f5050dfb8ca48edc2cffa44cde08dde993bc16e687cf4a03d6f4f00daefee9",
   "autostart_source_commit": "7278391696093b49d9d364c1a74a2312a421bf3f",
   "created_at": "2026-12-01T19:13:26Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "37faba9e895ee92841a138c0432c3e6f30e88e731ccf4604e7be2c0c2c3873ca",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T19:13:26Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-01T19:15:13Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46723414700",
     "task_id": "REFERRAL1-INSTALL-20261201",
     "task_sha256": "39b7cab2215aee5599302096687c289a32b5133bb9e7f692a6ee11d34f1929f6"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 99.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 90.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 102.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46723414700-39b7cab2215aee55",
+  "production_transaction_path": "state/transactions/REFERRAL1-INSTALL-20261201.39b7cab2215aee5599302096687c289a32b5133bb9e7f692a6ee11d34f1929f6.46723414700.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-c724cbe5d32ebfa3-d0c2ab6ca1e97783",
   "receipt_path": "state/receipts/REFERRAL1-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,39 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "a0946f6837c2c3d1b7e28efef9ddcf892c46d766",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 477.972,
+    "allowed": true,
+    "evidence_path": "state/storage/REFERRAL1-INSTALL-20261201.json",
+    "evidence_sha256": "2efc85fe850cd7b27a0b9a62429ec822e512ca2646d0cd5a5b28799a9ec1e4cf",
+    "free_bytes": 14794128896,
+    "heavy": true,
+    "measured_at": "2026-12-01T19:07:12.798900+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 57.731060297142854
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T19:13:26Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "3ee5c80da05cd6d3eef07d049bd59243cb79f40b06c44d01500bde731d394e89",
+    "file_sha256": {
+      "cloud/referral_001/cabinet_referral.py": "331e1c6c9d4da55b283d61e4f7713f27424b91e267e8b798da29760b01b9cff7",
+      "cloud/referral_001/candidate_builder.py": "aea64201009c79669fe10da37a748ca3026bf10e39c4ed5e794f492b360a0f33",
+      "cloud/referral_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/referral_001/deployment_bootstrap.py": "2a549a0353292eff87cb4fa6b0add8f81eb934991bfa27a902ba266dd58f5530",
+      "cloud/referral_001/deployment_remote.py": "1de4e53a4480daf817afecb2c949b09ba4f103d0f47eb2256898d4136ca26872",
+      "cloud/referral_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/referral_001/deployment_transport.py": "622ebcd569c03e6e6eae28f89a4808018a1f2ba91e8cc081e7ca8aac8114f71e",
+      "cloud/referral_001/make_release.py": "8f7141168bbbf17ecc3c421d5137af6920b468e2026a191de617dacdd205860c",
+      "cloud/referral_001/release_constants.py": "078d3e125285c5e713de82842238443cf846bf0a6cea94f331fff49d761c1bc7",
+      "cloud/referral_001/test_deployment.py": "2bbc24cd703350658f6988d49db12489b1e2ec6a3b3a4f9e2fe66e90bd4da0ce",
+      "cloud/referral_001/test_referral.py": "09d358b5c32db43d75362f582efbbb7ae7fd96328b76b7a747fcff90cd612c29",
+      "cloud/referral_001/ua_lot_alerts_web.py": "2ba7e1bbf0bb39eafadd7f16d86290f23f774167c5664337905d00726a6303fa",
+      "cloud/referral_001/ua_referrals.py": "541cb0b7e45aaa17af9f4c6a55fce6d0b8302fcf322f1053c884cb258623bcb9"
+    }
+  },
+  "updated_at": "2026-12-01T19:15:13Z"
 }
