@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/PAHEALTH-PROBE-20261201.d7da2c40598656496d8254dc33b3501fee32c1ac68b10274d4b83ba8da47f033.json",
+  "autostart_ledger_sha256": "2d27ce97201eacbd6e6f33d908ed2e0535b91ddd1f30202f2cc386ad279546d1",
+  "autostart_source_commit": "bded39360e98a6597e33f0e50ddc49934c7df0a3",
+  "created_at": "2026-12-01T11:11:02Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46633609946",
+    "task_id": "PAHEALTH-PROBE-20261201",
+    "task_sha256": "d7da2c40598656496d8254dc33b3501fee32c1ac68b10274d4b83ba8da47f033"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-ffb2f543490343c0-17656ab23b2247ce",
+  "request_path": "tasks/requests/PAHEALTH-PROBE-20261201.json",
+  "resource_locks": [
+    "PATH_SCOPE:ffb2f543490343c0"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
