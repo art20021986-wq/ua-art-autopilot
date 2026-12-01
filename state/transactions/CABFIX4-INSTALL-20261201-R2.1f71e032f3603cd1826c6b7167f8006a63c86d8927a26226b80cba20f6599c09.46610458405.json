@@ -11,7 +11,9 @@
   "request_sha256": "1f71e032f3603cd1826c6b7167f8006a63c86d8927a26226b80cba20f6599c09",
   "run_id": "46610458405",
   "schema_version": "UA-ART-PRODUCTION-TRANSACTION-2",
-  "status": "PREPARING",
+  "status": "ROLLED_BACK",
   "task_id": "CABFIX4-INSTALL-20261201-R2",
-  "transaction_id": "tx-46610458405-1f71e032f3603cd1"
+  "transaction_id": "tx-46610458405-1f71e032f3603cd1",
+  "closed_at": "2026-12-01T09:58:00+00:00",
+  "close_reason": "EMERGENCY_HALT lifted: backup step failed on NETWORK_TimeoutError before any production write (rollback reserved false, performed false); transaction never opened (opened_at null, backup_manifest null); aborted-backup reconciliation per coordinator.md p.21. Owner «Да» event 9454c99d-d424-44e6-a4ce-71908b9f5011."
 }

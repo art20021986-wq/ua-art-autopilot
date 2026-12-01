@@ -1,0 +1,19 @@
+{
+  "cause": "CRITICAL install backup step: deployment_transport NETWORK_TimeoutError reading PythonAnywhere API; transient network, not code",
+  "transaction_before_sha256": "44b26ecb1dc76b0f1a0fe6002dbe95d442bf692f3f027617d2192756f48c3210",
+  "error": "ExecutionContractError: BACKUP_CONTROLLER_FAILED:1 (NETWORK_TimeoutError)",
+  "failed_step": "backup (controller_production/open/finalize skipped)",
+  "halt_commit": "277e1022e47037f4eb67bd753197adf012218338",
+  "owner_approval": "owner «Да» event 9454c99d-d424-44e6-a4ce-71908b9f5011 (ios, 2026-12-01T09:57:16Z, coordinator session_012KEXaZx6gDbXtgCqsfJVf5)",
+  "precedent": "state/reconciliations (coordinator.md p.18 approved-task, p.21 close PREPARING)",
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-01T09:58:00+00:00",
+  "rollback_performed": false,
+  "rollback_reserved": false,
+  "run_id": "46610458405",
+  "site_or_crm_written": false,
+  "kabinet_html_sha256": "6163474972fd8d3c4eb01bd2081fd96da2074936bd32656aeb05599eca5c34e1",
+  "task_class": "CRITICAL",
+  "task_id": "CABFIX4-INSTALL-20261201-R2",
+  "transaction_closed_to": "ROLLED_BACK"
+}
