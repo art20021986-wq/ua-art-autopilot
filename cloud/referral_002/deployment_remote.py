@@ -137,15 +137,17 @@ after, root = sys.argv[1], sys.argv[2]
 sys.path[:0] = [after, root]
 import ua_referrals as referrals, ua_referrals_bot as bot, ua_auction_bids_bot as bids_bot, ua_lot_alerts_web as web
 import ua_client_invite as invites, ua_auction_clients as clients
-with tempfile.TemporaryDirectory(dir='/tmp') as folder:
+with tempfile.TemporaryDirectory(dir='/tmp', ignore_cleanup_errors=True) as folder:
     folder = pathlib.Path(folder)
     referrals.DB, invites.DB, clients.DB = folder / 'r.db', folder / 'i.db', folder / 'c.db'
     crm = folder / 'crm.db'
-    with sqlite3.connect(crm) as db:
-        db.execute('CREATE TABLE crm_orders (id INTEGER, phone TEXT, created_at TEXT, subject TEXT)')
-        db.execute('CREATE TABLE crm_pay_car (order_id INTEGER, title TEXT, lot_url TEXT)')
-        db.execute("INSERT INTO crm_orders VALUES (1, '0991112233', '2026-12-01T10:00', 'договір')")
-        db.execute("INSERT INTO crm_pay_car VALUES (1, 'Kia K5', 'https://www.encar.com/x')")
+    db = sqlite3.connect(crm)
+    db.execute('CREATE TABLE crm_orders (id INTEGER, phone TEXT, created_at TEXT, subject TEXT)')
+    db.execute('CREATE TABLE crm_pay_car (order_id INTEGER, title TEXT, lot_url TEXT)')
+    db.execute("INSERT INTO crm_orders VALUES (1, '0991112233', '2026-12-01T10:00', 'договір')")
+    db.execute("INSERT INTO crm_pay_car VALUES (1, 'Kia K5', 'https://www.encar.com/x')")
+    db.commit()
+    db.close()
     me = '+380000000055'
     clients.create('Петренко', 'Іван', me, 'i@example.com', '—', 0)
     referrals.invite(me, {'surname': 'Бондар', 'name': 'Ігор', 'phone': '+380991112233'})
