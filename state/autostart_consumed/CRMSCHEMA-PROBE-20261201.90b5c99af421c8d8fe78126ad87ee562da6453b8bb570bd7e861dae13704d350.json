@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T17:57:56Z",
+  "created_at": "2026-12-01T17:56:29Z",
+  "expires_at": "2026-12-01T19:51:29Z",
+  "launch_path": "tasks/launch/AUTO-CRMSCHEMA-PROBE-20261201-20261201T175629Z.json",
+  "launch_sha256": "18f2e0b136e7b37b8be386ce7c69dca25d614f17c680ccefe8ffc88d3e671c44",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crmschema-probe-20261201-20261201t175629z",
+  "nonce_reservation_path": "state/autostart_nonces/crmschema-probe-20261201-20261201t175629z.json",
+  "nonce_reservation_sha256": "eccec9c3a7344bfd410482532b1b85a48ba71e50d46e037ca279c0ee35ea2d40",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRMSCHEMA-PROBE-20261201.json",
+  "request_sha256": "90b5c99af421c8d8fe78126ad87ee562da6453b8bb570bd7e861dae13704d350",
+  "request_subject_sha256": "",
+  "run_id": "46709006240",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "c6cdf3bf8bb4e6e26cd9a72c789066760cc562e0",
+  "status": "CONSUMED",
+  "task_id": "CRMSCHEMA-PROBE-20261201"
+}
