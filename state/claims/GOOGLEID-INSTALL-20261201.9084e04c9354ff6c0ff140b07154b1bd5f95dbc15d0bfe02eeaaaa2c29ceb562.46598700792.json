@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "ecd1fe409c3de8c6f91436b65d33d7511276168647e017fdce83c979164449fa",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T07:32:29Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T07:38:43Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46598700792",
     "task_id": "GOOGLEID-INSTALL-20261201",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46598700792-9084e04c9354ff6c",
   "production_transaction_path": "state/transactions/GOOGLEID-INSTALL-20261201.9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562.46598700792.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d359bc7b137024ac-b184000c5de55836",
   "receipt_path": "state/receipts/GOOGLEID-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/google_id_001/test_deployment.py": "a1d7abc966569d6a66200664cb28c9b6b43c45c5c0b0a93bb652f72890863f41"
     }
   },
-  "updated_at": "2026-12-01T07:32:29Z"
+  "updated_at": "2026-12-01T07:38:43Z"
 }
