@@ -179,7 +179,7 @@ def smoke(directory):
     page = (directory/'after'/'video'/'kabinet.html').read_text(encoding='utf-8')
     value['cabinet'] = (all(page.count(mark) == 1 for mark in ('id="ua-manager-v11-js"', 'data-tab="ref"', 'id="mr-ref"',
                                                                 'id="ua-cab-ref-v1-js"', 'id="ua-cab-search-v1-js"',
-                                                                'id="ua-cab-mirror-v4-js"', 'id="ua-cab-join-v1-js"'))
+                                                                'id="ua-cab-mirror-v4-js"', 'id="ua-cab-join-v2-js"'))
                         and 'ua-manager-v10' not in page)
     expected = {'due': [1, 0], 'text': '🎁 <b>Ігор Бондар</b> оформив перше авто (🇰🇷 Корея · Kia K5), порекомендував '
                                       '<b>Петренко Іван</b> → <b>$100 до виплати</b> Петренко Іван',

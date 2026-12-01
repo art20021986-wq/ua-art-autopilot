@@ -97,7 +97,7 @@ class PageTests(unittest.TestCase):
         import candidate_builder as builder
         page = builder.page((HERE / 'fixtures' / 'kabinet.html').read_text(encoding='utf-8'))
         for mark in ('id="ua-manager-v11-js"', 'data-tab="ref"', 'id="mr-ref"', 'id="ua-cab-ref-v1-js"',
-                     'id="ua-cab-search-v1-js"', 'id="ua-cab-mirror-v4-js"', 'id="ua-cab-join-v1-js"'):
+                     'id="ua-cab-search-v1-js"', 'id="ua-cab-mirror-v4-js"', 'id="ua-cab-join-v2-js"'):
             self.assertEqual(page.count(mark), 1, mark)
         self.assertNotIn('ua-manager-v10', page)
 
