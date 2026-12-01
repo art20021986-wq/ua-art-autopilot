@@ -92,6 +92,24 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(memory[s.digest('13579')]['glovis'], 'ok')
         self.assertEqual(self.sites.stat().st_mode & 0o777, 0o600)
 
+    def test_no_auction_scheduled_skips_the_list_and_reports_the_fields(self):
+        browser = FakeBrowser()
+        base = browser.fetch
+
+        def fetch(path, body=None):
+            if path == '/api/autoauction/selectNextAuctionInfo.do':
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'},
+                                        'data': {'auctId': None, 'auctDt': '', 'auctStat': 'READY'}})
+            return base(path, body)
+
+        browser.fetch = fetch
+        value = self.run_report(browser)
+        self.assertEqual(value['status'], 'PASS')
+        self.assertEqual(value['auction']['exhibit'], {'skipped': 'NO_AUCT_ID', 'auct_id': 'null'})
+        self.assertEqual(value['auction']['next']['fields']['data.auctStat'], 'READY')
+        self.assertNotIn('/api/autoauction/selectExhibitCarList.do', [p for p, _ in browser.log])
+
     def test_second_step_code_stops_before_token_and_is_not_retried(self):
         browser = FakeBrowser(member='0030')
         self.assertEqual(self.run_report(browser)['status'], 'STOPPED_SECOND_STEP')
@@ -100,6 +118,15 @@ class ProbeTests(unittest.TestCase):
         again = FakeBrowser()
         self.assertEqual(self.run_report(again)['status'], 'NO_ACCOUNT_TO_TRY')  # never the same twice
         self.assertEqual(again.log, [])  # and never the Lotte-working account (coordinator 30.11)
+
+    def test_ok_account_is_retried_but_captcha_is_not(self):
+        lotte = {s.digest('31007'): {'lotte': 'ok'}}  # the Lotte account is still never tried
+        self.sites.write_text(json.dumps(dict(lotte, **{s.digest('13579'): {'glovis': 'ok', 'at': 1}})))
+        self.assertEqual(self.run_report(FakeBrowser())['status'], 'PASS')  # a proven login may be read again
+        self.sites.write_text(json.dumps(dict(lotte, **{s.digest('13579'): {'glovis': 'captcha', 'at': 1}})))
+        again = FakeBrowser()
+        self.assertEqual(self.run_report(again)['status'], 'NO_ACCOUNT_TO_TRY')  # an SMS/captcha mark is not
+        self.assertEqual(again.log, [])
 
     def test_refusal_is_one_attempt(self):
         browser = FakeBrowser(check='MBR4001')

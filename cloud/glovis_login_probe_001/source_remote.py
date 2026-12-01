@@ -190,8 +190,11 @@ def accounts(path=LOGINS):
 # (SYS9999) — the login/password were accepted (checkMemberType 000, member 0120), so a retry risks no wrong-password
 # lockout. For this run a prior 'refused'/'error' Glovis mark is retried; a captcha/SMS mark is not, the Lotte account
 # is never used, and it stays one login attempt for one account.
+# 2026-12-01 ~10:0xZ: R3 logged in (token 'SUCCESS') but the next auction had no id and no car list. An 'ok' mark is the
+# safest case to repeat — the credentials are proven and member 0120 is a direct login — so a repeat read is allowed to
+# find out whether an auction is simply not scheduled yet; captcha/SMS marks are still never repeated.
 FORCE_RETRY = True
-RETRYABLE = ('refused', 'error') if FORCE_RETRY else ('error',)
+RETRYABLE = ('ok', 'refused', 'error') if FORCE_RETRY else ('error',)
 
 
 def choose(found, memory):
@@ -298,6 +301,20 @@ def lists(value):
     return found
 
 
+def scalars(value, prefix='', out=None):
+    """The scalar leaves of an API answer, by dotted name — to find the auction id and its fields when no list is there."""
+    out = {} if out is None else out
+    if isinstance(value, dict):
+        for key, item in value.items():
+            scalars(item, (prefix + '.' + key).lstrip('.'), out)
+    elif isinstance(value, list):
+        if value and isinstance(value[0], dict):
+            scalars(value[0], prefix + '[0]', out)
+    elif len(out) < 80 and prefix:
+        out[prefix] = value
+    return out
+
+
 def login(browser, account, secrets):
     value1, value2, iv = site_config(browser)
     body = {'mbId': account['login'], 'mbPwdEnc': cryptojs_encrypt(account['password'], value1), 'auctMb': '0120',
@@ -336,14 +353,16 @@ def auction(browser, secrets):
     status, text = browser.fetch('/api/autoauction/selectNextAuctionInfo.do')
     value, code = answer(text)
     found = {'next': {'http': status, 'returncd': code, 'keys': sorted(value)[:40],
+                      'fields': {k: clean(v, secrets) for k, v in scalars(value).items()},
                       'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}}
     auct = re.search(r'"auctId"\s*:\s*"?([\w-]+)', text)
-    if not auct:
-        found['exhibit'] = {'skipped': 'NO_AUCT_ID'}
+    ident = auct.group(1) if auct else ''
+    if ident in ('', 'null', 'None'):  # no auction scheduled now: the id came back empty/null, so there is no list to read
+        found['exhibit'] = {'skipped': 'NO_AUCT_ID', 'auct_id': clean(ident, secrets)}
         return found
-    status, text = browser.fetch('/api/autoauction/selectExhibitCarList.do?auctId=' + urllib.parse.quote(auct.group(1)))
+    status, text = browser.fetch('/api/autoauction/selectExhibitCarList.do?auctId=' + urllib.parse.quote(ident))
     value, code = answer(text)
-    found['exhibit'] = {'http': status, 'returncd': code, 'auct_id': clean(auct.group(1), secrets),
+    found['exhibit'] = {'http': status, 'returncd': code, 'auct_id': clean(ident, secrets),
                         'keys': sorted(value)[:40], 'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}
     return found
 
