@@ -79,6 +79,18 @@ class RemoteTests(unittest.TestCase):
         with patch.object(remote, 'LOGINS', Path(self.temp.name) / 'none.json'):
             self.assertEqual(remote.report()['status'], 'NO_ACCOUNT')
 
+    def test_second_step_signs(self):
+        class Page:
+            def __init__(self, html, text):
+                self.page_source, self.text = html, text
+
+            def execute_script(self, script):
+                return self.text
+        self.assertFalse(remote.second_step(Page('<img src="/_next/image?url=%2Fassets%2Flogo.webp">', 'Sign in')))
+        self.assertTrue(remote.second_step(Page('<script src="https://www.google.com/recaptcha/api.js">', '')))
+        self.assertTrue(remote.second_step(Page('', 'Введите код подтверждения из письма')))
+        self.assertTrue(remote.second_step(Page('', 'Enter your 2FA code')))
+
     def test_logins_file_never_written(self):
         source = (Path(__file__).resolve().parent / 'source_remote.py').read_text(encoding='utf-8')
         for word in ('LOGINS.write', 'SITES.write', "open(LOGINS", '/api/v1/auth/login', 'user-agent='):
@@ -95,7 +107,7 @@ class RemoteTests(unittest.TestCase):
 
 
 class ControllerTests(unittest.TestCase):
-    TASK = 'AUTOCJ-PROBE-20261201-R2'
+    TASK = 'AUTOCJ-PROBE-20261201-R3'
 
     def test_execute_writes_evidence_and_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -115,7 +127,7 @@ class ControllerTests(unittest.TestCase):
                     return {}
 
             receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'b' * 64)
-            self.assertEqual(receipt['evidence_path'], 'cloud/autocj_probe_001/20261201-R2.json')
+            self.assertEqual(receipt['evidence_path'], 'cloud/autocj_probe_001/20261201-R3.json')
 
 
 if __name__ == '__main__':
