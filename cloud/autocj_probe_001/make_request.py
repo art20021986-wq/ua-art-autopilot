@@ -22,19 +22,23 @@ def request(day):
     task = 'AUTOCJ-PROBE-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Read-only probe for AUTOCJ-001 (owner 2026-12-01: his own AutoCJ purchases become CRM drafts, checked once '
-                       'a day). Bounded run in the existing private inbox: upload this package, run source_remote.py once '
-                       'in a temporary always-on task (removed after its receipt; never the CRM bot) which checks whether a '
-                       'headless Chrome can be started from python3.10 (selenium or playwright import, browser and driver '
-                       'binaries, one blank page), whether the public AutoCJ login page opens from the server (one GET), '
-                       'and whether the AI key file exists (existence only, not read). No AutoCJ login, no source, CRM, '
-                       'HTML, media or bot change.',
+        'description': 'Read-only probe, AUTOCJ-001 step 2 (owner 2026-12-01T20:40:04Z, session 52 chat, event '
+                       '663af48d-da64-46bf-b9ef-e2d982bacfb1: «Один раз захожу в ваш кабинет AutoCJ, только читаю историю '
+                       'покупок и карточку Nissan Note NE12-212514, на сайт и в CRM ничего не пишу. Запускать?» — «Да»; '
+                       'coordinator conditions). Bounded run in the existing private inbox: upload this package, run '
+                       'source_remote.py once in a temporary always-on task (removed after its receipt; never the CRM bot). '
+                       'One login to autocj.co.jp in headless Chrome (its own User-Agent) with the owner account he saved in '
+                       'the bot (auction_logins.json, read only; accounts already working on Lotte skipped; one attempt per '
+                       'account, stop at the first success; stop without retry on a captcha, code or block); then one read of '
+                       'the my-page and purchases pages and the Nissan Note NE12-212514 page (cleaned text, photo count). No '
+                       'login or password in the report; no download, no AI call; no account, site, CRM, source, HTML, media '
+                       'or bot change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
         'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
-        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'AutoCJ tech probe'}
+        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'AutoCJ login probe'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))
