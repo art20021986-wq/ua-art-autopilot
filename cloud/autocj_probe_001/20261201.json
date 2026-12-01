@@ -1,0 +1,40 @@
+{
+  "ai_key_file": false,
+  "binaries": {
+    "chrome": null,
+    "chromedriver": "/usr/local/bin/chromedriver ChromeDriver 131.0.6778.85 (3d81e41b6f3ac8bcae63b32e8145c9eb0cd60a2d-refs/branch",
+    "chromium": "/usr/bin/chromium Chromium 131.0.6778.204 for Linux Mint",
+    "chromium-browser": null,
+    "firefox": null,
+    "geckodriver": null,
+    "google-chrome": null,
+    "google-chrome-stable": null
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 1644.215275,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "mode": "probe",
+  "modules": {
+    "playwright": "missing:ModuleNotFoundError",
+    "selenium": "4.26.1"
+  },
+  "now": "2026-12-01T16:57:15Z",
+  "plain_page": {
+    "bytes": 383981,
+    "status": 200
+  },
+  "remote_write_count": 0,
+  "run_id": "46696509291",
+  "safe_to_stop": true,
+  "selenium_page": {
+    "bytes": 393911,
+    "captcha": false,
+    "password_field": true,
+    "started": true,
+    "title": "Sign in | Autocom Japan"
+  },
+  "status": "PASS",
+  "task_id": "AUTOCJ-PROBE-20261201"
+}
