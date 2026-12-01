@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T19:45:19Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T19:45:19Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T19:50:49Z",
+  "heartbeat_at": "2026-12-01T19:50:49Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46729459419",
     "task_id": "CRMBOTSRC-PROBE-20261201",
     "task_sha256": "eaf8d4a0cc7332e997496b66d5aab94ed40e999f746e1fb29cca357b5622de90"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRMBOTSRC-PROBE-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "9f142ed3c5c30d5b4efa8b0c54e5a24db0c3d3466e85dd74a1c91b2572664f74",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRMBOTSRC-PROBE-20261201.json",
   "request_sha256": "eaf8d4a0cc7332e997496b66d5aab94ed40e999f746e1fb29cca357b5622de90",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "3ecbcc5097dbfc404e5b2d52d833ceb1233d67f5",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90721247232,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.457
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T19:45:19Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "17690c3c269702ec52f1bbacaec12c5538640e4f80b0b7d10e04ffe2efbbfe53",
+    "file_sha256": {
+      "cloud/crmbot_src_probe_001/bootstrap.py": "6ebbba088015b25e58acb4afbe9c6c53c337501d76aac753648a47a99534c5a0",
+      "cloud/crmbot_src_probe_001/make_request.py": "525d9410cdcec13a9d916fe54d7863a636fdf98d760e59ceff11817ad269f23e",
+      "cloud/crmbot_src_probe_001/source_remote.py": "0398ba1bedb57ad48f35e883bd46661633a215ace4c369dc0e4974d1a6797520",
+      "cloud/crmbot_src_probe_001/test_crmbot_src_probe.py": "78165d99ef509715312f068684843169c407b0b485f0521171df23330b5325c6",
+      "cloud/crmbot_src_probe_001/transport.py": "aa12f7072cf4f8a07c631a4c8b143f5a33e3adc528855c085ab26ceaeaca0ed1"
+    }
+  },
+  "updated_at": "2026-12-01T19:50:49Z"
 }

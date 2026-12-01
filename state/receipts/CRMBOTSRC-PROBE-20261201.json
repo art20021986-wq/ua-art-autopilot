@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/crmbot_src_probe_001/20261201.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "eaf8d4a0cc7332e997496b66d5aab94ed40e999f746e1fb29cca357b5622de90",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46729459419",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "CRMBOTSRC-PROBE-20261201",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
