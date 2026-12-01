@@ -1,0 +1,34 @@
+{
+  "bot_github": {
+    "enabled": true,
+    "id_ok": true,
+    "state": "Running"
+  },
+  "bot_server": {
+    "enabled": true,
+    "http": 200,
+    "id_ok": true,
+    "state": "Running"
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 201.466409,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "cpu_server": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 194.433773,
+    "http": 200,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "github_token_sha8": "cb9958c0",
+  "mode": "probe",
+  "now": "2026-12-01T11:15:50Z",
+  "remote_write_count": 0,
+  "run_id": "46633609946",
+  "safe_to_stop": true,
+  "server_token_present": true,
+  "server_token_sha8": "cb9958c0",
+  "status": "PASS",
+  "task_id": "PAHEALTH-PROBE-20261201"
+}

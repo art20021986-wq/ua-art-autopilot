@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T11:11:02Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T11:11:02Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T11:17:07Z",
+  "heartbeat_at": "2026-12-01T11:17:07Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46633609946",
     "task_id": "PAHEALTH-PROBE-20261201",
     "task_sha256": "d7da2c40598656496d8254dc33b3501fee32c1ac68b10274d4b83ba8da47f033"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-ffb2f543490343c0-17656ab23b2247ce",
   "receipt_path": "state/receipts/PAHEALTH-PROBE-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "e1294416a363617cf34cd3e2b0f127fd3b2e77107f2b6ae35da2fc387269fa50",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/PAHEALTH-PROBE-20261201.json",
   "request_sha256": "d7da2c40598656496d8254dc33b3501fee32c1ac68b10274d4b83ba8da47f033",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "ff0c88a5830c06f8784aa946d2789cbb8e971142",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90742857728,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.443
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T11:11:02Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "500a648b69e99f62d8462f613334775f2d1122de160aceb751f268dcd83243f7",
+    "file_sha256": {
+      "cloud/pa_health_probe_001/bootstrap.py": "49cfa8486819ba48c218ba5c09135b3f46df7e66a4a913f8175c5f6ce205f279",
+      "cloud/pa_health_probe_001/make_request.py": "07952a9f2ea991b87d887b6131f760a6c3eb6a9513d9ec46db7b660ea60eaf8b",
+      "cloud/pa_health_probe_001/source_remote.py": "792ef4785052a7d42b5635b9d3077690df7967682768c6c0694f8c781b1bcd9c",
+      "cloud/pa_health_probe_001/test_pa_health_probe.py": "d2e7d7e6c46a03f06327f0d59683abd2043d9795d5e25d6f5f28858c58dc2987",
+      "cloud/pa_health_probe_001/transport.py": "30394858a6e6a2ae847f1d0f88b3c6e3ba65a3dd60ac44c9dce1726422614a10"
+    }
+  },
+  "updated_at": "2026-12-01T11:17:07Z"
 }
