@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T21:00:27Z",
+  "created_at": "2026-12-01T20:58:51Z",
+  "expires_at": "2026-12-01T22:48:51Z",
+  "launch_path": "tasks/launch/AUTO-INVITE1-INSTALL-20261201-20261201T205851Z.json",
+  "launch_sha256": "04dcc3b94af6f60acbb6d5f82ba7ad9fbd6ba691ef29c8121690cf4e32c82952",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "invite1-install-20261201-20261201t205851z",
+  "nonce_reservation_path": "state/autostart_nonces/invite1-install-20261201-20261201t205851z.json",
+  "nonce_reservation_sha256": "df4deecf096a59d73d72fb64311095ece1e076fd2d2bbb06da8fc00035592449",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/INVITE1-INSTALL-20261201.production.json",
+  "production_approval_sha256": "f2050b225407568e9eead729d29ebed55cda33bae31ef6608613153d96cfbadd",
+  "production_required": true,
+  "request_path": "tasks/requests/INVITE1-INSTALL-20261201.json",
+  "request_sha256": "f4ff93aa1048f57e4ba7552906ea22f88a1cd58edcc0464e45d2a2822e628641",
+  "request_subject_sha256": "f15387077ffc33089756e4d35b3e870b85e0bf4586f4be2a6bad55a9b734d9e7",
+  "run_id": "46743878358",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "9f6da5ac4941c69994130bfecd8d4a519e223f27",
+  "status": "CONSUMED",
+  "task_id": "INVITE1-INSTALL-20261201"
+}
