@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GLOVIS-LOGIN-PROBE-20261201-R2.ccf2e79a22110c2fc7d1b532b89ceaf30f4be5c8f64bca01ff7e061d170bc4c5.json",
+  "autostart_ledger_sha256": "f2fb633d8123cd6dd7b84d849a653f488def7303dbe06e24a4481e732c22029a",
+  "autostart_source_commit": "41ea82422f9d11298e703f43e56654c589cadb89",
+  "created_at": "2026-12-01T07:55:55Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T07:55:55Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46602162895",
+    "task_id": "GLOVIS-LOGIN-PROBE-20261201-R2",
+    "task_sha256": "ccf2e79a22110c2fc7d1b532b89ceaf30f4be5c8f64bca01ff7e061d170bc4c5"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-cc3f8cb7d0f8101a-9895990f15f88d41",
+  "receipt_path": "state/receipts/GLOVIS-LOGIN-PROBE-20261201-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GLOVIS-LOGIN-PROBE-20261201-R2.json",
+  "request_sha256": "ccf2e79a22110c2fc7d1b532b89ceaf30f4be5c8f64bca01ff7e061d170bc4c5",
+  "resource_locks": [
+    "PATH_SCOPE:cc3f8cb7d0f8101a"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "bb744498dd659c11d712475a425b71e275448c76",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T07:55:55Z"
+}
