@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T04:05:22Z",
+  "created_at": "2026-12-01T04:04:10Z",
+  "expires_at": "2026-12-01T05:59:10Z",
+  "launch_path": "tasks/launch/AUTO-PIDKLUCH-PROBE-20261201-20261201T040410Z.json",
+  "launch_sha256": "c9d4560e1986c940aa0aed8a9799bb81c5f5a15a9ffc809d1ba649a01e7e95d1",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "pidkluch-probe-20261201-20261201t040410z",
+  "nonce_reservation_path": "state/autostart_nonces/pidkluch-probe-20261201-20261201t040410z.json",
+  "nonce_reservation_sha256": "2d742af8c31e174b15c8cebe994bceb3a27abe62d0c98504556f63346ad19a77",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/PIDKLUCH-PROBE-20261201.json",
+  "request_sha256": "7b748075c19d2df656eb27d6bc5892b98ef872255887d32b3570521e323916fe",
+  "request_subject_sha256": "",
+  "run_id": "46573077170",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "193e5d41811b38860a50c10083693a8b3fda4de6",
+  "status": "CONSUMED",
+  "task_id": "PIDKLUCH-PROBE-20261201"
+}
