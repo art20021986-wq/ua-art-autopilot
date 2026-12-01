@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T11:54:45Z",
+  "created_at": "2026-12-01T11:53:34Z",
+  "expires_at": "2026-12-01T13:48:34Z",
+  "launch_path": "tasks/launch/AUTO-PAJOURNAL-PROBE-20261201-20261201T115334Z.json",
+  "launch_sha256": "6060879f184e00e96cdf82cadf0146e4ab8998db151c173574d71359eb5c8d20",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "pajournal-probe-20261201-20261201t115334z",
+  "nonce_reservation_path": "state/autostart_nonces/pajournal-probe-20261201-20261201t115334z.json",
+  "nonce_reservation_sha256": "87a68977e1e66b4f76aa6df2a28f16c58b66597075e3a0c6ad347404ea344530",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/PAJOURNAL-PROBE-20261201.json",
+  "request_sha256": "0a664338fb2d612e37d76521561f9ebca84b7ce32aec7caae19665d075887847",
+  "request_subject_sha256": "",
+  "run_id": "46640833642",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "16db29e4e36f8ebed9d3f0645675fc15577e46ad",
+  "status": "CONSUMED",
+  "task_id": "PAJOURNAL-PROBE-20261201"
+}
