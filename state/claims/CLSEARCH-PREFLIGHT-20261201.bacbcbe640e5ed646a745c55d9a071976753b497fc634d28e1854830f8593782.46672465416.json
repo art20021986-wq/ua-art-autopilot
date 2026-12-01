@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T14:54:53Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T14:54:53Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T15:01:53Z",
+  "heartbeat_at": "2026-12-01T15:01:53Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46672465416",
     "task_id": "CLSEARCH-PREFLIGHT-20261201",
     "task_sha256": "bacbcbe640e5ed646a745c55d9a071976753b497fc634d28e1854830f8593782"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-aa0f2617e1de822c-9f63e41f97d3a82c",
   "receipt_path": "state/receipts/CLSEARCH-PREFLIGHT-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "2c3d006bd3c2099ce4ca43d07e5c879490f23f2535c37b77651582982cd3f30f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CLSEARCH-PREFLIGHT-20261201.json",
   "request_sha256": "bacbcbe640e5ed646a745c55d9a071976753b497fc634d28e1854830f8593782",
   "resource_locks": [
@@ -29,8 +31,42 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "d3d6fa8eeccfc9356926a869fe4b4cb11a870b18",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90726809600,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.453
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T14:54:53Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "39a3a393aff2db032e6c1fbfd4fc8e2ba87da0b98e38bf50714a8d378b0c20a4",
+    "file_sha256": {
+      "cloud/client_search_001/cabinet_manager.py": "68db63e80b374e8184b0fc1dd5434ac5fea387ea16078e8058cdf50da381a195",
+      "cloud/client_search_001/cabinet_search.py": "4b7e1d459ec22a6f813a09d7b2ded1d5c28d6e183fb10b98f683c311268c0804",
+      "cloud/client_search_001/candidate_builder.py": "6715e8a93da12f49628ee07ecf51c89e7745395445dec5bd8b76116309b1ae62",
+      "cloud/client_search_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/client_search_001/deployment_bootstrap.py": "9b15a3ea87e3cbb2f5997f72d830f125bb5866539a3b4f4aca464bf00312f6e6",
+      "cloud/client_search_001/deployment_remote.py": "db6afbe012c210f277b7792f9ddf9704770939ef79c352f8c1dbe428fdc72069",
+      "cloud/client_search_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/client_search_001/deployment_transport.py": "bb7be1a61c18cc0a5218a129e406c1c90feaeedfe293341f65b280693962f961",
+      "cloud/client_search_001/make_release.py": "fc985ce928e5f56d56b35c70c69947d62fe0e19f6ada9b9f3ac2dc205b68c707",
+      "cloud/client_search_001/manager_previous.py": "1d2f4a8fac6eb32cab1ffde48507704e513adb1a4c58b743965ca8d655994665",
+      "cloud/client_search_001/page_strip.py": "94bcc7ec402f07f4d73763d8808df5e871b15e4bd719e045fcc0007ca2101f9b",
+      "cloud/client_search_001/palette.py": "373adb76f27ec60f42537331fff06aada03ae0af019d49dc6dc95f7d29a9fb70",
+      "cloud/client_search_001/release_constants.py": "ae833d3a59adc0d99b0a7a8fbf596e4d2a0677641c6172a4595c9e0066532ff2",
+      "cloud/client_search_001/test_client_search.py": "19109e616f2e7f24b949ee7ac3539b9eb4c8a27cb4552b60c833adb8e8fd7a82",
+      "cloud/client_search_001/test_deployment.py": "f87847b04cd05fdb08c43791f584c74fe8d3b0f666d958b1baa0f45968262b7c",
+      "cloud/client_search_001/ua_client_search.py": "3dd2fb4084b465f77e8e78d7b4d9a7c01aaa7026664aea9a40a4678a539dd1dc",
+      "cloud/client_search_001/ua_lot_alerts.py": "4cb79d049cd40897d6302b3abdba7f6613c9d1b5fc7ebcd87779fc3ad7dfbace",
+      "cloud/client_search_001/ua_lot_alerts_bot.py": "07b653787cc58373925f0c363966db5c63a5512070eac43511516907ffdb0996",
+      "cloud/client_search_001/ua_lot_alerts_telegram.py": "b28cbcb68d89c98bb8a54d23d2db2ad5575e5ecd887b36819b061f1c6d706f45",
+      "cloud/client_search_001/ua_lot_alerts_web.py": "4526410a84a3be64f9c86853754667be7339a19b984749ec7d6dbc3f4b05039c"
+    }
+  },
+  "updated_at": "2026-12-01T15:01:53Z"
 }
