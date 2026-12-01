@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-STRIP-INSTALL-20261201.d8fab72f2471c61f66256956a223103149bf2af5f214da75b112f21b68f5b5c7.json",
+  "autostart_ledger_sha256": "d1b393fdfb567a84be8c01d1061331c24282e896acd9eacd73b9fe4720734c35",
+  "autostart_source_commit": "1866c34b4333086acead81f68fa62144def4dc18",
+  "created_at": "2026-12-01T02:24:19Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T02:24:19Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46560566364",
+    "task_id": "USA-STRIP-INSTALL-20261201",
+    "task_sha256": "d8fab72f2471c61f66256956a223103149bf2af5f214da75b112f21b68f5b5c7"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-37691b47d06f51ee-39c88aa1648229ef",
+  "receipt_path": "state/receipts/USA-STRIP-INSTALL-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/USA-STRIP-INSTALL-20261201.json",
+  "request_sha256": "d8fab72f2471c61f66256956a223103149bf2af5f214da75b112f21b68f5b5c7",
+  "resource_locks": [
+    "PATH_SCOPE:37691b47d06f51ee"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "fdf4c20dc56e2666165a1bb381a1f23655b8dab2",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T02:24:19Z"
+}
