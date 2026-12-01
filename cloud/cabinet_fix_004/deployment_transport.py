@@ -60,7 +60,8 @@ class API:
             if status in allowed:
                 return status, body
             if method != 'GET' or status not in (500, 502, 503, 504) or attempt == 2:
-                raise TransportError('HTTP_'+str(status))
+                detail = re.sub(r'[^\w .,:;()/\'"-]', '?', body[:120].decode('utf-8', 'replace'))
+                raise TransportError('HTTP_'+str(status)+(':'+detail if detail else ''))
             time.sleep(2**attempt)
 
     def json(self, method, endpoint, fields=None, allowed=(200,)):
