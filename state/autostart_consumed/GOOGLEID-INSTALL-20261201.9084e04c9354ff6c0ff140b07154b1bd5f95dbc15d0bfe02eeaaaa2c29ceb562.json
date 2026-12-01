@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T07:29:57Z",
+  "created_at": "2026-12-01T07:25:56Z",
+  "expires_at": "2026-12-01T09:15:56Z",
+  "launch_path": "tasks/launch/AUTO-GOOGLEID-INSTALL-20261201-20261201T072556Z.json",
+  "launch_sha256": "bcb90143558fced6093c2e03044f2057d7746903bfbf8073c52f10d06458bf98",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "googleid-install-20261201-20261201t072556z",
+  "nonce_reservation_path": "state/autostart_nonces/googleid-install-20261201-20261201t072556z.json",
+  "nonce_reservation_sha256": "7c2fad09231ee967d08f773e5345eb7f5bc74270ded094750f171a0a12621f2e",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/GOOGLEID-INSTALL-20261201.production.json",
+  "production_approval_sha256": "19d29af655b343a71b3b25532bf595e99a2a3241687b9f91b1d191e36761a122",
+  "production_required": true,
+  "request_path": "tasks/requests/GOOGLEID-INSTALL-20261201.json",
+  "request_sha256": "9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562",
+  "request_subject_sha256": "85b1f37770211fb40a2e69c9475dfa4aeaf7d7533a8b3f5fc909ff2bac3e5435",
+  "run_id": "46598700792",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "1677841642f5037299be32eff0a5e563f08b9696",
+  "status": "CONSUMED",
+  "task_id": "GOOGLEID-INSTALL-20261201"
+}
