@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABFIX4-PREFLIGHT-20261201-R2.331b58f502e896096c4ef40a6bdcf67cd68820fea4785543ef8e4e4afaa14872.json",
+  "autostart_ledger_sha256": "38cafa7c806de07b65d31f37a1e6c534a7b4763a56d048570b17baeb1d2e7805",
+  "autostart_source_commit": "01de256cc261c591690a3b16572a926713e87cf2",
+  "created_at": "2026-12-01T08:40:11Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46608783194",
+    "task_id": "CABFIX4-PREFLIGHT-20261201-R2",
+    "task_sha256": "331b58f502e896096c4ef40a6bdcf67cd68820fea4785543ef8e4e4afaa14872"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-ed843240e4521100-ee3ffe846d3acf5c",
+  "request_path": "tasks/requests/CABFIX4-PREFLIGHT-20261201-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:ed843240e4521100"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
