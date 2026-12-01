@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "dffbb0cc1b64f27d380ec1297cf944be160accde1b1528672ab49346a36855f0",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T18:46:53Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-01T18:59:59Z",
+  "heartbeat_at": "2026-12-01T18:59:59Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46717163890",
     "task_id": "BIDCHATFIX-INSTALL-20261201",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 717.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 232.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 206.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46717163890-c8be6c5792b8a604",
   "production_transaction_path": "state/transactions/BIDCHATFIX-INSTALL-20261201.c8be6c5792b8a6049a05d07de24afee7541684cd420f2d05569b160baf47c764.46717163890.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-be5eb72d808b055e-160ddd14da46c9fc",
   "receipt_path": "state/receipts/BIDCHATFIX-INSTALL-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "46381f81e87c9be1f8230f30b256fd6365387b15e6500edcffc76aff9beca32a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/BIDCHATFIX-INSTALL-20261201.json",
   "request_sha256": "c8be6c5792b8a6049a05d07de24afee7541684cd420f2d05569b160baf47c764",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "c972a456ae635e67248b105a9143d29fa3aabd75dfa01c1b5aeaa06e348a7c44",
     "file_sha256": {
@@ -94,5 +125,5 @@
       "cloud/bid_chat_fix_001/ua_bid_store.py": "51533a289b26591accf87058f7884514b90f72579187e5a2334dcfa466851ca9"
     }
   },
-  "updated_at": "2026-12-01T18:46:53Z"
+  "updated_at": "2026-12-01T18:59:59Z"
 }
