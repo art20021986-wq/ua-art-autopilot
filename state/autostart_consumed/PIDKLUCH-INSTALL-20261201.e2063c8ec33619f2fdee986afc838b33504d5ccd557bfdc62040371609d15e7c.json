@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T04:28:56Z",
+  "created_at": "2026-12-01T04:27:04Z",
+  "expires_at": "2026-12-01T06:17:04Z",
+  "launch_path": "tasks/launch/AUTO-PIDKLUCH-INSTALL-20261201-20261201T042704Z.json",
+  "launch_sha256": "1a18dbf607eb8007ac2e80903bb3bab414c8689dc7c7d1aefc1f94a58788fd39",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "pidkluch-install-20261201-20261201t042704z",
+  "nonce_reservation_path": "state/autostart_nonces/pidkluch-install-20261201-20261201t042704z.json",
+  "nonce_reservation_sha256": "2ef99a348ccf73f5973de9ec71812bda835d9d68c96c8c1c070e5c4da5333eab",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/PIDKLUCH-INSTALL-20261201.production.json",
+  "production_approval_sha256": "b744f2922b6981e739c741c531d430c7709eba036399e286c1ffda5aa7ef69f2",
+  "production_required": true,
+  "request_path": "tasks/requests/PIDKLUCH-INSTALL-20261201.json",
+  "request_sha256": "e2063c8ec33619f2fdee986afc838b33504d5ccd557bfdc62040371609d15e7c",
+  "request_subject_sha256": "9a2f36239d3a2c798300055f4f168ecf2e38ee6ad8ab55f1956726cc2f556a1b",
+  "run_id": "46575930176",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "fda015e12ccc8de2484f9a4be8133f119550686d",
+  "status": "CONSUMED",
+  "task_id": "PIDKLUCH-INSTALL-20261201"
+}
