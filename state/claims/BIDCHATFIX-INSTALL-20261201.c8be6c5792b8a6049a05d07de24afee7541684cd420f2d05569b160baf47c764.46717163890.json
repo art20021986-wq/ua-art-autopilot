@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "dffbb0cc1b64f27d380ec1297cf944be160accde1b1528672ab49346a36855f0",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T18:42:35Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T18:46:53Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46717163890",
     "task_id": "BIDCHATFIX-INSTALL-20261201",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46717163890-c8be6c5792b8a604",
   "production_transaction_path": "state/transactions/BIDCHATFIX-INSTALL-20261201.c8be6c5792b8a6049a05d07de24afee7541684cd420f2d05569b160baf47c764.46717163890.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-be5eb72d808b055e-160ddd14da46c9fc",
   "receipt_path": "state/receipts/BIDCHATFIX-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/bid_chat_fix_001/ua_bid_store.py": "51533a289b26591accf87058f7884514b90f72579187e5a2334dcfa466851ca9"
     }
   },
-  "updated_at": "2026-12-01T18:42:35Z"
+  "updated_at": "2026-12-01T18:46:53Z"
 }
