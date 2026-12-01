@@ -17,6 +17,15 @@
       "retries_remaining": 1,
       "retry_allowed": false,
       "signature": "22ff4aee71d668a6"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-01T11:05:30+00:00",
+      "class": "REMOTE_PA_HTTP_403",
+      "evidence_path": "state/reconciliations/CABFIX4-INSTALL-20261201-R3.46625541655.authenticated-evidence.json",
+      "message": "CRITICAL install: backup PASS → open → controller_production FAILED REMOTE_INSTALL:TransportError:HTTP_403 (PA API, 10:31:58Z), then rollback FAILED REMOTE_ROLLBACK:TransportError:HTTP_403 (10:38:42Z); EMERGENCY_HALT. PythonAnywhere API rejected the server-side call (likely first api.bot() before any file write / bot pause; cause: API token or PA CPU/limit, CPU reset 10:39Z). Site NOT written: kabinet.html sha256 6163474972… unchanged. No production rollback needed. HALT lifted, transaction closed ROLLED_BACK per coordinator.md p.18+p.21. Owner «Да» event 6eb0829e-45eb-46dd-a168-84b50803e59d (ios, 2026-12-01T11:04:26Z, coordinator session). OPEN: verify CRM bot always_on (may be left stopped if 403 hit set_bot(True)). Relaunch only after a read-only PA/bot probe confirms API returns 200.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-01T10:27:11Z",
@@ -88,7 +97,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "FAILED",
   "trusted_package": {
     "controller_sha256": "8d2adf1d75c3caaf0caac23f6c14183790b5f308dc9fb36d54bfaec064c3c72c",
     "file_sha256": {
@@ -108,5 +117,5 @@
       "cloud/cabinet_fix_004/test_deployment.py": "d1695377324d01ef8700f8bf35735de3cb6c7c7c0fe031cb90ca4e3e9e261556"
     }
   },
-  "updated_at": "2026-12-01T10:39:10Z"
+  "updated_at": "2026-12-01T11:05:30+00:00"
 }

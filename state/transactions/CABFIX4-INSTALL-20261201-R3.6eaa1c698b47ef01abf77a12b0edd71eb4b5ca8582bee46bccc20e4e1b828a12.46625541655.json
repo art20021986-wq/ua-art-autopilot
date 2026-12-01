@@ -11,7 +11,9 @@
   "request_sha256": "6eaa1c698b47ef01abf77a12b0edd71eb4b5ca8582bee46bccc20e4e1b828a12",
   "run_id": "46625541655",
   "schema_version": "UA-ART-PRODUCTION-TRANSACTION-2",
-  "status": "ROLLING_BACK",
+  "status": "ROLLED_BACK",
   "task_id": "CABFIX4-INSTALL-20261201-R3",
-  "transaction_id": "tx-46625541655-6eaa1c698b47ef01"
+  "transaction_id": "tx-46625541655-6eaa1c698b47ef01",
+  "closed_at": "2026-12-01T11:05:30+00:00",
+  "close_reason": "EMERGENCY_HALT lifted: install write step and rollback both failed on PythonAnywhere HTTP_403 (run 46625541655). Site NOT written: kabinet.html sha256 6163474972… unchanged (markers ua-manager-v8/mirror-v3/join-v1). backup reserved; rollback not needed (no production change). Transaction closed to ROLLED_BACK per coordinator.md p.21. Owner «Да» event 6eb0829e-45eb-46dd-a168-84b50803e59d. CRM bot always_on to be verified on first read-only probe."
 }
