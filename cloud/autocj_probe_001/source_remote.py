@@ -29,8 +29,9 @@ WAIT = 25
 MAX_OPEN = 12          # car pages opened at most while looking for the Note
 EMAIL = re.compile(r'[\w.+-]+@[\w-]+\.[\w.]+')
 PHONE = re.compile(r'(?<![\w-])\+?\d[\d\s()-]{8,}\d(?![\w-])')
-SECOND_STEP = re.compile(r'(?i)recaptcha|hcaptcha|turnstile|captcha|verification code|one-time|код подтверждения|'
-                         r'одноразов|otp\b|two-factor|2fa')
+CAPTCHA = re.compile(r'(?i)recaptcha|hcaptcha|challenges\.cloudflare|turnstile')  # page code: a captcha service
+CODE_WORDS = re.compile(r'(?i)\bcaptcha\b|verification code|one-time|код подтверждения|одноразов|\botp\b|two-factor|'
+                        r'\b2fa\b')                     # visible text only (R2 stopped on «%2Fassets» in the code)
 
 
 def stamp():
@@ -96,12 +97,16 @@ def settle(driver, seconds=WAIT, until=None):
     return False
 
 
+def second_step(driver):
+    return bool(CAPTCHA.search(driver.page_source) or CODE_WORDS.search(visible(driver)))
+
+
 def sign_in(driver, account):
     """One attempt: 'ok', 'refused', 'second_step' or 'error:<kind>'."""
     from selenium.webdriver.common.by import By
     driver.get(BASE + '/autocom_login?callbackUrl=%2Fru%2Fmy-page')
     settle(driver, 10, lambda d: d.find_elements(By.NAME, 'password'))
-    if SECOND_STEP.search(driver.page_source):
+    if second_step(driver):
         return 'second_step'
     login = driver.find_element(By.NAME, 'email')
     password = driver.find_element(By.NAME, 'password')
@@ -115,7 +120,7 @@ def sign_in(driver, account):
     settle(driver, WAIT, lambda d: 'autocom_login' not in d.current_url)
     if 'autocom_login' not in driver.current_url:
         return 'ok'
-    if SECOND_STEP.search(driver.page_source):
+    if second_step(driver):
         return 'second_step'
     return 'refused'
 
