@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T21:39:15Z",
+  "created_at": "2026-12-01T21:36:24Z",
+  "expires_at": "2026-12-01T23:26:24Z",
+  "launch_path": "tasks/launch/AUTO-REFERRAL2-INSTALL-20261201-20261201T213624Z.json",
+  "launch_sha256": "78cdd069a488dedd5bbeba1cd1c9d5177e0048a8c234798649f9ca1a582b7704",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "referral2-install-20261201-20261201t213624z",
+  "nonce_reservation_path": "state/autostart_nonces/referral2-install-20261201-20261201t213624z.json",
+  "nonce_reservation_sha256": "85ad59d91c7b18c4d9fe9691a09c8c1b09676897971847aa16ad752c51079c7c",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/REFERRAL2-INSTALL-20261201.production.json",
+  "production_approval_sha256": "17761b33c6708b9519d5cbddceed71dcf76ca0ad4d3a64b2b0b639bbee79ea41",
+  "production_required": true,
+  "request_path": "tasks/requests/REFERRAL2-INSTALL-20261201.json",
+  "request_sha256": "c1eb3230266ecad574788db240e1762d7be11ad084ad0e707a1a8b26d7a8f2f4",
+  "request_subject_sha256": "e405834dccade5151a7b8cd755411bf0d962cc317fc4f4cbb8cf68ed0cd0d0b5",
+  "run_id": "46750803509",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "dc1f683854104e89715992e441376a72bc17844d",
+  "status": "CONSUMED",
+  "task_id": "REFERRAL2-INSTALL-20261201"
+}
