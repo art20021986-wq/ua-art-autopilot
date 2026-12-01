@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46636591263-52f5c1e9fa488ce6",
   "production_transaction_path": "state/transactions/CABFIX4-INSTALL-20261201-R4.52f5c1e9fa488ce66b325b04bc3c82e8ba559ba9a6c8b8ed2f6ede0faa424c4b.46636591263.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "ROLLING_BACK",
   "queue_key": "path_scope-ef100624667ccd33-3fa335231f469a7b",
   "receipt_path": "state/receipts/CABFIX4-INSTALL-20261201-R4.json",
   "receipt_validation_status": "PENDING",
@@ -97,5 +97,5 @@
       "cloud/cabinet_fix_004/test_deployment.py": "d1695377324d01ef8700f8bf35735de3cb6c7c7c0fe031cb90ca4e3e9e261556"
     }
   },
-  "updated_at": "2026-12-01T11:37:23Z"
+  "updated_at": "2026-12-01T11:40:27Z"
 }
