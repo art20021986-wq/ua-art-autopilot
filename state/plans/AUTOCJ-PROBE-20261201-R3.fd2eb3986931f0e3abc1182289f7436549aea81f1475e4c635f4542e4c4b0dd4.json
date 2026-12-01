@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUTOCJ-PROBE-20261201-R3.fd2eb3986931f0e3abc1182289f7436549aea81f1475e4c635f4542e4c4b0dd4.json",
+  "autostart_ledger_sha256": "113357b6f79b1a8d259386d8401731abe850f9bf955224720d4afb3c7c6d3f75",
+  "autostart_source_commit": "c94cd865dd748619a1b79242860fab4ede90f003",
+  "created_at": "2026-12-01T20:59:09Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46742273714",
+    "task_id": "AUTOCJ-PROBE-20261201-R3",
+    "task_sha256": "fd2eb3986931f0e3abc1182289f7436549aea81f1475e4c635f4542e4c4b0dd4"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-efe96b71a8e005e9-08eec5757980b6e9",
+  "request_path": "tasks/requests/AUTOCJ-PROBE-20261201-R3.json",
+  "resource_locks": [
+    "PATH_SCOPE:efe96b71a8e005e9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
