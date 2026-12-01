@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T18:39:42Z",
+  "created_at": "2026-12-01T18:38:19Z",
+  "expires_at": "2026-12-01T20:28:19Z",
+  "launch_path": "tasks/launch/AUTO-BIDCHATFIX-INSTALL-20261201-20261201T183819Z.json",
+  "launch_sha256": "cb07c3a650b7912129d1ff41f2556197b133eb9773805b65c4d97810b34fda69",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "bidchatfix-install-20261201-20261201t183819z",
+  "nonce_reservation_path": "state/autostart_nonces/bidchatfix-install-20261201-20261201t183819z.json",
+  "nonce_reservation_sha256": "bdeec127f1e2a87d7f1a34d3893a6037825ab1e3b6bcb841679e444ad3cb0df1",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/BIDCHATFIX-INSTALL-20261201.production.json",
+  "production_approval_sha256": "0db4cc96ac8410a9be54be4b16b525a32d0132a387ee2bd50d3867eb75554c6e",
+  "production_required": true,
+  "request_path": "tasks/requests/BIDCHATFIX-INSTALL-20261201.json",
+  "request_sha256": "c8be6c5792b8a6049a05d07de24afee7541684cd420f2d05569b160baf47c764",
+  "request_subject_sha256": "1537c1ba52d1091af998fb3a687968958bc11ae14c13e4c3db1f91f151d96d89",
+  "run_id": "46717163890",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "9adc30457d7ddfbac9fd5a1a6863166828d73049",
+  "status": "CONSUMED",
+  "task_id": "BIDCHATFIX-INSTALL-20261201"
+}
