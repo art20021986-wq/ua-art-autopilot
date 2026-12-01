@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T08:21:41Z",
+  "created_at": "2026-12-01T08:20:28Z",
+  "expires_at": "2026-12-01T10:15:28Z",
+  "launch_path": "tasks/launch/AUTO-WORKTG-PROBE-20261201-20261201T082028Z.json",
+  "launch_sha256": "02dd2fe3de1cdc35ef5289d375ba9b78f45abe4c7a1043b3a0bea185753535b6",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "worktg-probe-20261201-20261201t082028z",
+  "nonce_reservation_path": "state/autostart_nonces/worktg-probe-20261201-20261201t082028z.json",
+  "nonce_reservation_sha256": "163630d5bc5607ba4e476e9101f372eb2e2f0a6f41e34086d812bf48d49c1935",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/WORKTG-PROBE-20261201.json",
+  "request_sha256": "7dbf74af92fa66ecb8fb902252268820fda150d351ccb3f6e36d96df6c1bcf11",
+  "request_subject_sha256": "",
+  "run_id": "46606073022",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d3ac739d45e715f6151f5c5fffd8d47758ca194e",
+  "status": "CONSUMED",
+  "task_id": "WORKTG-PROBE-20261201"
+}

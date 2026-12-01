@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GOOGLEID-INSTALL-20261201.9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562.json",
+  "autostart_ledger_sha256": "de260eb27f3f8382b01dbef6a468edd49ce2934b316ef824361fdbd3f5a7a0ae",
+  "autostart_source_commit": "1677841642f5037299be32eff0a5e563f08b9696",
+  "created_at": "2026-12-01T07:30:50Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46598700792",
+    "task_id": "GOOGLEID-INSTALL-20261201",
+    "task_sha256": "9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-d359bc7b137024ac-b184000c5de55836",
+  "request_path": "tasks/requests/GOOGLEID-INSTALL-20261201.json",
+  "resource_locks": [
+    "PATH_SCOPE:d359bc7b137024ac"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/WORKTG-PROBE-20261201.7dbf74af92fa66ecb8fb902252268820fda150d351ccb3f6e36d96df6c1bcf11.json",
+  "autostart_ledger_sha256": "f63d8913e443916b8bf033fca3f5e275cb226afc713d30b74378c220113c1f85",
+  "autostart_source_commit": "d3ac739d45e715f6151f5c5fffd8d47758ca194e",
+  "created_at": "2026-12-01T08:30:14Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46606073022",
+    "task_id": "WORKTG-PROBE-20261201",
+    "task_sha256": "7dbf74af92fa66ecb8fb902252268820fda150d351ccb3f6e36d96df6c1bcf11"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-0a1831b0fb702866-9a7c3b86b4c110e6",
+  "request_path": "tasks/requests/WORKTG-PROBE-20261201.json",
+  "resource_locks": [
+    "PATH_SCOPE:0a1831b0fb702866"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

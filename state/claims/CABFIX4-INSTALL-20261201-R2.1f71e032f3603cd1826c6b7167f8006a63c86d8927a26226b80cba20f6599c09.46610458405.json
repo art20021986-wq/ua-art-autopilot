@@ -1,0 +1,112 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABFIX4-INSTALL-20261201-R2.1f71e032f3603cd1826c6b7167f8006a63c86d8927a26226b80cba20f6599c09.json",
+  "autostart_ledger_sha256": "b2c4b36573c341e600f4429f06716d9d837768e51db43476094276af5b9cc4da",
+  "autostart_source_commit": "5278174842b2cbe2adf6a6c1469d9368238365f1",
+  "created_at": "2026-12-01T08:51:05Z",
+  "critical_gate_evidence_sha256": "d0ecb9d4e718bba7e08b31724eb197d90a245cb4a9568675b1d03ac9598ee2fb",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-01T08:55:20Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 46610458405",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "30d0d656f0d65d84"
+    }
+  ],
+  "heartbeat_at": "2026-12-01T08:52:39Z",
+  "heartbeat_sequence": 6,
+  "identity": {
+    "run_id": "46610458405",
+    "task_id": "CABFIX4-INSTALL-20261201-R2",
+    "task_sha256": "1f71e032f3603cd1826c6b7167f8006a63c86d8927a26226b80cba20f6599c09"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 343.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 281.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 303.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-46610458405-1f71e032f3603cd1",
+  "production_transaction_path": "state/transactions/CABFIX4-INSTALL-20261201-R2.1f71e032f3603cd1826c6b7167f8006a63c86d8927a26226b80cba20f6599c09.46610458405.json",
+  "production_transaction_status": "PREPARING",
+  "queue_key": "path_scope-ef100624667ccd33-3fa335231f469a7b",
+  "receipt_path": "state/receipts/CABFIX4-INSTALL-20261201-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CABFIX4-INSTALL-20261201-R2.json",
+  "request_sha256": "1f71e032f3603cd1826c6b7167f8006a63c86d8927a26226b80cba20f6599c09",
+  "resource_locks": [
+    "PATH_SCOPE:ef100624667ccd33"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "abe487401448aa1a872d469853a76e41753cdcaa",
+  "storage_preflight": {
+    "age_seconds": 468.7,
+    "allowed": true,
+    "evidence_path": "state/storage/CABFIX4-INSTALL-20261201-R2.json",
+    "evidence_sha256": "fb9e9535afa56cad642dd17cf2eb00cc8bf304af0b5cf38cdb8e5c552fce47ae",
+    "free_bytes": 15413587456,
+    "heavy": true,
+    "measured_at": "2026-12-01T08:44:48.016342+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 55.961178697142856
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "trusted_package": {
+    "controller_sha256": "8d2adf1d75c3caaf0caac23f6c14183790b5f308dc9fb36d54bfaec064c3c72c",
+    "file_sha256": {
+      "cloud/cabinet_fix_004/cabinet_manager.py": "1d2f4a8fac6eb32cab1ffde48507704e513adb1a4c58b743965ca8d655994665",
+      "cloud/cabinet_fix_004/cabinet_mirror.py": "91bdf5da5030d35e4c4862f4656841d64374e05fd0155653085d34ab1123004f",
+      "cloud/cabinet_fix_004/candidate_builder.py": "33f23024d3266c6496f751d65e697ee32f84a2a3329aea302f77682710935406",
+      "cloud/cabinet_fix_004/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_fix_004/deployment_bootstrap.py": "e763497565f08712a82f04afa9c1ce6733ca12969c2c7b29e73a92ff132cc25f",
+      "cloud/cabinet_fix_004/deployment_remote.py": "dce0c47c21c52f5a5ff6da7d216aa53e9723f9143e1ea09a1a1f85f1db48e9ac",
+      "cloud/cabinet_fix_004/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_fix_004/deployment_transport.py": "0b97cea026fd11e39debaca1aaac298432f63634e8e3b92cf13bcf1e9874a53e",
+      "cloud/cabinet_fix_004/make_release.py": "e87a68bc5d78f35c025ec98dca304a57428d4d042e3924f5a838cf2cbfafe5d4",
+      "cloud/cabinet_fix_004/manager_previous.py": "f798d4f29496b5dd31c2c3d7315cb9671022e335f8c9dea0983f03ddc7dc82f5",
+      "cloud/cabinet_fix_004/mirror_previous.py": "b070d77871c89faf5999317c2a152bff7993b358e79a46bcc037af5c870d2f4d",
+      "cloud/cabinet_fix_004/page_strip.py": "634a820de2410221fffcb5380984bb9743413fc7f624baa12209a05ecb375303",
+      "cloud/cabinet_fix_004/release_constants.py": "384e1c5388de002024981d7beeaa6b39bea6b76bd857d6c216bb7a91d702af2f",
+      "cloud/cabinet_fix_004/test_deployment.py": "d1695377324d01ef8700f8bf35735de3cb6c7c7c0fe031cb90ca4e3e9e261556"
+    }
+  },
+  "updated_at": "2026-12-01T08:55:20Z"
+}

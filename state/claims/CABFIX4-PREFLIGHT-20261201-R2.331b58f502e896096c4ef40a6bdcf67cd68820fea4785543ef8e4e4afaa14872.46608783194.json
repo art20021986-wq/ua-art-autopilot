@@ -1,0 +1,66 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABFIX4-PREFLIGHT-20261201-R2.331b58f502e896096c4ef40a6bdcf67cd68820fea4785543ef8e4e4afaa14872.json",
+  "autostart_ledger_sha256": "38cafa7c806de07b65d31f37a1e6c534a7b4763a56d048570b17baeb1d2e7805",
+  "autostart_source_commit": "01de256cc261c591690a3b16572a926713e87cf2",
+  "created_at": "2026-12-01T08:40:11Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-01T08:47:23Z",
+  "heartbeat_at": "2026-12-01T08:47:23Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46608783194",
+    "task_id": "CABFIX4-PREFLIGHT-20261201-R2",
+    "task_sha256": "331b58f502e896096c4ef40a6bdcf67cd68820fea4785543ef8e4e4afaa14872"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-ed843240e4521100-ee3ffe846d3acf5c",
+  "receipt_path": "state/receipts/CABFIX4-PREFLIGHT-20261201-R2.json",
+  "receipt_sha256": "0f145b54784e180025d31b9ef751450a95dc9dcd67443b0c5470d92282572339",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CABFIX4-PREFLIGHT-20261201-R2.json",
+  "request_sha256": "331b58f502e896096c4ef40a6bdcf67cd68820fea4785543ef8e4e4afaa14872",
+  "resource_locks": [
+    "PATH_SCOPE:ed843240e4521100"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "de6b3bea807f138a077afae90ef82a9406c0c516",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90744209408,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.442
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "8d2adf1d75c3caaf0caac23f6c14183790b5f308dc9fb36d54bfaec064c3c72c",
+    "file_sha256": {
+      "cloud/cabinet_fix_004/cabinet_manager.py": "1d2f4a8fac6eb32cab1ffde48507704e513adb1a4c58b743965ca8d655994665",
+      "cloud/cabinet_fix_004/cabinet_mirror.py": "91bdf5da5030d35e4c4862f4656841d64374e05fd0155653085d34ab1123004f",
+      "cloud/cabinet_fix_004/candidate_builder.py": "33f23024d3266c6496f751d65e697ee32f84a2a3329aea302f77682710935406",
+      "cloud/cabinet_fix_004/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_fix_004/deployment_bootstrap.py": "e763497565f08712a82f04afa9c1ce6733ca12969c2c7b29e73a92ff132cc25f",
+      "cloud/cabinet_fix_004/deployment_remote.py": "dce0c47c21c52f5a5ff6da7d216aa53e9723f9143e1ea09a1a1f85f1db48e9ac",
+      "cloud/cabinet_fix_004/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_fix_004/deployment_transport.py": "0b97cea026fd11e39debaca1aaac298432f63634e8e3b92cf13bcf1e9874a53e",
+      "cloud/cabinet_fix_004/make_release.py": "e87a68bc5d78f35c025ec98dca304a57428d4d042e3924f5a838cf2cbfafe5d4",
+      "cloud/cabinet_fix_004/manager_previous.py": "f798d4f29496b5dd31c2c3d7315cb9671022e335f8c9dea0983f03ddc7dc82f5",
+      "cloud/cabinet_fix_004/mirror_previous.py": "b070d77871c89faf5999317c2a152bff7993b358e79a46bcc037af5c870d2f4d",
+      "cloud/cabinet_fix_004/page_strip.py": "634a820de2410221fffcb5380984bb9743413fc7f624baa12209a05ecb375303",
+      "cloud/cabinet_fix_004/release_constants.py": "384e1c5388de002024981d7beeaa6b39bea6b76bd857d6c216bb7a91d702af2f",
+      "cloud/cabinet_fix_004/test_deployment.py": "d1695377324d01ef8700f8bf35735de3cb6c7c7c0fe031cb90ca4e3e9e261556"
+    }
+  },
+  "updated_at": "2026-12-01T08:47:23Z"
+}
