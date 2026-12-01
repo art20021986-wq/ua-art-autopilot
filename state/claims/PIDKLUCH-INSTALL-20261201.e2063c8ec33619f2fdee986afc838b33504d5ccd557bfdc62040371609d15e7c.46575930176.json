@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "7e41194d87afbbd3b17140391cefa25507cc74115426606cec1c9a0356ae9ff4",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T04:32:04Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T04:36:22Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46575930176",
     "task_id": "PIDKLUCH-INSTALL-20261201",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46575930176-e2063c8ec33619f2",
   "production_transaction_path": "state/transactions/PIDKLUCH-INSTALL-20261201.e2063c8ec33619f2fdee986afc838b33504d5ccd557bfdc62040371609d15e7c.46575930176.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-f303fbaee0da0d97-a7271c1311842a10",
   "receipt_path": "state/receipts/PIDKLUCH-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -96,5 +96,5 @@
       "cloud/pidkluch_001/ua_pidkluch.py": "4365db28ea533cc2e7e9c55cd350b8dc158cf59a2beb6f4792145dc3e42bddfb"
     }
   },
-  "updated_at": "2026-12-01T04:32:04Z"
+  "updated_at": "2026-12-01T04:36:22Z"
 }
