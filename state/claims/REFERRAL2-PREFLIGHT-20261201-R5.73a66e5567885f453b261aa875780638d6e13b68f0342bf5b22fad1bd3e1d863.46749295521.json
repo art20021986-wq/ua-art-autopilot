@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T21:30:56Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T21:30:56Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T21:35:54Z",
+  "heartbeat_at": "2026-12-01T21:35:54Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46749295521",
     "task_id": "REFERRAL2-PREFLIGHT-20261201-R5",
     "task_sha256": "73a66e5567885f453b261aa875780638d6e13b68f0342bf5b22fad1bd3e1d863"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-e5003aa214f9d0b5-36b1da3eed10b869",
   "receipt_path": "state/receipts/REFERRAL2-PREFLIGHT-20261201-R5.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "b1dee1ad8b889a397b60020bcd609b9120aeb625bd13807ed77821d30d41e023",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/REFERRAL2-PREFLIGHT-20261201-R5.json",
   "request_sha256": "73a66e5567885f453b261aa875780638d6e13b68f0342bf5b22fad1bd3e1d863",
   "resource_locks": [
@@ -29,8 +31,40 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "acf1fe9670bfe978292655828e240a5ccddfcd44",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90713645056,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.462
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T21:30:56Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "4e2dd6d84cc25885709f9126db51966bd6762bfc5b693b9274f57224f14ee3a7",
+    "file_sha256": {
+      "cloud/referral_002/cabinet_manager.py": "1ed8125d9188bebbdf6a20b7d04ac9bfa18d05fe9c2c5dba3976053638e7f4e7",
+      "cloud/referral_002/candidate_builder.py": "70164648d544f8e5832db705b64427c562faf83215cfc3db3dc54ae4f0e8fdcb",
+      "cloud/referral_002/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/referral_002/deployment_bootstrap.py": "7e78f58d083f86d271db77f11965b497d2bb949b0ad38970a5214517b623af7e",
+      "cloud/referral_002/deployment_remote.py": "020646f3a43ed82cbad84826db0bf0984119c32ddcd82da69c4dcb82e680f489",
+      "cloud/referral_002/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/referral_002/deployment_transport.py": "03c661fc849f593a08f0e8c564eab619f6f5e626ace26ba7c30128d86a268b81",
+      "cloud/referral_002/make_release.py": "1afe727440fa517f837f6b1d3042dce1339864c8fb5b63964fe2005382116808",
+      "cloud/referral_002/manager_previous.py": "68db63e80b374e8184b0fc1dd5434ac5fea387ea16078e8058cdf50da381a195",
+      "cloud/referral_002/page_strip.py": "29590b07b5a749247aee8cae31d47b224ecd8780b81dfd0def260cb983a750cb",
+      "cloud/referral_002/palette.py": "373adb76f27ec60f42537331fff06aada03ae0af019d49dc6dc95f7d29a9fb70",
+      "cloud/referral_002/release_constants.py": "a0608bb95890d6575b8b666e6d7530e98dcb04126539e0a008ba30817f5d7402",
+      "cloud/referral_002/test_deployment.py": "8f5b6957333dd5c473b27fe95501d335f742d56fbb00a0a2ce85cf027c07a0d1",
+      "cloud/referral_002/test_referral_stage_two.py": "0077543f9de218bc3ef34bd34d2de7fc05e7a79ae8659756bcea7fdd89881007",
+      "cloud/referral_002/ua_auction_bids_bot.py": "6ca0d4d788941facb2108cd7720ca1e62c6824bd7acd587ec6482d0d417886dc",
+      "cloud/referral_002/ua_lot_alerts_web.py": "c284e0f2b414a3c42af87ad13dd16ba8f7722847abdb53490736980dd0f9a6ef",
+      "cloud/referral_002/ua_referrals.py": "b16ce870b4e7e4316f9006e0053d83909380c82db9abfe23612e72017a6a4122",
+      "cloud/referral_002/ua_referrals_bot.py": "257d32158a027f56dc0e2d68ee1531743a2c6845fff199a3176e2912626c058b"
+    }
+  },
+  "updated_at": "2026-12-01T21:35:54Z"
 }
