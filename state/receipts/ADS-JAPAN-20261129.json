@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/ads_japan_001/20261129.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "1d2f37372d3a900dd684a7fe2a86678ce42d080624a814ea52363f9213a2f70a",
+  "rollback_ready": true,
+  "rollback_ready_scope": "BEFORE_STATE_IN_REPORT_NO_SITE_OR_CRM_WRITES",
+  "run_id": "46604481730",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADS-JAPAN-20261129",
+  "tests": "PASS",
+  "tests_scope": "GOOGLE_ADS_JAPAN_CAMPAIGN",
+  "unexpected_changes": 0
+}

@@ -1,0 +1,246 @@
+{
+  "after": [
+    {
+      "campaign": {
+        "name": "Пошук — Україна — Корея (UA ART)",
+        "networkSettings": {
+          "targetContentNetwork": false,
+          "targetSearchNetwork": true
+        },
+        "resourceName": "customers/4680747874/campaigns/24540607407",
+        "status": "PAUSED",
+        "targetSpend": {
+          "cpcBidCeilingMicros": "4550000"
+        }
+      },
+      "campaignBudget": {
+        "amountMicros": "300000000",
+        "resourceName": "customers/4680747874/campaignBudgets/16104358943"
+      }
+    },
+    {
+      "campaign": {
+        "name": "Пошук — США (UA ART)",
+        "networkSettings": {
+          "targetContentNetwork": false,
+          "targetSearchNetwork": true
+        },
+        "resourceName": "customers/4680747874/campaigns/24551477166",
+        "status": "PAUSED",
+        "targetSpend": {
+          "cpcBidCeilingMicros": "2000000"
+        }
+      },
+      "campaignBudget": {
+        "amountMicros": "50000000",
+        "resourceName": "customers/4680747874/campaignBudgets/16124031796"
+      }
+    },
+    {
+      "campaign": {
+        "name": "Пошук — Японія (UA ART)",
+        "networkSettings": {
+          "targetContentNetwork": false,
+          "targetSearchNetwork": true
+        },
+        "resourceName": "customers/4680747874/campaigns/24576020544",
+        "status": "PAUSED",
+        "targetSpend": {
+          "cpcBidCeilingMicros": "2000000"
+        }
+      },
+      "campaignBudget": {
+        "amountMicros": "100000000",
+        "resourceName": "customers/4680747874/campaignBudgets/16128637604"
+      }
+    }
+  ],
+  "before": [
+    {
+      "campaign": {
+        "name": "Пошук — Україна — Корея (UA ART)",
+        "networkSettings": {
+          "targetContentNetwork": false,
+          "targetSearchNetwork": true
+        },
+        "resourceName": "customers/4680747874/campaigns/24540607407",
+        "status": "PAUSED",
+        "targetSpend": {
+          "cpcBidCeilingMicros": "4550000"
+        }
+      },
+      "campaignBudget": {
+        "amountMicros": "300000000",
+        "resourceName": "customers/4680747874/campaignBudgets/16104358943"
+      }
+    },
+    {
+      "campaign": {
+        "name": "Пошук — США (UA ART)",
+        "networkSettings": {
+          "targetContentNetwork": false,
+          "targetSearchNetwork": true
+        },
+        "resourceName": "customers/4680747874/campaigns/24551477166",
+        "status": "PAUSED",
+        "targetSpend": {
+          "cpcBidCeilingMicros": "2000000"
+        }
+      },
+      "campaignBudget": {
+        "amountMicros": "50000000",
+        "resourceName": "customers/4680747874/campaignBudgets/16124031796"
+      }
+    }
+  ],
+  "campaign": "CREATED",
+  "copied": {
+    "adSchedule": 0,
+    "keyword": 79,
+    "language": 2,
+    "location": 23
+  },
+  "end": {
+    "groups": 42,
+    "groups_without_ad": [],
+    "keywords": 7133
+  },
+  "keywords_to_send": 7133,
+  "left": {
+    "groups_to_create": 0,
+    "keywords_to_send": 0
+  },
+  "mode": "probe",
+  "operations_accepted": 7329,
+  "plan": {
+    "groups": 42,
+    "keywords": 7133
+  },
+  "policy_refusals": [],
+  "refused_by_google": 0,
+  "remote_write_count": 1,
+  "run_id": "46604481730",
+  "safe_to_stop": true,
+  "sitelinks": 6,
+  "start": {
+    "groups": 0,
+    "groups_without_ad": [],
+    "keywords": 0
+  },
+  "status": "PASS",
+  "steps": [
+    {
+      "campaign": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 112
+      }
+    },
+    {
+      "groups": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 84
+      }
+    },
+    {
+      "keywords_0": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_600": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_1200": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_1800": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_2400": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_3000": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_3600": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_4200": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_4800": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_5400": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_6000": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 600
+      }
+    },
+    {
+      "keywords_6600": {
+        "codes": [],
+        "examples": [],
+        "refused": 0,
+        "sent": 533
+      }
+    }
+  ],
+  "task_id": "ADS-JAPAN-20261129"
+}
