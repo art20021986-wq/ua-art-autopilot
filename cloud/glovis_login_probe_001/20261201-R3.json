@@ -1,0 +1,43 @@
+{
+  "account": "13***",
+  "accounts": 3,
+  "auction": {
+    "exhibit": {
+      "auct_id": "null",
+      "http": 200,
+      "keys": [
+        "data",
+        "statusinfo"
+      ],
+      "lists": {
+        "data": {
+          "count": 0,
+          "keys": [],
+          "rows": []
+        }
+      },
+      "returncd": "009"
+    },
+    "next": {
+      "http": 200,
+      "keys": [
+        "data",
+        "statusinfo"
+      ],
+      "lists": {},
+      "returncd": "000"
+    }
+  },
+  "login": {
+    "member_type": "0120",
+    "returncd": "SUCCESS",
+    "step": "token",
+    "token": true
+  },
+  "mode": "probe",
+  "requests": 21,
+  "run_id": "46622135341",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "GLOVIS-LOGIN-PROBE-20261201-R3"
+}
