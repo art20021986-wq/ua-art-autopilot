@@ -122,6 +122,16 @@ class BidChatTests(unittest.TestCase):
         self.assertIn('💵 Старт: 14 200 $', body)
         self.assertNotIn('Старт', text.card(lot(1, start_usd=0), 1))
 
+    def test_legend_once_and_pinned(self):
+        with patch.object(chat, '_korea', lambda now=None: (now or NOW).astimezone(text.zone(text.KOREA))):
+            run(chat.send_card(self.bot, -1, self.request, lot(1)))
+            run(chat.send_card(self.bot, -1, self.request, lot(2)))
+        legends = [body for _, body, _ in self.bot.sent if body == text.LEGEND]
+        self.assertEqual(len(legends), 1)
+        self.assertEqual(len(self.bot.pinned), 1)
+        self.assertIn('C — меняли наружные детали или рихтовали каркас', text.LEGEND)
+        self.assertIn('F — 10 и больше деталей под ремонт', text.LEGEND)
+
     def test_eligible(self):
         rule = {'usd_max': 15000}
         self.assertTrue(chat.eligible(rule, lot(1), NOW))

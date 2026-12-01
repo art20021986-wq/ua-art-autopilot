@@ -2,7 +2,7 @@
 
 Одна ответственность — записи: какой лот отправлен на ставку (предел «Ціна до»), кто нажал «✅ Поставил» и когда,
 результат «🏆 Выиграли / ✖ Не выиграли», цена выигрыша и видео ставки (по желанию — для TikTok), напоминание за 15 минут
-и закреплённый план дня. База /home/Carix/auction_clients/bids.db (SQLite, файл 600). Время торгов — строка lots.json
+закреплённый план дня и расшифровка оценки (один раз в группу). База /home/Carix/auction_clients/bids.db (SQLite, файл 600). Время торгов — строка lots.json
 (корейское «2026/12/03 13:00»), она же сортирует. Только стандартная библиотека.
 """
 from contextlib import closing
@@ -21,6 +21,7 @@ CREATE TABLE IF NOT EXISTS bids (id INTEGER PRIMARY KEY, chat_id INTEGER NOT NUL
     placed_at TEXT NOT NULL DEFAULT '', result_msg INTEGER NOT NULL DEFAULT 0, result_by TEXT NOT NULL DEFAULT '',
     result_at TEXT NOT NULL DEFAULT '', price_usd INTEGER NOT NULL DEFAULT 0, video TEXT NOT NULL DEFAULT '',
     reminded INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL, UNIQUE (chat_id, lot_key));
+CREATE TABLE IF NOT EXISTS legends (chat_id INTEGER PRIMARY KEY, message_id INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS plans (chat_id INTEGER NOT NULL, day TEXT NOT NULL, message_id INTEGER NOT NULL,
     PRIMARY KEY (chat_id, day));
 '''
@@ -145,6 +146,14 @@ def plan_message(chat_id, korea_day, db=None):
 
 def set_plan(chat_id, korea_day, message_id, db=None):
     _write('INSERT OR REPLACE INTO plans VALUES (?,?,?)', (chat_id, korea_day, message_id), db)
+
+
+def legend_posted(chat_id, db=None):
+    return bool(_rows('SELECT 1 FROM legends WHERE chat_id = ?', (chat_id,), db))
+
+
+def set_legend(chat_id, message_id, db=None):
+    _write('INSERT OR REPLACE INTO legends VALUES (?,?)', (chat_id, message_id), db)
 
 
 def stats(db=None):

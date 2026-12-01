@@ -7,7 +7,8 @@
   «🏆 Выиграли / ✖ Не выиграли», ниже — «➡️ Следующая ставка»; план дня обновляется;
 - результат одним нажатием; цену выигрыша и видео ставки (по желанию, для TikTok) пишут ответом на свёрнутую строку;
 - утром по Корее (с 08:00) — план ставок на день, закреплён, обновляется сам;
-- за 15 минут до начала торгов аукциона — напоминание с карточкой первой неотмеченной ставки.
+- за 15 минут до начала торгов аукциона — напоминание с карточкой первой неотмеченной ставки;
+- расшифровка оценки (две буквы, аукционы Кореи) — один раз в группу перед первой карточкой, закреплена.
 Записи — ua_bid_store, тексты — ua_bid_text. Сбой пишется в журнал; ничего больше бот не меняет.
 """
 import datetime
@@ -58,6 +59,7 @@ async def send_card(bot, chat_id, request, lot):
     bid_id = store.add(chat_id, request['id'], lot, cap, summary(lot))
     if bid_id is None:
         return False
+    await legend(bot, chat_id)
     caption, markup = text.card(lot, cap), _markup(text.card_buttons(bid_id, lot['url']))
     message = None
     if lot.get('photo'):
@@ -71,6 +73,18 @@ async def send_card(bot, chat_id, request, lot):
     store.set_card(bid_id, message.message_id)
     await refresh_plan(bot, chat_id, lot.get('auction_start', '')[:10])
     return True
+
+
+async def legend(bot, chat_id):
+    """Расшифровка оценки — один раз в группу, закреплена."""
+    if store.legend_posted(chat_id):
+        return
+    message = await bot.send_message(chat_id, text.LEGEND, parse_mode='HTML')
+    store.set_legend(chat_id, message.message_id)
+    try:
+        await bot.pin_chat_message(chat_id, message.message_id, disable_notification=True)
+    except Exception as error:
+        log.info('ставки: расшифровка не закреплена: %s', error)
 
 
 def _who(user):
