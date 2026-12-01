@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "bb22d57e8521f6ec9e276178c325b54a5576185afa78622a7847f9182e23b4b2",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T06:53:08Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T06:58:30Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46593392982",
     "task_id": "SITE-EMAIL2-INSTALL-20261201",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46593392982-b9feb3b91ee57311",
   "production_transaction_path": "state/transactions/SITE-EMAIL2-INSTALL-20261201.b9feb3b91ee5731151d8292d6c3ac612d9615ad8ea9c5aee87801caa3c8b276c.46593392982.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "catalog_renderer-516734deb9ea5607",
   "receipt_path": "state/receipts/SITE-EMAIL2-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -102,5 +102,5 @@
       "cloud/site_email_002/ua_site_menu.py": "8ca5ac38316fcb6b5a80ce41bfc4e2d5a043d5c01e51d254cba600207ce82df7"
     }
   },
-  "updated_at": "2026-12-01T06:53:08Z"
+  "updated_at": "2026-12-01T06:58:30Z"
 }
