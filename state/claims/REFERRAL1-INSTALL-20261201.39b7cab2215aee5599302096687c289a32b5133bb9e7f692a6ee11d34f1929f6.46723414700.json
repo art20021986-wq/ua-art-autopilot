@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/REFERRAL1-INSTALL-20261201.39b7cab2215aee5599302096687c289a32b5133bb9e7f692a6ee11d34f1929f6.json",
+  "autostart_ledger_sha256": "87f5050dfb8ca48edc2cffa44cde08dde993bc16e687cf4a03d6f4f00daefee9",
+  "autostart_source_commit": "7278391696093b49d9d364c1a74a2312a421bf3f",
+  "created_at": "2026-12-01T19:13:26Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T19:13:26Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46723414700",
+    "task_id": "REFERRAL1-INSTALL-20261201",
+    "task_sha256": "39b7cab2215aee5599302096687c289a32b5133bb9e7f692a6ee11d34f1929f6"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-c724cbe5d32ebfa3-d0c2ab6ca1e97783",
+  "receipt_path": "state/receipts/REFERRAL1-INSTALL-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/REFERRAL1-INSTALL-20261201.json",
+  "request_sha256": "39b7cab2215aee5599302096687c289a32b5133bb9e7f692a6ee11d34f1929f6",
+  "resource_locks": [
+    "PATH_SCOPE:c724cbe5d32ebfa3"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a0946f6837c2c3d1b7e28efef9ddcf892c46d766",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T19:13:26Z"
+}
