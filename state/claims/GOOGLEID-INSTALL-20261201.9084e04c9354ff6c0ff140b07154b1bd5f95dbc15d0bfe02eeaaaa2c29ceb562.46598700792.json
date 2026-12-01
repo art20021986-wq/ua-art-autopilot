@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GOOGLEID-INSTALL-20261201.9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562.json",
+  "autostart_ledger_sha256": "de260eb27f3f8382b01dbef6a468edd49ce2934b316ef824361fdbd3f5a7a0ae",
+  "autostart_source_commit": "1677841642f5037299be32eff0a5e563f08b9696",
+  "created_at": "2026-12-01T07:30:50Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T07:30:50Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46598700792",
+    "task_id": "GOOGLEID-INSTALL-20261201",
+    "task_sha256": "9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-d359bc7b137024ac-b184000c5de55836",
+  "receipt_path": "state/receipts/GOOGLEID-INSTALL-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GOOGLEID-INSTALL-20261201.json",
+  "request_sha256": "9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562",
+  "resource_locks": [
+    "PATH_SCOPE:d359bc7b137024ac"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "e540e8bb001ed163927f72e07bdd1db1e85796f1",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T07:30:50Z"
+}
