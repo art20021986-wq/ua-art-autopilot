@@ -1,0 +1,22 @@
+{
+  "cause": "PythonAnywhere API returned HTTP 403 to the server-side PATCH always_on (CRM bot pause/enable); GET always_on, POST/DELETE always_on and file writes with the same token succeed — isolated to the bot-toggle step, PA-side, not code/token/CPU",
+  "transaction_before_sha256": "85262593c92597a4d10c72145bc74e99d31b6fa629d0dcc24bfd90c6db5856f2",
+  "error_install": "REMOTE_INSTALL:TransportError:HTTP_403 (11:40:00Z)",
+  "error_rollback": "REMOTE_ROLLBACK:TransportError:HTTP_403 (11:45:12Z)",
+  "failed_step": "PATCH always_on/266084 inside controller_production lifecycle, then rollback",
+  "halt_commit": "0ea783e1b",
+  "owner_approval": "ловец-install-authorization (owner 2026-12-01T11:51Z ios, coordinator chat: «установи, пожалуйста, потом всё, что хочешь, делай, когда я буду отдыхать»)",
+  "production_transaction_opened": true,
+  "rollback_reserved": true,
+  "rollback_performed": false,
+  "rollback_needed": false,
+  "recorded_at": "2026-12-01T11:52:30+00:00",
+  "run_id": "46636591263",
+  "site_or_crm_written": false,
+  "kabinet_html_sha256": "6163474972fd8d3c4eb01bd2081fd96da2074936bd32656aeb05599eca5c34e1",
+  "open_item": "read-only probe of server journals for run 46636591263 to confirm PATCH always_on step; no reinstall until bot toggle works",
+  "occurrence": "3 (R2 network timeout, R3 HTTP_403, R4 HTTP_403)",
+  "task_class": "CRITICAL",
+  "task_id": "CABFIX4-INSTALL-20261201-R4",
+  "transaction_closed_to": "ROLLED_BACK"
+}
