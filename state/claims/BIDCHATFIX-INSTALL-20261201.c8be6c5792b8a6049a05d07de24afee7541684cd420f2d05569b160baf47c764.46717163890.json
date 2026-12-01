@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "950892504b764a29b343848e62a1253715aab1281b7aae483dbac08221679140",
   "autostart_source_commit": "9adc30457d7ddfbac9fd5a1a6863166828d73049",
   "created_at": "2026-12-01T18:40:53Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "dffbb0cc1b64f27d380ec1297cf944be160accde1b1528672ab49346a36855f0",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T18:40:53Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-01T18:42:35Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46717163890",
     "task_id": "BIDCHATFIX-INSTALL-20261201",
     "task_sha256": "c8be6c5792b8a6049a05d07de24afee7541684cd420f2d05569b160baf47c764"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 172.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 169.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 131.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46717163890-c8be6c5792b8a604",
+  "production_transaction_path": "state/transactions/BIDCHATFIX-INSTALL-20261201.c8be6c5792b8a6049a05d07de24afee7541684cd420f2d05569b160baf47c764.46717163890.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-be5eb72d808b055e-160ddd14da46c9fc",
   "receipt_path": "state/receipts/BIDCHATFIX-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,37 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "4b4e73d8af1c5c6b3e68a07b304666e52ddf75d8",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 449.476,
+    "allowed": true,
+    "evidence_path": "state/storage/BIDCHATFIX-INSTALL-20261201.json",
+    "evidence_sha256": "fe99f3125586a33bbf414d946bd6673182558dcb1d0a66bb442e37647df9964e",
+    "free_bytes": 14803860992,
+    "heavy": true,
+    "measured_at": "2026-12-01T18:35:04.269196+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 57.70325430857143
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T18:40:53Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "c972a456ae635e67248b105a9143d29fa3aabd75dfa01c1b5aeaa06e348a7c44",
+    "file_sha256": {
+      "cloud/bid_chat_fix_001/candidate_builder.py": "4b4b08e11020355d4310ac1831d1e365f8c8cb5d952f103c7c9c48892f9b45d0",
+      "cloud/bid_chat_fix_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/bid_chat_fix_001/deployment_bootstrap.py": "25e761f1733bc17cda4753175dfc3b1747c94a22abbbd5d70e9000c25d8fc508",
+      "cloud/bid_chat_fix_001/deployment_remote.py": "f6cf48f9b1e349f5d81a81f6d2bff153e347e65bd96fe5fec765e19881b0cc83",
+      "cloud/bid_chat_fix_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/bid_chat_fix_001/deployment_transport.py": "7083221618ce79760e1e4ddfe80f2368f288e92d8304c6a307c47a76fe8fc216",
+      "cloud/bid_chat_fix_001/make_release.py": "36960faedce1cd854d892b6c8bba0abaaf979c5d9ce0ed15501d66792e79f31d",
+      "cloud/bid_chat_fix_001/release_constants.py": "de07d21738d500d676c78ebfdc07422ad2864fed4a3d26cb23f0f6ebbfac8ac7",
+      "cloud/bid_chat_fix_001/test_bid_chat.py": "cf8c93ab57466fc2bc261daa9247c20db0916e9510e808ccc0170c69510c417c",
+      "cloud/bid_chat_fix_001/test_deployment.py": "b4f570ea6dac6b988d1e84ebcae84d914feebc014321ac0bfd742a4d1c0b4923",
+      "cloud/bid_chat_fix_001/ua_bid_store.py": "51533a289b26591accf87058f7884514b90f72579187e5a2334dcfa466851ca9"
+    }
+  },
+  "updated_at": "2026-12-01T18:42:35Z"
 }
