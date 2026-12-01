@@ -106,9 +106,54 @@ class ProbeTests(unittest.TestCase):
         browser.fetch = fetch
         value = self.run_report(browser)
         self.assertEqual(value['status'], 'PASS')
-        self.assertEqual(value['auction']['exhibit'], {'skipped': 'NO_AUCT_ID', 'auct_id': 'null'})
+        self.assertEqual(value['auction']['exhibit'], {'skipped': 'NO_AUCT_ID', 'auct_id': '', 'exhibit_count': None})
         self.assertEqual(value['auction']['next']['fields']['data.auctStat'], 'READY')
         self.assertNotIn('/api/autoauction/selectExhibitCarList.do', [p for p, _ in browser.log])
+
+    def test_auction_with_no_cars_yet_is_reported_and_the_list_is_not_read(self):
+        browser = FakeBrowser()
+        base = browser.fetch
+
+        def fetch(path, body=None):
+            if path == '/api/autoauction/selectNextAuctionInfo.do':
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'},
+                                        'data': {'auctId': None, 'auctNo': '1159', 'auctYmd': '20261203',
+                                                 'auctTime': '13:00', 'exhibitCount': 0}})
+            return base(path, body)
+
+        browser.fetch = fetch
+        value = self.run_report(browser)
+        self.assertEqual(value['auction']['exhibit'], {'skipped': 'NO_CARS_YET', 'auct_id': '1159', 'exhibit_count': 0})
+        self.assertEqual(value['auction']['next']['exhibit_count'], 0)
+        self.assertEqual(value['auction']['next']['auct_no'], '1159')
+        self.assertNotIn('/api/autoauction/selectExhibitCarList.do', [p for p, _ in browser.log])
+
+    def test_car_list_is_read_by_auct_no_when_cars_are_exhibited(self):
+        browser = FakeBrowser()
+        base = browser.fetch
+
+        def fetch(path, body=None):
+            if path == '/api/autoauction/selectNextAuctionInfo.do':
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'},
+                                        'data': {'auctId': None, 'auctNo': '1159', 'exhibitCount': 7}})
+            if path.startswith('/api/autoauction/selectExhibitCarList.do?auctId=1159'):
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '009'}, 'data': {'list': []}})  # auctId param: empty
+            if path.startswith('/api/autoauction/selectExhibitCarList.do?auctNo=1159'):
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': {'list': [
+                    {'carNm': 'GRANDEUR', 'year': '2022', 'tel': '010-1234-5678', 'seller': '1159'}] * 7}})
+            return base(path, body)
+
+        browser.fetch = fetch
+        value = self.run_report(browser)
+        exhibit = value['auction']['exhibit']
+        self.assertEqual(exhibit['param'], 'auctNo')  # the auctId param was empty, auctNo carried the cars
+        self.assertEqual(exhibit['lists']['data.list']['count'], 7)
+        report = json.dumps(value, ensure_ascii=False)
+        self.assertNotIn('010-1234-5678', report)
 
     def test_second_step_code_stops_before_token_and_is_not_retried(self):
         browser = FakeBrowser(member='0030')
