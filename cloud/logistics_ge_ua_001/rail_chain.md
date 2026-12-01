@@ -114,3 +114,9 @@ Pace (Поти) — загрузки авто в тарифе нет; Gianti, GT
 Отправлено (4): ua.import@maersk.com, sales@nunit.ua, office@lemtrans.com.ua, biuro@uz-cargo.pl.
 Не отправлено: Microsoft приостановил аккаунт (ErrorAccountSuspend) на 5-м письме — SafeLogic, TEUS, ПЛАСКЕ (UA+EN) и 8 адресатов RU+EN (GR Logistics, ABU JORJIA, Sofmar, GTE, Eurasia Ferries, CAEC, Europrim, DP World Constanța).
 Дальше: владелец подтверждает аккаунт на outlook.com и переподключает коннектор; затем — остальные 11 писем.
+
+## Рассылка завершена (01.12.2026, 11:00 UTC)
+Все 15 писем отправлены с uaart.llc@outlook.com, по 3 в час после разблокировки Microsoft:
+UA+EN — Maersk Украина, N'UNIT, Лемтранс, UZ Cargo Poland, SafeLogic, TEUS, ПЛАСКЕ;
+RU+EN — GR Logistics & Terminals, ABU JORJIA, Sofmar, GTE, Eurasia Ferries, CAEC, Europrim, DP World Constanța.
+Ответы ждать в ящике uaart.llc@outlook.com.
