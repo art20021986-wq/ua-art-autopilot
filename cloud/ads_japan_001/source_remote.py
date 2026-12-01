@@ -1,9 +1,10 @@
 """Search campaign «Пошук — Японія (UA ART)» with the Japan keyword plan (owner 29.11 «да»: 100 UAH/day, Maximize
-clicks with a 2 UAH ceiling, ENABLED, the 7 133 keywords in 42 groups of keywords_jpus.plan('japan')).
+clicks with a 2 UAH ceiling, the 7 133 keywords in 42 groups of keywords_jpus.plan('japan')); created PAUSED (owner
+01.12, event b6acdca3: ads off for now, keywords keep loading) — turned on later by cloud/ads_pause_001 action resume.
 
 1. Campaign and budget, if no campaign with this name exists: one all-or-nothing googleAds:mutate — budget 100 UAH/day,
    the campaign (Google Search and search partners (owner 29.11), no display network; Maximize clicks, 2 UAH ceiling,
-   ENABLED),
+   PAUSED),
    the places, languages, schedule and negative phrases of the USA campaign (read from it), and the USA campaign's
    sitelinks (its own assets, reused as they are). A campaign with this name is never created again or changed.
 2. Every plan group missing in the campaign with one responsive search ad (uk group → the Ukrainian «під замовлення»
@@ -136,7 +137,7 @@ def campaign_operations(customer, criteria, sitelinks):
                                                    'amountMicros': str(BUDGET_MICROS), 'deliveryMethod': 'STANDARD',
                                                    'explicitlyShared': False}}},
            {'campaignOperation': {'create': {
-               'resourceName': campaign, 'name': NAME, 'status': 'ENABLED', 'advertisingChannelType': 'SEARCH',
+               'resourceName': campaign, 'name': NAME, 'status': 'PAUSED', 'advertisingChannelType': 'SEARCH',
                'campaignBudget': budget, 'targetSpend': {'cpcBidCeilingMicros': str(CEILING_MICROS)},
                'networkSettings': {'targetGoogleSearch': True, 'targetSearchNetwork': True,
                                    'targetContentNetwork': False},
@@ -352,7 +353,9 @@ def run(keys, opener=urllib.request.urlopen):
     value['left'] = {'groups_to_create': sum(1 for g in plan() if g not in final['groups']),
                      'keywords_to_send': len(keyword_operations(final))}
     japan = [r for r in after if r['campaign']['name'] == NAME]
-    safe = others(after) == others(before) and len(japan) == 1 and japan[0]['campaign'].get('status') == 'ENABLED' \
+    # created now: PAUSED; created before: PAUSED, or ENABLED once resumed (never changed by this package)
+    status = ('PAUSED',) if value.get('campaign') == 'CREATED' else ('PAUSED', 'ENABLED')
+    safe = others(after) == others(before) and len(japan) == 1 and japan[0]['campaign'].get('status') in status \
         and japan[0]['campaign'].get('targetSpend', {}).get('cpcBidCeilingMicros') == str(CEILING_MICROS) \
         and japan[0].get('campaignBudget', {}).get('amountMicros') == str(BUDGET_MICROS)
     done = not any(value['left'].values()) and not value['end']['groups_without_ad']
