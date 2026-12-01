@@ -1,0 +1,17 @@
+{
+  "cause": "The REFERRAL2 stage-2 package smoke left its stand-in CRM SQLite database open, so the temporary task folder could not be removed and the STANDARD isolated preview execution/persistence step failed. Fixed in #3265 (the smoke now closes its stand-in database).",
+  "claim_before_sha256": "1884047b0420bf48df6e8a5d99acdbd00dbbb0150d033b4fdac5b17af91502e0",
+  "error": "CLASSIFY_ROOT_CAUSE class UNKNOWN: STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 46732134291",
+  "failed_step": "execute / standard / remote preview candidate build (reads only)",
+  "leftover_temporary_task": "none: read-only preview; the only residue was the stuck STANDARD claim holding PATH_SCOPE:e5003aa214f9d0b5, which this reconciliation releases",
+  "owner_approval": "not required: read-only preview, no site or CRM write; REFERRAL-001 is owner-approved (stage 1 owner «Да» 2891fab5). This clears a failed read-only preview claim only.",
+  "precedent": "state/reconciliations/VISITORS-UA-PREFLIGHT-20261126.45767032620.authenticated-evidence.json",
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-01T20:11:00+00:00",
+  "remote_mode": "preview (reads only) — failed at the package smoke (stand-in CRM DB left open)",
+  "retry": "REFERRAL2-PREFLIGHT-20261201-R2/R3",
+  "run_id": "46732134291",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "REFERRAL2-PREFLIGHT-20261201"
+}
