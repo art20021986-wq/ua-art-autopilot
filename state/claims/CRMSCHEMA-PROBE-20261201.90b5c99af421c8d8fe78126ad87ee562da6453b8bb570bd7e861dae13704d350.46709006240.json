@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRMSCHEMA-PROBE-20261201.90b5c99af421c8d8fe78126ad87ee562da6453b8bb570bd7e861dae13704d350.json",
+  "autostart_ledger_sha256": "3a069cb0444f22360aa6d66b969ea6a68fac91c36f667c1fa3aad4c879623ab7",
+  "autostart_source_commit": "c6cdf3bf8bb4e6e26cd9a72c789066760cc562e0",
+  "created_at": "2026-12-01T17:58:57Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T17:58:57Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46709006240",
+    "task_id": "CRMSCHEMA-PROBE-20261201",
+    "task_sha256": "90b5c99af421c8d8fe78126ad87ee562da6453b8bb570bd7e861dae13704d350"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRMSCHEMA-PROBE-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRMSCHEMA-PROBE-20261201.json",
+  "request_sha256": "90b5c99af421c8d8fe78126ad87ee562da6453b8bb570bd7e861dae13704d350",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "8e872a0cbcee58ca08e13e1a5418aa969dc7734f",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T17:58:57Z"
+}
