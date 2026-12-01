@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T13:10:48Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T13:10:48Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T13:14:50Z",
+  "heartbeat_at": "2026-12-01T13:14:50Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46653283130",
     "task_id": "LOTTE-HORIZON-PROBE-20261201",
     "task_sha256": "3e99f73d294c6bc44cf922faa138e6f5730ca1c1cc8b848a6cce7e504347200e"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-f4126529766df79f-8421bb67dc3719b2",
   "receipt_path": "state/receipts/LOTTE-HORIZON-PROBE-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "5211894df4d552a15aa6d6c7c539f6026733ebf544d5c68dfae78a5967663dca",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/LOTTE-HORIZON-PROBE-20261201.json",
   "request_sha256": "3e99f73d294c6bc44cf922faa138e6f5730ca1c1cc8b848a6cce7e504347200e",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "095a90cb0029e79b01ae6d1d106fac63421b3e85",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90739957760,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.445
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T13:10:48Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "d86ece6fc8eef833eaa23949f7beb79e2424598be346b78dcdf63d1f27847ef4",
+    "file_sha256": {
+      "cloud/lotte_horizon_probe_001/bootstrap.py": "89db522469f02bc9ed8f0b310a3c4d211a2da25915a3174f099395f32d58bc87",
+      "cloud/lotte_horizon_probe_001/make_request.py": "dba3e2aa6ddf94f753f35ba2675b2edd6d9d6bd1ff9f87f73ff8b97254c6ee9f",
+      "cloud/lotte_horizon_probe_001/source_remote.py": "8c5b783b08825cef798b241c49d0fc2c64ca73e4d345970885c82b03b1170585",
+      "cloud/lotte_horizon_probe_001/test_horizon_probe.py": "024ca9148a00ff18637f80f95848567c05051f9e51dcd761e070d0df29126aa3",
+      "cloud/lotte_horizon_probe_001/transport.py": "20a1ad242686b2417fff5925a59297493d791367f326d26240b76a1e5c7b39ab"
+    }
+  },
+  "updated_at": "2026-12-01T13:14:50Z"
 }

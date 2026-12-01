@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/lotte_horizon_probe_001/20261201.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "3e99f73d294c6bc44cf922faa138e6f5730ca1c1cc8b848a6cce7e504347200e",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46653283130",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LOTTE-HORIZON-PROBE-20261201",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
