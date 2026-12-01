@@ -1,0 +1,73 @@
+{
+  "bot_github": {
+    "enabled": true,
+    "id_ok": true,
+    "state": "Running"
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 470.581584,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "github_token_sha8": "cb9958c0",
+  "http": 200,
+  "mode": "probe",
+  "now": "2026-12-01T12:12:40Z",
+  "remote_write_count": 0,
+  "run_id": "46643147153",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "PATASKS-PROBE-20261201",
+  "tasks": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "description": "",
+      "enabled": true,
+      "exists": true,
+      "id": 266084,
+      "mtime": "2026-08-29T09:05:23Z",
+      "script": "/home/Carix/start_safe.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "description": "UA ART site connection watch — read-only — 5 min",
+      "enabled": true,
+      "exists": true,
+      "id": 270984,
+      "mtime": "2026-09-10T10:04:28Z",
+      "script": "/home/Carix/uaart_connection_monitor.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/acards_bootstrap.py --bundle 288da7f74ec6c0d9722b014fd9b7daa79eb5f208829425bcadaedc7eaa13a8e4 --run 46237371248 --mode preview --plan '' --backup ''",
+      "description": "auction cards preview 46237371248",
+      "enabled": true,
+      "exists": true,
+      "id": 285742,
+      "mtime": "2026-11-29T14:12:48Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/acards_bootstrap.py",
+      "state": "Starting"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/cabfix4_bootstrap.py --bundle 3e37bae0007b68f4c1d29f4d4db0032e47ceebe999e68912044846cde5e5e4ad --run 46610458405 --mode backup --plan a4f22ce4c192d7ed9233ff031f6fddd3f67cc8a0d91ec32dd3012fd48dabd8b7 --backup ''",
+      "description": "quick lead backup 46610458405",
+      "enabled": true,
+      "exists": true,
+      "id": 286223,
+      "mtime": "2026-12-01T11:41:11Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/cabfix4_bootstrap.py",
+      "state": "Starting"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/pataskprobe_bootstrap.py --bundle 15bd71e5ed7b24c11cd81d8f89c1c4f6e9cc176139ee66f5bd3bb4269bc1c241 --run 46643147153",
+      "description": "PATASKS probe probe 46643147153",
+      "enabled": true,
+      "exists": true,
+      "id": 286272,
+      "mtime": "2026-12-01T12:11:06Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/pataskprobe_bootstrap.py",
+      "state": "Running"
+    }
+  ]
+}
