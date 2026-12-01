@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T12:22:57Z",
+  "created_at": "2026-12-01T12:21:45Z",
+  "expires_at": "2026-12-01T14:16:45Z",
+  "launch_path": "tasks/launch/AUTO-PATAIL-CLEANUP-20261201-20261201T122145Z.json",
+  "launch_sha256": "1d6a9bfee1ee8e4171eed2ad68dab9cab674d9afa9e04d47642540bbc49593b0",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "patail-cleanup-20261201-20261201t122145z",
+  "nonce_reservation_path": "state/autostart_nonces/patail-cleanup-20261201-20261201t122145z.json",
+  "nonce_reservation_sha256": "304273d819c13bf356b042ec2f4c8d8a20fc4557b76ac72f8c3cb7a96ea4ad3e",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/PATAIL-CLEANUP-20261201.json",
+  "request_sha256": "97dc042c158960d09f9a5584c4c46e15a82d11c05f9a713537e29be372341c9d",
+  "request_subject_sha256": "",
+  "run_id": "46645402505",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "611c863ba47b69717ff8055b6ef1a5ed6b4f5f8b",
+  "status": "CONSUMED",
+  "task_id": "PATAIL-CLEANUP-20261201"
+}
