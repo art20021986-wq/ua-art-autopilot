@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "70510b8335b1c9d55d249d2a5b89ac39c92f7e44602d16cfd21ffc776682c4cd",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T02:30:59Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-01T02:42:57Z",
+  "heartbeat_at": "2026-12-01T02:42:57Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46560566364",
     "task_id": "USA-STRIP-INSTALL-20261201",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 529.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 193.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 184.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46560566364-d8fab72f2471c61f",
   "production_transaction_path": "state/transactions/USA-STRIP-INSTALL-20261201.d8fab72f2471c61f66256956a223103149bf2af5f214da75b112f21b68f5b5c7.46560566364.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-37691b47d06f51ee-39c88aa1648229ef",
   "receipt_path": "state/receipts/USA-STRIP-INSTALL-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "f633a2f3b0aa886dc34e15592f960eee9b5d551bc04f811321190ce337161e81",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/USA-STRIP-INSTALL-20261201.json",
   "request_sha256": "d8fab72f2471c61f66256956a223103149bf2af5f214da75b112f21b68f5b5c7",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "4d9386934aef841a51760d00b863e659d09670dae6f69636c8d481aaffa1165d",
     "file_sha256": {
@@ -93,5 +124,5 @@
       "cloud/usa_strip_001/test_release.py": "aacb3d97ab7924a2322ad11ced0e971d8625e69075bc97238b0a0507b24d6953"
     }
   },
-  "updated_at": "2026-12-01T02:30:59Z"
+  "updated_at": "2026-12-01T02:42:57Z"
 }
