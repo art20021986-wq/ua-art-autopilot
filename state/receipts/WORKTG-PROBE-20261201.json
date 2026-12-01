@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/worktg_probe_001/20261201.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "7dbf74af92fa66ecb8fb902252268820fda150d351ccb3f6e36d96df6c1bcf11",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46606073022",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "WORKTG-PROBE-20261201",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

@@ -1,0 +1,39 @@
+{
+  "api": {
+    "format_ok": true,
+    "present": true
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 5134.360342,
+    "next_reset_time": "2026-12-01T10:39:18+00:00"
+  },
+  "mode": "probe",
+  "now": "2026-12-01T08:33:46Z",
+  "remote_write_count": 0,
+  "run_id": "46606073022",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "store": {
+    "exists": true,
+    "keys": [
+      "id",
+      "name",
+      "phone",
+      "session"
+    ],
+    "mode": "0o600",
+    "mtime": "2026-12-01T07:06:56Z",
+    "name_present": true,
+    "pending": false,
+    "pending_valid": false,
+    "session_present": true
+  },
+  "task_id": "WORKTG-PROBE-20261201",
+  "telegram": {
+    "authorized": true,
+    "bot": false,
+    "username_set": false,
+    "vendor": true
+  }
+}
