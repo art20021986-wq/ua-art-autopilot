@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T04:19:44Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T04:19:44Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T04:26:43Z",
+  "heartbeat_at": "2026-12-01T04:26:43Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46574714254",
     "task_id": "PIDKLUCH-PREFLIGHT-20261201",
     "task_sha256": "7a04c9993e1a7c69bd2d3b4e0827e7159e5f4ac95838c02b4ec572e96c8d873d"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-a759c37405e1afeb-80423871ea972732",
   "receipt_path": "state/receipts/PIDKLUCH-PREFLIGHT-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "a67fecbcb9b90c52dc2d1f1d921c8002db4564bc3aaa03a38a3f3f543bb113f0",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/PIDKLUCH-PREFLIGHT-20261201.json",
   "request_sha256": "7a04c9993e1a7c69bd2d3b4e0827e7159e5f4ac95838c02b4ec572e96c8d873d",
   "resource_locks": [
@@ -29,8 +31,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "3bbd722917fa3b0efb43d2bed31283cf0669d65f",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90758086656,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.433
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T04:19:44Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "5c45cbb2a2e0c5b882fe145323a7b1f1f36bba71f0e09c4a696c87240f97bb3a",
+    "file_sha256": {
+      "cloud/pidkluch_001/candidate_builder.py": "632c3b27dd2d4be1bdb51fd7fd817d96a06234327742c54dc2e6c3eda2f8c380",
+      "cloud/pidkluch_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/pidkluch_001/deployment_bootstrap.py": "2015ff337534f7aa896bd2e588ea29d28623365dd5d29e8396c8d1294c9ff0e8",
+      "cloud/pidkluch_001/deployment_remote.py": "949bf48ffc6ddf0316f3b8280d8c9049526a41acb02244fdbbdcbc35f4143e4a",
+      "cloud/pidkluch_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/pidkluch_001/deployment_transport.py": "e3319d039d22c883dfab02f1a51c3dcda38989ffdf6c06219a6c68ccb34c9caf",
+      "cloud/pidkluch_001/edits.py": "f4bc36731479a94c198b837854b82dc8c35e4cf7374f7ad4347b4e89611fcf5a",
+      "cloud/pidkluch_001/make_release.py": "2d7f327a4728b762875f7392784d7eb595e443eab09846ace8c352c903bb9b72",
+      "cloud/pidkluch_001/release_constants.py": "c3c2e257e84c4a4c64250e7cba5593af142fb66c6a3b8069cf90986f78b0ecff",
+      "cloud/pidkluch_001/test_deployment.py": "d0f17216676b7ef061094616548e19c5c648837e069bdd59d0b449f03358ff18",
+      "cloud/pidkluch_001/test_pidkluch.py": "61e40d75e89696efa605658882cb5227071a54d7f6c00f556850277c28232b89",
+      "cloud/pidkluch_001/test_release.py": "314978d28a00a57fe736c864ef92084acf9471a6007d85a932c1a69245956569",
+      "cloud/pidkluch_001/ua_pidkluch.py": "4365db28ea533cc2e7e9c55cd350b8dc158cf59a2beb6f4792145dc3e42bddfb"
+    }
+  },
+  "updated_at": "2026-12-01T04:26:43Z"
 }
