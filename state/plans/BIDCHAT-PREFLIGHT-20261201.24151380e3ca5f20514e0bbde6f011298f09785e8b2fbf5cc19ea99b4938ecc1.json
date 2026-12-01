@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BIDCHAT-PREFLIGHT-20261201.24151380e3ca5f20514e0bbde6f011298f09785e8b2fbf5cc19ea99b4938ecc1.json",
+  "autostart_ledger_sha256": "c25f8b89459ee504424fc7947a8e3e189c8f10a600ecdaaea4ba98db185253ef",
+  "autostart_source_commit": "da08ed891439521595c897e1b9f896ef8166b020",
+  "created_at": "2026-12-01T13:21:02Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46655027134",
+    "task_id": "BIDCHAT-PREFLIGHT-20261201",
+    "task_sha256": "24151380e3ca5f20514e0bbde6f011298f09785e8b2fbf5cc19ea99b4938ecc1"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-272239bed808d705-b61c08073acfefcc",
+  "request_path": "tasks/requests/BIDCHAT-PREFLIGHT-20261201.json",
+  "resource_locks": [
+    "PATH_SCOPE:272239bed808d705"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
