@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BIDCHATFIX-PREFLIGHT-20261201-R2.7d2129ae2260da7b358732fb74f3a765c9951ad73310b56326d87ea6b0bd4aad.json",
+  "autostart_ledger_sha256": "c7cc59ff5ae200c36a5d4a706facd9c2a93531eba9455e4e250caf44bd66241e",
+  "autostart_source_commit": "165f07ae12d2985985ffeb60ff172f280c0b0eaf",
+  "created_at": "2026-12-01T18:32:38Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46715545757",
+    "task_id": "BIDCHATFIX-PREFLIGHT-20261201-R2",
+    "task_sha256": "7d2129ae2260da7b358732fb74f3a765c9951ad73310b56326d87ea6b0bd4aad"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-5c0141a2ac64378e-b05e4c9e25efeefa",
+  "request_path": "tasks/requests/BIDCHATFIX-PREFLIGHT-20261201-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:5c0141a2ac64378e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
