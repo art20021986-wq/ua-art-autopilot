@@ -1,0 +1,62 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-STRIP-PREFLIGHT-20261201.23312fc414173f67a2841eb81202ac961f9d104e93f3c7ed8a98b27dc0f67ecb.json",
+  "autostart_ledger_sha256": "a9438ecf09bc6d806a122b1b4ca97aa52398f5e396bdaa7f6971f52ca59fc1e9",
+  "autostart_source_commit": "98cb7c51a42f242c5f69d65ff34c2b3a8ffbb0d6",
+  "created_at": "2026-12-01T02:15:13Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-01T02:21:16Z",
+  "heartbeat_at": "2026-12-01T02:21:16Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "46559422936",
+    "task_id": "USA-STRIP-PREFLIGHT-20261201",
+    "task_sha256": "23312fc414173f67a2841eb81202ac961f9d104e93f3c7ed8a98b27dc0f67ecb"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-02a88299be5614bb-45c64e7c8988e293",
+  "receipt_path": "state/receipts/USA-STRIP-PREFLIGHT-20261201.json",
+  "receipt_sha256": "f2d9b38ca70171cfac0d4ac66a07431980aec591c08ac762e19162ab5a5c05d3",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/USA-STRIP-PREFLIGHT-20261201.json",
+  "request_sha256": "23312fc414173f67a2841eb81202ac961f9d104e93f3c7ed8a98b27dc0f67ecb",
+  "resource_locks": [
+    "PATH_SCOPE:02a88299be5614bb"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "b29a936c48a71188207332a7324346f6852fe6b1",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90759745536,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.432
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "4d9386934aef841a51760d00b863e659d09670dae6f69636c8d481aaffa1165d",
+    "file_sha256": {
+      "cloud/usa_strip_001/candidate_builder.py": "372b9535be269ed0e8877e55d71932d09831ad3d03df32be7627bcdf75cbb6a2",
+      "cloud/usa_strip_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/usa_strip_001/deployment_bootstrap.py": "98b2e821a07578b392c1ac88767b6d02c290d8c4d70da65f02f3d24628c5f6b6",
+      "cloud/usa_strip_001/deployment_remote.py": "100ff99fcf8fe8cbd35cf161ddb30a80387df79d196817dc8e04b82eddcf4575",
+      "cloud/usa_strip_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/usa_strip_001/deployment_transport.py": "94f2f02143514090ad13b235e9ae12e9f84fbba11f139b0f004dca56ece84122",
+      "cloud/usa_strip_001/make_release.py": "1109007c9fa25717c3e42862a29eedea87b3ad85c6afd34cceacf4565380cdf5",
+      "cloud/usa_strip_001/release_constants.py": "df4f3aa0a310308f576b21abab65ecb9fed79b8042cea7c2eaa1d2523648022c",
+      "cloud/usa_strip_001/test_deployment.py": "b0a2768f3ff07f96aae3b93445a5eb7a97474f26a68c677caeb558934093c829",
+      "cloud/usa_strip_001/test_release.py": "aacb3d97ab7924a2322ad11ced0e971d8625e69075bc97238b0a0507b24d6953"
+    }
+  },
+  "updated_at": "2026-12-01T02:21:16Z"
+}
