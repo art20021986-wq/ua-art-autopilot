@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T07:19:59Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T07:19:59Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T07:23:52Z",
+  "heartbeat_at": "2026-12-01T07:23:52Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46597239672",
     "task_id": "GOOGLEID-PREFLIGHT-20261201",
     "task_sha256": "95d473dd2432ea06893d0e5d9f452d7dc38a6f018c2db4bfe557c3f5bbcc25ca"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-8cfe2efe54968cf4-245128fbe2078c3f",
   "receipt_path": "state/receipts/GOOGLEID-PREFLIGHT-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "1a76f2b63f23a6db858b999f28703397b546e33d72bae644c33cb8c50eb667c8",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GOOGLEID-PREFLIGHT-20261201.json",
   "request_sha256": "95d473dd2432ea06893d0e5d9f452d7dc38a6f018c2db4bfe557c3f5bbcc25ca",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "0582b0871a51e972bc8f7564944467addf48f2c7",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90746204160,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.441
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T07:19:59Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "8fc5ea940028c660a69cd849c183962215ec42e9d05f0aca51c7e2c5d518c5df",
+    "file_sha256": {
+      "cloud/google_id_001/candidate_builder.py": "d6f8c5c638813adea6330e34cad9f8adebc340a128d76e7d1348a1ad5fc1e0c8",
+      "cloud/google_id_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/google_id_001/deployment_bootstrap.py": "2fe2fc44328324db1e8add0ea887d5bbf31c09bc661d7c87ab4b03e9c4fa4803",
+      "cloud/google_id_001/deployment_remote.py": "5c45a8d2c198ec2b6ee7502f6eac830ed80f57c7739c0d9904d0b9dd6d632e96",
+      "cloud/google_id_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/google_id_001/deployment_transport.py": "455a59ac3fbc4be46aef039ba65d7562fefd1d918c7a797959f3e9571bb960de",
+      "cloud/google_id_001/make_release.py": "310085adfbd96162b79a8eaeea121432427602468eaf9d9cf14422913c1041b2",
+      "cloud/google_id_001/release_constants.py": "9487a254db7fc20974b2ae4b5b7d7ca90612d2ae73a27d679ff8d60d6fd01109",
+      "cloud/google_id_001/test_deployment.py": "a1d7abc966569d6a66200664cb28c9b6b43c45c5c0b0a93bb652f72890863f41"
+    }
+  },
+  "updated_at": "2026-12-01T07:23:52Z"
 }
