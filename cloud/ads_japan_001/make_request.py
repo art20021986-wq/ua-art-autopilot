@@ -23,8 +23,9 @@ def request(day):
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
         'description': 'Owner 2026-11-29 «да» (event a8fbf17b-25c5-43c6-b69e-8f049ccb63aa) to the Search campaign «Пошук — '
-                       'Японія (UA ART)»: 100 UAH/day, Maximize clicks with a 2 UAH ceiling, ENABLED, and the Japan keyword '
-                       'plan (7 133 keywords in 42 groups). Bounded run in the existing private inbox: upload this package, '
+                       'Японія (UA ART)»: 100 UAH/day, Maximize clicks with a 2 UAH ceiling, created PAUSED (owner '
+                       '2026-12-01, event b6acdca3: ads off for now, keywords keep loading; turned on later by ADS-PAUSE '
+                       'action resume), and the Japan keyword plan (7 133 keywords in 42 groups). Bounded run in the existing private inbox: upload this package, '
                        'run source_remote.py once in a temporary always-on task (removed after its receipt; never the CRM '
                        'bot) which creates, only if missing, the budget and campaign (Google Search and search partners, no '
                        'display; the USA campaign\'s places, languages, schedule, negatives and sitelinks) in one '

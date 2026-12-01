@@ -64,7 +64,8 @@ class Google:
                                            'keyword': {'text': 'olx', 'matchType': 'PHRASE'}}},
                     {'campaignCriterion': {'type': 'DEVICE'}}]
         if q == remote.CAMPAIGN:
-            return [{'campaign': {'resourceName': self.japan, 'status': 'ENABLED'}}] if self.japan else []
+            return [{'campaign': {'resourceName': self.japan, 'status': self.campaigns[remote.NAME]['status']}}] \
+                if self.japan else []
         if 'FROM ad_group_ad' in q:
             return [{'adGroup': {'name': n}, 'adGroupAd': {'status': 'ENABLED'}} for n in sorted(self.ads)]
         if 'FROM ad_group_criterion' in q:
@@ -159,7 +160,7 @@ class RemoteTests(unittest.TestCase):
         ops = campaign['mutateOperations']
         camp = [o['campaignOperation']['create'] for o in ops if 'campaignOperation' in o][0]
         self.assertEqual((camp['name'], camp['status'], camp['advertisingChannelType'], camp['targetSpend']),
-                         ('Пошук — Японія (UA ART)', 'ENABLED', 'SEARCH', {'cpcBidCeilingMicros': '2000000'}))
+                         ('Пошук — Японія (UA ART)', 'PAUSED', 'SEARCH', {'cpcBidCeilingMicros': '2000000'}))
         self.assertEqual(camp['networkSettings'], {'targetGoogleSearch': True, 'targetSearchNetwork': True,
                                                    'targetContentNetwork': False})
         budget = [o['campaignBudgetOperation']['create'] for o in ops if 'campaignBudgetOperation' in o][0]
@@ -184,6 +185,24 @@ class RemoteTests(unittest.TestCase):
         second = run(google)
         self.assertEqual((second['status'], second['campaign'], second['keywords_to_send']), ('PASS', 'ALREADY_THERE', 0))
         self.assertEqual(len(google.mutates), count)
+
+    def test_created_paused_and_resumed_later_still_passes(self):
+        google = Google()
+        self.assertEqual(run(google)['after'][0]['campaign']['status'], 'PAUSED')
+        google.campaigns[remote.NAME]['status'] = 'ENABLED'  # turned on later by ADS-PAUSE action resume
+        self.assertEqual(run(google)['status'], 'PASS')
+
+    def test_created_enabled_is_unexpected(self):
+        google = Google()
+        original = google.mutate
+
+        def mutate(body):
+            answer = original(body)
+            if remote.NAME in google.campaigns:
+                google.campaigns[remote.NAME]['status'] = 'ENABLED'
+            return answer
+        google.mutate = mutate
+        self.assertEqual(run(google)['status'], 'UNEXPECTED')
 
     def test_quota_stop_then_resume_without_doubles(self):
         google = Google(quota_after=13 + 84 + 1200)
