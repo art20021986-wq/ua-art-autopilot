@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BIDCHATFIX-PREFLIGHT-20261201.6ff0c680c9e392c863c28a31f7c957fe8341894d5b4e249b15bf2e409174be5d.json",
+  "autostart_ledger_sha256": "8b677c247fa506ba01cdc001f6bec6f6d44911cb30a8c4dceb749688c401c73c",
+  "autostart_source_commit": "90f7ea47831eacdb4053b2feb23ab7380209d6ac",
+  "created_at": "2026-12-01T18:08:24Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T18:08:24Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46710836497",
+    "task_id": "BIDCHATFIX-PREFLIGHT-20261201",
+    "task_sha256": "6ff0c680c9e392c863c28a31f7c957fe8341894d5b4e249b15bf2e409174be5d"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-5c0141a2ac64378e-b05e4c9e25efeefa",
+  "receipt_path": "state/receipts/BIDCHATFIX-PREFLIGHT-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/BIDCHATFIX-PREFLIGHT-20261201.json",
+  "request_sha256": "6ff0c680c9e392c863c28a31f7c957fe8341894d5b4e249b15bf2e409174be5d",
+  "resource_locks": [
+    "PATH_SCOPE:5c0141a2ac64378e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c11ed29a3a1517a1a2230bbc10827a626c98b1b5",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T18:08:24Z"
+}
