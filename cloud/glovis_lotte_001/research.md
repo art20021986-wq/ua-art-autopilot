@@ -76,3 +76,16 @@
 когда exhibitCount>0 (ориентир 2–3 декабря). Тогда — марка/год/пробег/оценка/цена/дата/фото → пакет как Lotte.
 Код пробы (cloud/glovis_login_probe_001) теперь: принимает «SUCCESS», логирует scalar-поля ответа, маскирует
 телефоны/почту/секреты, метка «ok» повторяема (captcha/SMS — нет), Lotte-аккаунт не трогается, один вход за запуск.
+
+## Glovis — разведка endpoint'ов (R5, 01.12 ~12:42Z)
+Со страницы /autoAuction/auctionGate (авторизованно) считаны все API Autobell. Главные:
+- selectNextAuctionInfo.do — ОДИН ближайший аукцион (сейчас №1159, 3 дек 13:00, exhibitCount 0).
+- selectAuctNoList.do, selectAuctInfo.do — списки аукционов (расписание), без параметров возвращают HTTP 400
+  (нужны параметры — вероятно auctRoomCd/даты; через них можно перечислить будущие аукционы). ПАРАМЕТРЫ ПОКА НЕ ОТОБРАЖЕНЫ.
+- selectAuctionHouseList.do — 4 площадки (분당경매장 auctId 1100 и др.).
+- selectExhibitCarList.do — список машин аукциона (по номеру).
+- selectAuctionConsignFee.do — доставка по районам (265), selectCashReceiptCodeList (2).
+- mypage/dealer/* — selectAuctionSellCarList/SuccBidList/BidInfoList (не вызывались: cap 6 и фильтр bid).
+Вывод: горизонт Glovis ограничен не нашим просмотром, а выкладкой лотов домом (0 на ближайший). Чтобы перечислять все
+будущие аукционы — отобразить параметры selectAuctNoList (прочитать вызов в JS аукционной страницы). Пока это не даёт
+машин раньше выкладки; ближайший (3 дек) ловит триггер trig_01YEtX5Sa3EfDYSgPz2ctVne.
