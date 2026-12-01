@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "5c8b0f99156c1dc588a88f48646ef410f817b843bbebf2e66b865168d84018e4",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T13:59:07Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T14:02:53Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46661596553",
     "task_id": "BIDCHAT-INSTALL-20261201-R2",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46661596553-734617febc734bdb",
   "production_transaction_path": "state/transactions/BIDCHAT-INSTALL-20261201-R2.734617febc734bdb475fe9c7365c4cfbb07130ba312c92bb91dee01fde987ab8.46661596553.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-309978f250de9e5b-a13a2a602135cd67",
   "receipt_path": "state/receipts/BIDCHAT-INSTALL-20261201-R2.json",
   "receipt_validation_status": "PENDING",
@@ -98,5 +98,5 @@
       "cloud/bid_chat_001/ua_lot_sources.py": "eb45df854edec4a6f3e728234d28db6351c45a72d6f7c79ceb8ebc9baaf34a18"
     }
   },
-  "updated_at": "2026-12-01T13:59:07Z"
+  "updated_at": "2026-12-01T14:02:53Z"
 }
