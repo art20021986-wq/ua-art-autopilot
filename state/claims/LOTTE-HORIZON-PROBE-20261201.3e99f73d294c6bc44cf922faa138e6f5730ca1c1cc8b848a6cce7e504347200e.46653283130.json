@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOTTE-HORIZON-PROBE-20261201.3e99f73d294c6bc44cf922faa138e6f5730ca1c1cc8b848a6cce7e504347200e.json",
+  "autostart_ledger_sha256": "4b608aae1495e4940d560fd85136fc54e410977675ace4124c5e429dc5485b1f",
+  "autostart_source_commit": "e4a40b203d361a74658971ec99d8b39a27314889",
+  "created_at": "2026-12-01T13:10:48Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T13:10:48Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46653283130",
+    "task_id": "LOTTE-HORIZON-PROBE-20261201",
+    "task_sha256": "3e99f73d294c6bc44cf922faa138e6f5730ca1c1cc8b848a6cce7e504347200e"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-f4126529766df79f-8421bb67dc3719b2",
+  "receipt_path": "state/receipts/LOTTE-HORIZON-PROBE-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/LOTTE-HORIZON-PROBE-20261201.json",
+  "request_sha256": "3e99f73d294c6bc44cf922faa138e6f5730ca1c1cc8b848a6cce7e504347200e",
+  "resource_locks": [
+    "PATH_SCOPE:f4126529766df79f"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "095a90cb0029e79b01ae6d1d106fac63421b3e85",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T13:10:48Z"
+}
