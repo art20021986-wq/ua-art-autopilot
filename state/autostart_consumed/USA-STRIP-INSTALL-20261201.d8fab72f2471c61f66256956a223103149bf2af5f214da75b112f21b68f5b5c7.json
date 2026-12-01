@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T02:23:20Z",
+  "created_at": "2026-12-01T02:21:57Z",
+  "expires_at": "2026-12-01T04:11:57Z",
+  "launch_path": "tasks/launch/AUTO-USA-STRIP-INSTALL-20261201-20261201T022157Z.json",
+  "launch_sha256": "01f85aa94edfad51656f0587fb8657a9f429a3e0d8252c872104bd4922574a74",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "usa-strip-install-20261201-20261201t022157z",
+  "nonce_reservation_path": "state/autostart_nonces/usa-strip-install-20261201-20261201t022157z.json",
+  "nonce_reservation_sha256": "331584d44146891bdc78018e5eff38796e94afc6188a9b6ca7798bf72446c551",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/USA-STRIP-INSTALL-20261201.production.json",
+  "production_approval_sha256": "09fcc18469fd5f02e2f4fda99585fe96488365c0935c1ab4e7c0995cab299361",
+  "production_required": true,
+  "request_path": "tasks/requests/USA-STRIP-INSTALL-20261201.json",
+  "request_sha256": "d8fab72f2471c61f66256956a223103149bf2af5f214da75b112f21b68f5b5c7",
+  "request_subject_sha256": "e4bf1a8dfc402914729e14540656c8e73933c54ffd8c6a5ed377043938d73563",
+  "run_id": "46560566364",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "1866c34b4333086acead81f68fa62144def4dc18",
+  "status": "CONSUMED",
+  "task_id": "USA-STRIP-INSTALL-20261201"
+}
