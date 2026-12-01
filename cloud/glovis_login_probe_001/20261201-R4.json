@@ -1,0 +1,46 @@
+{
+  "account": "13***",
+  "accounts": 3,
+  "auction": {
+    "exhibit": {
+      "auct_id": "null",
+      "skipped": "NO_AUCT_ID"
+    },
+    "next": {
+      "fields": {
+        "data.auctDate": "목",
+        "data.auctDay": "03",
+        "data.auctDt": "20261203130000",
+        "data.auctId": "None",
+        "data.auctMonth": "12월",
+        "data.auctNo": "1159",
+        "data.auctTime": "13:00",
+        "data.auctTitle": "1203실시간경매[양산/인천]",
+        "data.auctType": "20",
+        "data.auctYmd": "20261203",
+        "data.exhibitCount": "0",
+        "statusinfo.returncd": "000",
+        "statusinfo.returnmsg": "정상"
+      },
+      "http": 200,
+      "keys": [
+        "data",
+        "statusinfo"
+      ],
+      "lists": {},
+      "returncd": "000"
+    }
+  },
+  "login": {
+    "member_type": "0120",
+    "returncd": "SUCCESS",
+    "step": "token",
+    "token": true
+  },
+  "mode": "probe",
+  "requests": 18,
+  "run_id": "46641003270",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "GLOVIS-LOGIN-PROBE-20261201-R4"
+}
