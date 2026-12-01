@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "37faba9e895ee92841a138c0432c3e6f30e88e731ccf4604e7be2c0c2c3873ca",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T19:15:13Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T19:21:23Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46723414700",
     "task_id": "REFERRAL1-INSTALL-20261201",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46723414700-39b7cab2215aee55",
   "production_transaction_path": "state/transactions/REFERRAL1-INSTALL-20261201.39b7cab2215aee5599302096687c289a32b5133bb9e7f692a6ee11d34f1929f6.46723414700.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-c724cbe5d32ebfa3-d0c2ab6ca1e97783",
   "receipt_path": "state/receipts/REFERRAL1-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -96,5 +96,5 @@
       "cloud/referral_001/ua_referrals.py": "541cb0b7e45aaa17af9f4c6a55fce6d0b8302fcf322f1053c884cb258623bcb9"
     }
   },
-  "updated_at": "2026-12-01T19:15:13Z"
+  "updated_at": "2026-12-01T19:21:23Z"
 }
