@@ -1,0 +1,22 @@
+{
+  "attempts": [
+    {
+      "login": "13***",
+      "result": "second_step"
+    }
+  ],
+  "candidates": 2,
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2321.370167,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "mode": "probe",
+  "now": "2026-12-01T20:47:54Z",
+  "remote_write_count": 0,
+  "run_id": "46740846750",
+  "safe_to_stop": true,
+  "status": "STOP_SECOND_STEP",
+  "task_id": "AUTOCJ-PROBE-20261201-R2",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36"
+}
