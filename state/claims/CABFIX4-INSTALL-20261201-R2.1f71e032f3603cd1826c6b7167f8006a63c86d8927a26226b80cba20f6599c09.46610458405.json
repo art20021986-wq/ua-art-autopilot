@@ -17,6 +17,15 @@
       "retries_remaining": 1,
       "retry_allowed": false,
       "signature": "30d0d656f0d65d84"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-01T09:58:00+00:00",
+      "class": "NETWORK_BACKUP_TIMEOUT",
+      "evidence_path": "state/reconciliations/CABFIX4-INSTALL-20261201-R2.46610458405.authenticated-evidence.json",
+      "message": "CRITICAL install backup step failed on deployment_transport NETWORK_TimeoutError (PythonAnywhere API read timed out, run 46610458405) → BACKUP_CONTROLLER_FAILED; EMERGENCY_HALT raised. Nothing written to the site: kabinet.html sha unchanged (6163474972…), rollback reserved/performed false, transaction stayed PREPARING (never opened). HALT lifted and transaction closed to ROLLED_BACK per coordinator.md p.18+p.21. Owner «Да» event 9454c99d-d424-44e6-a4ce-71908b9f5011 (ios, 2026-12-01T09:57:16Z, coordinator session). Session 51 relaunches as R3.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-01T08:52:39Z",
@@ -88,7 +97,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "FAILED",
   "trusted_package": {
     "controller_sha256": "8d2adf1d75c3caaf0caac23f6c14183790b5f308dc9fb36d54bfaec064c3c72c",
     "file_sha256": {
@@ -108,5 +117,5 @@
       "cloud/cabinet_fix_004/test_deployment.py": "d1695377324d01ef8700f8bf35735de3cb6c7c7c0fe031cb90ca4e3e9e261556"
     }
   },
-  "updated_at": "2026-12-01T08:55:20Z"
+  "updated_at": "2026-12-01T09:58:00+00:00"
 }
