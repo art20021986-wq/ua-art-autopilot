@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Search campaign «Пошук — Японія (UA ART)» with its 7 133 keywords in 42 groups (owner 2026-11-29 «да»: 100 UAH/day,
-2 UAH ceiling, ENABLED).
+2 UAH ceiling; created PAUSED: owner 2026-12-01, ads off for now).
 
 Uploads this package to the existing private inbox, runs source_remote.py once in a temporary always-on task
 (removed after its receipt) and saves its report. Only Google Ads changes; no site, CRM, source or bot change.

@@ -640,6 +640,12 @@ CRM_ONECLICK_INSTALLED_PUBLIC_CHECKS: Ordinary canonical /video/index.html, /vid
 CRM_ONECLICK_INSTALLED_EVIDENCE: cloud/crm_oneclick_release_001/post_install_acceptance.json; deployment_install.json; deployment_verify.json; tasks/UA-ART-CRM-ONECLICK-PUBLISH-001.md v1.1. Preserve later operator changes and all safety gates; future overlapping candidates require fresh source binding.
 
 
+## 01.12 · сессия 44 · PIDKLUCH-001 установлено
+Страница «Авто з Кореї під ключ у Києві» (uk+ru): новый title и description для Google, раздел «З чого складається ціна під
+ключ» вместо строки «У ціну входить», без hreflang ka. «Да» 10410226, превью PASS (меняются только 2 хаба), установка
+FINISHED, живая проверка PASS. Модуль ua_pidkluch.py + хвост ua_seo_landings.pages.
+Дальше: ежедневный SEO-отчёт; позиции 7 запросов — по еженедельному отчёту Search Console.
+
 ## 30.11 13:50Z · сессия 44 · AUCTION-SEO-001 установлено
 Корея/ru-Корея/Япония/США: скрытая разметка для Google (BreadcrumbList + FAQPage из видимого FAQ), japan.html и usa.html в
 карте сайта (79 адресов). «Да» владельца 2c6416b8, превью PASS, установка FINISHED, живая проверка PASS. Видимых изменений нет.

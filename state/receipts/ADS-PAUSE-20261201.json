@@ -1,0 +1,18 @@
+{
+  "action": "pause",
+  "evidence_path": "cloud/ads_pause_001/20261201.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "5151087ffe11efc394406f1037b5716f01890863a5f014d957e0a764271c92ee",
+  "rollback_ready": true,
+  "rollback_ready_scope": "BEFORE_STATE_IN_REPORT_NO_SITE_OR_CRM_WRITES",
+  "run_id": "46582631455",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADS-PAUSE-20261201",
+  "tests": "PASS",
+  "tests_scope": "GOOGLE_ADS_CAMPAIGN_STATUS",
+  "unexpected_changes": 0
+}
