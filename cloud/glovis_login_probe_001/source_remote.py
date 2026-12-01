@@ -28,7 +28,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-import uuid
 
 HERE = Path(__file__).resolve().parent
 HOME = Path('/home/Carix')
@@ -314,7 +313,10 @@ def login(browser, account, secrets):
         member = '?'
     if member not in DIRECT and info.get('mbCi') != 'noneCimember':
         return {'step': 'checkMemberType', 'member_type': clean(member, secrets), 'stopped': 'SECOND_STEP_CODE'}, 'captcha'
-    status, text = browser.fetch('/api/auth/token.do', dict(body, uuid=str(uuid.uuid4())))
+    # token.do as the site's login button sends it (xt(e) in the public JS): the checkMemberType body plus the push-consent
+    # fields read from the adPushYn/servicePushYn cookies — on a fresh session those are empty, so uuid '' and 'N'/'N'.
+    # (My first probe sent a random uuid and no serviceYn/adYn; Glovis answered SYS9999.)
+    status, text = browser.fetch('/api/auth/token.do', dict(body, uuid='', serviceYn='N', adYn='N'))
     value, code = answer(text)
     if code != '000' or not value.get('accessToken'):
         # SYS... is Glovis's own server error (e.g. SYS9999) — transient, retry allowed; anything else = a real refusal.
