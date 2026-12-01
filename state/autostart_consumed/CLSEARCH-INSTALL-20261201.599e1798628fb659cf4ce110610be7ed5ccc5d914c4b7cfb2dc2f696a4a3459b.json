@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-01T15:13:58Z",
+  "created_at": "2026-12-01T15:12:29Z",
+  "expires_at": "2026-12-01T17:02:29Z",
+  "launch_path": "tasks/launch/AUTO-CLSEARCH-INSTALL-20261201-20261201T151229Z.json",
+  "launch_sha256": "1e4a2d1ec8a280a8abdd2ad1540e7f5ee7ecae3cbe8fafea99d6ace002d94745",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "clsearch-install-20261201-20261201t151229z",
+  "nonce_reservation_path": "state/autostart_nonces/clsearch-install-20261201-20261201t151229z.json",
+  "nonce_reservation_sha256": "e097e79f23ad78247552a3577152bfa2532ffa41b8cf1f087421985ad1a45a7f",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CLSEARCH-INSTALL-20261201.production.json",
+  "production_approval_sha256": "b1fa4b866a8083867f17ec0a560c54056ffff2b421a5a68e395752954088cbc9",
+  "production_required": true,
+  "request_path": "tasks/requests/CLSEARCH-INSTALL-20261201.json",
+  "request_sha256": "599e1798628fb659cf4ce110610be7ed5ccc5d914c4b7cfb2dc2f696a4a3459b",
+  "request_subject_sha256": "c5ac91a75f0a85f17170638e36494531e006c9d58c2385d23d6dbe11da7f1023",
+  "run_id": "46676406838",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "a2c1d241223c65e66169283b2e5dd2088bd354f2",
+  "status": "CONSUMED",
+  "task_id": "CLSEARCH-INSTALL-20261201"
+}
