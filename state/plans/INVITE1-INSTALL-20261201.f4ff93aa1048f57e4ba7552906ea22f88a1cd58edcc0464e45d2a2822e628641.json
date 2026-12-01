@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVITE1-INSTALL-20261201.f4ff93aa1048f57e4ba7552906ea22f88a1cd58edcc0464e45d2a2822e628641.json",
+  "autostart_ledger_sha256": "ffa290fbf0987079adf82bd30ffb891ad2026d4a1e03d70afae417ac7beed46c",
+  "autostart_source_commit": "9f6da5ac4941c69994130bfecd8d4a519e223f27",
+  "created_at": "2026-12-01T21:08:51Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46743878358",
+    "task_id": "INVITE1-INSTALL-20261201",
+    "task_sha256": "f4ff93aa1048f57e4ba7552906ea22f88a1cd58edcc0464e45d2a2822e628641"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-5a20c78b64216e87-6b6e0d70182be047",
+  "request_path": "tasks/requests/INVITE1-INSTALL-20261201.json",
+  "resource_locks": [
+    "PATH_SCOPE:5a20c78b64216e87"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
