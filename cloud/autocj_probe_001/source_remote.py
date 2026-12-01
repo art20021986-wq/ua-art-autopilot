@@ -3,7 +3,7 @@
 Run 1 (20261201): headless Chrome works on the server, the login page opens, no captcha on it (cloud/autocj_probe_001/
 20261201.json). This run: ONE sign-in to the owner's own AutoCJ cabinet in headless Chrome (its own User-Agent, nothing
 spoofed) with the account the owner typed into «🔑 Доступ к аукционам» (/home/Carix/auction_logins.json, read only;
-accounts already working on Lotte are skipped; each candidate is tried at most once and the run stops at the first
+accounts already working on Lotte are skipped; from R4 only the account saved last is tried, once; the run stops at the first
 success). A captcha, a code request or a block stops the run. Signed in, it reads «Моя страница» and the purchases page
 (acj_unit): the links, the cars listed (visible text with e-mails and phone numbers masked) and, for the Nissan
 Note NE12-212514, its page: field labels and values, number of photos and whether an auction sheet is there. Nothing is
@@ -65,7 +65,8 @@ def candidates():
         sites = {}
     found = value.get('accounts') if isinstance(value, dict) else None
     accounts = [a for a in (found or []) if isinstance(a, dict) and a.get('login') and a.get('password')]
-    return [a for a in accounts if (sites.get(key(a['login'])) or {}).get('lotte') != 'ok']
+    fresh = [a for a in accounts if (sites.get(key(a['login'])) or {}).get('lotte') != 'ok']
+    return fresh[-1:]  # R4: only the account saved last (the bot appends; R3 had both older ones refused)
 
 
 def browser():
