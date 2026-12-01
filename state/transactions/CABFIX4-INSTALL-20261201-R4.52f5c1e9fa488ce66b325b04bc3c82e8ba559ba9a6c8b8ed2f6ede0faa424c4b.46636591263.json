@@ -11,7 +11,9 @@
   "request_sha256": "52f5c1e9fa488ce66b325b04bc3c82e8ba559ba9a6c8b8ed2f6ede0faa424c4b",
   "run_id": "46636591263",
   "schema_version": "UA-ART-PRODUCTION-TRANSACTION-2",
-  "status": "ROLLING_BACK",
+  "status": "ROLLED_BACK",
   "task_id": "CABFIX4-INSTALL-20261201-R4",
-  "transaction_id": "tx-46636591263-52f5c1e9fa488ce6"
+  "transaction_id": "tx-46636591263-52f5c1e9fa488ce6",
+  "closed_at": "2026-12-01T11:52:30+00:00",
+  "close_reason": "EMERGENCY_HALT lifted (3rd occurrence): install write and rollback both failed on PythonAnywhere HTTP_403, isolated to the PATCH always_on (CRM bot pause/enable) step inside the server lifecycle; GET always_on and file writes with the same token succeed. Site NOT written: kabinet.html 6163474972… unchanged. No production rollback needed. Closed to ROLLED_BACK per coordinator.md p.21. Owner authorization to continue while resting (2026-12-01T11:51Z). Next: read-only probe of server journals to pinpoint the PATCH-403 step before any reinstall."
 }
