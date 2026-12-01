@@ -349,21 +349,49 @@ def login(browser, account, secrets):
     return {'step': 'token', 'member_type': member, 'returncd': clean(code, secrets), 'token': True}, 'ok'
 
 
+def pick_id(data):
+    """The nearest auction's identifier: auctId is often null, so the number in auctNo (then auctYmd) is the real key."""
+    for key in ('auctId', 'auctNo', 'auctYmd'):
+        raw = '' if data.get(key) is None else str(data.get(key)).strip()
+        if raw and raw.lower() not in ('null', 'none'):
+            return raw, key
+    return '', ''
+
+
+def exhibit(browser, ident, ident_key, secrets):
+    """The exhibited-car list, tried by auctId= then auctNo= (the real param name is unconfirmed); the first non-empty wins."""
+    tried = []
+    for param in dict.fromkeys(['auctId', ident_key or 'auctNo', 'auctNo']):
+        status, text = browser.fetch('/api/autoauction/selectExhibitCarList.do?%s=%s' % (param, urllib.parse.quote(ident)))
+        value, code = answer(text)
+        rows = {k: shape(v, secrets) for k, v in lists(value).items()}
+        attempt = {'param': param, 'http': status, 'returncd': code, 'auct_id': clean(ident, secrets),
+                   'keys': sorted(value)[:40], 'lists': rows}
+        if any(r.get('count') for r in rows.values()):
+            return attempt
+        tried.append(attempt)
+    return tried[0] if len(tried) == 1 else {'auct_id': clean(ident, secrets), 'tried': tried}
+
+
 def auction(browser, secrets):
     status, text = browser.fetch('/api/autoauction/selectNextAuctionInfo.do')
     value, code = answer(text)
-    found = {'next': {'http': status, 'returncd': code, 'keys': sorted(value)[:40],
+    data = value.get('data') if isinstance(value.get('data'), dict) else {}
+    count = data.get('exhibitCount')
+    ident, ident_key = pick_id(data)
+    found = {'next': {'http': status, 'returncd': code, 'keys': sorted(value)[:40], 'exhibit_count': count,
+                      'auct_no': clean(data.get('auctNo', ''), secrets),
                       'fields': {k: clean(v, secrets) for k, v in scalars(value).items()},
                       'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}}
-    auct = re.search(r'"auctId"\s*:\s*"?([\w-]+)', text)
-    ident = auct.group(1) if auct else ''
-    if ident in ('', 'null', 'None'):  # no auction scheduled now: the id came back empty/null, so there is no list to read
-        found['exhibit'] = {'skipped': 'NO_AUCT_ID', 'auct_id': clean(ident, secrets)}
+    try:
+        has_cars = int(str(count)) > 0
+    except (TypeError, ValueError):
+        has_cars = count is None  # unknown count (test fixtures carry none): still try when an id is present
+    if not ident or not has_cars:
+        found['exhibit'] = {'skipped': 'NO_CARS_YET' if ident and not has_cars else 'NO_AUCT_ID',
+                            'auct_id': clean(ident, secrets), 'exhibit_count': count}
         return found
-    status, text = browser.fetch('/api/autoauction/selectExhibitCarList.do?auctId=' + urllib.parse.quote(ident))
-    value, code = answer(text)
-    found['exhibit'] = {'http': status, 'returncd': code, 'auct_id': clean(ident, secrets),
-                        'keys': sorted(value)[:40], 'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}
+    found['exhibit'] = exhibit(browser, ident, ident_key, secrets)
     return found
 
 
