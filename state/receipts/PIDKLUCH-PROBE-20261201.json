@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/pidkluch_probe_001/20261201.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "7b748075c19d2df656eb27d6bc5892b98ef872255887d32b3570521e323916fe",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46573077170",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "PIDKLUCH-PROBE-20261201",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

@@ -187,11 +187,21 @@ def accounts(path=LOGINS):
     return [a for a in (found or []) if isinstance(a, dict) and a.get('login') and a.get('password')]
 
 
+# Owner forced one retry 2026-12-01 02:4xZ: the first attempt reached token.do and got Glovis's own server error
+# (SYS9999) — the login/password were accepted (checkMemberType 000, member 0120), so a retry risks no wrong-password
+# lockout. For this run a prior 'refused'/'error' Glovis mark is retried; a captcha/SMS mark is not, the Lotte account
+# is never used, and it stays one login attempt for one account.
+FORCE_RETRY = True
+RETRYABLE = ('refused', 'error') if FORCE_RETRY else ('error',)
+
+
 def choose(found, memory):
-    """One account per run (coordinator 30.11 07:27Z): a member number not yet tried on Glovis, never the account that
-    works on Lotte (that one only by a separate run on the coordinator's «можно»)."""
+    """One account per run (coordinator 30.11 07:27Z): a member number, never the account that works on Lotte; an
+    account whose last Glovis mark was a server error is retried (owner forced)."""
+    def mark(account):
+        return (memory.get(digest(account['login'])) or {}).get('glovis')
     usable = [a for a in found if MEMBER.fullmatch(a['login'])
-              and (memory.get(digest(a['login'])) or {}).get('glovis') not in DONE
+              and (mark(a) not in DONE or mark(a) in RETRYABLE)
               and (memory.get(digest(a['login'])) or {}).get('lotte') != 'ok']
     return usable[0] if usable else None
 
@@ -307,7 +317,9 @@ def login(browser, account, secrets):
     status, text = browser.fetch('/api/auth/token.do', dict(body, uuid=str(uuid.uuid4())))
     value, code = answer(text)
     if code != '000' or not value.get('accessToken'):
-        return {'step': 'token', 'http': status, 'returncd': clean(code, secrets), 'member_type': member}, 'refused'
+        # SYS... is Glovis's own server error (e.g. SYS9999) — transient, retry allowed; anything else = a real refusal.
+        outcome = 'error' if code.startswith('SYS') else 'refused'
+        return {'step': 'token', 'http': status, 'returncd': clean(code, secrets), 'member_type': member}, outcome
     browser.token = value['accessToken']
     return {'step': 'token', 'member_type': member, 'token': True}, 'ok'
 
@@ -345,7 +357,8 @@ def report(logins=LOGINS, sites=SITES, browser=None):
         return value  # nothing was sent with the password: not an attempt
     remember(account, result, sites)
     if result != 'ok':
-        value.update(status={'refused': 'REFUSED', 'captcha': 'STOPPED_SECOND_STEP'}[result], requests=browser.requests)
+        value.update(status={'refused': 'REFUSED', 'captcha': 'STOPPED_SECOND_STEP',
+                             'error': 'SERVER_ERROR'}[result], requests=browser.requests)
         return value
     try:
         value['auction'] = auction(browser, secrets)
