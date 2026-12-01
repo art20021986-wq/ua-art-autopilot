@@ -108,3 +108,9 @@ Pace (Поти) — загрузки авто в тарифе нет; Gianti, GT
 5. Agora Freight онлайн: Поти → Констанца 1 596–1 957 $ (только 20', 31.07.2026)
 Одесса: поезд Maersk/UGL Констанца → Одесса 2 800 $ действовал до 31.10.2026, в тарифах с 01.11 и 01.12 его нет; другим путём (Молдова, Рени) цен за контейнер нет.
 Справка: тариф УЗ / Среднего коридора 2026 — 40' Поти/Батуми → Констанца → поезд до Будапешта 3 791 $ (middlecorridor.com/images/tariffs/2026/1-en.pdf).
+
+## Рассылка запросов цены (01.12.2026, владелец «Да»)
+С uaart.llc@outlook.com (подключён Microsoft 365), текст владельца «Запрос ставки на мультимодальную логистику авто: Грузия → Украина», UA+EN.
+Отправлено (4): ua.import@maersk.com, sales@nunit.ua, office@lemtrans.com.ua, biuro@uz-cargo.pl.
+Не отправлено: Microsoft приостановил аккаунт (ErrorAccountSuspend) на 5-м письме — SafeLogic, TEUS, ПЛАСКЕ (UA+EN) и 8 адресатов RU+EN (GR Logistics, ABU JORJIA, Sofmar, GTE, Eurasia Ferries, CAEC, Europrim, DP World Constanța).
+Дальше: владелец подтверждает аккаунт на outlook.com и переподключает коннектор; затем — остальные 11 писем.
