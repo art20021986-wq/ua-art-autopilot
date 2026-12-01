@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "d0ecb9d4e718bba7e08b31724eb197d90a245cb4a9568675b1d03ac9598ee2fb",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-01T08:55:20Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 46610458405",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "30d0d656f0d65d84"
+    }
+  ],
   "heartbeat_at": "2026-12-01T08:52:39Z",
   "heartbeat_sequence": 6,
   "identity": {
@@ -77,7 +88,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "8d2adf1d75c3caaf0caac23f6c14183790b5f308dc9fb36d54bfaec064c3c72c",
     "file_sha256": {
@@ -97,5 +108,5 @@
       "cloud/cabinet_fix_004/test_deployment.py": "d1695377324d01ef8700f8bf35735de3cb6c7c7c0fe031cb90ca4e3e9e261556"
     }
   },
-  "updated_at": "2026-12-01T08:52:39Z"
+  "updated_at": "2026-12-01T08:55:20Z"
 }
