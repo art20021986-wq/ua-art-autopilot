@@ -373,6 +373,50 @@ def exhibit(browser, ident, ident_key, secrets):
     return tried[0] if len(tried) == 1 else {'auct_id': clean(ident, secrets), 'tried': tried}
 
 
+AUCTION_PAGES = ('/autoAuction', '/autoAuction/auctionGate', '/auction', '/main', '/')
+API_RE = re.compile(r'/api/[\w/]*(?:auct|exhibit|schedule|calendar)[\w/]*\.do', re.I)
+SKIP_EP = re.compile(r'(exhibitCarList|checkMemberType|token|login|logout|bid|regist|insert|update|delete)', re.I)
+
+
+def safe_get(browser, path):
+    try:
+        return browser.fetch(path)
+    except Exception:
+        return 0, ''
+
+
+def discover(browser, secrets):
+    """Read-only horizon scan: find the auction pages' API endpoints in their scripts and read the schedule/list ones,
+    to see which auctions are coming up and how many cars each already has. Bounded, no writes."""
+    endpoints, page_hit, scanned = set(), '', 0
+    for page in AUCTION_PAGES:
+        status, html = safe_get(browser, page)
+        if status != 200 or '/_next/static/' not in html:
+            continue
+        for src in sorted(set(re.findall(r'/_next/static/[\w/.-]+\.js', html)))[:30]:
+            if scanned >= 30:
+                break
+            scanned += 1
+            _, js = safe_get(browser, src)
+            endpoints.update(API_RE.findall(js))
+        if endpoints:
+            page_hit = page
+            break
+    schedule = {}
+    for endpoint in sorted(endpoints):
+        if SKIP_EP.search(endpoint) or len(schedule) >= 6:
+            continue
+        status, text = safe_get(browser, endpoint)
+        try:
+            value, code = answer(text)
+        except Exception:
+            value, code = {}, ''
+        schedule[endpoint] = {'http': status, 'returncd': code, 'keys': sorted(value)[:30],
+                              'fields': {k: clean(v, secrets) for k, v in scalars(value).items()},
+                              'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}
+    return {'page': page_hit, 'endpoints': sorted(endpoints)[:40], 'schedule': schedule}
+
+
 def auction(browser, secrets):
     status, text = browser.fetch('/api/autoauction/selectNextAuctionInfo.do')
     value, code = answer(text)
@@ -383,6 +427,7 @@ def auction(browser, secrets):
                       'auct_no': clean(data.get('auctNo', ''), secrets),
                       'fields': {k: clean(v, secrets) for k, v in scalars(value).items()},
                       'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}}
+    found['discover'] = discover(browser, secrets)  # read-only: which auctions are coming up in the next week
     try:
         has_cars = int(str(count)) > 0
     except (TypeError, ValueError):

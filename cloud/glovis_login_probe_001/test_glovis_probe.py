@@ -155,6 +155,30 @@ class ProbeTests(unittest.TestCase):
         report = json.dumps(value, ensure_ascii=False)
         self.assertNotIn('010-1234-5678', report)
 
+    def test_discover_reads_the_upcoming_auction_schedule(self):
+        browser = FakeBrowser()
+        base = browser.fetch
+
+        def fetch(path, body=None):
+            if path == '/autoAuction':
+                browser.requests += 1
+                return 200, '<script src="/_next/static/chunks/sched.js"></script>'
+            if path == '/_next/static/chunks/sched.js':
+                browser.requests += 1
+                return 200, 'x.get("/api/autoauction/selectAuctScheduleList.do")'
+            if path == '/api/autoauction/selectAuctScheduleList.do':
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': {'list': [
+                    {'auctNo': '1159', 'auctYmd': '20261203', 'exhibitCount': 0},
+                    {'auctNo': '1160', 'auctYmd': '20261206', 'exhibitCount': 12}]}})
+            return base(path, body)
+
+        browser.fetch = fetch
+        disc = self.run_report(browser)['auction']['discover']
+        self.assertEqual(disc['page'], '/autoAuction')
+        self.assertIn('/api/autoauction/selectAuctScheduleList.do', disc['endpoints'])
+        self.assertEqual(disc['schedule']['/api/autoauction/selectAuctScheduleList.do']['lists']['data.list']['count'], 2)
+
     def test_second_step_code_stops_before_token_and_is_not_retried(self):
         browser = FakeBrowser(member='0030')
         self.assertEqual(self.run_report(browser)['status'], 'STOPPED_SECOND_STEP')
