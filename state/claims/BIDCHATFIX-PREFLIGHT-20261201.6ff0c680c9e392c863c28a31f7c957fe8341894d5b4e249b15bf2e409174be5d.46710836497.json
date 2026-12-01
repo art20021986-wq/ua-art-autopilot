@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T18:08:24Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T18:08:24Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T18:15:40Z",
+  "heartbeat_at": "2026-12-01T18:15:40Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46710836497",
     "task_id": "BIDCHATFIX-PREFLIGHT-20261201",
     "task_sha256": "6ff0c680c9e392c863c28a31f7c957fe8341894d5b4e249b15bf2e409174be5d"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-5c0141a2ac64378e-b05e4c9e25efeefa",
   "receipt_path": "state/receipts/BIDCHATFIX-PREFLIGHT-20261201.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "aa58a2a7470a6861700b38d76ba7a0c815388d08940a77ee18a73a9cb6069652",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/BIDCHATFIX-PREFLIGHT-20261201.json",
   "request_sha256": "6ff0c680c9e392c863c28a31f7c957fe8341894d5b4e249b15bf2e409174be5d",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "c11ed29a3a1517a1a2230bbc10827a626c98b1b5",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90722603008,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.456
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T18:08:24Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c972a456ae635e67248b105a9143d29fa3aabd75dfa01c1b5aeaa06e348a7c44",
+    "file_sha256": {
+      "cloud/bid_chat_fix_001/candidate_builder.py": "4b4b08e11020355d4310ac1831d1e365f8c8cb5d952f103c7c9c48892f9b45d0",
+      "cloud/bid_chat_fix_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/bid_chat_fix_001/deployment_bootstrap.py": "25e761f1733bc17cda4753175dfc3b1747c94a22abbbd5d70e9000c25d8fc508",
+      "cloud/bid_chat_fix_001/deployment_remote.py": "f6cf48f9b1e349f5d81a81f6d2bff153e347e65bd96fe5fec765e19881b0cc83",
+      "cloud/bid_chat_fix_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/bid_chat_fix_001/deployment_transport.py": "7083221618ce79760e1e4ddfe80f2368f288e92d8304c6a307c47a76fe8fc216",
+      "cloud/bid_chat_fix_001/make_release.py": "d17ff29bee1e413e2eb2c887d6b77d9de2e574f33a69de1cc44cd2a7947d0672",
+      "cloud/bid_chat_fix_001/release_constants.py": "da2a18975d83c372133666c91551cb81d73cda3fef649016764b18813dc6145b",
+      "cloud/bid_chat_fix_001/test_bid_chat.py": "cf8c93ab57466fc2bc261daa9247c20db0916e9510e808ccc0170c69510c417c",
+      "cloud/bid_chat_fix_001/test_deployment.py": "b4f570ea6dac6b988d1e84ebcae84d914feebc014321ac0bfd742a4d1c0b4923",
+      "cloud/bid_chat_fix_001/ua_bid_store.py": "51533a289b26591accf87058f7884514b90f72579187e5a2334dcfa466851ca9"
+    }
+  },
+  "updated_at": "2026-12-01T18:15:40Z"
 }
