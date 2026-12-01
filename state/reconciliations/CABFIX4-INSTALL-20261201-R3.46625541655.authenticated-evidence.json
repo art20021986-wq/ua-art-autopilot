@@ -1,0 +1,22 @@
+{
+  "cause": "PythonAnywhere API returned HTTP 403 to the server-side install call, then to rollback; transient PA-side (API token or CPU/daily limit, reset 10:39Z), not code",
+  "transaction_before_sha256": "a85232c0be877dd2dbbec7adb35d9e30ab8e2fb80a853fdd1f76e3be49082894",
+  "error_install": "REMOTE_INSTALL:TransportError:HTTP_403",
+  "error_rollback": "REMOTE_ROLLBACK:TransportError:HTTP_403",
+  "failed_step": "controller_production (write) then rollback_execute",
+  "halt_commit": "6d48f01dc",
+  "owner_approval": "owner «Да» event 6eb0829e-45eb-46dd-a168-84b50803e59d (ios, 2026-12-01T11:04:26Z, coordinator session_012KEXaZx6gDbXtgCqsfJVf5)",
+  "precedent": "coordinator.md p.18 (approved task), p.21 (close PREPARING/OPEN transaction)",
+  "production_transaction_opened": true,
+  "rollback_reserved": true,
+  "rollback_performed": false,
+  "rollback_needed": false,
+  "recorded_at": "2026-12-01T11:05:30+00:00",
+  "run_id": "46625541655",
+  "site_or_crm_written": false,
+  "kabinet_html_sha256": "6163474972fd8d3c4eb01bd2081fd96da2074936bd32656aeb05599eca5c34e1",
+  "open_item": "verify CRM bot always_on before any relaunch; run a read-only PA/bot probe first",
+  "task_class": "CRITICAL",
+  "task_id": "CABFIX4-INSTALL-20261201-R3",
+  "transaction_closed_to": "ROLLED_BACK"
+}
