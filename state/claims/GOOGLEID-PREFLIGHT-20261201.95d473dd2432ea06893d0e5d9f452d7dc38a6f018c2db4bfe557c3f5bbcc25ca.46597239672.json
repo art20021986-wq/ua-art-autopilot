@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GOOGLEID-PREFLIGHT-20261201.95d473dd2432ea06893d0e5d9f452d7dc38a6f018c2db4bfe557c3f5bbcc25ca.json",
+  "autostart_ledger_sha256": "a2a934697c1dffd1258f6b38631fcd850b34a516ce98b480b985015b8054528d",
+  "autostart_source_commit": "6b2e99db8dced5d4fedbbc06b063ea96af36ccd6",
+  "created_at": "2026-12-01T07:19:59Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-01T07:19:59Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46597239672",
+    "task_id": "GOOGLEID-PREFLIGHT-20261201",
+    "task_sha256": "95d473dd2432ea06893d0e5d9f452d7dc38a6f018c2db4bfe557c3f5bbcc25ca"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-8cfe2efe54968cf4-245128fbe2078c3f",
+  "receipt_path": "state/receipts/GOOGLEID-PREFLIGHT-20261201.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GOOGLEID-PREFLIGHT-20261201.json",
+  "request_sha256": "95d473dd2432ea06893d0e5d9f452d7dc38a6f018c2db4bfe557c3f5bbcc25ca",
+  "resource_locks": [
+    "PATH_SCOPE:8cfe2efe54968cf4"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0582b0871a51e972bc8f7564944467addf48f2c7",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-01T07:19:59Z"
+}
