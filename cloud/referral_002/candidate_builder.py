@@ -22,7 +22,7 @@ SOURCE_SHA256 = {
     'ua_referrals.py': '541cb0b7e45aaa17af9f4c6a55fce6d0b8302fcf322f1053c884cb258623bcb9',
     'ua_lot_alerts_web.py': '2ba7e1bbf0bb39eafadd7f16d86290f23f774167c5664337905d00726a6303fa',
     'ua_auction_bids_bot.py': '0e33bcde0f6ec3b8e79082589864bca9f73c6f4df23a0cc9c95bb8cae01ae8f5',
-    CABINET: 'd8f4b32ec3ec3a1b7832453c20f4e03927973ba8d6880aa929e8f509ebd4567f',
+    CABINET: '95d8b3c45b71aa9957f3a2b6dc373a1c011005f144c44dce70c31adb71336ecc',
 }
 DEPENDENCY_SHA256 = {}
 SOURCE_FILES = tuple(SOURCE_SHA256)

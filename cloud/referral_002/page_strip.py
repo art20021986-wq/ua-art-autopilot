@@ -1,6 +1,6 @@
 """Снять с «Мій кабінет» менеджерскую часть ua-manager-v10 побайтно (REFERRAL-001 этап 2, 01.12; manager_previous =
 client_search_001/cabinet_manager.py); затем ставится v11 с вкладкой «🎁 Рекомендації». Остальные слои (mirror-v4,
-join-v1, search-v1, ref-v1) остаются. Каждое место — ровно один раз. Только при сборке."""
+join-v2, search-v1, ref-v1) остаются. Каждое место — ровно один раз. Только при сборке."""
 import manager_previous as manager
 
 
