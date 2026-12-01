@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "1b053ef1c9223206f966ea7f33111a7c42c0d37ff86cd62c7fc8b961e02c767a",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T21:10:22Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-01T21:15:30Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46743878358",
     "task_id": "INVITE1-INSTALL-20261201",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46743878358-f4ff93aa1048f57e",
   "production_transaction_path": "state/transactions/INVITE1-INSTALL-20261201.f4ff93aa1048f57e4ba7552906ea22f88a1cd58edcc0464e45d2a2822e628641.46743878358.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-5a20c78b64216e87-6b6e0d70182be047",
   "receipt_path": "state/receipts/INVITE1-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -95,5 +95,5 @@
       "cloud/invite_landing_001/test_deployment.py": "7c05451b419b24896c044d190504fb5832c57cabea253c5f8371fac074a7a3e7"
     }
   },
-  "updated_at": "2026-12-01T21:10:22Z"
+  "updated_at": "2026-12-01T21:15:30Z"
 }
