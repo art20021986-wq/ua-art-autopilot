@@ -1,0 +1,26 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/SITE-EMAIL2-INSTALL-20261201.b9feb3b91ee5731151d8292d6c3ac612d9615ad8ea9c5aee87801caa3c8b276c.json",
+  "autostart_ledger_sha256": "aba832a49e5746f6d167afe630eb8e2ff09e0a073d2af0144bcf016a1c2a6a37",
+  "autostart_source_commit": "23ee5624d8552e47b89607ea261fb76bdb84c34c",
+  "created_at": "2026-12-01T06:51:19Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46593392982",
+    "task_id": "SITE-EMAIL2-INSTALL-20261201",
+    "task_sha256": "b9feb3b91ee5731151d8292d6c3ac612d9615ad8ea9c5aee87801caa3c8b276c"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "catalog_renderer-516734deb9ea5607",
+  "request_path": "tasks/requests/SITE-EMAIL2-INSTALL-20261201.json",
+  "resource_locks": [
+    "CATALOG_RENDERER",
+    "HOMEPAGE"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
