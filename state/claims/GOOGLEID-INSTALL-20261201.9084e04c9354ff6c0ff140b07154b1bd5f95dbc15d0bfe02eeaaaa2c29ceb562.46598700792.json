@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "de260eb27f3f8382b01dbef6a468edd49ce2934b316ef824361fdbd3f5a7a0ae",
   "autostart_source_commit": "1677841642f5037299be32eff0a5e563f08b9696",
   "created_at": "2026-12-01T07:30:50Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "ecd1fe409c3de8c6f91436b65d33d7511276168647e017fdce83c979164449fa",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T07:30:50Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-01T07:32:29Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46598700792",
     "task_id": "GOOGLEID-INSTALL-20261201",
     "task_sha256": "9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 225.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 215.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 187.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46598700792-9084e04c9354ff6c",
+  "production_transaction_path": "state/transactions/GOOGLEID-INSTALL-20261201.9084e04c9354ff6c0ff140b07154b1bd5f95dbc15d0bfe02eeaaaa2c29ceb562.46598700792.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-d359bc7b137024ac-b184000c5de55836",
   "receipt_path": "state/receipts/GOOGLEID-INSTALL-20261201.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "e540e8bb001ed163927f72e07bdd1db1e85796f1",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 610.85,
+    "allowed": true,
+    "evidence_path": "state/storage/GOOGLEID-INSTALL-20261201.json",
+    "evidence_sha256": "2e45ba00b95b713706241fd416bd386af3e5dc0d51ccd2934eb36bb70960b67f",
+    "free_bytes": 15542267392,
+    "heavy": true,
+    "measured_at": "2026-12-01T07:22:16.085821+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 55.59352173714286
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T07:30:50Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "8fc5ea940028c660a69cd849c183962215ec42e9d05f0aca51c7e2c5d518c5df",
+    "file_sha256": {
+      "cloud/google_id_001/candidate_builder.py": "d6f8c5c638813adea6330e34cad9f8adebc340a128d76e7d1348a1ad5fc1e0c8",
+      "cloud/google_id_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/google_id_001/deployment_bootstrap.py": "2fe2fc44328324db1e8add0ea887d5bbf31c09bc661d7c87ab4b03e9c4fa4803",
+      "cloud/google_id_001/deployment_remote.py": "5c45a8d2c198ec2b6ee7502f6eac830ed80f57c7739c0d9904d0b9dd6d632e96",
+      "cloud/google_id_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/google_id_001/deployment_transport.py": "455a59ac3fbc4be46aef039ba65d7562fefd1d918c7a797959f3e9571bb960de",
+      "cloud/google_id_001/make_release.py": "310085adfbd96162b79a8eaeea121432427602468eaf9d9cf14422913c1041b2",
+      "cloud/google_id_001/release_constants.py": "9487a254db7fc20974b2ae4b5b7d7ca90612d2ae73a27d679ff8d60d6fd01109",
+      "cloud/google_id_001/test_deployment.py": "a1d7abc966569d6a66200664cb28c9b6b43c45c5c0b0a93bb652f72890863f41"
+    }
+  },
+  "updated_at": "2026-12-01T07:32:29Z"
 }
