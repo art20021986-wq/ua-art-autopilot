@@ -7,21 +7,23 @@
   "created_at": "2026-12-01T07:55:55Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-01T07:55:55Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-01T08:00:57Z",
+  "heartbeat_at": "2026-12-01T08:00:57Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "46602162895",
     "task_id": "GLOVIS-LOGIN-PROBE-20261201-R2",
     "task_sha256": "ccf2e79a22110c2fc7d1b532b89ceaf30f4be5c8f64bca01ff7e061d170bc4c5"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-cc3f8cb7d0f8101a-9895990f15f88d41",
   "receipt_path": "state/receipts/GLOVIS-LOGIN-PROBE-20261201-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "671aaa6c98ea906bc0ebf9b5730b063c573fd24ad45b34074c67601f60c0c220",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GLOVIS-LOGIN-PROBE-20261201-R2.json",
   "request_sha256": "ccf2e79a22110c2fc7d1b532b89ceaf30f4be5c8f64bca01ff7e061d170bc4c5",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "bb744498dd659c11d712475a425b71e275448c76",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90745278464,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.441
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-01T07:55:55Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c51ca7c6924a29e0ff0283a9c1eac6e17e26c87e3af36ec4ae7bfd1dd99e01e2",
+    "file_sha256": {
+      "cloud/glovis_login_probe_001/bootstrap.py": "cf3bcc93b9b00ac6c6f98de5748c95e336c972ba8216615e6dd810bac92b5603",
+      "cloud/glovis_login_probe_001/make_request.py": "5b13e346a105c719c7b9562e2bb7dc0e6f856bb0334031aedcbd899b2c4763b3",
+      "cloud/glovis_login_probe_001/source_remote.py": "14ab8e30115d18655be2cb4adc1df1e5c40fd14b9c40d167f9af88a8d255bf89",
+      "cloud/glovis_login_probe_001/test_glovis_probe.py": "6726fb1cef288d8353b60c32999e6958e1c14d6ffd9cba6078e799ff595f9d7e",
+      "cloud/glovis_login_probe_001/transport.py": "c76beee594bb8bbfc5ec3587973036bc1396312f954493a9de4b093f2d29cc7a"
+    }
+  },
+  "updated_at": "2026-12-01T08:00:57Z"
 }
