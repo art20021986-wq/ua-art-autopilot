@@ -1,6 +1,7 @@
 # Черновик: запрос ставки на 40ft контейнер до Черноморска (НЕ отправлено, ждёт «да» владельца)
 
-Кому: ukf@ukrferry.com (Ukrferry), info@e60shipping.com (E60 Shipping Line), bookingba@eurasiaferries.com (Eurasia Ferries)
+Кому: ukf@ukrferry.com (Ukrferry, UA), booking@portbulgariawest.com (PB Management, BG), info@e60shipping.com (E60 Shipping Line), bookingba@eurasiaferries.com (Eurasia Ferries)
+Navibulgar не берём: по navbul.com (02.12.2026) флот только балкеры, контейнеров и паромов нет. Своей контейнерной линии в Болгарии и Украине нет — фидеры возили иностранные линии, они стоят с лета 2026.
 Откуда: uaart.llc@outlook.com, по одному письму, в рамках дневного лимита.
 
 **Тема:** Запрос ставки: 40ft контейнер Грузия → Черноморск / Rate request: 40ft container Georgia → Chornomorsk
