@@ -408,14 +408,18 @@ def pages_check():
     return {'home_link':1}
 
 
-def account_used_bytes():
-    """Bytes counted against the quota: home and /tmp, measured as PythonAnywhere's help does."""
-    result = subprocess.run(['du', '-s', '-B1', str(ROOT), '/tmp'], capture_output=True, text=True,
-                            timeout=600, check=False)
-    sizes = [int(line.split('\t')[0]) for line in result.stdout.splitlines() if line.strip()]
-    if result.returncode != 0 or len(sizes) != 2:
-        raise DeploymentError('ACCOUNT_USAGE:'+result.stderr[-160:])
-    return sum(sizes)
+def account_used_bytes(attempts=3):
+    """Bytes counted against the quota: home and /tmp, measured as PythonAnywhere's help does. A temporary file that
+    vanishes while du walks the tree makes du fail; the measurement is then repeated (at most three times)."""
+    for attempt in range(attempts):
+        result = subprocess.run(['du', '-s', '-B1', str(ROOT), '/tmp'], capture_output=True, text=True,
+                                timeout=600, check=False)
+        sizes = [int(line.split('\t')[0]) for line in result.stdout.splitlines() if line.strip()]
+        if result.returncode == 0 and len(sizes) == 2:
+            return sum(sizes)
+        if attempt + 1 < attempts:
+            time.sleep(2)
+    raise DeploymentError('ACCOUNT_USAGE:'+result.stderr[-160:])
 
 
 def storage_probe():

@@ -78,5 +78,17 @@ class AfterInstallTests(unittest.TestCase):
                     remote.pages_check()
 
 
+class StorageTests(unittest.TestCase):
+    def test_du_race_is_measured_again(self):
+        raced = types.SimpleNamespace(stdout='5\t/home/Carix\n', stderr="du: cannot access '/tmp/x': No such file", returncode=1)
+        done = types.SimpleNamespace(stdout='5\t/home/Carix\n7\t/tmp\n', stderr='', returncode=0)
+        with patch.object(remote.subprocess, 'run', side_effect=[raced, done]) as run, patch.object(remote.time, 'sleep'):
+            self.assertEqual(remote.account_used_bytes(), 12)
+        self.assertEqual(run.call_count, 2)
+        with patch.object(remote.subprocess, 'run', return_value=raced), patch.object(remote.time, 'sleep'), \
+                self.assertRaisesRegex(remote.DeploymentError, 'ACCOUNT_USAGE'):
+            remote.account_used_bytes()
+
+
 if __name__ == '__main__':
     unittest.main()
