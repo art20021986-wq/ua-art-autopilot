@@ -10,7 +10,7 @@ import json
 import sys
 
 P = 'cloud/turbo_post_001/'
-DEPENDENCIES = [P + 'source_remote.py', P + 'ad.txt', P + 'bootstrap.py', P + 'make_request.py', P + 'transport.py']
+DEPENDENCIES = [P + 'source_remote.py', P + 'ad.py', P + 'bootstrap.py', P + 'make_request.py', P + 'transport.py']
 TESTS = [P + 'test_turbo_post.py']
 
 
@@ -25,7 +25,7 @@ def request(day):
         'description': 'Owner 02.12 in chat: post our ad in the Telegram group Turbo-IMPORT («Размести правильно объявление … '
                        'в эту группу», «Только Варна»): 1x40HC Varna - Odesa (Lisky), one way. Bounded run in the existing '
                        'private inbox: upload this package, run source_remote.py once in a temporary always-on task (removed '
-                       'after its receipt; never the CRM bot) which, with the stored work Telegram session, sends ad.txt to '
+                       'after its receipt; never the CRM bot) which, with the stored work Telegram session, sends ad.py TEXT to '
                        'Turbo-IMPORT once (skips if the same text is already there). Report: message id, date, t.me/c link; '
                        'no session or keys. No CRM read. No source, CRM, HTML, media or bot change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
