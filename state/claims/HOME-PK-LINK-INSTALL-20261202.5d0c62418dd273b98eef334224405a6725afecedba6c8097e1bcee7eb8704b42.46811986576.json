@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "1fd5e94a704f045c7185e17679915690041306ea9251c48e84620d32915387f8",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-02T04:47:51Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-02T04:50:01Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46811986576",
     "task_id": "HOME-PK-LINK-INSTALL-20261202",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46811986576-5d0c62418dd273b9",
   "production_transaction_path": "state/transactions/HOME-PK-LINK-INSTALL-20261202.5d0c62418dd273b98eef334224405a6725afecedba6c8097e1bcee7eb8704b42.46811986576.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "homepage-68ed6564ebea221c",
   "receipt_path": "state/receipts/HOME-PK-LINK-INSTALL-20261202.json",
   "receipt_validation_status": "PENDING",
@@ -96,5 +96,5 @@
       "cloud/home_pk_link_001/ua_home_pk_link.py": "99d093123d1ce4f5975d02ffe0acc8f2921e7575c5691fec24f601e11930eb34"
     }
   },
-  "updated_at": "2026-12-02T04:47:51Z"
+  "updated_at": "2026-12-02T04:50:01Z"
 }
