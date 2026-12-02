@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-02T12:14:14Z",
+  "created_at": "2026-12-02T12:13:05Z",
+  "expires_at": "2026-12-02T14:08:05Z",
+  "launch_path": "tasks/launch/AUTO-GLOVIS-LOGIN-PROBE-20261202-R3-20261202T121305Z.json",
+  "launch_sha256": "e0254509ec079e543f387f8424b248ae40b65cee7ef67e56aebf18b5035f1a1c",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "glovis-login-probe-20261202-r3-20261202t121305z",
+  "nonce_reservation_path": "state/autostart_nonces/glovis-login-probe-20261202-r3-20261202t121305z.json",
+  "nonce_reservation_sha256": "a262598ce1d9bf3d8cee062086c7765c2e476e70b52afc868ba62a2ffd481478",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/GLOVIS-LOGIN-PROBE-20261202-R3.json",
+  "request_sha256": "1353f89d5c20e0d0810315a131a0d6f9d82d7535d7924c15d2b42b69f6ff96db",
+  "request_subject_sha256": "",
+  "run_id": "46878910566",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "16174eb8af21019cc0242c74c4832aa1005deaeb",
+  "status": "CONSUMED",
+  "task_id": "GLOVIS-LOGIN-PROBE-20261202-R3"
+}
