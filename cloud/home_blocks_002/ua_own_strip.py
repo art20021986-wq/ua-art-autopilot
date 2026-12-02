@@ -9,7 +9,8 @@ turnkey price and link to its card; a card's photo loads only when it nears the 
 2026-11-30: «photos only when scrolled to»). The cards and their look are the auction strip's own (korea_auction.catalog,
 korea_auction.ticker, imported, not copied); only the slider script is this module's, bound to this strip alone
 (the auction strip's script binds every .korea-ticker on the page at once). The file is written only when it
-changes; an empty catalogue writes an empty file (the home page then shows no strip).
+changes; an empty catalogue writes an empty file (the home page then shows no strip). No back/forward arrows (owner
+2026-12-02: «the strip moves by itself, the arrows spoil the look»): it turns by itself and goes by a finger.
 Run hourly by a PythonAnywhere scheduled task: python3.10 /home/Carix/ua_own_strip.py
 """
 from html import escape
@@ -33,16 +34,12 @@ JS = (
     "(function(){var box=document.querySelector('#ua-own-strip .korea-ticker');if(!box)return;"
     "var t=box.querySelector('.kt-track'),hold=0;"
     "function card(){var c=t.children[0];return c?c.getBoundingClientRect().width+16:300;}"
-    "function go(d){var end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;"
-    "if(d>0&&end){t.scrollTo({left:0});}else if(d<0&&t.scrollLeft<=4){t.scrollTo({left:t.scrollWidth});}"
-    "else{t.scrollBy({left:d*card()});}}"
+    "function go(){if(t.scrollLeft+t.clientWidth>=t.scrollWidth-4){t.scrollTo({left:0});}else{t.scrollBy({left:card()});}}"
     "function pause(){hold=Date.now()+" + str(PAUSE_MS) + ";}"
-    "box.querySelector('.kt-prev').addEventListener('click',function(){pause();go(-1);});"
-    "box.querySelector('.kt-next').addEventListener('click',function(){pause();go(1);});"
     "['pointerdown','wheel','touchstart','mouseenter','focusin'].forEach(function(ev){"
     "t.addEventListener(ev,pause,{passive:true});});"
     "if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;"
-    "setInterval(function(){if(!document.hidden&&Date.now()>hold)go(1);}," + str(STEP_MS) + ");})();"
+    "setInterval(function(){if(!document.hidden&&Date.now()>hold)go();}," + str(STEP_MS) + ");})();"
 )
 
 
@@ -67,10 +64,7 @@ def render(own, ticker):
     if not own:
         return ''
     return ('<section class="korea-ticker ua-own-strip" aria-label="%s"><style>%s</style><div class="kt-slide">'
-            '<button class="kt-arrow kt-prev" type="button" aria-label="‹">‹</button>'
-            '<div class="kt-track">%s</div>'
-            '<button class="kt-arrow kt-next" type="button" aria-label="›">›</button>'
-            '</div><script>%s</script></section>') % (
+            '<div class="kt-track">%s</div></div><script>%s</script></section>') % (
         escape(TITLE[0]), ticker.CSS, ''.join(_where(_lazy(ticker._own(car)), car) for car in own), JS)
 
 

@@ -68,8 +68,12 @@ class RecoveryTests(unittest.TestCase):
              patch.object(remote, 'writer_exclusion', side_effect=nullcontext), \
              patch.object(remote, 'no_bot_processes'), \
              patch.object(remote, 'seo_refresh', side_effect=self.refresh), \
-             patch.object(remote, 'write_strip', return_value={'cars': 18, 'bytes': 20000}):
+             patch.object(remote, 'write_strip', side_effect=self.draw_strip):
             return remote.lifecycle(mode, '123', self.plan_sha, 'a'*64)
+
+    def draw_strip(self):
+        self.events.append('strip')
+        return {'cars': 18, 'bytes': 20000}
 
     def refresh(self):
         self.events.append('refresh')
@@ -84,7 +88,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(result['restored'])
         self.assertTrue(result['crm_unchanged'])
         remote.verify_files(self.plan, False)
-        self.assertEqual(self.events, [False, 'refresh', True, False, True])
+        self.assertEqual(self.events, [False, 'refresh', 'strip', True, False, True])
 
     def test_interrupted_install_restores_and_resumes(self):
         remote.atomic(self.root/'new_module.py', b'policy')
@@ -143,6 +147,21 @@ class RecoveryTests(unittest.TestCase):
         self.lifecycle('rollback')
         self.assertEqual(self.strip_jobs, 1)
         self.assertTrue((self.root/'video/home/own.html').exists())
+
+    def test_update_of_the_strip_module_rollback_draws_the_strip_again(self):
+        remote.atomic(self.root/'ua_own_strip.py', b'old strip')
+        self.plan['files']['ua_own_strip.py'] = {'before': sha(b'old strip'), 'after': sha(b'strip'), 'mode': 0o644}
+        remote.atomic(self.saved/'after'/'ua_own_strip.py', b'strip')
+        remote.atomic(self.saved/'before'/'ua_own_strip.py', b'old strip')
+        self.plan_sha = sha(canonical(self.plan))
+        self.manifest = {'plan': self.plan, 'plan_sha256': self.plan_sha, 'run_id': '123'}
+        self.strip_jobs = 1
+        self.lifecycle('install')
+        self.events.clear()
+        self.lifecycle('rollback')
+        self.assertEqual((self.root/'ua_own_strip.py').read_bytes(), b'old strip')
+        self.assertIn('strip', self.events)  # drawn again by the module put back
+        self.assertEqual(self.strip_jobs, 1)  # the task stays: it came with the earlier install
 
     def test_strip_task_comes_with_the_install_and_goes_with_the_rollback(self):
         self.with_strip_module()

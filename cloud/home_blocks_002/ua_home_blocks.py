@@ -168,7 +168,11 @@ STYLE = (
     'grid-template-columns:none;padding:0}#stages .stage-list::-webkit-scrollbar{display:none}'
     '#stages .stage-list .stage-card{flex:0 0 88%;scroll-snap-align:start;margin:0;min-height:136px!important}'
     # under it the strip of our cars: where each car is, large on its photo; the country small on the right
-    '#ua-own-strip{margin:12px -12px 0;min-height:calc(64.5vw + 87px)}#ua-own-strip[hidden]{display:none}'
+    '#ua-own-strip{margin:12px -12px 0;min-height:calc(80.6vw + 84px)}#ua-own-strip[hidden]{display:none}'
+    # the strips turn by themselves and go by a finger: no back/forward arrows (owner 2026-12-02); our cars as tall
+    # as the auction cards, the extra height to the photo
+    '#ua-korea-ticker .kt-arrow{display:none}'
+    '#ua-own-strip .korea-ticker .kt-item img{aspect-ratio:16/15}'
     '#ua-own-strip .korea-ticker{padding:0;background:transparent}#ua-own-strip .kt-own{background:#13233a}'
     '#ua-own-strip .kt-star{display:none}'
     '#ua-own-strip .kt-flag{left:auto;right:14px;padding:2px 8px 2px 6px;font-size:11px}'
@@ -249,7 +253,7 @@ STYLE = (
     '#kredyt-lizynh,.ua-how,#vidguky{margin:0 40px;padding:24px 34px}'
     '.ua-how .ua-cc{grid-template-columns:repeat(8,1fr)}.hb-terms{grid-template-columns:repeat(4,1fr)}'
     '.site-footer{margin:110px 40px 30px}.site-footer .ua-social{grid-template-columns:repeat(4,1fr);max-width:720px}'
-    '#ua-own-strip{margin:16px 0 0;min-height:370px}'
+    '#ua-own-strip{margin:16px 0 0;min-height:433px}'
     # the auction week as one thin dark row: country buttons, then seven days with the car count
     'html body #ua-korea-ticker,html body #ua-korea-ticker:empty{min-height:646px}'
     # first row: cars on the auctions now and the four country buttons with counts; then the week; then «Знайти авто»
@@ -269,7 +273,7 @@ STYLE = (
     '#ua-korea-ticker .kt-item,#ua-own-strip .kt-item{flex-direction:column;align-items:stretch;width:360px;'
     'padding:8px;box-sizing:border-box}'
     '#ua-korea-ticker .korea-ticker .kt-item img,#ua-own-strip .korea-ticker .kt-item img'
-    '{width:100%!important;height:auto!important;aspect-ratio:4/3}'
+    '{width:100%!important;height:auto!important;aspect-ratio:4/3}#ua-own-strip .korea-ticker .kt-item img{aspect-ratio:16/15}'
     '#ua-korea-ticker .kt-body,#ua-own-strip .kt-body{min-width:0;padding:4px 6px 6px}'
     + K + '.kt-track>.kt-lead{width:360px;box-sizing:border-box}'
     '#ua-korea-ticker .kt-body strong,#ua-own-strip .kt-body strong{font-size:20px}}'

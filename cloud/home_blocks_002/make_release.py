@@ -73,10 +73,10 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of the HOME-BLOCKS-002 update (owner 2026-12-01): builds the candidate over the installed V2 (ua_home_blocks.py: the 5-steps terms follow the country chosen in the auction week tile, a country without approved terms shows none, terms words stay apart without styles; the static home page refreshed in place), smoke-tests it on the server (back byte for byte on rollback) and measures storage. No application source, CRM, HTML, media or bot state changes.',
+             'description': 'Preview of the HOME-BLOCKS-002 update (owner 2026-12-02): builds the candidate over the installed V2 (ua_own_strip.py: the strip of our cars without back/forward arrows, turning by itself; ua_home_blocks.py: the auction strip arrows hidden on the home page, our cars as tall as the auction cards, the extra height to the photo; the static home page refreshed in place), smoke-tests it on the server (back byte for byte on rollback) and measures storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
-             'title': 'Preview home page terms follow the auction country'}
+             'title': 'Preview home strips without arrows'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -129,12 +129,12 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved the HOME-BLOCKS-002 update (2026-12-01, «Да» ef2135b7): on the home page the 5-steps terms follow the country chosen in the auction week tile (Korea, Japan from cloud/terms_by_country.md; a country without approved terms shows none), and the terms words stay apart when styles are not applied (ua_home_blocks.py and the static home page only). No card, catalogue page, Korea page or CRM data change. Existing backup, bot pause (until «stopped», 480 s), writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'Owner approved the HOME-BLOCKS-002 update (2026-12-02): on the home page the strips have no back/forward arrows (they turn by themselves and go by a finger) and the cards of our cars are as tall as the auction cards, the extra height to the photo (ua_own_strip.py, ua_home_blocks.py, the static home page; the strip file drawn again at once). No card, catalogue page, Korea page or CRM data change. Existing backup, bot pause (until «stopped», 480 s), writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install home page terms follow the auction country'}
+               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install home strips without arrows'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),
