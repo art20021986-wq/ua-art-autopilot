@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "1fd5e94a704f045c7185e17679915690041306ea9251c48e84620d32915387f8",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-02T04:50:01Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-02T05:03:02Z",
+  "heartbeat_at": "2026-12-02T05:03:02Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "46811986576",
     "task_id": "HOME-PK-LINK-INSTALL-20261202",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 733.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 313.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/seo/ua/avto-z-korei-do-kyieva-pid-kluch.html",
+        "http_status": 200,
+        "latency_ms": 321.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/seo/ua/avto-z-korei-do-kyieva-pid-kluch.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-46811986576-5d0c62418dd273b9",
   "production_transaction_path": "state/transactions/HOME-PK-LINK-INSTALL-20261202.5d0c62418dd273b98eef334224405a6725afecedba6c8097e1bcee7eb8704b42.46811986576.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "homepage-68ed6564ebea221c",
   "receipt_path": "state/receipts/HOME-PK-LINK-INSTALL-20261202.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "df3785d7c1ec14f8d3d5f7548b161b9e874d58c68ced7156986c2cb1469130b5",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/HOME-PK-LINK-INSTALL-20261202.json",
   "request_sha256": "5d0c62418dd273b98eef334224405a6725afecedba6c8097e1bcee7eb8704b42",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "6154234062d70f7129529ffd1dda0cdc4ed7a9391edcf28cdefef0346cfb2290",
     "file_sha256": {
@@ -96,5 +127,5 @@
       "cloud/home_pk_link_001/ua_home_pk_link.py": "99d093123d1ce4f5975d02ffe0acc8f2921e7575c5691fec24f601e11930eb34"
     }
   },
-  "updated_at": "2026-12-02T04:50:01Z"
+  "updated_at": "2026-12-02T05:03:02Z"
 }
