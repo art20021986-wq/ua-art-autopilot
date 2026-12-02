@@ -15,12 +15,12 @@
 კომპანია UA ART Company ითხოვს ფასს შემდეგ მომსახურებაზე:
 - 40-ფუტიანი მშრალი კონტეინერი (40' DC / HC);
 - 4–5 მსუბუქი სედანის ჩატვირთვა, დამაგრება და გაჭიმვა (შეფუთვა) კონტეინერში, ფოთის პორტში;
-- თუ ასრულებთ — საზღვაო გადაზიდვა ჩორნომორსკამდე (უკრაინა). თუ ხაზი ახლა არ მუშაობს — უახლოესი მოქმედი ვარიანტი უკრაინამდე.
+- თუ ასრულებთ — სახმელეთო გადაზიდვა კონტეინერმზიდი სატვირთოთი ჩორნომორსკამდე (უკრაინა), თურქეთის, ბულგარეთისა და რუმინეთის გავლით.
 
 გთხოვთ, შეგვატყობინოთ:
 1. ფასი: ჩატვირთვა და დამაგრება (4 და 5 ავტომობილი) + გადაზიდვა, ცალ-ცალკე.
 2. რა შედის ფასში.
-3. გზაში ყოფნის ვადა და უახლოესი გაგზავნის თარიღი.
+3. მიწოდების ვადა და უახლოესი ჩატვირთვის თარიღი.
 4. რამდენი დღე უფასო შენახვა.
 
 პატივისცემით,
@@ -34,12 +34,12 @@
 Компания UA ART Company просит ставку на следующие услуги:
 - 40-футовый сухой контейнер (40' DC / HC);
 - загрузка, крепление и распорка 4–5 легковых седанов в контейнер в порту Поти;
-- если делаете — морская перевозка до Черноморска (Украина). Если линия сейчас не ходит — ближайший рабочий вариант до Украины.
+- если делаете — перевозка по суше фурой-контейнеровозом до Черноморска (Украина) через Турцию, Болгарию и Румынию.
 
 Просим сообщить:
 1. Цена: загрузка и крепление (4 и 5 авто) + перевозка, отдельно.
 2. Что входит в цену.
-3. Срок в пути и ближайшая дата отправки.
+3. Срок доставки и ближайшая дата загрузки.
 4. Сколько дней бесплатного хранения.
 
 С уважением,
@@ -48,7 +48,7 @@
 
 ---
 
-## Группа 2 — Болгария (болгарский + английский)
+## Группа 2 — Болгария, перевозчики по суше (болгарский + английский)
 
 **Тема:** Запитване за цена: 40' контейнер с 4–5 автомобила до Черноморск / Rate request: 40' container with 4–5 cars to Chornomorsk
 
@@ -57,12 +57,12 @@
 Компания UA ART Company иска оферта за:
 - 40-футов сух контейнер (40' DC / HC) с 4–5 леки автомобила (седани);
 - товарене, укрепване и разпъване на автомобилите в контейнера;
-- превоз от Поти/Батуми (Грузия) или Варна до Черноморск (Украйна). Ако линията в момента не работи — най-близкият работещ вариант до Украйна.
+- сухопътен превоз с камион (контейнеровоз): от Грузия (Поти) през Турция, България и Румъния до Черноморск (Украйна), или от пристанище Варна/Бургас/Констанца до Черноморск.
 
 Моля, съобщете:
-1. Цена: навло + товарене и укрепване на автомобилите, поотделно.
+1. Цена: превоз + товарене и укрепване на автомобилите, поотделно.
 2. Какво е включено в цената.
-3. Време за превоз и най-близка дата на отплаване.
+3. Срок за доставка и най-близка дата на натоварване.
 4. Колко дни безплатно съхранение.
 
 С уважение,
@@ -76,12 +76,12 @@ Hello,
 UA ART Company requests a quote for:
 - a 40' dry container (40' DC / HC) with 4–5 passenger cars (sedans);
 - loading, lashing and bracing of the cars inside the container;
-- transport from Poti/Batumi (Georgia) or Varna to Chornomorsk (Ukraine). If the line is not running now — the nearest working option to Ukraine.
+- overland transport by container truck: from Georgia (Poti) via Turkey, Bulgaria and Romania to Chornomorsk (Ukraine), or from the port of Varna/Burgas/Constanța to Chornomorsk.
 
 Please let us know:
-1. Price: ocean freight + car loading and lashing, separately.
+1. Price: road transport + car loading and lashing, separately.
 2. What is included.
-3. Transit time and the next sailing date.
+3. Transit time and the earliest loading date.
 4. Free storage days.
 
 Best regards,
@@ -90,7 +90,7 @@ Artem Borovinskyi, Director, UA ART Company
 
 ---
 
-## Группа 3 — Одесса (украинский + английский)
+## Группа 3 — Одесса, перевозчики по суше (украинский + английский)
 
 **Тема:** Запит ставки: 40' контейнер з 4–5 авто до Чорноморська / Rate request: 40' container with 4–5 cars to Chornomorsk
 
@@ -99,12 +99,12 @@ Artem Borovinskyi, Director, UA ART Company
 Компанія UA ART Company просить ставку на:
 - 40-футовий сухий контейнер (40' DC / HC) з 4–5 легковими седанами;
 - завантаження, кріплення та розпірку авто в контейнері;
-- перевезення з Поті/Батумі (Грузія) або Варни до Чорноморська (Україна). Якщо лінія зараз не ходить — найближчий робочий варіант до України.
+- перевезення суходолом, вантажівкою-контейнеровозом: з Грузії (Поті) через Туреччину, Болгарію та Румунію до Чорноморська (Україна), або з порту Варна/Бургас/Констанца до Чорноморська.
 
 Просимо повідомити:
-1. Ціна: фрахт + завантаження і кріплення авто, окремо.
+1. Ціна: перевезення + завантаження і кріплення авто, окремо.
 2. Що входить у ціну.
-3. Термін у дорозі та найближча дата відправлення.
+3. Термін доставки та найближча дата завантаження.
 4. Скільки днів безкоштовного зберігання.
 
 З повагою,
@@ -118,12 +118,12 @@ Hello,
 UA ART Company requests a quote for:
 - a 40' dry container (40' DC / HC) with 4–5 passenger cars (sedans);
 - loading, lashing and bracing of the cars inside the container;
-- transport from Poti/Batumi (Georgia) or Varna to Chornomorsk (Ukraine). If the line is not running now — the nearest working option to Ukraine.
+- overland transport by container truck: from Georgia (Poti) via Turkey, Bulgaria and Romania to Chornomorsk (Ukraine), or from the port of Varna/Burgas/Constanța to Chornomorsk.
 
 Please let us know:
-1. Price: ocean freight + car loading and lashing, separately.
+1. Price: road transport + car loading and lashing, separately.
 2. What is included.
-3. Transit time and the next sailing date.
+3. Transit time and the earliest loading date.
 4. Free storage days.
 
 Best regards,
