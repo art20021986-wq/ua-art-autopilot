@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/autocj_probe_001/20261202-R2.json",
+  "live_source_environment": "production",
+  "probe_status": "NOT_SIGNED_IN",
+  "production_required": false,
+  "request_sha256": "484833d22a933ccd718b56ad32f963a9be75672d3bcc794c2546c1639b3e6dfc",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46818724999",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "AUTOCJ-PROBE-20261202-R2",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

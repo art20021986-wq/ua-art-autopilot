@@ -1,0 +1,35 @@
+{
+  "attempts": [
+    {
+      "login": "ar***",
+      "result": "refused",
+      "why": {
+        "api": [
+          "403 /api/v1/masters/exchange-rate-jp",
+          "403 /api/v1/cars/conditions",
+          "403 /api/v1/cars/maker-models",
+          "403 /api/v1/countries",
+          "403 /api/v1/masters/get-all-tags",
+          "403 /api/v1/actionlogs",
+          "403 /api/v1/auth/login"
+        ],
+        "path": "/ru/autocom_login",
+        "text": "Все наши банковские счета находятся в Японии, и получателем всегда является «Autocom Japan Inc».\nСтандартное время Японии\n12/02 Wed 02:45 PM\nUSD/JPY ¥0\nДоставка в\nUNITED STATES\nRussian\nПоиск\nВойти\nО НАС\nСТОЯНКА\nОФИСЫ ПО МИРУ\nРАСПИСАНИЕ\nПОМОЩЬ\nвойти\nВойти\nВойдите, чтобы делать быстрые бронирования и получать эксклюзивные преимущества для членов.\nEmail или ID\n*\nпароль\n*\nЗапомнить меня\nЗабыли пароль?\nВойти\n\nПароль чувствителен к регистру (заглавные и строчные буквы различаются). Пожалуйста, убедитесь, что файлы cookie включены в вашем браузере.\n\nНет аккаунта?\nСоздать аккаунт\nС аккаунтом Autocom вы можете\nОтправлять запросы быстрее\nВаше имя, страна и контакты заполняются автоматически.\nСледить за заказами\nСтатус, отправка и документы каждой машины в My page.\nПлатежи и копии TT\nСмотрите свои пл"
+      }
+    }
+  ],
+  "candidates": 1,
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4121.899376,
+    "next_reset_time": "2026-12-02T10:40:17+00:00"
+  },
+  "mode": "probe",
+  "now": "2026-12-02T05:44:23Z",
+  "remote_write_count": 0,
+  "run_id": "46818724999",
+  "safe_to_stop": true,
+  "status": "NOT_SIGNED_IN",
+  "task_id": "AUTOCJ-PROBE-20261202-R2",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36"
+}
