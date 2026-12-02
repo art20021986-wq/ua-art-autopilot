@@ -27,10 +27,12 @@ def request(day):
                        'покупок и карточку Nissan Note NE12-212514, на сайт и в CRM ничего не пишу. Запускать?» — «Да»; '
                        'coordinator conditions). Bounded run in the existing private inbox: upload this package, run '
                        'source_remote.py once in a temporary always-on task (removed after its receipt; never the CRM bot). '
-                       'One login to autocj.co.jp in headless Chrome (its own User-Agent) with the owner account he saved in '
-                       'the bot (auction_logins.json, read only; accounts already working on Lotte skipped; one attempt per '
-                       'account, stop at the first success; stop without retry on a captcha, code or block); then one read of '
-                       'the my-page and purchases pages and the Nissan Note NE12-212514 page (cleaned text, photo count). No '
+                       'One login to autocj.co.jp in headless Chrome (its own User-Agent) with ONLY the owner account saved last in '
+                       'the bot (auction_logins.json, read only; R3 2026-12-01 refused both saved accounts, no captcha; '
+                       'coordinator «можно» 2026-12-02 for this single attempt; stop without retry on a captcha, code or '
+                       'block); then one read of the my-page and purchases pages and the Nissan Note NE12-212514 page '
+                       '(cleaned text, photo count); if refused, the reason only (page path, status codes of the site\'s /api/ '
+                       'calls, visible text with login and password masked). No '
                        'login or password in the report; no download, no AI call; no account, site, CRM, source, HTML, media '
                        'or bot change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
