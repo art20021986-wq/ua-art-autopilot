@@ -78,6 +78,24 @@ class RemoteTests(unittest.TestCase):
         with patch.object(remote, 'LOGINS', Path(self.temp.name) / 'none.json'):
             self.assertEqual(remote.report()['status'], 'NO_ACCOUNT')
 
+    def test_why_masks_and_keeps_api_status(self):
+        class Page:
+            current_url = 'https://autocj.co.jp/ru/autocom_login?callbackUrl=x'
+            text = 'Invalid ID or password ' + LOGIN + ' ' + WORD
+
+            def execute_script(self, script):
+                return self.text
+
+            def get_log(self, kind):
+                event = {'method': 'Network.responseReceived',
+                         'params': {'response': {'url': 'https://autocj.co.jp/api/v1/auth/login?x=1', 'status': 401}}}
+                return [{'message': json.dumps({'message': event})}, {'message': 'bad'}]
+        value = remote.why(Page(), (LOGIN, WORD))
+        self.assertEqual(value['path'], '/ru/autocom_login')
+        self.assertEqual(value['api'], ['401 /api/v1/auth/login'])
+        self.assertNotIn(WORD, value['text'])
+        self.assertNotIn(LOGIN, value['text'])
+
     def test_second_step_signs(self):
         class Page:
             def __init__(self, html, text):

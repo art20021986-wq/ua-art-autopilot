@@ -74,6 +74,7 @@ def browser():
     options = webdriver.ChromeOptions()
     for flag in ('--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--window-size=1280,1800'):
         options.add_argument(flag)
+    options.set_capability('goog:loggingPrefs', {'performance': 'ALL'})  # answers of the site's own API (status only)
     driver = webdriver.Chrome(options=options)
     driver.set_page_load_timeout(60)
     return driver
@@ -96,6 +97,32 @@ def settle(driver, seconds=WAIT, until=None):
         if until and until(driver):
             return True
     return False
+
+
+def answers(driver):
+    """Status of each call to the site's own /api/ during the attempt (path and code; no body, no headers)."""
+    found = []
+    try:
+        entries = driver.get_log('performance')
+    except Exception as error:
+        return ['log:' + type(error).__name__]
+    for entry in entries:
+        try:
+            message = json.loads(entry['message'])['message']
+        except (KeyError, TypeError, ValueError):
+            continue
+        if message.get('method') == 'Network.responseReceived':
+            response = message['params']['response']
+            path = re.sub(r'^https?://[^/]+', '', response.get('url', '')).split('?')[0]
+            if '/api/' in path:
+                found.append('%s %s' % (response.get('status'), path[:80]))
+    return found[-12:]
+
+
+def why(driver, secrets):
+    """After a refused attempt: page path, the site's API answers and its visible text (masked)."""
+    return {'path': re.sub(r'^https?://[^/]+', '', driver.current_url).split('?')[0], 'api': answers(driver),
+            'text': clean(visible(driver), secrets)[:800]}
 
 
 def second_step(driver):
@@ -171,6 +198,11 @@ def report():
             except Exception as error:
                 result = 'error:' + type(error).__name__
             value['attempts'].append({'login': mask(account['login']), 'result': result})
+            if result != 'ok':
+                try:
+                    value['attempts'][-1]['why'] = why(driver, secrets)
+                except Exception as error:
+                    value['attempts'][-1]['why'] = 'error:' + type(error).__name__
             if result == 'second_step':
                 value['status'] = 'STOP_SECOND_STEP'
                 return value
