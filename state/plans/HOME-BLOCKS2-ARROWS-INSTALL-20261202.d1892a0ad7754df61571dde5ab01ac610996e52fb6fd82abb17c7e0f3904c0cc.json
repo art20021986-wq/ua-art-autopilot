@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HOME-BLOCKS2-ARROWS-INSTALL-20261202.d1892a0ad7754df61571dde5ab01ac610996e52fb6fd82abb17c7e0f3904c0cc.json",
+  "autostart_ledger_sha256": "e0e71c6d06f930306c24a51f4b5612b2370f6c2357db919a86d31cbd41e2fb3f",
+  "autostart_source_commit": "8a9c314b231734c9217e252de9c9bf33fa06cb7c",
+  "created_at": "2026-12-02T03:45:33Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46804636224",
+    "task_id": "HOME-BLOCKS2-ARROWS-INSTALL-20261202",
+    "task_sha256": "d1892a0ad7754df61571dde5ab01ac610996e52fb6fd82abb17c7e0f3904c0cc"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "homepage-68ed6564ebea221c",
+  "request_path": "tasks/requests/HOME-BLOCKS2-ARROWS-INSTALL-20261202.json",
+  "resource_locks": [
+    "HOMEPAGE"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
