@@ -1,0 +1,18 @@
+{
+  "access_level_hint": "BASIC_OR_HIGHER",
+  "evidence_path": "cloud/ads_bulk_001/20261202-BIG.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "31b5bd16932340da621508aaedf7eb7e63ca69c1ad06a2fb1cd86aabd69a0cd7",
+  "rollback_ready": true,
+  "rollback_ready_scope": "BEFORE_STATE_IN_REPORT_NO_SITE_OR_CRM_WRITES",
+  "run_id": "46838485367",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADS-BULK-20261202-BIG",
+  "tests": "PASS",
+  "tests_scope": "GOOGLE_ADS_BULK_KEYWORDS",
+  "unexpected_changes": 0
+}
