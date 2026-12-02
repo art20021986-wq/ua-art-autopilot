@@ -1,0 +1,17 @@
+{
+  "cause": "The HOME-PK-LINK R2 read-only preview stopped before any server/site work: the package controller checks the preview task name strictly (expects PREVIEW_TASK without an -R2 suffix) and raised RuntimeError TASK_IDENTITY, so the controller exited non-zero (CONTROLLER_FAILED). Session 44's own package bug, fixed in R3 (PREVIEW_TASK = HOME-PK-LINK-PREFLIGHT-20261202-R3). The STANDARD persist_failure left the claim at BLOCKED_ROOT_CAUSE holding PATH_SCOPE:e2bc004d20c90259.",
+  "claim_before_sha256": "265acee8c225e2eb79071d32aa072fa8157b5d2f1e09967cc211fdd8e2ccc804",
+  "error": "CONTROLLER_FAILED: RuntimeError TASK_IDENTITY (PREVIEW_TASK name mismatch, -R2 suffix); recorded as 'record isolated pipeline failure' 2026-12-02T04:11Z",
+  "failed_step": "execute / standard / isolated controller — pre-flight task identity check (before any remote/site access)",
+  "leftover_temporary_task": "none: read-only preview, no site/CRM write; the only residue was the stuck STANDARD claim holding PATH_SCOPE:e2bc004d20c90259, which this reconciliation releases",
+  "owner_approval": "not required to clear a failed read-only preview claim; the HOME-PK-LINK link itself is owner-approved (owner «Да» 23505827, 2026-12-02, verified via get_event). production_allowed was false.",
+  "precedent": "state/reconciliations/HOME-PK-LINK-PREFLIGHT-20261202.46802248911.authenticated-evidence.json",
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-02T04:35:05+00:00",
+  "remote_mode": "preview (reads only) — failed at controller task-identity check, no remote access reached",
+  "retry": "HOME-PK-LINK-PREFLIGHT-20261202-R3",
+  "run_id": "46807612344",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "HOME-PK-LINK-PREFLIGHT-20261202-R2"
+}
