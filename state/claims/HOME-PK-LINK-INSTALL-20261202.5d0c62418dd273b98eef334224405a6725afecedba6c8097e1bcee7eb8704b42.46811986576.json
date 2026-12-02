@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "7ae710d54327bf96bcdc767841bc33777f6fcb2dd343bd22e65e5cf29cf7eb6b",
   "autostart_source_commit": "aace380651a61a276691d578f9064186e04c9a2d",
   "created_at": "2026-12-02T04:46:03Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "1fd5e94a704f045c7185e17679915690041306ea9251c48e84620d32915387f8",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-02T04:46:03Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-02T04:47:51Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "46811986576",
     "task_id": "HOME-PK-LINK-INSTALL-20261202",
     "task_sha256": "5d0c62418dd273b98eef334224405a6725afecedba6c8097e1bcee7eb8704b42"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 189.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 238.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/seo/ua/avto-z-korei-do-kyieva-pid-kluch.html",
+        "http_status": 200,
+        "latency_ms": 177.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/seo/ua/avto-z-korei-do-kyieva-pid-kluch.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-46811986576-5d0c62418dd273b9",
+  "production_transaction_path": "state/transactions/HOME-PK-LINK-INSTALL-20261202.5d0c62418dd273b98eef334224405a6725afecedba6c8097e1bcee7eb8704b42.46811986576.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "homepage-68ed6564ebea221c",
   "receipt_path": "state/receipts/HOME-PK-LINK-INSTALL-20261202.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,39 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "d6c130884e028cd931bebb92a07b4f741ad5efb9",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 427.088,
+    "allowed": true,
+    "evidence_path": "state/storage/HOME-PK-LINK-INSTALL-20261202.json",
+    "evidence_sha256": "b61fce4c4e1b68dcf15b3c5ed64cd63aed8fe1bbb8122233406445cb7da91437",
+    "free_bytes": 14738046464,
+    "heavy": true,
+    "measured_at": "2026-12-02T04:40:41.413158+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 134217728,
+    "status": "PASS",
+    "usage_percent": 57.891295817142854
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-02T04:46:03Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "6154234062d70f7129529ffd1dda0cdc4ed7a9391edcf28cdefef0346cfb2290",
+    "file_sha256": {
+      "cloud/home_pk_link_001/candidate_builder.py": "78f416ca5cf1ce6cda130865c8fdc96282bf773aa1f03e44945f40c56b83195f",
+      "cloud/home_pk_link_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/home_pk_link_001/deployment_bootstrap.py": "30d1bb7170473ee5f9e901d6901a8d6688e9faf2ec9e312a545de94b6f5b7e3e",
+      "cloud/home_pk_link_001/deployment_remote.py": "530a6cb4da6f886c8937f2f6acf2984250c8ad34f3ac011179c9efdc40aeef5e",
+      "cloud/home_pk_link_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/home_pk_link_001/deployment_transport.py": "d6b9bbe8edad60317e9fb5a6e96898fc1d64c6b6507e2db61753363572037926",
+      "cloud/home_pk_link_001/edits.py": "c99b60aefbb2ae91563d9474a6ce16d4c162e53cd10d342397a6d443c884584e",
+      "cloud/home_pk_link_001/make_release.py": "9e11e5dae383943b9f3ce906585859b976cc1c93e854c7c720fe05f59662d5bf",
+      "cloud/home_pk_link_001/release_constants.py": "609f449abaffcf45c28ca1b2347d60214e1757262b86e5b32e50e65b86b2f9f7",
+      "cloud/home_pk_link_001/test_deployment.py": "d0f17216676b7ef061094616548e19c5c648837e069bdd59d0b449f03358ff18",
+      "cloud/home_pk_link_001/test_home_pk_link.py": "3ff3837d6c0b3b462c5ffdef27f4fa9c6ae38b75101c503576daeb187e6367fe",
+      "cloud/home_pk_link_001/test_release.py": "b2dbce0c1500806676514dd9027e8c9ff52b409ed8a9dd064c60ddcafa60de51",
+      "cloud/home_pk_link_001/ua_home_pk_link.py": "99d093123d1ce4f5975d02ffe0acc8f2921e7575c5691fec24f601e11930eb34"
+    }
+  },
+  "updated_at": "2026-12-02T04:47:51Z"
 }
