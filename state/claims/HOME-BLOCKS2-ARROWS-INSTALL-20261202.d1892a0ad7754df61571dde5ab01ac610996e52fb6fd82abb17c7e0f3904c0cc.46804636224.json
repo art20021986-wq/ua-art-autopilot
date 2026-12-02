@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f75cd6850967c16c3edfea2e77204bce88256e4f707d59f3bd31bf34bfc5b4dc",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-02T03:47:20Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-02T03:51:28Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "46804636224",
     "task_id": "HOME-BLOCKS2-ARROWS-INSTALL-20261202",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-46804636224-d1892a0ad7754df6",
   "production_transaction_path": "state/transactions/HOME-BLOCKS2-ARROWS-INSTALL-20261202.d1892a0ad7754df61571dde5ab01ac610996e52fb6fd82abb17c7e0f3904c0cc.46804636224.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "homepage-68ed6564ebea221c",
   "receipt_path": "state/receipts/HOME-BLOCKS2-ARROWS-INSTALL-20261202.json",
   "receipt_validation_status": "PENDING",
@@ -98,5 +98,5 @@
       "cloud/home_blocks_002/ua_search_home.py": "5ab21c6e1468ad499a2a277c1d59e225233991d0fe09f1df5b49b2a81948fe81"
     }
   },
-  "updated_at": "2026-12-02T03:47:20Z"
+  "updated_at": "2026-12-02T03:51:28Z"
 }
