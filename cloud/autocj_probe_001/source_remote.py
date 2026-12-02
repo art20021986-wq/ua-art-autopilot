@@ -3,7 +3,7 @@
 Run 1 (20261201): headless Chrome works on the server, the login page opens, no captcha on it (cloud/autocj_probe_001/
 20261201.json). This run: ONE sign-in to the owner's own AutoCJ cabinet in headless Chrome (its own User-Agent, nothing
 spoofed) with the account the owner typed into «🔑 Доступ к аукционам» (/home/Carix/auction_logins.json, read only;
-accounts already working on Lotte are skipped; each candidate is tried at most once and the run stops at the first
+accounts already working on Lotte are skipped; from R4 only the account saved last is tried, once; the run stops at the first
 success). A captcha, a code request or a block stops the run. Signed in, it reads «Моя страница» and the purchases page
 (acj_unit): the links, the cars listed (visible text with e-mails and phone numbers masked) and, for the Nissan
 Note NE12-212514, its page: field labels and values, number of photos and whether an auction sheet is there. Nothing is
@@ -65,7 +65,8 @@ def candidates():
         sites = {}
     found = value.get('accounts') if isinstance(value, dict) else None
     accounts = [a for a in (found or []) if isinstance(a, dict) and a.get('login') and a.get('password')]
-    return [a for a in accounts if (sites.get(key(a['login'])) or {}).get('lotte') != 'ok']
+    fresh = [a for a in accounts if (sites.get(key(a['login'])) or {}).get('lotte') != 'ok']
+    return fresh[-1:]  # R4: only the account saved last (the bot appends; R3 had both older ones refused)
 
 
 def browser():
@@ -73,6 +74,7 @@ def browser():
     options = webdriver.ChromeOptions()
     for flag in ('--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--window-size=1280,1800'):
         options.add_argument(flag)
+    options.set_capability('goog:loggingPrefs', {'performance': 'ALL'})  # answers of the site's own API (status only)
     driver = webdriver.Chrome(options=options)
     driver.set_page_load_timeout(60)
     return driver
@@ -95,6 +97,32 @@ def settle(driver, seconds=WAIT, until=None):
         if until and until(driver):
             return True
     return False
+
+
+def answers(driver):
+    """Status of each call to the site's own /api/ during the attempt (path and code; no body, no headers)."""
+    found = []
+    try:
+        entries = driver.get_log('performance')
+    except Exception as error:
+        return ['log:' + type(error).__name__]
+    for entry in entries:
+        try:
+            message = json.loads(entry['message'])['message']
+        except (KeyError, TypeError, ValueError):
+            continue
+        if message.get('method') == 'Network.responseReceived':
+            response = message['params']['response']
+            path = re.sub(r'^https?://[^/]+', '', response.get('url', '')).split('?')[0]
+            if '/api/' in path:
+                found.append('%s %s' % (response.get('status'), path[:80]))
+    return found[-12:]
+
+
+def why(driver, secrets):
+    """After a refused attempt: page path, the site's API answers and its visible text (masked)."""
+    return {'path': re.sub(r'^https?://[^/]+', '', driver.current_url).split('?')[0], 'api': answers(driver),
+            'text': clean(visible(driver), secrets)[:800]}
 
 
 def second_step(driver):
@@ -170,6 +198,11 @@ def report():
             except Exception as error:
                 result = 'error:' + type(error).__name__
             value['attempts'].append({'login': mask(account['login']), 'result': result})
+            if result != 'ok':
+                try:
+                    value['attempts'][-1]['why'] = why(driver, secrets)
+                except Exception as error:
+                    value['attempts'][-1]['why'] = 'error:' + type(error).__name__
             if result == 'second_step':
                 value['status'] = 'STOP_SECOND_STEP'
                 return value

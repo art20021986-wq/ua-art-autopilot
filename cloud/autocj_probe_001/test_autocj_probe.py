@@ -55,29 +55,46 @@ class RemoteTests(unittest.TestCase):
                 patch.object(remote, 'page', page), patch.object(remote, 'note_page', return_value={'images': 30}):
             return remote.report(), calls
 
-    def test_lotte_account_skipped_and_stop_at_first_success(self):
+    def test_only_last_saved_account_once(self):
         value, calls = self.run_report(['ok'])
-        self.assertEqual(calls, [LOGIN])
-        self.assertEqual(value['candidates'], 2)
+        self.assertEqual(calls, ['third@example.com'])
+        self.assertEqual(value['candidates'], 1)
         self.assertTrue(value['note_in_list'])
         text = json.dumps(value)
-        self.assertNotIn(LOGIN, text)
-        self.assertNotIn(WORD, text)
-        self.assertEqual(value['attempts'], [{'login': 'ow***', 'result': 'ok'}])
+        self.assertNotIn('third@example.com', text)
+        self.assertEqual(value['attempts'], [{'login': 'th***', 'result': 'ok'}])
         self.assertTrue(self.driver.quit_called)
 
-    def test_refused_then_next_once_each(self):
-        value, calls = self.run_report(['refused', 'refused'])
-        self.assertEqual(calls, [LOGIN, 'third@example.com'])
+    def test_refused_no_retry(self):
+        value, calls = self.run_report(['refused', 'ok'])
+        self.assertEqual(calls, ['third@example.com'])
         self.assertEqual(value['status'], 'NOT_SIGNED_IN')
 
     def test_second_step_stops(self):
         value, calls = self.run_report(['second_step', 'ok'])
-        self.assertEqual((calls, value['status']), ([LOGIN], 'STOP_SECOND_STEP'))
+        self.assertEqual((calls, value['status']), (['third@example.com'], 'STOP_SECOND_STEP'))
 
     def test_no_logins_file(self):
         with patch.object(remote, 'LOGINS', Path(self.temp.name) / 'none.json'):
             self.assertEqual(remote.report()['status'], 'NO_ACCOUNT')
+
+    def test_why_masks_and_keeps_api_status(self):
+        class Page:
+            current_url = 'https://autocj.co.jp/ru/autocom_login?callbackUrl=x'
+            text = 'Invalid ID or password ' + LOGIN + ' ' + WORD
+
+            def execute_script(self, script):
+                return self.text
+
+            def get_log(self, kind):
+                event = {'method': 'Network.responseReceived',
+                         'params': {'response': {'url': 'https://autocj.co.jp/api/v1/auth/login?x=1', 'status': 401}}}
+                return [{'message': json.dumps({'message': event})}, {'message': 'bad'}]
+        value = remote.why(Page(), (LOGIN, WORD))
+        self.assertEqual(value['path'], '/ru/autocom_login')
+        self.assertEqual(value['api'], ['401 /api/v1/auth/login'])
+        self.assertNotIn(WORD, value['text'])
+        self.assertNotIn(LOGIN, value['text'])
 
     def test_second_step_signs(self):
         class Page:
@@ -107,7 +124,7 @@ class RemoteTests(unittest.TestCase):
 
 
 class ControllerTests(unittest.TestCase):
-    TASK = 'AUTOCJ-PROBE-20261201-R3'
+    TASK = 'AUTOCJ-PROBE-20261202'
 
     def test_execute_writes_evidence_and_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -127,7 +144,7 @@ class ControllerTests(unittest.TestCase):
                     return {}
 
             receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'b' * 64)
-            self.assertEqual(receipt['evidence_path'], 'cloud/autocj_probe_001/20261201-R3.json')
+            self.assertEqual(receipt['evidence_path'], 'cloud/autocj_probe_001/20261202.json')
 
 
 if __name__ == '__main__':
