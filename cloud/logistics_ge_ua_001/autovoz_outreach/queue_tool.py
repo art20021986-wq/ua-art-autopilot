@@ -3,13 +3,15 @@
 python3 queue_tool.py next N        -> JSON: следующие N неотправленных {email, subject, html}
 python3 queue_tool.py mark EMAIL ST  -> отметить статус (sent / failed:<причина>)
 python3 queue_tool.py stats          -> сколько отправлено / осталось
+Другая очередь: переменная QUEUE_DIR=<папка с queue.csv и templates.json>.
 """
 import csv
 import json
+import os
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(os.environ.get("QUEUE_DIR") or Path(__file__).resolve().parent)
 QUEUE = HERE / "queue.csv"
 TEMPLATES = HERE / "templates.json"
 
