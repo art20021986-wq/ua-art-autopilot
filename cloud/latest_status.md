@@ -679,6 +679,11 @@ CRM_ONECLICK_INSTALLED_PUBLIC_CHECKS: Ordinary canonical /video/index.html, /vid
 CRM_ONECLICK_INSTALLED_EVIDENCE: cloud/crm_oneclick_release_001/post_install_acceptance.json; deployment_install.json; deployment_verify.json; tasks/UA-ART-CRM-ONECLICK-PUBLISH-001.md v1.1. Preserve later operator changes and all safety gates; future overlapping candidates require fresh source binding.
 
 
+## 02.12 · сессия 44 · HOME-PK-LINK-001 установлено
+Главная: под заголовком «Наші авто в наявності та в дорозі» ссылка на страницу «Авто з Кореї під ключ у Києві» (uk→uk,
+ru→ru, в грузинской нет). Модуль ua_home_pk_link.py + хвост site_ge_inject.inject_html (код 50 не тронут). «Да» 23505827,
+превью R3 PASS, установка FINISHED, живая проверка PASS.
+
 ## 01.12 · сессия 44 · PIDKLUCH-001 установлено
 Страница «Авто з Кореї під ключ у Києві» (uk+ru): новый title и description для Google, раздел «З чого складається ціна під
 ключ» вместо строки «У ціну входить», без hreflang ka. «Да» 10410226, превью PASS (меняются только 2 хаба), установка
