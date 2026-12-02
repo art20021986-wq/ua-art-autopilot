@@ -1,0 +1,17 @@
+{
+  "cause": "TURBO-WATCH R2 ran to PASS on the server (joined Turbo-IMPORT, read 17605 messages since 2026-08-01), but the STANDARD persist step failed with TEST_SHA_MISMATCH because session TURBO-WATCH's owner merged R3 (changing a test) to main while R2 was still executing. Session's own coordination mistake, not a site/CRM fault. The claim was left at BLOCKED_ROOT_CAUSE holding PATH_SCOPE:367e3fe79ae2f805.",
+  "claim_before_sha256": "cf856619517da6eee5a928f49c24a39804df5471b1ca2df129b184809d89b5cb",
+  "error": "STANDARD isolated persistence failed: TEST_SHA_MISMATCH (test files changed on main mid-run by R3 merge)",
+  "failed_step": "execute / standard / persist (test sha verification)",
+  "leftover_temporary_task": "none: non-production read-only watch; the only residue was the stuck STANDARD claim holding PATH_SCOPE:367e3fe79ae2f805, which this reconciliation releases",
+  "owner_approval": "not required to clear a failed non-production claim; TURBO-WATCH is an owner-created task (session created from iOS 2026-12-02). production_allowed was false; no site/CRM/bot writes.",
+  "precedent": "state/reconciliations/HOME-PK-LINK-PREFLIGHT-20261202.46802248911.authenticated-evidence.json",
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-02T10:01:18+00:00",
+  "remote_mode": "non-production watch (reads Telegram only) — server work PASS, failed at persist on test sha mismatch",
+  "retry": "TURBO-WATCH-20261202-R4",
+  "run_id": "46854115100",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "TURBO-WATCH-20261202-R2"
+}
