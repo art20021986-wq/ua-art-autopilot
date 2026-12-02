@@ -28,6 +28,11 @@ class RemoteTests(unittest.TestCase):
         self.assertIsNone(remote.matches_of(1, Message('40HC Шанхай - Гданьск 2500$')))
         self.assertIsNotNone(remote.matches_of(1, Message('FOB Busan → ODESA 40ft')))
 
+    def test_service_message_without_text(self):
+        class Service:
+            id = 1
+        self.assertIsNone(remote.matches_of(1, Service()))
+
     def test_redact_contacts(self):
         text = remote.redact('Пишите @ivan_logist, ivan@mail.com, t.me/+AbcdEfghIjklMnop12, https://x.ua/a 0671234567')
         for secret in ('ivan_logist', 'ivan@mail', 'AbcdEfgh', 'x.ua', '0671234567'):
@@ -48,7 +53,9 @@ class RemoteTests(unittest.TestCase):
 
     def test_no_session_fails_cleanly(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(remote, 'HOME', Path(temp)):
-            self.assertEqual(remote.report(), {'status': 'FAIL', 'error': 'FileNotFoundError'})
+            value = remote.report()
+        self.assertEqual((value['status'], value['error'], value['stage']), ('FAIL', 'FileNotFoundError', 'start'))
+        self.assertIn('source_remote.py', value['line'][0])
 
 
 class ControllerTests(unittest.TestCase):
