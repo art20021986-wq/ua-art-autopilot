@@ -70,7 +70,7 @@ async def join(client, functions, types, errors, invite_hash):
 
 
 def matches_of(chat_id, message):
-    text = message.message or ''
+    text = getattr(message, 'message', None) or ''
     if not ODESA.search(text):
         return None
     return {'date': message.date.strftime('%Y-%m-%d %H:%M'), 'link': 'https://t.me/c/%d/%d' % (chat_id, message.id),
@@ -84,7 +84,7 @@ async def scan(client, entity, deadline, invites):
             break
         scanned += 1
         oldest = message.date
-        invites.update(INVITE.findall(message.message or ''))
+        invites.update(INVITE.findall(getattr(message, 'message', None) or ''))
         item = matches_of(entity.id, message)
         if item and len(found) < MAX_KEEP:
             found.append(item)
@@ -105,15 +105,19 @@ async def work(session, api_id, api_hash):
         if not await client.is_user_authorized():
             return {'status': 'FAIL', 'error': 'NOT_AUTHORIZED'}
         report = {'status': 'PASS', 'groups': {}}
+        STAGE['at'] = 'join_import'
         entity, state = await join(client, functions, types, errors, IMPORT_HASH)
         report['import_join'] = state
         if entity is None:
             return report
         invites = set()
+        STAGE['at'] = 'about_import'
         full = await client(functions.channels.GetFullChannelRequest(entity))
         invites.update(INVITE.findall(full.full_chat.about or ''))
+        STAGE['at'] = 'scan_import'
         report['groups']['import'] = await scan(client, entity, deadline, invites)
         export = None
+        STAGE['at'] = 'find_export'
         for invite in sorted(invites - {IMPORT_HASH})[:40]:
             check = await client(functions.messages.CheckChatInviteRequest(invite))
             title = getattr(check, 'title', None) or getattr(getattr(check, 'chat', None), 'title', '')
@@ -122,6 +126,7 @@ async def work(session, api_id, api_hash):
                 break
         report['export_invite_found'] = bool(export)
         if export:
+            STAGE['at'] = 'join_export'
             entity, state = await join(client, functions, types, errors, export)
             report['export_join'] = state
             if entity is not None:
@@ -131,12 +136,23 @@ async def work(session, api_id, api_hash):
         await client.disconnect()
 
 
+STAGE = {'at': 'start'}
+
+
 def report():
     try:
         session, api_id, api_hash = credentials()
         return asyncio.run(asyncio.wait_for(work(session, api_id, api_hash), 2 * BUDGET + 120))
     except Exception as error:
-        return {'status': 'FAIL', 'error': type(error).__name__}
+        return {'status': 'FAIL', 'error': type(error).__name__, 'stage': STAGE['at'],
+                'detail': redact(str(error))[:200], 'line': error.__traceback__ and _last_line(error)}
+
+
+def _last_line(error):
+    import traceback
+    frames = traceback.extract_tb(error.__traceback__)
+    own = ['source_remote.py:%d' % f.lineno for f in frames if Path(f.filename).name == 'source_remote.py']
+    return own[-2:] + ['%s:%d' % (Path(f.filename).name, f.lineno) for f in frames[-2:]]
 
 
 def main():
