@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HOME-PK-LINK-PREFLIGHT-20261202-R2.6802acbfd30f4abbbf33a8958699c50842d8a9e8ad7f17eef800d4202f243da5.json",
+  "autostart_ledger_sha256": "d56a4d6246edf193d6aae1224df650847df646daca479f3222f3c1681457f033",
+  "autostart_source_commit": "e06a753999c82cfbb5cb74638fcaebe22dbcef75",
+  "created_at": "2026-12-02T04:09:52Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-02T04:09:52Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "46807612344",
+    "task_id": "HOME-PK-LINK-PREFLIGHT-20261202-R2",
+    "task_sha256": "6802acbfd30f4abbbf33a8958699c50842d8a9e8ad7f17eef800d4202f243da5"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-e2bc004d20c90259-a6b7a4143f1a5f53",
+  "receipt_path": "state/receipts/HOME-PK-LINK-PREFLIGHT-20261202-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/HOME-PK-LINK-PREFLIGHT-20261202-R2.json",
+  "request_sha256": "6802acbfd30f4abbbf33a8958699c50842d8a9e8ad7f17eef800d4202f243da5",
+  "resource_locks": [
+    "PATH_SCOPE:e2bc004d20c90259"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "d8093187c3bdc33cafc7e5e1691f5dac5c49aadd",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-02T04:09:52Z"
+}
