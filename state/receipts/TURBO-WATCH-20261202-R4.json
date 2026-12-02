@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/turbo_watch_001/20261202-R4.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "045c7f4418658bfb5b639e97f9d803b009e646769f44c751bf49dd420000bd42",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "46857140736",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "TURBO-WATCH-20261202-R4",
+  "tests": "PASS",
+  "tests_scope": "TELEGRAM_READ_AND_JOIN",
+  "unexpected_changes": 0
+}
