@@ -124,7 +124,7 @@ class RemoteTests(unittest.TestCase):
 
 
 class ControllerTests(unittest.TestCase):
-    TASK = 'AUTOCJ-PROBE-20261202'
+    TASK = 'AUTOCJ-PROBE-20261202-R2'
 
     def test_execute_writes_evidence_and_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -144,7 +144,7 @@ class ControllerTests(unittest.TestCase):
                     return {}
 
             receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'b' * 64)
-            self.assertEqual(receipt['evidence_path'], 'cloud/autocj_probe_001/20261202.json')
+            self.assertEqual(receipt['evidence_path'], 'cloud/autocj_probe_001/20261202-R2.json')
 
 
 if __name__ == '__main__':
