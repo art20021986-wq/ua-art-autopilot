@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HOME-PK-LINK-PREFLIGHT-20261202.d402d7feabb2b02627a6070a0c3f2b3d55e7f7f9e32fa7e67a26d573d96200b1.json",
+  "autostart_ledger_sha256": "91f59f93846e6ff09875c3cc9123c67e271f863edf3dbb7f63d692d64b139c5e",
+  "autostart_source_commit": "75634fc6c90e9e8af31b74e1606c417c392c0328",
+  "created_at": "2026-12-02T03:25:40Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46802248911",
+    "task_id": "HOME-PK-LINK-PREFLIGHT-20261202",
+    "task_sha256": "d402d7feabb2b02627a6070a0c3f2b3d55e7f7f9e32fa7e67a26d573d96200b1"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-e2bc004d20c90259-a6b7a4143f1a5f53",
+  "request_path": "tasks/requests/HOME-PK-LINK-PREFLIGHT-20261202.json",
+  "resource_locks": [
+    "PATH_SCOPE:e2bc004d20c90259"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
