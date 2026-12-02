@@ -24,7 +24,7 @@ def home(body):
 EXPECTED = {'/video/index.html': home,
             '/video/katalog.html': lambda body: ROW not in body,
             '/video/korea.html': lambda body: ROW not in body,
-            '/video/home/own.html': lambda body: 'ua-own-strip' in body and 'kt-own' in body}
+            '/video/home/own.html': lambda body: 'ua-own-strip' in body and 'kt-own' in body and '<button' not in body}
 # A slow answer is retried (TERMS-LINKS lesson 2026-11-11): 3 attempts of 60 s, pauses 15 and 45 s.
 PAUSES = (15, 45, None)
 SITE = 'https://www.uaart.com.ua'

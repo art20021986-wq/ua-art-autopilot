@@ -217,7 +217,8 @@ def strip_ok(after):
     """The candidate's strip module reads the live catalogue (read only, nothing written): our cars are there."""
     module = load(current(after, 'ua_own_strip.py'), 'hblocks2_candidate_strip')
     value = module.build(ROOT)
-    return value.count('class="kt-item kt-own"') > 0 and 'id="ua-own-strip"' not in value and len(value) < 300000
+    return (value.count('class="kt-item kt-own"') > 0 and 'id="ua-own-strip"' not in value and len(value) < 300000
+            and '<button' not in value)  # no back/forward arrows (owner 2026-12-02)
 
 
 def rows_once(text):
@@ -371,6 +372,15 @@ def drop_strip(api=None, new=True):
         pass
 
 
+def undo_strip(api, plan):
+    """Rollback of the strip: a release that brought it takes the task and the file away; an update of the module
+    draws the strip again with the module put back (the file is not in the plan)."""
+    if strip_is_new(plan):
+        drop_strip(api, True)
+    elif 'ua_own_strip.py' in plan['files']:
+        write_strip()
+
+
 def restore(directory, plan):
     for relative,digest in plan['protected'].items():
         if sha(read(ROOT/relative)) != digest:
@@ -425,7 +435,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             with writer_exclusion():
                 before=protected_data(plan)
                 if mode=='rollback' or applied:
-                    restore_all(directory,plan); drop_strip(api if strip_is_new(plan) else None, strip_is_new(plan))
+                    restore_all(directory,plan); undo_strip(api, plan)
                     result={'status':'PASS' if mode=='rollback' else 'FAIL',
                             'restored':True,'interrupted_install':applied}
                 else:
@@ -443,7 +453,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                         if protected_data(plan)!=before: raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_INSTALL')
                         result={'status':'PASS','installed':True,'seo_refresh':refreshed,'strip':strip}
                     except BaseException:
-                        restore_all(directory,plan);drop_strip(api if strip_is_new(plan) else None, strip_is_new(plan));applied=False
+                        restore_all(directory,plan);undo_strip(api, plan);applied=False
                         raise
                 if protected_data(plan)!=before:
                     raise DeploymentError('PROTECTED_DATA_CHANGED_DURING_OPERATION')
@@ -454,7 +464,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
             result={'status':'FAIL','error':type(error).__name__+':'+str(error)[:180]}
             if applied:
                 try:
-                    with writer_exclusion(): restore_all(directory,plan); drop_strip(api if strip_is_new(plan) else None, strip_is_new(plan))
+                    with writer_exclusion(): restore_all(directory,plan); undo_strip(api, plan)
                     result['restored']=True
                 except Exception as restore_error:
                     result['rollback_error']=type(restore_error).__name__+':'+str(restore_error)[:160]

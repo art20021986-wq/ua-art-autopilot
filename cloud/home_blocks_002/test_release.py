@@ -100,6 +100,8 @@ class StripTests(unittest.TestCase):
         self.assertEqual(value.count('<img loading="lazy" '), 18)  # photos load when they near the screen
         self.assertEqual(value.count('class="kt-where kt-where-'), 18)  # where each car is, on its photo
         self.assertIn('data-uk="⛴ На поромі"', value)
+        self.assertNotIn('<button', value)  # no back/forward arrows (owner 2026-12-02)
+        self.assertNotIn("querySelector('.kt-prev')", value)
 
     def test_written_once_and_empty_catalogue_empty_file(self):
         value = ua_own_strip.build(self.root)
