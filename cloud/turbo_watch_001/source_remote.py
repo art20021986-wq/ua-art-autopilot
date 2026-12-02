@@ -3,7 +3,7 @@
 One bounded run with the work Telegram account (auction_clients/work_telegram.json, the same session ua_work_tg uses):
 1. joins Turbo-ИМПОРТ by its public invite link (already a member — nothing changes);
 2. looks for the Turbo-ЭКСПОРТ invite inside Turbo-ИМПОРТ (description, pinned, messages) and joins it if found;
-3. reads both groups from SINCE to now and keeps messages that mention Odesa.
+3. reads both groups from SINCE to now and keeps messages that mention Odesa or Varna (owner: «С Варны до Одессы»).
 The report never holds the session, phone, api keys, sender names, phone numbers, e-mails or @handles (public repo):
 only the date, a t.me/c link to the original (opens for group members) and the redacted text.
 No site, CRM, bot or file change; the only Telegram change is the account joining the two groups.
@@ -26,7 +26,7 @@ SINCE = datetime.datetime(2026, 8, 1, tzinfo=datetime.timezone.utc)
 BUDGET = 280  # seconds of reading per group
 MAX_SCAN = 60000  # messages per group
 MAX_KEEP = 800  # matches per group
-ODESA = re.compile(r'одес|одеc|odes|одэс|ods\b|uaods|чорноморськ|черноморск|южн|pivden|yuzhn', re.I)
+ODESA = re.compile(r'одес|одеc|odes|одэс|ods\b|uaods|чорноморськ|черноморск|южн|pivden|yuzhn|варн|varn', re.I)  # owner 02.12: Варна→Одесса
 INVITE = re.compile(r't(?:elegram)?\.me/(?:\+|joinchat/)([A-Za-z0-9_-]{16,})')
 REDACT = [
     (re.compile(r'(?:https?://)?t(?:elegram)?\.me/\S+'), '[ссылка]'),

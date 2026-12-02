@@ -27,6 +27,7 @@ class RemoteTests(unittest.TestCase):
         self.assertIn('[телефон]', item['text'])
         self.assertIsNone(remote.matches_of(1, Message('40HC Шанхай - Гданьск 2500$')))
         self.assertIsNotNone(remote.matches_of(1, Message('FOB Busan → ODESA 40ft')))
+        self.assertIsNotNone(remote.matches_of(1, Message('Варна - Украина 40HC 1800 EUR')))
 
     def test_service_message_without_text(self):
         class Service:
