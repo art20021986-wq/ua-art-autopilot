@@ -21,13 +21,13 @@ class Message:
 
 class RemoteTests(unittest.TestCase):
     def test_odesa_filter_and_link(self):
-        item = remote.matches_of(1122784153, Message('40HC Нинбо - Одесса 3200$ тел +38 (067) 123-45-67'))
+        item = remote.matches_of(1122784153, Message('40HC Констанца - Одесса 3200$ тел +38 (067) 123-45-67'))
         self.assertEqual(item['link'], 'https://t.me/c/1122784153/5')
         self.assertIn('3200$', item['text'])
         self.assertIn('[телефон]', item['text'])
         self.assertIsNone(remote.matches_of(1, Message('40HC Шанхай - Гданьск 2500$')))
-        self.assertIsNotNone(remote.matches_of(1, Message('FOB Busan → ODESA 40ft')))
-        self.assertIsNotNone(remote.matches_of(1, Message('Варна - Украина 40HC 1800 EUR')))
+        self.assertIsNone(remote.matches_of(1, Message('FOB Busan → ODESA 40ft')))
+        self.assertIsNotNone(remote.matches_of(1, Message('Варна - Лиски 40HC 1800 EUR')))
 
     def test_service_message_without_text(self):
         class Service:
