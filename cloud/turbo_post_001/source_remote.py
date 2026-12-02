@@ -1,6 +1,6 @@
 """TURBO-POST on the server (owner 02.12: «Размести правильно объявление … в эту группу», «Только Варна»).
 
-One bounded run with the work Telegram account: posts the owner-approved ad (ad.txt, part of this package) to the group
+One bounded run with the work Telegram account: posts the owner-approved ad (ad.py, part of this package) to the group
 Turbo-ИМПОРТ once. Idempotent: if the account already posted this exact text there, nothing is sent again.
 The account is already a member (TURBO-WATCH-20261202-R2: import_join already). The report holds only the message id,
 date and a t.me/c link — no session, phone or api keys. No site, CRM or bot change.
@@ -27,7 +27,9 @@ def stamp(seconds):
 
 
 def ad():
-    text = (HERE / 'ad.txt').read_text(encoding='utf-8').strip()
+    sys.path.insert(0, str(HERE))
+    from ad import TEXT
+    text = TEXT.strip()
     if not text or len(text) > 4096:
         raise RuntimeError('AD_TEXT')
     return text

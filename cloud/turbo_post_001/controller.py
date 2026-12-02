@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TURBO-POST: the work Telegram account posts the owner-approved ad (ad.txt) to Turbo-ИМПОРТ once.
+"""TURBO-POST: the work Telegram account posts the owner-approved ad (ad.py) to Turbo-ИМПОРТ once.
 
 Uploads this package to the existing private inbox, runs source_remote.py once in a
 temporary always-on task (removed after its receipt) and saves its report. No site,
