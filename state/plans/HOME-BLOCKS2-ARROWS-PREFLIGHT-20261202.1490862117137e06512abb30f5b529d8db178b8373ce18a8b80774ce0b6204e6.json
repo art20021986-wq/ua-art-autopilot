@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HOME-BLOCKS2-ARROWS-PREFLIGHT-20261202.1490862117137e06512abb30f5b529d8db178b8373ce18a8b80774ce0b6204e6.json",
+  "autostart_ledger_sha256": "c9c5c3a4d189209d68b34291f6f8fd2c652300e03c92512ac8f5d49c6d22bd74",
+  "autostart_source_commit": "9b119c22bd032bfed467aa6f3a4cc03c09804452",
+  "created_at": "2026-12-02T03:33:19Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "46803151666",
+    "task_id": "HOME-BLOCKS2-ARROWS-PREFLIGHT-20261202",
+    "task_sha256": "1490862117137e06512abb30f5b529d8db178b8373ce18a8b80774ce0b6204e6"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-88490fd695f4472b-f368eb44039849cd",
+  "request_path": "tasks/requests/HOME-BLOCKS2-ARROWS-PREFLIGHT-20261202.json",
+  "resource_locks": [
+    "PATH_SCOPE:88490fd695f4472b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
