@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-03T02:51:09Z",
+  "created_at": "2026-12-03T02:49:39Z",
+  "expires_at": "2026-12-03T04:39:39Z",
+  "launch_path": "tasks/launch/AUTO-GSC-REPORT-20261201-20261203T024939Z.json",
+  "launch_sha256": "79c137e068f878cefe515b759fa7f0f9bda8737482372a49d69aff08b33e6866",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "gsc-report-20261201-20261203t024939z",
+  "nonce_reservation_path": "state/autostart_nonces/gsc-report-20261201-20261203t024939z.json",
+  "nonce_reservation_sha256": "ddd8ee66365bb0722651a27aee2db62fa86be1478eb819a0697ff63219411f9d",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/GSC-REPORT-20261201.json",
+  "request_sha256": "ee24ff62027266b7f7b5edc643f3c4ad0b023eb7666835cdd68fc48924298aa8",
+  "request_subject_sha256": "",
+  "run_id": "47022894521",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "dfebfcc5fca8e8f9e986cd99a23c4dae69768cb0",
+  "status": "CONSUMED",
+  "task_id": "GSC-REPORT-20261201"
+}
