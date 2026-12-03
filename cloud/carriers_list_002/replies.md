@@ -23,3 +23,4 @@
 - 01.12 09:03Z — **Alfatransa** (Литва), info@alfatransa.lt: «NESIUSTI» — «не присылать». Отказ, больше не писать.
 - 02.12 06:38Z — **Velox Logistics** (Румыния), Florin Costache, transport manager: «Nu.» — «Нет». Отказ (ответ на письмо $5500), больше не писать.
 - 03.12 09:34Z — **Transfer Auto** (Грузия), info@transferauto.ge: окончательный возврат — Gmail после 3 суток попыток не доставил письмо. Адрес не работает.
+- 03.12 13:06Z — **Atlas Express** (Украина), info@atlasexpress.com.ua: окончательный возврат — Gmail после 3 суток попыток не доставил письмо. Адрес не работает.
