@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-03T08:08:48Z",
+  "created_at": "2026-12-03T08:07:24Z",
+  "expires_at": "2026-12-03T10:02:24Z",
+  "launch_path": "tasks/launch/AUTO-ADS-BULK-20261203-BIG-20261203T080724Z.json",
+  "launch_sha256": "09eb50f7c55d3f581b5dc7c287f5857a3186b71c9faa6c1ed6d3616cdf974e49",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "ads-bulk-20261203-big-20261203t080724z",
+  "nonce_reservation_path": "state/autostart_nonces/ads-bulk-20261203-big-20261203t080724z.json",
+  "nonce_reservation_sha256": "61c9c70c630c751512c9f82d1f076e8882ff2558be0b7b67702339a302e21424",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/ADS-BULK-20261203-BIG.json",
+  "request_sha256": "834582d2cc4dcd39f3f1ee29705c6632c3ff60fd9004e1bdaf3dc8f075dbcb84",
+  "request_subject_sha256": "",
+  "run_id": "47063739851",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "90eba5006661af74f42057fd745ce927f492b241",
+  "status": "CONSUMED",
+  "task_id": "ADS-BULK-20261203-BIG"
+}
