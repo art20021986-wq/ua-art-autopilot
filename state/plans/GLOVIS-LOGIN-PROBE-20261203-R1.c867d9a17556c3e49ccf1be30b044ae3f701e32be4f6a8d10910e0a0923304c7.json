@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GLOVIS-LOGIN-PROBE-20261203-R1.c867d9a17556c3e49ccf1be30b044ae3f701e32be4f6a8d10910e0a0923304c7.json",
+  "autostart_ledger_sha256": "69b37748118f5f0bff627880a504cf2a050bf8e10c40db8c2cb6ca952a469774",
+  "autostart_source_commit": "0dec9f1f5a3fec025d6df7834cd929195b8b1e36",
+  "created_at": "2026-12-03T04:14:55Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47033551141",
+    "task_id": "GLOVIS-LOGIN-PROBE-20261203-R1",
+    "task_sha256": "c867d9a17556c3e49ccf1be30b044ae3f701e32be4f6a8d10910e0a0923304c7"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-cc3f8cb7d0f8101a-9895990f15f88d41",
+  "request_path": "tasks/requests/GLOVIS-LOGIN-PROBE-20261203-R1.json",
+  "resource_locks": [
+    "PATH_SCOPE:cc3f8cb7d0f8101a"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
