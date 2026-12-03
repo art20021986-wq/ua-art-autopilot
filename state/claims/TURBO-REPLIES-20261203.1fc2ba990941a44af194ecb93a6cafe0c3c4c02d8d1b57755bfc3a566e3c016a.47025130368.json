@@ -7,21 +7,23 @@
   "created_at": "2026-12-03T03:09:11Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-03T03:09:11Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-03T03:14:58Z",
+  "heartbeat_at": "2026-12-03T03:14:58Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "47025130368",
     "task_id": "TURBO-REPLIES-20261203",
     "task_sha256": "1fc2ba990941a44af194ecb93a6cafe0c3c4c02d8d1b57755bfc3a566e3c016a"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-b9f11f21fa032fd4-f04a27242c53337f",
   "receipt_path": "state/receipts/TURBO-REPLIES-20261203.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "4589757b871719c4a78f09986e90a2a6e9b190c6959866773c3ced4c17387576",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/TURBO-REPLIES-20261203.json",
   "request_sha256": "1fc2ba990941a44af194ecb93a6cafe0c3c4c02d8d1b57755bfc3a566e3c016a",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "86a6ad429f99ee4cc55c7151408d27c6dbb66d81",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90775109632,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.422
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-03T03:09:11Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "d6abb408253c272937fed81c0e909e73224e079592e02bcc4c4944949abf3536",
+    "file_sha256": {
+      "cloud/turbo_replies_001/bootstrap.py": "b267535f04af140c80e0b5fe8d277f9ffe0b15250e1f6d5071d8d639de627992",
+      "cloud/turbo_replies_001/make_request.py": "18483a8d582080884934da3f2df7b100922a044b2e37e531b7804dbc28722153",
+      "cloud/turbo_replies_001/source_remote.py": "e75d907695d557795c891025e7fc813fb216a041d4a9b86f3d180887605a3776",
+      "cloud/turbo_replies_001/test_turbo_replies.py": "035e67e1020faa5d3493f695ea76ad21744c56ac705d1f492a04c2dc4c6945de",
+      "cloud/turbo_replies_001/transport.py": "f2bce3551c65310da08c9fa9157c44ee268e0f729b49dcd0852e51847d384ec9"
+    }
+  },
+  "updated_at": "2026-12-03T03:14:58Z"
 }
