@@ -39,7 +39,7 @@ PAUSE = 2
 MEMBER = re.compile(r'[0-9]{3,6}')  # the site's own test for an auction member number
 DIRECT = ('0010', '0120')
 DONE = ('ok', 'refused', 'captcha')
-DIAGNOSE = True  # one-off read-only check: force-read the car lists for a live auction (coordinator 03.12); off after
+DIAGNOSE = False  # one-off read-only check: force-read the car lists for a live auction (coordinator 03.12); normally off
 
 
 class Stop(RuntimeError):
