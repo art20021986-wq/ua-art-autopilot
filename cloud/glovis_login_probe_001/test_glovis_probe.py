@@ -179,6 +179,31 @@ class ProbeTests(unittest.TestCase):
         self.assertIn('/api/autoauction/selectAuctScheduleList.do', disc['endpoints'])
         self.assertEqual(disc['schedule']['/api/autoauction/selectAuctScheduleList.do']['lists']['data.list']['count'], 2)
 
+    def test_diagnose_force_reads_the_car_lists_when_enabled(self):
+        s.DIAGNOSE = True
+        self.addCleanup(setattr, s, 'DIAGNOSE', False)
+        browser = FakeBrowser()
+        base = browser.fetch
+
+        def fetch(path, body=None):
+            if path == '/api/autoauction/selectNextAuctionInfo.do':
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'},
+                                        'data': {'auctId': None, 'auctNo': '1159', 'exhibitCount': 0}})
+            if path.startswith('/api/autoauction/selectExhibitCarList.do?auctNo=1159'):
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': {'list': [
+                    {'carNm': 'GRANDEUR', 'year': '2022', 'tel': '010-1234-5678'}] * 4}})
+            return base(path, body)
+
+        browser.fetch = fetch
+        value = self.run_report(browser)
+        diag = value['auction']['diagnose']
+        hit = [p for p in diag['probes'] if p['endpoint'] == 'selectExhibitCarList'
+               and p.get('param') == 'auctNo' and p.get('num') == '1159']
+        self.assertTrue(hit and hit[0]['lists'].get('data.list', {}).get('count') == 4)
+        self.assertNotIn('010-1234-5678', json.dumps(value, ensure_ascii=False))
+
     def test_second_step_code_stops_before_token_and_is_not_retried(self):
         browser = FakeBrowser(member='0030')
         self.assertEqual(self.run_report(browser)['status'], 'STOPPED_SECOND_STEP')
