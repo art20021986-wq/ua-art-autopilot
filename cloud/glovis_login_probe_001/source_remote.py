@@ -39,6 +39,7 @@ PAUSE = 2
 MEMBER = re.compile(r'[0-9]{3,6}')  # the site's own test for an auction member number
 DIRECT = ('0010', '0120')
 DONE = ('ok', 'refused', 'captcha')
+DIAGNOSE = True  # one-off read-only check: force-read the car lists for a live auction (coordinator 03.12); off after
 
 
 class Stop(RuntimeError):
@@ -417,6 +418,41 @@ def discover(browser, secrets):
     return {'page': page_hit, 'endpoints': sorted(endpoints)[:40], 'schedule': schedule}
 
 
+def diagnose(browser, data, secrets):
+    """Read-only (coordinator 03.12): the Dec 3 live auction passed with exhibitCount 0 the whole time. Force-read the
+    exhibited/sell car lists for the current and next auction numbers, ignoring exhibitCount, and a couple of dealer
+    lists, to tell whether a live auction's cars are readable by another path/counter. No bid, no write."""
+    nums = []
+    for key in ('auctNo', 'auctId', 'auctYmd'):
+        raw = '' if data.get(key) is None else str(data.get(key)).strip()
+        if raw and raw.lower() not in ('null', 'none') and raw not in nums:
+            nums.append(raw)
+    for extra in ('1159', '1160'):
+        if extra not in nums:
+            nums.append(extra)
+    probes = []
+
+    def record(endpoint, status, text, **extra):
+        try:
+            value, code = answer(text)
+        except Exception:
+            value, code = {}, 'NOT_JSON'
+        probes.append(dict(extra, endpoint=endpoint, http=status, returncd=clean(code, secrets),
+                           keys=sorted(value)[:25], lists={k: shape(v, secrets) for k, v in lists(value).items()},
+                           fields={k: clean(v, secrets) for k, v in scalars(value).items()}))
+
+    for num in nums[:4]:
+        for param in ('auctId', 'auctNo'):
+            status, text = safe_get(browser, '/api/autoauction/selectExhibitCarList.do?%s=%s'
+                                    % (param, urllib.parse.quote(num)))
+            record('selectExhibitCarList', status, text, param=param, num=clean(num, secrets))
+    for endpoint in ('/api/mypage/dealer/selectAuctionSellCarList.do', '/api/mypage/dealer/selectAuctionBidInfoList.do',
+                     '/api/mypage/dealer/selectAuctionSuccBidList.do', '/api/buycar/selectProductDetailAuctionInfo.do'):
+        status, text = safe_get(browser, endpoint)
+        record(endpoint, status, text)
+    return {'nums': [clean(n, secrets) for n in nums[:4]], 'probes': probes}
+
+
 def auction(browser, secrets):
     status, text = browser.fetch('/api/autoauction/selectNextAuctionInfo.do')
     value, code = answer(text)
@@ -428,6 +464,8 @@ def auction(browser, secrets):
                       'fields': {k: clean(v, secrets) for k, v in scalars(value).items()},
                       'lists': {k: shape(v, secrets) for k, v in lists(value).items()}}}
     found['discover'] = discover(browser, secrets)  # read-only: which auctions are coming up in the next week
+    if DIAGNOSE:
+        found['diagnose'] = diagnose(browser, data, secrets)
     try:
         has_cars = int(str(count)) > 0
     except (TypeError, ValueError):
