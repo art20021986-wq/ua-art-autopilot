@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/glovis_login_probe_001/20261203.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "f9625b207bee3654d7a2e1c9645696d99c5a7dc22238b9d81f87e27f5c5dd714",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "47001395833",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GLOVIS-LOGIN-PROBE-20261203",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
