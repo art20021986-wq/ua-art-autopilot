@@ -1,6 +1,6 @@
 """Очередь рассылки перевозчикам с автовозами (CARRIERS-OUTREACH-003).
 
-Лимиты владельца (05.12.2026): не больше 3 писем в час и 20 в день (UTC-сутки).
+Лимиты владельца (05.12.2026): не больше 5 писем в час (было 3) и 20 в день (UTC-сутки).
 
 python3 send_tool.py next          -> JSON: письма, которые можно отправить сейчас (с учётом лимитов)
 python3 send_tool.py mark EMAIL ST -> статус: sent (время ставится само) / failed:<причина> / refused
@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 QUEUE = HERE / "queue.csv"
 LETTER = HERE / "letter.md"
-PER_HOUR, PER_DAY = 3, 20
+PER_HOUR, PER_DAY = 5, 20
 
 
 def load():
