@@ -10,7 +10,7 @@ import csv
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +46,7 @@ def letter():
 def allowed_now(rows, now):
     times = sent_times(rows)
     today = sum(t.date() == now.date() for t in times)
-    hour = sum(t > now - timedelta(hours=1) for t in times)
+    hour = sum(t.replace(minute=0, second=0, microsecond=0) == now.replace(minute=0, second=0, microsecond=0) for t in times)
     return max(0, min(PER_HOUR - hour, PER_DAY - today))
 
 
