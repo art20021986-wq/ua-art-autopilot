@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVPHONE-PREFLIGHT-20261206-R2.39502769e8bd3e975727cf01087b55d6d6d1d4e4e0fe74e08dd49c7839032c4b.json",
+  "autostart_ledger_sha256": "fa407a80cd165153883f0693b61005812a69c24d488fc088657a1bf42dac9132",
+  "autostart_source_commit": "d6ab83f8f4ae10aef697757424d4764a02def75c",
+  "created_at": "2026-12-06T15:55:10Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-06T15:55:10Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "47669648489",
+    "task_id": "INVPHONE-PREFLIGHT-20261206-R2",
+    "task_sha256": "39502769e8bd3e975727cf01087b55d6d6d1d4e4e0fe74e08dd49c7839032c4b"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-b47ed9df6d99f8a2-321aed371d869da7",
+  "receipt_path": "state/receipts/INVPHONE-PREFLIGHT-20261206-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/INVPHONE-PREFLIGHT-20261206-R2.json",
+  "request_sha256": "39502769e8bd3e975727cf01087b55d6d6d1d4e4e0fe74e08dd49c7839032c4b",
+  "resource_locks": [
+    "PATH_SCOPE:b47ed9df6d99f8a2"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "60b24a9be59c395b8b8ee8493f5f1e048f046f9a",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-06T15:55:10Z"
+}
