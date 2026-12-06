@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "7fe4ead79631c1f76d9c89513bfdbc232dfba940358d7270ceac95d2c3e15fa5",
   "autostart_source_commit": "90b08fd2a1234a845c49daa9695185406e1daea3",
   "created_at": "2026-12-06T18:12:39Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "6e973729892677ea56a26f23e2906ccd7c1cbabebe855f119011d476a736b395",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-06T18:12:39Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-06T18:14:20Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "47683613375",
     "task_id": "JOINTEXT-INSTALL-20261206",
     "task_sha256": "046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 255.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 201.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 184.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-47683613375-046cfe1579411b5a",
+  "production_transaction_path": "state/transactions/JOINTEXT-INSTALL-20261206.046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6.47683613375.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-17f784eca4f42850-96218f16c95c8e67",
   "receipt_path": "state/receipts/JOINTEXT-INSTALL-20261206.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,38 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "5399b8a0743df189c31771d49e07a24fe51a9153",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 996.762,
+    "allowed": true,
+    "evidence_path": "state/storage/JOINTEXT-INSTALL-20261206.json",
+    "evidence_sha256": "84606cf1d3f665dce26382c6d99fece06601d773234b9083cec63682d8b6af7d",
+    "free_bytes": 15235018240,
+    "heavy": true,
+    "measured_at": "2026-12-06T17:57:40.638218+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 56.47137645714286
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-06T18:12:39Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "a4e78431b10578a611adf29d7bb8ad47b2ff846d93621a4217d10c1c57aaee21",
+    "file_sha256": {
+      "cloud/join_text_001/cabinet_join.py": "06f81fed30333d9ce5562b59e0a34227986cc101b57085c113a87ae81d83bd4a",
+      "cloud/join_text_001/candidate_builder.py": "169850f227fe87a46148403cff0243f794e76b39557d9bfcbccb70c85aa91867",
+      "cloud/join_text_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/join_text_001/deployment_bootstrap.py": "540684d9a957223fc6541b9e57460580b28c390877c0862016670ab4e2c14f2b",
+      "cloud/join_text_001/deployment_remote.py": "36c5445917c6433fcd724e04669ecf5f74c74856f4d78b36a8d3f698c518f25b",
+      "cloud/join_text_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/join_text_001/deployment_transport.py": "0667b09e4dd57d4c2813a3e3fc2f2bf430ad1d0f95d959866f6aea6e73d254d1",
+      "cloud/join_text_001/join_previous.py": "f0b10767d54cd0366a41c6d4a3b5af9a8eb2d66c53e9ab58ad285113e421023c",
+      "cloud/join_text_001/make_release.py": "b65eb6af971f00aa491dd9fc7593e5bb8677839b7d5852dd6e27379b87b35d7e",
+      "cloud/join_text_001/page_strip.py": "b0aefbb3a83aa38603f0b038af411412e6bc3f2a49a446b833a83b31950b88a2",
+      "cloud/join_text_001/release_constants.py": "39e64d66d1d405470a091878e9432605ba3dbf8937267ad9bb38dd6922525bde",
+      "cloud/join_text_001/test_deployment.py": "8b25437e52106e3d6fb043426c9682ba4d648a9a31bfd60f53886f2e2fb66a83"
+    }
+  },
+  "updated_at": "2026-12-06T18:14:20Z"
 }
