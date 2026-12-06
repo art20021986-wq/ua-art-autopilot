@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "6e973729892677ea56a26f23e2906ccd7c1cbabebe855f119011d476a736b395",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-06T18:14:20Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-06T18:17:27Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "47683613375",
     "task_id": "JOINTEXT-INSTALL-20261206",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-47683613375-046cfe1579411b5a",
   "production_transaction_path": "state/transactions/JOINTEXT-INSTALL-20261206.046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6.47683613375.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-17f784eca4f42850-96218f16c95c8e67",
   "receipt_path": "state/receipts/JOINTEXT-INSTALL-20261206.json",
   "receipt_validation_status": "PENDING",
@@ -95,5 +95,5 @@
       "cloud/join_text_001/test_deployment.py": "8b25437e52106e3d6fb043426c9682ba4d648a9a31bfd60f53886f2e2fb66a83"
     }
   },
-  "updated_at": "2026-12-06T18:14:20Z"
+  "updated_at": "2026-12-06T18:17:27Z"
 }
