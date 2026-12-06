@@ -15,7 +15,7 @@ ROOT = HERE.parents[1]
 from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
 # GROUP-HELLO-001 changes only the client bot: the site stays healthy and its pages as they were.
 EXPECTED = {'/video/index.html': '', '/video/katalog.html': '', '/video/korea.html': '/api/auction/alerts/seen',
-            '/video/kabinet.html': 'id="ua-cab-join-v1-js"', '/video/podbor.html': ''}
+            '/video/kabinet.html': 'id="ua-cab-join-v3-js"', '/video/podbor.html': ''}
 ABSENT = {}
 # A slow answer is retried (TERMS-LINKS lesson 2026-11-11): 3 attempts of 60 s, pauses 15 and 45 s.
 PAUSES = (15, 45, None)
