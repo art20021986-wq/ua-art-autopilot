@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPHELLO-PREFLIGHT-20261206-R2.086919b6c2c03383208a3f3286ac65b50b9247fa5a6a76ca5be9313c4788d53c.json",
+  "autostart_ledger_sha256": "656dbef5506a1b3720326c9989255b03dc637236fe98dbbfd9f54f6ffc3d834b",
+  "autostart_source_commit": "4c935badd80a435037e7a59173c3b188cb467e35",
+  "created_at": "2026-12-06T18:34:04Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47685826612",
+    "task_id": "GROUPHELLO-PREFLIGHT-20261206-R2",
+    "task_sha256": "086919b6c2c03383208a3f3286ac65b50b9247fa5a6a76ca5be9313c4788d53c"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-9b041825c7571a95-003f0d51e3a6acf0",
+  "request_path": "tasks/requests/GROUPHELLO-PREFLIGHT-20261206-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:9b041825c7571a95"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
