@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVPHONE-PREFLIGHT-20261206.d8b803b9454718d015b8c8ebffc0f2b0c3bf7b82c0f79b9d0cd3c34ebed86104.json",
+  "autostart_ledger_sha256": "92eef1ece143a0d043d183c5137cac49c8ea62a5a48c2ad4709762f30f238ddd",
+  "autostart_source_commit": "99265efe4cfa0d2911b918d25d18ebf2938cadf8",
+  "created_at": "2026-12-06T15:45:53Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47668688245",
+    "task_id": "INVPHONE-PREFLIGHT-20261206",
+    "task_sha256": "d8b803b9454718d015b8c8ebffc0f2b0c3bf7b82c0f79b9d0cd3c34ebed86104"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-b47ed9df6d99f8a2-321aed371d869da7",
+  "request_path": "tasks/requests/INVPHONE-PREFLIGHT-20261206.json",
+  "resource_locks": [
+    "PATH_SCOPE:b47ed9df6d99f8a2"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
