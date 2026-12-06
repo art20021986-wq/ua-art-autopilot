@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-06T16:02:31Z",
+  "created_at": "2026-12-06T16:01:08Z",
+  "expires_at": "2026-12-06T17:51:08Z",
+  "launch_path": "tasks/launch/AUTO-INVPHONE-INSTALL-20261206-20261206T160108Z.json",
+  "launch_sha256": "fdfdbdf76c14cdb66248ea6271dfba0df8fa9ac1a62d586e93d92367cf5341cf",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "invphone-install-20261206-20261206t160108z",
+  "nonce_reservation_path": "state/autostart_nonces/invphone-install-20261206-20261206t160108z.json",
+  "nonce_reservation_sha256": "45baf1a7a39c6947be6b6816dcd7c262dab3e4ddb504c5f479ce1bb4dc1aae07",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/INVPHONE-INSTALL-20261206.production.json",
+  "production_approval_sha256": "69c7e2712eefe5aa25bcf0676efd45ff59c4567e5dc999437a7868c76c82a0b2",
+  "production_required": true,
+  "request_path": "tasks/requests/INVPHONE-INSTALL-20261206.json",
+  "request_sha256": "8b4b5ab58c049694d43e79d157aaf1e92d50ab07f61caac7805b1c192d359242",
+  "request_subject_sha256": "03a2274d7d730f8bfb1c300a2da5ba74bf98dfabf33e876504f0836e65eedfb1",
+  "run_id": "47670477440",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "dcf55ca81667b5796d2e6df722a399f1da7a7546",
+  "status": "CONSUMED",
+  "task_id": "INVPHONE-INSTALL-20261206"
+}
