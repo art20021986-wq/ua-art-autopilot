@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JOINTEXT-INSTALL-20261206.046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6.json",
+  "autostart_ledger_sha256": "7fe4ead79631c1f76d9c89513bfdbc232dfba940358d7270ceac95d2c3e15fa5",
+  "autostart_source_commit": "90b08fd2a1234a845c49daa9695185406e1daea3",
+  "created_at": "2026-12-06T18:12:39Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47683613375",
+    "task_id": "JOINTEXT-INSTALL-20261206",
+    "task_sha256": "046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-17f784eca4f42850-96218f16c95c8e67",
+  "request_path": "tasks/requests/JOINTEXT-INSTALL-20261206.json",
+  "resource_locks": [
+    "PATH_SCOPE:17f784eca4f42850"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
