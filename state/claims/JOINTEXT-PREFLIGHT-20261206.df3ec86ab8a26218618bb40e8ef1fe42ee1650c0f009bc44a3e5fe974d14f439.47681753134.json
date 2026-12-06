@@ -7,21 +7,23 @@
   "created_at": "2026-12-06T17:54:27Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-06T17:54:27Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-06T18:00:02Z",
+  "heartbeat_at": "2026-12-06T18:00:02Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "47681753134",
     "task_id": "JOINTEXT-PREFLIGHT-20261206",
     "task_sha256": "df3ec86ab8a26218618bb40e8ef1fe42ee1650c0f009bc44a3e5fe974d14f439"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-bb58752ad7cf4a3f-bf9142e6f4c279f5",
   "receipt_path": "state/receipts/JOINTEXT-PREFLIGHT-20261206.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "58f6df066c6fd7e5205da20532594188d2cf52c0d357d74a5ebce714ccf6781a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/JOINTEXT-PREFLIGHT-20261206.json",
   "request_sha256": "df3ec86ab8a26218618bb40e8ef1fe42ee1650c0f009bc44a3e5fe974d14f439",
   "resource_locks": [
@@ -29,8 +31,34 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "e9ab15177efc978ff507e5c179b8657292d0d2bf",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90788323328,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.414
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-06T17:54:27Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "a4e78431b10578a611adf29d7bb8ad47b2ff846d93621a4217d10c1c57aaee21",
+    "file_sha256": {
+      "cloud/join_text_001/cabinet_join.py": "06f81fed30333d9ce5562b59e0a34227986cc101b57085c113a87ae81d83bd4a",
+      "cloud/join_text_001/candidate_builder.py": "169850f227fe87a46148403cff0243f794e76b39557d9bfcbccb70c85aa91867",
+      "cloud/join_text_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/join_text_001/deployment_bootstrap.py": "540684d9a957223fc6541b9e57460580b28c390877c0862016670ab4e2c14f2b",
+      "cloud/join_text_001/deployment_remote.py": "36c5445917c6433fcd724e04669ecf5f74c74856f4d78b36a8d3f698c518f25b",
+      "cloud/join_text_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/join_text_001/deployment_transport.py": "0667b09e4dd57d4c2813a3e3fc2f2bf430ad1d0f95d959866f6aea6e73d254d1",
+      "cloud/join_text_001/join_previous.py": "f0b10767d54cd0366a41c6d4a3b5af9a8eb2d66c53e9ab58ad285113e421023c",
+      "cloud/join_text_001/make_release.py": "b65eb6af971f00aa491dd9fc7593e5bb8677839b7d5852dd6e27379b87b35d7e",
+      "cloud/join_text_001/page_strip.py": "b0aefbb3a83aa38603f0b038af411412e6bc3f2a49a446b833a83b31950b88a2",
+      "cloud/join_text_001/release_constants.py": "39e64d66d1d405470a091878e9432605ba3dbf8937267ad9bb38dd6922525bde",
+      "cloud/join_text_001/test_deployment.py": "8b25437e52106e3d6fb043426c9682ba4d648a9a31bfd60f53886f2e2fb66a83"
+    }
+  },
+  "updated_at": "2026-12-06T18:00:02Z"
 }
