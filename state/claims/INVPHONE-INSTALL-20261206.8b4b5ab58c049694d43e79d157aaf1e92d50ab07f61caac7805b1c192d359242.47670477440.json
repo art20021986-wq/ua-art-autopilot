@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "050201af762d3ce6500144d858860154fff8360ac186fa38d46d609c4b3c4341",
   "autostart_source_commit": "dcf55ca81667b5796d2e6df722a399f1da7a7546",
   "created_at": "2026-12-06T16:03:33Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "e7f65cc974e8cc5d81cf9c1da5a7e5f069c24843d838d39bec0231e8a709fcb3",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-06T16:03:33Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-06T16:05:12Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "47670477440",
     "task_id": "INVPHONE-INSTALL-20261206",
     "task_sha256": "8b4b5ab58c049694d43e79d157aaf1e92d50ab07f61caac7805b1c192d359242"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 305.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 333.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 297.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-47670477440-8b4b5ab58c049694",
+  "production_transaction_path": "state/transactions/INVPHONE-INSTALL-20261206.8b4b5ab58c049694d43e79d157aaf1e92d50ab07f61caac7805b1c192d359242.47670477440.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-0c73509f0fe5670b-6fe55a52392ed58a",
   "receipt_path": "state/receipts/INVPHONE-INSTALL-20261206.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,42 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "c41dd0d290270def0d2728b90aa29613e73a88a6",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 364.668,
+    "allowed": true,
+    "evidence_path": "state/storage/INVPHONE-INSTALL-20261206.json",
+    "evidence_sha256": "fa16205f5fd247c8c4f0cea2447c1c86e5e5f17051924a961891862250c97667",
+    "free_bytes": 15244627456,
+    "heavy": true,
+    "measured_at": "2026-12-06T15:59:04.474728+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 56.443921554285716
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-06T16:03:33Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "b917544cfe16c0ef0aad43e0f93fca6e0121fcb5c50ae1274a2d17717d5fb6af",
+    "file_sha256": {
+      "cloud/invite_phone_001/cabinet_manager.py": "fcbe020ff6510581ba616d40ef4aa4d5b5387be5652d36dfdd4e801a1d0ee842",
+      "cloud/invite_phone_001/candidate_builder.py": "4ebed0bfd3fbeddd8d83476551dc5f1412cd995e8f9f0cdce45e0a4c23ef2c37",
+      "cloud/invite_phone_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/invite_phone_001/deployment_bootstrap.py": "ab9c7062f2e360a531a4490f233562ddef527e4d7c16832f01f658e8188cb2c6",
+      "cloud/invite_phone_001/deployment_remote.py": "2e4756718c53fb3ac7920ae5eed78f8615465193dcf7f2bb3315ae6bcdf921b7",
+      "cloud/invite_phone_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/invite_phone_001/deployment_transport.py": "ebacd08ddf6703908994d4ad46bad74f09fbad21750c64dace92799ee3e49e5b",
+      "cloud/invite_phone_001/make_release.py": "9daaf00193be1cf9a12ba0d72ab0fc07d5cd5ebf4a180b3fc0448b38eed14b75",
+      "cloud/invite_phone_001/manager_previous.py": "1ed8125d9188bebbdf6a20b7d04ac9bfa18d05fe9c2c5dba3976053638e7f4e7",
+      "cloud/invite_phone_001/page_strip.py": "d4c5fd1ca74325864fb827c2e419113e37153561bc7f4f50f9d320064b954ad4",
+      "cloud/invite_phone_001/palette.py": "373adb76f27ec60f42537331fff06aada03ae0af019d49dc6dc95f7d29a9fb70",
+      "cloud/invite_phone_001/release_constants.py": "5a9e4446f57bb77a43fde9b39d9fbcf106d4dbd5c2029dd27febf159a7a2035c",
+      "cloud/invite_phone_001/test_deployment.py": "57b740e03c2db9d1bf6daf1a36c6b81e4d57fcac18b554369035be8d15a6b80c",
+      "cloud/invite_phone_001/ua_auction_clients.py": "efbe9b1148e22b9b9f89b33f2c616f1b78cc66be44cb45af69a28bc224f8e034",
+      "cloud/invite_phone_001/ua_lot_alerts_web.py": "0a2da666822618bb15e2128f4214e0bcf1e604df981b334dd8db78dca5904300",
+      "cloud/invite_phone_001/ua_work_tg.py": "27daf9ddfe56c637861bf946d331d9a5dcb57709bf67c05ee11a2e4d627355d2"
+    }
+  },
+  "updated_at": "2026-12-06T16:05:12Z"
 }
