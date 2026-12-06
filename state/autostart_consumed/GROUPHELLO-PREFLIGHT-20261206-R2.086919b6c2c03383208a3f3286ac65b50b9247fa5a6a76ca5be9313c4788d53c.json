@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-06T18:32:50Z",
+  "created_at": "2026-12-06T18:31:31Z",
+  "expires_at": "2026-12-06T20:21:31Z",
+  "launch_path": "tasks/launch/AUTO-GROUPHELLO-PREFLIGHT-20261206-R2-20261206T183131Z.json",
+  "launch_sha256": "e44d0584f0b140e7c91a79e8005790026d76d48e7e83640e09d9d2e0072aa119",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "grouphello-preflight-20261206-r2-20261206t183131z",
+  "nonce_reservation_path": "state/autostart_nonces/grouphello-preflight-20261206-r2-20261206t183131z.json",
+  "nonce_reservation_sha256": "c13bb347240ef5dc5cd301f3ab6ea1bb44a1721eb970e501e483b5023337ee5b",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/GROUPHELLO-PREFLIGHT-20261206-R2.json",
+  "request_sha256": "086919b6c2c03383208a3f3286ac65b50b9247fa5a6a76ca5be9313c4788d53c",
+  "request_subject_sha256": "",
+  "run_id": "47685826612",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "4c935badd80a435037e7a59173c3b188cb467e35",
+  "status": "CONSUMED",
+  "task_id": "GROUPHELLO-PREFLIGHT-20261206-R2"
+}
