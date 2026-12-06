@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-06T18:11:41Z",
+  "created_at": "2026-12-06T18:10:13Z",
+  "expires_at": "2026-12-06T20:00:13Z",
+  "launch_path": "tasks/launch/AUTO-JOINTEXT-INSTALL-20261206-20261206T181013Z.json",
+  "launch_sha256": "202d75a10640d77d1f019f7365c35fe487cd7b00efb964511722a4312b9cfb2d",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "jointext-install-20261206-20261206t181013z",
+  "nonce_reservation_path": "state/autostart_nonces/jointext-install-20261206-20261206t181013z.json",
+  "nonce_reservation_sha256": "7adba0ec783aa83663fb481843b4f0f85d0bf744be1ac8a9730264809f3b86f5",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/JOINTEXT-INSTALL-20261206.production.json",
+  "production_approval_sha256": "554b11b3d10996a0a62e6ba195fc5c1f4b660a9651380a99b7ceb1e3bb2abe73",
+  "production_required": true,
+  "request_path": "tasks/requests/JOINTEXT-INSTALL-20261206.json",
+  "request_sha256": "046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6",
+  "request_subject_sha256": "a165f9d594b3d12db8164ec5e0b4e79ca0ceaa59383f209cb28dc01818cd71dc",
+  "run_id": "47683613375",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "90b08fd2a1234a845c49daa9695185406e1daea3",
+  "status": "CONSUMED",
+  "task_id": "JOINTEXT-INSTALL-20261206"
+}
