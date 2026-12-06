@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPHELLO-INSTALL-20261206.5d0234f5200099e0426679d78ea4afd9e9ef374f166144cea38b2649e634d218.json",
+  "autostart_ledger_sha256": "0c8476b86d883eb317258656d05621a06e296b06f5e9c1b0bbb12572ebd14442",
+  "autostart_source_commit": "7c4a842d8275b497848f5a843100f8265f1da11a",
+  "created_at": "2026-12-06T18:44:07Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-06T18:44:07Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "47686848526",
+    "task_id": "GROUPHELLO-INSTALL-20261206",
+    "task_sha256": "5d0234f5200099e0426679d78ea4afd9e9ef374f166144cea38b2649e634d218"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-2a649d0e8ecf7e25-9c9059b816331c5d",
+  "receipt_path": "state/receipts/GROUPHELLO-INSTALL-20261206.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GROUPHELLO-INSTALL-20261206.json",
+  "request_sha256": "5d0234f5200099e0426679d78ea4afd9e9ef374f166144cea38b2649e634d218",
+  "resource_locks": [
+    "PATH_SCOPE:2a649d0e8ecf7e25"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "6d87efff081eefced06aaacecf977ce88fad021f",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-06T18:44:07Z"
+}
