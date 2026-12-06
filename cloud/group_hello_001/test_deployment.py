@@ -251,7 +251,7 @@ class TransportTests(unittest.TestCase):
 
 
 class PublicVerificationTests(unittest.TestCase):
-    body = (b'<html><script>fetch("/api/auction/alerts/seen")</script><script id="ua-cab-join-v1-js"></script>'
+    body = (b'<html><script>fetch("/api/auction/alerts/seen")</script><script id="ua-cab-join-v3-js"></script>'
             + b'x'*300 + b'</html>')
 
     def response(self, request, timeout):
@@ -286,7 +286,7 @@ class PublicVerificationTests(unittest.TestCase):
 class PublicPagesTests(unittest.TestCase):
     def test_site_pages_only_checked_not_changed(self):
         self.assertEqual(controller.ABSENT, {})
-        self.assertEqual(controller.EXPECTED['/video/kabinet.html'], 'id="ua-cab-join-v1-js"')
+        self.assertEqual(controller.EXPECTED['/video/kabinet.html'], 'id="ua-cab-join-v3-js"')
         self.assertFalse(hasattr(controller, 'reload_and_check'))
 
 
