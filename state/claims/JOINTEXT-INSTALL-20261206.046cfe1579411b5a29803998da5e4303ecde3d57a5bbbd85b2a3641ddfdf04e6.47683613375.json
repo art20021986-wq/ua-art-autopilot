@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "6e973729892677ea56a26f23e2906ccd7c1cbabebe855f119011d476a736b395",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-06T18:17:27Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-06T18:30:39Z",
+  "heartbeat_at": "2026-12-06T18:30:39Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "47683613375",
     "task_id": "JOINTEXT-INSTALL-20261206",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 470.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 134.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 56.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-47683613375-046cfe1579411b5a",
   "production_transaction_path": "state/transactions/JOINTEXT-INSTALL-20261206.046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6.47683613375.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-17f784eca4f42850-96218f16c95c8e67",
   "receipt_path": "state/receipts/JOINTEXT-INSTALL-20261206.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "a0a59929611987ff8996f0cfba4b92bf0bb0bfc58dc0431bdc8a8f91928d51e8",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/JOINTEXT-INSTALL-20261206.json",
   "request_sha256": "046cfe1579411b5a29803998da5e4303ecde3d57a5bbbd85b2a3641ddfdf04e6",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "a4e78431b10578a611adf29d7bb8ad47b2ff846d93621a4217d10c1c57aaee21",
     "file_sha256": {
@@ -95,5 +126,5 @@
       "cloud/join_text_001/test_deployment.py": "8b25437e52106e3d6fb043426c9682ba4d648a9a31bfd60f53886f2e2fb66a83"
     }
   },
-  "updated_at": "2026-12-06T18:17:27Z"
+  "updated_at": "2026-12-06T18:30:39Z"
 }
