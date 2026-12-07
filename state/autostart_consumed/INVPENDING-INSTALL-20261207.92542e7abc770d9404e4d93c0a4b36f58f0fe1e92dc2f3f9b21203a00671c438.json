@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-07T06:12:39Z",
+  "created_at": "2026-12-07T06:11:13Z",
+  "expires_at": "2026-12-07T08:01:13Z",
+  "launch_path": "tasks/launch/AUTO-INVPENDING-INSTALL-20261207-20261207T061113Z.json",
+  "launch_sha256": "4beaab0fe2b5f25ac723dd182636dc5f0bead08a2bac297951ca796c78438dba",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "invpending-install-20261207-20261207t061113z",
+  "nonce_reservation_path": "state/autostart_nonces/invpending-install-20261207-20261207t061113z.json",
+  "nonce_reservation_sha256": "534453ffdafa9472cf7f71a32d39fd80751a618840fcdf5cac6b355cab103559",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/INVPENDING-INSTALL-20261207.production.json",
+  "production_approval_sha256": "430581fd6f6eee80f5dcf0e0d13c299db1112583b5bb73afefab87b92c0c8604",
+  "production_required": true,
+  "request_path": "tasks/requests/INVPENDING-INSTALL-20261207.json",
+  "request_sha256": "92542e7abc770d9404e4d93c0a4b36f58f0fe1e92dc2f3f9b21203a00671c438",
+  "request_subject_sha256": "43b16148e89e823944e143eda8028ac3ec2fec0e5cb5f4696e84eadc5e369f38",
+  "run_id": "47761873978",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "3f92ff6e6025a7dc2216a93a78d3864a8fbff170",
+  "status": "CONSUMED",
+  "task_id": "INVPENDING-INSTALL-20261207"
+}
