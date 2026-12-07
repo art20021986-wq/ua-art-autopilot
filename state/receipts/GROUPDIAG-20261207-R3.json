@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_diag_001/20261207-R3.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "dd41cfe5e43e7d82db30a08c27beb406374bcbf607da3dbd43d681d885244a83",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "47756231217",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GROUPDIAG-20261207-R3",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
