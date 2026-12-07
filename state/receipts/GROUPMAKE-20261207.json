@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_make_001/20261207.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "bdb65c4a78d45fba546b7535974e4eba265f2c9c1d85d4a28b37044ac5fdff59",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES_ONE_TELEGRAM_GROUP",
+  "run_id": "47752159990",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GROUPMAKE-20261207",
+  "tests": "PASS",
+  "tests_scope": "ONE_GROUP_MADE",
+  "unexpected_changes": 0
+}
