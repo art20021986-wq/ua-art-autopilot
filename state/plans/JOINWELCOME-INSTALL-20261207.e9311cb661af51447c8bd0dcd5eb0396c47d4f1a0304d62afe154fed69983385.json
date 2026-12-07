@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JOINWELCOME-INSTALL-20261207.e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385.json",
+  "autostart_ledger_sha256": "f207b7225aa7bd98a54e389568ce442e35ca7051ae0143500524d3ffdba20992",
+  "autostart_source_commit": "5166698eeb391e5b4a210147cb13af19b4159c51",
+  "created_at": "2026-12-07T04:01:59Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47745721865",
+    "task_id": "JOINWELCOME-INSTALL-20261207",
+    "task_sha256": "e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-422590d3268ea00e-4ddf6e203a70c1c9",
+  "request_path": "tasks/requests/JOINWELCOME-INSTALL-20261207.json",
+  "resource_locks": [
+    "PATH_SCOPE:422590d3268ea00e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

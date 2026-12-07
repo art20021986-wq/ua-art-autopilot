@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/JOINWELCOME-INSTALL-20261207.e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385.json",
+  "autostart_ledger_sha256": "f207b7225aa7bd98a54e389568ce442e35ca7051ae0143500524d3ffdba20992",
+  "autostart_source_commit": "5166698eeb391e5b4a210147cb13af19b4159c51",
+  "created_at": "2026-12-07T04:01:59Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-07T04:01:59Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "47745721865",
+    "task_id": "JOINWELCOME-INSTALL-20261207",
+    "task_sha256": "e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-422590d3268ea00e-4ddf6e203a70c1c9",
+  "receipt_path": "state/receipts/JOINWELCOME-INSTALL-20261207.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/JOINWELCOME-INSTALL-20261207.json",
+  "request_sha256": "e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385",
+  "resource_locks": [
+    "PATH_SCOPE:422590d3268ea00e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "b37f3957e0ef3bb8da94be428c1726d3318fa1a6",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-07T04:01:59Z"
+}
