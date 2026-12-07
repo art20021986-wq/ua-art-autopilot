@@ -7,21 +7,23 @@
   "created_at": "2026-12-07T02:48:08Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-07T02:48:08Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-07T02:54:05Z",
+  "heartbeat_at": "2026-12-07T02:54:05Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "47737813153",
     "task_id": "GROUPHELLO-PREFLIGHT-20261206-R3",
     "task_sha256": "ceff800e3a897e3ae8324ddebc4941bd41dddfb62f4cfe3f40bb97809c61a22a"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-9b041825c7571a95-003f0d51e3a6acf0",
   "receipt_path": "state/receipts/GROUPHELLO-PREFLIGHT-20261206-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "16919e296cd86e7dfa40af53e6df40324c645954429352b77adffaeb5be4ec58",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GROUPHELLO-PREFLIGHT-20261206-R3.json",
   "request_sha256": "ceff800e3a897e3ae8324ddebc4941bd41dddfb62f4cfe3f40bb97809c61a22a",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "d1975ad5fe084c280e65bb0e91195147380b4ee7",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90787553280,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.414
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-07T02:48:08Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c91e87ee14bab3230e805aebca989a50c5c9416db12db71c41db8da716c9f0c9",
+    "file_sha256": {
+      "cloud/group_hello_001/candidate_builder.py": "a0e2fc320631571a0b410218578188d59e88dab7a33e2e5b203a76aa926c6493",
+      "cloud/group_hello_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/group_hello_001/deployment_bootstrap.py": "e5e4a41ea3e4c2be6694f98e889d6256c41155c1bdf3f3d59126814893385d60",
+      "cloud/group_hello_001/deployment_remote.py": "85d6150cb4259f713095e2cfc98cf655757e089e34ac9c81150c23952c74efc5",
+      "cloud/group_hello_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/group_hello_001/deployment_transport.py": "678fe1696a3dd348271a811f25a23aec59ac64fd33e28e3b58a4dd6f24b0ba83",
+      "cloud/group_hello_001/make_release.py": "8b8e287d12727dcefef261ddb6450ff567e5e4be22652c5a0d94009d84ee055f",
+      "cloud/group_hello_001/release_constants.py": "7658e2162d770ced22ba5c9ccdcf4858cd36e14783344d78d44b002b69a7d190",
+      "cloud/group_hello_001/test_deployment.py": "876300bdfac33e06fe6372777ffa89b31607c906d2822756f5dd7856c575ac0b",
+      "cloud/group_hello_001/ua_lot_alerts_bot.py": "85d708c7dfe0d716f3f9ce0d57536b82cbe7dee48478171da03d8883862bb7b2",
+      "cloud/group_hello_001/ua_lot_alerts_telegram.py": "deca6f7ec2679e86b53914c769126813c6399672c76109dbfa815f62aced019d"
+    }
+  },
+  "updated_at": "2026-12-07T02:54:05Z"
 }
