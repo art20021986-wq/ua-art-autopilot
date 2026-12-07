@@ -37,54 +37,54 @@ Mariya Nenova, m.nenova@demetra-tt.com (копия office@demetra-tt.com), +359 
 Первое письмо этой кампании получили 13 (2–7.12.2026: темы «…Варна / Констанца → Лиски / Черноморск» и «…40' контейнер Варна → Одесса (терминал «Лиски»)»). Ещё 8 стояли в очереди и ничего не получали (отправка остановлена). Кампании «автовозы Грузия → Украина» и Tbilisi Dry Port / GR Logistics сюда не входят.
 | # | Компания | E-mail | Страна | Язык письма | Первое письмо |
 |---|---|---|---|---|---|
-| 1 | Demetra TT (ответом в их переписке) | office@demetra-tt.com, m.nenova@demetra-tt.com | Болгария, Варна | рус + англ + болг | 05.12, ответили 07.12 |
-| 2 | NTZ Transport | fcl@ntz.bg | Болгария | рус + англ + болг | 02.12 |
-| 3 | Unimasters | customerhub@unimasters.com | Болгария | рус + англ + болг | 02.12 |
-| 4 | Discordia | sales@discordia.bg | Болгария | рус + англ + болг | 02.12 |
-| 5 | Toperator | office@toperator.bg | Болгария | рус + англ + болг | 05.12 |
-| 6 | Navistar Shipping | navistar@navistarshipping.com | Болгария | рус + англ + болг | 05.12 |
-| 7 | CHS Container | office@chs-container.bg | Болгария | рус + англ + болг | 05.12 |
-| 8 | MET Black Sea | metbulgaria@met-blacksea.com | Болгария | рус + англ + болг | 07.12 |
-| 9 | Trident Freight | office@trident-freight.bg | Болгария | рус + англ + болг | 07.12 |
-| 10 | PIMK | office@pimk-bg.eu | Болгария, Пловдив | рус + англ + болг | не было |
-| 11 | Tovarni Prevozi-1 | tovarni_prevozi_1@abv.bg | Болгария, Бургас | рус + англ + болг | не было |
-| 12 | Uni-Laman Group | info@uni-laman.com | Украина, Одесса | рус + англ + укр | 02.12 |
-| 13 | GOL (Global Ocean Link) | sales@gol.ua | Украина, Одесса | рус + англ + укр | 02.12 |
-| 14 | ITL (Inter Trans Logistics) | office@itl-ltd.com | Украина, Одесса | рус + англ + укр | 02.12 |
-| 15 | Autoline Odesa | vladislav.autoline@gmail.com | Украина, Одесса | рус + англ + укр | 02.12 |
-| 16 | TEUS | office@teus.com.ua | Украина | рус + англ + укр | не было |
-| 17 | Mitridat Container | info@mitridat-container.com | Украина | рус + англ + укр | не было |
-| 18 | FECIT United | intermodal@fecit.com.ua | Украина | рус + англ + укр | не было |
+| 1 | Demetra TT (ответом в их переписке) | office@demetra-tt.com, m.nenova@demetra-tt.com | Болгария, Варна | рус + болг + англ | 05.12, ответили 07.12 |
+| 2 | NTZ Transport | fcl@ntz.bg | Болгария | рус + болг + англ | 02.12 |
+| 3 | Unimasters | customerhub@unimasters.com | Болгария | рус + болг + англ | 02.12 |
+| 4 | Discordia | sales@discordia.bg | Болгария | рус + болг + англ | 02.12 |
+| 5 | Toperator | office@toperator.bg | Болгария | рус + болг + англ | 05.12 |
+| 6 | Navistar Shipping | navistar@navistarshipping.com | Болгария | рус + болг + англ | 05.12 |
+| 7 | CHS Container | office@chs-container.bg | Болгария | рус + болг + англ | 05.12 |
+| 8 | MET Black Sea | metbulgaria@met-blacksea.com | Болгария | рус + болг + англ | 07.12 |
+| 9 | Trident Freight | office@trident-freight.bg | Болгария | рус + болг + англ | 07.12 |
+| 10 | PIMK | office@pimk-bg.eu | Болгария, Пловдив | рус + болг + англ | не было |
+| 11 | Tovarni Prevozi-1 | tovarni_prevozi_1@abv.bg | Болгария, Бургас | рус + болг + англ | не было |
+| 12 | Uni-Laman Group | info@uni-laman.com | Украина, Одесса | укр + англ | 02.12 |
+| 13 | GOL (Global Ocean Link) | sales@gol.ua | Украина, Одесса | укр + англ | 02.12 |
+| 14 | ITL (Inter Trans Logistics) | office@itl-ltd.com | Украина, Одесса | укр + англ | 02.12 |
+| 15 | Autoline Odesa | vladislav.autoline@gmail.com | Украина, Одесса | укр + англ | 02.12 |
+| 16 | TEUS | office@teus.com.ua | Украина | укр + англ | не было |
+| 17 | Mitridat Container | info@mitridat-container.com | Украина | укр + англ | не было |
+| 18 | FECIT United | intermodal@fecit.com.ua | Украина | укр + англ | не было |
 | 19 | KLG Europe Romania (Констанца, 300 своих тягачей, возят в Украину) | sales@ro.klgeurope.com | Румыния | рус + англ + рум | не было |
 | 20 | E-Logistics Corporation (Констанца, 70+ машин, Молдова и Украина) | trucking@e-logistics.ro | Румыния | рус + англ + рум | не было |
 | 21 | Logistic Services Constanta (LGS) | sales@lgs.com.ro | Румыния | рус + англ + рум | не было |
 
 Итого: Болгария 11, Украина 7, Румыния 3.
 
-## 4. Тексты писем
-Тема (для всех): «Уточнённый запрос ставки: машины из 40' контейнера, Варна / Констанца → Одесса / Updated rate request: cars from 40' containers, Varna / Constanța → Odesa» (+ та же тема на местном языке).
-Подпись везде: Артём Боровинский, директор UA ART Company, +38 099 222 2002 (WhatsApp).
-Для 8 адресатов без первого письма (№ 10, 11, 16–21) первая фраза и тема — без «уточнённый/уточняет»:
-- рус: «Компания UA ART Company просит ставку на перевозку.» Тема: «Запрос ставки: машины из 40' контейнера, Варна / Констанца → Одесса»
-- англ: «UA ART Company requests a rate.» Тема: «Rate request: cars from 40' containers, Varna / Constanța → Odesa»
-- болг: «Компания UA ART Company иска оферта за превоз.»
-- укр: «Компанія UA ART Company просить ставку на перевезення.»
-- рум: «Compania UA ART Company solicită o ofertă de preț.»
+## 4. Тексты писем — версия 07.12 (контейнеровоз, с учётом ответа Demetra)
+Языки (владелец 07.12): Болгария — рус + болг + англ; Украина — укр + англ; Румыния — рус + рум + англ (не уточнено).
+Тема: «Запрос ставки: 40' контейнер Варна / Констанца → Одесса, от 10 контейнеров в месяц / Rate request: 40' container Varna / Constanța → Odesa, 10+ containers per month».
 
-### 4.1 Русский (во всех письмах) — ВЕРСИЯ 07.12 по владельцу: только контейнеровоз
+### 4.1 Русский
 Здравствуйте!
 
 Компания UA ART Company просит ставку на перевозку контейнеровозом.
 
 Груз — легковые автомобили в 40-футовом контейнере (40' DC / HC). Объём — от 10 контейнеров в месяц.
-
 Маршрут: порт Варна (Болгария) или порт Констанца (Румыния) → Одесса (Украина), контейнерный терминал «Ліски».
 
+Что мы знаем от экспедитора в Варне:
+- на перевозку оформляется транзитная декларация T1 до выезда из ЕС;
+- у перевозчика должен быть действующий номер EORI;
+- на вывоз контейнера в Украину нужно согласие контейнерной линии.
+
 Просим сообщить:
-1. Цену перевозки 40' контейнера: из Варны и из Констанцы, отдельно. Что в неё входит (T1, портовые сборы).
-2. Есть ли у вас обратный груз из Украины и какая тогда будет цена.
-3. Срок доставки и ближайшую дату погрузки.
-4. Какие документы нужны от нас.
+1. Цену перевозки 40' контейнера из Варны и из Констанцы, отдельно, и что в неё входит.
+2. Оформляете ли вы T1 (сами или через партнёра) и есть ли у вас номер EORI.
+3. Помогаете ли получить согласие контейнерной линии на вывоз контейнера в Украину; кто и куда возвращает пустой контейнер и сколько это стоит.
+4. Есть ли у вас обратный груз из Украины и какая тогда цена.
+5. Срок доставки и ближайшую дату погрузки.
+6. Какие документы нужны от нас.
 
 Заинтересованы в постоянном сотрудничестве.
 
@@ -92,23 +92,26 @@ Mariya Nenova, m.nenova@demetra-tt.com (копия office@demetra-tt.com), +359 
 Артём Боровинский, директор UA ART Company
 +38 099 222 2002 (WhatsApp)
 
-### 4.2 English (in all letters)
+### 4.2 English
 Hello,
 
-UA ART Company is updating its rate request.
+UA ART Company requests a rate for container truck transport.
 
-Our passenger cars arrive in 40' containers at the port of Varna (Bulgaria) or Constanța (Romania). Volume: 10+ containers per month. We need the cars delivered to Ukraine: the "Lisky" container terminal (Odesa) or the customs terminal in Chornomorsk.
+Cargo: passenger cars in a 40' container (40' DC / HC). Volume: 10+ containers per month.
+Route: port of Varna (Bulgaria) or port of Constanța (Romania) → Odesa (Ukraine), Lisky container terminal.
 
-Please quote two options:
-1. Main: unloading the cars from the container at the port, loading them onto your car carrier and delivering them to Ukraine. The container stays at the port.
-2. Alternative: hauling the container itself to Ukraine (if the shipping line approves).
+What we have learned from a forwarder in Varna:
+- a T1 transit declaration is issued up to the EU exit point;
+- the carrier must have a valid EORI number;
+- the shipping line must approve taking its container to Ukraine.
 
 Please let us know:
-- the price for each option and what it includes (unloading/transloading at the port, T1);
-- who issues the T1 transit declaration, and whether your drivers have a valid EORI number;
-- transit time and the earliest loading date;
-- which documents you need from us;
-- whether return loads from Ukraine are possible, and on what terms.
+1. The price for a 40' container from Varna and from Constanța, separately, and what it includes.
+2. Whether you issue the T1 (yourselves or through a partner) and whether you have an EORI number.
+3. Whether you help obtain the shipping line's approval to take the container to Ukraine; who returns the empty container, where, and at what cost.
+4. Whether you have return cargo from Ukraine, and the price in that case.
+5. Transit time and the earliest loading date.
+6. Which documents you need from us.
 
 We are interested in long-term cooperation.
 
@@ -116,23 +119,26 @@ Best regards,
 Artem Borovynskyi, Director, UA ART Company
 +38 099 222 2002 (WhatsApp)
 
-### 4.3 Български (Болгария, № 1–9)
+### 4.3 Български
 Здравейте!
 
-Компания UA ART Company уточнява своето запитване за цена.
+Компания UA ART Company иска оферта за превоз с контейнеровоз.
 
-Нашите леки автомобили пристигат в 40-футови контейнери на пристанище Варна (България) или Констанца (Румъния). Обем — от 10 контейнера месечно. Нужна ни е доставка на автомобилите до Украйна: контейнерен терминал „Лиски“ (Одеса) или митнически терминал в Черноморск.
+Товар — леки автомобили в 40-футов контейнер (40' DC / HC). Обем — от 10 контейнера месечно.
+Маршрут: пристанище Варна (България) или пристанище Констанца (Румъния) → Одеса (Украйна), контейнерен терминал „Лиски“.
 
-Моля, дайте цена за два варианта:
-1. Основен: разтоварване на автомобилите от контейнера на пристанището, товарене на вашия автовоз и доставка до Украйна. Контейнерът остава на пристанището.
-2. Резервен: превоз на самия контейнер до Украйна (ако контейнерната линия одобри извеждането му).
+Какво знаем от спедитор във Варна:
+- за превоза се издава транзитна декларация T1 до изхода от ЕС;
+- превозвачът трябва да има валиден EORI номер;
+- за извеждането на контейнера до Украйна е нужно съгласие на контейнерната линия.
 
 Моля, съобщете:
-- цената за всеки вариант и какво включва (разтоварване/претоварване на пристанището, T1);
-- кой оформя транзитната декларация T1 и дали вашите шофьори имат валиден EORI номер;
-- срок за доставка и най-близка дата на товарене;
-- какви документи са необходими от нас;
-- възможни ли са обратни курсове от Украйна и при какви условия.
+1. Цената за превоз на 40' контейнер от Варна и от Констанца, поотделно, и какво включва.
+2. Издавате ли T1 (сами или чрез партньор) и имате ли EORI номер.
+3. Помагате ли за съгласието на контейнерната линия за извеждане на контейнера до Украйна; кой и къде връща празния контейнер и колко струва това.
+4. Имате ли обратен товар от Украйна и каква е цената в такъв случай.
+5. Срок за доставка и най-близка дата на товарене.
+6. Какви документи са необходими от нас.
 
 Заинтересовани сме от дългосрочно сътрудничество.
 
@@ -140,23 +146,26 @@ Artem Borovynskyi, Director, UA ART Company
 Артьом Боровински, директор, UA ART Company
 +38 099 222 2002 (WhatsApp)
 
-### 4.4 Українська (Одеса, № 10–13)
+### 4.4 Українська
 Добрий день!
 
-Компанія UA ART Company уточнює свій запит ставки.
+Компанія UA ART Company просить ставку на перевезення контейнеровозом.
 
-Наші легкові автомобілі надходять у 40-футових контейнерах у порт Варна (Болгарія) або Констанца (Румунія). Обсяг — від 10 контейнерів на місяць. Потрібна доставка автомобілів в Україну: контейнерний термінал «Ліски» (Одеса) або митний термінал у Чорноморську.
+Вантаж — легкові автомобілі в 40-футовому контейнері (40' DC / HC). Обсяг — від 10 контейнерів на місяць.
+Маршрут: порт Варна (Болгарія) або порт Констанца (Румунія) → Одеса (Україна), контейнерний термінал «Ліски».
 
-Просимо ціну за двома варіантами:
-1. Основний: вивантаження автомобілів з контейнера в порту, завантаження на ваш автовоз і доставка в Україну. Контейнер залишається в порту.
-2. Запасний: перевезення самого контейнера в Україну (якщо контейнерна лінія погодить вивезення).
+Що ми знаємо від експедитора у Варні:
+- на перевезення оформлюється транзитна декларація T1 до виїзду з ЄС;
+- у перевізника має бути чинний номер EORI;
+- на вивезення контейнера в Україну потрібна згода контейнерної лінії.
 
 Просимо повідомити:
-- ціну за кожним варіантом і що до неї входить (вивантаження/перевантаження в порту, T1);
-- хто оформлює транзитну декларацію T1 і чи мають ваші водії чинний номер EORI;
-- термін доставки та найближчу дату завантаження;
-- які документи потрібні від нас;
-- чи можливі зворотні рейси з України і на яких умовах.
+1. Ціну перевезення 40' контейнера з Варни та з Констанци, окремо, і що до неї входить.
+2. Чи оформлюєте ви T1 (самі або через партнера) і чи маєте номер EORI.
+3. Чи допомагаєте отримати згоду контейнерної лінії на вивезення контейнера в Україну; хто і куди повертає порожній контейнер і скільки це коштує.
+4. Чи є у вас зворотний вантаж з України і яка тоді ціна.
+5. Термін доставки та найближчу дату завантаження.
+6. Які документи потрібні від нас.
 
 Зацікавлені в довгостроковій співпраці.
 
@@ -164,29 +173,8 @@ Artem Borovynskyi, Director, UA ART Company
 Артем Боровинський, директор UA ART Company
 +38 099 222 2002 (WhatsApp)
 
-### 4.5 Română (Constanța, № 14–15)
-Bună ziua!
-
-Compania UA ART Company își actualizează cererea de ofertă.
-
-Autoturismele noastre sosesc în containere de 40 de picioare în portul Varna (Bulgaria) sau Constanța (România). Volum — de la 10 containere pe lună. Avem nevoie de livrarea autoturismelor în Ucraina: terminalul de containere „Lisky” (Odesa) sau terminalul vamal din Cernomorsk.
-
-Vă rugăm să ne oferiți prețul pentru două variante:
-1. Principală: descărcarea autoturismelor din container în port, încărcarea pe platforma dumneavoastră auto și livrarea în Ucraina. Containerul rămâne în port.
-2. Alternativă: transportul containerului însuși în Ucraina (dacă linia maritimă aprobă scoaterea lui).
-
-Vă rugăm să ne comunicați:
-- prețul pentru fiecare variantă și ce include (descărcare/transbordare în port, T1);
-- cine întocmește declarația de tranzit T1 și dacă șoferii dumneavoastră au un număr EORI valabil;
-- termenul de livrare și cea mai apropiată dată de încărcare;
-- ce documente sunt necesare din partea noastră;
-- dacă sunt posibile curse de retur din Ucraina și în ce condiții.
-
-Suntem interesați de o colaborare pe termen lung.
-
-Cu stimă,
-Artiom Borovinski, director, UA ART Company
-+38 099 222 2002 (WhatsApp)
+### 4.5 Română
+(обновить под эту версию после утверждения владельцем)
 
 ## 5. График отправки (с uaart.llc@outlook.com)
 По одному письму, не больше 5 в сутки, около 3 в час (раз в 20 минут), 5 дней. Каждый день — только если за последние 24 часа с ящика ушло меньше 15 писем (запас под срочные письма владельца). Время — Тбилиси.
