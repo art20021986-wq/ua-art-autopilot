@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "1d5d6ab152dd568caf2d4bcdda01316cb660d51c2f47d528d368139ba2f8dac0",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-07T04:09:25Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-07T04:23:46Z",
+  "heartbeat_at": "2026-12-07T04:23:46Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "47745721865",
     "task_id": "JOINWELCOME-INSTALL-20261207",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 703.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 333.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 344.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-47745721865-e9311cb661af5144",
   "production_transaction_path": "state/transactions/JOINWELCOME-INSTALL-20261207.e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385.47745721865.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-422590d3268ea00e-4ddf6e203a70c1c9",
   "receipt_path": "state/receipts/JOINWELCOME-INSTALL-20261207.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "7501d88376c5fd896823bc47d78d7407ec828a6653ba9e5ba38c4b6237d61082",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/JOINWELCOME-INSTALL-20261207.json",
   "request_sha256": "e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "edb91c62db0571bf24ef25dfcf432a2242ba7fb6b79798438e71c3696e8454c0",
     "file_sha256": {
@@ -95,5 +126,5 @@
       "cloud/join_welcome_001/test_deployment.py": "ab683bfd1ac6d3c26572a34a7180bd496e7e076e73c5f62b8ac30f51aeab6d00"
     }
   },
-  "updated_at": "2026-12-07T04:09:25Z"
+  "updated_at": "2026-12-07T04:23:46Z"
 }
