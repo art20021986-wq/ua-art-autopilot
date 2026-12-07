@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/botreg_probe_001/20261207.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "37e5ff4945f9b7d011fdedf7ed0595ab14737d546cf6c8ab237631b3cc0504d9",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "47757606252",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOTREG-PROBE-20261207",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

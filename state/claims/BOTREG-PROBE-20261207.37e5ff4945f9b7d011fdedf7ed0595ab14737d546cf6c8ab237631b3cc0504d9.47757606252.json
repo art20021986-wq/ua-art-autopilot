@@ -7,21 +7,23 @@
   "created_at": "2026-12-07T05:38:57Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-07T05:38:57Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-07T05:43:20Z",
+  "heartbeat_at": "2026-12-07T05:43:20Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "47757606252",
     "task_id": "BOTREG-PROBE-20261207",
     "task_sha256": "37e5ff4945f9b7d011fdedf7ed0595ab14737d546cf6c8ab237631b3cc0504d9"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-1bfc4f1811057ec1-750fba69b0d8362a",
   "receipt_path": "state/receipts/BOTREG-PROBE-20261207.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "51db6403c07c160930560fca7ee86784a51c7008a687cdbc2b21afcd9a0cc7aa",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/BOTREG-PROBE-20261207.json",
   "request_sha256": "37e5ff4945f9b7d011fdedf7ed0595ab14737d546cf6c8ab237631b3cc0504d9",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "28409fbd3dc9d39f086e37c073661c6a594699c7",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90782126080,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.418
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-07T05:38:57Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "d7689e095902a879c95ad7e0b4088d75c2a913f29c41134914e121032f989005",
+    "file_sha256": {
+      "cloud/botreg_probe_001/bootstrap.py": "df95fc42011665c710f0578b8801639d609e4672f5f39ddb641221c3648a11fc",
+      "cloud/botreg_probe_001/make_request.py": "9ff4ed80f0aa35f65cbff20d54269215487bd35b316fd040bf38063e8d9e81c1",
+      "cloud/botreg_probe_001/source_remote.py": "b2936214db03b1dd1dfd5bc409c87acdc51c65a2fdb03fc363eb4e0e86dba16d",
+      "cloud/botreg_probe_001/test_botreg_probe.py": "e79c17f546073566a367e562c872cf97ce4fdf87d115450b8ee58be3bcf745bb",
+      "cloud/botreg_probe_001/transport.py": "3328480c39571e6d2d551b683afffcf559f805794af8cd942ec68200a4fc224c"
+    }
+  },
+  "updated_at": "2026-12-07T05:43:20Z"
 }
