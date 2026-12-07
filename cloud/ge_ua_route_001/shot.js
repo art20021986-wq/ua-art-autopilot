@@ -1,0 +1,16 @@
+// Renders stepN.html -> stepN.png with «Картинка N» at the top and bottom (owner 07.12).
+const {chromium}=require('playwright');
+(async()=>{
+ const n=process.argv[2];const b=await chromium.launch();
+ const p=await b.newPage({viewport:{width:600,height:900},deviceScaleFactor:2});
+ await p.goto('file://'+__dirname+'/step'+n+'.html');
+ await p.evaluate(n=>{
+  const mk=()=>{const d=document.createElement('div');d.textContent='Картинка '+n;
+   d.style.cssText='font:800 22px -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0B1524;background:#f2b544;border-radius:12px;padding:8px 18px;display:inline-block;margin:6px 0 16px;letter-spacing:.04em';return d};
+  const w=document.createElement('div');while(document.body.firstChild)w.appendChild(document.body.firstChild);
+  document.body.append(mk(),w);const f=mk();f.style.margin='16px 0 6px';document.body.append(f);
+ },n);
+ const w=await p.evaluate(()=>document.body.scrollWidth);
+ await p.setViewportSize({width:w,height:900});
+ await p.screenshot({path:__dirname+'/step'+n+'.png',fullPage:true});await b.close();
+})();
