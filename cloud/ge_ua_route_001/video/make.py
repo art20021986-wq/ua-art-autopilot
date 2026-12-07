@@ -1,0 +1,39 @@
+"""Builds the staff video: slides (render.js) + voice (piper, local) + ffmpeg.
+
+Usage: python3 make.py <outdir> <voice.onnx>
+Needs: pip piper-tts, a Russian piper voice (ru_RU-irina-medium), ffmpeg, playwright.
+"""
+import json, os, subprocess, sys, wave
+
+from slides import SLIDES
+
+OUT, VOICE = sys.argv[1], sys.argv[2]
+HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(OUT, exist_ok=True)
+sj = os.path.join(OUT, 'slides.json')
+json.dump(SLIDES, open(sj, 'w'), ensure_ascii=False)
+subprocess.run(['node', os.path.join(HERE, 'render.js'), sj, OUT], check=True)
+
+LEAD, TAIL, FADE = 0.6, 0.9, 0.35
+parts = []
+for k, s in enumerate(SLIDES):
+    base = os.path.join(OUT, f'slide_{k:02d}')
+    wav = base + '.wav'
+    subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', wav, '--sentence-silence', '0.35',
+                    '--length-scale', '1.05'], input=s['say'].encode(), check=True, capture_output=True)
+    with wave.open(wav) as w:
+        dur = w.getnframes() / w.getframerate() + LEAD + TAIL
+    mp4 = base + '.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-loop', '1', '-framerate', '30', '-i', base + '.png',
+                    '-i', wav, '-filter_complex',
+                    f'[0:v]format=yuv420p,fade=t=in:d={FADE},fade=t=out:st={dur - FADE:.2f}:d={FADE}[v];'
+                    f'[1:a]adelay={int(LEAD * 1000)}:all=1,apad,atrim=0:{dur:.2f},aresample=44100[a]',
+                    '-map', '[v]', '-map', '[a]', '-t', f'{dur:.2f}', '-c:v', 'libx264', '-preset', 'medium',
+                    '-crf', '20', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', mp4], check=True)
+    parts.append(mp4)
+lst = os.path.join(OUT, 'list.txt')
+open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+final = os.path.join(OUT, 'ge_ua_presentation.mp4')
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy',
+                '-movflags', '+faststart', final], check=True)
+print(final)
