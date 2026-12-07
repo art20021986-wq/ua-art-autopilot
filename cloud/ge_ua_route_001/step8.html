@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#060d18;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e8edf5;padding:24px;width:1328px}
+body{background:#060d18;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e8edf5;padding:24px;width:1762px}
 .wrap{display:flex;gap:22px;align-items:flex-start}
 .cap{font-size:13px;color:#f2c867;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
 .ph{width:412px;border:1px solid #2a3b55;border-radius:28px;padding:16px 14px 18px}
@@ -88,7 +88,14 @@ h2 b{color:#f2b544}
 .track{display:flex;justify-content:space-between;align-items:center;background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:12px}
 .gold{background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:800;border-radius:10px;padding:7px 10px;font-size:12px}
 .msg .h{font-size:13.5px;font-weight:800;margin-bottom:4px}
-</style></head><body><div class="wrap" style="width:1328px">
+
+.phs{display:grid;grid-template-columns:64px 1fr;gap:6px;align-items:center;margin-bottom:5px}
+.thumb{width:64px;height:46px;border-radius:8px;background:linear-gradient(135deg,#1c2f4a,#2a3b55);display:flex;align-items:center;justify-content:center;font-size:18px}
+.addph{border:1px dashed #c9a24a;color:#f2c867;border-radius:10px;text-align:center;padding:7px;font-size:12px;font-weight:700;margin-bottom:4px}
+.auto3{font-size:11px;color:#86efac;margin-top:2px}
+.row2{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #1c2f4a}
+.row2 span{color:#7f91ab}
+</style></head><body><div class="wrap" style="width:1762px">
 
 <div><div class="cap">1 · Очередь на контейнер<br>кабинет владельца и менеджера</div>
 <div class="ph site">
@@ -121,6 +128,11 @@ h2 b{color:#f2b544}
   <div class="d">📎 Документы: 2</div></div>
  <div class="lbl">Документы к контейнеру</div>
  <div class="two"><div class="in" style="color:#7f91ab">Название…</div><div class="file">📎 Прикрепить файл</div></div>
+ <div class="lbl">Фото контейнера — подпись вручную</div>
+ <div class="phs"><div class="thumb">📷</div><div class="in">Контейнер загружен, 3 авто</div></div>
+ <div class="phs"><div class="thumb">📷</div><div class="in">Пломба установлена</div></div>
+ <div class="addph">📷 + Добавить фото</div>
+ <div class="auto3">✓ Фото с подписями автоматически уйдут клиентам этого контейнера</div>
  <div class="lbl">Кто ведёт этапы</div>
  <div class="who"><i>1</i>Рустави → Поти<span>👤 сотрудник</span></div>
  <div class="who"><i>2</i>Загрузка в контейнер, Поти<span>🔗 ссылка</span></div>
@@ -147,4 +159,24 @@ h2 b{color:#f2b544}
  </div>
 </div></div>
 
+
+<div><div class="cap">4 · База контейнеров — карточка<br>фото можно добавить в любой момент</div>
+<div class="ph site">
+ <div class="beta">BETA</div>
+ <h2>📦 MSKU <b>123456-7</b></h2>
+ <div class="row2">Статус<b style="color:#f2c867">Этап 4 · паром Батуми → Варна</b></div>
+ <div class="row2">Состав<span>3 авто · 2 клиента</span></div>
+ <div class="row2">Документы<span>📎 3</span></div>
+ <div class="lbl">Фото контейнера</div>
+ <div class="phs"><div class="thumb">📷</div><div class="in">Контейнер загружен, 3 авто</div></div>
+ <div class="phs"><div class="thumb">📷</div><div class="in">Пломба установлена</div></div>
+ <div class="phs"><div class="thumb">📷</div><div class="in">Контейнер на пароме, Батуми</div></div>
+ <div class="addph">📷 + Добавить фото с подписью</div>
+ <div class="lbl">Клиенту в Telegram-группу — автоматически</div>
+ <div class="msg" style="background:#182533;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:12.4px;line-height:1.5">
+  <div class="h">📷 Фото вашего контейнера</div>
+  <div class="pic" style="width:100%;height:70px;border-radius:8px;background:linear-gradient(135deg,#1c2f4a,#2a3b55);display:flex;align-items:center;justify-content:center;font-size:12px;color:#9fb0c8;margin:6px 0">📷 фото</div>
+  MSKU 123456-7 · «Контейнер на пароме, Батуми»
+  <div class="time">10 дек, 11:30</div></div>
+</div></div>
 </div></body></html>
