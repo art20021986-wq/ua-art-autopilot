@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVPENDING-INSTALL-20261207.92542e7abc770d9404e4d93c0a4b36f58f0fe1e92dc2f3f9b21203a00671c438.json",
+  "autostart_ledger_sha256": "8e658f57bd61d9deb5a0b3def0adf5535c9494ece03f3bb3f29f9495a7b9f9e6",
+  "autostart_source_commit": "3f92ff6e6025a7dc2216a93a78d3864a8fbff170",
+  "created_at": "2026-12-07T06:13:38Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47761873978",
+    "task_id": "INVPENDING-INSTALL-20261207",
+    "task_sha256": "92542e7abc770d9404e4d93c0a4b36f58f0fe1e92dc2f3f9b21203a00671c438"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-8d646c18917ab4a6-f51f11204e07aeb4",
+  "request_path": "tasks/requests/INVPENDING-INSTALL-20261207.json",
+  "resource_locks": [
+    "PATH_SCOPE:8d646c18917ab4a6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
