@@ -1,4 +1,4 @@
-# Контейнер Варна / Констанца → Одесса «Ліски» / Черноморск — версия 2 (07.12.2026)
+# Контейнер Варна / Констанца → Одесса «Ліски» / Черноморск — версия 2 (07.12.2026), 21 адресат
 
 Статус: черновик для владельца. Ничего не отправлено. Отправка — только после «да».
 
@@ -33,29 +33,43 @@ Mariya Nenova, m.nenova@demetra-tt.com (копия office@demetra-tt.com), +359 
 
 Источники: ответ Demetra 07.12.2026; Европейская комиссия, NCTS (taxation-customs.ec.europa.eu); Украина в Конвенции об общем транзите с 01.10.2022 (dia.dp.gov.ua).
 
-## 3. Адресаты — 15
-Письмо №1 уже ушло всем 13 первым (2–7.12.2026); новое письмо — уточнённый запрос под схему А. Двое последних (Румыния) получат его впервые.
-| # | Компания | E-mail | Страна | Язык письма |
-|---|---|---|---|---|
-| 1 | Demetra TT (ответ в их же переписке) | office@demetra-tt.com, m.nenova@demetra-tt.com | Болгария, Варна | рус + англ + болг |
-| 2 | NTZ Transport | fcl@ntz.bg | Болгария | рус + англ + болг |
-| 3 | Unimasters | customerhub@unimasters.com | Болгария | рус + англ + болг |
-| 4 | Discordia | sales@discordia.bg | Болгария | рус + англ + болг |
-| 5 | Toperator | office@toperator.bg | Болгария | рус + англ + болг |
-| 6 | Navistar Shipping | navistar@navistarshipping.com | Болгария | рус + англ + болг |
-| 7 | CHS Container | office@chs-container.bg | Болгария | рус + англ + болг |
-| 8 | MET Black Sea | metbulgaria@met-blacksea.com | Болгария | рус + англ + болг |
-| 9 | Trident Freight | office@trident-freight.bg | Болгария | рус + англ + болг |
-| 10 | Uni-Laman Group | info@uni-laman.com | Украина, Одесса | рус + англ + укр |
-| 11 | GOL (Global Ocean Link) | sales@gol.ua | Украина, Одесса | рус + англ + укр |
-| 12 | ITL (Inter Trans Logistics) | office@itl-ltd.com | Украина, Одесса | рус + англ + укр |
-| 13 | Autoline Odesa | vladislav.autoline@gmail.com | Украина, Одесса | рус + англ + укр |
-| 14 | KLG Europe Romania (филиал Констанца, 300 своих тягачей, возят в Украину) | sales@ro.klgeurope.com | Румыния | рус + англ + рум |
-| 15 | E-Logistics Corporation (Констанца, 70+ своих машин, доставка в Молдову и Украину) | trucking@e-logistics.ro | Румыния | рус + англ + рум |
+## 3. Адресаты — 21 (сверено с «Отправленными» uaart.llc@outlook.com и очередью, 07.12.2026)
+Первое письмо этой кампании получили 13 (2–7.12.2026: темы «…Варна / Констанца → Лиски / Черноморск» и «…40' контейнер Варна → Одесса (терминал «Лиски»)»). Ещё 8 стояли в очереди и ничего не получали (отправка остановлена). Кампании «автовозы Грузия → Украина» и Tbilisi Dry Port / GR Logistics сюда не входят.
+| # | Компания | E-mail | Страна | Язык письма | Первое письмо |
+|---|---|---|---|---|---|
+| 1 | Demetra TT (ответом в их переписке) | office@demetra-tt.com, m.nenova@demetra-tt.com | Болгария, Варна | рус + англ + болг | 05.12, ответили 07.12 |
+| 2 | NTZ Transport | fcl@ntz.bg | Болгария | рус + англ + болг | 02.12 |
+| 3 | Unimasters | customerhub@unimasters.com | Болгария | рус + англ + болг | 02.12 |
+| 4 | Discordia | sales@discordia.bg | Болгария | рус + англ + болг | 02.12 |
+| 5 | Toperator | office@toperator.bg | Болгария | рус + англ + болг | 05.12 |
+| 6 | Navistar Shipping | navistar@navistarshipping.com | Болгария | рус + англ + болг | 05.12 |
+| 7 | CHS Container | office@chs-container.bg | Болгария | рус + англ + болг | 05.12 |
+| 8 | MET Black Sea | metbulgaria@met-blacksea.com | Болгария | рус + англ + болг | 07.12 |
+| 9 | Trident Freight | office@trident-freight.bg | Болгария | рус + англ + болг | 07.12 |
+| 10 | PIMK | office@pimk-bg.eu | Болгария, Пловдив | рус + англ + болг | не было |
+| 11 | Tovarni Prevozi-1 | tovarni_prevozi_1@abv.bg | Болгария, Бургас | рус + англ + болг | не было |
+| 12 | Uni-Laman Group | info@uni-laman.com | Украина, Одесса | рус + англ + укр | 02.12 |
+| 13 | GOL (Global Ocean Link) | sales@gol.ua | Украина, Одесса | рус + англ + укр | 02.12 |
+| 14 | ITL (Inter Trans Logistics) | office@itl-ltd.com | Украина, Одесса | рус + англ + укр | 02.12 |
+| 15 | Autoline Odesa | vladislav.autoline@gmail.com | Украина, Одесса | рус + англ + укр | 02.12 |
+| 16 | TEUS | office@teus.com.ua | Украина | рус + англ + укр | не было |
+| 17 | Mitridat Container | info@mitridat-container.com | Украина | рус + англ + укр | не было |
+| 18 | FECIT United | intermodal@fecit.com.ua | Украина | рус + англ + укр | не было |
+| 19 | KLG Europe Romania (Констанца, 300 своих тягачей, возят в Украину) | sales@ro.klgeurope.com | Румыния | рус + англ + рум | не было |
+| 20 | E-Logistics Corporation (Констанца, 70+ машин, Молдова и Украина) | trucking@e-logistics.ro | Румыния | рус + англ + рум | не было |
+| 21 | Logistic Services Constanta (LGS) | sales@lgs.com.ro | Румыния | рус + англ + рум | не было |
+
+Итого: Болгария 11, Украина 7, Румыния 3.
 
 ## 4. Тексты писем
 Тема (для всех): «Уточнённый запрос ставки: машины из 40' контейнера, Варна / Констанца → Одесса / Updated rate request: cars from 40' containers, Varna / Constanța → Odesa» (+ та же тема на местном языке).
 Подпись везде: Артём Боровинский, директор UA ART Company, +38 099 222 2002 (WhatsApp).
+Для 8 адресатов без первого письма (№ 10, 11, 16–21) первая фраза и тема — без «уточнённый/уточняет»:
+- рус: «Компания UA ART Company просит ставку на перевозку.» Тема: «Запрос ставки: машины из 40' контейнера, Варна / Констанца → Одесса»
+- англ: «UA ART Company requests a rate.» Тема: «Rate request: cars from 40' containers, Varna / Constanța → Odesa»
+- болг: «Компания UA ART Company иска оферта за превоз.»
+- укр: «Компанія UA ART Company просить ставку на перевезення.»
+- рум: «Compania UA ART Company solicită o ofertă de preț.»
 
 ### 4.1 Русский (во всех письмах)
 Здравствуйте!
@@ -178,9 +192,11 @@ Artiom Borovinski, director, UA ART Company
 +38 099 222 2002 (WhatsApp)
 
 ## 5. График отправки (с uaart.llc@outlook.com)
-По одному письму, не больше 5 в сутки, около 3 в час, 3 дня. Каждый день — только если за последние 24 часа с ящика ушло меньше 15 писем (запас под срочные письма владельца). Время — Тбилиси.
+По одному письму, не больше 5 в сутки, около 3 в час (раз в 20 минут), 5 дней. Каждый день — только если за последние 24 часа с ящика ушло меньше 15 писем (запас под срочные письма владельца). Время — Тбилиси.
 | День | 10:00 | 10:20 | 10:40 | 11:00 | 11:20 |
 |---|---|---|---|---|---|
 | 1-й после «да» | Demetra (ответом в их переписке) | NTZ | Uni-Laman | KLG Romania | Discordia |
 | 2-й | GOL | Unimasters | E-Logistics | Toperator | ITL |
-| 3-й | Navistar | Autoline | CHS | MET | Trident |
+| 3-й | Navistar | Autoline | LGS | CHS | TEUS |
+| 4-й | MET | Mitridat | PIMK | Trident | FECIT |
+| 5-й | Tovarni Prevozi-1 | — | — | — | — |
