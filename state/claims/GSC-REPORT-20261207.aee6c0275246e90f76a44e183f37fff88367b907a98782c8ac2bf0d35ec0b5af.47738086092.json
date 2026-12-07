@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GSC-REPORT-20261207.aee6c0275246e90f76a44e183f37fff88367b907a98782c8ac2bf0d35ec0b5af.json",
+  "autostart_ledger_sha256": "30bc609d4ad020a1d80e88515ee7dfeeb41c0ba0d66da8c677c96aea42a3b58d",
+  "autostart_source_commit": "9a5175881ae9fea79a14ff102685ac00ee671b51",
+  "created_at": "2026-12-07T02:55:04Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-07T02:55:04Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "47738086092",
+    "task_id": "GSC-REPORT-20261207",
+    "task_sha256": "aee6c0275246e90f76a44e183f37fff88367b907a98782c8ac2bf0d35ec0b5af"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-d9ce891d7afeb2d6-1b6981d0b5bc1f3c",
+  "receipt_path": "state/receipts/GSC-REPORT-20261207.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GSC-REPORT-20261207.json",
+  "request_sha256": "aee6c0275246e90f76a44e183f37fff88367b907a98782c8ac2bf0d35ec0b5af",
+  "resource_locks": [
+    "PATH_SCOPE:d9ce891d7afeb2d6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c22ff2b4b8b505eb8d42f31aaa0961b37ecd8155",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-07T02:55:04Z"
+}
