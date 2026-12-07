@@ -11,7 +11,7 @@
 Без кода — как раньше: под окном входа кнопка Google для тех, кто входил через Google. Плавное появление карточки,
 prefers-reduced-motion уважается. Свой стиль и скрипт (ua-cab-join-v4; JOIN-WELCOME-001, владелец 07.12: после входа клиент сразу в своём кабинете
 (без экрана «Ви підтверджені» и лишних нажатий), сверху — мягкое приветствие «Ласкаво просимо…, група в Telegram
-створена — туди надходитимуть автомобілі» и кнопка группы; ранее v3: JOIN-TEXT-001, владелец 06.12 «Да»: после входа — «Ми створили для вас групу в
+створена — туди надходитимуть автомобілі» (название группы — ссылка), и Telegram с группой открывается сам (tg://join); ранее v3: JOIN-TEXT-001, владелец 06.12 «Да»: после входа — «Ми створили для вас групу в
 Telegram… Зайдіть у неї — уся подальша робота ведеться там»); место — ровно один раз перед окном входа.
 """
 import json
@@ -25,16 +25,15 @@ TEXT = {
     'or': ['Входили через Google раніше? Увійдіть так само:', 'Входили через Google раньше? Войдите так же:',
            'Google-ით შედიოდით? შედით ასევე:'],
     'welcome': ['👋 Ласкаво просимо, {n}!', '👋 Добро пожаловать, {n}!', '👋 Ласкаво просимо, {n}!'],
-    'group': ['Ваша група в Telegram «{g}» вже створена — туди надходитимуть автомобілі, що підходять під ваші '
+    'group': ['Ваша група в Telegram {g} вже створена — туди надходитимуть автомобілі, що підходять під ваші '
               'критерії. Задайте автопідбір нижче, і перші авто прийдуть у групу.',
-              'Ваша группа в Telegram «{g}» уже создана — туда будут приходить автомобили, подходящие под ваши '
+              'Ваша группа в Telegram {g} уже создана — туда будут приходить автомобили, подходящие под ваши '
               'критерии. Задайте автоподбор ниже, и первые авто придут в группу.',
-              'Ваша група в Telegram «{g}» вже створена — туди надходитимуть автомобілі, що підходять під ваші '
+              'Ваша група в Telegram {g} вже створена — туди надходитимуть автомобілі, що підходять під ваші '
               'критерії. Задайте автопідбір нижче, і перші авто прийдуть у групу.'],
     'soon_group': ['Вашу групу в Telegram підключить менеджер — посилання прийде вам. Автопідбір можна задати вже зараз нижче.',
                    'Вашу группу в Telegram подключит менеджер — ссылка придёт вам. Автоподбор можно задать уже сейчас ниже.',
                    'ჯგუფს მენეჯერი დააკავშირებს.'],
-    'open': ['✈️ Відкрити групу в Telegram', '✈️ Открыть группу в Telegram', '✈️ ჯგუფის გახსნა Telegram-ში'],
     'fail': ['Не вдалося увійти. Спробуйте ще раз.', 'Не удалось войти. Попробуйте ещё раз.', 'ვერ შეხვედით.'],
     'unknown': ['Цей акаунт Google ще не підключений. Увійдіть за посиланням від менеджера.',
                 'Этот аккаунт Google ещё не подключён. Войдите по ссылке от менеджера.', 'ანგარიში არ არის დაკავშირებული.'],
@@ -100,8 +99,7 @@ STYLE = (
     '.ci-a.tg{background:#f4efe4;color:#0b0d12}.ci-a.cab{border:1px solid #c9a24b;color:#f4efe4}'
     '#cab-welcome{border:1px solid #c9a24b;border-radius:18px;padding:16px;margin:0 0 16px;'
     'background:linear-gradient(135deg,#0B1524,#14233a 60%,#1a2a44)}#cab-welcome h2{margin:0 0 8px;font-size:20px;color:#f2c867}'
-    '#cab-welcome p{margin:0 0 12px;line-height:1.5}#cab-welcome a{display:inline-block;padding:11px 16px;border-radius:12px;'
-    'background:#f2b544;color:#0B1524;font-weight:800;text-decoration:none}</style>')
+    '#cab-welcome p{margin:0;line-height:1.5}#cab-welcome a{color:#f2c867;font-weight:700}</style>')
 SCRIPT = (
     '<script id="ua-cab-join-v4-js">(function(){"use strict";var T=' + json.dumps(TEXT, ensure_ascii=False) + ','
     'API="/api/auction/",KEY="ua-cab-welcome",code=(new URLSearchParams(location.search)).get("i")||"",APPLE=' + json.dumps(APPLE) + ';'
@@ -153,8 +151,10 @@ SCRIPT = (
     'function welcome(){var w;try{w=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}if(!w)return;'
     'document.addEventListener("ua-cab-data",function(){var at=$("cab-search");if(!at||$("cab-welcome"))return;'
     'var box=el("div");box.id="cab-welcome";box.appendChild(el("h2",null,t("welcome",{n:w.name})));'
-    'box.appendChild(el("p",null,w.invite?t("group",{g:w.title}):t("soon_group")));if(w.invite){var a=el("a",null,t("open"));'
-    'a.href=w.invite;a.target="_blank";a.rel="noopener";box.appendChild(a);}at.parentNode.insertBefore(box,at);'
+    'var p=el("p");box.appendChild(p);if(w.invite){var parts=t("group",{g:"\u0001"}).split("\u0001"),a=el("a",null,"«"+w.title+"»");'
+    'a.href=w.invite;a.target="_blank";a.rel="noopener";p.appendChild(document.createTextNode(parts[0]));p.appendChild(a);'
+    'p.appendChild(document.createTextNode(parts[1]||""));}else p.textContent=t("soon_group");at.parentNode.insertBefore(box,at);'
+    'var m=/^https:\\/\\/t\\.me\\/\\+([A-Za-z0-9_-]+)$/.exec(w.invite||"");if(m)setTimeout(function(){location.href="tg://join?invite="+m[1];},800);'
     'try{sessionStorage.removeItem(KEY);}catch(e){}});}'
     'function init(){if(code)invite();else{welcome();again();}}'
     'if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();'
