@@ -1,0 +1,113 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060d18;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e8edf5;padding:24px;width:1328px}
+.wrap{display:flex;gap:22px;align-items:flex-start}
+.cap{font-size:13px;color:#f2c867;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
+.ph{width:412px;border:1px solid #2a3b55;border-radius:28px;padding:16px 14px 18px}
+.site{background:#0B1524}.tg{background:#0e1621}
+.test{background:repeating-linear-gradient(135deg,#7a1f1f 0 10px,#8f2626 10px 20px);color:#fff;font-weight:800;text-align:center;font-size:12px;letter-spacing:.12em;border-radius:10px;padding:6px;margin-bottom:12px}
+.kick{font-size:10.5px;color:#c9a24a;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+h2{font-size:17px;font-weight:800;margin:3px 0 10px}
+h2 b{color:#f2b544}
+.client{background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:8px}
+.client b{font-size:13px}.client span{color:#7f91ab}
+.lbl{font-size:10.5px;color:#7f91ab;text-transform:uppercase;letter-spacing:.05em;margin:9px 0 4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg div{border:1px solid #2a3b55;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;background:#0f1d31;color:#c7d3e4}
+.seg .on{border-color:#f2b544;background:rgba(242,181,68,.12);color:#fff;font-weight:700}
+.in{background:#0f1d31;border:1px solid #2a3b55;border-radius:10px;padding:8px 10px;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.file{font-size:12px;border:1px dashed #c9a24a;border-radius:10px;padding:8px 10px;color:#f2c867;text-align:center}
+.sum{margin-top:8px;background:#14233a;border:1px solid #2a3b55;border-radius:12px;padding:8px 10px;font-size:12px}
+.sum .r{display:flex;justify-content:space-between;padding:2px 0}
+.sum b{color:#f2c867}
+.btn{text-align:center;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:800;border-radius:12px;padding:11px;font-size:13.5px;margin-top:10px}
+.dis{text-align:center;background:#1c2a3e;color:#5d6f88;font-weight:800;border-radius:12px;padding:11px;font-size:13.5px;margin-top:8px;border:1px solid #2a3b55}
+.rule{font-size:11.5px;color:#fcd34d;line-height:1.45;margin-top:7px;background:rgba(242,181,68,.08);border-left:3px solid #f2b544;border-radius:6px;padding:7px 9px}
+.mini{margin-top:12px;background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:9px 10px;font-size:12px;line-height:1.5}
+.mini b{font-size:13px}
+.mini span{color:#86efac}
+.bar{font-size:13px;font-weight:700;color:#fff;padding:0 4px 10px;border-bottom:1px solid #1f2c3a;margin-bottom:12px}
+.bar small{display:block;color:#6c7883;font-weight:500;font-size:11px}
+.msg{background:#182533;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:12.4px;line-height:1.5;margin-bottom:6px}
+.msg .h{font-size:13.5px;font-weight:800;margin-bottom:4px}
+.msg .m{color:#8ea3b8;font-size:11.5px}
+.msg table{width:100%;border-collapse:collapse;margin:4px 0}
+.msg td{padding:3px 0;font-size:11.6px;border-bottom:1px solid #22313f}
+.msg td.r{text-align:right;white-space:nowrap;padding-left:5px}
+.msg td.o{color:#f2c867}.msg td.d{color:#8ea3b8}.msg td.g{color:#c7d3e4}
+.pic{width:100%;height:70px;border-radius:8px;background:linear-gradient(135deg,#1c2f4a,#2a3b55);display:flex;align-items:center;justify-content:center;font-size:12px;color:#9fb0c8;margin:6px 0}
+.ok{border-left:3px solid #4ade80}
+.time{text-align:right;font-size:10px;color:#6c7883}
+.kb{display:grid;gap:4px;margin-bottom:10px}
+.kb div{background:#2b5278;border-radius:8px;text-align:center;font-size:12px;padding:8px 4px;color:#fff}
+.k2{grid-template-columns:1fr 1fr}.k5{grid-template-columns:repeat(5,1fr)}
+.sep{font-weight:800;margin-top:6px}
+
+.beta{background:linear-gradient(90deg,#c9a24a,#f2c867);color:#0B1524;font-weight:900;text-align:center;font-size:12px;letter-spacing:.3em;border-radius:10px;padding:6px;margin-bottom:12px}
+.f{margin-bottom:7px}.f label{display:block;font-size:10.5px;color:#7f91ab;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.auto{color:#9fb0c8}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.note2{font-size:11.5px;color:#9fb0c8;line-height:1.45;margin-top:8px}
+.st{font-size:11.8px;color:#c7d3e4;padding:3px 0;border-bottom:1px solid #1c2f4a;display:flex;justify-content:space-between}
+.st i{font-style:normal;color:#f2c867}
+.edit{color:#f2c867;font-weight:700}
+.auto2 li{margin-left:16px}
+</style></head><body><div class="wrap">
+
+<div><div class="cap">1 · Клиент — свой кабинет<br>сам подаёт заявку</div>
+<div class="ph site">
+ <div class="beta">BETA</div>
+ <div class="kick">Мультимодальная логистика автомобилей Грузия — Украина</div>
+ <h2>Заявка на <b>доставку</b></h2>
+ <div class="lbl">Клиент — из регистрации</div>
+ <div class="two"><div class="in auto">Иван</div><div class="in auto">Петренко</div></div>
+ <div class="lbl">Автомобиль</div>
+ <div class="three"><div class="in">Toyota</div><div class="in">Camry</div><div class="in">2021</div></div>
+ <div class="f" style="margin-top:6px"><label>VIN-код</label><div class="in">4T1B11HK5MU123456</div></div>
+ <div class="lbl">Где сейчас машина</div>
+ <div class="seg"><div>Рустави, авторынок</div><div class="on">Поти, площадка</div></div>
+ <div class="lbl">Способ доставки</div>
+ <div class="seg"><div class="on">📦 Контейнер и паром</div><div>🚚 Автовоз</div></div>
+ <div class="lbl">Куда доставить</div>
+ <div class="seg"><div class="on">Киев, ул. Перемоги, 20</div><div>Киев, на сертификацию</div></div>
+ <div class="lbl">Документы на авто (если есть)</div>
+ <div class="two"><div class="in" style="color:#7f91ab">Название…</div><div class="file">📎 Прикрепить файл</div></div>
+ <div class="btn">📨 Подать заявку на отправку</div>
+ <div class="note2">Заявка уходит менеджеру. Он рассчитает стоимость по этапам и свяжется с вами.</div>
+</div></div>
+
+<div><div class="cap">2 · Менеджер — заявка клиента<br>кабинет владельца и менеджера</div>
+<div class="ph site">
+ <div class="beta">BETA</div>
+ <h2>Заявка · <b>Иван Петренко</b></h2>
+ <div class="client"><b>Toyota Camry 2021</b> · <span>VIN 4T1B11HK5MU123456</span><br><span>Поти → Киев, ул. Перемоги, 20 · контейнер и паром</span></div>
+ <div class="lbl">Этапы маршрута</div>
+ <div class="st">2–9 · Поти → Киев<i>≈ 12–18 дней</i></div>
+ <div class="st">Надбавка розницы <span class="edit">20 % (рекомендовано) ✏️</span></div>
+ <div class="st">Стоимость маршрута<i>— $</i></div>
+ <div class="lbl">Получено от клиента</div>
+ <div class="in">500 $</div>
+ <div class="f" style="margin-top:6px"><label>Способ оплаты — пишет менеджер</label><div class="in">Наличные, офис в Рустави</div></div>
+ <div class="file">📎 Прикрепить фото оплаты</div>
+ <div class="btn">💰 Отправить оплату на подтверждение</div>
+ <div class="rule">Сначала получение денег и подтверждение владельцем. Заявка вступает в работу только после подтверждения. Без внесённой суммы заявка не создаётся.</div>
+</div></div>
+
+<div><div class="cap">3 · CRM-бот владельца → всё автоматически<br>после «Подтвердить»</div>
+<div class="ph tg">
+ <div class="bar">UA ART CRM<small>бот · BETA</small></div>
+ <div class="msg"><div class="h">💰 Оплата на подтверждение</div>
+  Внёс: <b>Олег</b> · Клиент: <b>Иван Петренко</b><br>Toyota Camry 2021 · VIN …123456<br>
+  Сумма: <b>500 $</b> · «Наличные, офис в Рустави»
+  <div class="pic">📷 фото оплаты</div><div class="time">7 дек, 15:02</div></div>
+ <div class="kb k2"><div>✅ Подтвердить</div><div>❌ Отклонить</div></div>
+ <div class="msg ok"><div class="h">✅ Подтверждено — сделано автоматически</div>
+  • заявка в работе, клиент в очереди на контейнер<br>
+  • создана Telegram-группа клиента<br>
+  • клиенту отправлено уведомление<br>
+  • в кабинете клиента: <span style="color:#86efac">● оплачено 500 $</span>
+  <div class="time">7 дек, 15:04</div></div>
+</div></div>
+
+</div></body></html>

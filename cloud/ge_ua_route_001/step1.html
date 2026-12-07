@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060d18;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e8edf5;padding:24px;width:880px}
+.wrap{display:flex;gap:24px;align-items:flex-start}
+.cap{font-size:13px;color:#f2c867;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700}
+.phone{width:404px;background:#0B1524;border:1px solid #2a3b55;border-radius:28px;padding:20px 16px 22px}
+h1{font-size:21px;line-height:1.25;font-weight:800}
+h1 b{color:#f2b544}
+.sub{font-size:12.5px;color:#9fb0c8;margin:6px 0 14px}
+.total{display:flex;gap:8px;margin-bottom:16px}
+.total div{flex:1;background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:8px 10px}
+.total small{display:block;font-size:10.5px;color:#9fb0c8;text-transform:uppercase;letter-spacing:.05em}
+.total b{font-size:14px;color:#f2c867}
+.line{position:relative;padding-left:34px}
+.line:before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:linear-gradient(#f2b544,#2a3b55)}
+.st{position:relative;margin-bottom:8px}
+.n{position:absolute;left:-34px;top:2px;width:28px;height:28px;border-radius:50%;background:#14233a;border:2px solid #2a3b55;color:#9fb0c8;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.st.on .n{background:#f2b544;border-color:#f2b544;color:#0B1524}
+.st.done .n{background:#4ade80;border-color:#4ade80;color:#0B1524}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.t{font-size:13.5px;font-weight:600}
+.t i{display:block;font-style:normal;font-size:10.5px;color:#7f91ab;font-weight:500;letter-spacing:.03em}
+.d{font-size:12px;color:#f2c867;white-space:nowrap;font-weight:700}
+.card{background:#14233a;border:1px solid #c9a24a;border-radius:16px;padding:13px;margin:4px 0 10px}
+.card h3{font-size:15px;margin-bottom:2px}
+.en{font-size:10.5px;color:#c9a24a;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.opt{display:flex;gap:6px;margin-bottom:10px}
+.opt div{flex:1;border:1px solid #2a3b55;border-radius:10px;padding:7px 8px;font-size:11.5px;color:#c7d3e4;background:#0f1d31}
+.opt b{display:block;color:#fff;font-size:12.5px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kv div{background:#0f1d31;border-radius:10px;padding:7px 9px}
+.kv small{display:block;font-size:10px;color:#7f91ab;text-transform:uppercase;letter-spacing:.05em}
+.kv b{font-size:13px}
+.kv .p{color:#f2c867}
+.note{font-size:10.5px;color:#7f91ab;margin-top:8px}
+.pay{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:20px}
+.green{background:rgba(74,222,128,.14);color:#86efac;border:1px solid #4ade80}
+.wait{background:rgba(242,181,68,.12);color:#fcd34d;border:1px solid #c9a24a}
+.car{display:flex;justify-content:space-between;background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:9px 11px;margin-bottom:12px}
+.car b{font-size:14px}.car small{display:block;color:#7f91ab;font-size:11px}
+.media{display:flex;gap:6px;margin-top:10px}
+.ph{width:58px;height:44px;border-radius:8px;background:linear-gradient(135deg,#1c2f4a,#2a3b55);display:flex;align-items:center;justify-content:center;font-size:18px}
+.docs{margin-top:10px;font-size:12px;color:#c7d3e4;background:#0f1d31;border-radius:10px;padding:8px 10px}
+.tg{margin-top:12px;background:#17212b;border-radius:14px;padding:10px 12px;font-size:12px;border-left:3px solid #2aabee}
+.tg b{color:#5ec2f2}
+.btn{margin-top:14px;text-align:center;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:800;border-radius:12px;padding:12px;font-size:14px}
+</style></head><body>
+<div class="wrap">
+
+<div>
+<div class="cap">1 · Сайт — бачать усі, ще до покупки</div>
+<div class="phone">
+ <h1>Доставка авто<br><b>Грузія → Україна</b></h1>
+ <div class="sub">Мультимодальна доставка: автовоз · контейнер · пором · автоконтейнеровоз</div>
+ <div class="total"><div><small>Етапів</small><b>9</b></div><div><small>Ціни</small><b>опт / роздріб</b></div></div>
+ <div class="line">
+  <div class="st on"><div class="n">1</div>
+   <div class="card">
+    <h3>Прийом авто в Грузії</h3>
+    <div class="en">Pick-up · Inland haulage to Poti</div>
+    <div class="opt"><div><b>Руставі</b>авторинок, офіс партнерів → автовоз до Поті</div><div><b>Поті</b>старт одразу в порту</div></div>
+    <div class="kv">
+     <div><small>Термін</small><b>1 день</b></div>
+     <div><small>Оплата</small><b>—</b></div>
+     <div><small>Ціна роздріб</small><b class="p">$ —</b></div>
+     <div><small>Ціна опт</small><b class="p">$ —</b></div>
+    </div>
+    <div class="note">Ціни оновлюються щомісяця. Термін 1 день — для старту з Руставі.</div>
+   </div>
+  </div>
+  <div class="st"><div class="n">2</div><div class="row"><div class="t">Поті: завантаження в контейнер<i>Container stuffing</i></div><div class="d">1 день</div></div></div>
+  <div class="st"><div class="n">3</div><div class="row"><div class="t">Поті → Батумі, морський термінал<i>Gate-in · Batumi terminal</i></div><div class="d">1 день</div></div></div>
+  <div class="st"><div class="n">4</div><div class="row"><div class="t">Пором Батумі → Варна<i>Sea freight · 2 відправлення на тиждень</i></div><div class="d">3 дні</div></div></div>
+  <div class="st"><div class="n">5</div><div class="row"><div class="t">Варна: подача контейнеровоза<i>Discharge · Truck pick-up</i></div><div class="d">1–2 дні</div></div></div>
+  <div class="st"><div class="n">6</div><div class="row"><div class="t">Варна → Одеса, митний термінал<i>Road haulage · Gate-in Odesa</i></div><div class="d">3–4 дні</div></div></div>
+  <div class="st"><div class="n">7</div><div class="row"><div class="t">Одеса: розмитнення<i>Customs clearance</i></div><div class="d">—</div></div></div>
+  <div class="st"><div class="n">8</div><div class="row"><div class="t">Одеса: вивантаження на майданчику<i>Container stripping</i></div><div class="d">—</div></div></div>
+  <div class="st"><div class="n">9</div><div class="row"><div class="t">Видача: Одеса · Київ (сертифікація) · вул. Перемоги, 20<i>Release · Delivery</i></div><div class="d">—</div></div></div>
+ </div>
+</div>
+</div>
+
+<div>
+<div class="cap">2 · Кабінет клієнта — його авто</div>
+<div class="phone">
+ <div class="car"><div><b>Приклад: Toyota Camry 2021</b><small>VIN 4T1B11HK5MU••••••</small></div><div><small>Контейнер</small><b>—</b></div></div>
+ <div class="line">
+  <div class="st on"><div class="n">1</div>
+   <div class="card">
+    <h3>Прийом авто в Грузії</h3>
+    <div class="en">Pick-up · Руставі → Поті</div>
+    <div class="kv">
+     <div><small>Термін</small><b>1 день</b></div>
+     <div><small>Ваша ціна</small><b class="p">$ —</b></div>
+    </div>
+    <div style="margin-top:10px"><span class="pay green">● Оплачено</span></div>
+    <div class="media"><div class="ph">📷</div><div class="ph">📷</div><div class="ph">📷</div></div>
+    <div class="note">Фото додав співробітник етапу</div>
+   </div>
+  </div>
+  <div class="st"><div class="n">2</div><div class="row"><div class="t">Поті: завантаження в контейнер</div><div class="d"><span class="pay wait">очікує</span></div></div></div>
+  <div class="st"><div class="n">3</div><div class="row"><div class="t">Поті → Батумі</div><div class="d"></div></div></div>
+  <div class="st"><div class="n">…</div><div class="row"><div class="t" style="color:#7f91ab">етапи 4–9</div><div class="d"></div></div></div>
+  <div class="st"><div class="n">✓</div><div class="row"><div class="t" style="color:#7f91ab">Дозволено до видачі</div><div class="d"></div></div></div>
+ </div>
+ <div class="docs">📎 Документи: 1 файл · назва вноситься вручну</div>
+ <div class="tg"><b>Telegram · UA ART</b><br>Етап 1 «Прийом авто в Грузії»: авто прийнято в Поті. 📷 3 фото.</div>
+</div>
+</div>
+
+</div>
+</body></html>
