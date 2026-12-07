@@ -1,0 +1,57 @@
+{
+  "always_on": [
+    {
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 3536.220066,
+    "next_reset_time": "2026-12-07T10:56:16+00:00"
+  },
+  "matches": 1,
+  "mode": "probe",
+  "now": "2026-12-07T05:13:55Z",
+  "remote_write_count": 0,
+  "run_id": "47754066709",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "GROUPDIAG-20261207",
+  "telegram": {
+    "bot_admin": true,
+    "bot_in": true,
+    "chats_same_title": 2,
+    "last": [
+      {
+        "code_ok": false,
+        "service": "",
+        "start_addressed": false,
+        "start_command": false,
+        "who": "bot"
+      },
+      {
+        "code_ok": true,
+        "service": "",
+        "start_addressed": true,
+        "start_command": true,
+        "who": "me"
+      },
+      {
+        "code_ok": false,
+        "service": "MessageActionChatCreate",
+        "start_addressed": false,
+        "start_command": false,
+        "who": "me"
+      }
+    ],
+    "members": 3,
+    "no_forwards": true
+  }
+}
