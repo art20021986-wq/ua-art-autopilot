@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_check_001/20261207.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "09be8a488a9fda7a8e6ca55283e214a0043439faffa381bd7dbeac94f0d4fb94",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "47752943367",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GROUPCHECK-20261207",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
