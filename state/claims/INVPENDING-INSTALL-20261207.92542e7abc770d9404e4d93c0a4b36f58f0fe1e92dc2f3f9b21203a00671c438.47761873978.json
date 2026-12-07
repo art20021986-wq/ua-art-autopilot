@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "38c951d6eb9c943ca7a2dd88a84bc26c046ae26461347b16dfa9ee7123279249",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-07T06:15:15Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-07T06:20:17Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "47761873978",
     "task_id": "INVPENDING-INSTALL-20261207",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-47761873978-92542e7abc770d94",
   "production_transaction_path": "state/transactions/INVPENDING-INSTALL-20261207.92542e7abc770d9404e4d93c0a4b36f58f0fe1e92dc2f3f9b21203a00671c438.47761873978.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-8d646c18917ab4a6-f51f11204e07aeb4",
   "receipt_path": "state/receipts/INVPENDING-INSTALL-20261207.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/invite_pending_001/ua_client_invite.py": "3d43d8bcebccaf9c357910227adb3e0433542bd36e3689d77296536ddb5436cd"
     }
   },
-  "updated_at": "2026-12-07T06:15:15Z"
+  "updated_at": "2026-12-07T06:20:17Z"
 }
