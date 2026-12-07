@@ -41,6 +41,8 @@ def report():
     if len(found) != 1:
         return value
     title = text.title(found[0]['name'])
+    linked = {abs(int(c['chat_id'])) for c in alerts.contacts() if c.get('chat_id')}
+    value['code_waiting'] = bool(found[0].get('code'))
     session = work._load().get('session')
     if not session:
         value['work'] = 'off'
@@ -53,7 +55,7 @@ def report():
         try:
             me = await client.get_me()
             bot = await client.get_entity(work.BOT)
-            out = {'chats_same_title': 0}
+            out = {'chats_same_title': 0, 'groups': []}
             async for dialog in client.iter_dialogs(limit=60):
                 if not dialog.is_group or (dialog.name or '') != title:
                     continue
@@ -61,7 +63,10 @@ def report():
                 full = await client(functions.messages.GetFullChatRequest(dialog.entity.id))
                 people = full.full_chat.participants.participants
                 ids = {p.user_id for p in people}
-                out.update(members=len(people), bot_in=bot.id in ids,
+                g = {}
+                out['groups'].append(g)
+                g.update(created=stamp(dialog.entity.date.timestamp()), linked=dialog.entity.id in linked, members=len(people),
+                         bot_in=bot.id in ids,
                            bot_admin=any(p.user_id == bot.id and type(p).__name__ == 'ChatParticipantAdmin' for p in people),
                            no_forwards=bool(getattr(dialog.entity, 'noforwards', False)))
                 last = []
@@ -71,8 +76,10 @@ def report():
                     last.append({'who': who, 'start_command': words.startswith('/start'),
                                  'start_addressed': words.startswith('/start@' + work.BOT),
                                  'code_ok': bool(re.fullmatch(r'/start@\w+ [A-Za-z0-9_-]{16}', words)),
+                                 'bot_reply': ('bad_code' if words == text.TEXT['bad_code'] else 'hello' if words.startswith('🛡')
+                                               else 'other') if who == 'bot' else '',
                                  'service': type(getattr(m, 'action', None)).__name__ if getattr(m, 'action', None) else ''})
-                out['last'] = last
+                g['last'] = last
             return out
         finally:
             await client.disconnect()
