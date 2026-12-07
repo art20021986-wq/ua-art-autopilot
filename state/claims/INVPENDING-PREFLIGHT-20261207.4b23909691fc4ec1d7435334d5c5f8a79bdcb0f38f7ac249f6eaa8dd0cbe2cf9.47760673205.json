@@ -1,0 +1,62 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVPENDING-PREFLIGHT-20261207.4b23909691fc4ec1d7435334d5c5f8a79bdcb0f38f7ac249f6eaa8dd0cbe2cf9.json",
+  "autostart_ledger_sha256": "7fc3d424b4de012fc1f7299ed29e2264663ef75d5ada22348b725a20de45d0a4",
+  "autostart_source_commit": "b5c3df2dd6bc02708f81db009a47a59d6dc166b7",
+  "created_at": "2026-12-07T06:04:15Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-07T06:10:16Z",
+  "heartbeat_at": "2026-12-07T06:10:16Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "47760673205",
+    "task_id": "INVPENDING-PREFLIGHT-20261207",
+    "task_sha256": "4b23909691fc4ec1d7435334d5c5f8a79bdcb0f38f7ac249f6eaa8dd0cbe2cf9"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-d49cc3b91f497757-192dab55e6966cbd",
+  "receipt_path": "state/receipts/INVPENDING-PREFLIGHT-20261207.json",
+  "receipt_sha256": "1450bb13e67cb8a32d1a6f24b35aed71daa9fd3626ef1ad4bee4f4afc9aafb02",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/INVPENDING-PREFLIGHT-20261207.json",
+  "request_sha256": "4b23909691fc4ec1d7435334d5c5f8a79bdcb0f38f7ac249f6eaa8dd0cbe2cf9",
+  "resource_locks": [
+    "PATH_SCOPE:d49cc3b91f497757"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "177a683bd8ab72a10f396cf61778c07555fa6ced",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90779017216,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.42
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "f872b1a7766745080be550a4e34d477d2cf892d26887ff843a45d0b05a80c839",
+    "file_sha256": {
+      "cloud/invite_pending_001/candidate_builder.py": "431a35cd4d7ba872653592feeee3b625a953e2009a265fa42b25d26c322fddfc",
+      "cloud/invite_pending_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/invite_pending_001/deployment_bootstrap.py": "451178947a00a19cd597e8ea2ae60bfbb9dc8e790f0e99ed9d5e3a5bf6cb58d1",
+      "cloud/invite_pending_001/deployment_remote.py": "fb43f726a926ecfdd8e169f04b102af6c686f8725bec603047879f1cf6374e74",
+      "cloud/invite_pending_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/invite_pending_001/deployment_transport.py": "9881f3714ce873362d4d4b7263802bcb2d7c05000eb3025111178685f9485e3c",
+      "cloud/invite_pending_001/make_release.py": "589d391686274091f93f2a24fd3d1cf8e0558fb9c7285002554b22a6a9520762",
+      "cloud/invite_pending_001/release_constants.py": "61994511f13068301abfd243cc6987327ce540c66887346c546112bcc49f003e",
+      "cloud/invite_pending_001/test_deployment.py": "0c3da317356f4f2ca503677726250af68b803f44eac6f4da169ae1ef9731b2e1",
+      "cloud/invite_pending_001/ua_client_invite.py": "3d43d8bcebccaf9c357910227adb3e0433542bd36e3689d77296536ddb5436cd"
+    }
+  },
+  "updated_at": "2026-12-07T06:10:16Z"
+}
