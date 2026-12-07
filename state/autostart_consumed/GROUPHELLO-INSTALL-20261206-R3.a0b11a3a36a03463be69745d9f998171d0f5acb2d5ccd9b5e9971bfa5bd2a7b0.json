@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-07T03:19:57Z",
+  "created_at": "2026-12-07T03:18:35Z",
+  "expires_at": "2026-12-07T05:08:35Z",
+  "launch_path": "tasks/launch/AUTO-GROUPHELLO-INSTALL-20261206-R3-20261207T031835Z.json",
+  "launch_sha256": "39703ab207b386eebee49c650b6c35f490e14c53f6654885a0c0b5b73a136710",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "grouphello-install-20261206-r3-20261207t031835z",
+  "nonce_reservation_path": "state/autostart_nonces/grouphello-install-20261206-r3-20261207t031835z.json",
+  "nonce_reservation_sha256": "94be6b29b45c5d10e3a257167e222b804458b4f5c1c0493cef062d24afb5ece2",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/GROUPHELLO-INSTALL-20261206-R3.production.json",
+  "production_approval_sha256": "de3d5f952cf6780124986c3eb68be25f9a466f8df25896d51d60f8abffe46a91",
+  "production_required": true,
+  "request_path": "tasks/requests/GROUPHELLO-INSTALL-20261206-R3.json",
+  "request_sha256": "a0b11a3a36a03463be69745d9f998171d0f5acb2d5ccd9b5e9971bfa5bd2a7b0",
+  "request_subject_sha256": "5ef868446f0ecf853f4547d56834996c69b894e4099178536d658602a7f2c1b3",
+  "run_id": "47741539384",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "f98a39413e41e6518d64175380298727de99a044",
+  "status": "CONSUMED",
+  "task_id": "GROUPHELLO-INSTALL-20261206-R3"
+}
