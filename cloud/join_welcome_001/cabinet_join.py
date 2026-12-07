@@ -24,12 +24,13 @@ FONTS = ('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&f
 TEXT = {
     'or': ['Входили через Google раніше? Увійдіть так само:', 'Входили через Google раньше? Войдите так же:',
            'Google-ით შედიოდით? შედით ასევე:'],
+    'link': ['група в Telegram', 'группа в Telegram', 'група в Telegram'],
     'welcome': ['👋 Ласкаво просимо, {n}!', '👋 Добро пожаловать, {n}!', '👋 Ласкаво просимо, {n}!'],
-    'group': ['Ваша група в Telegram {g} вже створена — туди надходитимуть автомобілі, що підходять під ваші '
+    'group': ['Ваша {g} вже створена — туди надходитимуть автомобілі, що підходять під ваші '
               'критерії. Задайте автопідбір нижче, і перші авто прийдуть у групу.',
-              'Ваша группа в Telegram {g} уже создана — туда будут приходить автомобили, подходящие под ваши '
+              'Ваша {g} уже создана — туда будут приходить автомобили, подходящие под ваши '
               'критерии. Задайте автоподбор ниже, и первые авто придут в группу.',
-              'Ваша група в Telegram {g} вже створена — туди надходитимуть автомобілі, що підходять під ваші '
+              'Ваша {g} вже створена — туди надходитимуть автомобілі, що підходять під ваші '
               'критерії. Задайте автопідбір нижче, і перші авто прийдуть у групу.'],
     'soon_group': ['Вашу групу в Telegram підключить менеджер — посилання прийде вам. Автопідбір можна задати вже зараз нижче.',
                    'Вашу группу в Telegram подключит менеджер — ссылка придёт вам. Автоподбор можно задать уже сейчас ниже.',
@@ -151,7 +152,7 @@ SCRIPT = (
     'function welcome(){var w;try{w=JSON.parse(sessionStorage.getItem(KEY)||"null");}catch(e){}if(!w)return;'
     'document.addEventListener("ua-cab-data",function(){var at=$("cab-search");if(!at||$("cab-welcome"))return;'
     'var box=el("div");box.id="cab-welcome";box.appendChild(el("h2",null,t("welcome",{n:w.name})));'
-    'var p=el("p");box.appendChild(p);if(w.invite){var parts=t("group",{g:"\u0001"}).split("\u0001"),a=el("a",null,"«"+w.title+"»");'
+    'var p=el("p");box.appendChild(p);if(w.invite){var parts=t("group",{g:"\u0001"}).split("\u0001"),a=el("a",null,t("link"));'
     'a.href=w.invite;a.target="_blank";a.rel="noopener";p.appendChild(document.createTextNode(parts[0]));p.appendChild(a);'
     'p.appendChild(document.createTextNode(parts[1]||""));}else p.textContent=t("soon_group");at.parentNode.insertBefore(box,at);'
     'var m=/^https:\\/\\/t\\.me\\/\\+([A-Za-z0-9_-]+)$/.exec(w.invite||"");if(m)setTimeout(function(){location.href="tg://join?invite="+m[1];},800);'
