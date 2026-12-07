@@ -41,6 +41,12 @@ def report():
     if len(found) != 1:
         return value
     title = text.title(found[0]['name'])
+    names = [w for w in str(found[0]['name']).split() if len(w) > 1]
+
+    def mask(words):  # the client's name never goes into the report
+        for w in names:
+            words = words.replace(w, '<name>')
+        return re.sub(r'\+?\d[\d ]{7,}', '<number>', words)
     linked = {abs(int(c['chat_id'])) for c in alerts.contacts() if c.get('chat_id')}
     value['code_waiting'] = bool(found[0].get('code'))
     session = work._load().get('session')
@@ -78,6 +84,7 @@ def report():
                                  'code_ok': bool(re.fullmatch(r'/start@\w+ [A-Za-z0-9_-]{16}', words)),
                                  'bot_reply': ('bad_code' if words == text.TEXT['bad_code'] else 'hello' if words.startswith('🛡')
                                                else 'other') if who == 'bot' else '',
+                                 'bot_text': mask(words)[:160] if who == 'bot' else '',
                                  'service': type(getattr(m, 'action', None)).__name__ if getattr(m, 'action', None) else ''})
                 g['last'] = last
             return out

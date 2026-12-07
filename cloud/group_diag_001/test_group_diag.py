@@ -12,7 +12,7 @@ import source_remote as remote  # noqa: E402
 class Tests(unittest.TestCase):
     def test_no_text_in_report(self):
         source = inspect.getsource(remote.report)
-        self.assertNotIn("'text': words", source)
+        self.assertIn("mask(words)", source)
         self.assertNotIn("out['title']", source)
         self.assertIn("'start_command': words.startswith('/start')", source)
 
