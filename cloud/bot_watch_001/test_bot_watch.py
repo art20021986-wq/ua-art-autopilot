@@ -127,6 +127,13 @@ class SignTests(unittest.TestCase):
         self.assertEqual(len(recent), 1)
         self.assertNotIn('2026-11-22 |', text)
 
+    def test_incomplete_log_is_noted(self):
+        days = {'2026-11-2%d' % n: day() for n in range(1, 6)}
+        days['2026-11-25'] = day(beacons=7, recorded=64)
+        text, recent = render.markdown(days, 'Отчёт', '9')
+        self.assertIn('Журнал сервера неполный за 2026-11-25', text)
+        self.assertEqual(recent, [])
+
     def test_old_sign_is_not_repeated(self):
         days = {'2026-11-2%d' % n: day() for n in range(1, 6)}
         days['2026-11-23'] = day(heavy=1)
