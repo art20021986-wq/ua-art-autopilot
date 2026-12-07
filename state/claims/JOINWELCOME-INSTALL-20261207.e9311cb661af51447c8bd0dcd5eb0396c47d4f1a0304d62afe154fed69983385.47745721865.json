@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "1d5d6ab152dd568caf2d4bcdda01316cb660d51c2f47d528d368139ba2f8dac0",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-07T04:04:06Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-07T04:09:25Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "47745721865",
     "task_id": "JOINWELCOME-INSTALL-20261207",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-47745721865-e9311cb661af5144",
   "production_transaction_path": "state/transactions/JOINWELCOME-INSTALL-20261207.e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385.47745721865.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-422590d3268ea00e-4ddf6e203a70c1c9",
   "receipt_path": "state/receipts/JOINWELCOME-INSTALL-20261207.json",
   "receipt_validation_status": "PENDING",
@@ -95,5 +95,5 @@
       "cloud/join_welcome_001/test_deployment.py": "ab683bfd1ac6d3c26572a34a7180bd496e7e076e73c5f62b8ac30f51aeab6d00"
     }
   },
-  "updated_at": "2026-12-07T04:04:06Z"
+  "updated_at": "2026-12-07T04:09:25Z"
 }
