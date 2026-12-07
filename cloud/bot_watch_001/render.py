@@ -44,6 +44,10 @@ def markdown(days, title, run_id, last=3, alert_days=2):
         lines.append('- %s: %s' % (day, text))
     if recent:
         lines.append('')
+    gaps = [day for day in shown if days[day]['recorded'] > 20 and days[day]['recorded'] > 2 * days[day]['beacons']]
+    if gaps:  # the counter stored more events than the server log shows: the log is incomplete
+        lines += ['Журнал сервера неполный за %s: счётчик записал больше, чем видно в журнале — цифры запросов занижены.'
+                  % ', '.join(gaps), '']
     lines += ['| День (UTC) | Запросов всего | Адресов | Честные роботы | Страниц у людей | Самый активный адрес (страниц) | '
               'Ошибки сервера | Отметки счётчика / записано | Заявки |',
               '|---|---|---|---|---|---|---|---|---|']
