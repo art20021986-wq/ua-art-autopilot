@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/kw_metrics_001/keywords-20261207.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "7756b89f1ed0f88121b95b8e5e91e631751fbc8fbe965f64516f142efb75f7a3",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "47744888302",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "KW-METRICS-20261207",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

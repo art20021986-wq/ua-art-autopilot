@@ -7,21 +7,23 @@
   "created_at": "2026-12-07T03:56:16Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-07T03:56:16Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-07T04:00:52Z",
+  "heartbeat_at": "2026-12-07T04:00:52Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "47744888302",
     "task_id": "KW-METRICS-20261207",
     "task_sha256": "7756b89f1ed0f88121b95b8e5e91e631751fbc8fbe965f64516f142efb75f7a3"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-11e6e8dd1da8f756-1786ea56f39e62dc",
   "receipt_path": "state/receipts/KW-METRICS-20261207.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "319a89101639b5a689f11d57739939cceb444be4a84d128b0de49d3752addd90",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/KW-METRICS-20261207.json",
   "request_sha256": "7756b89f1ed0f88121b95b8e5e91e631751fbc8fbe965f64516f142efb75f7a3",
   "resource_locks": [
@@ -29,8 +31,29 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "188425a7e46090df1b09923d7cf2e262f5f66b74",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90784755712,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.416
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-07T03:56:16Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "53c7fd01b571d27df44d41a355f27e02c444cae0cfcfcfd082951c68bbed9c93",
+    "file_sha256": {
+      "cloud/kw_metrics_001/bootstrap.py": "90b0b89c5440b51f6c9b06fffd30c3431b8fddaf97febf14178a21cca20de0db",
+      "cloud/kw_metrics_001/keywords.py": "b2c7f61fa127b08e3f92e2d44d618d5d13e1528c2eda827ea4391c3d2afc4d5a",
+      "cloud/kw_metrics_001/make_request.py": "167ce672e0600a33df38d03a1b7e6884ac0f5c0a60c1f3e9f002fb8d9c962755",
+      "cloud/kw_metrics_001/source_check.py": "e7f3abd481699da7ab5edda3c7039993679f8d3c96075f0297ad5a1f9d2caedc",
+      "cloud/kw_metrics_001/source_remote.py": "55946330c611c9d4b4e056e5389aba04aed49148eb72ae49e2a4b7a08ae2d75e",
+      "cloud/kw_metrics_001/test_kw_metrics.py": "a7ce9ae4f050567e20ec9a8be0f45be8f3cae177af8bacdefa07f33aa27344c5",
+      "cloud/kw_metrics_001/transport.py": "16ef3f153f55be7f266b09d6507e1d0fb905cedc34f6f89ebf9e30d43c0e7caa"
+    }
+  },
+  "updated_at": "2026-12-07T04:00:52Z"
 }
