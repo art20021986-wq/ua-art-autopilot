@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/KW-METRICS-20261207.7756b89f1ed0f88121b95b8e5e91e631751fbc8fbe965f64516f142efb75f7a3.json",
+  "autostart_ledger_sha256": "9bc4420b22b6437088b8f734e38f10701567ac183b140dc580c92ddd162a6acf",
+  "autostart_source_commit": "c1c9c5e1a94c7f731f948e26067c088d2ad63036",
+  "created_at": "2026-12-07T03:56:16Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47744888302",
+    "task_id": "KW-METRICS-20261207",
+    "task_sha256": "7756b89f1ed0f88121b95b8e5e91e631751fbc8fbe965f64516f142efb75f7a3"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-11e6e8dd1da8f756-1786ea56f39e62dc",
+  "request_path": "tasks/requests/KW-METRICS-20261207.json",
+  "resource_locks": [
+    "PATH_SCOPE:11e6e8dd1da8f756"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
