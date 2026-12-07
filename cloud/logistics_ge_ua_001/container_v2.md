@@ -61,8 +61,8 @@ Mariya Nenova, m.nenova@demetra-tt.com (копия office@demetra-tt.com), +359 
 
 Итого: Болгария 11, Украина 7, Румыния 3.
 
-## 4. Тексты писем — версия 07.12 (контейнеровоз, с учётом ответа Demetra)
-Языки (владелец 07.12): Болгария — рус + болг + англ; Украина — укр + англ; Румыния — рус + рум + англ (не уточнено).
+## 4. Тексты писем — версия 07.12 (контейнеровоз, с учётом ответа Demetra) — УТВЕРЖДЕНО владельцем 07.12
+Языки (владелец 07.12): Болгария — рус + болг + англ; Украина — укр + англ; Румыния — рус + рум + англ (утверждено).
 Тема: «Запрос ставки: 40' контейнер Варна / Констанца → Одесса, от 10 контейнеров в месяц / Rate request: 40' container Varna / Constanța → Odesa, 10+ containers per month».
 
 ### 4.1 Русский
@@ -174,7 +174,44 @@ Artem Borovynskyi, Director, UA ART Company
 +38 099 222 2002 (WhatsApp)
 
 ### 4.5 Română
-(обновить под эту версию после утверждения владельцем)
+Bună ziua!
+
+Compania UA ART Company solicită o ofertă de preț pentru transport cu camion portcontainer.
+
+Marfa — autoturisme într-un container de 40 de picioare (40' DC / HC). Volum — de la 10 containere pe lună.
+Ruta: portul Varna (Bulgaria) sau portul Constanța (România) → Odesa (Ucraina), terminalul de containere „Lisky”.
+
+Ce știm de la un expeditor din Varna:
+- pentru transport se întocmește declarația de tranzit T1 până la ieșirea din UE;
+- transportatorul trebuie să aibă un număr EORI valabil;
+- pentru scoaterea containerului în Ucraina este necesar acordul liniei maritime.
+
+Vă rugăm să ne comunicați:
+1. Prețul transportului unui container de 40' din Varna și din Constanța, separat, și ce include.
+2. Dacă întocmiți T1 (singuri sau printr-un partener) și dacă aveți număr EORI.
+3. Dacă ne ajutați să obținem acordul liniei maritime pentru scoaterea containerului în Ucraina; cine și unde returnează containerul gol și cât costă.
+4. Dacă aveți marfă de retur din Ucraina și care ar fi prețul în acest caz.
+5. Termenul de livrare și cea mai apropiată dată de încărcare.
+6. Ce documente sunt necesare din partea noastră.
+
+Suntem interesați de o colaborare pe termen lung.
+
+Cu stimă,
+Artiom Borovinski, director, UA ART Company
++38 099 222 2002 (WhatsApp)
+
+### 4.6 Благодарность Demetra TT (ответом в их переписке, кому: m.nenova@demetra-tt.com, копия office@demetra-tt.com) — ждёт «да»
+Тема: RE: Запрос ставки: 40' контейнер Варна → Одесса (терминал «Лиски»)
+
+Здравствуйте, Мария!
+
+Большое спасибо за быстрый и подробный ответ. Ваша информация о транзитной декларации T1, номере EORI перевозчика и согласии контейнерной линии нам очень помогла — мы учли её в нашей схеме перевозки.
+
+Будем рады обратиться к вам за оформлением T1 в Варне, когда найдём перевозчика до Украины.
+
+С уважением,
+Артём Боровинский, директор UA ART Company
++38 099 222 2002 (WhatsApp)
 
 ## 5. График отправки (с uaart.llc@outlook.com)
 По одному письму, не больше 5 в сутки, около 3 в час (раз в 20 минут), 5 дней. Каждый день — только если за последние 24 часа с ящика ушло меньше 15 писем (запас под срочные письма владельца). Время — Тбилиси.
