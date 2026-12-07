@@ -1,3 +1,5 @@
+GSC weekly 2026-12-07 (routine): report GSC-REPORT-20261207 (other session, 02:48 UTC) used, no new run. 28 days: 37 clicks / 1042 impressions (prev. 29 / 1022). Index 64/69 checked (8 uk SEO pages skipped by the time budget); not indexed: copies ru/UA-0003, ua+ru/UA-0004, Mercedes E-Class ru, usa.html. Owner asked to Request indexing for 5 URLs. No site/CRM write.
+
 ПРИГЛАШЕНИЕ ПО ТЕЛЕФОНУ + ПРИВЕТСТВИЕ + КАБИНЕТ ПОСЛЕ ВХОДА УСТАНОВЛЕНЫ (сессия 51, 06–07.12):
 - INVPHONE-INSTALL-20261206 (владелец «Да» ff9241e8): телефон с пробелами/невидимыми знаками iPhone принимается; поле «Telegram @нік або телефон»; без ника номер проверяется рабочим Telegram до выдачи ссылки. kabinet → b8646c44.
 - JOINTEXT-INSTALL-20261206, затем JOINWELCOME-INSTALL-20261207 (владелец «Да» d0931975, 6355b156): после входа по приглашению клиент сразу в кабинете — «👋 Ласкаво просимо, <ім'я>!», «Ваша група в Telegram вже створена…»; Telegram с группой открывается сам (tg://join). kabinet → 39e375ad (join-v4).
