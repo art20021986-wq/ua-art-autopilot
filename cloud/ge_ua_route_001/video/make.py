@@ -1,11 +1,12 @@
 """Builds the staff video: slides (render.js) + voice (piper, local) + ffmpeg.
 
-Usage: python3 make.py <outdir> <voice.onnx>
+Usage: python3 make.py <outdir> <voice.onnx> [slides|slides_client]
 Needs: pip piper-tts, a Russian piper voice (ru_RU-irina-medium), ffmpeg, playwright.
 """
-import json, os, subprocess, sys, wave
+import importlib, json, os, subprocess, sys, wave
 
-from slides import SLIDES
+SCRIPT = sys.argv[3] if len(sys.argv) > 3 else 'slides'
+SLIDES = importlib.import_module(SCRIPT).SLIDES
 
 OUT, VOICE = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,7 +34,7 @@ for k, s in enumerate(SLIDES):
     parts.append(mp4)
 lst = os.path.join(OUT, 'list.txt')
 open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
-final = os.path.join(OUT, 'ge_ua_presentation.mp4')
+final = os.path.join(OUT, 'ge_ua_' + SCRIPT + '.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy',
                 '-movflags', '+faststart', final], check=True)
 print(final)
