@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-07T03:57:01Z",
+  "created_at": "2026-12-07T03:55:35Z",
+  "expires_at": "2026-12-07T05:45:35Z",
+  "launch_path": "tasks/launch/AUTO-JOINWELCOME-INSTALL-20261207-20261207T035535Z.json",
+  "launch_sha256": "1db253ec8ba7a2c1f8971bf46bc8dc58a401a3c739c60bce8ad97bc5f7b8fce8",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "joinwelcome-install-20261207-20261207t035535z",
+  "nonce_reservation_path": "state/autostart_nonces/joinwelcome-install-20261207-20261207t035535z.json",
+  "nonce_reservation_sha256": "ffd13aa10d0251507b833325f84d1ff5277bdb30cea76a3b68f543c3e673059b",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/JOINWELCOME-INSTALL-20261207.production.json",
+  "production_approval_sha256": "6d63eb8decda5ec38cb36b14437f8eb506fe5ff4d4b1159d884269f4c71ac5f4",
+  "production_required": true,
+  "request_path": "tasks/requests/JOINWELCOME-INSTALL-20261207.json",
+  "request_sha256": "e9311cb661af51447c8bd0dcd5eb0396c47d4f1a0304d62afe154fed69983385",
+  "request_subject_sha256": "b15b03e60818defad03716675acef775ea495c4730cce22b5bcb563517a7ebfd",
+  "run_id": "47745721865",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "5166698eeb391e5b4a210147cb13af19b4159c51",
+  "status": "CONSUMED",
+  "task_id": "JOINWELCOME-INSTALL-20261207"
+}
