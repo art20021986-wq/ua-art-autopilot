@@ -13,11 +13,12 @@ import source_remote as remote  # noqa: E402
 
 
 class RemoteTests(unittest.TestCase):
-    def test_ad_is_varna_only_one_way(self):
+    def test_ad_matches_approved_return_load(self):
         text = remote.ad()
         self.assertIn('Варна', text)
+        self.assertIn('Одесса', text)
         self.assertIn('Лиски', text)
-        self.assertIn('без возврата', text)
+        self.assertIn('2 000 $', text)
         self.assertNotIn('Констанц', text)
         self.assertNotIn('[', text)
 
