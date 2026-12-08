@@ -54,9 +54,11 @@ def stamp(seconds):
 
 
 def mask(line):
-    """One structural line, safe to publish: Telegram tokens and any run of 4+ digits removed."""
+    """One structural line, safe to publish: tokens, 4+ digit runs AND every string literal's contents removed."""
     line = TOKEN.sub('<token>', line)
     line = LONGNUM.sub('<num>', line)
+    line = re.sub(r'"[^"\n]*"', '"<str>"', line)      # no raw quoted contents (a hard-coded url/key without digits)
+    line = re.sub(r"'[^'\n]*'", "'<str>'", line)
     return line.strip()[:160]
 
 
