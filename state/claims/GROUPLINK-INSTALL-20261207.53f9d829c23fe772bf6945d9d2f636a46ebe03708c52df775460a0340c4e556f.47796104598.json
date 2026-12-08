@@ -16,6 +16,15 @@
       "retries_remaining": 1,
       "retry_allowed": false,
       "signature": "b29ebdb49f94f290"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T04:41:01Z",
+      "class": "UNKNOWN",
+      "message": "Coordinator retire: run 47796104598 ended in EMERGENCY_HALT at execute/critical/prepare (production queue) before any backup, transaction or write; HALT lifted 2026-12-08, claim retired to terminal to release the stale PATH_SCOPE lock.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "cc57a3bc8d3e08ce"
     }
   ],
   "heartbeat_at": "2026-12-07T10:04:37Z",
@@ -42,6 +51,6 @@
   "source_commit": "0b865a32fc81fa7d003047b65b634017f0c27742",
   "storage_preflight_status": "PENDING",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-07T10:06:45Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T04:41:01Z"
 }
