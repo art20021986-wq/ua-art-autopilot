@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="caption" content="Формирование контейнера · откуда паром (Поти или Батуми) и куда (Варна или Констанца)"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="caption" content="Формирование контейнера · путь каждой машины, порт погрузки, порт парома и куда паром"><style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#060d18;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e8edf5;padding:24px;width:900px}
 .wrap{display:flex;gap:22px;align-items:flex-start}
@@ -107,20 +107,26 @@ h2 b{color:#f2b544}
 .hl{color:#f2c867}
 </style></head><body><div class="wrap">
 
-<div><div class="cap">1 · Сформировать контейнер — маршрут<br>кабинет владельца · Олег</div>
+<div><div class="cap">1 · Сформировать контейнер — маршрут<br>кабинет владельца · Олег, Зина, Оля</div>
 <div class="ph site">
  <div class="beta">BETA</div>
  <h2>📦 Новый <b>контейнер</b> · № 001</h2>
+ <div class="lbl">Путь каждой машины до порта погрузки</div>
+ <div class="rt on"><b>Toyota Camry 2021</b> · Иван Петренко<small>Откуда: Рустави, авторынок → через: <b class="hl">Батуми, парковка</b> → Поти</small></div>
+ <div class="rt on"><b>Kia K5 2022</b> · Андрей Коваль<small>Откуда: <b class="hl">Батуми, парковка</b> → Поти · без промежуточного пункта</small></div>
+ <div class="rt"><b>Hyundai Tucson 2021</b> · Андрей Коваль<small>Откуда: Поти, площадка — уже в порту</small></div>
+ <div class="lbl">Где грузим в контейнер</div>
+ <div class="two"><div class="rt on"><b>Поти</b></div><div class="rt"><b>Батуми</b></div></div>
  <div class="lbl">Откуда идёт паром</div>
- <div class="two"><div class="rt"><b>Поти</b><small>этап 3 не нужен</small></div><div class="rt on"><b>Батуми</b><small>этап 3 — контейнеровоз Поти → Батуми</small></div></div>
+ <div class="two"><div class="rt on"><b>Поти</b><small>этап 3 не нужен</small></div><div class="rt"><b>Батуми</b><small>этап 3 — контейнер Поти → Батуми</small></div></div>
  <div class="lbl">Куда идёт паром</div>
- <div class="rt"><b>🇧🇬 Через Варну, Болгария</b><small>Паром → Варна · Варна → Одесса контейнеровозом</small></div>
- <div class="rt on"><b>🇷🇴 Через Констанцу, Румыния</b><small>Паром → Констанца · Констанца → Одесса контейнеровозом</small></div>
+ <div class="two"><div class="rt"><b>🇧🇬 Варна</b><small>Варна → Одесса</small></div><div class="rt on"><b>🇷🇴 Констанца</b><small>Констанца → Одесса</small></div></div>
+ <div class="rule">Варианты любые: Рустави → Поти, Рустави → Батуми, с парковки Батуми → Поти, Рустави → Батуми → Поти. Этап 3 появляется, только если порт погрузки и порт парома разные.</div>
  <div class="lbl">Этапы контейнера — по выбранному маршруту</div>
- <div class="st">1. Забор с паркинга и доставка в порт Поти<i>1 д</i></div>
+ <div class="st">1. Доставка машин в порт Поти · по пути каждой<i>1–2 д</i></div>
  <div class="st">2. Загрузка в контейнер, Поти<i>1 д</i></div>
- <div class="st">3. Доставка на морской терминал Батуми<i>1 д</i></div>
- <div class="st"><span>4. Паром Батуми → <b class="hl">Констанца</b></span><i>3 д</i></div>
+ <div class="st" style="color:#5d6f88"><span>3. Между портами — не нужен</span><i>—</i></div>
+ <div class="st"><span>4. Паром Поти → <b class="hl">Констанца</b></span><i>3 д</i></div>
  <div class="st"><span>5. Выгрузка с парома и подача контейнеровоза, <b class="hl">Констанца</b></span><i>1–2 д</i></div>
  <div class="st"><span>6. <b class="hl">Констанца</b> → Одесса, контейнеровоз</span><i>2–3 д</i></div>
  <div class="st">7. Таможенное оформление, Одесса<i>1 д</i></div>
@@ -129,19 +135,20 @@ h2 b{color:#f2b544}
  <div class="btn">✅ Сформировать — клиентам уйдут уведомления</div>
 </div></div>
 
-<div><div class="cap">2 · Клиент — Telegram-группа и кабинет<br>маршрут виден сразу</div>
+<div><div class="cap">2 · Клиент — Telegram-группа и кабинет<br>видит только свой маршрут</div>
 <div class="ph tg">
  <div class="bar">Иван Петренко · UA ART<small>группа клиента · BETA</small></div>
  <div class="msg"><div class="h">📦 Ваше авто в составе отправки</div>
   <b>Toyota Camry 2021</b> · контейнер <b>FBLU0045137</b><br>
-  Маршрут: Поти → Батуми → паром → <b>Констанца (Румыния)</b> → Одесса → Киев<br>
+  Маршрут: Рустави → Батуми → Поти → паром → <b>Констанца (Румыния)</b> → Одесса → Киев<br>
   Отправка из Поти: ориентировочно <b>12.12.2026</b>
   <div class="time">7 дек, 16:10</div></div>
  <div style="background:#14233a;border:1px solid #c9a24a;border-radius:14px;padding:11px;margin-top:10px;font-size:12px">
   <b style="font-size:13.5px">Кабинет · Toyota Camry 2021</b><br>
   <span style="color:#9fb0c8">Маршрут через Констанцу, Румыния</span>
-  <div class="tl"><div class="dot n">2</div><div><b>2. Загрузка в контейнер, Поти</b><small>Следующий этап</small></div></div>
-  <div class="tl"><div class="dot">4</div><div>4. Паром Батуми → Констанца</div></div>
+  <div class="tl"><div class="dot n">1</div><div><b>1. Рустави → Батуми → порт Поти</b><small>Следующий этап</small></div></div>
+  <div class="tl"><div class="dot">2</div><div>2. Загрузка в контейнер, Поти</div></div>
+  <div class="tl"><div class="dot">4</div><div>4. Паром Поти → Констанца</div></div>
   <div class="tl"><div class="dot">5</div><div>5. Выгрузка с парома и подача контейнеровоза, Констанца</div></div>
   <div class="tl"><div class="dot">6</div><div>6. Констанца → Одесса, контейнеровоз</div></div>
   <div class="tl"><div class="dot">…</div><div style="color:#7f91ab">этапы 7–9</div></div>
