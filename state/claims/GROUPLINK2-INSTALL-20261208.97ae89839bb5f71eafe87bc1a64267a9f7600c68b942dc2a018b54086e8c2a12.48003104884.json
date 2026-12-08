@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "301dab29fc2fcef76201e9795d55a182ea297b6b99992a97d61b260d61485035",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-08T06:36:24Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-08T06:40:35Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48003104884",
     "task_id": "GROUPLINK2-INSTALL-20261208",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48003104884-97ae89839bb5f71e",
   "production_transaction_path": "state/transactions/GROUPLINK2-INSTALL-20261208.97ae89839bb5f71eafe87bc1a64267a9f7600c68b942dc2a018b54086e8c2a12.48003104884.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-07e535cf47b2a4e8-cf498ea2d32e4f30",
   "receipt_path": "state/receipts/GROUPLINK2-INSTALL-20261208.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/group_link_fix_002/ua_lot_alerts_bot.py": "6a19200c6ddd2eeb611bebb64334ae892108ae131e663e28a279771950989173"
     }
   },
-  "updated_at": "2026-12-08T06:36:24Z"
+  "updated_at": "2026-12-08T06:40:35Z"
 }
