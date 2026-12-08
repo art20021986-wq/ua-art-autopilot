@@ -7,21 +7,23 @@
   "created_at": "2026-12-08T04:29:47Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-08T04:29:47Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-08T04:35:28Z",
+  "heartbeat_at": "2026-12-08T04:35:28Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "47986732494",
     "task_id": "GROUPLINK-PREFLIGHT-20261207-R3",
     "task_sha256": "7c801d6180c2771eb050de93ebbe722502f2b99b2d8f143960bf9bf850c10197"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-62f28a3fbbfda7c3-080cc1f95b581664",
   "receipt_path": "state/receipts/GROUPLINK-PREFLIGHT-20261207-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "5ac87de2050085881382273c9a6cee9f59e08555d8f0eb64b1abc401702133d2",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GROUPLINK-PREFLIGHT-20261207-R3.json",
   "request_sha256": "7c801d6180c2771eb050de93ebbe722502f2b99b2d8f143960bf9bf850c10197",
   "resource_locks": [
@@ -29,8 +31,32 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "223a6e4986919ee93965001247936ea517b250aa",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90717540352,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.459
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-08T04:29:47Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "6c705a446aea807874ca7af67d93ff179ce47047a71813967f44a3d9f9b6f4e6",
+    "file_sha256": {
+      "cloud/group_link_fix_001/candidate_builder.py": "f8fa69b45cbbfebec5cebbbd8858871a0828fde4e1a7f321c520c9c13a062276",
+      "cloud/group_link_fix_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/group_link_fix_001/deployment_bootstrap.py": "30bae63ef3c2f145cf1fd97d353535c7c79814460fc51f4d89c97f3cf3ac3d77",
+      "cloud/group_link_fix_001/deployment_remote.py": "54c35420e0136d61509bccfd1a0834c8b8d816200890ddcb12703e593ff7afa5",
+      "cloud/group_link_fix_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/group_link_fix_001/deployment_transport.py": "ddf8fb72bdab376a766b73b515257b091c6b27adb4498f042b044e2e0aadbb04",
+      "cloud/group_link_fix_001/make_release.py": "a3fb1ae79c39ac273de19f75cc833ced2d6962b5074db43666ae27075b52a6ee",
+      "cloud/group_link_fix_001/release_constants.py": "ad185066a686c64b2612463e9f81af0c57c4d9880deda420ff5ba0530cc987cc",
+      "cloud/group_link_fix_001/test_deployment.py": "bc700a1b1e7204a523897b9b35cfd01ac5377d397484e796932ef4f7f9f7f399",
+      "cloud/group_link_fix_001/ua_lot_alerts_bot.py": "68c41791f098ce5cd9de21301603c240c913db4d9b20757d4b4d4475b11370db"
+    }
+  },
+  "updated_at": "2026-12-08T04:35:28Z"
 }
