@@ -35,7 +35,7 @@ def request(day):
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
-        'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
+        'production_required': False, 'read_only': True, 'requested_min_class': 'STANDARD',
         'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Read bot handler registration (read-only)'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
