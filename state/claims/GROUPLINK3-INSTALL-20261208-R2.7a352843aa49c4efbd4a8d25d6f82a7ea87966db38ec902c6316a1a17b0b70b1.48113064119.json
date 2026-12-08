@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "23a54c58632640a4b04fc61b54f0596fc7d6eecb590809331a3a70f4d02b8151",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-08T17:07:26Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 48113064119",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "cbf38cdfb510cae2"
+    }
+  ],
   "heartbeat_at": "2026-12-08T17:05:01Z",
   "heartbeat_sequence": 6,
   "identity": {
@@ -77,7 +88,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "1801d9d7f510227b8f428216c9c616213d9ff7b6e01fa664fe54a34db28ad2f5",
     "file_sha256": {
@@ -93,5 +104,5 @@
       "cloud/group_link_fix_003/ua_lot_alerts_bot.py": "d04ebfb4be3a00af76d6e9f60232e36b0cde0321a28a6069c981fc9a8200b2de"
     }
   },
-  "updated_at": "2026-12-08T17:05:01Z"
+  "updated_at": "2026-12-08T17:07:26Z"
 }
