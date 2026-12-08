@@ -200,7 +200,7 @@ Cu stimă,
 Artiom Borovinski, director, UA ART Company
 +38 099 222 2002 (WhatsApp)
 
-### 4.6 Благодарность Demetra TT (ответом в их переписке, кому: m.nenova@demetra-tt.com, копия office@demetra-tt.com) — ждёт «да»
+### 4.6 Благодарность Demetra TT (ответом в их переписке, кому: m.nenova@demetra-tt.com, копия office@demetra-tt.com) — владелец 08.12: НЕ отправлять
 Тема: RE: Запрос ставки: 40' контейнер Варна → Одесса (терминал «Лиски»)
 
 Здравствуйте, Мария!
