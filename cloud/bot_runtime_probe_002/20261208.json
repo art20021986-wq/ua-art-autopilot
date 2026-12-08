@@ -1,0 +1,106 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "bot_process_start": null,
+  "bot_processes": [],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 190.296047,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "files": {
+    "lead_bot.py": {
+      "bytes": 101470,
+      "mtime": "2026-11-29T09:33:46Z",
+      "mtime_epoch": 1795944826.0444,
+      "present": true,
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff"
+    },
+    "run_all.py": {
+      "bytes": 5823,
+      "mtime": "2026-08-28T21:41:10Z",
+      "mtime_epoch": 1787953270.396665,
+      "present": true,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9"
+    },
+    "start_safe.py": {
+      "bytes": 60667,
+      "mtime": "2026-08-29T09:05:23Z",
+      "mtime_epoch": 1787994323.880416,
+      "present": true,
+      "sha256": "21aded2b576b36c6cea84b431c691b22eb09105ca5ec13bb6fd0910452c2cbeb"
+    },
+    "ua_lot_alerts_bot.py": {
+      "bytes": 17288,
+      "mtime": "2026-12-08T06:44:37Z",
+      "mtime_epoch": 1796712277.3731163,
+      "present": true,
+      "sha256": "6a19200c6ddd2eeb611bebb64334ae892108ae131e663e28a279771950989173"
+    },
+    "ua_order/host.py": {
+      "bytes": 3888,
+      "mtime": "2026-11-25T02:58:36Z",
+      "mtime_epoch": 1795575516.5618715,
+      "present": true,
+      "sha256": "6fb8a39962e7f763bca5cca167d24e7649a77ea6ac67aa37b055670cd0449cbe"
+    }
+  },
+  "fresh_build": {
+    "groups": [
+      -9053,
+      -9052,
+      -9051,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "slash_start": [
+      {
+        "callback": "start_link",
+        "group": -4,
+        "kind": "cmd"
+      },
+      {
+        "callback": "clear",
+        "group": -2,
+        "kind": "cmd"
+      },
+      {
+        "callback": "start_screen",
+        "group": -1,
+        "kind": "cmd"
+      },
+      {
+        "callback": "_zaglushka",
+        "group": 0,
+        "kind": "cmd"
+      }
+    ],
+    "start_link_group": -4,
+    "start_link_registered": true,
+    "start_link_wins": true
+  },
+  "mode": "probe",
+  "newest_fix_mtime": "2026-12-08T06:44:37Z",
+  "now": "2026-12-08T11:57:00Z",
+  "process_older_than_fix": null,
+  "remote_write_count": 0,
+  "run_id": "48053742686",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTRT2-20261208"
+}
