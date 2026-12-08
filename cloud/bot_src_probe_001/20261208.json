@@ -1,0 +1,182 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 3528.264125,
+    "next_reset_time": "2026-12-08T11:00:22+00:00"
+  },
+  "files": {
+    "lead_bot.py": {
+      "application_builds": 1,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [
+        "_vitrina",
+        "_vitrina",
+        "_register_orders",
+        "ua_lot_alerts_bot",
+        "ua_lead_desk"
+      ],
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff",
+      "start_handlers": [
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "CommandHandler(\"start\", start),",
+          "private_filter": false
+        },
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "CommandHandler(\"start\", start),  # выход из зависшей анкеты",
+          "private_filter": false
+        },
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "CommandHandler(\"start\", start),",
+          "private_filter": false
+        },
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "app.add_handler(_CommandHandler(\"start\", _zaglushka))",
+          "private_filter": false
+        }
+      ],
+      "token_calls": 1
+    },
+    "run_all.py": {
+      "application_builds": 0,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [],
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9",
+      "start_handlers": [],
+      "token_calls": 0
+    },
+    "start_safe.py": {
+      "application_builds": 1,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [
+        "register_token"
+      ],
+      "sha256": "21aded2b576b36c6cea84b431c691b22eb09105ca5ec13bb6fd0910452c2cbeb",
+      "start_handlers": [],
+      "token_calls": 1
+    },
+    "team_bot.py": {
+      "application_builds": 1,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [
+        "ai_filter",
+        "cars_ui"
+      ],
+      "sha256": "6c8940cb676fbe462607b9eb97ed9cbd2625ba38c67780984ac53f1141b49742",
+      "start_handlers": [
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "CommandHandler(\"start\", mk_card_cancel)],",
+          "private_filter": false
+        },
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "CommandHandler(\"start\", ai_edit_cancel)],",
+          "private_filter": false
+        },
+        {
+          "group_arg": null,
+          "group_filter": false,
+          "line": "app.add_handler(CommandHandler(\"start\", start))",
+          "private_filter": false
+        }
+      ],
+      "token_calls": 1
+    },
+    "ua_lead_desk.py": {
+      "application_builds": 0,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [
+        "desk"
+      ],
+      "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df",
+      "start_handlers": [],
+      "token_calls": 0
+    },
+    "ua_lot_alerts_bot.py": {
+      "application_builds": 0,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [
+        "bids"
+      ],
+      "sha256": "68c41791f098ce5cd9de21301603c240c913db4d9b20757d4b4d4475b11370db",
+      "start_handlers": [
+        {
+          "group_arg": "LINK_GROUP",
+          "group_filter": true,
+          "line": "app.add_handler(CommandHandler('start', start_link, filters=filters.ChatType.GROUPS & filters.Regex(START)),",
+          "private_filter": false
+        }
+      ],
+      "token_calls": 0
+    },
+    "ua_order/bindings.py": {
+      "application_builds": 0,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [
+        "adapter",
+        "adapter"
+      ],
+      "sha256": "db2fb336248285e43159bd7b9c013ef44697b224c00481c3957a921e2a6c651a",
+      "start_handlers": [],
+      "token_calls": 0
+    },
+    "ua_order/telegram.py": {
+      "application_builds": 0,
+      "imports_vitrina": false,
+      "present": true,
+      "register_order": [],
+      "sha256": "fbc99a1d3ec585abcd3af3cc1ec6fe8ca5927ffd3540e0f73f54b3436e545d41",
+      "start_handlers": [],
+      "token_calls": 0
+    },
+    "vitrina.py": {
+      "application_builds": 0,
+      "imports_vitrina": true,
+      "present": true,
+      "register_order": [],
+      "sha256": "cf672c972405315195b1099ac6cac43d42eb7a786e3fc9aec5fa086a3f5a88b9",
+      "start_handlers": [],
+      "token_calls": 0
+    }
+  },
+  "mode": "probe",
+  "now": "2026-12-08T06:05:42Z",
+  "remote_write_count": 0,
+  "run_id": "47998388245",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTSRC-20261208",
+  "total_application_builds": 3,
+  "total_token_calls": 3
+}
