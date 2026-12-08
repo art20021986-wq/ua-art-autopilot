@@ -13,7 +13,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 sj = os.path.join(OUT, 'slides.json')
 json.dump(SLIDES, open(sj, 'w'), ensure_ascii=False)
-subprocess.run(['node', os.path.join(HERE, 'render.js'), sj, OUT], check=True)
+MOD = importlib.import_module(SCRIPT)
+env = dict(os.environ, THEME=getattr(MOD, 'THEME', ''))
+subprocess.run(['node', os.path.join(HERE, 'render.js'), sj, OUT], check=True, env=env)
 
 LEAD, TAIL, FADE = 0.6, 0.9, 0.35
 # Stress marks the voice gets wrong without help (checked by ear and speech recognition, 08.12).
