@@ -45,8 +45,12 @@ class AnalyseTests(unittest.TestCase):
         self.assertEqual(starts[1]['group'], 0)
         regs = [s for s in out['signals'] if s['kind'] == 'register_call']
         self.assertEqual(regs[0]['registers'], '_vitrina')
-        # snippets are structural lines only, with long numbers masked
-        self.assertIn('group=-<num>', json.dumps(out['signals']))
+        # snippets are structural lines only: long numbers AND string-literal contents masked
+        snippets = json.dumps([s.get('snippet') for s in out['signals']])
+        self.assertIn('group=-<num>', snippets)
+        self.assertIn('<str>', snippets)                        # quoted contents masked
+        self.assertNotIn("'start'", snippets)                   # the raw literal is gone (callback field keeps it)
+        self.assertNotIn('MANAGER_CHAT', snippets)              # non-structural line never emitted
 
     def test_signals_are_in_file_order(self):
         out = remote.analyse(SAMPLE)
