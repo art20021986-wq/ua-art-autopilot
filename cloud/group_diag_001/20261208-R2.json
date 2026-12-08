@@ -1,0 +1,143 @@
+{
+  "always_on": [
+    {
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "code_waiting": true,
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 3752.666298,
+    "next_reset_time": "2026-12-08T11:00:22+00:00"
+  },
+  "matches": 1,
+  "mode": "probe",
+  "now": "2026-12-08T07:14:48Z",
+  "remote_write_count": 0,
+  "run_id": "48008066101",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "GROUPDIAG-20261208-R2",
+  "telegram": {
+    "chats_same_title": 2,
+    "groups": [
+      {
+        "bot_admin": true,
+        "bot_in": true,
+        "created": "2026-12-07T04:55:21Z",
+        "last": [
+          {
+            "bot_reply": "other",
+            "bot_text": "UA ART COMPANY · автомобили из Кореи под ключ\nВ наличии и в пути — 17. Цена под ключ, доплат нет.",
+            "code_ok": false,
+            "service": "",
+            "start_addressed": false,
+            "start_command": false,
+            "who": "bot"
+          },
+          {
+            "bot_reply": "",
+            "bot_text": "",
+            "code_ok": true,
+            "service": "",
+            "start_addressed": true,
+            "start_command": true,
+            "who": "me"
+          },
+          {
+            "bot_reply": "other",
+            "bot_text": "UA ART COMPANY · автомобили из Кореи под ключ\nВ наличии и в пути — 17. Цена под ключ, доплат нет.",
+            "code_ok": false,
+            "service": "",
+            "start_addressed": false,
+            "start_command": false,
+            "who": "bot"
+          },
+          {
+            "bot_reply": "",
+            "bot_text": "",
+            "code_ok": true,
+            "service": "",
+            "start_addressed": true,
+            "start_command": true,
+            "who": "me"
+          },
+          {
+            "bot_reply": "other",
+            "bot_text": "UA ART COMPANY · автомобили из Кореи под ключ\nВ наличии и в пути — 17. Цена под ключ, доплат нет.",
+            "code_ok": false,
+            "service": "",
+            "start_addressed": false,
+            "start_command": false,
+            "who": "bot"
+          },
+          {
+            "bot_reply": "",
+            "bot_text": "",
+            "code_ok": true,
+            "service": "",
+            "start_addressed": true,
+            "start_command": true,
+            "who": "me"
+          },
+          {
+            "bot_reply": "",
+            "bot_text": "",
+            "code_ok": false,
+            "service": "MessageActionChatCreate",
+            "start_addressed": false,
+            "start_command": false,
+            "who": "me"
+          }
+        ],
+        "linked": false,
+        "members": 3,
+        "no_forwards": true
+      },
+      {
+        "bot_admin": true,
+        "bot_in": true,
+        "created": "2026-12-06T18:31:30Z",
+        "last": [
+          {
+            "bot_reply": "other",
+            "bot_text": "UA ART COMPANY · автомобили из Кореи под ключ\nВ наличии и в пути — 17. Цена под ключ, доплат нет.",
+            "code_ok": false,
+            "service": "",
+            "start_addressed": false,
+            "start_command": false,
+            "who": "bot"
+          },
+          {
+            "bot_reply": "",
+            "bot_text": "",
+            "code_ok": true,
+            "service": "",
+            "start_addressed": true,
+            "start_command": true,
+            "who": "me"
+          },
+          {
+            "bot_reply": "",
+            "bot_text": "",
+            "code_ok": false,
+            "service": "MessageActionChatCreate",
+            "start_addressed": false,
+            "start_command": false,
+            "who": "me"
+          }
+        ],
+        "linked": false,
+        "members": 3,
+        "no_forwards": true
+      }
+    ]
+  }
+}
