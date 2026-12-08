@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "9d5d045f96c2f565"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T11:38:11Z",
+      "class": "UNKNOWN",
+      "message": "always-on TransportError, pivot to Files API",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "c1243bf4772b45aa"
     }
   ],
   "heartbeat_at": "2026-12-08T11:16:53Z",
@@ -42,6 +51,6 @@
   "source_commit": "63659f9eb5a4993bfe62cbeb2f2fa064672d4db4",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-08T11:31:30Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T11:38:11Z"
 }
