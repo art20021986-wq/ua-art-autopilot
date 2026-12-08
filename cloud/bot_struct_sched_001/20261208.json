@@ -1,0 +1,123 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 645.831331,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "files": {
+    "run_all.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 2,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 5823,
+      "imports": [
+        "asyncio",
+        "atexit",
+        "db",
+        "kadry_diagnostiki",
+        "lead_bot",
+        "logging",
+        "os",
+        "sys",
+        "team_bot",
+        "time",
+        "traceback"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9",
+      "signals": [
+        {
+          "kind": "register_call",
+          "line": 36,
+          "registers": "_at144",
+          "snippet": "_at144.register(_v144_konec)"
+        },
+        {
+          "kind": "build_application",
+          "line": 92,
+          "snippet": "client_app = lead_bot.build_application()"
+        },
+        {
+          "kind": "build_application",
+          "line": 101,
+          "snippet": "team_app = team_bot.build_application()"
+        }
+      ]
+    },
+    "ua_order/host.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 0,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 3888,
+      "imports": [
+        "functools",
+        "logging",
+        "telegram.ext",
+        "ua_auction_web",
+        "ua_google_ads_oauth_web"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "6fb8a39962e7f763bca5cca167d24e7649a77ea6ac67aa37b055670cd0449cbe",
+      "signals": [
+        {
+          "kind": "handler_stop",
+          "line": 87,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "command_handler",
+          "line": 90,
+          "snippet": "app.add_handler(CommandHandler('<str>', unavailable), group=group)"
+        },
+        {
+          "kind": "add_handler",
+          "line": 91,
+          "snippet": "app.add_handler(CallbackQueryHandler(unavailable, pattern=bindings.CUSTOMER_ENTRY + r'<str>'), group=group)"
+        },
+        {
+          "kind": "add_handler",
+          "line": 93,
+          "snippet": "app.add_handler(MessageHandler(filters.Regex(r'<str>'), unavailable), group=group)"
+        },
+        {
+          "kind": "add_handler",
+          "line": 94,
+          "snippet": "app.add_handler(MessageHandler(filters.StatusUpdate.WEB_APP_DATA, unavailable), group=group)"
+        }
+      ]
+    }
+  },
+  "mode": "probe",
+  "now": "2026-12-08T14:06:10Z",
+  "remote_write_count": 0,
+  "run_id": "48076596582",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTSCHED-20261208"
+}
