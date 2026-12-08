@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "3111126b1b5fe0af"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T12:56:32Z",
+      "class": "UNKNOWN",
+      "message": "always-on TransportError again (CONTROLLER_FAILED:1); stop per protocol",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "8c14ab67f64bd249"
     }
   ],
   "heartbeat_at": "2026-12-08T12:28:02Z",
@@ -42,6 +51,6 @@
   "source_commit": "f17cb281acc742aa2ae6e9b1c1beea2c5da7be76",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-08T12:42:36Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T12:56:32Z"
 }
