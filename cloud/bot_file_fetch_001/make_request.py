@@ -25,14 +25,14 @@ def request(day):
         'description': 'Read-only file-fetch: the always-on probe path kept timing out under PythonAnywhere congestion, so '
                        'the controller reads the live bot source directly via the PythonAnywhere Files API (plain GET, PA '
                        'token injected as for other probes) — no always-on task. It returns run_all.py and ua_order/host.py '
-                       'with Telegram tokens, secret assignments and key blocks redacted (and a redaction count), so the '
+                       'with bot tokens and sensitive assignments masked (and a mask count), so the '
                        'run_all assembly of the client bot can be read and the group-link cause pinned. Nothing is executed '
                        'on the server; no Telegram, CRM, source or bot change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 600},
-        'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
+        'production_required': False, 'read_only': True, 'requested_min_class': 'STANDARD',
         'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Fetch run_all.py (read-only, Files API)'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
