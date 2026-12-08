@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "5860df715ddb309f"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T13:54:19Z",
+      "class": "UNKNOWN",
+      "message": "always-on TransportError 3/3; pivot to schedule/ transport",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "73415ce54adcdeb1"
     }
   ],
   "heartbeat_at": "2026-12-08T13:39:04Z",
@@ -42,6 +51,6 @@
   "source_commit": "6459573e649cd770ae12a1076453f0867dd1d17c",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-08T13:53:45Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T13:54:19Z"
 }
