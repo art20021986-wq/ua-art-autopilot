@@ -7,25 +7,25 @@ const slides = JSON.parse(fs.readFileSync(SJ, 'utf8'));
 const DIR = path.join(__dirname, '..');
 // Optional brand theme (env THEME=carix, owner-approved picture 25): Saperavi wine + platinum, logo, panels recoloured.
 const CARIX = process.env.THEME === 'carix';
-// High-contrast recolour (owner 08.12, low vision): every text colour >= 7:1 on its background (WCAG AAA).
-const RECOLOR = {'#0b1524': '#14040a', '#060d18': '#0e0207', '#0e1621': '#14040a', '#13233a': '#2a0914', '#14233a': '#2a0914',
-  '#14263c': '#2a0914', '#0f1d31': '#22070f', '#1c2f4a': '#3a1020', '#1c2a3e': '#3a1020', '#182533': '#2a0914',
-  '#1f2c3a': '#5a2a38', '#22313f': '#5a2a38', '#2a3b55': '#b07a8a', '#2b5278': '#6e1a36', '#7f91ab': '#e6d6db',
-  '#9fb0c8': '#f0e4e8', '#8ea3b8': '#ecdfe3', '#6c7883': '#e0cfd5', '#5d6f88': '#dccbd1', '#c7d3e4': '#ffffff',
-  '#b9c5d4': '#f6eef0', '#e8edf5': '#ffffff', '#3a2b55': '#5a2a36', '#2a1f3a': '#3a1420',
-  '#f2c867': '#ffffff', '#f2b544': '#eef0f3', '#c9a24a': '#d5d9df', '#fcd34d': '#ffffff', '#ffd18c': '#ffffff',
-  '#ffc66b': '#f3f4f6', '#f2b45d': '#eef0f3'};
+// Light high-contrast recolour (owner 08.12: white letters read badly): dark text on pearl/white, wine accents, all >= 7:1.
+const RECOLOR = {'#0b1524': '#ffffff', '#060d18': '#f5f0ea', '#0e1621': '#ffffff', '#13233a': '#f4ecee', '#14233a': '#f4ecee',
+  '#14263c': '#f4ecee', '#0f1d31': '#faf6f7', '#1c2f4a': '#eadde1', '#1c2a3e': '#eadde1', '#182533': '#f4ecee',
+  '#1f2c3a': '#d9c3ca', '#22313f': '#d9c3ca', '#2a3b55': '#8a5a68', '#2b5278': '#eadde1', '#7f91ab': '#4a2a34',
+  '#9fb0c8': '#4a2a34', '#8ea3b8': '#4a2a34', '#6c7883': '#5a3a44', '#5d6f88': '#5a3a44', '#c7d3e4': '#2a0d18',
+  '#b9c5d4': '#2a0d18', '#e8edf5': '#1f0610', '#3a2b55': '#d9c3ca', '#2a1f3a': '#eadde1',
+  '#f2c867': '#5e1230', '#f2b544': '#5e1230', '#c9a24a': '#8a5a68', '#fcd34d': '#5e1230', '#ffd18c': '#5e1230',
+  '#ffc66b': '#5e1230', '#f2b45d': '#5e1230', '#86efac': '#14532d', '#4ade80': '#15803d', '#fca5a5': '#7f1d1d', '#f87171': '#b91c1c'};
 const themed = (n) => {
   const src = path.join(DIR, `step${n}.html`);
   if (!CARIX) return src;
   const html = fs.readFileSync(src, 'utf8').replace(/#[0-9a-fA-F]{6}\b/g, c => RECOLOR[c.toLowerCase()] || c)
-    .replace(/rgba\(242,\s*181,\s*68,/g, 'rgba(216,220,226,').replace(/UA ART/g, 'CARIX');
+    .replace(/rgba\(242,\s*181,\s*68,/g, 'rgba(94,18,48,').replace(/#fff\b/gi, '#1f0610').replace(/UA ART/g, 'CARIX');
   const f = path.join(OUT, `themed_step${n}.html`);
   fs.writeFileSync(f, html);
   return f;
 };
 const EMB = `<svg width="0" height="0" style="position:absolute"><defs>
- <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d8dce2"/><stop offset="1" stop-color="#8e95a0"/></linearGradient>
+ <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1f47"/><stop offset="1" stop-color="#3a0818"/></linearGradient>
  <symbol id="emb" viewBox="0 0 120 120">
   <circle cx="60" cy="60" r="56" fill="none" stroke="url(#pt)" stroke-width="2.2"/>
   <circle cx="60" cy="60" r="49" fill="none" stroke="url(#pt)" stroke-width=".8" opacity=".7"/>
@@ -36,29 +36,29 @@ const CARIX_TOP = title => EMB + '<div class="frame"></div>' + (title
   ? '<div class="logo-big"><svg width="150" height="150"><use href="#emb"/></svg><div class="wm">CARIX</div><div class="tg">LLC · GEORGIA</div></div>'
   : '<div class="top cx"><svg width="58" height="58"><use href="#emb"/></svg><span class="wm">CARIX</span><span class="beta">BETA</span></div>');
 const CARIX_CSS = title => `
-body{color:#fff;background:#1a0610;font-family:Inter,Arial,sans-serif}
-.frame{position:absolute;inset:22px;border:2px solid #b07a8a;border-radius:10px;pointer-events:none}
+body{color:#1f0610;background:#f7f2ec;font-family:Inter,Arial,sans-serif}
+.frame{position:absolute;inset:22px;border:3px solid #5e1230;border-radius:10px;pointer-events:none}
 .top.cx{left:62px;top:36px;display:flex;align-items:center;gap:16px}
-.wm{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:.3em;color:#fff}
-.top.cx .wm{font-size:34px;padding:0;margin:0;border-radius:0;background:none;color:#fff}
-.top.cx .beta{font:800 15px Inter,sans-serif;letter-spacing:.25em;color:#1a0610;background:#eef0f3;border-radius:5px;padding:5px 10px}
+.wm{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:.3em;color:#4a0d26}
+.top.cx .wm{font-size:36px;padding:0;margin:0;border-radius:0;background:none;color:#4a0d26}
+.top.cx .beta{font:800 16px Inter,sans-serif;letter-spacing:.2em;color:#5e1230;background:none;border:2px solid #5e1230;border-radius:6px;padding:3px 10px}
 .wrap{top:120px;gap:44px}
 .title .wrap{top:330px}
 .logo-big{position:absolute;left:0;right:0;top:70px;text-align:center}
 .logo-big .wm{font-size:60px;margin:6px 0 0 .3em}
-.logo-big .tg{font:700 18px Inter,sans-serif;letter-spacing:.45em;color:#f0e4e8;margin-top:8px}
+.logo-big .tg{font:700 18px Inter,sans-serif;letter-spacing:.45em;color:#4a2a34;margin-top:8px}
 .title .txt{text-align:center}
 .title ul{display:inline-block;text-align:left}
-h1{font-family:Inter,Arial,sans-serif;font-weight:800;letter-spacing:0;color:#fff;font-size:${title ? 80 : 66}px;line-height:1.15}
-h1 b{color:#ffd6e2;font-style:normal;font-weight:800}
-.chip{color:#1a0610;background:#eef0f3;border-radius:8px;font:800 30px Inter,sans-serif;padding:8px 22px}
-.sub{color:#f0e4e8;font:600 34px Inter,sans-serif}
+h1{font-family:Inter,Arial,sans-serif;font-weight:800;letter-spacing:0;color:#1f0610;font-size:${title ? 80 : 66}px;line-height:1.15}
+h1 b{color:#7a1638;font-style:normal;font-weight:800}
+.chip{color:#5e1230;background:none;border:3px solid #5e1230;border-radius:8px;font:800 30px Inter,sans-serif;padding:6px 20px}
+.sub{color:#3a1a24;font:600 34px Inter,sans-serif}
 ul{margin-top:30px}
-li{color:#fff;font-weight:600;border-bottom:2px solid #5a2a38;font-size:${title ? 36 : 38}px;line-height:1.3;padding-top:${title ? 10 : 14}px;padding-bottom:${title ? 10 : 14}px;padding-left:46px}
-li:before{border-radius:0;transform:rotate(45deg);width:15px;height:15px;top:${title ? 27 : 33}px;background:#fff;box-shadow:none}
-.pn,.crop{border-radius:18px;box-shadow:0 0 0 3px #b07a8a}
-.prog{background:#4a1a28;height:6px;bottom:40px;left:90px;right:90px}
-.prog i{background:#eef0f3}
+li{color:#1f0610;font-weight:600;border-bottom:2px solid #d9c3ca;font-size:${title ? 36 : 38}px;line-height:1.3;padding-top:${title ? 10 : 14}px;padding-bottom:${title ? 10 : 14}px;padding-left:46px}
+li:before{border-radius:0;transform:rotate(45deg);width:15px;height:15px;top:${title ? 27 : 33}px;background:#7a1638;box-shadow:none}
+.pn,.crop{border-radius:18px;box-shadow:0 0 0 3px #8a5a68,0 18px 40px rgba(74,13,38,.18)}
+.prog{background:#e5d6da;height:6px;bottom:40px;left:90px;right:90px}
+.prog i{background:#5e1230}
 `;
 const esc = s => String(s).replace(/ (%|\$|дня|дней|день)/g, '\u00a0$1').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
