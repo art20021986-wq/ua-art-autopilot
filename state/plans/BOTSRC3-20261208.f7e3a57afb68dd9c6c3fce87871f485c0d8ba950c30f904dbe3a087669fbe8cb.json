@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOTSRC3-20261208.f7e3a57afb68dd9c6c3fce87871f485c0d8ba950c30f904dbe3a087669fbe8cb.json",
+  "autostart_ledger_sha256": "99c8f405eb85ab810e76495550aa071c7e6ed48452767641e14b8031dabbe5b5",
+  "autostart_source_commit": "835d069a556c587134b3afd6e505a76b798a8f0d",
+  "created_at": "2026-12-08T08:07:54Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48016341901",
+    "task_id": "BOTSRC3-20261208",
+    "task_sha256": "f7e3a57afb68dd9c6c3fce87871f485c0d8ba950c30f904dbe3a087669fbe8cb"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-7559693aae958fee-c05c8631a6d5ef0f",
+  "request_path": "tasks/requests/BOTSRC3-20261208.json",
+  "resource_locks": [
+    "PATH_SCOPE:7559693aae958fee"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
