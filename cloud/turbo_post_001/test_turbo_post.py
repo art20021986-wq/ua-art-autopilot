@@ -31,6 +31,14 @@ class RemoteTests(unittest.TestCase):
             receipt = json.loads((home / 'pkg/runs/7/receipt-probe.json').read_text())
         self.assertEqual((receipt['status'], receipt['safe_to_stop']), ('PASS', True))
 
+    def test_same_utc_day_idempotency(self):
+        import datetime
+        now = datetime.datetime(2026, 12, 9, 8, 30, tzinfo=datetime.timezone.utc)
+        today = datetime.datetime(2026, 12, 9, 7, 0, tzinfo=datetime.timezone.utc)
+        yesterday = datetime.datetime(2026, 12, 8, 8, 52, tzinfo=datetime.timezone.utc)
+        self.assertTrue(remote.same_utc_day(today, now))      # posted earlier today -> skip
+        self.assertFalse(remote.same_utc_day(yesterday, now))  # same text yesterday -> post again
+
     def test_no_session_fails_cleanly(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(remote, 'HOME', Path(temp)):
             self.assertEqual(remote.report(), {'status': 'FAIL', 'error': 'FileNotFoundError'})
