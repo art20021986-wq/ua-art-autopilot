@@ -41,7 +41,7 @@ for k, s in enumerate(SLIDES):
                     f'[0:v]format=yuv420p,fade=t=in:d={FADE},fade=t=out:st={dur - FADE:.2f}:d={FADE}[v];'
                     f'[1:a]adelay={int(LEAD * 1000)}:all=1,apad,atrim=0:{dur:.2f},aresample=44100[a]',
                     '-map', '[v]', '-map', '[a]', '-t', f'{dur:.2f}', '-c:v', 'libx264', '-preset', 'medium',
-                    '-crf', '20', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', mp4], check=True)
+                    '-crf', '16', '-tune', 'stillimage', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', mp4], check=True)
     parts.append(mp4)
 lst = os.path.join(OUT, 'list.txt')
 open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))

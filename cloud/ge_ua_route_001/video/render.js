@@ -7,14 +7,14 @@ const slides = JSON.parse(fs.readFileSync(SJ, 'utf8'));
 const DIR = path.join(__dirname, '..');
 // Optional brand theme (env THEME=carix, owner-approved picture 25): Saperavi wine + platinum, logo, panels recoloured.
 const CARIX = process.env.THEME === 'carix';
-const RECOLOR = {'#0b1524': '#2a0a12', '#060d18': '#16040a', '#0e1621': '#22070e', '#13233a': '#3b0f1c', '#14233a': '#3b0f1c',
-  '#14263c': '#3d101d', '#0f1d31': '#310c17', '#1c2f4a': '#4c1625', '#1c2a3e': '#451421', '#182533': '#3b0f1c',
-  '#1f2c3a': '#4c1a24', '#22313f': '#4c1a24', '#2a3b55': '#6a3a48', '#2b5278': '#7d1d3f', '#7f91ab': '#c3adb4',
-  '#9fb0c8': '#d6c6cb', '#8ea3b8': '#c9b6bc', '#6c7883': '#a68c94', '#5d6f88': '#977a84', '#c7d3e4': '#efe6e8',
-  '#b9c5d4': '#e2d6d9', '#e8edf5': '#f8f3ee', '#3a2b55': '#5a2a36', '#2a1f3a': '#3a1420',
-  // gold accents -> platinum
-  '#f2c867': '#e6e9ee', '#f2b544': '#c9ced6', '#c9a24a': '#9aa1ab', '#fcd34d': '#e6e9ee', '#ffd18c': '#eef0f3',
-  '#ffc66b': '#dfe3e8', '#f2b45d': '#c9ced6'};
+// High-contrast recolour (owner 08.12, low vision): every text colour >= 7:1 on its background (WCAG AAA).
+const RECOLOR = {'#0b1524': '#14040a', '#060d18': '#0e0207', '#0e1621': '#14040a', '#13233a': '#2a0914', '#14233a': '#2a0914',
+  '#14263c': '#2a0914', '#0f1d31': '#22070f', '#1c2f4a': '#3a1020', '#1c2a3e': '#3a1020', '#182533': '#2a0914',
+  '#1f2c3a': '#5a2a38', '#22313f': '#5a2a38', '#2a3b55': '#b07a8a', '#2b5278': '#6e1a36', '#7f91ab': '#e6d6db',
+  '#9fb0c8': '#f0e4e8', '#8ea3b8': '#ecdfe3', '#6c7883': '#e0cfd5', '#5d6f88': '#dccbd1', '#c7d3e4': '#ffffff',
+  '#b9c5d4': '#f6eef0', '#e8edf5': '#ffffff', '#3a2b55': '#5a2a36', '#2a1f3a': '#3a1420',
+  '#f2c867': '#ffffff', '#f2b544': '#eef0f3', '#c9a24a': '#d5d9df', '#fcd34d': '#ffffff', '#ffd18c': '#ffffff',
+  '#ffc66b': '#f3f4f6', '#f2b45d': '#eef0f3'};
 const themed = (n) => {
   const src = path.join(DIR, `step${n}.html`);
   if (!CARIX) return src;
@@ -36,29 +36,29 @@ const CARIX_TOP = title => EMB + '<div class="frame"></div>' + (title
   ? '<div class="logo-big"><svg width="150" height="150"><use href="#emb"/></svg><div class="wm">CARIX</div><div class="tg">LLC · GEORGIA</div></div>'
   : '<div class="top cx"><svg width="58" height="58"><use href="#emb"/></svg><span class="wm">CARIX</span><span class="beta">BETA</span></div>');
 const CARIX_CSS = title => `
-body{color:#f8f3ee;background:radial-gradient(1300px 800px at 82% 0%,#7a1a3e 0,#4a0d26 42%,#1a040b 100%)}
-.frame{position:absolute;inset:22px;border:1px solid rgba(216,220,226,.38);border-radius:10px;pointer-events:none}
-.frame:after{content:"";position:absolute;inset:7px;border:1px solid rgba(216,220,226,.13);border-radius:6px}
+body{color:#fff;background:#1a0610;font-family:Inter,Arial,sans-serif}
+.frame{position:absolute;inset:22px;border:2px solid #b07a8a;border-radius:10px;pointer-events:none}
 .top.cx{left:62px;top:36px;display:flex;align-items:center;gap:16px}
-.wm{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:.34em;background:linear-gradient(180deg,#fff,#d8dce2 45%,#8e95a0);-webkit-background-clip:text;color:transparent}
-.top.cx .wm{font-size:34px;padding:0;margin:0;border-radius:0;background:linear-gradient(180deg,#fff,#d8dce2 45%,#8e95a0);-webkit-background-clip:text;color:transparent}
-.top.cx .beta{font:800 13px Inter,sans-serif;letter-spacing:.3em;color:#2b0716;background:linear-gradient(90deg,#9aa1ab,#f2f4f7,#b9bfc8);border-radius:5px;padding:4px 10px}
-.wrap{top:120px}
+.wm{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:.3em;color:#fff}
+.top.cx .wm{font-size:34px;padding:0;margin:0;border-radius:0;background:none;color:#fff}
+.top.cx .beta{font:800 15px Inter,sans-serif;letter-spacing:.25em;color:#1a0610;background:#eef0f3;border-radius:5px;padding:5px 10px}
+.wrap{top:120px;gap:44px}
 .title .wrap{top:330px}
 .logo-big{position:absolute;left:0;right:0;top:70px;text-align:center}
-.logo-big .wm{font-size:60px;margin:6px 0 0 .34em}
-.logo-big .tg{font:500 15px Inter,sans-serif;letter-spacing:.55em;color:#c9ced6;margin-top:6px}
+.logo-big .wm{font-size:60px;margin:6px 0 0 .3em}
+.logo-big .tg{font:700 18px Inter,sans-serif;letter-spacing:.45em;color:#f0e4e8;margin-top:8px}
 .title .txt{text-align:center}
 .title ul{display:inline-block;text-align:left}
-h1{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:0;color:#f8f3ee;font-size:${title ? 82 : 68}px}
-h1 b{background:linear-gradient(180deg,#fff,#d8dce2 50%,#9aa1ab);-webkit-background-clip:text;color:transparent;font-style:italic}
-.chip{color:#2b0716;background:linear-gradient(90deg,#9aa1ab,#f2f4f7,#b9bfc8);border-radius:6px;letter-spacing:.06em;font-family:Inter,sans-serif}
-.sub{color:#e2d6d9;font-family:"Liberation Serif",serif;font-style:italic}
-li{color:#f3ebe6;border-bottom:1px solid rgba(216,220,226,.2);font-family:Inter,sans-serif;font-size:${title ? 32 : 33}px;padding-top:${title ? 10 : 14}px;padding-bottom:${title ? 10 : 14}px}
-li:before{border-radius:0;transform:rotate(45deg);width:13px;height:13px;top:${title ? 24 : 28}px;background:linear-gradient(135deg,#fff,#9aa1ab);box-shadow:0 0 0 5px rgba(216,220,226,.12)}
-.pn,.crop{border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(216,220,226,.45)}
-.prog{background:rgba(216,220,226,.14);height:4px;bottom:40px;left:90px;right:90px}
-.prog i{background:linear-gradient(90deg,#8e95a0,#f2f4f7)}
+h1{font-family:Inter,Arial,sans-serif;font-weight:800;letter-spacing:0;color:#fff;font-size:${title ? 80 : 66}px;line-height:1.15}
+h1 b{color:#ffd6e2;font-style:normal;font-weight:800}
+.chip{color:#1a0610;background:#eef0f3;border-radius:8px;font:800 30px Inter,sans-serif;padding:8px 22px}
+.sub{color:#f0e4e8;font:600 34px Inter,sans-serif}
+ul{margin-top:30px}
+li{color:#fff;font-weight:600;border-bottom:2px solid #5a2a38;font-size:${title ? 36 : 38}px;line-height:1.3;padding-top:${title ? 10 : 14}px;padding-bottom:${title ? 10 : 14}px;padding-left:46px}
+li:before{border-radius:0;transform:rotate(45deg);width:15px;height:15px;top:${title ? 27 : 33}px;background:#fff;box-shadow:none}
+.pn,.crop{border-radius:18px;box-shadow:0 0 0 3px #b07a8a}
+.prog{background:#4a1a28;height:6px;bottom:40px;left:90px;right:90px}
+.prog i{background:#eef0f3}
 `;
 const esc = s => String(s).replace(/ (%|\$|дня|дней|день)/g, '\u00a0$1').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -89,7 +89,7 @@ const esc = s => String(s).replace(/ (%|\$|дня|дней|день)/g, '\u00a0$
           const w = 620, h = sh.h * w / sh.w;
           return `<div class="crop" style="width:${w}px;height:${H}px"><img src="file://${sh.f}" style="width:${w}px;margin-top:${part === 'top' ? 0 : H - h}px"></div>`;
         }
-        let sc = Math.min(H / sh.h, (s.img.length > 1 ? 520 : 700) / sh.w, 1.45);
+        let sc = Math.min(H / sh.h, (s.img.length > 1 ? (CARIX ? 560 : 520) : (CARIX ? 800 : 700)) / sh.w, CARIX ? 1.9 : 1.45);
         return `<img class="pn" src="file://${sh.f}" style="width:${sh.w * sc}px">`;
       }).join('') + '</div>';
     }
