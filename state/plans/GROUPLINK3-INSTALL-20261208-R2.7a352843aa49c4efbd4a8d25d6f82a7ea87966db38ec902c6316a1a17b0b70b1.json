@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPLINK3-INSTALL-20261208-R2.7a352843aa49c4efbd4a8d25d6f82a7ea87966db38ec902c6316a1a17b0b70b1.json",
+  "autostart_ledger_sha256": "1bdc167579f340fd7ce5d3736592f9635c89ad9a3c96b25bce485c0414fd8230",
+  "autostart_source_commit": "9a9d8a5f9a3fcceef5c90afe4dbb40e09b3cc9df",
+  "created_at": "2026-12-08T17:03:06Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48113064119",
+    "task_id": "GROUPLINK3-INSTALL-20261208-R2",
+    "task_sha256": "7a352843aa49c4efbd4a8d25d6f82a7ea87966db38ec902c6316a1a17b0b70b1"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-07e535cf47b2a4e8-cf498ea2d32e4f30",
+  "request_path": "tasks/requests/GROUPLINK3-INSTALL-20261208-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:07e535cf47b2a4e8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
