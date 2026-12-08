@@ -5,44 +5,63 @@ const fs = require('fs'), path = require('path');
 const [, , SJ, OUT] = process.argv;
 const slides = JSON.parse(fs.readFileSync(SJ, 'utf8'));
 const DIR = path.join(__dirname, '..');
-// Optional brand theme (env THEME=carix): wine-and-gold look, panels recoloured, brand name replaced.
+// Optional brand theme (env THEME=carix, owner-approved picture 25): Saperavi wine + platinum, logo, panels recoloured.
 const CARIX = process.env.THEME === 'carix';
 const RECOLOR = {'#0b1524': '#2a0a12', '#060d18': '#16040a', '#0e1621': '#22070e', '#13233a': '#3b0f1c', '#14233a': '#3b0f1c',
   '#14263c': '#3d101d', '#0f1d31': '#310c17', '#1c2f4a': '#4c1625', '#1c2a3e': '#451421', '#182533': '#3b0f1c',
-  '#1f2c3a': '#4c1a24', '#22313f': '#4c1a24', '#2a3b55': '#6e3a2c', '#2b5278': '#7d1d33', '#7f91ab': '#c4a493',
-  '#9fb0c8': '#d8c0a8', '#8ea3b8': '#c9ad98', '#6c7883': '#a6887a', '#5d6f88': '#9a7868', '#c7d3e4': '#f0e2cf',
-  '#b9c5d4': '#e2d0bc', '#e8edf5': '#fbf3e6', '#3a2b55': '#5a2a36', '#2a1f3a': '#3a1420'};
+  '#1f2c3a': '#4c1a24', '#22313f': '#4c1a24', '#2a3b55': '#6a3a48', '#2b5278': '#7d1d3f', '#7f91ab': '#c3adb4',
+  '#9fb0c8': '#d6c6cb', '#8ea3b8': '#c9b6bc', '#6c7883': '#a68c94', '#5d6f88': '#977a84', '#c7d3e4': '#efe6e8',
+  '#b9c5d4': '#e2d6d9', '#e8edf5': '#f8f3ee', '#3a2b55': '#5a2a36', '#2a1f3a': '#3a1420',
+  // gold accents -> platinum
+  '#f2c867': '#e6e9ee', '#f2b544': '#c9ced6', '#c9a24a': '#9aa1ab', '#fcd34d': '#e6e9ee', '#ffd18c': '#eef0f3',
+  '#ffc66b': '#dfe3e8', '#f2b45d': '#c9ced6'};
 const themed = (n) => {
   const src = path.join(DIR, `step${n}.html`);
   if (!CARIX) return src;
   const html = fs.readFileSync(src, 'utf8').replace(/#[0-9a-fA-F]{6}\b/g, c => RECOLOR[c.toLowerCase()] || c)
-    .replace(/UA ART/g, 'Carix LLC');
+    .replace(/rgba\(242,\s*181,\s*68,/g, 'rgba(216,220,226,').replace(/UA ART/g, 'CARIX');
   const f = path.join(OUT, `themed_step${n}.html`);
   fs.writeFileSync(f, html);
   return f;
 };
+const EMB = `<svg width="0" height="0" style="position:absolute"><defs>
+ <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#d8dce2"/><stop offset="1" stop-color="#8e95a0"/></linearGradient>
+ <symbol id="emb" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="56" fill="none" stroke="url(#pt)" stroke-width="2.2"/>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="url(#pt)" stroke-width=".8" opacity=".7"/>
+  <path d="M78 36 A27 27 0 1 0 78 80" fill="none" stroke="url(#pt)" stroke-width="9" stroke-linecap="round"/>
+  <path d="M30 99 q7.5 -6 15 0 t15 0 t15 0 t15 0" fill="none" stroke="url(#pt)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M60 14 l3 6 -3 6 -3 -6z" fill="url(#pt)"/></symbol></defs></svg>`;
+const CARIX_TOP = title => EMB + '<div class="frame"></div>' + (title
+  ? '<div class="logo-big"><svg width="150" height="150"><use href="#emb"/></svg><div class="wm">CARIX</div><div class="tg">LLC · GEORGIA</div></div>'
+  : '<div class="top cx"><svg width="58" height="58"><use href="#emb"/></svg><span class="wm">CARIX</span><span class="beta">BETA</span></div>');
+const CARIX_CSS = title => `
+body{color:#f8f3ee;background:radial-gradient(1300px 800px at 82% 0%,#7a1a3e 0,#4a0d26 42%,#1a040b 100%)}
+.frame{position:absolute;inset:22px;border:1px solid rgba(216,220,226,.38);border-radius:10px;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:7px;border:1px solid rgba(216,220,226,.13);border-radius:6px}
+.top.cx{left:62px;top:36px;display:flex;align-items:center;gap:16px}
+.wm{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:.34em;background:linear-gradient(180deg,#fff,#d8dce2 45%,#8e95a0);-webkit-background-clip:text;color:transparent}
+.top.cx .wm{font-size:34px;padding:0;margin:0;border-radius:0;background:linear-gradient(180deg,#fff,#d8dce2 45%,#8e95a0);-webkit-background-clip:text;color:transparent}
+.top.cx .beta{font:800 13px Inter,sans-serif;letter-spacing:.3em;color:#2b0716;background:linear-gradient(90deg,#9aa1ab,#f2f4f7,#b9bfc8);border-radius:5px;padding:4px 10px}
+.wrap{top:120px}
+.title .wrap{top:330px}
+.logo-big{position:absolute;left:0;right:0;top:70px;text-align:center}
+.logo-big .wm{font-size:60px;margin:6px 0 0 .34em}
+.logo-big .tg{font:500 15px Inter,sans-serif;letter-spacing:.55em;color:#c9ced6;margin-top:6px}
+.title .txt{text-align:center}
+.title ul{display:inline-block;text-align:left}
+h1{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:0;color:#f8f3ee;font-size:${title ? 82 : 68}px}
+h1 b{background:linear-gradient(180deg,#fff,#d8dce2 50%,#9aa1ab);-webkit-background-clip:text;color:transparent;font-style:italic}
+.chip{color:#2b0716;background:linear-gradient(90deg,#9aa1ab,#f2f4f7,#b9bfc8);border-radius:6px;letter-spacing:.06em;font-family:Inter,sans-serif}
+.sub{color:#e2d6d9;font-family:"Liberation Serif",serif;font-style:italic}
+li{color:#f3ebe6;border-bottom:1px solid rgba(216,220,226,.2);font-family:Inter,sans-serif;font-size:${title ? 32 : 33}px;padding-top:${title ? 10 : 14}px;padding-bottom:${title ? 10 : 14}px}
+li:before{border-radius:0;transform:rotate(45deg);width:13px;height:13px;top:${title ? 24 : 28}px;background:linear-gradient(135deg,#fff,#9aa1ab);box-shadow:0 0 0 5px rgba(216,220,226,.12)}
+.pn,.crop{border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(216,220,226,.45)}
+.prog{background:rgba(216,220,226,.14);height:4px;bottom:40px;left:90px;right:90px}
+.prog i{background:linear-gradient(90deg,#8e95a0,#f2f4f7)}
+`;
 const esc = s => String(s).replace(/ (%|\$|дня|дней|день)/g, '\u00a0$1').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const CARIX_TOP = '<div class="frame"></div><div class="top cx">CARIX<small>LLC</small><em>GEORGIA</em></div>';
-const CARIX_CSS = title => `
-body{color:#f7ecdc;background:radial-gradient(1300px 800px at 82% 0%,#6a1428 0,#3d0a17 42%,#1a0309 100%)}
-body:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 0% 100%,rgba(212,175,55,.10),transparent 70%)}
-.frame{position:absolute;inset:22px;border:1px solid rgba(212,175,55,.45);border-radius:6px;pointer-events:none}
-.frame:after{content:"";position:absolute;inset:7px;border:1px solid rgba(212,175,55,.18);border-radius:3px}
-.top.cx{left:70px;top:44px;font-family:"Liberation Serif",serif;font-size:34px;letter-spacing:.32em;font-weight:700;
- background:linear-gradient(180deg,#fbe7a1,#d4af37 55%,#a8801f);-webkit-background-clip:text;color:transparent}
-.top.cx small{font-size:17px;letter-spacing:.3em;margin-left:10px}
-.top.cx em{font-style:normal;font-family:Inter,sans-serif;font-size:14px;letter-spacing:.5em;margin-left:22px;color:#e8cf8a;-webkit-text-fill-color:#e8cf8a;opacity:.8}
-h1{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:0;color:#fbf1e1;font-size:${title ? 100 : 70}px}
-h1 b{background:linear-gradient(180deg,#fff0b8,#e2bb4f 50%,#b88a22);-webkit-background-clip:text;color:transparent;font-style:italic}
-.chip{color:#3a0812;background:linear-gradient(90deg,#b88a22,#f3d47a,#c99b2e);border-radius:4px;letter-spacing:.06em;font-family:Inter,sans-serif}
-.sub{color:#e3c99a;font-family:"Liberation Serif",serif;font-style:italic}
-li{color:#f5e6d0;border-bottom:1px solid rgba(212,175,55,.22);font-family:Inter,sans-serif}
-li:before{border-radius:0;transform:rotate(45deg);width:14px;height:14px;top:30px;background:linear-gradient(135deg,#fbe7a1,#c99b2e);box-shadow:0 0 0 5px rgba(212,175,55,.15)}
-.pn,.crop{border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.55)}
-.prog{background:rgba(212,175,55,.15);height:4px;bottom:40px;left:90px;right:90px}
-.prog i{background:linear-gradient(90deg,#a8801f,#f3d47a,#d4af37)}
-`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({viewport: {width: 1800, height: 1000}, deviceScaleFactor: 2});
@@ -101,7 +120,7 @@ li:before{content:"";position:absolute;left:4px;top:28px;width:18px;height:18px;
 .prog{position:absolute;left:70px;right:70px;bottom:34px;height:6px;border-radius:3px;background:#1c2f4a}
 .prog i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c9a24a,#f2c867)}
 .title .wrap{justify-content:center}.title .txt{flex:none;max-width:1500px}
-${CARIX ? CARIX_CSS(title) : ''}</style></head><body class="${title ? 'title' : ''}">${CARIX ? CARIX_TOP : '<div class="top">UA ART<span>BETA</span></div>'}
+${CARIX ? CARIX_CSS(title) : ''}</style></head><body class="${title ? 'title' : ''}">${CARIX ? CARIX_TOP(title) : '<div class="top">UA ART<span>BETA</span></div>'}
 <div class="wrap">${left}${right}</div>${prog}</body></html>`;
     const hf = path.join(OUT, `slide_${String(k).padStart(2, '0')}.html`);
     fs.writeFileSync(hf, html);
