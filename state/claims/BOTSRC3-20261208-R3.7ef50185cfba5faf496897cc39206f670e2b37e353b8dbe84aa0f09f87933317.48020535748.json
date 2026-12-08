@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "8a546b4ca3f6ca86"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T08:55:45Z",
+      "class": "UNKNOWN",
+      "message": "Third transient TransportError (CONTROLLER_FAILED:1, 780s remote-poll deadline) on read-only run_all.py dump; PythonAnywhere always-on slot saturated. Switching to Files-API file-fetch (no always-on). Closing stale claim to release PATH_SCOPE.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "0abe4805cb366b9c"
     }
   ],
   "heartbeat_at": "2026-12-08T08:34:13Z",
@@ -42,6 +51,6 @@
   "source_commit": "1d91a3afc88ae828f0a1b3fc690e3aaeafd71141",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-08T08:49:33Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T08:55:45Z"
 }
