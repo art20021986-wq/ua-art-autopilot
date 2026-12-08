@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPDIAG-20261208-R2.b47000943f6ae782ee68ca49180578f7695b030e2ecd3a270347195662dbe37e.json",
+  "autostart_ledger_sha256": "2f5e124ce0e74fa171329c85d8546789c299b30fd800c12170ee6637e42138a4",
+  "autostart_source_commit": "c16a3b70eaf776a7fc7eb2ae76cfc02d7f3cf2ea",
+  "created_at": "2026-12-08T07:10:54Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48008066101",
+    "task_id": "GROUPDIAG-20261208-R2",
+    "task_sha256": "b47000943f6ae782ee68ca49180578f7695b030e2ecd3a270347195662dbe37e"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-c35e45626e9b4094-823d9aaa066d5d88",
+  "request_path": "tasks/requests/GROUPDIAG-20261208-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:c35e45626e9b4094"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
