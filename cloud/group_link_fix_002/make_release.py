@@ -26,9 +26,8 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 
                                 'release_constants.py', 'ua_lot_alerts_bot.py')]
 TESTS = [P + 'test_deployment.py']
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
-# The owner's words in this chat, filled in when the owner says «Да» to the GROUP-LINK-FIX-002 install (event uuid;
-# coordinator «можно»). Until then install() refuses to write the production request set.
-APPROVAL = 'PENDING'
+# The owner's «Да» to the GROUP-LINK-FIX-002 install, relayed through the coordinator chat.
+APPROVAL = '2026-12-08 в чате координатора на установку GROUP-LINK-FIX-002 (Вариант A)'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
