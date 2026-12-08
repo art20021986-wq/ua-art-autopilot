@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "d54597eada71a35e"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T08:30:00Z",
+      "class": "UNKNOWN",
+      "message": "Transient TransportError (CONTROLLER_FAILED:1, 780s remote-poll deadline) on read-only run_all.py dump; retried as BOTSRC3-20261208-R2. Closing stale claim to release PATH_SCOPE lock.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "c1a714ee617fc202"
     }
   ],
   "heartbeat_at": "2026-12-08T08:07:54Z",
@@ -42,6 +51,6 @@
   "source_commit": "4a874283172e3ef057aa63306110286238b50aab",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-08T08:22:51Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T08:30:00Z"
 }
