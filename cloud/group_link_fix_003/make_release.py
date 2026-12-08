@@ -26,9 +26,8 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 
                                 'release_constants.py', 'ua_lot_alerts_bot.py')]
 TESTS = [P + 'test_deployment.py']
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
-# The owner's «Да» to the GROUP-LINK-FIX-003 install, relayed through the coordinator chat.
-# Stays 'PENDING' until the owner says «Да»; install() refuses to build the production set while PENDING.
-APPROVAL = 'PENDING'
+# The owner's «Да» to the GROUP-LINK-FIX-003 install, given directly in the Claude Code session.
+APPROVAL = '2026-12-08, владелец ответил «Да» в сессии Claude Code на установку GROUP-LINK-FIX-003'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
@@ -114,7 +113,15 @@ def install():
                    **({'expected_after_sha256': item['after']} if item['after'] else {}),
                    **({'expected_before_sha256': item['before']} if item['before'] else {}),
                    'path': 'production/grouplink/' + name} for name, item in sorted(plan['files'].items())]
-    manifest = {'backup_required': True, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'crm_write': False,
+    manifest = {'backup_required': True,
+                'change_summary': 'GROUP-LINK-FIX-003: replace ua_lot_alerts_bot.py (6a19200c->d04ebfb4). Two places: '
+                                  'START relaxed to r"^/start(@\\w+)? \\S" so the group-link handler matches any group '
+                                  '/start WITH a payload (the code is validated inside link_group, bad_code preserved) '
+                                  'instead of requiring exactly 16 chars; and start_link wrapped in try/except with a '
+                                  'guaranteed final ApplicationHandlerStop so a group bind is always owned by start_link '
+                                  'and never falls through to the storefront. Registration line (ChatType.GROUPS, '
+                                  'group=min(handlers)-1) and the storefront are unchanged.',
+                'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'crm_write': False,
                 'live_verify_required': True, 'operations': operations, 'pending_requests_preserved': True,
                 'protected_paths': PROTECTED, 'rollback_required': True, 'site_write': True, 'task_class': 'CRITICAL',
                 'task_id': task}
