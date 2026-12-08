@@ -3,7 +3,7 @@
 Usage: python3 make.py <outdir> <voice.onnx> [slides|slides_client]
 Needs: pip piper-tts, a Russian piper voice (ru_RU-irina-medium), ffmpeg, playwright.
 """
-import importlib, json, os, subprocess, sys, wave
+import importlib, json, os, re, subprocess, sys, wave
 
 SCRIPT = sys.argv[3] if len(sys.argv) > 3 else 'slides'
 SLIDES = importlib.import_module(SCRIPT).SLIDES
@@ -16,12 +16,21 @@ json.dump(SLIDES, open(sj, 'w'), ensure_ascii=False)
 subprocess.run(['node', os.path.join(HERE, 'render.js'), sj, OUT], check=True)
 
 LEAD, TAIL, FADE = 0.6, 0.9, 0.35
+# Stress marks the voice gets wrong without help (checked by ear and speech recognition, 08.12).
+STRESS = {r'Батуми': 'Бату\u0301ми', r'морск(ой|ом|ого|ому)\b': lambda m: 'морско\u0301' + m.group(1)[1:]}
+
+
+def voiced(text):
+    for k, v in STRESS.items():
+        text = re.sub(k, v, text)
+    return text
+
 parts = []
 for k, s in enumerate(SLIDES):
     base = os.path.join(OUT, f'slide_{k:02d}')
     wav = base + '.wav'
-    subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', wav, '--sentence-silence', '0.35',
-                    '--length-scale', '1.05'], input=s['say'].encode(), check=True, capture_output=True)
+    subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', wav, '--sentence-silence', '0.45',
+                    '--length-scale', '1.08'], input=voiced(s['say']).encode(), check=True, capture_output=True)
     with wave.open(wav) as w:
         dur = w.getnframes() / w.getframerate() + LEAD + TAIL
     mp4 = base + '.mp4'
