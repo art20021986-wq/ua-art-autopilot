@@ -1,0 +1,71 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 259.175222,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "fresh_build": {
+    "first_slash_callback": "start_link",
+    "first_slash_group": -4,
+    "groups": [
+      -9053,
+      -9052,
+      -9051,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "slash_start": [
+      {
+        "callback": "start_link",
+        "group": -4,
+        "kind": "cmd"
+      },
+      {
+        "callback": "clear",
+        "group": -2,
+        "kind": "cmd"
+      },
+      {
+        "callback": "start_screen",
+        "group": -1,
+        "kind": "cmd"
+      },
+      {
+        "callback": "_zaglushka",
+        "group": 0,
+        "kind": "cmd"
+      }
+    ],
+    "start_link_group": -4,
+    "start_link_registered": true,
+    "start_link_wins": true
+  },
+  "mode": "probe",
+  "note": "run_all builds no Application at import and exposes no plain builder; not reachable without starting the bot",
+  "now": "2026-12-08T12:20:30Z",
+  "remote_write_count": 0,
+  "run_all_app_source": null,
+  "run_all_builders_seen": 0,
+  "run_id": "48057493895",
+  "safe_to_stop": true,
+  "status": "STOP",
+  "stop": "RUN_ALL_APP_ONLY_IN_MAIN",
+  "task_id": "BOTRT3-20261208"
+}

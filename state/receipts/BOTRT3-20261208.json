@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/bot_runtime_probe_003/20261208.json",
+  "live_source_environment": "production",
+  "probe_status": "STOP",
+  "production_required": false,
+  "request_sha256": "f0c27acca33c12e1100bfcae19468e52725e745cefbf77b9a318ac5ab3f2768c",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48057493895",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOTRT3-20261208",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_LIVE_BUILD",
+  "unexpected_changes": 0
+}
