@@ -155,6 +155,20 @@ def bot_identities(home=HOME):
             info['username'] = user.get('username')
         except Exception as error:
             info['getme_error'] = type(error).__name__   # never str(error): the URL carries the token
+        try:
+            with urllib.request.urlopen('https://api.telegram.org/bot%s/getWebhookInfo' % token, timeout=20) as resp:
+                wdata = json.loads(resp.read().decode('utf-8', errors='replace'))
+            w = wdata.get('result', {}) if isinstance(wdata, dict) else {}
+            mask = lambda s: re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', str(s or ''))[:200]
+            info['webhook'] = {'url': mask(w.get('url')), 'has_url': bool(w.get('url')),
+                               'pending_update_count': w.get('pending_update_count'),
+                               'has_custom_certificate': w.get('has_custom_certificate'),
+                               'ip_address': w.get('ip_address'),
+                               'last_error_date': w.get('last_error_date'),
+                               'last_error_message': mask(w.get('last_error_message')),
+                               'max_connections': w.get('max_connections')}
+        except Exception as error:
+            info['webhook_error'] = type(error).__name__   # never str(error): the URL carries the token
         out[role] = info
     return out
 
