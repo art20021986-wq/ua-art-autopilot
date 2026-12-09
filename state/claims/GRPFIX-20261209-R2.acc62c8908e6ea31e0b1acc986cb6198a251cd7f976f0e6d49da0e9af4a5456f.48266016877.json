@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T09:00:29Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T09:00:29Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T09:04:51Z",
+  "heartbeat_at": "2026-12-09T09:04:51Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48266016877",
     "task_id": "GRPFIX-20261209-R2",
     "task_sha256": "acc62c8908e6ea31e0b1acc986cb6198a251cd7f976f0e6d49da0e9af4a5456f"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-1dbcea5b664d4e19-5427a77c855bff9e",
   "receipt_path": "state/receipts/GRPFIX-20261209-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "ea7bbc55983af8190f39a42aa44490069ad34237ce0b98bb4faeebbf07e5cf7a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GRPFIX-20261209-R2.json",
   "request_sha256": "acc62c8908e6ea31e0b1acc986cb6198a251cd7f976f0e6d49da0e9af4a5456f",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "1f9e53a8d56501cedd4b0a927cf659a5de1b5b93",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90674806784,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.487
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T09:00:29Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "fb72c899d881ee89d7ebcc47378ca5e9b822ed4ad692cc8a40600b305e17d61f",
+    "file_sha256": {
+      "cloud/group_fix_bind_001/bootstrap.py": "0882b96171a6278678889a57a0f1696352ff88014a26d04be14bdb72581cbe16",
+      "cloud/group_fix_bind_001/make_request.py": "7f0a265b75acbf073425916ed9fc76a51299d82831d835c5501e9eb2684b8be6",
+      "cloud/group_fix_bind_001/source_remote.py": "2518dd7a5787e4ffb2108a9d888e5cec99068dac4a22679b3199655d472bfb52",
+      "cloud/group_fix_bind_001/test_group_fix_bind.py": "9fd878767e1b5acfd7bb1f0504f10f537bf0e966d20f4b332c975c4fb551e6eb",
+      "cloud/group_fix_bind_001/transport.py": "6aa4bff64c4d5eef4861736db1ece2b45c5cd32dd88bd4f30c44a02610beaabe"
+    }
+  },
+  "updated_at": "2026-12-09T09:04:51Z"
 }
