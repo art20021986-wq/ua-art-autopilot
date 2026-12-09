@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOTPROC-20261209-R7.953762e283bcb5194648b29ef2f2b1ecb22c96a2786d77952d5c34d0dff69871.json",
+  "autostart_ledger_sha256": "21ca6969421a41633edf2c64ae983885400c86088b7077ae2d4cd7cc102a775b",
+  "autostart_source_commit": "0a24db38daf92ad6d916da0d5dca123874f93ac8",
+  "created_at": "2026-12-09T13:10:00Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T13:10:00Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48308801660",
+    "task_id": "BOTPROC-20261209-R7",
+    "task_sha256": "953762e283bcb5194648b29ef2f2b1ecb22c96a2786d77952d5c34d0dff69871"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-d620403b2a7496b1-67fcbf403c8635e6",
+  "receipt_path": "state/receipts/BOTPROC-20261209-R7.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/BOTPROC-20261209-R7.json",
+  "request_sha256": "953762e283bcb5194648b29ef2f2b1ecb22c96a2786d77952d5c34d0dff69871",
+  "resource_locks": [
+    "READ_ONLY:d620403b2a7496b1"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "3a23efd30880a23123ac9624e874da5631a65f7b",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T13:10:00Z"
+}
