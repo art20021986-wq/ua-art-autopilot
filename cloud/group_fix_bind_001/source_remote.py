@@ -63,7 +63,7 @@ def report(alerts=None, work=None):
         session = work._load().get('session')
         if not session:
             return {'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
-        from telethon import functions
+        from telethon import functions, errors
         client_tg = work._client(session)
         await client_tg.connect()
         out = {'work': 'on', 'remote_write_count': 0}
@@ -89,16 +89,29 @@ def report(alerts=None, work=None):
                         return getattr(chat, 'title', None)
                 return None
 
-            # 1) rename
-            if is_channel:
-                await client_tg(functions.channels.EditTitleRequest(channel=entity, title=title))
-            else:
-                await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=title))
-            out['remote_write_count'] += 1
-            # 2) clear description
-            await client_tg(functions.messages.EditChatAboutRequest(peer=entity, about=''))
-            out['remote_write_count'] += 1
-            # verify rename / about
+            def _not_modified(error):
+                return 'NOT_MODIFIED' in str(getattr(error, 'message', '') or str(error)).upper()
+
+            # 1) rename (idempotent: a repeat with the same title reports NOT_MODIFIED — benign)
+            try:
+                if is_channel:
+                    await client_tg(functions.channels.EditTitleRequest(channel=entity, title=title))
+                else:
+                    await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=title))
+                out['remote_write_count'] += 1
+            except errors.RPCError as error:
+                if not _not_modified(error):
+                    raise
+                out['title_already'] = True
+            # 2) clear description (idempotent: already-empty reports NOT_MODIFIED — benign)
+            try:
+                await client_tg(functions.messages.EditChatAboutRequest(peer=entity, about=''))
+                out['remote_write_count'] += 1
+            except errors.RPCError as error:
+                if not _not_modified(error):
+                    raise
+                out['about_already'] = True
+            # verify rename / about from the ACTUAL state (not from whether a write was needed)
             full = await _full()
             about = full.full_chat.about or ''
             if is_channel:
