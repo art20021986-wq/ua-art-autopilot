@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "65f4451308025e860347f9dbcaee3df9b37cf9c1346e82727dfedd4a31734dbc",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T15:47:20Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-09T16:00:29Z",
+  "heartbeat_at": "2026-12-09T16:00:29Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "48338731646",
     "task_id": "HANDLERDIAG-INSTALL-20261209-R2",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 622.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 332.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 211.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-48338731646-72179cad03d8c457",
   "production_transaction_path": "state/transactions/HANDLERDIAG-INSTALL-20261209-R2.72179cad03d8c457b2c647ed7a82b4352df12b333b2e42545f5ced28b23560c7.48338731646.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-2fd7bbd7e5ddab57-9f85a79ea6f406ab",
   "receipt_path": "state/receipts/HANDLERDIAG-INSTALL-20261209-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "d1b5dd0bb2ed0876056d46b3d78a3fff258dd37685e2bd8a3d1c26d11ef835e4",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/HANDLERDIAG-INSTALL-20261209-R2.json",
   "request_sha256": "72179cad03d8c457b2c647ed7a82b4352df12b333b2e42545f5ced28b23560c7",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "1801d9d7f510227b8f428216c9c616213d9ff7b6e01fa664fe54a34db28ad2f5",
     "file_sha256": {
@@ -93,5 +124,5 @@
       "cloud/group_handler_diag_001/ua_lot_alerts_bot.py": "a643d4c84ef960a8239a62baf0c5d8510887ad7032e44a50b06820021401e177"
     }
   },
-  "updated_at": "2026-12-09T15:47:20Z"
+  "updated_at": "2026-12-09T16:00:29Z"
 }
