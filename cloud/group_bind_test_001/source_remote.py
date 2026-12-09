@@ -112,11 +112,13 @@ def _wait_fresh_startup(max_wait=110, fresh_within=260):
     return last
 
 
+NEW_TITLE = 'UA ART — автопошук (нова)'
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
-    value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID, 'remote_write_count': 0}
-    value['restart_wait'] = _wait_fresh_startup()  # wait for the restarted bot to re-register before /start
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'create_and_bind'}
     value['handlerdiag_before'] = read_handlerdiag()  # startup snapshot of the live app.handlers (before our /start)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
@@ -154,18 +156,34 @@ def report(alerts=None, work=None, text=None):
         session = work._load().get('session')
         if not session:
             return {'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
+        from telethon import functions
         client_tg = work._client(session)
         await client_tg.connect()
         out = {'work': 'on', 'remote_write_count': 0}
         try:
             bot = await client_tg.get_entity(work.BOT)
-            entity = None
-            async for dialog in client_tg.iter_dialogs(limit=200):
-                if dialog.is_group and int(dialog.entity.id) == KEEP_ID:
-                    entity = dialog.entity
-                    break
-            if entity is None:
-                return {'work': 'on', 'status': 'FAIL', 'error': 'KEEP_GROUP_NOT_FOUND', 'remote_write_count': 0}
+            # CREATE a fresh basic group with the client bot (work account becomes creator), to test binding cleanly.
+            created = await client_tg(functions.messages.CreateChatRequest(users=[bot], title=NEW_TITLE))
+            out['remote_write_count'] += 1
+            new_chat = None
+            for chat in (getattr(getattr(created, 'chats', None), '__iter__', lambda: [])() or []):
+                new_chat = chat
+                break
+            if new_chat is None:
+                chats = getattr(created, 'chats', None) or []
+                new_chat = chats[0] if chats else None
+            if new_chat is None:
+                return {'work': 'on', 'status': 'FAIL', 'error': 'CREATE_NO_CHAT', 'remote_write_count': out['remote_write_count']}
+            entity = new_chat
+            out['new_group_id'] = int(new_chat.id)
+            out['new_group_title'] = NEW_TITLE
+            botapi_basic = -int(new_chat.id)
+            # make the bot an admin so it can act (as in the old groups)
+            try:
+                await client_tg(functions.messages.EditChatAdminRequest(chat_id=new_chat.id, user_id=bot, is_admin=True))
+                out['bot_made_admin'] = True
+            except Exception as error:
+                out['bot_admin_error'] = type(error).__name__
             # send ONE /start with parse_mode=None so the default markdown can't alter the code or the @mention
             sent = await client_tg.send_message(entity, '/start@' + work.BOT + ' ' + code, parse_mode=None)
             out['remote_write_count'] += 1
@@ -195,7 +213,7 @@ def report(alerts=None, work=None, text=None):
                                 greeting = True
                             reply = ident
                             break
-                if alerts.contact(client['id']).get('chat_id') == KEEP_ID:
+                if alerts.contact(client['id']).get('chat_id') == botapi_basic:
                     linked = True
                     break
             out['bot_reply'] = reply
@@ -203,11 +221,21 @@ def report(alerts=None, work=None, text=None):
             out['greeting_sent'] = greeting
             fresh = alerts.contact(client['id'])
             out['chat_id_after'] = fresh.get('chat_id')
+            out['chat_id_matches_new_group'] = (fresh.get('chat_id') == botapi_basic)
             out['code_consumed'] = not bool(fresh.get('code'))
             reqs = alerts.requests(contact_id=client['id'])
             out['request_welcomed'] = [bool(r.get('welcomed')) for r in reqs]
             await asyncio.sleep(2)  # let the diagnostic TypeHandler finish writing its trace for our /start
             out['handlerdiag_after'] = read_handlerdiag()  # trace: which handlers matched check_update, in order
+            # Cleanup: if the bind did NOT happen, delete the throwaway test group so nothing is left behind.
+            # If it DID bind, keep the group (it is a valid bound group; the client still needs to be added).
+            if not linked:
+                try:
+                    await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
+                    out['test_group_deleted'] = True
+                    out['remote_write_count'] += 1
+                except Exception as error:
+                    out['test_group_delete_error'] = type(error).__name__
             return out
         finally:
             await client_tg.disconnect()
