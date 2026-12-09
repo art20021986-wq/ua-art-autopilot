@@ -27,7 +27,7 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 
                                 'release_constants.py', 'ua_lot_alerts_bot.py')]
 TESTS = [P + 'test_deployment.py']
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
-# The owner's «Да» to the UA-TEXTS-001 install (variant A, Картинка 1), given in the coordinator channel.
+# The owner's «Да» to the HANDLERDIAG-001 diagnostic install, relayed via the coordinator channel.
 APPROVAL = 'PENDING'  # set to the owner's «Да» string (via coordinator) before install()
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
@@ -115,19 +115,18 @@ def install():
     operations = [{'action': 'delete' if item['after'] is None else 'replace' if item['before'] else 'create',
                    **({'expected_after_sha256': item['after']} if item['after'] else {}),
                    **({'expected_before_sha256': item['before']} if item['before'] else {}),
-                   'path': 'production/uatexts/' + name} for name, item in sorted(plan['files'].items())]
+                   'path': 'production/handlerdiag/' + name} for name, item in sorted(plan['files'].items())]
     manifest = {'backup_required': True,
-                'change_summary': 'UA-TEXTS-001: replace ua_lot_alerts_telegram.py (deca6f7e->new) and ua_lot_alerts_bot.py '
-                                  '(d04ebfb4->new). Text module: client-group hello()/welcome() client path and WAIT, plus '
-                                  'ACCIDENT/EXTERIOR/grade_lines, translated to Ukrainian per Картинка 1 (welcome variant A: '
-                                  'owner привітання word-for-word + request echo); the owner auto-buy (purchase) branch of '
-                                  'welcome() and all other texts (TITLE/DESCRIPTION/found/caption/review/ask/like/bad_code/'
-                                  'REVIEW_*) are byte-for-byte unchanged. Bot: _greet() adds a greeting-name vocative '
-                                  'override keyed by SHA-256 of the phone (owner-approved «Віталію» for one client, '
-                                  'nominative first name otherwise); deliver() repeats the «поки не знайдено» WAIT once every '
-                                  '7 days until a car is found via a self-managed JSON state file, with a first-run soft '
-                                  'seed (already-welcomed requests marked just-reminded) so no batch of WAIT is sent at '
-                                  'deploy. The link-handler registration (ChatType.GROUPS, group=min(handlers)-1) is unchanged.',
+                'change_summary': 'HANDLERDIAG-001: replace ua_lot_alerts_bot.py (48d49d2a->a643d4c8) ONLY — temporary, '
+                                  'read-only in-process diagnostic, no behaviour or text change. On startup a job dumps the '
+                                  'live Application.handlers (group keys + handler types/callbacks) to '
+                                  '/home/Carix/ua_handler_diag.json. A TypeHandler at a fixed ultra-low group (-1000000000), '
+                                  'on a group /start, records which handlers\' check_update match the real update and in what '
+                                  'order (chat type, command entity, arg count); it NEVER calls ApplicationHandlerStop and '
+                                  'never consumes or alters updates. All diagnostic code is wrapped in try/except so it can '
+                                  'never break register(). The link-handler (start_link) registration (ChatType.GROUPS, '
+                                  'group=min(handlers)-1) is byte-for-byte unchanged. No other module, text, HTML, media, CRM '
+                                  'or site change. Removed by the same safe path once the cause is identified.',
                 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'crm_write': False,
                 'live_verify_required': True, 'operations': operations, 'pending_requests_preserved': True,
                 'protected_paths': PROTECTED, 'rollback_required': True, 'site_write': True, 'task_class': 'CRITICAL',
@@ -152,21 +151,22 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'UA-TEXTS-001 (owner «Да» ' + APPROVAL + '): client-group texts to Ukrainian per Картинка 1 '
-                              '(вариант A). Replaced ua_lot_alerts_telegram.py (hello/welcome client path/WAIT and '
-                              'grade words to Ukrainian; owner auto-buy purchase branch and all other texts byte-for-byte '
-                              'unchanged) and ua_lot_alerts_bot.py (_greet() phone-SHA vocative override for the '
-                              'owner-approved «Віталію»; deliver() repeats the «поки не знайдено» WAIT once every 7 days '
-                              'until a car is found, self-managed JSON state with a first-run soft seed so no WAIT batch '
-                              'goes out at deploy). The link-handler registration is unchanged. The bot is paused for the '
-                              'file change and resumed. No CRM, site page or client record change. Existing backup, bot '
-                              'pause, writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'HANDLERDIAG-001 (owner «Да» ' + APPROVAL + '): replace ua_lot_alerts_bot.py ONLY to add a '
+                              'temporary read-only in-process diagnostic — a startup dump of the live app.handlers to '
+                              '/home/Carix/ua_handler_diag.json plus a group-/start dispatch tracer that records which '
+                              'handlers match and in what order; it never stops or consumes updates and all of it is in '
+                              'try/except so it cannot break register(). The link-handler (start_link) registration is '
+                              'byte-for-byte unchanged. No bot behaviour, text, CRM, site page or client record change. '
+                              'The bot is paused for the single-file change and resumed. Existing backup, bot pause, writer '
+                              'locks, data-preservation, rollback and public health checks are kept. The diagnostic is '
+                              'removed by the same safe path after the cause is identified.',
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/podbor.html', 'https://www.uaart.com.ua/video/katalog.html',
                                  'https://www.uaart.com.ua/video/korea.html'],
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
-               'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Install UA client-group Ukrainian texts'}
+               'storage_required_bytes': 33554432, 'task_id': task,
+               'title': 'Install client-bot handler diagnostic (temporary)'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),
