@@ -119,6 +119,93 @@ def read_lead_desk_source(home=HOME):
     return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'lines': keep[:140]}
 
 
+def read_web_bot(home=HOME):
+    """Installed ua_lot_alerts_web.py: sha + the BOT/RIGHTS/startgroup-link lines (the cabinet 'connect group' wiring)."""
+    path = Path(home) / 'ua_lot_alerts_web.py'
+    try:
+        raw = path.read_bytes()
+    except Exception as error:
+        return {'present': False, 'error': type(error).__name__}
+    lines = raw.decode('utf-8', errors='replace').splitlines()
+    keep = [{'n': i + 1, 'ln': ln[:200]} for i, ln in enumerate(lines)
+            if re.search(r'^BOT\s*=|^RIGHTS\s*=|startgroup=|t\.me/%s|def connect|def group', ln)]
+    return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'lines': keep[:15]}
+
+
+def bot_identities(home=HOME):
+    """getMe for the client (bot_token.txt) and internal (team_token.txt) bot tokens — report ONLY username+id, never
+    the token itself (the controller's SECRET filter also blocks any token-shaped string)."""
+    import urllib.request
+    out = {}
+    for role, fname in (('client_lead_bot', 'bot_token.txt'), ('internal_team_bot', 'team_token.txt')):
+        info = {'token_file': fname}
+        try:
+            token = (Path(home) / fname).read_text(encoding='utf-8').strip()
+            info['present'] = bool(token)
+        except Exception as error:
+            info['present'] = False
+            info['error'] = type(error).__name__
+            out[role] = info
+            continue
+        try:
+            with urllib.request.urlopen('https://api.telegram.org/bot%s/getMe' % token, timeout=20) as resp:
+                data = json.loads(resp.read().decode('utf-8', errors='replace'))
+            user = data.get('result', {}) if isinstance(data, dict) else {}
+            info['bot_id'] = user.get('id')
+            info['username'] = user.get('username')
+        except Exception as error:
+            info['getme_error'] = type(error).__name__   # never str(error): the URL carries the token
+        out[role] = info
+    return out
+
+
+async def group_facts(client_tg, functions, gid, self_id):
+    """PII-safe facts for one group id, resolved via iter_dialogs (not get_entity on a bare id): exists?, bots inside +
+    admin flags, and the CREATOR (ChatParticipantCreator) — is it the work account or someone else?"""
+    import hashlib as _h
+    rec = {'id': gid, 'exists_in_work_dialogs': False}
+    entity = None
+    try:
+        async for dialog in client_tg.iter_dialogs(limit=400):
+            if getattr(dialog, 'is_group', False) and int(dialog.entity.id) == gid:
+                entity = dialog.entity
+                break
+    except Exception as error:
+        rec['dialogs_error'] = type(error).__name__
+        return rec
+    if entity is None:
+        return rec
+    rec['exists_in_work_dialogs'] = True
+    rec['entity_type'] = type(entity).__name__
+    try:
+        if type(entity).__name__ == 'Channel':
+            rec['creator'] = 'channel_unknown'   # supergroup/channel creator needs a different call; note it
+            parts = await client_tg.get_participants(entity, limit=200)
+            rec['member_count'] = len(parts)
+            rec['bots'] = [{'id': p.id, 'username': getattr(p, 'username', None), 'bot': getattr(p, 'bot', False)}
+                           for p in parts if getattr(p, 'bot', False)]
+        else:
+            full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+            parts = full.full_chat.participants.participants
+            rec['member_count'] = len(parts)
+            creator_id = next((p.user_id for p in parts if type(p).__name__ == 'ChatParticipantCreator'), None)
+            rec['creator_is_work_account'] = (creator_id is not None and creator_id == self_id)
+            rec['creator_id_sha8'] = _h.sha256(str(creator_id).encode()).hexdigest()[:8] if creator_id else None
+            admins = {p.user_id for p in parts if type(p).__name__ in ('ChatParticipantAdmin', 'ChatParticipantCreator')}
+            bots = []
+            for p in parts:
+                try:
+                    ent = await client_tg.get_entity(p.user_id)
+                except Exception:
+                    continue
+                if getattr(ent, 'bot', False):
+                    bots.append({'id': ent.id, 'username': getattr(ent, 'username', None), 'admin': p.user_id in admins})
+            rec['bots'] = bots
+    except Exception as error:
+        rec['facts_error'] = type(error).__name__
+    return rec
+
+
 def read_bot_setup(home=HOME):
     """Read installed run_all.py / lead_bot.py / team_bot.py registration+token-source lines (PII-safe: structure only,
     any 20+ char token-like run masked) — to map which app (client lead_bot / internal team_bot) uses which bot."""
@@ -347,6 +434,29 @@ def report(alerts=None, work=None, text=None):
     value['logs'] = scan_logs()
     value['chat_id_holders'] = scan_chat_id_holders(alerts)
     value.update(asyncio.run(asyncio.wait_for(job(), TIMEOUT)))
+    value['web_bot'] = read_web_bot()
+    value['bot_identities'] = bot_identities()
+
+    async def facts_job():
+        session = work._load().get('session')
+        if not session:
+            return {'facts_work': 'off'}
+        from telethon import functions
+        client_tg = work._client(session)
+        await client_tg.connect()
+        try:
+            me = await client_tg.get_me()
+            gf = []
+            for gid in (5464248373, 5347153313):
+                gf.append(await group_facts(client_tg, functions, gid, me.id))
+            return {'facts_work': 'on', 'group_facts': gf}
+        finally:
+            await client_tg.disconnect()
+
+    try:
+        value.update(asyncio.run(asyncio.wait_for(facts_job(), 160)))
+    except Exception as error:
+        value['facts_job_error'] = type(error).__name__
     return value
 
 
