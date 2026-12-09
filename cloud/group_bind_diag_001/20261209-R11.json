@@ -1,0 +1,1608 @@
+{
+  "alerts_source": {
+    "bytes": 40309,
+    "has_preclear": true,
+    "link_code": [
+      "def link_code(contact_id, db=None):",
+      "    \"\"\"Одноразовый код привязки группы (для ссылки t.me/<бот>?startgroup=<код>): A-Z a-z 0-9 _ -, 16 знаков.\"\"\"",
+      "    code = secrets.token_urlsafe(12)",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        if not connection.execute('UPDATE contacts SET code = ?, code_until = ? WHERE id = ?',",
+      "                                  (code, _now(datetime.timedelta(days=CODE_DAYS)), int(contact_id))).rowcount:",
+      "            raise AlertError('client')",
+      "    return code",
+      "",
+      ""
+    ],
+    "link_group": [
+      "def link_group(code, chat_id, title, db=None):",
+      "    \"\"\"Привязать группу по коду: клиент или None (код неверный, использован или истёк). Код сгорает.\"\"\"",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        connection.execute('BEGIN IMMEDIATE')",
+      "        row = connection.execute('SELECT * FROM contacts WHERE code = ? AND code_until > ?',",
+      "                                 (str(code), _now())).fetchone()",
+      "        if row is None:",
+      "            return None",
+      "        connection.execute('UPDATE contacts SET chat_id = NULL WHERE chat_id = ?', (int(chat_id),))",
+      "        connection.execute(\"UPDATE contacts SET chat_id = ?, chat_title = ?, code = NULL, code_until = '' WHERE id = ?\",",
+      "                           (int(chat_id), _text(title, 128), row['id']))",
+      "    return contact(row['id'], db)",
+      "",
+      ""
+    ],
+    "present": true,
+    "sha256": "4cb79d049cd40897d6302b3abdba7f6613c9d1b5fc7ebcd87779fc3ad7dfbace"
+  },
+  "bot_id": 8799904147,
+  "bot_identities": {
+    "client_lead_bot": {
+      "bot_id": 8799904147,
+      "present": true,
+      "token_file": "bot_token.txt",
+      "username": "UA_artcompany_LLC_bot",
+      "webhook": {
+        "has_custom_certificate": false,
+        "has_url": false,
+        "ip_address": null,
+        "last_error_date": null,
+        "last_error_message": "",
+        "max_connections": null,
+        "pending_update_count": 0,
+        "url": ""
+      }
+    },
+    "internal_team_bot": {
+      "bot_id": 8715813415,
+      "present": true,
+      "token_file": "team_token.txt",
+      "username": "UA_artcompany_team_bot",
+      "webhook": {
+        "has_custom_certificate": false,
+        "has_url": false,
+        "ip_address": null,
+        "last_error_date": null,
+        "last_error_message": "",
+        "max_connections": null,
+        "pending_update_count": 0,
+        "url": ""
+      }
+    }
+  },
+  "bot_is_admin": true,
+  "bot_role": "ChatParticipantAdmin",
+  "bot_setup": {
+    "lead_bot.py": {
+      "bytes": 101470,
+      "lines": [
+        {
+          "ln": "10. Кнопка \"Купить авто\" теперь тоже собирает телефон, а не только username.",
+          "n": 17
+        },
+        {
+          "ln": "    ApplicationBuilder,",
+          "n": 55
+        },
+        {
+          "ln": "TOKEN_FILE = os.path.join(BASE_DIR, \"bot_token.txt\")",
+          "n": 73
+        },
+        {
+          "ln": "    env_token = os.environ.get(\"BOT_TOKEN\", \"\").strip()",
+          "n": 79
+        },
+        {
+          "ln": "    if os.path.exists(TOKEN_FILE):",
+          "n": 82
+        },
+        {
+          "ln": "        with open(TOKEN_FILE, \"r\", encoding=\"utf-8\") as f:",
+          "n": 83
+        },
+        {
+          "ln": "BOT_TOKEN = read_token()",
+          "n": 88
+        },
+        {
+          "ln": "MANAGER_CHAT_ID = os.environ.get(\"MANAGER_CHAT_ID\", \"397376186\")",
+          "n": 99
+        },
+        {
+          "ln": "# что заведены напрямую в клиентском боте через /addcar.",
+          "n": 316
+        },
+        {
+          "ln": "    \"\"\"Карточка из crm.db в том виде, в каком её ждёт клиентский каталог.",
+          "n": 321
+        },
+        {
+          "ln": "    \"\"\"Каталог = машины, заведённые в клиентском боте, плюс подтверждённые",
+          "n": 366
+        },
+        {
+          "ln": "    во внутреннем боте, здесь их трогать нельзя.\"\"\"",
+          "n": 381
+        },
+        {
+          "ln": "        # Статусы машин из CRM меняются во внутреннем боте",
+          "n": 401
+        },
+        {
+          "ln": "    entry[\"username\"] = user.username",
+          "n": 495
+        },
+        {
+          "ln": "        telegram_handle = f\"@{lead['username']}\" if lead.get(\"username\") else None",
+          "n": 583
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 664
+        },
+        {
+          "ln": "    username_line = f\"@{user.username}\" if user.username else \"(username не указан)\"",
+          "n": 692
+        },
+        {
+          "ln": "        f\"<b>Telegram:</b> {username_line}\\n\"",
+          "n": 695
+        },
+        {
+          "ln": "            await context.bot.send_message(chat_id=uid, text=message, parse_mode=\"HTML\")",
+          "n": 712
+        },
+        {
+          "ln": "        who = f\"@{l['username']}\" if l.get(\"username\") else l.get(\"full_name\", \"клиент\")",
+          "n": 732
+        },
+        {
+          "ln": "                await context.bot.send_message(",
+          "n": 738
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 781
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 808
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 904
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1010
+        },
+        {
+          "ln": "                \"username\": user.username,",
+          "n": 1088
+        },
+        {
+          "ln": "                await context.bot.forward_message(",
+          "n": 1133
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1195
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1215
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1223
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1249
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1261
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1273
+        },
+        {
+          "ln": "                    await context.bot.send_photo(",
+          "n": 1324
+        },
+        {
+          "ln": "                    await context.bot.send_photo(chat_id=chat_id, photo=photo_id)",
+          "n": 1329
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1331
+        },
+        {
+          "ln": "            await context.bot.send_video(chat_id=chat_id, video=video_id)",
+          "n": 1337
+        },
+        {
+          "ln": "            await context.bot.send_photo(chat_id=chat_id, photo=p, caption=\"📋 Техотчёт: фото\")",
+          "n": 1340
+        },
+        {
+          "ln": "            await context.bot.send_video(chat_id=chat_id, video=v, caption=\"📋 Техотчёт: видео\")",
+          "n": 1342
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1346
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1379
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1422
+        },
+        {
+          "ln": "        who = f\"@{l['username']}\" if l.get(\"username\") else l.get(\"full_name\", \"?\")",
+          "n": 1480
+        },
+        {
+          "ln": "        fields = [\"id\", \"created_at\", \"type\", \"full_name\", \"username\", \"phone\",",
+          "n": 1491
+        },
+        {
+          "ln": "            await context.bot.send_document(",
+          "n": 1500
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1843
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1937
+        },
+        {
+          "ln": "    await application.bot.set_my_commands([",
+          "n": 1948
+        },
+        {
+          "ln": "            await application.bot.set_my_commands(",
+          "n": 1958
+        },
+        {
+          "ln": "def build_application():",
+          "n": 1981
+        },
+        {
+          "ln": "    поднять клиентский и внутренний ботов в одном процессе.\"\"\"",
+          "n": 1983
+        },
+        {
+          "ln": "    if not BOT_TOKEN:",
+          "n": 1984
+        },
+        {
+          "ln": "            f\"Токен клиентского бота не найден. Создайте {TOKEN_FILE} \"",
+          "n": 1986
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()",
+          "n": 1991
+        },
+        {
+          "ln": "    # v27-pustoy — клиентский бот пуст. Всё, что было собрано выше,",
+          "n": 2170
+        },
+        {
+          "ln": "    # --- витрина UA ART: подключение клиентских экранов ---",
+          "n": 2194
+        },
+        {
+          "ln": "        await application.bot.set_my_commands(klientu, scope=<tok>())",
+          "n": 2277
+        },
+        {
+          "ln": "            await application.bot.set_my_commands(",
+          "n": 2279
+        },
+        {
+          "ln": "    app = build_application()",
+          "n": 2289
+        }
+      ],
+      "present": true,
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff"
+    },
+    "run_all.py": {
+      "bytes": 5823,
+      "lines": [
+        {
+          "ln": "клиентский (lead_bot) и внутренний для сотрудников (team_bot). Этот скрипт",
+          "n": 47
+        },
+        {
+          "ln": "    bot_token.txt   — клиентский бот",
+          "n": 54
+        },
+        {
+          "ln": "    team_token.txt  — внутренний бот",
+          "n": 55
+        },
+        {
+          "ln": "async def run_bots():",
+          "n": 75
+        },
+        {
+          "ln": "        import lead_bot",
+          "n": 91
+        },
+        {
+          "ln": "        client_app = lead_bot.build_application()",
+          "n": 92
+        },
+        {
+          "ln": "            apps.append((\"клиентский\", client_app))",
+          "n": 94
+        },
+        {
+          "ln": "        import team_bot",
+          "n": 100
+        },
+        {
+          "ln": "        team_app = team_bot.build_application()",
+          "n": 101
+        },
+        {
+          "ln": "            apps.append((\"внутренний\", team_app))",
+          "n": 103
+        }
+      ],
+      "present": true,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9"
+    },
+    "team_bot.py": {
+      "bytes": 64145,
+      "lines": [
+        {
+          "ln": "UA Art Company — внутренний бот для сотрудников (Этап 1)",
+          "n": 2
+        },
+        {
+          "ln": "ЗАПУСК: через run_all.py вместе с клиентским ботом.",
+          "n": 19
+        },
+        {
+          "ln": "    ApplicationBuilder,",
+          "n": 35
+        },
+        {
+          "ln": "TEAM_TOKEN_FILE = os.path.join(BASE_DIR, \"team_token.txt\")",
+          "n": 52
+        },
+        {
+          "ln": "OWNER_ID = int(os.environ.get(\"OWNER_ID\", \"397376186\"))",
+          "n": 55
+        },
+        {
+          "ln": "# Публиковать карточку авто в клиентском боте сразу или только после",
+          "n": 57
+        },
+        {
+          "ln": "    env = os.environ.get(\"TEAM_BOT_TOKEN\", \"\").strip()",
+          "n": 63
+        },
+        {
+          "ln": "    if os.path.exists(TEAM_TOKEN_FILE):",
+          "n": 66
+        },
+        {
+          "ln": "        with open(TEAM_TOKEN_FILE, \"r\", encoding=\"utf-8\") as f:",
+          "n": 67
+        },
+        {
+          "ln": "        db.ensure_owner(user.id, user.full_name, user.username or \"\")",
+          "n": 79
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 165
+        },
+        {
+          "ln": "        \"Это внутренний бот UA Art Company LLC.\\n\\n\"",
+          "n": 221
+        },
+        {
+          "ln": "    role = db.use_invite(text, user.id, user.full_name, user.username or \"\")",
+          "n": 233
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 244
+        },
+        {
+          "ln": "                f\"{user.full_name} (@{user.username or 'без username'})\\n\"",
+          "n": 247
+        },
+        {
+          "ln": "        tg_file = await context.bot.get_file(fid)",
+          "n": 339
+        },
+        {
+          "ln": "    note = \"\\nОпубликовано в клиентском каталоге.\" if table == \"cars\" else \"\"",
+          "n": 553
+        },
+        {
+          "ln": "                await context.bot.send_message(",
+          "n": 641
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 652
+        },
+        {
+          "ln": "                \"photo\": context.bot.send_photo,",
+          "n": 716
+        },
+        {
+          "ln": "                \"video\": context.bot.send_video,",
+          "n": 717
+        },
+        {
+          "ln": "                \"voice\": context.bot.send_voice,",
+          "n": 718
+        },
+        {
+          "ln": "                \"audio\": context.bot.send_audio,",
+          "n": 719
+        },
+        {
+          "ln": "                \"document\": context.bot.send_document,",
+          "n": 720
+        },
+        {
+          "ln": "                \"video_note\": context.bot.send_video_note,",
+          "n": 721
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 869
+        },
+        {
+          "ln": "        note = \"\\nКарточка опубликована в клиентском каталоге.\" if table == \"cars\" else \"\"",
+          "n": 959
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 979
+        },
+        {
+          "ln": "    bot_username = (await context.bot.get_me()).username",
+          "n": 1100
+        },
+        {
+          "ln": "        f\"«Открой @{bot_username}, нажми Start и отправь код {code}»\\n\\n\"",
+          "n": 1105
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1230
+        },
+        {
+          "ln": "    \"\"\"Раньше ошибка внутреннего бота уходила только в лог, который",
+          "n": 1243
+        },
+        {
+          "ln": "    logging.error(\"Ошибка в team_bot:\", exc_info=context.error)",
+          "n": 1245
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1251
+        },
+        {
+          "ln": "                f\"⚠️ <b>Сбой во внутреннем боте</b>\\n\\n<code>{tb[-1000:]}</code>\",",
+          "n": 1253
+        },
+        {
+          "ln": "    _v184_state = \"/home/Carix/.<tok>\"",
+          "n": 1305
+        },
+        {
+          "ln": "    _v184_lock = \"/home/Carix/.<tok>.lock\"",
+          "n": 1306
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1336
+        },
+        {
+          "ln": "    await application.bot.set_my_commands([",
+          "n": 1356
+        },
+        {
+          "ln": "    logging.info(\"team_bot готов.\")",
+          "n": 1360
+        },
+        {
+          "ln": "def build_application():",
+          "n": 1370
+        },
+        {
+          "ln": "    token = read_team_token()",
+          "n": 1371
+        },
+        {
+          "ln": "            f\"Токен внутреннего бота не найден. Создайте {TEAM_TOKEN_FILE} \"",
+          "n": 1374
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(token).post_init(post_init).build()",
+          "n": 1379
+        },
+        {
+          "ln": "    app = build_application()",
+          "n": 1453
+        }
+      ],
+      "present": true,
+      "sha256": "6c8940cb676fbe462607b9eb97ed9cbd2625ba38c67780984ac53f1141b49742"
+    }
+  },
+  "bot_username": "UA_artcompany_LLC_bot",
+  "botapi_basic": -5464248373,
+  "botapi_super": -1005464248373,
+  "chat_id_holders": {
+    "holders": [],
+    "targets": {
+      "basic": -5464248373,
+      "super": -1005464248373
+    }
+  },
+  "client_ui_candidate_count": 8,
+  "code_present": true,
+  "code_until": "2026-12-11T16:09:13+00:00",
+  "code_valid": true,
+  "contact_chat_id": null,
+  "contact_matches": 1,
+  "entity_type": "Chat",
+  "facts_work": "on",
+  "group_bots": [
+    {
+      "admin": true,
+      "id": 8799904147,
+      "is_workbot": true,
+      "username": "UA_artcompany_LLC_bot"
+    }
+  ],
+  "group_facts": [
+    {
+      "bots": [
+        {
+          "admin": true,
+          "id": 8799904147,
+          "username": "UA_artcompany_LLC_bot"
+        }
+      ],
+      "creator_id_sha8": "4d02ea61",
+      "creator_is_work_account": true,
+      "entity_type": "Chat",
+      "exists_in_work_dialogs": true,
+      "id": 5464248373,
+      "member_count": 3
+    },
+    {
+      "bots": [
+        {
+          "admin": true,
+          "id": 8799904147,
+          "username": "UA_artcompany_LLC_bot"
+        }
+      ],
+      "creator_id_sha8": "4d02ea61",
+      "creator_is_work_account": true,
+      "entity_type": "Chat",
+      "exists_in_work_dialogs": true,
+      "id": 5347153313,
+      "member_count": 3
+    }
+  ],
+  "group_found": true,
+  "had_group": false,
+  "keep_id": 5464248373,
+  "lead_desk_source": {
+    "bytes": 12545,
+    "lines": [
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 84
+      },
+      {
+        "ln": "            raise ApplicationHandlerStop",
+        "n": 88
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 103
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 108
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 122
+      },
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 126
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 153
+      },
+      {
+        "ln": "    def register(self, app, *, group):",
+        "n": 201
+      },
+      {
+        "ln": "        from telegram.ext import CallbackQueryHandler, MessageHandler, filters",
+        "n": 202
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.callback, pattern=r'^ld:'), group=group)",
+        "n": 205
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.cancel), group=group)",
+        "n": 206
+      },
+      {
+        "ln": "        app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.Document.ALL | filters.PHOTO,",
+        "n": 207
+      },
+      {
+        "ln": "                                       self.message), group=group)",
+        "n": 208
+      },
+      {
+        "ln": "def register(app, *, owners):",
+        "n": 218
+      },
+      {
+        "ln": "    from ua_order.bindings import first_group",
+        "n": 223
+      },
+      {
+        "ln": "    desk.register(app, group=first_group(app))",
+        "n": 246
+      }
+    ],
+    "present": true,
+    "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df"
+  },
+  "logs": {},
+  "matches_target": false,
+  "messages": [
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T16:09:15Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T16:09:15Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T12:56:09Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T12:56:09Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T09:20:19Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T09:20:18Z",
+      "who": "user"
+    },
+    {
+      "is_start": false,
+      "t": "2026-12-09T09:03:22Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T08:01:34Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T08:01:34Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T07:02:23Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T07:02:23Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T05:30:43Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T05:30:43Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-07T04:55:22Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-07T04:55:22Z",
+      "who": "user"
+    },
+    {
+      "is_start": false,
+      "t": "2026-12-07T04:55:21Z",
+      "who": "user"
+    }
+  ],
+  "mode": "probe",
+  "monitor_source": {
+    "bytes": 15183,
+    "latest_evidence": {
+      "read_error": "JSONDecodeError"
+    },
+    "line_count": 331,
+    "present": true,
+    "sha256": "989acd5d3ff1ce2dc6a49810a96b4451d63d89faf558ec96da3726d369f276fd",
+    "signals": {
+      "/start": 0,
+      "Application": 0,
+      "Updater": 0,
+      "bot_token": 0,
+      "deleteWebhook": 0,
+      "getUpdates": 0,
+      "get_updates": 0,
+      "long": 0,
+      "offset": 0,
+      "poll": 0,
+      "reply": 0,
+      "run_polling": 0,
+      "sendMessage": 0,
+      "send_message": 0,
+      "setWebhook": 0,
+      "start_polling": 0,
+      "team_token": 0
+    },
+    "source": [
+      "#!/usr/bin/env python3",
+      "\"\"\"Read-only UA ART connection monitor. No reloads, writes to hosts, or alerts.",
+      "",
+      "Only local JSON evidence is written. Run as a script for bounded subprocess probes;",
+      "the public functions accept stubs for deterministic, network-free tests.",
+      "\"\"\"",
+      "",
+      "from __future__ import annotations",
+      "",
+      "import argparse",
+      "from concurrent.futures import ThreadPoolExecutor",
+      "from contextlib import contextmanager",
+      "from dataclasses import asdict, dataclass",
+      "from datetime import datetime, timezone",
+      "import fcntl",
+      "import hashlib",
+      "import html",
+      "import json",
+      "from pathlib import Path",
+      "import re",
+      "import ssl",
+      "import subprocess",
+      "import sys",
+      "import tempfile",
+      "import time",
+      "from typing import Callable",
+      "from urllib.error import HTTPError, URLError",
+      "from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit",
+      "from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener",
+      "import uuid",
+      "",
+      "",
+      "MAX_HTML_BYTES = 1_048_576",
+      "MIN_HTML_BYTES = 500",
+      "ALLOWED_HOSTS = frozenset({\"uaart.com.ua\", \"www.uaart.com.ua\"})",
+      "",
+      "",
+      "@dataclass(frozen=True)",
+      "class Endpoint:",
+      "    name: str",
+      "    url: str",
+      "    expected_final_url: str",
+      "",
+      "",
+      "ENDPOINTS = (",
+      "    Endpoint(\"apex_root\", \"https://uaart.com.ua/\", \"https://www.uaart.com.ua/video/index.html\"),",
+      "    Endpoint(\"www_root\", \"https://www.uaart.com.ua/\", \"https://www.uaart.com.ua/video/index.html\"),",
+      "    Endpoint(\"homepage\", \"https://www.uaart.com.ua/video/index.html\", \"https://www.uaart.com.ua/video/index.html\"),",
+      "    Endpoint(\"catalog\", \"https://www.uaart.com.ua/video/katalog.html\", \"https://www.uaart.com.ua/video/katalog.html\"),",
+      ")",
+      "",
+      "",
+      "def utc_now() -> str:",
+      "    return datetime.now(timezone.utc).isoformat(timespec=\"milliseconds\")",
+      "",
+      "",
+      "def url_identity(url: str) -> tuple:",
+      "    parsed = urlsplit(url)",
+      "    return parsed.scheme, parsed.hostname, parsed.port or 443, parsed.path or \"/\", parsed.username, parsed.password",
+      "",
+      "",
+      "class RedirectPolicyError(Exception):",
+      "    pass",
+      "",
+      "",
+      "class MonitorAlreadyRunning(Exception):",
+      "    pass",
+      "",
+      "",
+      "def has_site_title(body: bytes) -> bool:",
+      "    match = re.search(rb\"<title\\b[^>]*>(.*?)</title\\s*>\", body, re.I | re.S)",
+      "    if match is None:",
+      "        return False",
+      "    title = html.unescape(match.group(1).decode(\"utf-8\", errors=\"replace\"))",
+      "    return re.search(r\"\\bUA\\s+ART\\b\", title, re.I) is not None",
+      "",
+      "",
+      "class SafeRedirectHandler(HTTPRedirectHandler):",
+      "    max_repeats = 2",
+      "    max_redirections = 6",
+      "",
+      "    def __init__(self):",
+      "        super().__init__()",
+      "        self.history: list[dict] = []",
+      "",
+      "    def redirect_request(self, req, fp, code, msg, headers, newurl):",
+      "        self.history.append({\"status\": code, \"from\": req.full_url, \"to\": newurl})",
+      "        target = urlsplit(newurl)",
+      "        if (target.scheme != \"https\" or target.hostname not in ALLOWED_HOSTS",
+      "                or target.port not in (None, 443) or target.username or target.password):",
+      "            raise RedirectPolicyError(\"Redirect leaves the permitted HTTPS hostnames\")",
+      "        return super().redirect_request(req, fp, code, msg, headers, newurl)",
+      "",
+      "",
+      "def result_base(endpoint: Endpoint) -> dict:",
+      "    return {\"endpoint\": endpoint.name, \"requested_url\": endpoint.url,",
+      "            \"expected_final_url\": endpoint.expected_final_url, \"ok\": False,",
+      "            \"category\": \"not_started\", \"started_at\": utc_now()}",
+      "",
+      "",
+      "def probe_once(endpoint: Endpoint, timeout: float = 20, *, opener=None) -> dict:",
+      "    \"\"\"Validate transport, redirects and a bounded HTML response.",
+      "",
+      "    The production caller uses a subprocess deadline; urllib's socket timeout by",
+      "    itself does not bound DNS resolution or the total duration of multiple reads.",
+      "    \"\"\"",
+      "    if endpoint not in ENDPOINTS:",
+      "        raise ValueError(\"Only the four fixed public UA ART endpoints are permitted\")",
+      "    started = time.monotonic()",
+      "    result = result_base(endpoint)",
+      "    redirect_handler = SafeRedirectHandler()",
+      "    if opener is None:",
+      "        opener = build_opener(redirect_handler, HTTPSHandler(context=ssl.create_default_context()))",
+      "    parts = urlsplit(endpoint.url)",
+      "    query = parse_qsl(parts.query, keep_blank_values=True)",
+      "    query.append((\"uaart_probe\", uuid.uuid4().hex))",
+      "    probe_url = urlunsplit(parts._replace(query=urlencode(query)))",
+      "    request = Request(probe_url, headers={",
+      "        \"User-Agent\": \"UA-ART-Connection-Monitor/1.0\",",
+      "        \"Accept\": \"text/html\", \"Accept-Encoding\": \"identity\",",
+      "        \"Cache-Control\": \"no-cache, max-age=0\", \"Pragma\": \"no-cache\",",
+      "    })",
+      "    result[\"probe_url\"] = probe_url",
+      "    try:",
+      "        with opener.open(request, timeout=timeout) as response:",
+      "            status = response.status",
+      "            final_url = response.geturl()",
+      "            content_type = response.headers.get(\"Content-Type\", \"\")",
+      "            result.update(http_status=status, final_url=final_url, content_type=content_type)",
+      "            if status != 200:",
+      "                result.update(category=\"http_error\", error=f\"Expected HTTP 200, received {status}\")",
+      "            elif url_identity(final_url) != url_identity(endpoint.expected_final_url):",
+      "                result.update(category=\"unexpected_destination\", error=\"Final HTTPS hostname or path does not match the expected page\")",
+      "            elif content_type.split(\";\", 1)[0].strip().lower() not in (\"text/html\", \"application/xhtml+xml\"):",
+      "                result.update(category=\"unexpected_content_type\", error=\"Response is not HTML\")",
+      "            else:",
+      "                body = response.read(MAX_HTML_BYTES + 1)",
+      "                result[\"bytes_read\"] = len(body)",
+      "                if not MIN_HTML_BYTES <= len(body) <= MAX_HTML_BYTES:",
+      "                    result.update(category=\"invalid_body_size\", error=f\"HTML must be {MIN_HTML_BYTES}..{MAX_HTML_BYTES} bytes\")",
+      "                elif not re.search(rb\"<html(?:\\s|>)\", body, re.I):",
+      "                    result.update(category=\"invalid_html\", error=\"Missing HTML document element\")",
+      "                elif not has_site_title(body):",
+      "                    result.update(category=\"unexpected_page\", error=\"HTML title does not contain UA ART branding\")",
+      "                else:",
+      "                    result.update(ok=True, category=\"healthy\", sha256=hashlib.sha256(body).hexdigest())",
+      "    except RedirectPolicyError as exc:",
+      "        result.update(category=\"unsafe_redirect\", error=str(exc))",
+      "    except HTTPError as exc:",
+      "        result.update(category=\"http_error\", http_status=exc.code, error=str(exc))",
+      "        exc.close()",
+      "    except (ssl.SSLError, URLError) as exc:",
+      "        reason = exc.reason if isinstance(exc, URLError) else exc",
+      "        if isinstance(reason, ssl.SSLError):",
+      "            category = \"tls_error\"",
+      "        elif isinstance(reason, (TimeoutError,)):",
+      "            category = \"timeout\"",
+      "        else:",
+      "            category = \"connection_error\"",
+      "        result.update(category=category, error=str(reason))",
+      "    except TimeoutError as exc:",
+      "        result.update(category=\"timeout\", error=str(exc))",
+      "    except Exception as exc:",
+      "        result.update(category=\"probe_error\", error=f\"{type(exc).__name__}: {exc}\")",
+      "    finally:",
+      "        result[\"redirects\"] = redirect_handler.history",
+      "        result[\"elapsed_seconds\"] = round(time.monotonic() - started, 3)",
+      "        result[\"finished_at\"] = utc_now()",
+      "    return result",
+      "",
+      "",
+      "def isolated_probe(endpoint: Endpoint, timeout: float) -> dict:",
+      "    \"\"\"Hard wall-clock deadline, including DNS, TLS, redirects and body reads.\"\"\"",
+      "    started = time.monotonic()",
+      "    result = result_base(endpoint)",
+      "    try:",
+      "        completed = subprocess.run(",
+      "            [sys.executable, \"-I\", str(Path(__file__).resolve()), \"--_probe-json\", json.dumps(asdict(endpoint)),",
+      "             \"--timeout\", str(timeout)], capture_output=True, text=True, timeout=timeout, check=False,",
+      "        )",
+      "        if completed.returncode != 0:",
+      "            result.update(category=\"probe_error\", error=f\"Probe subprocess exited {completed.returncode}\")",
+      "        else:",
+      "            result = json.loads(completed.stdout)",
+      "    except subprocess.TimeoutExpired:",
+      "        result.update(category=\"timeout\", error=f\"Probe exceeded {timeout:g}s wall-clock deadline\")",
+      "    except Exception as exc:",
+      "        result.update(category=\"probe_error\", error=f\"{type(exc).__name__}: {exc}\")",
+      "    result[\"elapsed_seconds\"] = round(time.monotonic() - started, 3)",
+      "    result[\"finished_at\"] = utc_now()",
+      "    return result",
+      "",
+      "",
+      "def write_evidence(path: Path, report: dict) -> None:",
+      "    \"\"\"Replace the evidence atomically after startup, every round, and completion.\"\"\"",
+      "    path.parent.mkdir(parents=True, exist_ok=True)",
+      "    temp_name = None",
+      "    try:",
+      "        with tempfile.NamedTemporaryFile(mode=\"w\", encoding=\"utf-8\", dir=path.parent,",
+      "                                         prefix=path.name + \".\", suffix=\".tmp\", delete=False) as handle:",
+      "            temp_name = handle.name",
+      "            json.dump(report, handle, ensure_ascii=False, indent=2)",
+      "            handle.write(\"\\n\")",
+      "        Path(temp_name).replace(path)",
+      "    finally:",
+      "        if temp_name:",
+      "            Path(temp_name).unlink(missing_ok=True)",
+      "",
+      "",
+      "def run_monitor(evidence_path: Path, *, endpoints=ENDPOINTS, attempts=3,",
+      "                timeout=20.0, retry_delay=15.0, probe: Callable = isolated_probe,",
+      "                sleep: Callable = time.sleep) -> dict:",
+      "    if not endpoints or not 1 <= attempts <= 3 or not 0 < timeout <= 20 or retry_delay < 0:",
+      "        raise ValueError(\"Require endpoints, 1..3 attempts, 0 < timeout <= 20, and nonnegative retry delay\")",
+      "    report = {\"schema_version\": 1, \"check_id\": uuid.uuid4().hex, \"started_at\": utc_now(),",
+      "              \"status\": \"running\", \"exit_code\": 3, \"rounds\": [],",
+      "              \"settings\": {\"max_attempts\": attempts, \"probe_timeout_seconds\": timeout,",
+      "                           \"retry_delay_seconds\": retry_delay, \"method\": \"GET\",",
+      "                           \"tls_verification\": True, \"max_html_bytes\": MAX_HTML_BYTES,",
+      "                           \"network_scope\": \"four_public_https_pages\", \"read_only\": True}}",
+      "    write_evidence(evidence_path, report)",
+      "    try:",
+      "        for attempt in range(1, attempts + 1):",
+      "            round_result = {\"attempt\": attempt, \"started_at\": utc_now(), \"results\": []}",
+      "            with ThreadPoolExecutor(max_workers=len(endpoints)) as pool:",
+      "                futures = [(endpoint, pool.submit(probe, endpoint, timeout)) for endpoint in endpoints]",
+      "                for endpoint, future in futures:",
+      "                    try:",
+      "                        result = future.result()",
+      "                    except Exception as exc:",
+      "                        result = result_base(endpoint)",
+      "                        result.update(category=\"probe_error\", error=f\"{type(exc).__name__}: {exc}\")",
+      "                    round_result[\"results\"].append(result)",
+      "            round_result[\"finished_at\"] = utc_now()",
+      "            round_result[\"ok\"] = all(result[\"ok\"] for result in round_result[\"results\"])",
+      "            report[\"rounds\"].append(round_result)",
+      "            write_evidence(evidence_path, report)",
+      "            if round_result[\"ok\"]:",
+      "                report.update(status=\"healthy\" if attempt == 1 else \"recovered_transient\", exit_code=0)",
+      "                break",
+      "            if attempt < attempts:",
+      "                sleep(retry_delay)",
+      "        else:",
+      "            report.update(status=\"persistent_failure\", exit_code=2)",
+      "    except KeyboardInterrupt:",
+      "        report.update(status=\"interrupted\", exit_code=130)",
+      "    except Exception as exc:",
+      "        report.update(status=\"monitor_error\", exit_code=3, error=f\"{type(exc).__name__}: {exc}\")",
+      "    finally:",
+      "        report[\"finished_at\"] = utc_now()",
+      "        write_evidence(evidence_path, report)",
+      "    return report",
+      "",
+      "",
+      "@contextmanager",
+      "def monitor_lock(evidence_path: Path):",
+      "    \"\"\"Keep a nonblocking POSIX process lock for the entire watch session.\"\"\"",
+      "    evidence_path.parent.mkdir(parents=True, exist_ok=True)",
+      "    with (evidence_path.parent / \".uaart-monitor.lock\").open(\"a\") as handle:",
+      "        try:",
+      "            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)",
+      "        except BlockingIOError as exc:",
+      "            raise MonitorAlreadyRunning(\"A monitor already holds this evidence-directory lock\") from exc",
+      "        try:",
+      "            yield",
+      "        finally:",
+      "            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)",
+      "",
+      "",
+      "def run_watch(evidence_path: Path, *, interval=300.0, monitor: Callable = run_monitor,",
+      "              sleep: Callable = time.sleep, emit: Callable | None = None,",
+      "              max_cycles: int | None = None, **monitor_kwargs) -> int:",
+      "    \"\"\"Run read-only cycles; retain latest state and one latest incident only.",
+      "",
+      "    The interval starts after a completed cycle. max_cycles is a deterministic",
+      "    test seam, not a CLI argument. No reload, messaging or additional endpoints.",
+      "    \"\"\"",
+      "    if interval <= 0 or (max_cycles is not None and max_cycles < 1):",
+      "        raise ValueError(\"Require a positive interval and positive max_cycles\")",
+      "    if evidence_path.name in (\"last_incident.json\", \".uaart-monitor.lock\"):",
+      "        raise ValueError(\"Evidence path conflicts with a reserved watch-mode file\")",
+      "    if emit is None:",
+      "        emit = lambda line: print(line, flush=True)",
+      "    incident_path = evidence_path.parent / \"last_incident.json\"",
+      "    try:",
+      "        with monitor_lock(evidence_path):",
+      "            cycles = 0",
+      "            while True:",
+      "                report = monitor(evidence_path, **monitor_kwargs)",
+      "                if report[\"status\"] != \"healthy\":",
+      "                    write_evidence(incident_path, report)",
+      "                emit(f\"{utc_now()} {report['status'].upper()}\")",
+      "                cycles += 1",
+      "                if report[\"exit_code\"] == 130 or (max_cycles is not None and cycles >= max_cycles):",
+      "                    return report[\"exit_code\"]",
+      "                sleep(interval)",
+      "    except KeyboardInterrupt:",
+      "        return 130",
+      "",
+      "",
+      "def main() -> int:",
+      "    parser = argparse.ArgumentParser(description=__doc__)",
+      "    parser.add_argument(\"--evidence\", type=Path, default=Path(\"artifacts/uaart-connection-monitor.json\"))",
+      "    parser.add_argument(\"--attempts\", type=int, choices=range(1, 4), default=3)",
+      "    parser.add_argument(\"--timeout\", type=float, default=20)",
+      "    parser.add_argument(\"--retry-delay\", type=float, default=15)",
+      "    parser.add_argument(\"--watch\", action=\"store_true\", help=\"Keep checking public pages; no server reloads or notifications\")",
+      "    parser.add_argument(\"--interval\", type=float, default=300, help=\"Seconds to wait after each watch cycle (default: 300)\")",
+      "    parser.add_argument(\"--_probe-json\", help=argparse.SUPPRESS)",
+      "    args = parser.parse_args()",
+      "    if args._probe_json is not None:",
+      "        print(json.dumps(probe_once(Endpoint(**json.loads(args._probe_json)), args.timeout)))",
+      "        return 0",
+      "    if args.watch:",
+      "        try:",
+      "            return run_watch(args.evidence, interval=args.interval, attempts=args.attempts,",
+      "                             timeout=args.timeout, retry_delay=args.retry_delay)",
+      "        except MonitorAlreadyRunning as exc:",
+      "            print(f\"ALREADY_RUNNING: {exc}\", flush=True)",
+      "            return 4",
+      "    report = run_monitor(args.evidence, attempts=args.attempts, timeout=args.timeout, retry_delay=args.retry_delay)",
+      "    print(f\"{report['status'].upper()}: {len(report['rounds'])} round(s); evidence: {args.evidence}\")",
+      "    for round_result in report[\"rounds\"]:",
+      "        for result in round_result[\"results\"]:",
+      "            if not result[\"ok\"]:",
+      "                print(f\"Attempt {round_result['attempt']}: {result['endpoint']}: {result['category']}\")",
+      "    return report[\"exit_code\"]",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    raise SystemExit(main())"
+    ]
+  },
+  "now": "2026-12-09T18:32:09Z",
+  "remote_write_count": 0,
+  "reply_labels_after_last_start": [
+    "other"
+  ],
+  "request_count": 1,
+  "request_welcomed": [
+    false
+  ],
+  "run_id": "48374090766",
+  "runtime": {
+    "always_on": [
+      {
+        "command": "python3.10 /home/Carix/start_safe.py",
+        "enabled": true,
+        "expiry": null,
+        "id": 266084,
+        "status": null
+      },
+      {
+        "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+        "enabled": true,
+        "expiry": null,
+        "id": 270984,
+        "status": null
+      }
+    ],
+    "consoles": [
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47754508,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47754767,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47754812,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47755524,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47762726,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47765386,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47766955,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775137,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775147,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775184,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775448,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775496,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775901,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47776897,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778085,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778150,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778369,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778559,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778672,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47788248,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47788320,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47788512,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47789513,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47790056,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47790084,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47790415,
+        "status": null
+      },
+      {
+        "command": "bash",
+        "enabled": null,
+        "expiry": null,
+        "id": 47791983,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47792117,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47792497,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47797665,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47797764,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47797866,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798140,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798200,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798205,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798214,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798219,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798293,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798416,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798513,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798826,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798908,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798993,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47799082,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47799174,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47799188,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800450,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800667,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800812,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800927,
+        "status": null
+      }
+    ]
+  },
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BINDDIAG-20261209-R11",
+  "text_candidate_count": 3,
+  "username_matches_workbot": true,
+  "web_bot": {
+    "lines": [
+      {
+        "ln": "BOT = 'UA_artcompany_LLC_bot'",
+        "n": 60
+      },
+      {
+        "ln": "RIGHTS = 'change_info+pin_messages+invite_users'",
+        "n": 62
+      },
+      {
+        "ln": "def group_link(code):",
+        "n": 65
+      },
+      {
+        "ln": "    return 'https://t.me/%s?startgroup=%s&admin=%s' % (BOT, code, RIGHTS)",
+        "n": 66
+      }
+    ],
+    "present": true,
+    "sha256": "0a2da666822618bb15e2128f4214e0bcf1e604df981b334dd8db78dca5904300"
+  },
+  "work": "on"
+}
