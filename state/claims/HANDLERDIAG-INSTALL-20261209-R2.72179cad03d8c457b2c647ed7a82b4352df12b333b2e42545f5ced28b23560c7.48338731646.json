@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "65f4451308025e860347f9dbcaee3df9b37cf9c1346e82727dfedd4a31734dbc",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T15:42:04Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-09T15:47:20Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48338731646",
     "task_id": "HANDLERDIAG-INSTALL-20261209-R2",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48338731646-72179cad03d8c457",
   "production_transaction_path": "state/transactions/HANDLERDIAG-INSTALL-20261209-R2.72179cad03d8c457b2c647ed7a82b4352df12b333b2e42545f5ced28b23560c7.48338731646.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-2fd7bbd7e5ddab57-9f85a79ea6f406ab",
   "receipt_path": "state/receipts/HANDLERDIAG-INSTALL-20261209-R2.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/group_handler_diag_001/ua_lot_alerts_bot.py": "a643d4c84ef960a8239a62baf0c5d8510887ad7032e44a50b06820021401e177"
     }
   },
-  "updated_at": "2026-12-09T15:42:04Z"
+  "updated_at": "2026-12-09T15:47:20Z"
 }
