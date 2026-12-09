@@ -162,18 +162,26 @@ def report(alerts=None, work=None, text=None):
         out = {'work': 'on', 'remote_write_count': 0}
         try:
             bot = await client_tg.get_entity(work.BOT)
+            # Cleanup first: delete any orphan group from a previous attempt (same title) so we don't accumulate groups.
+            cleaned = 0
+            async for dialog in client_tg.iter_dialogs(limit=300):
+                try:
+                    if getattr(dialog, 'is_group', False) and (dialog.title or '') == NEW_TITLE:
+                        await client_tg(functions.messages.DeleteChatRequest(chat_id=dialog.entity.id))
+                        cleaned += 1
+                except Exception:
+                    continue
+            out['orphans_cleaned'] = cleaned
             # CREATE a fresh basic group with the client bot (work account becomes creator), to test binding cleanly.
             created = await client_tg(functions.messages.CreateChatRequest(users=[bot], title=NEW_TITLE))
             out['remote_write_count'] += 1
-            new_chat = None
-            for chat in (getattr(getattr(created, 'chats', None), '__iter__', lambda: [])() or []):
-                new_chat = chat
-                break
+            upd = getattr(created, 'updates', created)
+            chats = (getattr(upd, 'chats', None) or getattr(created, 'chats', None) or [])
+            new_chat = next((c for c in chats if type(c).__name__ in ('Chat', 'Channel')), (chats[0] if chats else None))
             if new_chat is None:
-                chats = getattr(created, 'chats', None) or []
-                new_chat = chats[0] if chats else None
-            if new_chat is None:
-                return {'work': 'on', 'status': 'FAIL', 'error': 'CREATE_NO_CHAT', 'remote_write_count': out['remote_write_count']}
+                out['create_result_type'] = type(created).__name__
+                return {'work': 'on', 'status': 'FAIL', 'error': 'CREATE_NO_CHAT',
+                        'create_result_type': type(created).__name__, 'remote_write_count': out['remote_write_count']}
             entity = new_chat
             out['new_group_id'] = int(new_chat.id)
             out['new_group_title'] = NEW_TITLE
