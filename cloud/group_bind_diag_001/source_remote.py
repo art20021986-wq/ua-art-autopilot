@@ -28,8 +28,36 @@ KEEP_ID = 5464248373
 TIMEOUT = 110
 
 
+WELCOME_MARKERS = ('Вітаємо', '🛡', 'Вітаю')
+
+
 def stamp(seconds):
     return datetime.datetime.fromtimestamp(seconds, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def reply_identity(words, text_candidates, client_ui_candidates):
+    """PII-safe identity of a bot reply: exact text.TEXT key / client_ui attr name / welcome prefix + salted hash.
+
+    Returns only names and a truncated salted hash, never the raw reply text."""
+    tag = {'len': len(words), 'sha8': hashlib.sha256(('binddiag2|' + words).encode()).hexdigest()[:8]}
+    for key, val in text_candidates.items():
+        if words == val:
+            tag['text_key_exact'] = key
+            break
+    if 'text_key_exact' not in tag:
+        for key, val in text_candidates.items():
+            if val and (words.startswith(val[:24]) or val.startswith(words[:24])):
+                tag['text_key_prefix'] = key
+                break
+    for name, val in client_ui_candidates.items():
+        if words == val:
+            tag['client_ui_exact'] = name
+            break
+        if val and 'client_ui_prefix' not in tag and (words.startswith(val[:24]) or val.startswith(words[:24])):
+            tag['client_ui_prefix'] = name
+    if any(words.startswith(m) for m in WELCOME_MARKERS):
+        tag['welcome_prefix'] = True
+    return tag
 
 
 def modules():
@@ -65,11 +93,28 @@ def report(alerts=None, work=None, text=None):
     value['request_count'] = len(reqs)
     value['request_welcomed'] = [bool(r.get('welcomed')) for r in reqs]
 
-    bad_code = ''
+    # Candidate reply texts to identify the bot's answer VERBATIM without returning any raw text:
+    #  - every static string in text.TEXT (the installed UATEXTS module) -> its key, e.g. 'bad_code'
+    #  - long string constants in client_ui (the storefront module) -> its attribute name, e.g. 'START_SCREEN'
+    # We report only the matched NAME (and a salted short hash), never the text itself.
+    text_candidates = {}
     try:
-        bad_code = text.TEXT.get('bad_code', '')
+        for key, val in dict(getattr(text, 'TEXT', {})).items():
+            if isinstance(val, str) and val:
+                text_candidates[key] = val
     except Exception:
-        bad_code = ''
+        pass
+    client_ui_candidates = {}
+    try:
+        import client_ui
+        for name in dir(client_ui):
+            val = getattr(client_ui, name, None)
+            if isinstance(val, str) and len(val) >= 20:
+                client_ui_candidates[name] = val
+    except Exception:
+        pass
+    def identify(words):
+        return reply_identity(words, text_candidates, client_ui_candidates)
 
     async def job():
         session = work._load().get('session')
@@ -81,7 +126,8 @@ def report(alerts=None, work=None, text=None):
         try:
             bot = await client_tg.get_entity(work.BOT)
             out = {'work': 'on', 'bot_id': bot.id, 'bot_username': getattr(bot, 'username', None),
-                   'username_matches_workbot': (str(getattr(bot, 'username', '') or '').lower() == str(work.BOT).lower())}
+                   'username_matches_workbot': (str(getattr(bot, 'username', '') or '').lower() == str(work.BOT).lower()),
+                   'text_candidate_count': len(text_candidates), 'client_ui_candidate_count': len(client_ui_candidates)}
             entity = None
             async for dialog in client_tg.iter_dialogs(limit=200):
                 if dialog.is_group and int(dialog.entity.id) == KEEP_ID:
@@ -92,10 +138,9 @@ def report(alerts=None, work=None, text=None):
                 return out
             out['group_found'] = True
             out['entity_type'] = type(entity).__name__
-            # bot admin status (basic Chat: participant role)
             try:
                 if type(entity).__name__ == 'Channel':
-                    out['bot_is_admin'] = None  # not resolved for channels here
+                    out['bot_is_admin'] = None
                 else:
                     full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
                     role = {p.user_id: type(p).__name__ for p in full.full_chat.participants.participants}.get(bot.id)
@@ -103,26 +148,62 @@ def report(alerts=None, work=None, text=None):
                     out['bot_is_admin'] = role in ('ChatParticipantAdmin', 'ChatParticipantCreator')
             except Exception as error:
                 out['bot_admin_error'] = type(error).__name__
-            # last messages with time + role (no raw text/code): did the bot react to our /start?
-            msgs, kinds = [], []
-            async for message in client_tg.iter_messages(entity, limit=15):
-                who = 'bot' if message.sender_id == bot.id else 'user'
+            # Walk recent messages. For each bot reply: PII-safe identity + reply_markup button shape.
+            # For each user '/start': did it carry a bot_command entity, and did it address THIS bot?
+            msgs = []
+            last_start_index = None
+            async for message in client_tg.iter_messages(entity, limit=40):
                 words = message.message or ''
+                who = 'bot' if message.sender_id == bot.id else 'user'
+                record = {'t': stamp(message.date.timestamp()) if message.date else None, 'who': who}
                 if who == 'bot':
-                    if words.startswith('Вітаємо') or words.startswith('🛡'):
-                        kind = 'welcome_or_hello'
-                    elif bad_code and words == bad_code:
-                        kind = 'bad_code'
+                    ident = identify(words)
+                    markup = getattr(message, 'reply_markup', None)
+                    buttons = 0
+                    rows = 0
+                    if markup is not None and getattr(markup, 'rows', None):
+                        rows = len(markup.rows)
+                        buttons = sum(len(getattr(r, 'buttons', []) or []) for r in markup.rows)
+                    ident['reply_markup_rows'] = rows
+                    ident['reply_markup_buttons'] = buttons
+                    ident['media'] = bool(message.media)
+                    if ident.get('text_key_exact') == 'bad_code':
+                        ident['label'] = 'bad_code'
+                    elif ident.get('welcome_prefix') or ident.get('text_key_prefix') in ('welcome', 'hello'):
+                        ident['label'] = 'welcome_or_hello'
+                    elif ident.get('client_ui_exact') or ident.get('client_ui_prefix') or buttons >= 2:
+                        ident['label'] = 'storefront_menu'
                     elif '🚗' in words or message.media:
-                        kind = 'car'
+                        ident['label'] = 'car'
                     else:
-                        kind = 'other'
-                    kinds.append(kind)
+                        ident['label'] = 'other'
+                    record['bot_reply'] = ident
                 else:
-                    kind = 'start_command' if words.startswith('/start') else 'user_msg'
-                msgs.append({'t': stamp(message.date.timestamp()) if message.date else None, 'who': who, 'kind': kind})
+                    record['is_start'] = words.startswith('/start')
+                    if record['is_start']:
+                        # bot_command entity + the @mention target (public, not secret) to confirm it reached this bot
+                        mention = None
+                        has_cmd_entity = False
+                        for ent in (message.entities or []):
+                            if type(ent).__name__ == 'MessageEntityBotCommand':
+                                has_cmd_entity = True
+                                frag = words[ent.offset:ent.offset + ent.length]
+                                if '@' in frag:
+                                    mention = frag.split('@', 1)[1]
+                        record['start_has_command_entity'] = has_cmd_entity
+                        record['start_mentions_bot'] = (str(mention or '').lower() == str(getattr(bot, 'username', '') or '').lower())
+                        record['start_arg_count'] = max(0, len(words.split()) - 1)
+                        if last_start_index is None:
+                            last_start_index = len(msgs)
+                msgs.append(record)
             out['messages'] = msgs
-            out['bot_message_kinds'] = kinds
+            # the bot reply(ies) that came right AFTER the most recent /start (messages are newest-first)
+            replies_after_start = []
+            if last_start_index is not None:
+                for rec in msgs[:last_start_index][::-1]:
+                    if rec['who'] == 'bot' and 'bot_reply' in rec:
+                        replies_after_start.append(rec['bot_reply'].get('label'))
+            out['reply_labels_after_last_start'] = replies_after_start
             return out
         finally:
             await client_tg.disconnect()

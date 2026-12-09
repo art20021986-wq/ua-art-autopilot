@@ -26,8 +26,12 @@ def request(day):
                        'by phone-SHA and reports, WITHOUT any write (no link_code call — it rotates the stored code; no '
                        '/start; no delete): current chat_id (bound? which Bot-API sign vs -id / -100id of 5464248373), '
                        'whether a link code is stored and still valid (read from the row), each request welcomed flag, and '
-                       'the kinds of the last bot messages in the group (hello/welcome/bad_code/car/other). PII-safe '
-                       '(ids/booleans/categories only). Runs via a one-shot scheduled task in the inbox.',
+                       'the last bot messages in the group. For each bot reply it reports a PII-SAFE identity: which '
+                       'text.TEXT key it equals (e.g. bad_code), which client_ui storefront constant it matches, whether '
+                       'it starts with the welcome marker, its reply_markup button shape and a salted short hash — never '
+                       'the raw text. For the most recent user /start it reports whether it carried a bot_command entity '
+                       'addressed to this bot and the arg count. This tells apart filter-mismatch (storefront answered) '
+                       'from bad_code from success. PII-safe (names/keys/booleans only). Runs via a one-shot scheduled task.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,

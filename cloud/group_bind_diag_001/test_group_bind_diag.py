@@ -77,6 +77,29 @@ class ReportTests(unittest.TestCase):
         self.assertTrue(out['matches_target'])           # -100…id (supergroup) recognised as the target
 
 
+class ReplyIdentityTests(unittest.TestCase):
+    TC = {'bad_code': 'Невірний код', 'welcome': 'Вітаємо, друже!'}
+    CU = {'START_SCREEN': 'Ласкаво просимо до UA ART COMPANY — каталог нижче, тисніть кнопку.'}
+
+    def test_bad_code_exact(self):
+        tag = remote.reply_identity('Невірний код', self.TC, self.CU)
+        self.assertEqual(tag.get('text_key_exact'), 'bad_code')
+
+    def test_welcome_prefix(self):
+        tag = remote.reply_identity('Вітаємо, Віталію!', self.TC, self.CU)
+        self.assertTrue(tag.get('welcome_prefix'))
+
+    def test_storefront_exact(self):
+        tag = remote.reply_identity(self.CU['START_SCREEN'], self.TC, self.CU)
+        self.assertEqual(tag.get('client_ui_exact'), 'START_SCREEN')
+
+    def test_other_leaks_no_text(self):
+        tag = remote.reply_identity('щось геть інше', self.TC, self.CU)
+        self.assertNotIn('text_key_exact', tag)
+        self.assertNotIn('щось', json.dumps(tag, ensure_ascii=False))  # only len + salted hash
+        self.assertEqual(set(tag), {'len', 'sha8'})
+
+
 class TransportTests(unittest.TestCase):
     def test_run_uses_schedule(self):
         calls = []
