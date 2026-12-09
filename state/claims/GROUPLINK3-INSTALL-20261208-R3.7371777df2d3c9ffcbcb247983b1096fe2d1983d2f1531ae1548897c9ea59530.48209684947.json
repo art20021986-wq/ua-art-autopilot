@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPLINK3-INSTALL-20261208-R3.7371777df2d3c9ffcbcb247983b1096fe2d1983d2f1531ae1548897c9ea59530.json",
+  "autostart_ledger_sha256": "6bd9e86b41bd751eee0021b3f32155bcb53ed8659f4731abd23c91ec9c8be6df",
+  "autostart_source_commit": "c4c19a43686be189bd79d1091812f4f67e7acd53",
+  "created_at": "2026-12-09T02:03:41Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T02:03:41Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48209684947",
+    "task_id": "GROUPLINK3-INSTALL-20261208-R3",
+    "task_sha256": "7371777df2d3c9ffcbcb247983b1096fe2d1983d2f1531ae1548897c9ea59530"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-07e535cf47b2a4e8-cf498ea2d32e4f30",
+  "receipt_path": "state/receipts/GROUPLINK3-INSTALL-20261208-R3.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GROUPLINK3-INSTALL-20261208-R3.json",
+  "request_sha256": "7371777df2d3c9ffcbcb247983b1096fe2d1983d2f1531ae1548897c9ea59530",
+  "resource_locks": [
+    "PATH_SCOPE:07e535cf47b2a4e8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "1e222ad7a4c0c7239d3a34eb4230456e303d3167",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T02:03:41Z"
+}
