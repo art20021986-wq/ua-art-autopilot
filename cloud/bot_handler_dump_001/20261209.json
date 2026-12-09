@@ -1,0 +1,520 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4928.553991,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "entry_structure": {
+    "run_all.py": {
+      "builds": [
+        {
+          "line": 92,
+          "snippet": "client_app = lead_bot.build_application()"
+        },
+        {
+          "line": 101,
+          "snippet": "team_app = team_bot.build_application()"
+        }
+      ],
+      "builds_inprocess": true,
+      "bytes": 5823,
+      "defs": [
+        "_v144_zhurnal",
+        "_v144_konec",
+        "_v144_lovushka",
+        "run_bots"
+      ],
+      "imports": [
+        "asyncio",
+        "atexit",
+        "db",
+        "kadry_diagnostiki",
+        "lead_bot",
+        "logging",
+        "os",
+        "sys",
+        "team_bot",
+        "time",
+        "traceback"
+      ],
+      "present": true,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9",
+      "spawns": [],
+      "spawns_child": false
+    },
+    "start_safe.py": {
+      "builds": [
+        {
+          "line": 962,
+          "snippet": "app.add_handler("
+        },
+        {
+          "line": 1089,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", video_master))"
+        },
+        {
+          "line": 1092,
+          "snippet": "app.add_handler("
+        },
+        {
+          "line": 1097,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", kanal))"
+        },
+        {
+          "line": 1098,
+          "snippet": "app.add_handler(CommandHandler([\"<str>\", \"<str>\"], sostoyanie))"
+        },
+        {
+          "line": 1099,
+          "snippet": "app.add_handler(CommandHandler([\"<str>\", \"<str>\"], cmd))"
+        },
+        {
+          "line": 1100,
+          "snippet": "app.add_handler(CallbackQueryHandler(press, pattern=r\"<str>\"))"
+        },
+        {
+          "line": 1210,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", token))"
+        },
+        {
+          "line": 1385,
+          "snippet": "app = ApplicationBuilder().token(zhivoy).build()"
+        },
+        {
+          "line": 1405,
+          "snippet": "app.run_polling(drop_pending_updates=True)"
+        }
+      ],
+      "builds_inprocess": true,
+      "bytes": 60667,
+      "defs": [
+        "_bump",
+        "patch_request_timeouts",
+        "inner",
+        "_wrap_send",
+        "inner",
+        "_videos_after_html",
+        "_cache_path",
+        "_cache_get",
+        "_cache_put",
+        "patch_download_cache",
+        "inner",
+        "_doc_bytes",
+        "_karty",
+        "_dopisat_video",
+        "_wrap_silent",
+        "inner",
+        "patch_card_html_budget",
+        "patch_bot_methods",
+        "patch_error_handlers",
+        "filtered",
+        "inner",
+        "inner",
+        "clean_split",
+        "fix_split_text",
+        "db_clean_split",
+        "_rows",
+        "_car_columns",
+        "_ids",
+        "_money",
+        "_dash",
+        "client_text",
+        "_send_client_card",
+        "register_pokaz",
+        "cmd",
+        "press",
+        "sostoyanie",
+        "est",
+        "kanal",
+        "pro_video",
+        "video_master",
+        "video_otvet",
+        "register_token",
+        "vladelec",
+        "token",
+        "chey",
+        "patch_register_hook",
+        "inner",
+        "_v_arhiv",
+        "pochinit_imena",
+        "ubrat_musor",
+        "apply_all",
+        "_zhivoy_token",
+        "_token_iz",
+        "avariynyy_rezhim",
+        "pri_starte",
+        "main"
+      ],
+      "imports": [
+        "asyncio",
+        "card_html",
+        "fcntl",
+        "functools",
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "re",
+        "runpy",
+        "shutil",
+        "sqlite3",
+        "sys",
+        "telegram",
+        "telegram.error",
+        "telegram.ext",
+        "telegram.request",
+        "time",
+        "urllib.request",
+        "video_helper"
+      ],
+      "present": true,
+      "sha256": "21aded2b576b36c6cea84b431c691b22eb09105ca5ec13bb6fd0910452c2cbeb",
+      "spawns": [
+        {
+          "line": 1455,
+          "snippet": "runpy.run_path(TARGET, run_name=\"<str>\")"
+        }
+      ],
+      "spawns_child": true
+    }
+  },
+  "mode": "probe",
+  "now": "2026-12-09T10:14:08Z",
+  "remote_write_count": 0,
+  "run_id": "48278087111",
+  "runtime": [
+    {
+      "entry": "start_safe.py",
+      "result": "NO_CAPTURE"
+    },
+    {
+      "dump": {
+        "group_keys": [
+          -9053,
+          -9052,
+          -9051,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "groups": [
+          {
+            "count": 3,
+            "group": -9053,
+            "handlers": [
+              {
+                "callback": "ua_lead_desk.Desk.callback",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_lead_desk.Desk.cancel",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_lead_desk.Desk.message",
+                "chat_types": [],
+                "filters": "<<<filters.TEXT and <inverted filters.COMMAND>> or filters.Document.ALL> or filters.PHOTO>",
+                "type": "MessageHandler"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "group": -9052,
+            "handlers": [
+              {
+                "callback": "ua_bid_chat.replies",
+                "chat_types": [
+                  "GROUPS"
+                ],
+                "filters": "<<filters.ChatType.GROUPS and filters.REPLY> and <inverted filters.COMMAND>>",
+                "type": "MessageHandler"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "group": -9051,
+            "handlers": [
+              {
+                "callback": "ua_lot_alerts_bot.answered",
+                "chat_types": [
+                  "GROUPS"
+                ],
+                "filters": "<<filters.ChatType.GROUPS and <inverted filters.COMMAND>> and <inverted filters.StatusUpdate.ALL>>",
+                "type": "MessageHandler"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "group": -4,
+            "handlers": [
+              {
+                "callback": "ua_lot_alerts_bot.start_link",
+                "chat_types": [
+                  "GROUPS"
+                ],
+                "commands": [
+                  "start"
+                ],
+                "filters": "<filters.ChatType.GROUPS and filters.Regex(re.compile('<str>'))>",
+                "type": "CommandHandler"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "group": -3,
+            "handlers": [
+              {
+                "callback": "ua_order.telegram.CRMAdapter.callback",
+                "type": "CallbackQueryHandler"
+              }
+            ]
+          },
+          {
+            "count": 9,
+            "group": -2,
+            "handlers": [
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.start",
+                "chat_types": [],
+                "commands": [
+                  "order"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.start",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.start",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.start",
+                "chat_types": [],
+                "filters": "filters.Regex(re.compile('<str>'))",
+                "type": "MessageHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.callback",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.webapp",
+                "chat_types": [],
+                "filters": "filters.StatusUpdate.WEB_APP_DATA",
+                "type": "MessageHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.clear",
+                "chat_types": [],
+                "commands": [
+                  "cancel",
+                  "cars",
+                  "help",
+                  "mycar",
+                  "start",
+                  "terms"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.clear",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_order.telegram.CustomerAdapter.message",
+                "chat_types": [],
+                "filters": "<filters.TEXT and <inverted filters.COMMAND>>",
+                "type": "MessageHandler"
+              }
+            ]
+          },
+          {
+            "count": 23,
+            "group": -1,
+            "handlers": [
+              {
+                "callback": "client_ui.start_screen",
+                "chat_types": [],
+                "commands": [
+                  "start"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "client_ui.catalog",
+                "chat_types": [],
+                "commands": [
+                  "cars"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "client_ui.terms_screen",
+                "chat_types": [],
+                "commands": [
+                  "terms"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "client_ui.menu_cb",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.catalog",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.car_screen",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.bron",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.vopros",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.order_start",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.order_answer",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.terms_screen",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.contacts_screen",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.catalog",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.terms_screen",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.contacts_screen",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.order_start",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "client_ui.start_screen",
+                "chat_types": [],
+                "commands": [
+                  "help"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "client_ui.catalog",
+                "chat_types": [],
+                "commands": [
+                  "mycar"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              },
+              {
+                "callback": "ua_lot_alerts_bot.ask",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_lot_alerts_bot.like",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_lot_alerts_bot.member",
+                "type": "ChatMemberHandler"
+              },
+              {
+                "callback": "ua_bid_chat.put",
+                "type": "CallbackQueryHandler"
+              },
+              {
+                "callback": "ua_bid_chat.outcome",
+                "type": "CallbackQueryHandler"
+              }
+            ]
+          },
+          {
+            "count": 1,
+            "group": 0,
+            "handlers": [
+              {
+                "callback": "lead_bot.build_application.<locals>._zaglushka",
+                "chat_types": [],
+                "commands": [
+                  "start"
+                ],
+                "filters": "filters.UpdateType.MESSAGES",
+                "type": "CommandHandler"
+              }
+            ]
+          }
+        ],
+        "start_command_groups": [
+          -4,
+          -2,
+          -1,
+          0
+        ],
+        "watch_groups": {
+          "_zaglushka": [
+            0
+          ],
+          "start_link": [
+            -4
+          ],
+          "start_screen": [
+            -1,
+            -1
+          ]
+        }
+      },
+      "entry": "run_all.py",
+      "result": "CAPTURED"
+    }
+  ],
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTHDUMP-20261209"
+}
