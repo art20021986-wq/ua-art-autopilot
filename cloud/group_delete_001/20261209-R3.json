@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "deleted": true,
+      "entity_type": "Chat",
+      "id": 5464248373,
+      "member_count": 3,
+      "present": true,
+      "verified_gone": true
+    },
+    {
+      "deleted": true,
+      "entity_type": "Chat",
+      "id": 5347153313,
+      "member_count": 3,
+      "present": true,
+      "verified_gone": false
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-09T19:14:08Z",
+  "remote_write_count": 2,
+  "run_id": "48382482319",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "targets": [
+    5464248373,
+    5347153313
+  ],
+  "task_id": "GRPDEL-20261209-R3",
+  "work": "on"
+}
