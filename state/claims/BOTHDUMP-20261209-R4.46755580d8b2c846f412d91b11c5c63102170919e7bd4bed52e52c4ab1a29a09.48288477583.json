@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T11:11:24Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T11:11:24Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T11:14:57Z",
+  "heartbeat_at": "2026-12-09T11:14:57Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48288477583",
     "task_id": "BOTHDUMP-20261209-R4",
     "task_sha256": "46755580d8b2c846f412d91b11c5c63102170919e7bd4bed52e52c4ab1a29a09"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-3ab272891e487724-a3f25d0ac9365e65",
   "receipt_path": "state/receipts/BOTHDUMP-20261209-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "ba5c685f6fe924374182302b696ff0cfc7591ea80121dba45460f6d0cf8d2a2e",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/BOTHDUMP-20261209-R4.json",
   "request_sha256": "46755580d8b2c846f412d91b11c5c63102170919e7bd4bed52e52c4ab1a29a09",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "10277c7cae221fe22d8af70af8aac76db92f15ba",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90673737728,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.488
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T11:11:24Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "fb57a48b6128135742e04141c7a97667e9cda12b6487806fc6d06b70d675cee5",
+    "file_sha256": {
+      "cloud/bot_handler_dump_001/bootstrap.py": "2a8c010ebb2e4a72cc8c5ce20809d7d8cab06042c7c2a5dc084d16eda338f188",
+      "cloud/bot_handler_dump_001/make_request.py": "e1a30823dd8b668d3f745daa8df06e8630a18efd7a7ee21311cf53005fce76e3",
+      "cloud/bot_handler_dump_001/source_remote.py": "8d0d3df3abd5dc4ea7237f9f2e4fc3a6cfe2294cc49fe62423ac9b3157dc476f",
+      "cloud/bot_handler_dump_001/test_handler_dump.py": "a02ba5662962ae5f543e1d124b4198d846e23861c1a3422c974c9d2e3057e1fb",
+      "cloud/bot_handler_dump_001/transport.py": "e2e889e76c4ad9c94d88719539e1f2368c59505f14460579553f8f8330c84444"
+    }
+  },
+  "updated_at": "2026-12-09T11:14:57Z"
 }
