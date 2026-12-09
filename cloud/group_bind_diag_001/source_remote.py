@@ -75,32 +75,55 @@ def report(alerts=None, work=None, text=None):
         session = work._load().get('session')
         if not session:
             return {'work': 'off'}
+        from telethon import functions
         client_tg = work._client(session)
         await client_tg.connect()
         try:
             bot = await client_tg.get_entity(work.BOT)
+            out = {'work': 'on', 'bot_id': bot.id, 'bot_username': getattr(bot, 'username', None),
+                   'username_matches_workbot': (str(getattr(bot, 'username', '') or '').lower() == str(work.BOT).lower())}
             entity = None
             async for dialog in client_tg.iter_dialogs(limit=200):
                 if dialog.is_group and int(dialog.entity.id) == KEEP_ID:
                     entity = dialog.entity
                     break
             if entity is None:
-                return {'work': 'on', 'group_found': False}
-            kinds = []
-            async for message in client_tg.iter_messages(entity, limit=12):
-                if message.sender_id != bot.id:
-                    continue
-                words = message.message or ''
-                if words.startswith('Вітаємо') or words.startswith('🛡'):
-                    kinds.append('welcome_or_hello')
-                elif bad_code and words == bad_code:
-                    kinds.append('bad_code')
-                elif '🚗' in words or message.media:
-                    kinds.append('car')
+                out['group_found'] = False
+                return out
+            out['group_found'] = True
+            out['entity_type'] = type(entity).__name__
+            # bot admin status (basic Chat: participant role)
+            try:
+                if type(entity).__name__ == 'Channel':
+                    out['bot_is_admin'] = None  # not resolved for channels here
                 else:
-                    kinds.append('other')
-            return {'work': 'on', 'group_found': True, 'entity_type': type(entity).__name__,
-                    'bot_message_kinds': kinds}
+                    full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+                    role = {p.user_id: type(p).__name__ for p in full.full_chat.participants.participants}.get(bot.id)
+                    out['bot_role'] = role
+                    out['bot_is_admin'] = role in ('ChatParticipantAdmin', 'ChatParticipantCreator')
+            except Exception as error:
+                out['bot_admin_error'] = type(error).__name__
+            # last messages with time + role (no raw text/code): did the bot react to our /start?
+            msgs, kinds = [], []
+            async for message in client_tg.iter_messages(entity, limit=15):
+                who = 'bot' if message.sender_id == bot.id else 'user'
+                words = message.message or ''
+                if who == 'bot':
+                    if words.startswith('Вітаємо') or words.startswith('🛡'):
+                        kind = 'welcome_or_hello'
+                    elif bad_code and words == bad_code:
+                        kind = 'bad_code'
+                    elif '🚗' in words or message.media:
+                        kind = 'car'
+                    else:
+                        kind = 'other'
+                    kinds.append(kind)
+                else:
+                    kind = 'start_command' if words.startswith('/start') else 'user_msg'
+                msgs.append({'t': stamp(message.date.timestamp()) if message.date else None, 'who': who, 'kind': kind})
+            out['messages'] = msgs
+            out['bot_message_kinds'] = kinds
+            return out
         finally:
             await client_tg.disconnect()
 
