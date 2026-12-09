@@ -31,6 +31,30 @@ GREETING_PREFIX = 'Вітаємо'
 TIMEOUT = 150
 WELCOME_MARKERS = ('Вітаємо', '🛡', 'Вітаю')
 MARKDOWN_CHARS = ('_', '*', '`', '[', ']')
+HANDLERDIAG = HOME / 'ua_handler_diag.json'
+
+
+def read_handlerdiag():
+    """Read the in-process diagnostic file (PII-safe by construction: handler types, callback module.qualname, group
+    ints only — no names/phones/codes/message text). Returns a compact summary or an absence marker."""
+    try:
+        raw = HANDLERDIAG.read_bytes()[:65536]
+        payload = json.loads(raw)
+    except FileNotFoundError:
+        return {'present': False}
+    except Exception as error:
+        return {'present': True, 'parse_error': type(error).__name__}
+    handlers = payload.get('handlers') or {}
+    # locate start_link across all groups (PII-safe: callback path only)
+    start_link_groups = sorted(int(g) for g, items in handlers.items()
+                               for h in items if (h.get('cb') or '').endswith('.start_link'))
+    group_order = sorted(int(g) for g in handlers)
+    out = {'present': True, 'when': payload.get('when'), 'group_order': group_order,
+           'start_link_groups': start_link_groups, 'handlers': handlers}
+    for key in ('chat_type', 'has_command_entity', 'arg_count', 'matching_in_order'):
+        if key in payload:
+            out[key] = payload[key]
+    return out
 
 
 def stamp(seconds):
@@ -73,6 +97,7 @@ def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID, 'remote_write_count': 0}
+    value['handlerdiag_before'] = read_handlerdiag()  # startup snapshot of the live app.handlers (before our /start)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
     value['contact_matches'] = len(found)
@@ -160,6 +185,8 @@ def report(alerts=None, work=None, text=None):
             out['code_consumed'] = not bool(fresh.get('code'))
             reqs = alerts.requests(contact_id=client['id'])
             out['request_welcomed'] = [bool(r.get('welcomed')) for r in reqs]
+            await asyncio.sleep(2)  # let the diagnostic TypeHandler finish writing its trace for our /start
+            out['handlerdiag_after'] = read_handlerdiag()  # trace: which handlers matched check_update, in order
             return out
         finally:
             await client_tg.disconnect()

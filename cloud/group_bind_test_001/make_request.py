@@ -22,14 +22,18 @@ def request(day):
     task = 'BINDTEST-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Controlled bind test: send ONE «/start@<bot> <fresh code>» into the kept client group 5464248373 '
-                       'with parse_mode=None (so Telethon default markdown cannot alter the code or @mention), then within '
-                       'a few seconds capture the live outcome PII-safely: whether the contact got chat_id set and the code '
-                       'consumed, what the bot replied (matched against text.TEXT keys / client_ui storefront constants / '
-                       'welcome prefix — label + reply_markup + salted hash, never raw text), and whether the greeting '
-                       'landed. Writes ONLY alerts.db (link_code rotates the stored code) and ONE Telegram /start into that '
-                       'one group (greeting to this client already owner-approved); no rename, no deletion, no site/CRM '
-                       'page change, no other group. Runs via a one-shot scheduled task in the inbox.',
+        'description': 'Controlled bind test + handler trace: FIRST read the read-only in-process diagnostic file '
+                       '/home/Carix/ua_handler_diag.json (the live app.handlers startup snapshot — handler types, callback '
+                       'module.qualname and group ints only, PII-safe by construction), THEN send ONE «/start@<bot> <fresh '
+                       'code>» into the kept client group 5464248373 with parse_mode=None (so Telethon default markdown '
+                       'cannot alter the code or @mention), then within a few seconds capture the live outcome PII-safely: '
+                       'whether the contact got chat_id set and the code consumed, what the bot replied (matched against '
+                       'text.TEXT keys / client_ui storefront constants / welcome prefix — label + reply_markup + salted '
+                       'hash, never raw text), whether the greeting landed, and finally re-read ua_handler_diag.json for the '
+                       'dispatch trace (which handlers matched check_update on the real /start, in order). Writes ONLY '
+                       'alerts.db (link_code rotates the stored code) and ONE Telegram /start into that one group (greeting '
+                       'to this client already owner-approved); no rename, no deletion, no site/CRM page change, no other '
+                       'group, no change to the diagnostic file (read-only). Runs via a one-shot scheduled task in the inbox.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
