@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INFO-UK-PREFLIGHT-20261209.0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9.json",
+  "autostart_ledger_sha256": "a68a9735af51791205b67efb928fbec45c64931b1d5c4b66952c766793f89c75",
+  "autostart_source_commit": "c5bf8f27e0193e4c69dc2ae49c1780dd50b6ce15",
+  "created_at": "2026-12-09T05:55:50Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T05:55:50Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48238623462",
+    "task_id": "INFO-UK-PREFLIGHT-20261209",
+    "task_sha256": "0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-18eca4d95a18c3b6-72a41adfd02d0197",
+  "receipt_path": "state/receipts/INFO-UK-PREFLIGHT-20261209.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/INFO-UK-PREFLIGHT-20261209.json",
+  "request_sha256": "0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9",
+  "resource_locks": [
+    "PATH_SCOPE:18eca4d95a18c3b6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "6ff781d32c1eb7e8bd127f97360c196e544bf029",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T05:55:50Z"
+}
