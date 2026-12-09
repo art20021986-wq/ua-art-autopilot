@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""BINDDIAG: read-only report of bind state; no link_code/no write; PII-safe (ids/booleans only, no raw name/phone/code)."""
+import datetime
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import controller as c  # noqa: E402
+import source_remote as remote  # noqa: E402
+import transport as t  # noqa: E402
+
+PHONE = '+380991112233'
+
+
+class FakeAlerts:
+    def __init__(self, chat_id, code='abc', welcomed=(False,)):
+        self._chat_id, self._code, self._welcomed = chat_id, code, welcomed
+        self.link_code_calls = 0
+
+    def contacts(self):
+        return [{'id': 7, 'phone': PHONE, 'name': 'Петренко Петро', 'chat_id': self._chat_id,
+                 'code': self._code, 'code_until': '2099-01-01T00:00:00Z'}]
+
+    def requests(self, contact_id=None):
+        return [{'id': i, 'welcomed': w} for i, w in enumerate(self._welcomed)] if contact_id == 7 else []
+
+    def link_code(self, cid):
+        self.link_code_calls += 1  # MUST never be called by a read-only diagnostic
+        return 'should-not-be-called'
+
+
+class FakeWorkOff:
+    BOT = 'UA_artcompany_LLC_bot'
+
+    @staticmethod
+    def _load():
+        return {}
+
+
+class FakeText:
+    TEXT = {'bad_code': 'bad'}
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        remote.PHONE_SHA256 = hashlib.sha256(PHONE.encode()).hexdigest()
+
+    def test_never_calls_link_code_and_no_pii(self):
+        fa = FakeAlerts(chat_id=None, code='abc', welcomed=(False,))
+        out = remote.report(alerts=fa, work=FakeWorkOff(), text=FakeText())
+        self.assertEqual(fa.link_code_calls, 0)          # read-only: never rotates the code
+        self.assertEqual(out['remote_write_count'], 0)
+        blob = json.dumps(out, ensure_ascii=False)
+        self.assertNotIn('Петренко', blob)
+        self.assertNotIn(PHONE, blob)
+        self.assertNotIn('abc', blob)                    # raw code never returned
+
+    def test_not_bound_flags(self):
+        out = remote.report(alerts=FakeAlerts(chat_id=None), work=FakeWorkOff(), text=FakeText())
+        self.assertFalse(out['had_group'])
+        self.assertFalse(out['matches_target'])
+        self.assertTrue(out['code_present'])
+        self.assertTrue(out['code_valid'])
+
+    def test_bound_basic_sign_matches(self):
+        out = remote.report(alerts=FakeAlerts(chat_id=-5464248373, welcomed=(True,)), work=FakeWorkOff(), text=FakeText())
+        self.assertTrue(out['had_group'])
+        self.assertTrue(out['matches_target'])           # -id (basic group) recognised as the target
+        self.assertEqual(out['request_welcomed'], [True])
+
+    def test_bound_super_sign_matches(self):
+        out = remote.report(alerts=FakeAlerts(chat_id=-(10**12 + 5464248373)), work=FakeWorkOff(), text=FakeText())
+        self.assertTrue(out['matches_target'])           # -100…id (supergroup) recognised as the target
+
+
+class TransportTests(unittest.TestCase):
+    def test_run_uses_schedule(self):
+        calls = []
+
+        class Api:
+            def __init__(self):
+                self.n = 0
+
+            def file(self, path, missing=False):
+                calls.append(('file', path))
+                if 'receipt-probe.json' in path:
+                    self.n += 1
+                    return (json.dumps({'status': 'PASS', 'run_id': '5', 'mode': 'probe', 'safe_to_stop': True}).encode()
+                            if self.n >= 2 else None)
+                return None
+
+            def json(self, method, endpoint, fields=None, allowed=(200,)):
+                calls.append(('json', method, endpoint))
+                return {'id': 55} if endpoint == 'schedule/' else {}
+
+            def request(self, method, endpoint, data=None, content_type=None, allowed=(200,)):
+                calls.append(('request', method, endpoint))
+                return (200, b'')
+
+        out = t.API.run(Api(), 'probe', '5', 'a' * 64,
+                        now=datetime.datetime(2026, 12, 9, 19, 0, tzinfo=datetime.timezone.utc))
+        self.assertEqual(out['status'], 'PASS')
+        self.assertTrue(any(x == ('json', 'POST', 'schedule/') for x in calls))
+
+
+class ControllerTests(unittest.TestCase):
+    TASK = 'BINDDIAG-20261209'
+
+    def test_execute_writes_evidence_and_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            request = root / ('tasks/requests/%s.json' % self.TASK)
+            request.parent.mkdir(parents=True)
+            request.write_text(json.dumps({'production_required': False}))
+            env = {'UAART_TASK_ID': self.TASK, 'UAART_RECEIPT_PATH': 'state/receipts/%s.json' % self.TASK,
+                   'UAART_REQUEST_PATH': 'tasks/requests/%s.json' % self.TASK, 'UAART_RUN_ID': '42',
+                   'UAART_REQUEST_SHA256': c.sha(request.read_bytes())}
+
+            class Api:
+                def run(self, mode, run_id, bundle):
+                    return {'status': 'PASS', 'mode': mode, 'had_group': True, 'matches_target': True}
+
+            receipt = c.execute(env, root=root, api=Api(), upload=lambda api: 'b' * 64)
+            self.assertEqual(receipt['evidence_path'], 'cloud/group_bind_diag_001/20261209.json')
+            self.assertEqual(receipt['tests_scope'], 'READ_ONLY_BIND_DIAG')
+
+
+if __name__ == '__main__':
+    unittest.main()
