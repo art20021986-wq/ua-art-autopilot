@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CARD-ETA-GE-PREFLIGHT-20261209-R2.b25f07d1f938545eb7e1a2e929bc9f397d9a19409bdb2d788527d3344311125f.json",
+  "autostart_ledger_sha256": "ee3561e7671fb88b372a97902c80fb3073e67fc3b901ad6b7fab4be2729406bf",
+  "autostart_source_commit": "0e98c148db7c2bfe2101c74b4f83aa111ee9d05f",
+  "created_at": "2026-12-09T06:05:11Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T06:05:11Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48239206535",
+    "task_id": "CARD-ETA-GE-PREFLIGHT-20261209-R2",
+    "task_sha256": "b25f07d1f938545eb7e1a2e929bc9f397d9a19409bdb2d788527d3344311125f"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-70ffd01b834d9d7d-ff2b04869e5c35eb",
+  "receipt_path": "state/receipts/CARD-ETA-GE-PREFLIGHT-20261209-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CARD-ETA-GE-PREFLIGHT-20261209-R2.json",
+  "request_sha256": "b25f07d1f938545eb7e1a2e929bc9f397d9a19409bdb2d788527d3344311125f",
+  "resource_locks": [
+    "PATH_SCOPE:70ffd01b834d9d7d"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "318924feb897d1492a7ad69c0cc3b80a653262cf",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T06:05:11Z"
+}
