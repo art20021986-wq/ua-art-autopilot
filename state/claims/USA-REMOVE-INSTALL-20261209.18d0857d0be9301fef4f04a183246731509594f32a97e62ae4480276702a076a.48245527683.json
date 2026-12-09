@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-REMOVE-INSTALL-20261209.18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a.json",
+  "autostart_ledger_sha256": "a9a758c4c09a9ae5f1f2f100fa3cd99a89c5ed2d3465ddd95819f9bb546ee2c7",
+  "autostart_source_commit": "a070aa057730948e1e89af8704c4c9d8fe1b7853",
+  "created_at": "2026-12-09T06:42:20Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T06:42:20Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48245527683",
+    "task_id": "USA-REMOVE-INSTALL-20261209",
+    "task_sha256": "18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-f8731d0062125f12-884ef42ac334d21d",
+  "receipt_path": "state/receipts/USA-REMOVE-INSTALL-20261209.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/USA-REMOVE-INSTALL-20261209.json",
+  "request_sha256": "18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a",
+  "resource_locks": [
+    "PATH_SCOPE:f8731d0062125f12"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "8f7a6be477cddbf94ae850c78f4112d83c3a97fb",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T06:42:20Z"
+}
