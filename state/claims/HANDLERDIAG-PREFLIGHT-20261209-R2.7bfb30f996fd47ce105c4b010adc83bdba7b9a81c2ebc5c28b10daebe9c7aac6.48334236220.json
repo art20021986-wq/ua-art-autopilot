@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T15:24:23Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T15:24:23Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T15:32:11Z",
+  "heartbeat_at": "2026-12-09T15:32:11Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48334236220",
     "task_id": "HANDLERDIAG-PREFLIGHT-20261209-R2",
     "task_sha256": "7bfb30f996fd47ce105c4b010adc83bdba7b9a81c2ebc5c28b10daebe9c7aac6"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-820c5bee21278b67-2334a8b131eddb2f",
   "receipt_path": "state/receipts/HANDLERDIAG-PREFLIGHT-20261209-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "b8af217884166786f2b6eb2b5ec973dd99efd173cf0c176f0aaf81ce8eaeb689",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/HANDLERDIAG-PREFLIGHT-20261209-R2.json",
   "request_sha256": "7bfb30f996fd47ce105c4b010adc83bdba7b9a81c2ebc5c28b10daebe9c7aac6",
   "resource_locks": [
@@ -29,8 +31,32 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "5745a9b00b1b68c566088db7b391e42cd90b79dc",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90651062272,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.502
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T15:24:23Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "1801d9d7f510227b8f428216c9c616213d9ff7b6e01fa664fe54a34db28ad2f5",
+    "file_sha256": {
+      "cloud/group_handler_diag_001/candidate_builder.py": "ec425ec729c401692d8558ce5eceaf56d9d573dd98893c0612575458ae74ff5c",
+      "cloud/group_handler_diag_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/group_handler_diag_001/deployment_bootstrap.py": "62190c6af243bff862f8c19e28fdb662c64c4db775371cfe0890ba9d544bcf7a",
+      "cloud/group_handler_diag_001/deployment_remote.py": "433e24bfb0c45a4338374420c0532b1977ae5ec725dd9c34e7677d97c1d201f0",
+      "cloud/group_handler_diag_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/group_handler_diag_001/deployment_transport.py": "6dd1cf953f96e77ff7c52a7a04893fc9bfba3a7c8a3ca27c19e26fb83e9fa40c",
+      "cloud/group_handler_diag_001/make_release.py": "e387da0fd25c7c517cf7b1b3dade41953386a98c666897cd16920bf39950aa4b",
+      "cloud/group_handler_diag_001/release_constants.py": "27197af91cae552752fb6e36ccf765c3c98881843552970cbfc98f4579bab8ad",
+      "cloud/group_handler_diag_001/test_deployment.py": "555d054e62d0fa2fcf451e66cf1e5968fceae7b92e09a75e1341935e43122a80",
+      "cloud/group_handler_diag_001/ua_lot_alerts_bot.py": "a643d4c84ef960a8239a62baf0c5d8510887ad7032e44a50b06820021401e177"
+    }
+  },
+  "updated_at": "2026-12-09T15:32:11Z"
 }
