@@ -17,6 +17,15 @@
       "retries_remaining": 1,
       "retry_allowed": false,
       "signature": "cbf38cdfb510cae2"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-09T01:50:05+00:00",
+      "class": "REMOTE_PA_NETWORK_TIMEOUT_BACKUP",
+      "evidence_path": "state/reconciliations/GROUPLINK3-INSTALL-20261208-R2.48113064119.authenticated-evidence.json",
+      "message": "Install run 48113064119 failed at execute/critical/backup: PythonAnywhere read timeout 40s (TransportError NETWORK_TimeoutError) before transaction open; controller_production SKIPPED, no backup/write/rollback, recover SUCCESS. Site NOT written (5 health URLs 200). Transaction PREPARING (opened_at null), expired, closed ROLLED_BACK. EMERGENCY_HALT lifted on owner \u00ab\u0414\u0430\u00bb 2026-12-09 (coordinator.md p.18/p.21). Next: fresh R4 install attempt; candidate d04ebfb4 unchanged.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-08T17:05:01Z",
@@ -88,7 +97,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "FAILED",
   "trusted_package": {
     "controller_sha256": "1801d9d7f510227b8f428216c9c616213d9ff7b6e01fa664fe54a34db28ad2f5",
     "file_sha256": {
@@ -104,5 +113,5 @@
       "cloud/group_link_fix_003/ua_lot_alerts_bot.py": "d04ebfb4be3a00af76d6e9f60232e36b0cde0321a28a6069c981fc9a8200b2de"
     }
   },
-  "updated_at": "2026-12-08T17:07:26Z"
+  "updated_at": "2026-12-09T01:50:05+00:00"
 }
