@@ -119,6 +119,58 @@ def read_lead_desk_source(home=HOME):
     return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'lines': keep[:140]}
 
 
+def getupdates_peek(home=HOME):
+    """Decisive conflict test: ONE getUpdates on the client token (timeout=0, offset=-1, limit=1 — offset not advanced).
+    A 409 'Conflict: terminated by other getUpdates' means another process is long-polling this bot. Token never emitted."""
+    import urllib.request
+    import urllib.error
+    out = {}
+    try:
+        token = (Path(home) / 'bot_token.txt').read_text(encoding='utf-8').strip()
+    except Exception as error:
+        return {'token_error': type(error).__name__}
+    url = 'https://api.telegram.org/bot%s/getUpdates?timeout=0&offset=-1&limit=1' % token
+    try:
+        with urllib.request.urlopen(url, timeout=15) as resp:
+            data = json.loads(resp.read().decode('utf-8', errors='replace'))
+        out.update(http=200, ok=data.get('ok'), result_count=len(data.get('result') or []), conflict=False)
+    except urllib.error.HTTPError as error:
+        try:
+            info = json.loads(error.read().decode('utf-8', errors='replace'))
+        except Exception:
+            info = {}
+        desc = re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', str(info.get('description', '')))[:200]
+        out.update(http=error.code, error_code=info.get('error_code'), description=desc,
+                   conflict=(error.code == 409 or 'conflict' in desc.lower() or 'terminated by other' in desc.lower()))
+    except Exception as error:
+        out['error'] = type(error).__name__   # never str(error): URL carries the token
+    return out
+
+
+def conflict_log_scan(home=HOME):
+    """Scan every HOME log/out/err file for getUpdates-conflict lines — the same 409 our start_safe would log if a
+    second process holds the long-poll. PII-safe (7+ digit runs masked)."""
+    rx = re.compile(r'Conflict|terminated by other|make sure that only one|\b409\b|getUpdates', re.I)
+    out = {}
+    try:
+        for path in sorted(Path(home).glob('*')):
+            name = path.name.lower()
+            if not path.is_file() or not ('log' in name or name.endswith('.out') or name.endswith('.err') or 'nohup' in name):
+                continue
+            try:
+                if path.stat().st_size > 30_000_000:
+                    continue
+                lines = path.read_text('utf-8', errors='replace').splitlines()
+            except Exception:
+                continue
+            hits = [re.sub(r'\d{7,}', '<id>', ln)[:200] for ln in lines[-3000:] if rx.search(ln)]
+            if hits:
+                out[path.name] = hits[-15:]
+    except Exception as error:
+        out['error'] = type(error).__name__
+    return out
+
+
 def read_monitor_source(home=HOME):
     """Read /home/Carix/uaart_connection_monitor.py (the second always-on task), tokens/secrets masked, so we can see
     whether it polls getUpdates / runs an Application / sends replies, on which token, and how often."""
@@ -475,7 +527,8 @@ def report(alerts=None, work=None, text=None):
     value['chat_id_holders'] = scan_chat_id_holders(alerts)
     value.update(asyncio.run(asyncio.wait_for(job(), TIMEOUT)))
     value['web_bot'] = read_web_bot()
-    value['monitor_source'] = read_monitor_source()
+    value['getupdates_peek'] = getupdates_peek()
+    value['conflict_log_scan'] = conflict_log_scan()
     value['bot_identities'] = bot_identities()
 
     async def facts_job():
