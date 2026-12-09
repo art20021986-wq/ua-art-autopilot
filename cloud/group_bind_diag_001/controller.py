@@ -42,6 +42,37 @@ def validate_identity(env, root):
     return expected, env['UAART_RUN_ID']
 
 
+def _mask_secret(text):
+    text = re.sub(r'\d{5,}:[A-Za-z0-9_-]{30,}', '<tok>', str(text or ''))
+    return text[:300]
+
+
+def list_runtime(api):
+    """Read-only: list PythonAnywhere always-on tasks and consoles (id, masked command, enabled/status) to spot a
+    SECOND process polling the client bot besides start_safe (266084). Secrets masked; failures degrade gracefully."""
+    out = {}
+    if not hasattr(api, 'json'):
+        return {'skipped': 'api_has_no_json'}
+    for name, endpoint in (('always_on', 'always_on/'), ('consoles', 'consoles/')):
+        try:
+            data = api.json('GET', endpoint)
+            items = data if isinstance(data, list) else (data.get('results') or data.get('consoles') or [])
+            rows = []
+            for item in (items or []):
+                if not isinstance(item, dict):
+                    continue
+                command = item.get('command')
+                if not command:
+                    command = (str(item.get('executable') or '') + ' ' + str(item.get('arguments') or '')).strip()
+                rows.append({'id': item.get('id'), 'command': _mask_secret(command),
+                             'enabled': item.get('enabled'), 'status': item.get('status'),
+                             'expiry': item.get('expiry')})
+            out[name] = rows[:50]
+        except Exception as error:
+            out[name] = {'error': type(error).__name__}
+    return out
+
+
 def dump(value):
     data = (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
     if SECRET.search(data.decode()):
@@ -61,9 +92,10 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
     report = api.run('probe', run_id, upload(api))
+    runtime = list_runtime(api)
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
-    write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
+    write(root, evidence, dump({'task_id': task, 'run_id': run_id, 'runtime': runtime, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
                'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'READ_ONLY_BIND_DIAG',
                'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'NO_SITE_OR_CRM_WRITES',
