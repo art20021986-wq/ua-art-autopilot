@@ -45,6 +45,14 @@ SPAWN = re.compile(r'subprocess|os\.system|os\.popen|os\.exec|os\.fork|os\.posix
 BUILD = re.compile(r'run_polling|run_webhook|ApplicationBuilder|Application\.builder|build_application|add_handler')
 IMPORT = re.compile(r'^\s*(?:from\s+([A-Za-z_][\w.]*)\s+import|import\s+([A-Za-z_][\w.]*))')
 DEF = re.compile(r'^\s*(?:async\s+)?def\s+([A-Za-z_]\w*)')
+TARGET_RE = re.compile(r'^\s*TARGET\s*=\s*(.+)$')
+
+# R3 found the group's bot replies to /start are all the SAME 97-char no-button message (salted sha8 below), which is
+# NOT bad_code / welcome / any client_ui constant. Scan loaded modules' string constants to name its source.
+REPLY_SALT = 'binddiag2|'
+REPLY_TARGET_SHA8 = 'ae8945c9'
+REPLY_SCAN_MODULES = ('client_ui', 'ua_order.telegram', 'ua_order', 'lead_bot', 'ua_lot_alerts_telegram',
+                      'ua_lot_alerts_bot', 'team_bot', 'start_safe', 'ua_lead_desk', 'ua_bid_chat')
 
 # Masked bodies of the functions that decide the live assembly, so we can see whether start_safe re-registers or
 # re-orders handlers (patch_register_hook) rather than guessing. Source is masked line-by-line; never raw.
@@ -117,11 +125,18 @@ def read_entry_structure(home):
                 spawn_lines.append({'line': number, 'snippet': mask(line)})
             if BUILD.search(line) and not IMPORT.match(line):
                 build_lines.append({'line': number, 'snippet': mask(line)})
-        out[name] = {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
-                     'imports': sorted(imports), 'defs': defs,
-                     'spawns': spawn_lines, 'builds': build_lines,
-                     'spawns_child': bool(spawn_lines), 'builds_inprocess': bool(build_lines),
-                     'bodies': function_bodies(text, BODY_FUNCS.get(name, ()))}
+        entry = {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
+                 'imports': sorted(imports), 'defs': defs,
+                 'spawns': spawn_lines, 'builds': build_lines,
+                 'spawns_child': bool(spawn_lines), 'builds_inprocess': bool(build_lines),
+                 'bodies': function_bodies(text, BODY_FUNCS.get(name, ()))}
+        if name == 'start_safe.py':
+            for line in text.splitlines():
+                found = TARGET_RE.match(line)
+                if found:
+                    entry['target_assignment'] = mask(line)
+                    break
+        out[name] = entry
     return out
 
 
@@ -270,6 +285,35 @@ def dump_handlers(app):
             'watch_groups': watch_groups, 'start_command_groups': sorted(set(start_command_groups))}
 
 
+def scan_reply_source():
+    """Find which loaded-module string constant equals the 97-char reply (by salted sha8), to name its handler source.
+    Returns matches [{module, attr}] and the count scanned. PII-safe: names only, never the text."""
+    import sys
+    matches = []
+    scanned = 0
+    for modname in REPLY_SCAN_MODULES:
+        module = sys.modules.get(modname)
+        if module is None:
+            continue
+        for attr in dir(module):
+            try:
+                val = getattr(module, attr)
+            except Exception:
+                continue
+            candidates = []
+            if isinstance(val, str):
+                candidates.append((attr, val))
+            elif isinstance(val, dict):
+                for key, item in val.items():
+                    if isinstance(item, str):
+                        candidates.append(('%s[%s]' % (attr, key), item))
+            for name, text in candidates:
+                scanned += 1
+                if hashlib.sha256((REPLY_SALT + text).encode()).hexdigest()[:8] == REPLY_TARGET_SHA8:
+                    matches.append({'module': modname, 'attr': name, 'len': len(text)})
+    return {'matches': matches, 'scanned': scanned}
+
+
 def _run_entry(holder, action, label):
     """Run one assembly strategy under the guards; return an outcome dict and (if captured) the client-app dump."""
     import signal
@@ -357,8 +401,24 @@ def runtime_dump(home, structure):
     def strat_run_all_direct():
         runpy.run_path(str(run_all), run_name='__main__')
 
+    def strat_apply_all_target():
+        # The faithful live path minus the singleton lock: apply_all() orchestrator, then runpy the REAL TARGET.
+        module = importlib.import_module('start_safe')
+        if hasattr(module, 'apply_all') and callable(module.apply_all):
+            try:
+                module.apply_all()
+                holder['apply_all_called'] = True
+            except Exception as error:
+                holder['apply_all_error'] = type(error).__name__
+        target = getattr(module, 'TARGET', None)
+        holder['target_value'] = str(target)
+        if not target or not Path(str(target)).is_file():
+            raise _Blocked('TARGET_MISSING')
+        runpy.run_path(str(target), run_name='__main__')
+
     plan = []
     if start_safe.is_file():
+        plan.append(('apply_all_target', strat_apply_all_target))
         plan.append(('start_safe_main', strat_start_safe_main))
         if run_all.is_file():
             plan.append(('patched_run_all', strat_patched_run_all))
@@ -368,13 +428,20 @@ def runtime_dump(home, structure):
     captured = None
     for label, action in plan:
         outcome = _run_entry(holder, action, label)
-        if 'patchers_applied_no_arg' in holder:
-            outcome['patchers_applied_no_arg'] = holder.pop('patchers_applied_no_arg')
+        for key in ('patchers_applied_no_arg', 'target_value', 'apply_all_called', 'apply_all_error'):
+            if key in holder:
+                outcome[key] = holder.pop(key)
         attempts.append(outcome)
         if outcome.get('client_app'):
             captured = label
             break
-    return {'captured_strategy': captured, 'attempts': attempts}
+
+    result = {'captured_strategy': captured, 'attempts': attempts}
+    try:
+        result['reply_source'] = scan_reply_source()
+    except Exception as error:
+        result['reply_source_error'] = type(error).__name__
+    return result
 
 
 def report(home=HOME):
