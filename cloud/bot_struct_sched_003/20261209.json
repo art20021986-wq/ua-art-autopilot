@@ -1,0 +1,1133 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4868.867968,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "files": {
+    "client_ui.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 0,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 32279,
+      "imports": [
+        "asyncio",
+        "card_render",
+        "cars_schema",
+        "cars_ui",
+        "client_style",
+        "crm_online_guard",
+        "db",
+        "html",
+        "logging",
+        "os",
+        "sqlite3",
+        "telegram",
+        "telegram.ext",
+        "time",
+        "ua_order.host",
+        "visits"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "3e5c307e1d5aa347ca2f4290f34c5b4035a141f533f7959d4807159ea4cebf52",
+      "signals": [
+        {
+          "kind": "register_call",
+          "line": 5,
+          "registers": "client_ui",
+          "snippet": "Подключается к lead_bot.py одной строкой: client_ui.register(app)"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 22,
+          "snippet": "ApplicationHandlerStop,"
+        },
+        {
+          "kind": "handler",
+          "line": 23,
+          "snippet": "CallbackQueryHandler,"
+        },
+        {
+          "kind": "command_handler",
+          "line": 24,
+          "snippet": "CommandHandler,"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 346,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 356,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 405,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 426,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 473,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 509,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 529,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 548,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 577,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 604,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 628,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 688,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 700,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "callback": "start_screen",
+          "command": "start",
+          "group_expr": "g",
+          "kind": "command_start",
+          "line": 712,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", start_screen), group=g)"
+        },
+        {
+          "command": "cars",
+          "group_expr": "g",
+          "kind": "command_handler",
+          "line": 713,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", catalog), group=g)"
+        },
+        {
+          "command": "terms",
+          "group_expr": "g",
+          "kind": "command_handler",
+          "line": 714,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", terms_screen), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 715,
+          "snippet": "app.add_handler(CallbackQueryHandler(menu_cb, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 716,
+          "snippet": "app.add_handler(CallbackQueryHandler(catalog, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 717,
+          "snippet": "app.add_handler(CallbackQueryHandler(car_screen, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 718,
+          "snippet": "app.add_handler(CallbackQueryHandler(bron, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 719,
+          "snippet": "app.add_handler(CallbackQueryHandler(vopros, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 720,
+          "snippet": "app.add_handler(CallbackQueryHandler(order_start, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 721,
+          "snippet": "app.add_handler(CallbackQueryHandler(order_answer, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 722,
+          "snippet": "app.add_handler(CallbackQueryHandler(terms_screen, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 723,
+          "snippet": "app.add_handler(CallbackQueryHandler(contacts_screen, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 726,
+          "snippet": "app.add_handler(CallbackQueryHandler( catalog, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 728,
+          "snippet": "app.add_handler(CallbackQueryHandler( terms_screen, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 730,
+          "snippet": "app.add_handler(CallbackQueryHandler( contacts_screen, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "group_expr": "g",
+          "kind": "add_handler",
+          "line": 732,
+          "snippet": "app.add_handler(CallbackQueryHandler( order_start, pattern=r\"<str>\"), group=g)"
+        },
+        {
+          "command": "help",
+          "group_expr": "g",
+          "kind": "command_handler",
+          "line": 734,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", start_screen), group=g)"
+        },
+        {
+          "command": "mycar",
+          "group_expr": "g",
+          "kind": "command_handler",
+          "line": 735,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", catalog), group=g)"
+        }
+      ]
+    },
+    "lead_bot.py": {
+      "builds": {
+        "application_builder": 2,
+        "build_application": 2,
+        "run_module": 0,
+        "run_polling": 1,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 101470,
+      "imports": [
+        "analitika_bot",
+        "client_ui",
+        "csv",
+        "datetime",
+        "db",
+        "json",
+        "logging",
+        "os",
+        "re",
+        "telegram",
+        "telegram.constants",
+        "telegram.ext",
+        "traceback",
+        "ua_full_access",
+        "ua_lead_desk",
+        "ua_lot_alerts_bot",
+        "ua_order.host",
+        "visits"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff",
+      "signals": [
+        {
+          "kind": "app_builder",
+          "line": 55,
+          "snippet": "ApplicationBuilder,"
+        },
+        {
+          "kind": "command_handler",
+          "line": 56,
+          "snippet": "CommandHandler,"
+        },
+        {
+          "kind": "handler",
+          "line": 57,
+          "snippet": "CallbackQueryHandler,"
+        },
+        {
+          "kind": "handler",
+          "line": 58,
+          "snippet": "MessageHandler,"
+        },
+        {
+          "kind": "handler",
+          "line": 60,
+          "snippet": "ConversationHandler,"
+        },
+        {
+          "kind": "handler",
+          "line": 982,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1054,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1364,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1445,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1454,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1542,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1613,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1630,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1652,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1684,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1688,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1724,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1761,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1791,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1804,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1808,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1853,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "handler",
+          "line": 1859,
+          "snippet": "return ConversationHandler.END"
+        },
+        {
+          "kind": "build_application",
+          "line": 1981,
+          "snippet": "def build_application():"
+        },
+        {
+          "kind": "app_builder",
+          "line": 1991,
+          "snippet": "app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()"
+        },
+        {
+          "callback": "start",
+          "command": "start",
+          "kind": "command_start",
+          "line": 1994,
+          "snippet": "lead_conv = ConversationHandler( entry_points=[ CommandHandler(\"<str>\", start), CallbackQueryHandler(lead_start_from_button, pattern=r\"<str>\"), ],"
+        },
+        {
+          "kind": "handler",
+          "line": 2000,
+          "snippet": "CAR_TYPE: [CallbackQueryHandler(car_type_chosen, pattern=r\"<str>\")],"
+        },
+        {
+          "kind": "handler",
+          "line": 2002,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, model_received),"
+        },
+        {
+          "kind": "handler",
+          "line": 2003,
+          "snippet": "MessageHandler(~filters.TEXT & ~filters.COMMAND, wrong_type_in_survey),"
+        },
+        {
+          "kind": "handler",
+          "line": 2006,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, budget_received),"
+        },
+        {
+          "kind": "handler",
+          "line": 2007,
+          "snippet": "MessageHandler(~filters.TEXT & ~filters.COMMAND, wrong_type_in_survey),"
+        },
+        {
+          "kind": "handler",
+          "line": 2010,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, timing_received),"
+        },
+        {
+          "kind": "handler",
+          "line": 2011,
+          "snippet": "MessageHandler(~filters.TEXT & ~filters.COMMAND, wrong_type_in_survey),"
+        },
+        {
+          "kind": "handler",
+          "line": 2014,
+          "snippet": "MessageHandler(filters.CONTACT, contact_received),"
+        },
+        {
+          "kind": "handler",
+          "line": 2015,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, contact_received),"
+        },
+        {
+          "kind": "handler",
+          "line": 2016,
+          "snippet": "MessageHandler(~filters.TEXT & ~filters.CONTACT & ~filters.COMMAND, contact_wrong_type),"
+        },
+        {
+          "command": "cancel",
+          "kind": "command_handler",
+          "line": 2020,
+          "snippet": "CommandHandler(\"<str>\", cancel),"
+        },
+        {
+          "callback": "start",
+          "command": "start",
+          "kind": "command_start",
+          "line": 2021,
+          "snippet": "CommandHandler(\"<str>\", start),  # выход из зависшей анкеты"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2025,
+          "snippet": "app.add_handler(lead_conv)"
+        },
+        {
+          "kind": "handler",
+          "line": 2032,
+          "snippet": "buy_conv = ConversationHandler( entry_points=[CallbackQueryHandler(quick_lead_from_car, pattern=r\"<str>\")], states={ BUY_CONTACT: [ MessageHandler(filters.CONTA"
+        },
+        {
+          "kind": "handler",
+          "line": 2037,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, buy_contact_received),"
+        },
+        {
+          "command": "cancel",
+          "kind": "command_handler",
+          "line": 2041,
+          "snippet": "CommandHandler(\"<str>\", buy_contact_skip),"
+        },
+        {
+          "callback": "start",
+          "command": "start",
+          "kind": "command_start",
+          "line": 2042,
+          "snippet": "CommandHandler(\"<str>\", start),"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2046,
+          "snippet": "app.add_handler(buy_conv)"
+        },
+        {
+          "command": "terms",
+          "kind": "command_handler",
+          "line": 2049,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", terms))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2050,
+          "snippet": "app.add_handler(CallbackQueryHandler(stats_full_cb, pattern=\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2051,
+          "snippet": "app.add_handler(CallbackQueryHandler(stats_week_cb, pattern=\"<str>\"))"
+        },
+        {
+          "command": "stats",
+          "kind": "command_handler",
+          "line": 2052,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", stats_cmd))"
+        },
+        {
+          "command": "help",
+          "kind": "command_handler",
+          "line": 2054,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", help_cmd))"
+        },
+        {
+          "command": "cars",
+          "kind": "command_handler",
+          "line": 2055,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", cars_list))"
+        },
+        {
+          "command": "mycar",
+          "kind": "command_handler",
+          "line": 2056,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", mycar))"
+        },
+        {
+          "command": "leads",
+          "kind": "command_handler",
+          "line": 2057,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", leads_cmd))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2060,
+          "snippet": "app.add_handler(CallbackQueryHandler(show_cars_cb, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2061,
+          "snippet": "app.add_handler(CallbackQueryHandler(show_transit_cb, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2062,
+          "snippet": "app.add_handler(CallbackQueryHandler(show_terms_cb, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2063,
+          "snippet": "app.add_handler(CallbackQueryHandler(contact_manager_cb, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2064,
+          "snippet": "app.add_handler(CallbackQueryHandler(lead_taken_cb, pattern=r\"<str>\"))"
+        },
+        {
+          "command": "admin",
+          "kind": "command_handler",
+          "line": 2067,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", admin_panel))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2068,
+          "snippet": "app.add_handler(CallbackQueryHandler(admin_panel, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2069,
+          "snippet": "app.add_handler(CallbackQueryHandler(mycars, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2070,
+          "snippet": "app.add_handler(CallbackQueryHandler(archive_list, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2071,
+          "snippet": "app.add_handler(CallbackQueryHandler(sold_cmd, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2072,
+          "snippet": "app.add_handler(CallbackQueryHandler(leads_cmd, pattern=r\"<str>\"))"
+        },
+        {
+          "command": "addcar",
+          "kind": "command_handler",
+          "line": 2075,
+          "snippet": "addcar_conv = ConversationHandler( entry_points=[ CommandHandler(\"<str>\", addcar_start), CallbackQueryHandler(addcar_start, pattern=r\"<str>\"), ],"
+        },
+        {
+          "kind": "handler",
+          "line": 2082,
+          "snippet": "MessageHandler(filters.PHOTO, addcar_photo),"
+        },
+        {
+          "command": "done",
+          "kind": "command_handler",
+          "line": 2083,
+          "snippet": "CommandHandler(\"<str>\", addcar_photo_done),"
+        },
+        {
+          "command": "skip",
+          "kind": "command_handler",
+          "line": 2084,
+          "snippet": "CommandHandler(\"<str>\", addcar_photo_skip),"
+        },
+        {
+          "kind": "handler",
+          "line": 2087,
+          "snippet": "MessageHandler(filters.VIDEO, addcar_video),"
+        },
+        {
+          "command": "done",
+          "kind": "command_handler",
+          "line": 2088,
+          "snippet": "CommandHandler(\"<str>\", addcar_video_done),"
+        },
+        {
+          "command": "skip",
+          "kind": "command_handler",
+          "line": 2089,
+          "snippet": "CommandHandler(\"<str>\", addcar_video_skip),"
+        },
+        {
+          "kind": "handler",
+          "line": 2091,
+          "snippet": "AC_MODEL: [MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_model)],"
+        },
+        {
+          "kind": "handler",
+          "line": 2092,
+          "snippet": "AC_SPECS: [MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_specs)],"
+        },
+        {
+          "kind": "handler",
+          "line": 2093,
+          "snippet": "AC_PRICE: [MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_price)],"
+        },
+        {
+          "kind": "handler",
+          "line": 2095,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_vin),"
+        },
+        {
+          "command": "skip",
+          "kind": "command_handler",
+          "line": 2096,
+          "snippet": "CommandHandler(\"<str>\", addcar_vin_skip),"
+        },
+        {
+          "kind": "handler",
+          "line": 2099,
+          "snippet": "MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_tech),"
+        },
+        {
+          "command": "skip",
+          "kind": "command_handler",
+          "line": 2100,
+          "snippet": "CommandHandler(\"<str>\", addcar_tech_skip),"
+        },
+        {
+          "command": "cancel",
+          "kind": "command_handler",
+          "line": 2103,
+          "snippet": "fallbacks=[CommandHandler(\"<str>\", addcar_cancel)],"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2106,
+          "snippet": "app.add_handler(addcar_conv)"
+        },
+        {
+          "command": "mycars",
+          "kind": "command_handler",
+          "line": 2108,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", mycars))"
+        },
+        {
+          "command": "editstatus",
+          "kind": "command_handler",
+          "line": 2110,
+          "snippet": "editstatus_conv = ConversationHandler( entry_points=[ CommandHandler(\"<str>\", editstatus_start), CallbackQueryHandler(editstatus_start, pattern=r\"<str>\"), ],"
+        },
+        {
+          "kind": "handler",
+          "line": 2116,
+          "snippet": "ES_PICK_CAR: [CallbackQueryHandler(editstatus_pick_car, pattern=r\"<str>\")],"
+        },
+        {
+          "kind": "handler",
+          "line": 2117,
+          "snippet": "ES_PICK_STATUS: [CallbackQueryHandler(editstatus_pick_status, pattern=r\"<str>\")],"
+        },
+        {
+          "kind": "handler",
+          "line": 2118,
+          "snippet": "ES_CONTAINER: [MessageHandler(filters.TEXT & ~filters.COMMAND, editstatus_container)],"
+        },
+        {
+          "kind": "handler",
+          "line": 2119,
+          "snippet": "ES_SHIP_DATE: [MessageHandler(filters.TEXT & ~filters.COMMAND, editstatus_ship_date)],"
+        },
+        {
+          "command": "cancel",
+          "kind": "command_handler",
+          "line": 2121,
+          "snippet": "fallbacks=[CommandHandler(\"<str>\", editstatus_cancel)],"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2124,
+          "snippet": "app.add_handler(editstatus_conv)"
+        },
+        {
+          "command": "reserve",
+          "kind": "command_handler",
+          "line": 2126,
+          "snippet": "reserve_conv = ConversationHandler( entry_points=[ CommandHandler(\"<str>\", reserve_start), CallbackQueryHandler(reserve_start, pattern=r\"<str>\"), ],"
+        },
+        {
+          "kind": "handler",
+          "line": 2132,
+          "snippet": "RS_PICK_CAR: [CallbackQueryHandler(reserve_pick_car, pattern=r\"<str>\")],"
+        },
+        {
+          "kind": "handler",
+          "line": 2133,
+          "snippet": "RS_BUYER_ID: [MessageHandler(filters.TEXT & ~filters.COMMAND, reserve_buyer_id)],"
+        },
+        {
+          "command": "cancel",
+          "kind": "command_handler",
+          "line": 2135,
+          "snippet": "fallbacks=[CommandHandler(\"<str>\", reserve_cancel)],"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2138,
+          "snippet": "app.add_handler(reserve_conv)"
+        },
+        {
+          "command": "archive",
+          "kind": "command_handler",
+          "line": 2140,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", archive_list))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2141,
+          "snippet": "app.add_handler(CallbackQueryHandler(mark_issued, pattern=r\"<str>\"))"
+        },
+        {
+          "command": "sold",
+          "kind": "command_handler",
+          "line": 2142,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", sold_cmd))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2143,
+          "snippet": "app.add_handler(CallbackQueryHandler(mark_sold, pattern=r\"<str>\"))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2146,
+          "snippet": "app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, free_text_handler))"
+        },
+        {
+          "kind": "add_handler",
+          "line": 2147,
+          "snippet": "app.add_handler(MessageHandler( (filters.PHOTO | filters.VIDEO | filters.VOICE | filters.Sticker.ALL | filters.Document.ALL | filters.AUDIO), non_text_handler, "
+        },
+        {
+          "kind": "register_call",
+          "line": 2173,
+          "registers": "novaya_platforma",
+          "snippet": "#     novaya_platforma.register(app)"
+        },
+        {
+          "callback": "_zaglushka",
+          "command": "start",
+          "kind": "command_start",
+          "line": 2189,
+          "snippet": "app.add_handler(_CommandHandler(\"<str>\", _zaglushka))"
+        },
+        {
+          "kind": "register_call",
+          "line": 2197,
+          "registers": "_vitrina",
+          "snippet": "_vitrina.register(app, owners)"
+        },
+        {
+          "kind": "register_call",
+          "line": 2201,
+          "registers": "_vitrina",
+          "snippet": "_vitrina.register(app)"
+        },
+        {
+          "kind": "register_call",
+          "line": 2213,
+          "registers": "ua_lot_alerts_bot",
+          "snippet": "ua_lot_alerts_bot.register(app)"
+        },
+        {
+          "kind": "register_call",
+          "line": 2219,
+          "registers": "ua_lead_desk",
+          "snippet": "ua_lead_desk.register(app, owners=owners)"
+        },
+        {
+          "kind": "build_application",
+          "line": 2289,
+          "snippet": "app = build_application()"
+        },
+        {
+          "kind": "run",
+          "line": 2293,
+          "snippet": "app.run_polling(drop_pending_updates=False)"
+        }
+      ]
+    },
+    "ua_full_access.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 0,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 1175,
+      "imports": [
+        "db",
+        "logging"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "b90f88cacc7193beb0757f0b1236f2daad4b28ac88eb0f20cc3c9b5580b1e781",
+      "signals": []
+    },
+    "ua_lead_desk.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 0,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 12545,
+      "imports": [
+        "asyncio",
+        "datetime",
+        "db",
+        "logging",
+        "telegram",
+        "telegram.error",
+        "telegram.ext",
+        "time",
+        "ua_contract_files",
+        "ua_lead_calendar",
+        "ua_lead_desk_store",
+        "ua_lead_desk_view",
+        "ua_lead_sources",
+        "ua_order",
+        "ua_order.bindings",
+        "ua_order.crm",
+        "ua_order_book",
+        "visits"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df",
+      "signals": [
+        {
+          "kind": "handler_stop",
+          "line": 88,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 103,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 108,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 122,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 153,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "group_expr": "group",
+          "kind": "add_handler",
+          "line": 205,
+          "snippet": "app.add_handler(CallbackQueryHandler(self.callback, pattern=r'<str>'), group=group)"
+        },
+        {
+          "group_expr": "group",
+          "kind": "add_handler",
+          "line": 206,
+          "snippet": "app.add_handler(CallbackQueryHandler(self.cancel), group=group)"
+        },
+        {
+          "group_expr": "group",
+          "kind": "add_handler",
+          "line": 207,
+          "snippet": "app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.Document.ALL | filters.PHOTO, self.message), group=group)"
+        },
+        {
+          "group_expr": "first_group(app)",
+          "kind": "register_call",
+          "line": 246,
+          "registers": "desk",
+          "snippet": "desk.register(app, group=first_group(app))"
+        }
+      ]
+    },
+    "ua_lot_alerts_bot.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 0,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 22538,
+      "imports": [
+        "asyncio",
+        "hashlib",
+        "json",
+        "logging",
+        "pathlib",
+        "telegram",
+        "telegram.error",
+        "telegram.ext",
+        "time",
+        "ua_bid_chat",
+        "ua_lot_alerts",
+        "ua_lot_alerts_telegram",
+        "ua_lot_sources"
+      ],
+      "present": true,
+      "redactions": 1,
+      "sha256": "48d49d2abdb4fe60f5dd34e87ce174597b811a86d77dd700f0e5198f3ab6a672",
+      "signals": [
+        {
+          "kind": "handler_stop",
+          "line": 293,
+          "snippet": "except ApplicationHandlerStop:"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 297,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 314,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 327,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "kind": "handler_stop",
+          "line": 351,
+          "snippet": "# lead_bot.py регистрируются раньше нас), дальше start_link делает ApplicationHandlerStop. ANSWERS(-<num>) ниже, но"
+        },
+        {
+          "kind": "handler",
+          "line": 352,
+          "snippet": "# это MessageHandler с ~COMMAND и команду /start не ловит."
+        },
+        {
+          "callback": "start_link",
+          "chat_type": [
+            "GROUPS"
+          ],
+          "command": "start",
+          "group_expr": "min(app.handlers, default=0) - 1",
+          "kind": "command_start",
+          "line": 353,
+          "snippet": "app.add_handler(CommandHandler('<str>', start_link, filters=filters.ChatType.GROUPS & filters.Regex(START)), group=min(app.handlers, default=0) - 1)"
+        },
+        {
+          "group": -1,
+          "group_expr": "-1",
+          "kind": "add_handler",
+          "line": 355,
+          "snippet": "app.add_handler(CallbackQueryHandler(ask, pattern='<str>' % text.ASK), group=-1)"
+        },
+        {
+          "group": -1,
+          "group_expr": "-1",
+          "kind": "add_handler",
+          "line": 356,
+          "snippet": "app.add_handler(CallbackQueryHandler(like, pattern=r'<str>' % text.LIKE), group=-1)"
+        },
+        {
+          "group": -1,
+          "group_expr": "-1",
+          "kind": "add_handler",
+          "line": 357,
+          "snippet": "app.add_handler(ChatMemberHandler(member, ChatMemberHandler.MY_CHAT_MEMBER), group=-1)"
+        },
+        {
+          "chat_type": [
+            "GROUPS"
+          ],
+          "group_expr": "ANSWERS",
+          "kind": "add_handler",
+          "line": 358,
+          "snippet": "app.add_handler(MessageHandler(filters.ChatType.GROUPS & ~filters.COMMAND & ~filters.StatusUpdate.ALL, answered), group=ANSWERS)"
+        },
+        {
+          "kind": "register_call",
+          "line": 360,
+          "registers": "bids",
+          "snippet": "bids.register(app)"
+        }
+      ]
+    },
+    "ua_order/host.py": {
+      "builds": {
+        "application_builder": 0,
+        "build_application": 0,
+        "run_module": 0,
+        "run_polling": 0,
+        "run_webhook": 0,
+        "token_literals": 0
+      },
+      "bytes": 3888,
+      "imports": [
+        "functools",
+        "logging",
+        "telegram.ext",
+        "ua_auction_web",
+        "ua_google_ads_oauth_web"
+      ],
+      "present": true,
+      "redactions": 0,
+      "sha256": "6fb8a39962e7f763bca5cca167d24e7649a77ea6ac67aa37b055670cd0449cbe",
+      "signals": [
+        {
+          "kind": "handler_stop",
+          "line": 87,
+          "snippet": "raise ApplicationHandlerStop"
+        },
+        {
+          "command": "order",
+          "group_expr": "group",
+          "kind": "command_handler",
+          "line": 90,
+          "snippet": "app.add_handler(CommandHandler('<str>', unavailable), group=group)"
+        },
+        {
+          "group_expr": "group",
+          "kind": "add_handler",
+          "line": 91,
+          "snippet": "app.add_handler(CallbackQueryHandler(unavailable, pattern=bindings.CUSTOMER_ENTRY + r'<str>'), group=group)"
+        },
+        {
+          "group_expr": "group",
+          "kind": "add_handler",
+          "line": 93,
+          "snippet": "app.add_handler(MessageHandler(filters.Regex(r'<str>'), unavailable), group=group)"
+        },
+        {
+          "group_expr": "group",
+          "kind": "add_handler",
+          "line": 94,
+          "snippet": "app.add_handler(MessageHandler(filters.StatusUpdate.WEB_APP_DATA, unavailable), group=group)"
+        }
+      ]
+    }
+  },
+  "mode": "probe",
+  "now": "2026-12-09T09:54:06Z",
+  "remote_write_count": 0,
+  "run_id": "48274693041",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTSCHED3-20261209"
+}
