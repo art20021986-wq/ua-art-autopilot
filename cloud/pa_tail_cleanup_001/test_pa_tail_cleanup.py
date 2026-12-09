@@ -35,10 +35,10 @@ class FakeAPI:
 TASKS = [
     {'id': 266084, 'enabled': True, 'state': 'Running', 'command': 'python3.10 /home/Carix/start_safe.py', 'description': ''},
     {'id': 270984, 'command': 'python3.10 -I /home/Carix/uaart_connection_monitor.py', 'description': 'watch'},
-    {'id': 285742, 'description': 'auction cards preview 46237371248',
-     'command': "python3.10 /x/acards_bootstrap.py --bundle b --run 46237371248 --mode preview --plan '' --backup ''"},
-    {'id': 286223, 'description': 'quick lead backup 46610458405',
-     'command': "python3.10 /x/cabfix4_bootstrap.py --bundle b --run 46610458405 --mode backup --plan p --backup ''"},
+    {'id': 287428, 'description': 'usa remove backup 48245527683',
+     'command': "python3.10 /x/usaremove_bootstrap.py --bundle b --run 48245527683 --mode backup --plan p --backup ''"},
+    {'id': 287312, 'description': 'quick lead backup 48113064119',
+     'command': "python3.10 /x/grouplink3_bootstrap.py --bundle b --run 48113064119 --mode backup --plan p --backup ''"},
 ]
 
 
@@ -57,7 +57,7 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             receipt = c.execute(self.env(Path(temp)), root=Path(temp), api=api)
         self.assertEqual(receipt['status'], 'FINISHED')
-        self.assertEqual(sorted(api.deleted), [285742, 286223])
+        self.assertEqual(sorted(api.deleted), [287312, 287428])
         self.assertEqual(sorted(api.tasks), [266084, 270984])
 
     def test_mismatch_kept(self):
@@ -66,7 +66,7 @@ class CleanupTests(unittest.TestCase):
         api = FakeAPI(tasks)
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(c.CleanupError):
             c.execute(self.env(Path(temp)), root=Path(temp), api=api)
-        self.assertEqual(api.deleted, [285742])
+        self.assertEqual(api.deleted, [287428])
 
     def test_already_gone(self):
         api = FakeAPI([dict(t) for t in TASKS[:2]])
