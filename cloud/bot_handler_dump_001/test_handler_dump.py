@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BOTHDUMP probe: masking, entrypoint-structure read, handler dump, guarded transport, controller wiring."""
+"""BOTHDUMP probe: masking, bodies, entrypoint-structure, client detection, handler dump, transport, controller."""
 import datetime
 import json
 from pathlib import Path
@@ -21,29 +21,68 @@ class MaskTests(unittest.TestCase):
         self.assertIn('<str>', masked)
 
 
+class FunctionBodiesTests(unittest.TestCase):
+    def test_body_extracted_and_masked(self):
+        text = ("import os\n"
+                "def apply_all():\n"
+                "    patch_bot_methods(app)\n"
+                "    token = '123456:ABCDEFGHIJKLMNOPQRSTUVWXYZ012345'\n"
+                "def main():\n"
+                "    pass\n")
+        bodies = remote.function_bodies(text, ('apply_all',))
+        self.assertIn('apply_all', bodies)
+        self.assertNotIn('main', bodies)
+        joined = '\n'.join(bodies['apply_all'])
+        self.assertIn('patch_bot_methods', joined)
+        self.assertNotIn('123456:ABCDEFGHIJKLMNOPQRSTUVWXYZ012345', joined)
+
+
+class IsClientAppTests(unittest.TestCase):
+    def test_detects_client_modules(self):
+        def cb():
+            pass
+        cb.__module__ = 'client_ui'
+
+        class H:
+            callback = staticmethod(cb)
+
+        class App:
+            handlers = {0: [H()]}
+        self.assertTrue(remote._is_client_app(App()))
+
+        def other():
+            pass
+        other.__module__ = 'team_bot'
+
+        class H2:
+            callback = staticmethod(other)
+
+        class App2:
+            handlers = {0: [H2()]}
+        self.assertFalse(remote._is_client_app(App2()))
+
+
 class EntryStructureTests(unittest.TestCase):
-    def test_spawn_vs_build_detected(self):
+    def test_spawn_build_and_bodies(self):
         with tempfile.TemporaryDirectory() as temp:
             home = Path(temp)
             (home / 'start_safe.py').write_text(
-                "import subprocess, time\n"
-                "while True:\n"
-                "    subprocess.run(['python3.10', 'run_all.py'])\n"
-                "    time.sleep(5)\n")
-            (home / 'run_all.py').write_text(
-                "from telegram.ext import ApplicationBuilder\n"
+                "import runpy\n"
+                "def apply_all():\n"
+                "    patch_register_hook()\n"
                 "def main():\n"
-                "    app = ApplicationBuilder().token('x').build()\n"
-                "    app.add_handler(h)\n"
-                "    app.run_polling()\n"
+                "    apply_all()\n"
+                "    runpy.run_path('run_all.py', run_name='__main__')\n"
                 "if __name__ == '__main__':\n    main()\n")
+            (home / 'run_all.py').write_text(
+                "def run_bots():\n"
+                "    app = lead_bot.build_application()\n"
+                "    app.run_polling()\n")
             out = remote.read_entry_structure(home)
-            self.assertTrue(out['start_safe.py']['spawns_child'])
-            self.assertFalse(out['start_safe.py']['builds_inprocess'])
-            self.assertTrue(out['run_all.py']['builds_inprocess'])
-            self.assertIn('main', out['run_all.py']['defs'])
-            # no raw token or long digit run leaks into the snippets
-            self.assertNotIn('run_all.py', json.dumps(out['start_safe.py']['spawns']).replace('run_all', ''))
+            self.assertTrue(out['start_safe.py']['spawns_child'])   # runpy flagged
+            self.assertIn('apply_all', out['start_safe.py']['bodies'])
+            self.assertIn('main', out['start_safe.py']['bodies'])
+            self.assertIn('run_bots', out['run_all.py']['bodies'])
 
     def test_absent_file_marked(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -81,21 +120,21 @@ class DumpHandlersTests(unittest.TestCase):
 
         app = App()
         app.handlers = {
-            -5: [H(start_link, commands=frozenset({'start'}), filters=Filt('filters.ChatType.GROUPS'))],
-            -1: [H(_zaglushka, commands=frozenset({'start'}))],
-            0: [H(start_screen, commands=frozenset({'start'}), filters=None)],
+            -4: [H(start_link, commands=frozenset({'start'}), filters=Filt('filters.ChatType.GROUPS'))],
+            -1: [H(start_screen, commands=frozenset({'start'}), filters=None)],
+            0: [H(_zaglushka, commands=frozenset({'start'}))],
         }
         return app
 
     def test_groups_sorted_and_watch_located(self):
         out = remote.dump_handlers(self._app())
-        self.assertEqual(out['group_keys'], [-5, -1, 0])
-        self.assertEqual(out['watch_groups']['start_link'], [-5])
-        self.assertEqual(out['watch_groups']['start_screen'], [0])
-        self.assertEqual(out['watch_groups']['_zaglushka'], [-1])
-        self.assertEqual(out['start_command_groups'], [-5, -1, 0])
+        self.assertEqual(out['group_keys'], [-4, -1, 0])
+        self.assertEqual(out['watch_groups']['start_link'], [-4])
+        self.assertEqual(out['watch_groups']['start_screen'], [-1])
+        self.assertEqual(out['watch_groups']['_zaglushka'], [0])
+        self.assertEqual(out['start_command_groups'], [-4, -1, 0])
         first = out['groups'][0]
-        self.assertEqual(first['group'], -5)
+        self.assertEqual(first['group'], -4)
         self.assertIn('GROUPS', first['handlers'][0]['chat_types'])
         self.assertIn('start_link', first['handlers'][0]['callback'])
 
@@ -133,7 +172,7 @@ class TransportTests(unittest.TestCase):
 
 
 class ControllerTests(unittest.TestCase):
-    TASK = 'BOTHDUMP-20261209'
+    TASK = 'BOTHDUMP-20261209-R2'
 
     def test_execute_writes_evidence_and_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -147,13 +186,14 @@ class ControllerTests(unittest.TestCase):
 
             class Api:
                 def run(self, mode, run_id, bundle):
-                    return {'status': 'PASS', 'mode': mode, 'runtime': [{'entry': 'run_all.py', 'result': 'CAPTURED'}]}
+                    return {'status': 'PASS', 'mode': mode,
+                            'runtime': {'captured_strategy': 'start_safe_main', 'attempts': []}}
 
                 def json(self, method, path):
                     return [] if path == 'always_on/' else {'daily_cpu_limit_seconds': 1}
 
             receipt = c.execute(env, root=root, api=Api(), upload=lambda api: 'b' * 64)
-            self.assertEqual(receipt['evidence_path'], 'cloud/bot_handler_dump_001/20261209.json')
+            self.assertEqual(receipt['evidence_path'], 'cloud/bot_handler_dump_001/20261209-R2.json')
             self.assertEqual(receipt['tests_scope'], 'READ_ONLY_RUNTIME_HANDLER_DUMP')
 
 
