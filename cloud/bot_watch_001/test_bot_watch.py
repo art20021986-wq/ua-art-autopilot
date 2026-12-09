@@ -134,6 +134,16 @@ class SignTests(unittest.TestCase):
         self.assertIn('Журнал сервера неполный за 2026-11-25', text)
         self.assertEqual(recent, [])
 
+    def test_silent_counter_is_noted(self):
+        days = {'2026-11-2%d' % n: day(beacons=10, recorded=10) for n in range(1, 6)}
+        days['2026-11-24'] = day(requests=45)
+        text, _ = render.markdown(days, 'Отчёт', '9')
+        self.assertIn('Счётчик сайта молчал за 2026-11-24:', text)
+
+    def test_script_loads_counted(self):
+        log = '5.5.5.5 - - [06/Nov/2026:10:00:00 +0000] "GET /ua/a.js?v=1 HTTP/1.1" 500 5 "-" "%s"' % PHONE
+        self.assertEqual(remote.access([log])['2026-11-06']['script_failed'], 1)
+
     def test_old_sign_is_not_repeated(self):
         days = {'2026-11-2%d' % n: day() for n in range(1, 6)}
         days['2026-11-23'] = day(heavy=1)

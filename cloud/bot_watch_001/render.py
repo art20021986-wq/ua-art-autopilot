@@ -48,6 +48,11 @@ def markdown(days, title, run_id, last=3, alert_days=2):
     if gaps:  # the counter stored more events than the server log shows: the log is incomplete
         lines += ['Журнал сервера неполный за %s: счётчик записал больше, чем видно в журнале — цифры запросов занижены.'
                   % ', '.join(gaps), '']
+    silent = [day for day in shown[:-1] if days[day].get('people_pages', 0) > 20 and days[day]['beacons'] == 0]
+    if silent:  # people opened pages but no browser sent a counter event
+        lines += ['Счётчик сайта молчал за %s: люди открывали страницы, но отметок не было. Скрипт счётчика: %s.' % (
+            ', '.join(silent), '; '.join('%s — отдан %d, ошибок %d' % (d, days[d].get('script_ok', 0),
+                                                                    days[d].get('script_failed', 0)) for d in silent)), '']
     lines += ['| День (UTC) | Запросов всего | Адресов | Честные роботы | Страниц у людей | Самый активный адрес (страниц) | '
               'Ошибки сервера | Отметки счётчика / записано | Заявки |',
               '|---|---|---|---|---|---|---|---|---|']
