@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T05:55:50Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T05:55:50Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T06:04:11Z",
+  "heartbeat_at": "2026-12-09T06:04:11Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48238623462",
     "task_id": "INFO-UK-PREFLIGHT-20261209",
     "task_sha256": "0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-18eca4d95a18c3b6-72a41adfd02d0197",
   "receipt_path": "state/receipts/INFO-UK-PREFLIGHT-20261209.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "a2d6740cefb1166a16aa1864cedede81ed07d8254deb67651d16b8967fa8629c",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/INFO-UK-PREFLIGHT-20261209.json",
   "request_sha256": "0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "6ff781d32c1eb7e8bd127f97360c196e544bf029",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89799524352,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.052
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T05:55:50Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "c24d470cf11523ada225352d518a676e03263f2e18c0d5477b06feac87211588",
+    "file_sha256": {
+      "cloud/info_uk_001/candidate_builder.py": "bcc7177020731207c80ff7954e8db301d0edd3443c51ef5d1cb50b4ea930f8f4",
+      "cloud/info_uk_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/info_uk_001/deployment_bootstrap.py": "17e7615c9ea04e8f9716b96f2684d65e4f5e6a2ee74cb9d7ca9c63419d2405e4",
+      "cloud/info_uk_001/deployment_remote.py": "65a4a5fbb21a7b408fa99f5731e3568c26e478ce611142f9f32d13ccdcea52c9",
+      "cloud/info_uk_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/info_uk_001/deployment_transport.py": "62e5f18737815621467b294ed67dd958f7fdba1f30e98efb30ade7763f36a1a0",
+      "cloud/info_uk_001/info_uk.py": "ad5e44f6af9abaf0a3610225fb4b55c9afd29f2d000fcca6d2c5a7639f12272f",
+      "cloud/info_uk_001/make_release.py": "286ff05231ffd3ecf103192913132b5be5a873ab85eb7249f75b686d03d183ae",
+      "cloud/info_uk_001/release_constants.py": "885c324a7a0dfe665b6f62a505f611bce9c5f7723a7927603a4fcab05cca19f8",
+      "cloud/info_uk_001/test_deployment.py": "91511064127486d9ae87e828aac83d3c9111806a1e246162fca71c824568336a",
+      "cloud/info_uk_001/test_release.py": "d3d8215c991f12fc8be14d361b7097b0777123b99f98dc1fd041e3dfa925f25b"
+    }
+  },
+  "updated_at": "2026-12-09T06:04:11Z"
 }
