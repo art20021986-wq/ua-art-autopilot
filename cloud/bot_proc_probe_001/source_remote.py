@@ -1,0 +1,185 @@
+"""BOTPROC read-only probe: when did the LIVE client-bot process last (re)start, and is more than one alive?
+
+Context: BOTHDUMP proved the deployed client app is correct (start_link at -4, first, with ApplicationHandlerStop,
+five builds), yet the live bot answers /start with the storefront and never links. The suspect is the LIVE always-on
+process not executing the deployed registration (stale process, or the deploy restart at 08:48Z not taking effect).
+
+PythonAnywhere scheduled tasks run in a DIFFERENT container from the always-on bot, so /proc cannot see the bot
+process. But the filesystem (/home/Carix) is shared, so we read cross-container signals:
+  * start_safe.py main() opens a SINGLETON lock file and flock()s it at process start — that file's mtime ≈ when the
+    live process started. Older than the 08:48Z deploy ⇒ the deploy restart did NOT replace the process (stale); ≈08:48Z
+    ⇒ the process IS fresh and the failure is a runtime factor, not staleness.
+  * the bot's log file mtime ≈ last activity; its tail gives marker TIMESTAMPS (startup/register/polling), aggregated.
+We extract the lock and log paths from start_safe.py source itself (not guessed), then stat them and parse the log for
+marker timestamps only. PII-safe: paths, mtimes, counts, booleans and matched-marker timestamps only — never raw log
+text, no names/phones/codes. Nothing is written; no Telegram/CRM/bot change. remote_write_count = 0.
+"""
+import argparse
+import datetime
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import time
+
+HERE = Path(__file__).resolve().parent
+HOME = Path('/home/Carix')
+
+LONGNUM = re.compile(r'\d{4,}')
+# A leading log timestamp: ISO-ish "2026-12-09 08:48:26" or "2026-12-09T08:48:26".
+LOG_TS = re.compile(r'(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})')
+# Safe, non-PII markers whose latest timestamp we report (startup / assembly / polling / token lifecycle).
+MARKERS = {
+    'startup': re.compile(r'start_safe|singleton|запуск|перезапуск|booting|старт', re.I),
+    'apply_all': re.compile(r'apply_all|patch_', re.I),
+    'register': re.compile(r'register|add_handler|автопоиск', re.I),
+    'polling': re.compile(r'run_polling|start_polling|polling|Updater|Application started', re.I),
+    'target': re.compile(r'run_all|TARGET', re.I),
+    'token': re.compile(r'token|токен', re.I),
+    'traceback': re.compile(r'Traceback|Exception|Error', re.I),
+    'job_queue': re.compile(r'job_queue|run_repeating', re.I),
+}
+# Where the singleton lock path / log path are defined in start_safe.py.
+LOCK_RE = re.compile(r'open\(\s*os\.path\.join\(\s*BASE\s*,\s*["\']([^"\']+)["\']')
+LOGFILE_RES = (
+    re.compile(r'FileHandler\(\s*os\.path\.join\(\s*BASE\s*,\s*["\']([^"\']+)["\']'),
+    re.compile(r'FileHandler\(\s*["\']([^"\']+)["\']'),
+    re.compile(r'basicConfig\([^)]*filename\s*=\s*os\.path\.join\(\s*BASE\s*,\s*["\']([^"\']+)["\']'),
+    re.compile(r'basicConfig\([^)]*filename\s*=\s*["\']([^"\']+)["\']'),
+)
+
+
+def stamp(seconds):
+    return datetime.datetime.fromtimestamp(seconds, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def extract_paths(home):
+    """Read start_safe.py source and pull out the singleton-lock filename(s) and log filename(s) it declares."""
+    out = {'lock_names': [], 'log_names': []}
+    path = home / 'start_safe.py'
+    if not path.is_file():
+        return out
+    text = path.read_text('utf-8', errors='replace')
+    out['lock_names'] = sorted(set(LOCK_RE.findall(text)))
+    logs = []
+    for pattern in LOGFILE_RES:
+        logs += pattern.findall(text)
+    out['log_names'] = sorted(set(logs))
+    return out
+
+
+def stat_file(path):
+    try:
+        st = path.stat()
+        return {'path': str(path), 'exists': True, 'mtime': stamp(st.st_mtime), 'ctime': stamp(st.st_ctime),
+                'size': st.st_size, 'age_seconds': int(time.time() - st.st_mtime)}
+    except FileNotFoundError:
+        return {'path': str(path), 'exists': False}
+    except Exception as error:
+        return {'path': str(path), 'error': type(error).__name__}
+
+
+def scan_dir(home):
+    """Lock/pid/log files directly under HOME with mtime+size (so we see the relevant files even if regex missed)."""
+    found = []
+    try:
+        for entry in sorted(home.iterdir()):
+            if not entry.is_file():
+                continue
+            name = entry.name.lower()
+            if name.endswith(('.log', '.lock', '.pid')) or 'singleton' in name or 'nohup' in name:
+                found.append(stat_file(entry))
+    except Exception as error:
+        found.append({'error': type(error).__name__})
+    return found[:40]
+
+
+def parse_log(path, tail_bytes=200000):
+    """Return marker TIMESTAMPS only from the log tail (no raw lines). PII-safe: timestamps/counts/booleans."""
+    result = {'path': str(path)}
+    try:
+        size = path.stat().st_size
+    except Exception as error:
+        return {'path': str(path), 'error': type(error).__name__}
+    result['size'] = size
+    try:
+        with path.open('rb') as handle:
+            if size > tail_bytes:
+                handle.seek(-tail_bytes, os.SEEK_END)
+            raw = handle.read()
+        text = raw.decode('utf-8', errors='replace')
+    except Exception as error:
+        return {'path': str(path), 'error': type(error).__name__}
+    lines = text.splitlines()
+    first_ts = last_ts = None
+    marker_last = {}
+    marker_count = {}
+    for line in lines:
+        tsm = LOG_TS.search(line)
+        ts = (tsm.group(1) + 'T' + tsm.group(2) + 'Z') if tsm else None
+        if ts:
+            if first_ts is None:
+                first_ts = ts
+            last_ts = ts
+        for name, pattern in MARKERS.items():
+            if pattern.search(line):
+                marker_count[name] = marker_count.get(name, 0) + 1
+                if ts:
+                    marker_last[name] = ts
+    result['lines_scanned'] = len(lines)
+    result['first_ts'] = first_ts
+    result['last_ts'] = last_ts
+    result['marker_last_ts'] = marker_last
+    result['marker_count'] = marker_count
+    return result
+
+
+def report(home=HOME):
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0}
+    try:
+        value['uptime_proc'] = stat_file(Path('/proc/uptime'))
+    except Exception:
+        pass
+    paths = extract_paths(home)
+    value['declared_paths'] = paths
+    value['lock_files'] = [stat_file(home / name) for name in paths['lock_names']]
+    value['dir_scan'] = scan_dir(home)
+    logs = {}
+    for name in paths['log_names']:
+        logs[name] = parse_log(home / name)
+    # Also parse any .log file found in the dir scan that wasn't declared.
+    for entry in value['dir_scan']:
+        p = entry.get('path', '')
+        if p.endswith('.log') and Path(p).name not in logs and entry.get('exists', True):
+            logs[Path(p).name] = parse_log(Path(p))
+    value['logs'] = logs
+    return value
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--run', required=True)
+    args = parser.parse_args()
+    if not re.fullmatch(r'[0-9]+', args.run):
+        raise SystemExit('RUN_ID')
+    resource.setrlimit(resource.RLIMIT_CPU, (60, 70))
+    work = HERE / 'runs' / args.run
+    work.mkdir(parents=True, exist_ok=True, mode=0o700)
+    receipt = work / 'receipt-probe.json'
+    if receipt.exists():
+        return 0
+    try:
+        value = report()
+    except Exception as error:
+        value = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
+    value.update(run_id=args.run, mode='probe', safe_to_stop=True, remote_write_count=0)
+    temporary = work / '.receipt-probe.tmp'
+    temporary.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True), encoding='utf-8')
+    os.chmod(temporary, 0o600)
+    os.replace(temporary, receipt)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
