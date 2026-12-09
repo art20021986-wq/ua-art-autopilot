@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HANDLERDIAG-INSTALL-20261209-R2.72179cad03d8c457b2c647ed7a82b4352df12b333b2e42545f5ced28b23560c7.json",
+  "autostart_ledger_sha256": "fd52265e154a79cd49d47c3adcfab4dfef41b2aa38f60b329d8eed280919ec10",
+  "autostart_source_commit": "48d53794b56d1a8276d3d4b155c91907c7848b65",
+  "created_at": "2026-12-09T15:39:58Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T15:39:58Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48338731646",
+    "task_id": "HANDLERDIAG-INSTALL-20261209-R2",
+    "task_sha256": "72179cad03d8c457b2c647ed7a82b4352df12b333b2e42545f5ced28b23560c7"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-2fd7bbd7e5ddab57-9f85a79ea6f406ab",
+  "receipt_path": "state/receipts/HANDLERDIAG-INSTALL-20261209-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/HANDLERDIAG-INSTALL-20261209-R2.json",
+  "request_sha256": "72179cad03d8c457b2c647ed7a82b4352df12b333b2e42545f5ced28b23560c7",
+  "resource_locks": [
+    "PATH_SCOPE:2fd7bbd7e5ddab57"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "ad9822e4cae22eed2528f840b896b91d0a8043ee",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T15:39:58Z"
+}
