@@ -3,6 +3,8 @@
   "backup_manifest_sha256": null,
   "backup_receipt_path": "state/receipts/GROUPLINK3-INSTALL-20261208-R2-BACKUP.json",
   "backup_receipt_sha256": null,
+  "close_reason": "EMERGENCY_HALT lifted by owner \u00ab\u0414\u0430\u00bb (2026-12-09). Install run 48113064119 failed at execute/critical/backup with deployment_transport TransportError NETWORK_TimeoutError (PythonAnywhere read timeout 40s), BEFORE the transaction was opened (opened_at null) and before any backup, write or rollback: controller_production SKIPPED, rollback_execute SKIPPED, recover SUCCESS. Nothing written to the bot or site (live 200). PREPARING with no server effect, now expired; closed to ROLLED_BACK per coordinator.md p.21 (aborted-backup, no production write). Candidate ua_lot_alerts_bot.py d04ebfb4 unchanged.",
+  "closed_at": "2026-12-09T01:50:05+00:00",
   "expires_at": "2026-12-08T18:49:50Z",
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "opened_at": null,
@@ -11,7 +13,7 @@
   "request_sha256": "7a352843aa49c4efbd4a8d25d6f82a7ea87966db38ec902c6316a1a17b0b70b1",
   "run_id": "48113064119",
   "schema_version": "UA-ART-PRODUCTION-TRANSACTION-2",
-  "status": "PREPARING",
+  "status": "ROLLED_BACK",
   "task_id": "GROUPLINK3-INSTALL-20261208-R2",
   "transaction_id": "tx-48113064119-7a352843aa49c4ef"
 }
