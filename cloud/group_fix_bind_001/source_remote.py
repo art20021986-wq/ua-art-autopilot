@@ -63,7 +63,7 @@ def report(alerts=None, work=None):
         session = work._load().get('session')
         if not session:
             return {'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
-        from telethon import functions, errors
+        from telethon import functions
         client_tg = work._client(session)
         await client_tg.connect()
         out = {'work': 'on', 'remote_write_count': 0}
@@ -90,24 +90,27 @@ def report(alerts=None, work=None):
                 return None
 
             def _not_modified(error):
-                return 'NOT_MODIFIED' in str(getattr(error, 'message', '') or str(error)).upper()
+                # Telegram returns e.g. ChatNotModifiedError / ChatAboutNotModifiedError — benign «already so».
+                # Match by the exception CLASS NAME (robust: the human message reads "wasn't modified", not "NOT_MODIFIED").
+                blob = (type(error).__name__ + ' ' + str(getattr(error, 'message', '') or '') + ' ' + str(error)).upper()
+                return 'NOTMODIFIED' in blob or 'NOT_MODIFIED' in blob or "WASN'T MODIFIED" in blob or 'NOT MODIFIED' in blob
 
-            # 1) rename (idempotent: a repeat with the same title reports NOT_MODIFIED — benign)
+            # 1) rename (idempotent: a repeat with the same title is «not modified» — benign)
             try:
                 if is_channel:
                     await client_tg(functions.channels.EditTitleRequest(channel=entity, title=title))
                 else:
                     await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=title))
                 out['remote_write_count'] += 1
-            except errors.RPCError as error:
+            except Exception as error:
                 if not _not_modified(error):
                     raise
                 out['title_already'] = True
-            # 2) clear description (idempotent: already-empty reports NOT_MODIFIED — benign)
+            # 2) clear description (idempotent: already-empty is «not modified» — benign)
             try:
                 await client_tg(functions.messages.EditChatAboutRequest(peer=entity, about=''))
                 out['remote_write_count'] += 1
-            except errors.RPCError as error:
+            except Exception as error:
                 if not _not_modified(error):
                     raise
                 out['about_already'] = True
