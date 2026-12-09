@@ -78,7 +78,8 @@ class PlanTests(unittest.TestCase):
     def test_text_that_differs_from_the_review_is_reported(self):
         rows = as_rows(*ROWS)
         rows[0]['opisanie'] = 'Орієнтовне прибуття —\n9 вересня 2026 року'
-        self.assertEqual(card_eta.plan_for(rows, TODAY)['leftover'], {'UA-0009': ['opisanie']})
+        self.assertEqual(list(card_eta.plan_for(rows, TODAY)['leftover']['UA-0009']), ['opisanie'])
+        self.assertIn('9 вересня 2026', card_eta.plan_for(rows, TODAY)['leftover']['UA-0009']['opisanie'])
 
     def test_cards_are_found_by_vin_once(self):
         with self.assertRaisesRegex(ValueError, 'CARD_IDENTITY'):
@@ -95,6 +96,8 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(card_eta.strip(S12 + ' b.'), 'b.')
         self.assertEqual(card_eta.strip(S12), '')
         self.assertEqual(card_eta.strip('без изменений'), 'без изменений')
+        crm = S12.replace(' Ориентировочное', '\nОриентировочное').replace('—', '-').replace('2026 года', '2026  года')
+        self.assertEqual(card_eta.strip('• ' + crm + ' Этапы.'), '• Этапы.')
 
     def test_script_edit_touches_only_the_stale_entries(self):
         edited = card_eta.script_edit(SCRIPT)
