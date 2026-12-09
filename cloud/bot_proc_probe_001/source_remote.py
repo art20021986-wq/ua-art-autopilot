@@ -162,7 +162,7 @@ REG_MARKER = re.compile(r'register|add_handler|\bgroup\s*=|start_link|start_scre
                         r'run_all|apply_all|CommandHandler|MessageHandler|CallbackQueryHandler|Updater|'
                         r'build_application|run_polling|start_polling|avariynyy|аварийн', re.I)
 # Our bind /start was 09:20:18Z. Logs may be UTC (09:20) or Kyiv local UTC+2 (11:20); match both, with ' ' or 'T'.
-START_NEEDLES = ('12:55:', '12:56:', '12:57:')
+START_NEEDLES = ('08:42:', '08:43:', '08:44:', '08:45:')
 
 
 def mask_log(line):
@@ -247,7 +247,7 @@ def _hhmmss_in(ts_time, lo, hi):
     return lo <= ts_time <= hi
 
 
-def window_events(path, date='2026-12-09', lo='12:55:30', hi='12:57:40', cap=120, max_bytes=8_000_000):
+def window_events(path, date='2026-12-09', lo='08:41:00', hi='08:46:00', cap=200, max_bytes=8_000_000):
     """PII-safe: for log lines whose timestamp is on `date` within [lo,hi], return {ts, kws, len, sha8} — which
     outcome keywords the line contains, its length, and a salted hash. Never the raw line text."""
     try:
@@ -277,7 +277,7 @@ def window_events(path, date='2026-12-09', lo='12:55:30', hi='12:57:40', cap=120
     return {'exists': True, 'size': size, 'truncated_tail': size > max_bytes, 'events': events}
 
 
-def window_content(path, date='2026-12-09', lo='12:55:30', hi='12:57:40', cap=90, max_bytes=8_000_000):
+def window_content(path, date='2026-12-09', lo='08:41:00', hi='08:46:00', cap=160, max_bytes=8_000_000):
     """Masked line CONTENT for the /start window (to read the exception class/message). mask_log strips quoted
     strings and 7+ digit ids; group numbers and exception class names remain. Used only for the link/security logs."""
     try:
@@ -309,8 +309,8 @@ def report(home=HOME):
     value['start_window'] = {name: window_events(home / name) for name in WINDOW_LOGS}
     # Masked CONTENT of the link/security logs around our /start, to read the exception text.
     value['window_content'] = {name: window_content(home / name) for name in
-                               ('svyaz_log.txt', 'bezopasnost_log.txt', 'otvet_log.txt', 'vitrina_log.txt',
-                                'zapusk_log.txt', 'menu_knopka_log.txt', 'samokontrol_log.txt', 'avtoperedacha_log.txt')}
+                               ('run_all_log.txt', 'zapusk_log.txt', 'svyaz_log.txt', 'bezopasnost_log.txt', 'otvet_log.txt',
+                                'samokontrol_log.txt', 'avtoperedacha_log.txt', 'svezhiy_hesh_log.txt')}
     # Live-process logs: the real startup registration + which handler logged our /start.
     value['startup_log'] = {name: log_markers(home / name) for name in ('zapusk_log.txt', 'run_all_log.txt',
                                                                          'svyaz_log.txt')}
