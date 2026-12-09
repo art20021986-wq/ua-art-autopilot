@@ -70,6 +70,28 @@ def list_runtime(api):
             out[name] = rows[:50]
         except Exception as error:
             out[name] = {'error': type(error).__name__}
+    # For each console, fetch its latest output and flag any that looks like a running Telegram bot / poller — the
+    # likely stale process answering /start and starving start_safe of getUpdates. Read-only; secrets masked.
+    marker = re.compile(r'getUpdates|get_updates|start_polling|run_polling|Updater|Application|Conflict|'
+                        r'terminated by other|lead_bot|run_all|автопоис|Вітає|подключ|/start|polling|telegram', re.I)
+    hits = []
+    try:
+        consoles = out.get('consoles') or []
+        for row in (consoles if isinstance(consoles, list) else []):
+            cid = row.get('id')
+            if cid is None:
+                continue
+            try:
+                _, body = api.request('GET', 'consoles/%s/get_latest_output/' % cid, allowed=(200, 404, 403))
+                text = json.loads(body or b'{}').get('output', '') if body else ''
+            except Exception:
+                continue
+            matched = [_mask_secret(ln) for ln in text.splitlines() if marker.search(ln)]
+            if matched:
+                hits.append({'console_id': cid, 'matched_lines': matched[-8:]})
+        out['console_activity'] = hits[:20]
+    except Exception as error:
+        out['console_activity'] = {'error': type(error).__name__}
     return out
 
 
