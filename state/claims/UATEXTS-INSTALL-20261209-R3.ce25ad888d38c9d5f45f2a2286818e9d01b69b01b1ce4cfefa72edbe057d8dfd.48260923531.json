@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "ea13804d7ac60a1d4f7881aeb4e8894ea285259a33381128024e7466201d74d9",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T08:30:46Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-09T08:34:57Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48260923531",
     "task_id": "UATEXTS-INSTALL-20261209-R3",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48260923531-ce25ad888d38c9d5",
   "production_transaction_path": "state/transactions/UATEXTS-INSTALL-20261209-R3.ce25ad888d38c9d5f45f2a2286818e9d01b69b01b1ce4cfefa72edbe057d8dfd.48260923531.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-e6355afba957ef27-4e4c5d68a9a12fa3",
   "receipt_path": "state/receipts/UATEXTS-INSTALL-20261209-R3.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/group_ua_texts_001/ua_lot_alerts_telegram.py": "ab20ff08c863af529517d7ae9e0ae4b9e001ef5b8ec44bcaeaae1f40deb0aa33"
     }
   },
-  "updated_at": "2026-12-09T08:30:46Z"
+  "updated_at": "2026-12-09T08:34:57Z"
 }
