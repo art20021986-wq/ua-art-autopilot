@@ -119,6 +119,32 @@ def read_lead_desk_source(home=HOME):
     return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'lines': keep[:140]}
 
 
+def read_monitor_source(home=HOME):
+    """Read /home/Carix/uaart_connection_monitor.py (the second always-on task), tokens/secrets masked, so we can see
+    whether it polls getUpdates / runs an Application / sends replies, on which token, and how often."""
+    path = Path(home) / 'uaart_connection_monitor.py'
+    try:
+        raw = path.read_bytes()
+    except Exception as error:
+        return {'present': False, 'error': type(error).__name__}
+    text = raw.decode('utf-8', errors='replace')
+    text = re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', text)
+    text = re.sub(r'(?i)(token|secret|api[_-]?key|password)\s*=\s*["\'][^"\']+["\']', r'\1=<redacted>', text)
+    lines = text.splitlines()
+    signals = {kw: sum(1 for ln in lines if kw in ln) for kw in
+               ('getUpdates', 'get_updates', 'start_polling', 'Updater', 'Application', 'run_polling',
+                'send_message', 'sendMessage', 'reply', 'bot_token', 'team_token', 'deleteWebhook', 'setWebhook',
+                'long', 'poll', 'offset', '/start')}
+    evidence = {}
+    try:
+        ev_raw = (Path(home) / 'uaart-monitor' / 'latest.json').read_bytes()[:8000]
+        evidence = json.loads(re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', ev_raw.decode('utf-8', errors='replace')))
+    except Exception as error:
+        evidence = {'read_error': type(error).__name__}
+    return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'line_count': len(lines),
+            'signals': signals, 'latest_evidence': evidence, 'source': [ln[:300] for ln in lines[:500]]}
+
+
 def read_web_bot(home=HOME):
     """Installed ua_lot_alerts_web.py: sha + the BOT/RIGHTS/startgroup-link lines (the cabinet 'connect group' wiring)."""
     path = Path(home) / 'ua_lot_alerts_web.py'
@@ -449,6 +475,7 @@ def report(alerts=None, work=None, text=None):
     value['chat_id_holders'] = scan_chat_id_holders(alerts)
     value.update(asyncio.run(asyncio.wait_for(job(), TIMEOUT)))
     value['web_bot'] = read_web_bot()
+    value['monitor_source'] = read_monitor_source()
     value['bot_identities'] = bot_identities()
 
     async def facts_job():
