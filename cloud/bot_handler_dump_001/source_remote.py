@@ -57,10 +57,14 @@ REPLY_SCAN_MODULES = ('client_ui', 'ua_order.telegram', 'ua_order', 'lead_bot', 
 # Masked bodies of the functions that decide the live assembly, so we can see whether start_safe re-registers or
 # re-orders handlers (patch_register_hook) rather than guessing. Source is masked line-by-line; never raw.
 BODY_FUNCS = {
-    'start_safe.py': ('main', 'apply_all', 'patch_register_hook', 'patch_bot_methods', 'patch_error_handlers',
-                      'patch_request_timeouts', 'avariynyy_rezhim', 'pri_starte'),
+    'start_safe.py': ('main', 'apply_all', 'patch_register_hook', 'register_pokaz', 'register_token',
+                      'patch_bot_methods', 'patch_error_handlers', 'patch_request_timeouts', 'avariynyy_rezhim',
+                      'pri_starte'),
     'run_all.py': ('run_bots',),
 }
+# Functions the initialize-hook may call AFTER build; we wrap them to record if they run for the CLIENT app and what
+# handler groups they add (delta of app.handlers), to confirm/deny that they intercept the group /start.
+HOOK_FUNCS = ('register_pokaz', 'register_token')
 
 GLOBAL_PATCHERS = ('apply_all', 'patch_request_timeouts', 'patch_bot_methods', 'patch_error_handlers',
                    'patch_card_html_budget', 'patch_download_cache', 'patch_register_hook')
@@ -420,9 +424,36 @@ def runtime_dump(home, structure):
     def strat_run_all_direct():
         runpy.run_path(str(run_all), run_name='__main__')
 
+    def _instrument_hook_funcs(module):
+        """Wrap register_pokaz/register_token to record whether they run for the CLIENT app and what they add."""
+        holder['hook_calls'] = []
+
+        def wrap(name, orig):
+            def wrapped(app, *a, **k):
+                before = {g: len(app.handlers[g]) for g in app.handlers} if hasattr(app, 'handlers') else {}
+                try:
+                    result = orig(app, *a, **k)
+                    err = None
+                except Exception as error:
+                    result = None
+                    err = type(error).__name__ + ':' + mask(str(error))
+                after = {g: len(app.handlers[g]) for g in app.handlers} if hasattr(app, 'handlers') else {}
+                added = sorted(set(after) - set(before)) + sorted(g for g in before if after.get(g, 0) > before[g])
+                holder['hook_calls'].append({'fn': name, 'is_client': _is_client_app(app) if hasattr(app, 'handlers')
+                                             else None, 'groups_added_or_grown': added, 'error': err})
+                if err:
+                    raise Exception(err)
+                return result
+            return wrapped
+        for name in HOOK_FUNCS:
+            orig = getattr(module, name, None)
+            if callable(orig):
+                setattr(module, name, wrap(name, orig))
+
     def strat_apply_all_target():
         # The faithful live path minus the singleton lock: apply_all() orchestrator, then runpy the REAL TARGET.
         module = importlib.import_module('start_safe')
+        _instrument_hook_funcs(module)
         if hasattr(module, 'apply_all') and callable(module.apply_all):
             try:
                 module.apply_all()
@@ -447,7 +478,7 @@ def runtime_dump(home, structure):
     captured = None
     for label, action in plan:
         outcome = _run_entry(holder, action, label)
-        for key in ('patchers_applied_no_arg', 'target_value', 'apply_all_called', 'apply_all_error'):
+        for key in ('patchers_applied_no_arg', 'target_value', 'apply_all_called', 'apply_all_error', 'hook_calls'):
             if key in holder:
                 outcome[key] = holder.pop(key)
         attempts.append(outcome)
