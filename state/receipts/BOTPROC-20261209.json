@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/bot_proc_probe_001/20261209.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "a04e5529d6848ae37cdf146f2a3a231da4874fb4b4f6f62147445617be973acd",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48291220358",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOTPROC-20261209",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROCESS_LIVENESS",
+  "unexpected_changes": 0
+}
