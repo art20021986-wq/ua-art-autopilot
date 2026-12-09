@@ -107,6 +107,25 @@ class LogProbeTests(unittest.TestCase):
             self.assertNotIn('987654321', blob)
 
 
+class WindowEventsTests(unittest.TestCase):
+    def test_window_keywords_only_no_pii(self):
+        with tempfile.TemporaryDirectory() as temp:
+            log = Path(temp) / 'svyaz_log.txt'
+            log.write_text(
+                "2026-12-09 09:20:18 start_link привязка: неверный код bad_code, клиент Віталій 987654321\n"
+                "2026-12-09 09:20:19 ApplicationHandlerStop\n"
+                "2026-12-08 09:20:18 other day must be ignored\n")
+            res = remote.window_events(log)
+            self.assertEqual(len(res['events']), 2)   # only 2026-12-09 lines in window
+            kws0 = res['events'][0]['kws']
+            self.assertIn('code', kws0)
+            self.assertIn('start_link', kws0)
+            self.assertIn('stop', res['events'][1]['kws'])
+            blob = json.dumps(res, ensure_ascii=False)
+            self.assertNotIn('Віталій', blob)      # no name
+            self.assertNotIn('987654321', blob)     # no id
+
+
 class TransportTests(unittest.TestCase):
     def test_run_uses_schedule(self):
         calls = []

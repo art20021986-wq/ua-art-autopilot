@@ -226,9 +226,61 @@ def who_answered_start(home, max_file_size=26_000_000):
     return {'hits': hits, 'skipped_large': skipped[:20]}
 
 
+import hashlib as _hashlib
+
+WINDOW_KWS = {
+    'code': re.compile(r'bad_code|неверн|невірн|\bкод', re.I),
+    'link': re.compile(r'привязк|привяза|link_group|linked|привяз|\bgroup\b|групп', re.I),
+    'stop': re.compile(r'ApplicationHandlerStop|handler.?stop', re.I),
+    'error': re.compile(r'error|ошибк|помилк|exception|traceback|warn', re.I),
+    'storefront': re.compile(r'витрин|vitrina|storefront|в наличии|в наявн', re.I),
+    'welcome': re.compile(r'вітаєм|вітаю|приветств|welcome', re.I),
+    'start_link': re.compile(r'start_link', re.I),
+    'start': re.compile(r'/start|\bstart_screen\b', re.I),
+    'none_found': re.compile(r'не найдено|не знайдено|нема', re.I),
+}
+WINDOW_LOGS = ('svyaz_log.txt', 'vitrina_log.txt', 'otvet_log.txt', 'bezopasnost_log.txt', 'menu_knopka_log.txt',
+               'zapusk_log.txt', 'samokontrol_log.txt')
+
+
+def _hhmmss_in(ts_time, lo, hi):
+    return lo <= ts_time <= hi
+
+
+def window_events(path, date='2026-12-09', lo='09:20:05', hi='09:20:30', cap=120, max_bytes=8_000_000):
+    """PII-safe: for log lines whose timestamp is on `date` within [lo,hi], return {ts, kws, len, sha8} — which
+    outcome keywords the line contains, its length, and a salted hash. Never the raw line text."""
+    try:
+        size = path.stat().st_size
+    except Exception as error:
+        return {'exists': False, 'error': type(error).__name__}
+    try:
+        with path.open('rb') as handle:
+            if size > max_bytes:   # 09:20 is hours old; if the log is huge the window may be past the tail -> note it
+                handle.seek(-max_bytes, os.SEEK_END)
+            raw = handle.read()
+        text = raw.decode('utf-8', errors='replace')
+    except Exception as error:
+        return {'exists': True, 'size': size, 'error': type(error).__name__}
+    events = []
+    for line in text.splitlines():
+        tsm = LOG_TS.search(line)
+        if not tsm or tsm.group(1) != date:
+            continue
+        if not _hhmmss_in(tsm.group(2), lo, hi):
+            continue
+        kws = [name for name, rx in WINDOW_KWS.items() if rx.search(line)]
+        events.append({'ts': tsm.group(1) + 'T' + tsm.group(2), 'kws': kws, 'len': len(line),
+                       'sha8': _hashlib.sha256(('botproc|' + line).encode()).hexdigest()[:8]})
+        if len(events) >= cap:
+            break
+    return {'exists': True, 'size': size, 'truncated_tail': size > max_bytes, 'events': events}
+
+
 def report(home=HOME):
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0}
     value['recent_files'] = recent_files(home)
+    value['start_window'] = {name: window_events(home / name) for name in WINDOW_LOGS}
     # Live-process logs: the real startup registration + which handler logged our /start.
     value['startup_log'] = {name: log_markers(home / name) for name in ('zapusk_log.txt', 'run_all_log.txt',
                                                                          'svyaz_log.txt')}
