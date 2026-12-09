@@ -1,0 +1,3963 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "conflict_scan": {},
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 1019.131434,
+    "next_reset_time": "2026-12-10T11:08:18+00:00"
+  },
+  "declared_paths": {
+    "lock_names": [
+      ".start_safe.singleton.lock"
+    ],
+    "log_names": []
+  },
+  "dir_scan": [
+    {
+      "age_seconds": 8898108,
+      "ctime": "2026-08-28T16:56:24Z",
+      "exists": true,
+      "mtime": "2026-08-28T16:56:24Z",
+      "path": "/home/Carix/.crm_db.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8885846,
+      "ctime": "2026-08-28T20:20:46Z",
+      "exists": true,
+      "mtime": "2026-08-28T20:20:46Z",
+      "path": "/home/Carix/.crm_field_spool.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8887678,
+      "ctime": "2026-08-28T19:50:14Z",
+      "exists": true,
+      "mtime": "2026-08-28T19:50:14Z",
+      "path": "/home/Carix/.crm_guard_events.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8892240,
+      "ctime": "2026-08-28T18:34:13Z",
+      "exists": true,
+      "mtime": "2026-08-28T18:34:13Z",
+      "path": "/home/Carix/.crm_media_drain.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8850271,
+      "ctime": "2026-08-29T06:13:41Z",
+      "exists": true,
+      "mtime": "2026-08-29T06:13:41Z",
+      "path": "/home/Carix/.crm_media_receipts.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8894622,
+      "ctime": "2026-08-28T17:54:30Z",
+      "exists": true,
+      "mtime": "2026-08-28T17:54:30Z",
+      "path": "/home/Carix/.crm_media_spool.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 6410153,
+      "ctime": "2026-12-09T16:38:29Z",
+      "exists": true,
+      "mtime": "2026-09-26T12:02:19Z",
+      "path": "/home/Carix/.crm_public_sync_worker.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1081010,
+      "ctime": "2026-11-27T04:21:22Z",
+      "exists": true,
+      "mtime": "2026-11-27T04:21:22Z",
+      "path": "/home/Carix/.japan_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 2625,
+      "ctime": "2026-12-09T15:54:28Z",
+      "exists": true,
+      "mtime": "2026-12-09T15:54:28Z",
+      "path": "/home/Carix/.kadry_diagnostiki.lock",
+      "size": 22
+    },
+    {
+      "age_seconds": 2511057,
+      "ctime": "2026-11-10T15:07:15Z",
+      "exists": true,
+      "mtime": "2026-11-10T15:07:15Z",
+      "path": "/home/Carix/.korea_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 866539,
+      "ctime": "2026-11-29T15:55:53Z",
+      "exists": true,
+      "mtime": "2026-11-29T15:55:53Z",
+      "path": "/home/Carix/.lotte_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8881802,
+      "ctime": "2026-08-28T21:28:10Z",
+      "exists": true,
+      "mtime": "2026-08-28T21:28:10Z",
+      "path": "/home/Carix/.seo_rehab_guard_068.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8841415,
+      "ctime": "2026-08-29T08:41:17Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:17Z",
+      "path": "/home/Carix/.start_safe.singleton.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8897836,
+      "ctime": "2026-08-28T17:00:56Z",
+      "exists": true,
+      "mtime": "2026-08-28T17:00:56Z",
+      "path": "/home/Carix/.task064_diagnostics.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8893968,
+      "ctime": "2026-08-28T18:05:24Z",
+      "exists": true,
+      "mtime": "2026-08-28T18:05:24Z",
+      "path": "/home/Carix/.task066_stage_anchor.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8887923,
+      "ctime": "2026-08-28T19:46:09Z",
+      "exists": true,
+      "mtime": "2026-08-28T19:46:09Z",
+      "path": "/home/Carix/.task067_guard.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8883964,
+      "ctime": "2026-08-28T20:52:08Z",
+      "exists": true,
+      "mtime": "2026-08-28T20:52:08Z",
+      "path": "/home/Carix/.task068_ferry_vin.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8880844,
+      "ctime": "2026-08-28T21:44:08Z",
+      "exists": true,
+      "mtime": "2026-08-28T21:44:08Z",
+      "path": "/home/Carix/.task069_container.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8851378,
+      "ctime": "2026-08-29T05:55:14Z",
+      "exists": true,
+      "mtime": "2026-08-29T05:55:14Z",
+      "path": "/home/Carix/.task074_catalog_unify.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7547759,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task082_catalog_stage_guard.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7547759,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task082_catalog_stage_repair.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8844302,
+      "ctime": "2026-08-29T07:53:11Z",
+      "exists": true,
+      "mtime": "2026-08-29T07:53:11Z",
+      "path": "/home/Carix/.task082_vin4_title.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7547759,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task083_catalog_dedup.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8843568,
+      "ctime": "2026-08-29T08:05:25Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:05:25Z",
+      "path": "/home/Carix/.task083_publish_install.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8345044,
+      "ctime": "2026-09-04T02:34:09Z",
+      "exists": true,
+      "mtime": "2026-09-04T02:34:09Z",
+      "path": "/home/Carix/.task109_container_inline.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8339524,
+      "ctime": "2026-09-04T04:06:08Z",
+      "exists": true,
+      "mtime": "2026-09-04T04:06:08Z",
+      "path": "/home/Carix/.task110_vin_spec.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8334900,
+      "ctime": "2026-09-04T05:23:12Z",
+      "exists": true,
+      "mtime": "2026-09-04T05:23:12Z",
+      "path": "/home/Carix/.task111_vin_spec.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8254324,
+      "ctime": "2026-09-05T03:46:08Z",
+      "exists": true,
+      "mtime": "2026-09-05T03:46:08Z",
+      "path": "/home/Carix/.task115_no_vin_ads.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8841409,
+      "ctime": "2026-08-29T08:41:23Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:23Z",
+      "path": "/home/Carix/.team_bot_start_notice.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8842142,
+      "ctime": "2026-08-29T08:29:10Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:29:10Z",
+      "path": "/home/Carix/.ua_art_production_writer.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8839622,
+      "ctime": "2026-08-29T09:11:10Z",
+      "exists": true,
+      "mtime": "2026-08-29T09:11:10Z",
+      "path": "/home/Carix/.ua_art_publish_transaction.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7805885,
+      "ctime": "2026-09-10T08:20:07Z",
+      "exists": true,
+      "mtime": "2026-09-10T08:20:07Z",
+      "path": "/home/Carix/.ua_spec84_worker.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7805885,
+      "ctime": "2026-09-10T08:20:07Z",
+      "exists": true,
+      "mtime": "2026-09-10T08:20:07Z",
+      "path": "/home/Carix/.ua_spec84_write.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1927414,
+      "ctime": "2026-11-17T09:14:39Z",
+      "exists": true,
+      "mtime": "2026-11-17T09:14:39Z",
+      "path": "/home/Carix/.ua_vin_mvs.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1055809,
+      "ctime": "2026-11-27T11:21:23Z",
+      "exists": true,
+      "mtime": "2026-11-27T11:21:23Z",
+      "path": "/home/Carix/.usa_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 6322282,
+      "ctime": "2026-09-27T12:26:50Z",
+      "exists": true,
+      "mtime": "2026-09-27T12:26:50Z",
+      "path": "/home/Carix/order_install.lock",
+      "size": 0
+    }
+  ],
+  "handlerdiag_state": {
+    "age_seconds": 2647,
+    "ctime": "2026-12-09T15:54:02Z",
+    "exists": true,
+    "group_order": [
+      -1000000001,
+      -1000000000,
+      -9052,
+      -9051,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "mtime": "2026-12-09T15:54:02Z",
+    "path": "/home/Carix/ua_handler_diag.json",
+    "size": 2990,
+    "start_link_groups": [
+      -4
+    ],
+    "when": "startup"
+  },
+  "lock_files": [
+    {
+      "age_seconds": 8841415,
+      "ctime": "2026-08-29T08:41:17Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:17Z",
+      "path": "/home/Carix/.start_safe.singleton.lock",
+      "size": 0
+    }
+  ],
+  "logs": {},
+  "mode": "probe",
+  "now": "2026-12-09T16:38:09Z",
+  "recent_files": [
+    {
+      "mtime": "2026-12-09T12:27:14Z",
+      "name": "analytics.db",
+      "size": 4182016
+    },
+    {
+      "mtime": "2026-12-09T14:02:32Z",
+      "name": "lotte_status.json",
+      "size": 106
+    },
+    {
+      "mtime": "2026-12-09T15:50:03Z",
+      "name": "ua_lot_alerts_bot.py",
+      "size": 26500
+    },
+    {
+      "mtime": "2026-12-09T15:53:53Z",
+      "name": "video_sinhron_log.txt",
+      "size": 459418
+    },
+    {
+      "mtime": "2026-12-09T15:53:53Z",
+      "name": "samokontrol_log.txt",
+      "size": 648878
+    },
+    {
+      "mtime": "2026-12-09T15:53:53Z",
+      "name": "trace_log.txt",
+      "size": 6349936
+    },
+    {
+      "mtime": "2026-12-09T15:53:54Z",
+      "name": ".crm_guard_events.jsonl",
+      "size": 1407812
+    },
+    {
+      "mtime": "2026-12-09T15:53:55Z",
+      "name": "run_all_log.txt",
+      "size": 248917
+    },
+    {
+      "mtime": "2026-12-09T15:53:59Z",
+      "name": ".team_bot_start_notice",
+      "size": 10
+    },
+    {
+      "mtime": "2026-12-09T15:54:02Z",
+      "name": "ua_handler_diag.json",
+      "size": 2990
+    },
+    {
+      "mtime": "2026-12-09T15:54:28Z",
+      "name": ".kadry_diagnostiki.lock",
+      "size": 22
+    },
+    {
+      "mtime": "2026-12-09T15:54:54Z",
+      "name": "ua_vin_lots_archive.sqlite3",
+      "size": 3268608
+    },
+    {
+      "mtime": "2026-12-09T16:34:57Z",
+      "name": ".video_universal.json",
+      "size": 1297
+    },
+    {
+      "mtime": "2026-12-09T16:36:36Z",
+      "name": ".kadry_diagnostiki.json",
+      "size": 698
+    },
+    {
+      "mtime": "2026-12-09T16:36:36Z",
+      "name": "kadry_diagnostiki_log.txt",
+      "size": 15542979
+    },
+    {
+      "mtime": "2026-12-09T16:38:00Z",
+      "name": ".video_sinhron.json",
+      "size": 77439
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "odna_karta_log.txt",
+      "size": 1445523
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "avtoperedacha_log.txt",
+      "size": 3041553
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "lock4_log.txt",
+      "size": 319439455
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "zapusk_log.txt",
+      "size": 713190
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "otvet_log.txt",
+      "size": 576640
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "svyaz_log.txt",
+      "size": 302750
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "video_universal_log.txt",
+      "size": 39650221
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "svezhiy_hesh_log.txt",
+      "size": 4724114
+    },
+    {
+      "mtime": "2026-12-09T16:38:30Z",
+      "name": "bezopasnost_log.txt",
+      "size": 150273
+    },
+    {
+      "mtime": "2026-12-09T16:38:31Z",
+      "name": "vin_specs_issue84_queue.db",
+      "size": 581632
+    },
+    {
+      "mtime": "2026-12-09T16:38:31Z",
+      "name": "vitrina_log.txt",
+      "size": 4285335
+    },
+    {
+      "mtime": "2026-12-09T16:38:31Z",
+      "name": "menu_knopka_log.txt",
+      "size": 2505919
+    },
+    {
+      "mtime": "2026-12-09T16:38:32Z",
+      "name": ".crm_guard_status.json",
+      "size": 744
+    },
+    {
+      "mtime": "2032-06-29T16:02:26Z",
+      "name": "..crm_guard_status.json.a13cd8eb2e524d9d9c33cf5d0fac9d05.tmp",
+      "size": 0
+    }
+  ],
+  "remote_write_count": 0,
+  "run_id": "48350512084",
+  "safe_to_stop": true,
+  "start_window": {
+    "bezopasnost_log.txt": {
+      "events": [
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "76c26fd1",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "6cb1d43b",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "99525079",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "76c26fd1",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "6cb1d43b",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "99525079",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "abd6f02b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "69cb2642",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7282fe5b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "abd6f02b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "69cb2642",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7282fe5b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "abd6f02b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "69cb2642",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7282fe5b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "d40bad97",
+          "ts": "2026-12-09T15:42:07"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "ad49c54e",
+          "ts": "2026-12-09T15:42:07"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "0ebf27d8",
+          "ts": "2026-12-09T15:42:07"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "a1aa1395",
+          "ts": "2026-12-09T15:45:41"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "75643943",
+          "ts": "2026-12-09T15:45:41"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "48bee827",
+          "ts": "2026-12-09T15:45:41"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "816b85b2",
+          "ts": "2026-12-09T15:45:42"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "015a2708",
+          "ts": "2026-12-09T15:45:42"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "07d37760",
+          "ts": "2026-12-09T15:45:42"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "609197b4",
+          "ts": "2026-12-09T15:45:45"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "63d50a0c",
+          "ts": "2026-12-09T15:45:45"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "111d22c8",
+          "ts": "2026-12-09T15:45:45"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "026443f7",
+          "ts": "2026-12-09T15:45:47"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "a82d70ba",
+          "ts": "2026-12-09T15:45:47"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "5470ee8b",
+          "ts": "2026-12-09T15:45:47"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "136a0501",
+          "ts": "2026-12-09T15:45:51"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "cb5f4509",
+          "ts": "2026-12-09T15:45:51"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "663a41a8",
+          "ts": "2026-12-09T15:45:51"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "f1d21ff5",
+          "ts": "2026-12-09T15:45:52"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "1759278d",
+          "ts": "2026-12-09T15:45:52"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a1ec444c",
+          "ts": "2026-12-09T15:45:52"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "95d4b1e9",
+          "ts": "2026-12-09T15:45:53"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "d95505bf",
+          "ts": "2026-12-09T15:45:53"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "4c133735",
+          "ts": "2026-12-09T15:45:53"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "3d9298b6",
+          "ts": "2026-12-09T15:45:54"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "12fcb00d",
+          "ts": "2026-12-09T15:45:54"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "e7a34b46",
+          "ts": "2026-12-09T15:45:54"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "3c84c744",
+          "ts": "2026-12-09T15:46:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "92d4a693",
+          "ts": "2026-12-09T15:46:10"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "aa181b8f",
+          "ts": "2026-12-09T15:46:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "b3958be7",
+          "ts": "2026-12-09T15:46:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "f6bb84c5",
+          "ts": "2026-12-09T15:46:11"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "e821d202",
+          "ts": "2026-12-09T15:46:11"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "a9063769",
+          "ts": "2026-12-09T15:46:12"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "9c43f2f6",
+          "ts": "2026-12-09T15:46:12"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "d4315196",
+          "ts": "2026-12-09T15:46:12"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "b1201831",
+          "ts": "2026-12-09T15:46:13"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "6821fb4f",
+          "ts": "2026-12-09T15:46:13"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "1c2694da",
+          "ts": "2026-12-09T15:46:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "a328c5eb",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "26ab9248",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "1aff0615",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "a328c5eb",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "26ab9248",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "1aff0615",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "e2ffd3f1",
+          "ts": "2026-12-09T15:46:45"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "c19244ff",
+          "ts": "2026-12-09T15:46:45"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "402fe9c4",
+          "ts": "2026-12-09T15:46:45"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "9bf60683",
+          "ts": "2026-12-09T15:46:46"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "ee1e8468",
+          "ts": "2026-12-09T15:46:46"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "bb81d32c",
+          "ts": "2026-12-09T15:46:46"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "9f47a1de",
+          "ts": "2026-12-09T15:49:35"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "a674a79f",
+          "ts": "2026-12-09T15:49:35"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "fab66c5d",
+          "ts": "2026-12-09T15:49:35"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "3c9214cf",
+          "ts": "2026-12-09T15:49:36"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "98cc17b7",
+          "ts": "2026-12-09T15:49:36"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a65b034c",
+          "ts": "2026-12-09T15:49:36"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "a39ca0c3",
+          "ts": "2026-12-09T15:49:37"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "dcbfd365",
+          "ts": "2026-12-09T15:49:37"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a2646223",
+          "ts": "2026-12-09T15:49:37"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "298c059d",
+          "ts": "2026-12-09T15:49:38"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "963d487e",
+          "ts": "2026-12-09T15:49:38"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "4603af85",
+          "ts": "2026-12-09T15:49:38"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "2b0df70d",
+          "ts": "2026-12-09T15:49:45"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "d2ed06eb",
+          "ts": "2026-12-09T15:49:45"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "89c31f43",
+          "ts": "2026-12-09T15:49:45"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "d0743fe6",
+          "ts": "2026-12-09T15:49:46"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "0e948428",
+          "ts": "2026-12-09T15:49:46"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "034a626b",
+          "ts": "2026-12-09T15:49:46"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "7abb6bde",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "75ecbc3e",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a81f3d03",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "7abb6bde",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "75ecbc3e",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a81f3d03",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "34e143d8",
+          "ts": "2026-12-09T15:50:03"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "950d2f9f",
+          "ts": "2026-12-09T15:50:03"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "884b8fce",
+          "ts": "2026-12-09T15:50:03"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "3de5aa9e",
+          "ts": "2026-12-09T15:50:04"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "ae61213f",
+          "ts": "2026-12-09T15:50:04"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "6b534941",
+          "ts": "2026-12-09T15:50:04"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "b7293ffc",
+          "ts": "2026-12-09T15:50:05"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "f4e47a0e",
+          "ts": "2026-12-09T15:50:05"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "4e7aaa7a",
+          "ts": "2026-12-09T15:50:05"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "dbe4a1f1",
+          "ts": "2026-12-09T15:50:06"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "ae793092",
+          "ts": "2026-12-09T15:50:06"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "2730cb31",
+          "ts": "2026-12-09T15:50:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "d3022290",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "09ca9dfe",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "0ebfc8d9",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "d3022290",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "09ca9dfe",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "0ebfc8d9",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "9b0144af",
+          "ts": "2026-12-09T15:50:44"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "c84fc167",
+          "ts": "2026-12-09T15:50:44"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "3aacf71c",
+          "ts": "2026-12-09T15:50:44"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "97820e69",
+          "ts": "2026-12-09T15:50:45"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "7363cb64",
+          "ts": "2026-12-09T15:50:45"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "939e331f",
+          "ts": "2026-12-09T15:50:45"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "c6c3192a",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "eee0ce5b",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a94f4ec2",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "c6c3192a",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "eee0ce5b",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a94f4ec2",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "fc9c61b9",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "d36a2ff4",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "e9909e8c",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "5ef70c70",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "a8df39f6",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "0c473e2a",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "5ef70c70",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "a8df39f6",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "0c473e2a",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "b4019dfd",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "854b52b8",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "73e9fe3e",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "b4019dfd",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "854b52b8",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "73e9fe3e",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "14bafc87",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "a910f6f5",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "2fabb596",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "14bafc87",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "a910f6f5",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "2fabb596",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "35909d08",
+          "ts": "2026-12-09T15:58:56"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "d216dd9b",
+          "ts": "2026-12-09T15:58:56"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "3089e9ee",
+          "ts": "2026-12-09T15:58:56"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "92a5e839",
+          "ts": "2026-12-09T15:58:57"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "a2ceccad",
+          "ts": "2026-12-09T15:58:57"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7990c516",
+          "ts": "2026-12-09T15:58:57"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "09395348",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "4d657a00",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7b32baf7",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "09395348",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "4d657a00",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7b32baf7",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "dfa68d3c",
+          "ts": "2026-12-09T15:59:13"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "e0fba27a",
+          "ts": "2026-12-09T15:59:13"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a3b17ecf",
+          "ts": "2026-12-09T15:59:13"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "2e1589b7",
+          "ts": "2026-12-09T15:59:14"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "21d4f86b",
+          "ts": "2026-12-09T15:59:14"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7231a74a",
+          "ts": "2026-12-09T15:59:14"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "3041844e",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "d1853337",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "298dba00",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "3041844e",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "d1853337",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "298dba00",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "61f0d504",
+          "ts": "2026-12-09T15:59:44"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "b0f7d5d7",
+          "ts": "2026-12-09T15:59:44"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "ba68df32",
+          "ts": "2026-12-09T15:59:44"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "09d3e75e",
+          "ts": "2026-12-09T15:59:45"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "9610b226",
+          "ts": "2026-12-09T15:59:45"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "63d54f51",
+          "ts": "2026-12-09T15:59:45"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "102d27c7",
+          "ts": "2026-12-09T16:00:33"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "078ad6bb",
+          "ts": "2026-12-09T16:00:33"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a5f9cda8",
+          "ts": "2026-12-09T16:00:33"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "e21eb55d",
+          "ts": "2026-12-09T16:00:36"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "9fe63e9b",
+          "ts": "2026-12-09T16:00:36"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "5c04ee93",
+          "ts": "2026-12-09T16:00:36"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "01daf8bc",
+          "ts": "2026-12-09T16:00:39"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "a21643c0",
+          "ts": "2026-12-09T16:00:39"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "8a748309",
+          "ts": "2026-12-09T16:00:39"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "530254f8",
+          "ts": "2026-12-09T16:00:40"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "5e3e04bb",
+          "ts": "2026-12-09T16:00:40"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "23bfa8d9",
+          "ts": "2026-12-09T16:00:40"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "002d652e",
+          "ts": "2026-12-09T16:00:41"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "301f2247",
+          "ts": "2026-12-09T16:00:41"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "4a1899cb",
+          "ts": "2026-12-09T16:00:41"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "24066d4f",
+          "ts": "2026-12-09T16:00:48"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "30ce17ed",
+          "ts": "2026-12-09T16:00:48"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "b5efab2a",
+          "ts": "2026-12-09T16:00:48"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "00b9875b",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "360935f6",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a78497aa",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "00b9875b",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "360935f6",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "a78497aa",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "599af802",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "f831080d",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "f897a276",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "599af802",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "f831080d",
+          "ts": "2026-12-09T16:09:11"
+        }
+      ],
+      "exists": true,
+      "size": 150273,
+      "truncated_tail": false
+    },
+    "menu_knopka_log.txt": {
+      "events": [
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "b73b54b6",
+          "ts": "2026-12-09T15:42:07"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "dacf68bc",
+          "ts": "2026-12-09T15:45:46"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "582e3d3f",
+          "ts": "2026-12-09T15:45:46"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "adbc4e34",
+          "ts": "2026-12-09T15:45:47"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "2036c092",
+          "ts": "2026-12-09T15:45:47"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "1f316462",
+          "ts": "2026-12-09T15:45:53"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "c3678f19",
+          "ts": "2026-12-09T15:45:53"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "ca719a87",
+          "ts": "2026-12-09T15:45:54"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "6acdf913",
+          "ts": "2026-12-09T15:46:12"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "96931fba",
+          "ts": "2026-12-09T15:46:13"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "85f2eeda",
+          "ts": "2026-12-09T15:46:13"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "2cd5d31e",
+          "ts": "2026-12-09T15:46:45"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "dea02eb2",
+          "ts": "2026-12-09T15:46:45"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "94b51444",
+          "ts": "2026-12-09T15:46:46"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "65f57332",
+          "ts": "2026-12-09T15:49:37"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "366793ed",
+          "ts": "2026-12-09T15:49:37"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "da2f205e",
+          "ts": "2026-12-09T15:49:38"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "70088d42",
+          "ts": "2026-12-09T15:49:38"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "c29b0927",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "adac0ceb",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "c29b0927",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "632720ce",
+          "ts": "2026-12-09T15:49:48"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "ad8c4fad",
+          "ts": "2026-12-09T15:50:05"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "80be08e9",
+          "ts": "2026-12-09T15:50:06"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "4a6d048b",
+          "ts": "2026-12-09T15:50:06"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "9febccb4",
+          "ts": "2026-12-09T15:50:10"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "b2b0182a",
+          "ts": "2026-12-09T15:50:44"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "d9ad1631",
+          "ts": "2026-12-09T15:50:44"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "04dcc56f",
+          "ts": "2026-12-09T15:50:45"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "8136a2f4",
+          "ts": "2026-12-09T15:50:45"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "59a6855b",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "38fb7175",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "dcc7609f",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "b012bac2",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "dcc7609f",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "df3c56fe",
+          "ts": "2026-12-09T15:58:56"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "78b6c010",
+          "ts": "2026-12-09T15:58:57"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "618d5e8e",
+          "ts": "2026-12-09T15:58:57"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "1ee7e7fb",
+          "ts": "2026-12-09T15:59:13"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "19ecf693",
+          "ts": "2026-12-09T15:59:14"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "e36e31dc",
+          "ts": "2026-12-09T15:59:14"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "ea869536",
+          "ts": "2026-12-09T15:59:44"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "b2ab31dd",
+          "ts": "2026-12-09T15:59:44"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "17e57056",
+          "ts": "2026-12-09T15:59:45"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "db204d1e",
+          "ts": "2026-12-09T16:00:48"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "2234c1ee",
+          "ts": "2026-12-09T16:00:48"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "ddd9bf1d",
+          "ts": "2026-12-09T16:09:12"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "64e539fe",
+          "ts": "2026-12-09T16:09:13"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "a5a13b1d",
+          "ts": "2026-12-09T16:09:13"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "eb50289a",
+          "ts": "2026-12-09T16:09:14"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "530c4413",
+          "ts": "2026-12-09T16:11:08"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "530c4413",
+          "ts": "2026-12-09T16:11:08"
+        }
+      ],
+      "exists": true,
+      "size": 2505919,
+      "truncated_tail": false
+    },
+    "otvet_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 576640,
+      "truncated_tail": false
+    },
+    "run_all_log.txt": {
+      "events": [
+        {
+          "kws": [
+            "restart"
+          ],
+          "len": 93,
+          "sha8": "184ee52c",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 55,
+          "sha8": "df385a36",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 58,
+          "sha8": "641be7d1",
+          "ts": "2026-12-09T15:53:32"
+        },
+        {
+          "kws": [],
+          "len": 51,
+          "sha8": "e0f59c2a",
+          "ts": "2026-12-09T15:53:33"
+        },
+        {
+          "kws": [],
+          "len": 51,
+          "sha8": "b7e597bd",
+          "ts": "2026-12-09T15:53:34"
+        },
+        {
+          "kws": [
+            "restart"
+          ],
+          "len": 69,
+          "sha8": "c8528293",
+          "ts": "2026-12-09T15:53:34"
+        }
+      ],
+      "exists": true,
+      "size": 248917,
+      "truncated_tail": false
+    },
+    "samokontrol_log.txt": {
+      "events": [
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "59547abc",
+          "ts": "2026-12-09T15:53:32"
+        }
+      ],
+      "exists": true,
+      "size": 648878,
+      "truncated_tail": false
+    },
+    "svyaz_log.txt": {
+      "events": [
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "fa66d22a",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "71be2428",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "fa66d22a",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "71be2428",
+          "ts": "2026-12-09T15:42:05"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "2e4080fa",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "b9bd330b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "2e4080fa",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "b9bd330b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "2e4080fa",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "b9bd330b",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "2e4080fa",
+          "ts": "2026-12-09T15:42:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "cca0c515",
+          "ts": "2026-12-09T15:45:41"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "a89a1836",
+          "ts": "2026-12-09T15:45:41"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "538a1b8f",
+          "ts": "2026-12-09T15:45:42"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "03ba71bf",
+          "ts": "2026-12-09T15:45:42"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "691c2443",
+          "ts": "2026-12-09T15:45:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "557106ee",
+          "ts": "2026-12-09T15:45:46"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "20c108a9",
+          "ts": "2026-12-09T15:45:51"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "f2a837bc",
+          "ts": "2026-12-09T15:45:51"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "f3e6c926",
+          "ts": "2026-12-09T15:45:52"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "cf999a21",
+          "ts": "2026-12-09T15:45:52"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "f3e6c926",
+          "ts": "2026-12-09T15:45:52"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "4b8182fe",
+          "ts": "2026-12-09T15:45:53"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "5c9ec37c",
+          "ts": "2026-12-09T15:46:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "b8f6a567",
+          "ts": "2026-12-09T15:46:10"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "a200e162",
+          "ts": "2026-12-09T15:46:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "c607bb67",
+          "ts": "2026-12-09T15:46:11"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "a200e162",
+          "ts": "2026-12-09T15:46:11"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "6c78c068",
+          "ts": "2026-12-09T15:46:13"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "1f7f0f9f",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "881d1018",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "1f7f0f9f",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "881d1018",
+          "ts": "2026-12-09T15:46:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "18b36eac",
+          "ts": "2026-12-09T15:46:44"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "327a308b",
+          "ts": "2026-12-09T15:46:45"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "5e305425",
+          "ts": "2026-12-09T15:49:35"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "678ef4bc",
+          "ts": "2026-12-09T15:49:35"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "055b61e6",
+          "ts": "2026-12-09T15:49:36"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "e89474d1",
+          "ts": "2026-12-09T15:49:36"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "055b61e6",
+          "ts": "2026-12-09T15:49:36"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "fc925205",
+          "ts": "2026-12-09T15:49:37"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "313e27fd",
+          "ts": "2026-12-09T15:49:45"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "63653b1f",
+          "ts": "2026-12-09T15:49:45"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "26d16022",
+          "ts": "2026-12-09T15:49:46"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "48f159c6",
+          "ts": "2026-12-09T15:49:46"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "26d16022",
+          "ts": "2026-12-09T15:49:46"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "20e565a8",
+          "ts": "2026-12-09T15:49:47"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "0a47a149",
+          "ts": "2026-12-09T15:50:03"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "a72288d6",
+          "ts": "2026-12-09T15:50:03"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "e862707d",
+          "ts": "2026-12-09T15:50:04"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "ecce2e6c",
+          "ts": "2026-12-09T15:50:04"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "e862707d",
+          "ts": "2026-12-09T15:50:04"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "4a1b673e",
+          "ts": "2026-12-09T15:50:05"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "eaf6719c",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "ac99f806",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "eaf6719c",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "ac99f806",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "eaf6719c",
+          "ts": "2026-12-09T15:50:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "97cb0029",
+          "ts": "2026-12-09T15:50:44"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "a84ce43e",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "1fffab40",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "a84ce43e",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "1fffab40",
+          "ts": "2026-12-09T15:53:30"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "137d1792",
+          "ts": "2026-12-09T15:53:31"
+        },
+        {
+          "kws": [],
+          "len": 59,
+          "sha8": "f9dab956",
+          "ts": "2026-12-09T15:53:33"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "343ac583",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "08f62062",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "343ac583",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "08f62062",
+          "ts": "2026-12-09T15:58:50"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "fe45c9e3",
+          "ts": "2026-12-09T15:58:51"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "82086414",
+          "ts": "2026-12-09T15:58:52"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "6b2d2ccb",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "bcf3f88c",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "6b2d2ccb",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "bcf3f88c",
+          "ts": "2026-12-09T15:58:55"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "b4391a03",
+          "ts": "2026-12-09T15:58:56"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "b4391a03",
+          "ts": "2026-12-09T15:58:56"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "b9864236",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "3a4f138d",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "b9864236",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "3a4f138d",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "b9864236",
+          "ts": "2026-12-09T15:59:12"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "41fb4ee0",
+          "ts": "2026-12-09T15:59:13"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "63a6a53d",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "a9ba5f0d",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "63a6a53d",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "a9ba5f0d",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "63a6a53d",
+          "ts": "2026-12-09T15:59:43"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "676a5ce8",
+          "ts": "2026-12-09T15:59:44"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "8f7d0505",
+          "ts": "2026-12-09T16:00:33"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "f1dfaf17",
+          "ts": "2026-12-09T16:00:33"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "db7e2f1c",
+          "ts": "2026-12-09T16:00:36"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "831cf3e7",
+          "ts": "2026-12-09T16:00:36"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "bc02f772",
+          "ts": "2026-12-09T16:00:39"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "4f54d855",
+          "ts": "2026-12-09T16:00:39"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "4cdfe974",
+          "ts": "2026-12-09T16:00:40"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "19931ff2",
+          "ts": "2026-12-09T16:00:40"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "839f61d0",
+          "ts": "2026-12-09T16:00:41"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "19385477",
+          "ts": "2026-12-09T16:00:41"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "8529cbb7",
+          "ts": "2026-12-09T16:00:44"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "1f43662a",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "9fac60bc",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "1f43662a",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "9fac60bc",
+          "ts": "2026-12-09T16:09:10"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "868b16be",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "e25a84d9",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "868b16be",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "e25a84d9",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "868b16be",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "e25a84d9",
+          "ts": "2026-12-09T16:09:11"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "cdb5e439",
+          "ts": "2026-12-09T16:09:12"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "728fecbd",
+          "ts": "2026-12-09T16:09:13"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "1d0b4f98",
+          "ts": "2026-12-09T16:11:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "51169d9b",
+          "ts": "2026-12-09T16:11:05"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "1d0b4f98",
+          "ts": "2026-12-09T16:11:05"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "51169d9b",
+          "ts": "2026-12-09T16:11:05"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "c1eff989",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "7f2804e6",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "c1eff989",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "7f2804e6",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "c1eff989",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "7f2804e6",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "c1eff989",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "7f2804e6",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "c1eff989",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "7f2804e6",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "c1eff989",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "7f2804e6",
+          "ts": "2026-12-09T16:11:06"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "91bbce31",
+          "ts": "2026-12-09T16:11:07"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "9d3dd7c5",
+          "ts": "2026-12-09T16:11:07"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "91bbce31",
+          "ts": "2026-12-09T16:11:07"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "9d3dd7c5",
+          "ts": "2026-12-09T16:11:07"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "91bbce31",
+          "ts": "2026-12-09T16:11:07"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "91bbce31",
+          "ts": "2026-12-09T16:11:07"
+        }
+      ],
+      "exists": true,
+      "size": 302750,
+      "truncated_tail": false
+    },
+    "vitrina_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 4285335,
+      "truncated_tail": false
+    },
+    "zapusk_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 713190,
+      "truncated_tail": false
+    }
+  },
+  "startup_log": {
+    "run_all_log.txt": {
+      "exists": true,
+      "marker_lines": [
+        "2026-11-13 06:19:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 07:00:53  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 07:43:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 08:37:20  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 10:11:33  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 10:53:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 11:31:25  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 12:04:02  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 12:36:45  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 13:09:44  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 13:45:35  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 14:19:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 14:46:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 15:20:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 15:31:17  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 02:46:14  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 02:57:35  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 06:16:16  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 12:20:33  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 02:36:50  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 03:20:44  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 06:44:37  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 08:29:30  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 12:05:53  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 04:36:25  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 05:06:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 05:41:47  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 06:11:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 06:48:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 07:20:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 07:49:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 08:23:17  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 09:04:28  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 11:05:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 13:23:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 15:29:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-18 02:48:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 04:01:20  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 04:33:26  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 07:04:49  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 07:36:49  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 08:12:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 11:13:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 11:46:19  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-22 11:31:11  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-23 00:33:53  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-24 14:08:59  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 00:07:08  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 00:45:04  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 01:19:12  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 03:04:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 03:56:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 06:26:39  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 14:02:29  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 03:50:27  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 05:54:27  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 07:19:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 08:02:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 09:09:39  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 14:06:28  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 00:49:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 01:48:28  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 03:32:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 04:26:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 06:09:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 06:40:08  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 07:11:16  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 07:47:06  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 11:24:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 14:20:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 04:22:48  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 05:24:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 07:23:10  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 07:57:06  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 08:25:17  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 12:31:41  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 14:09:23  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 14:43:54  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 14:59:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 16:06:39  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 16:13:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 02:21:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 03:53:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 04:24:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 04:52:41  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 06:44:55  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 07:12:34  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 09:38:21  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 10:22:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 11:02:26  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 13:04:22  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 14:20:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 16:00:42  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 17:14:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 17:47:48  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 18:38:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 23:04:42  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 23:37:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 00:22:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 03:58:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 04:30:41  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 04:59:34  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 05:33:21  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 07:39:47  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 08:17:03  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 09:41:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 10:12:21  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 10:52:38  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 11:32:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 13:03:49  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 13:45:04  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 14:26:29  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 14:58:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 15:27:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 17:21:48  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 22:49:23  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 02:39:40  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 04:48:04  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 07:10:47  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 07:47:44  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 13:02:08  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 14:14:43  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 15:28:33  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 18:53:56  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 19:30:29  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 21:24:11  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 21:56:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-02 03:59:27  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-02 04:59:40  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 16:16:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 18:26:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 18:56:03  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 19:09:00  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-07 03:40:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-07 04:18:31  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-07 06:28:22  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-08 04:57:25  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-08 06:50:00  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 02:20:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 08:43:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 10:14:08  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 10:14:08  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 10:14:09  pid 90       File \"<s>\", line 112, in run_bots",
+        "2026-12-09 10:36:09  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 10:36:09  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 10:36:09  pid 90       File \"<s>\", line 112, in run_bots",
+        "2026-12-09 11:01:18  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 11:01:19  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 11:01:19  pid 90       File \"<s>\", line 112, in run_bots",
+        "2026-12-09 11:14:08  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 11:14:09  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 11:14:09  pid 90       File \"<s>\", line 114, in run_bots",
+        "2026-12-09 11:14:09  pid 90         await app.updater.start_polling(drop_pending_updates=False)",
+        "2026-12-09 11:14:09  pid 90       File \"<s>\", line 255, in capture_updater",
+        "2026-12-09 12:46:08  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 12:46:09  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 12:46:09  pid 90       File \"<s>\", line 114, in run_bots",
+        "2026-12-09 12:46:09  pid 90         await app.updater.start_polling(drop_pending_updates=False)",
+        "2026-12-09 12:46:09  pid 90       File \"<s>\", line 259, in capture_updater",
+        "2026-12-09 15:53:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12"
+      ],
+      "marker_total": 472,
+      "size": 248917
+    },
+    "svyaz_log.txt": {
+      "exists": true,
+      "marker_lines": [],
+      "marker_total": 0,
+      "size": 302750
+    },
+    "zapusk_log.txt": {
+      "exists": true,
+      "marker_lines": [],
+      "marker_total": 0,
+      "size": 713190
+    }
+  },
+  "status": "PASS",
+  "task_id": "BOTPROC-20261209-R8",
+  "uptime_proc": {
+    "age_seconds": 0,
+    "ctime": "2026-12-09T16:38:13Z",
+    "exists": true,
+    "mtime": "2026-12-09T16:38:13Z",
+    "path": "/proc/uptime",
+    "size": 0
+  },
+  "who_answered_start": {
+    "hits": {
+      "avtoperedacha_log.txt": [
+        "2026-08-14T07:15:46",
+        "2026-08-14T07:16:10",
+        "2026-08-14T12:15:41",
+        "2026-08-14T13:15:40",
+        "2026-08-14T13:15:43",
+        "2026-08-14T14:15:42",
+        "2026-08-14T15:15:44"
+      ],
+      "bezopasnost_log.txt": [
+        "2026-12-09T15:42:05",
+        "2026-12-09T15:42:06"
+      ],
+      "cikl_log.txt": [
+        "2026-08-28T12:15:42",
+        "2026-08-28T15:40:38",
+        "2026-08-28T15:40:43",
+        "2026-08-28T15:41:43",
+        "2026-08-28T15:41:47",
+        "2026-08-28T15:42:47"
+      ],
+      "kadry_diagnostiki_log.txt": [
+        "2026-08-17T13:15:40",
+        "2026-08-17T13:15:41",
+        "2026-08-17T14:15:44",
+        "2026-08-17T14:15:45"
+      ],
+      "media_log.txt": [
+        "2026-08-21T15:49:05",
+        "2026-08-21T15:49:06",
+        "2026-08-21T15:49:07",
+        "2026-08-21T15:49:08"
+      ],
+      "menu_knopka_log.txt": [
+        "2026-08-21T15:42:04",
+        "2026-08-21T15:42:54",
+        "2026-08-21T15:45:11",
+        "2026-08-25T16:10:19"
+      ],
+      "publikaciya_log.txt": [
+        "2026-08-21T15:41:33",
+        "2026-08-21T15:42:03",
+        "2026-08-21T15:42:05",
+        "2026-08-21T15:42:55",
+        "2026-08-21T15:45:13"
+      ],
+      "publish_log.txt": [
+        "2026-10-29T15:43:07",
+        "2026-10-30T15:41:57",
+        "2026-10-31T01:15:41",
+        "2026-10-31T01:16:10"
+      ],
+      "run_all_log.txt": [
+        "2026-09-27T08:15:40",
+        "2026-09-27T15:15:47",
+        "2026-09-27T15:15:48",
+        "2026-09-27T15:15:49"
+      ],
+      "samokontrol_log.txt": [
+        "2026-08-21T15:42:04",
+        "2026-08-21T15:42:54",
+        "2026-08-21T15:45:11",
+        "2026-08-25T16:10:19",
+        "2026-08-25T16:10:21",
+        "2026-08-25T16:10:23",
+        "2026-08-25T16:10:24",
+        "2026-08-26T16:10:17"
+      ],
+      "shchit_log.txt": [
+        "2026-08-25T11:15:40",
+        "2026-08-25T11:15:41",
+        "2026-08-25T11:15:42",
+        "2026-08-25T11:15:44"
+      ],
+      "svezhiy_hesh_log.txt": [
+        "2026-08-13T16:10:21",
+        "2026-08-13T16:10:22",
+        "2026-08-13T16:10:23",
+        "2026-08-14T07:15:46",
+        "2026-08-14T13:15:40",
+        "2026-08-14T14:15:42"
+      ],
+      "svyaz_log.txt": [
+        "2026-12-08T15:42:06",
+        "2026-12-08T15:42:07"
+      ],
+      "trace_log.txt": [
+        "2026-08-28T16:09:01",
+        "2026-08-28T16:09:02",
+        "2026-08-28T16:09:03",
+        "2026-08-28T16:09:05",
+        "2026-08-28T16:09:06"
+      ],
+      "video_edino_log.txt": [
+        "2026-08-28T15:40:23",
+        "2026-08-28T15:40:24",
+        "2026-08-28T15:40:30",
+        "2026-08-28T15:41:22",
+        "2026-08-28T15:47:12",
+        "2026-08-28T15:47:28"
+      ],
+      "video_sinhron_log.txt": [
+        "2026-08-16T07:15:48",
+        "2026-08-16T08:15:43",
+        "2026-08-16T09:15:46",
+        "2026-08-27T15:49:26",
+        "2026-08-27T15:49:49"
+      ]
+    },
+    "skipped_large": [
+      {
+        "name": "lock4_log.txt",
+        "size": 319439455
+      },
+      {
+        "name": "video_universal_log.txt",
+        "size": 39650221
+      }
+    ]
+  },
+  "window_content": {
+    "avtoperedacha_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 15:42:07  автопередача запущена (UA-V73)",
+        "2026-12-09 15:45:45  автопередача запущена (UA-V73)",
+        "2026-12-09 15:45:47  автопередача запущена (UA-V73)",
+        "2026-12-09 15:45:53  автопередача запущена (UA-V73)",
+        "2026-12-09 15:45:54  автопередача запущена (UA-V73)",
+        "2026-12-09 15:46:12  автопередача запущена (UA-V73)",
+        "2026-12-09 15:46:13  автопередача запущена (UA-V73)",
+        "2026-12-09 15:46:45  автопередача запущена (UA-V73)",
+        "2026-12-09 15:46:46  автопередача запущена (UA-V73)",
+        "2026-12-09 15:49:37  автопередача запущена (UA-V73)",
+        "2026-12-09 15:49:38  автопередача запущена (UA-V73)",
+        "2026-12-09 15:49:47  автопередача запущена (UA-V73)",
+        "2026-12-09 15:49:47  автопередача запущена (UA-V73)",
+        "2026-12-09 15:50:05  автопередача запущена (UA-V73)",
+        "2026-12-09 15:50:06  автопередача запущена (UA-V73)",
+        "2026-12-09 15:50:44  автопередача запущена (UA-V73)",
+        "2026-12-09 15:50:45  автопередача запущена (UA-V73)",
+        "2026-12-09 15:53:32  автопередача запущена (UA-V73)",
+        "2026-12-09 15:58:52  автопередача запущена (UA-V73)",
+        "2026-12-09 15:58:52  автопередача запущена (UA-V73)",
+        "2026-12-09 15:58:56  автопередача запущена (UA-V73)",
+        "2026-12-09 15:58:57  автопередача запущена (UA-V73)",
+        "2026-12-09 15:59:13  автопередача запущена (UA-V73)",
+        "2026-12-09 15:59:14  автопередача запущена (UA-V73)",
+        "2026-12-09 15:59:44  автопередача запущена (UA-V73)",
+        "2026-12-09 15:59:45  автопередача запущена (UA-V73)",
+        "2026-12-09 16:00:48  автопередача запущена (UA-V73)",
+        "2026-12-09 16:09:12  автопередача запущена (UA-V73)",
+        "2026-12-09 16:09:13  автопередача запущена (UA-V73)",
+        "2026-12-09 16:11:08  автопередача запущена (UA-V73)",
+        "2026-12-09 16:11:08  автопередача запущена (UA-V73)"
+      ],
+      "size": 3041553
+    },
+    "bezopasnost_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 15:42:05  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:05  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:05  zashchita zapushchena",
+        "2026-12-09 15:42:05  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:05  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:05  zashchita zapushchena",
+        "2026-12-09 15:42:06  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita zapushchena",
+        "2026-12-09 15:42:06  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita zapushchena",
+        "2026-12-09 15:42:06  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita zapushchena",
+        "2026-12-09 15:42:07  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:42:07  propusk v CRM vklyuchen",
+        "2026-12-09 15:42:07  zashchita zapushchena",
+        "2026-12-09 15:45:41  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:41  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:41  zashchita zapushchena",
+        "2026-12-09 15:45:42  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:42  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:42  zashchita zapushchena",
+        "2026-12-09 15:45:45  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:45:45  propusk v CRM vklyuchen",
+        "2026-12-09 15:45:45  zashchita zapushchena",
+        "2026-12-09 15:45:47  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:45:47  propusk v CRM vklyuchen",
+        "2026-12-09 15:45:47  zashchita zapushchena",
+        "2026-12-09 15:45:51  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:51  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:51  zashchita zapushchena",
+        "2026-12-09 15:45:52  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:52  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:52  zashchita zapushchena",
+        "2026-12-09 15:45:53  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:45:53  propusk v CRM vklyuchen",
+        "2026-12-09 15:45:53  zashchita zapushchena",
+        "2026-12-09 15:45:54  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:45:54  propusk v CRM vklyuchen",
+        "2026-12-09 15:45:54  zashchita zapushchena",
+        "2026-12-09 15:46:10  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:10  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:10  zashchita zapushchena",
+        "2026-12-09 15:46:11  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:11  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:11  zashchita zapushchena",
+        "2026-12-09 15:46:12  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:46:12  propusk v CRM vklyuchen",
+        "2026-12-09 15:46:12  zashchita zapushchena",
+        "2026-12-09 15:46:13  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:46:13  propusk v CRM vklyuchen",
+        "2026-12-09 15:46:13  zashchita zapushchena",
+        "2026-12-09 15:46:43  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:43  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:43  zashchita zapushchena",
+        "2026-12-09 15:46:43  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:43  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:43  zashchita zapushchena",
+        "2026-12-09 15:46:45  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:46:45  propusk v CRM vklyuchen",
+        "2026-12-09 15:46:45  zashchita zapushchena",
+        "2026-12-09 15:46:46  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:46:46  propusk v CRM vklyuchen",
+        "2026-12-09 15:46:46  zashchita zapushchena",
+        "2026-12-09 15:49:35  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:35  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:35  zashchita zapushchena",
+        "2026-12-09 15:49:36  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:36  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:36  zashchita zapushchena",
+        "2026-12-09 15:49:37  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:49:37  propusk v CRM vklyuchen",
+        "2026-12-09 15:49:37  zashchita zapushchena",
+        "2026-12-09 15:49:38  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:49:38  propusk v CRM vklyuchen",
+        "2026-12-09 15:49:38  zashchita zapushchena",
+        "2026-12-09 15:49:45  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:45  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:45  zashchita zapushchena",
+        "2026-12-09 15:49:46  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:46  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:46  zashchita zapushchena",
+        "2026-12-09 15:49:47  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:49:47  propusk v CRM vklyuchen",
+        "2026-12-09 15:49:47  zashchita zapushchena",
+        "2026-12-09 15:49:47  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:49:47  propusk v CRM vklyuchen",
+        "2026-12-09 15:49:47  zashchita zapushchena",
+        "2026-12-09 15:50:03  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:03  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:03  zashchita zapushchena",
+        "2026-12-09 15:50:04  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:04  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:04  zashchita zapushchena",
+        "2026-12-09 15:50:05  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:50:05  propusk v CRM vklyuchen",
+        "2026-12-09 15:50:05  zashchita zapushchena",
+        "2026-12-09 15:50:06  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:50:06  propusk v CRM vklyuchen",
+        "2026-12-09 15:50:06  zashchita zapushchena",
+        "2026-12-09 15:50:43  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:43  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:43  zashchita zapushchena",
+        "2026-12-09 15:50:43  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:43  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:43  zashchita zapushchena",
+        "2026-12-09 15:50:44  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:50:44  propusk v CRM vklyuchen",
+        "2026-12-09 15:50:44  zashchita zapushchena",
+        "2026-12-09 15:50:45  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:50:45  propusk v CRM vklyuchen",
+        "2026-12-09 15:50:45  zashchita zapushchena",
+        "2026-12-09 15:53:30  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:53:30  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:53:30  zashchita zapushchena",
+        "2026-12-09 15:53:30  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:53:30  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:53:30  zashchita zapushchena",
+        "2026-12-09 15:53:32  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:53:32  propusk v CRM vklyuchen",
+        "2026-12-09 15:53:32  zashchita zapushchena",
+        "2026-12-09 15:58:50  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:50  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:50  zashchita zapushchena",
+        "2026-12-09 15:58:50  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:50  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:50  zashchita zapushchena",
+        "2026-12-09 15:58:52  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:58:52  propusk v CRM vklyuchen",
+        "2026-12-09 15:58:52  zashchita zapushchena",
+        "2026-12-09 15:58:52  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:58:52  propusk v CRM vklyuchen",
+        "2026-12-09 15:58:52  zashchita zapushchena",
+        "2026-12-09 15:58:55  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:55  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:55  zashchita zapushchena",
+        "2026-12-09 15:58:55  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:55  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:55  zashchita zapushchena",
+        "2026-12-09 15:58:56  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:58:56  propusk v CRM vklyuchen",
+        "2026-12-09 15:58:56  zashchita zapushchena",
+        "2026-12-09 15:58:57  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:58:57  propusk v CRM vklyuchen",
+        "2026-12-09 15:58:57  zashchita zapushchena",
+        "2026-12-09 15:59:12  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:12  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:12  zashchita zapushchena",
+        "2026-12-09 15:59:12  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:12  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:12  zashchita zapushchena",
+        "2026-12-09 15:59:13  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:59:13  propusk v CRM vklyuchen",
+        "2026-12-09 15:59:13  zashchita zapushchena",
+        "2026-12-09 15:59:14  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 15:59:14  propusk v CRM vklyuchen",
+        "2026-12-09 15:59:14  zashchita zapushchena",
+        "2026-12-09 15:59:43  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")"
+      ],
+      "size": 150273
+    },
+    "otvet_log.txt": {
+      "exists": true,
+      "lines": [],
+      "size": 576640
+    },
+    "run_all_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 15:53:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 15:53:32  pid 1  база готова, собираем ботов",
+        "2026-12-09 15:53:32  pid 1  обработчик диагностики: поднят",
+        "2026-12-09 15:53:33  pid 1  запущен бот: клиентский",
+        "2026-12-09 15:53:34  pid 1  запущен бот: внутренний",
+        "2026-12-09 15:53:34  pid 1  всего работает ботов: 2 — вход в ожидание"
+      ],
+      "size": 248917
+    },
+    "samokontrol_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 15:53:32  сторож запущен (UA-V74)"
+      ],
+      "size": 648878
+    },
+    "svezhiy_hesh_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 15:42:05  модуль запущен, метка UA-V56",
+        "2026-12-09 15:42:05  модуль запущен, метка UA-V56",
+        "2026-12-09 15:42:06  модуль запущен, метка UA-V56",
+        "2026-12-09 15:42:06  модуль запущен, метка UA-V56",
+        "2026-12-09 15:42:06  модуль запущен, метка UA-V56",
+        "2026-12-09 15:42:07  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:41  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:42  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:45  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:47  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:52  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:52  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:53  модуль запущен, метка UA-V56",
+        "2026-12-09 15:45:54  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:11  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:11  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:12  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:13  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:43  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:43  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:45  модуль запущен, метка UA-V56",
+        "2026-12-09 15:46:46  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:35  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:36  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:37  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:38  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:45  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:46  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:47  модуль запущен, метка UA-V56",
+        "2026-12-09 15:49:47  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:03  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:04  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:05  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:06  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:43  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:43  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:44  модуль запущен, метка UA-V56",
+        "2026-12-09 15:50:45  модуль запущен, метка UA-V56",
+        "2026-12-09 15:53:30  модуль запущен, метка UA-V56",
+        "2026-12-09 15:53:31  модуль запущен, метка UA-V56",
+        "2026-12-09 15:53:32  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:50  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:50  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:52  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:52  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:55  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:55  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:56  модуль запущен, метка UA-V56",
+        "2026-12-09 15:58:57  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:12  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:12  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:13  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:14  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:43  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:43  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:44  модуль запущен, метка UA-V56",
+        "2026-12-09 15:59:45  модуль запущен, метка UA-V56",
+        "2026-12-09 16:00:33  модуль запущен, метка UA-V56",
+        "2026-12-09 16:00:36  модуль запущен, метка UA-V56",
+        "2026-12-09 16:00:39  модуль запущен, метка UA-V56",
+        "2026-12-09 16:00:40  модуль запущен, метка UA-V56",
+        "2026-12-09 16:00:41  модуль запущен, метка UA-V56",
+        "2026-12-09 16:00:48  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:10  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:10  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:11  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:11  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:11  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:12  модуль запущен, метка UA-V56",
+        "2026-12-09 16:09:13  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:05  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:06  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:07  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:07  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:08  модуль запущен, метка UA-V56",
+        "2026-12-09 16:11:08  модуль запущен, метка UA-V56"
+      ],
+      "size": 4724114
+    },
+    "svyaz_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 15:42:05  zashchita cars vklyuchena",
+        "2026-12-09 15:42:05  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:05  zashchita cars vklyuchena",
+        "2026-12-09 15:42:05  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita cars vklyuchena",
+        "2026-12-09 15:42:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita cars vklyuchena",
+        "2026-12-09 15:42:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita cars vklyuchena",
+        "2026-12-09 15:42:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:42:06  zashchita cars vklyuchena",
+        "2026-12-09 15:45:41  zashchita cars vklyuchena",
+        "2026-12-09 15:45:41  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:42  zashchita cars vklyuchena",
+        "2026-12-09 15:45:42  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:43  zashchita cars vklyuchena",
+        "2026-12-09 15:45:46  zashchita cars vklyuchena",
+        "2026-12-09 15:45:51  zashchita cars vklyuchena",
+        "2026-12-09 15:45:51  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:52  zashchita cars vklyuchena",
+        "2026-12-09 15:45:52  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:45:52  zashchita cars vklyuchena",
+        "2026-12-09 15:45:53  zashchita cars vklyuchena",
+        "2026-12-09 15:46:10  zashchita cars vklyuchena",
+        "2026-12-09 15:46:10  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:11  zashchita cars vklyuchena",
+        "2026-12-09 15:46:11  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:11  zashchita cars vklyuchena",
+        "2026-12-09 15:46:13  zashchita cars vklyuchena",
+        "2026-12-09 15:46:43  zashchita cars vklyuchena",
+        "2026-12-09 15:46:43  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:43  zashchita cars vklyuchena",
+        "2026-12-09 15:46:43  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:46:44  zashchita cars vklyuchena",
+        "2026-12-09 15:46:45  zashchita cars vklyuchena",
+        "2026-12-09 15:49:35  zashchita cars vklyuchena",
+        "2026-12-09 15:49:35  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:36  zashchita cars vklyuchena",
+        "2026-12-09 15:49:36  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:36  zashchita cars vklyuchena",
+        "2026-12-09 15:49:37  zashchita cars vklyuchena",
+        "2026-12-09 15:49:45  zashchita cars vklyuchena",
+        "2026-12-09 15:49:45  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:46  zashchita cars vklyuchena",
+        "2026-12-09 15:49:46  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:49:46  zashchita cars vklyuchena",
+        "2026-12-09 15:49:47  zashchita cars vklyuchena",
+        "2026-12-09 15:50:03  zashchita cars vklyuchena",
+        "2026-12-09 15:50:03  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:04  zashchita cars vklyuchena",
+        "2026-12-09 15:50:04  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:04  zashchita cars vklyuchena",
+        "2026-12-09 15:50:05  zashchita cars vklyuchena",
+        "2026-12-09 15:50:43  zashchita cars vklyuchena",
+        "2026-12-09 15:50:43  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:43  zashchita cars vklyuchena",
+        "2026-12-09 15:50:43  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:50:43  zashchita cars vklyuchena",
+        "2026-12-09 15:50:44  zashchita cars vklyuchena",
+        "2026-12-09 15:53:30  zashchita cars vklyuchena",
+        "2026-12-09 15:53:30  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:53:30  zashchita cars vklyuchena",
+        "2026-12-09 15:53:30  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:53:31  zashchita cars vklyuchena",
+        "2026-12-09 15:53:33  komanda /svyaz podklyuchena k CRM-botu",
+        "2026-12-09 15:58:50  zashchita cars vklyuchena",
+        "2026-12-09 15:58:50  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:50  zashchita cars vklyuchena",
+        "2026-12-09 15:58:50  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:51  zashchita cars vklyuchena",
+        "2026-12-09 15:58:52  zashchita cars vklyuchena",
+        "2026-12-09 15:58:55  zashchita cars vklyuchena",
+        "2026-12-09 15:58:55  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:55  zashchita cars vklyuchena",
+        "2026-12-09 15:58:55  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:58:56  zashchita cars vklyuchena",
+        "2026-12-09 15:58:56  zashchita cars vklyuchena",
+        "2026-12-09 15:59:12  zashchita cars vklyuchena",
+        "2026-12-09 15:59:12  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:12  zashchita cars vklyuchena",
+        "2026-12-09 15:59:12  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:12  zashchita cars vklyuchena",
+        "2026-12-09 15:59:13  zashchita cars vklyuchena",
+        "2026-12-09 15:59:43  zashchita cars vklyuchena",
+        "2026-12-09 15:59:43  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:43  zashchita cars vklyuchena",
+        "2026-12-09 15:59:43  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 15:59:43  zashchita cars vklyuchena",
+        "2026-12-09 15:59:44  zashchita cars vklyuchena",
+        "2026-12-09 16:00:33  zashchita cars vklyuchena",
+        "2026-12-09 16:00:33  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:00:36  zashchita cars vklyuchena",
+        "2026-12-09 16:00:36  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:00:39  zashchita cars vklyuchena",
+        "2026-12-09 16:00:39  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:00:40  zashchita cars vklyuchena",
+        "2026-12-09 16:00:40  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:00:41  zashchita cars vklyuchena",
+        "2026-12-09 16:00:41  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:00:44  zashchita cars vklyuchena",
+        "2026-12-09 16:09:10  zashchita cars vklyuchena",
+        "2026-12-09 16:09:10  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:09:10  zashchita cars vklyuchena",
+        "2026-12-09 16:09:10  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:09:11  zashchita cars vklyuchena",
+        "2026-12-09 16:09:11  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:09:11  zashchita cars vklyuchena",
+        "2026-12-09 16:09:11  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:09:11  zashchita cars vklyuchena",
+        "2026-12-09 16:09:11  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:09:12  zashchita cars vklyuchena",
+        "2026-12-09 16:09:13  zashchita cars vklyuchena",
+        "2026-12-09 16:11:05  zashchita cars vklyuchena",
+        "2026-12-09 16:11:05  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:05  zashchita cars vklyuchena",
+        "2026-12-09 16:11:05  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:06  zashchita cars vklyuchena",
+        "2026-12-09 16:11:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:06  zashchita cars vklyuchena",
+        "2026-12-09 16:11:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:06  zashchita cars vklyuchena",
+        "2026-12-09 16:11:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:06  zashchita cars vklyuchena",
+        "2026-12-09 16:11:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:06  zashchita cars vklyuchena",
+        "2026-12-09 16:11:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:06  zashchita cars vklyuchena",
+        "2026-12-09 16:11:06  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:07  zashchita cars vklyuchena",
+        "2026-12-09 16:11:07  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:07  zashchita cars vklyuchena",
+        "2026-12-09 16:11:07  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 16:11:07  zashchita cars vklyuchena",
+        "2026-12-09 16:11:07  zashchita cars vklyuchena"
+      ],
+      "size": 302750
+    },
+    "zapusk_log.txt": {
+      "exists": true,
+      "lines": [],
+      "size": 713190
+    }
+  }
+}
