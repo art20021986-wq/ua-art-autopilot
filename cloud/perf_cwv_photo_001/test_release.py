@@ -17,7 +17,7 @@ def inject_html(source):
     return _ua_brand_base_inject(source)
 '''
 SEO = b"x = 1\nSEO_REVISION = 'PERF-CWV-001'\ny = 2\n"
-OWN = (HERE/'fixtures/ua_own_strip.py').read_bytes()
+OWN = (HERE/'fixtures/ua_own_strip.py.txt').read_bytes()
 
 
 def loaded(source, name):
