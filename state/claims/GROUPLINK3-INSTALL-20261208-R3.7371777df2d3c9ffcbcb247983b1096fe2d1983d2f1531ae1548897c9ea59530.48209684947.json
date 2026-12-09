@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "7ee24ed386d557ec283c30c6ca399fb8cf2c759e679fdef5de1dd85833f66014",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T02:10:21Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-09T02:22:30Z",
+  "heartbeat_at": "2026-12-09T02:22:30Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "48209684947",
     "task_id": "GROUPLINK3-INSTALL-20261208-R3",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 806.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 242.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 242.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-48209684947-7371777df2d3c9ff",
   "production_transaction_path": "state/transactions/GROUPLINK3-INSTALL-20261208-R3.7371777df2d3c9ffcbcb247983b1096fe2d1983d2f1531ae1548897c9ea59530.48209684947.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-07e535cf47b2a4e8-cf498ea2d32e4f30",
   "receipt_path": "state/receipts/GROUPLINK3-INSTALL-20261208-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "211447c4ade5e59c2fc74d8c57c78e95725f6faeff3856fa2ddfff91bb021a71",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GROUPLINK3-INSTALL-20261208-R3.json",
   "request_sha256": "7371777df2d3c9ffcbcb247983b1096fe2d1983d2f1531ae1548897c9ea59530",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "1801d9d7f510227b8f428216c9c616213d9ff7b6e01fa664fe54a34db28ad2f5",
     "file_sha256": {
@@ -93,5 +124,5 @@
       "cloud/group_link_fix_003/ua_lot_alerts_bot.py": "d04ebfb4be3a00af76d6e9f60232e36b0cde0321a28a6069c981fc9a8200b2de"
     }
   },
-  "updated_at": "2026-12-09T02:10:21Z"
+  "updated_at": "2026-12-09T02:22:30Z"
 }
