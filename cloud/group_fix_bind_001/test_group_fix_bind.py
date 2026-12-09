@@ -44,24 +44,24 @@ class ReportTests(unittest.TestCase):
         remote.PHONE_SHA256 = hashlib.sha256(PHONE.encode()).hexdigest()
 
     def test_title_from_name_and_no_raw_name_or_phone(self):
-        out = remote.report(alerts=FakeAlerts('Олійник Віталій'), work=FakeWorkOff())
+        out = remote.report(alerts=FakeAlerts('Петренко Петро'), work=FakeWorkOff())
         # work off -> no network; still computed the title hash from the runtime name, never exposing it
         self.assertEqual(out['keep_id'], 5464248373)
-        self.assertEqual(out['title_sha256'], hashlib.sha256('Олійник Віталій · Автопідбір UA ART'.encode()).hexdigest())
+        self.assertEqual(out['title_sha256'], hashlib.sha256('Петренко Петро · Автопідбір UA ART'.encode()).hexdigest())
         self.assertEqual(out.get('error'), 'WORK_TG_OFF')
         blob = json.dumps(out, ensure_ascii=False)
-        self.assertNotIn('Олійник', blob)
+        self.assertNotIn('Петренко', blob)
         self.assertNotIn(PHONE, blob)
         self.assertNotIn('ABCDEFGHIJKLMNOP', blob)   # the link code is never in the report
 
     def test_bad_code_fails(self):
-        out = remote.report(alerts=FakeAlerts('Олійник Віталій', code='short'), work=FakeWorkOff())
+        out = remote.report(alerts=FakeAlerts('Петренко Петро', code='short'), work=FakeWorkOff())
         self.assertEqual(out['status'], 'FAIL')
         self.assertEqual(out['error'], 'CODE')
 
     def test_no_contact_fails(self):
         remote.PHONE_SHA256 = 'f' * 64
-        out = remote.report(alerts=FakeAlerts('Олійник Віталій'), work=FakeWorkOff())
+        out = remote.report(alerts=FakeAlerts('Петренко Петро'), work=FakeWorkOff())
         self.assertEqual(out['status'], 'FAIL')
         self.assertEqual(out['error'], 'CONTACT_MATCHES')
 
