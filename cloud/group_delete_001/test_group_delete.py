@@ -21,7 +21,7 @@ class FakeAlerts:
         self._linked = linked_chat_id
 
     def contacts(self):
-        return [{'id': 7, 'phone': PHONE, 'name': 'Олійник Віталій', 'chat_id': self._linked}]
+        return [{'id': 7, 'phone': PHONE, 'name': 'Петренко Петро', 'chat_id': self._linked}]
 
     def contact(self, cid):
         return {'id': 7, 'chat_id': self._linked}
