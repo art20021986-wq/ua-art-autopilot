@@ -29,7 +29,9 @@ def request(day):
                        'language switcher, card stage labels and catalog photo markers (line numbers), the sanitized full '
                        'source of the most relevant ones, whether Pillow can write WebP, whether ffmpeg exists, and the size '
                        'of video/opt. R2: also the writers of the blocks appended at the end of the cards (UA-BRAND-HOME and others), '
-                       'the photo gallery and the callers of ua_korea_home; archive, sandbox and spec_* copies skipped. No CRM read. No source, CRM, HTML, media or bot change.',
+                       'the photo gallery and the callers of ua_korea_home; archive, sandbox and spec_* copies skipped. 20261209 (PERF-CWV-002 light photo copies): '
+                       'also site_ge_inject.py, korea_auction/ticker.py and job.py, the lot photo writers, photo folder counts and sizes, free '
+                       'disk space and the CPU time of one in-memory WebP copy. No CRM read. No source, CRM, HTML, media or bot change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
