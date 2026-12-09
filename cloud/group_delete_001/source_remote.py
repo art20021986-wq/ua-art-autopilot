@@ -1,11 +1,11 @@
-"""GRPDEL (OP-B): delete ONLY the older duplicate group 5347153313, with a hard set-compare safety first.
+"""GRPDEL (reset): delete BOTH of Vitalik's auto-search groups (5464248373 and 5347153313), owner-approved (09.12).
 
-Runs after OP-A (the kept group 5464248373 is renamed, bound and greeting-confirmed) and the owner's visual «да». Before
-deleting, the work account (creator of both) checks, READ-ONLY, that (1) the kept group 5464248373 is linked to the client
-in CRM and (2) every member of the delete group 5347153313 is also in the kept group — so no one is lost. If the kept
-group is not linked, or the delete group has any member the kept group lacks, it ABORTS and deletes nothing. Only when both
-hold does it delete 5347153313 (messages.DeleteChat / channels.DeleteChannel — creator right). It can NEVER touch the kept
-group. The report is PII-safe: counts and booleans only (kept_linked, delete_subset_of_keep, extra_in_delete, deleted).
+The owner asked to wipe both groups and rebuild the connection from scratch. The work account is the creator of both, so
+it can delete them fully (messages.DeleteChat for a basic group, channels.DeleteChannel for a supergroup). Safety: it only
+ever touches the two hard-coded ids, and it ABORTS the delete of any group that unexpectedly has more than MAX_MEMBERS
+members (so a mistyped/re-used id that resolves to some large chat is never destroyed). A group that is already gone is
+reported as such. The bot accounts are NOT touched. PII-safe report: per-group type, member count, deleted/verified_gone
+booleans only — never names, phones, codes or message text. No CRM or site change.
 """
 import argparse
 import asyncio
@@ -22,9 +22,9 @@ import time
 HERE = Path(__file__).resolve().parent
 HOME = Path('/home/Carix')
 PHONE_SHA256 = '94a00c6e25f3beecbf1c34cf1a044a9efdf939a23aca3de65a24ff1ee2a0747f'  # Виталик (одностороннее, уже в репо)
-KEEP_ID = 5464248373      # оставляем — НИКОГДА не удаляем
-DELETE_ID = 5347153313    # удаляем — только эту, и только если проверки прошли
-TIMEOUT = 120
+TARGETS = [5464248373, 5347153313]   # обе группы Виталика — удалить (владелец подтвердил обе)
+MAX_MEMBERS = 6                       # предохранитель: группу с бОльшим числом участников НЕ удаляем (не та группа)
+TIMEOUT = 150
 
 
 def stamp(seconds):
@@ -39,34 +39,18 @@ def modules():
     return alerts, work
 
 
-async def _members(client_tg, functions, chat_id):
-    entity = await client_tg.get_entity(chat_id)
+async def _members(client_tg, functions, entity):
     if type(entity).__name__ == 'Channel':
         parts = await client_tg.get_participants(entity, limit=200)
-        return entity, {p.id for p in parts}, True
-    full = await client_tg(functions.messages.GetFullChatRequest(chat_id))
-    return entity, {p.user_id for p in full.full_chat.participants.participants}, False
+        return {p.id for p in parts}, True
+    full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+    return {p.user_id for p in full.full_chat.participants.participants}, False
 
 
-def report(alerts=None, work=None):
-    if alerts is None:
-        alerts, work = modules()
-    value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID, 'delete_id': DELETE_ID,
-             'remote_write_count': 0, 'deleted': False}
-    if KEEP_ID == DELETE_ID:
-        value.update(status='FAIL', error='KEEP_EQUALS_DELETE')
-        return value
-    found = [c for c in alerts.contacts() if c.get('phone')
-             and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
-    value['contact_matches'] = len(found)
-    if len(found) != 1:
-        value.update(status='FAIL', error='CONTACT_MATCHES')
-        return value
-    client = found[0]
-    value['kept_linked'] = (alerts.contact(client['id']).get('chat_id') == KEEP_ID)
-    if not value['kept_linked']:
-        value.update(status='ABORT', error='KEEP_NOT_LINKED')  # OP-A must have bound the kept group first
-        return value
+def report(work=None):
+    if work is None:
+        _, work = modules()
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'targets': list(TARGETS), 'remote_write_count': 0}
 
     async def job():
         session = work._load().get('session')
@@ -75,39 +59,61 @@ def report(alerts=None, work=None):
         from telethon import functions
         client_tg = work._client(session)
         await client_tg.connect()
-        out = {'work': 'on', 'remote_write_count': 0}
+        out = {'work': 'on', 'remote_write_count': 0, 'groups': []}
         try:
-            _, keep_members, _ = await _members(client_tg, functions, KEEP_ID)
-            del_entity, del_members, del_is_channel = await _members(client_tg, functions, DELETE_ID)
-            extra = del_members - keep_members
-            out['keep_count'] = len(keep_members)
-            out['delete_count'] = len(del_members)
-            out['delete_subset_of_keep'] = not extra
-            out['extra_in_delete'] = len(extra)
-            if extra:
-                out.update(status='ABORT', error='DELETE_HAS_UNIQUE_MEMBERS', deleted=False)
-                return out
-            # safe: delete ONLY the duplicate
-            if del_is_channel:
-                await client_tg(functions.channels.DeleteChannelRequest(channel=del_entity))
-            else:
-                await client_tg(functions.messages.DeleteChatRequest(chat_id=DELETE_ID))
-            out['remote_write_count'] += 1
-            gone = False
-            try:
-                await client_tg.get_entity(DELETE_ID)
-            except Exception:
-                gone = True
-            out['deleted'] = True
-            out['delete_verified_gone'] = gone
+            for gid in TARGETS:
+                rec = {'id': gid}
+                try:
+                    entity = await client_tg.get_entity(gid)
+                except Exception:
+                    rec['present'] = False
+                    rec['deleted'] = False
+                    out['groups'].append(rec)
+                    continue
+                rec['present'] = True
+                rec['entity_type'] = type(entity).__name__
+                try:
+                    members, is_channel = await _members(client_tg, functions, entity)
+                    rec['member_count'] = len(members)
+                except Exception as error:
+                    rec['members_error'] = type(error).__name__
+                    rec['deleted'] = False
+                    out['groups'].append(rec)
+                    continue
+                if len(members) > MAX_MEMBERS:
+                    rec['deleted'] = False
+                    rec['abort'] = 'TOO_MANY_MEMBERS'
+                    out.setdefault('aborted', []).append(gid)
+                    out['groups'].append(rec)
+                    continue
+                try:
+                    if is_channel:
+                        await client_tg(functions.channels.DeleteChannelRequest(channel=entity))
+                    else:
+                        await client_tg(functions.messages.DeleteChatRequest(chat_id=entity.id))
+                    out['remote_write_count'] += 1
+                    rec['deleted'] = True
+                    gone = False
+                    try:
+                        await client_tg.get_entity(gid)
+                    except Exception:
+                        gone = True
+                    rec['verified_gone'] = gone
+                except Exception as error:
+                    rec['deleted'] = False
+                    rec['delete_error'] = type(error).__name__
+                out['groups'].append(rec)
             return out
         finally:
             await client_tg.disconnect()
 
     result = asyncio.run(asyncio.wait_for(job(), TIMEOUT))
     value.update(result)
-    if result.get('status') in ('FAIL', 'ABORT'):
-        value['status'] = result['status']
+    value['remote_write_count'] = result.get('remote_write_count', 0)
+    if result.get('status') == 'FAIL':
+        value['status'] = 'FAIL'
+    elif result.get('aborted'):
+        value['status'] = 'PARTIAL'
     return value
 
 
@@ -117,7 +123,7 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+', args.run):
         raise SystemExit('RUN_ID')
-    resource.setrlimit(resource.RLIMIT_CPU, (120, 130))
+    resource.setrlimit(resource.RLIMIT_CPU, (150, 160))
     work_dir = HERE / 'runs' / args.run
     work_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
     receipt = work_dir / 'receipt-probe.json'

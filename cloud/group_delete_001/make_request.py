@@ -22,18 +22,19 @@ def request(day):
     task = 'GRPDEL-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'OP-B: delete ONLY the older duplicate group 5347153313, after OP-A bound the kept group 5464248373 '
-                       'and the owner confirmed its composition. Hard safety first (READ-ONLY): aborts and deletes nothing '
-                       'unless (1) the kept group 5464248373 is linked to the client in CRM and (2) every member of 5347153313 '
-                       'is also in 5464248373 (no member lost). Only then the work account (creator of both) deletes 5347153313 '
-                       '(messages.DeleteChat / channels.DeleteChannel). It can NEVER touch the kept group. Report PII-safe '
-                       '(counts/booleans only). No site/CRM page change. Runs via a one-shot scheduled task in the inbox.',
+        'description': 'RESET: delete BOTH of the client\'s auto-search groups 5464248373 and 5347153313 (owner-approved, '
+                       '09.12, to wipe and rebuild the connection from scratch). The work account is the creator of both, so '
+                       'it deletes them fully (messages.DeleteChat for a basic group, channels.DeleteChannel for a supergroup). '
+                       'Safety: it touches ONLY these two hard-coded ids, and ABORTS the delete of any group that unexpectedly '
+                       'has more than 6 members (so a wrong/re-used id resolving to a large chat is never destroyed); a group '
+                       'already gone is reported as such. Bot accounts are NOT touched; no CRM or site change. Report PII-safe '
+                       '(per-group type, member count, deleted/verified_gone booleans only). Runs via a one-shot scheduled task.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
         'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
-        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Delete one duplicate client group (scheduled)'}
+        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Delete both client auto-search groups (reset)'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))

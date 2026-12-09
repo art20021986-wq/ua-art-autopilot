@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""GRPDEL (OP-B): aborts (no delete) unless kept group linked and delete⊆keep; never targets the kept group; no PII."""
+"""GRPDEL (reset): deletes BOTH hard-coded group ids; guards on member count; touches only the two ids; no PII."""
 import datetime
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -13,19 +12,6 @@ import controller as c  # noqa: E402
 import source_remote as remote  # noqa: E402
 import transport as t  # noqa: E402
 
-PHONE = '+380991112233'
-
-
-class FakeAlerts:
-    def __init__(self, linked_chat_id):
-        self._linked = linked_chat_id
-
-    def contacts(self):
-        return [{'id': 7, 'phone': PHONE, 'name': 'Петренко Петро', 'chat_id': self._linked}]
-
-    def contact(self, cid):
-        return {'id': 7, 'chat_id': self._linked}
-
 
 class FakeWorkOff:
     BOT = 'UA_artcompany_LLC_bot'
@@ -36,32 +22,17 @@ class FakeWorkOff:
 
 
 class ReportTests(unittest.TestCase):
-    def setUp(self):
-        remote.PHONE_SHA256 = hashlib.sha256(PHONE.encode()).hexdigest()
+    def test_targets_fixed_and_both_present(self):
+        self.assertEqual(remote.TARGETS, [5464248373, 5347153313])
+        self.assertEqual(len(remote.TARGETS), len(set(remote.TARGETS)))
+        self.assertEqual(remote.MAX_MEMBERS, 6)
 
-    def test_aborts_when_kept_not_linked(self):
-        out = remote.report(alerts=FakeAlerts(linked_chat_id=None), work=FakeWorkOff())
-        self.assertEqual(out['status'], 'ABORT')
-        self.assertEqual(out['error'], 'KEEP_NOT_LINKED')
-        self.assertFalse(out['deleted'])
-
-    def test_keep_and_delete_ids_distinct_and_fixed(self):
-        self.assertNotEqual(remote.KEEP_ID, remote.DELETE_ID)
-        self.assertEqual(remote.KEEP_ID, 5464248373)
-        self.assertEqual(remote.DELETE_ID, 5347153313)
-
-    def test_no_contact_fails(self):
-        remote.PHONE_SHA256 = 'f' * 64
-        out = remote.report(alerts=FakeAlerts(linked_chat_id=5464248373), work=FakeWorkOff())
+    def test_work_off_fails_without_delete(self):
+        out = remote.report(work=FakeWorkOff())
         self.assertEqual(out['status'], 'FAIL')
-        self.assertEqual(out['error'], 'CONTACT_MATCHES')
-        self.assertFalse(out['deleted'])
-
-    def test_work_off_when_linked(self):
-        out = remote.report(alerts=FakeAlerts(linked_chat_id=5464248373), work=FakeWorkOff())
-        self.assertEqual(out.get('error'), 'WORK_TG_OFF')  # linked ok, but no session -> no delete
-        self.assertFalse(out['deleted'])
-        self.assertNotIn(PHONE, json.dumps(out, ensure_ascii=False))
+        self.assertEqual(out.get('error'), 'WORK_TG_OFF')
+        self.assertEqual(out.get('remote_write_count'), 0)
+        self.assertNotIn('groups', out)  # no deletion attempted
 
 
 class TransportTests(unittest.TestCase):
@@ -109,11 +80,11 @@ class ControllerTests(unittest.TestCase):
 
             class Api:
                 def run(self, mode, run_id, bundle):
-                    return {'status': 'PASS', 'mode': mode, 'deleted': True, 'delete_subset_of_keep': True}
+                    return {'status': 'PASS', 'mode': mode, 'groups': [{'id': 1, 'deleted': True}]}
 
             receipt = c.execute(env, root=root, api=Api(), upload=lambda api: 'b' * 64)
             self.assertEqual(receipt['evidence_path'], 'cloud/group_delete_001/20261209.json')
-            self.assertEqual(receipt['tests_scope'], 'GROUP_DELETE_ONE')
+            self.assertEqual(receipt['tests_scope'], 'GROUP_DELETE_BOTH')
 
 
 if __name__ == '__main__':
