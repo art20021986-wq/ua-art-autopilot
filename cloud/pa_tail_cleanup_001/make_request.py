@@ -22,11 +22,11 @@ def request(day):
     task = 'PATAIL-CLEANUP-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Remove two leftover always-on tasks that block the PA always-on limit (coordinator 01.12, PATASKS-PROBE '
-                       'run 46643147153): 285742 (auction cards preview 46237371248, 29.11) and 286223 (cabfix4 backup '
-                       '46610458405, 01.12). The controller GETs each task, checks id, description and command against the '
-                       'pinned values, DELETEs only on an exact match, then GETs again for 404. No other task, no CRM bot '
-                       '(266084) or monitor (270984), no file, site or CRM change.',
+        'description': 'Remove two leftover always-on tasks that block the PA always-on limit (coordinator 09.12, PATASKS-PROBE '
+                       'run 48247537359): 287428 (usa remove backup 48245527683, cancelled USA-REMOVE install) and 287312 '
+                       '(quick lead backup 48113064119, GROUPLINK3-INSTALL halted 08.12). The controller GETs each task, checks '
+                       'id, description and command against the pinned values, DELETEs only on an exact match, then GETs again '
+                       'for 404. No other task, no CRM bot (266084) or monitor (270984), no file, site or CRM change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
