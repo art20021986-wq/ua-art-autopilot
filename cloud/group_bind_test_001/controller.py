@@ -42,6 +42,25 @@ def validate_identity(env, root):
     return expected, env['UAART_RUN_ID']
 
 
+BOT_ALWAYS_ON = 266084  # the client bot always-on task: restart it (clean re-poll), never delete
+
+
+def restart_bot(api):
+    """Coordinator-approved clean restart of the client bot's always-on task (reversible: it just restarts; the bot
+    comes back and re-registers). Done before the /start so the probe tests a freshly-restarted polling loop."""
+    if not hasattr(api, 'request'):
+        return {'restarted': False, 'skipped': 'api_has_no_request'}
+    try:
+        status, body = api.request('POST', 'always_on/%d/restart/' % BOT_ALWAYS_ON, allowed=(200, 201, 202))
+        try:
+            info = json.loads(body or b'{}')
+        except Exception:
+            info = {}
+        return {'restarted': True, 'http': status, 'status': info.get('status')}
+    except Exception as error:
+        return {'restarted': False, 'error': type(error).__name__}
+
+
 def dump(value):
     data = (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
     if SECRET.search(data.decode()):
@@ -60,10 +79,11 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     root = ROOT if root is None else Path(root)
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
+    restart = restart_bot(api)
     report = api.run('probe', run_id, upload(api))
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
-    write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
+    write(root, evidence, dump({'task_id': task, 'run_id': run_id, 'restart': restart, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
                'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BIND_TEST_CONTROLLED_START',
                'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'NO_SITE_OR_CRM_WRITES',

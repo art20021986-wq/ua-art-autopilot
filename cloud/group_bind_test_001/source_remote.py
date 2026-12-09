@@ -93,10 +93,30 @@ def reply_identity(words, text_candidates, client_ui_candidates):
     return tag
 
 
+def _wait_fresh_startup(max_wait=110, fresh_within=260):
+    """After the controller restarts the bot, wait until ua_handler_diag.json is a FRESH 'startup' snapshot (mtime
+    within fresh_within sec) — the restarted process re-registered — before sending /start."""
+    deadline = time.time() + max_wait
+    last = {'fresh': False}
+    while time.time() < deadline:
+        try:
+            age = time.time() - HANDLERDIAG.stat().st_mtime
+            payload = json.loads(HANDLERDIAG.read_bytes()[:65536])
+            last = {'age_seconds': int(age), 'when': payload.get('when'), 'fresh': False}
+            if age <= fresh_within and payload.get('when') == 'startup':
+                last['fresh'] = True
+                return last
+        except Exception as error:
+            last = {'error': type(error).__name__, 'fresh': False}
+        time.sleep(8)
+    return last
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID, 'remote_write_count': 0}
+    value['restart_wait'] = _wait_fresh_startup()  # wait for the restarted bot to re-register before /start
     value['handlerdiag_before'] = read_handlerdiag()  # startup snapshot of the live app.handlers (before our /start)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
@@ -166,6 +186,7 @@ def report(alerts=None, work=None, text=None):
                         if message.sender_id == bot.id and message.date and message.date.timestamp() >= sent.date.timestamp():
                             words = message.message or ''
                             ident = reply_identity(words, text_candidates, client_ui_candidates)
+                            ident['masked_text'] = re.sub(r'\d{6,}', '<n>', words)[:220]  # identify whose service replies
                             markup = getattr(message, 'reply_markup', None)
                             ident['reply_markup_buttons'] = sum(len(getattr(r, 'buttons', []) or [])
                                                                 for r in getattr(markup, 'rows', []) or [])
