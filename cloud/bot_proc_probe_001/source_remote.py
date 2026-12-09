@@ -162,7 +162,7 @@ REG_MARKER = re.compile(r'register|add_handler|\bgroup\s*=|start_link|start_scre
                         r'run_all|apply_all|CommandHandler|MessageHandler|CallbackQueryHandler|Updater|'
                         r'build_application|run_polling|start_polling|avariynyy|аварийн', re.I)
 # Our bind /start was 09:20:18Z. Logs may be UTC (09:20) or Kyiv local UTC+2 (11:20); match both, with ' ' or 'T'.
-START_NEEDLES = ('08:42:', '08:43:', '08:44:', '08:45:')
+START_NEEDLES = ('15:4', '16:09', '16:10', '16:11')
 
 
 def mask_log(line):
@@ -238,16 +238,19 @@ WINDOW_KWS = {
     'start_link': re.compile(r'start_link', re.I),
     'start': re.compile(r'/start|\bstart_screen\b', re.I),
     'none_found': re.compile(r'не найдено|не знайдено|нема', re.I),
+    'conflict': re.compile(r'Conflict|getUpdates|terminated by other|make sure that only one', re.I),
+    'restart': re.compile(r'СТАРТ|старт процесс|вход в ожидание|booting|singleton|flock|runpy', re.I),
+    'handlerdiag': re.compile(r'handlerdiag|ua_handler_diag', re.I),
 }
 WINDOW_LOGS = ('svyaz_log.txt', 'vitrina_log.txt', 'otvet_log.txt', 'bezopasnost_log.txt', 'menu_knopka_log.txt',
-               'zapusk_log.txt', 'samokontrol_log.txt')
+               'zapusk_log.txt', 'samokontrol_log.txt', 'run_all_log.txt')
 
 
 def _hhmmss_in(ts_time, lo, hi):
     return lo <= ts_time <= hi
 
 
-def window_events(path, date='2026-12-09', lo='08:41:00', hi='08:46:00', cap=200, max_bytes=8_000_000):
+def window_events(path, date='2026-12-09', lo='15:40:00', hi='16:12:00', cap=200, max_bytes=8_000_000):
     """PII-safe: for log lines whose timestamp is on `date` within [lo,hi], return {ts, kws, len, sha8} — which
     outcome keywords the line contains, its length, and a salted hash. Never the raw line text."""
     try:
@@ -277,7 +280,7 @@ def window_events(path, date='2026-12-09', lo='08:41:00', hi='08:46:00', cap=200
     return {'exists': True, 'size': size, 'truncated_tail': size > max_bytes, 'events': events}
 
 
-def window_content(path, date='2026-12-09', lo='08:41:00', hi='08:46:00', cap=160, max_bytes=8_000_000):
+def window_content(path, date='2026-12-09', lo='15:40:00', hi='16:12:00', cap=160, max_bytes=8_000_000):
     """Masked line CONTENT for the /start window (to read the exception class/message). mask_log strips quoted
     strings and 7+ digit ids; group numbers and exception class names remain. Used only for the link/security logs."""
     try:
@@ -303,8 +306,51 @@ def window_content(path, date='2026-12-09', lo='08:41:00', hi='08:46:00', cap=16
     return {'exists': True, 'size': size, 'lines': out}
 
 
+def handlerdiag_state(home):
+    """Stat /home/Carix/ua_handler_diag.json (mtime ≈ when the diagnostic process wrote it) + its 'when' marker.
+    If mtime is near the deploy (~15:4x) but never advances after a group /start, the writing process is not the
+    one answering updates (a stale poller)."""
+    path = home / 'ua_handler_diag.json'
+    out = stat_file(path)
+    try:
+        payload = json.loads(path.read_bytes()[:65536])
+        out['when'] = payload.get('when')
+        handlers = payload.get('handlers') or {}
+        out['group_order'] = sorted(int(g) for g in handlers)
+        out['start_link_groups'] = sorted(int(g) for g, items in handlers.items()
+                                          for h in items if (h.get('cb') or '').endswith('.start_link'))
+    except Exception as error:
+        out['read_error'] = type(error).__name__
+    return out
+
+
+def conflict_scan(home, cap=30):
+    """Scan every *_log.txt/*.log for getUpdates-conflict / terminated-by-other-poller lines (any time). Two live
+    pollers for one bot token produce these; it means more than one bot process is running. Masked, with timestamps."""
+    rx = re.compile(r'Conflict|getUpdates|terminated by other|make sure that only one bot instance', re.I)
+    hits = {}
+    try:
+        for entry in sorted(home.iterdir()):
+            name = entry.name.lower()
+            if not entry.is_file() or not (name.endswith('.log') or name.endswith('_log.txt')):
+                continue
+            try:
+                if entry.stat().st_size > 26_000_000:
+                    continue
+                lines = [mask_log(ln) for ln in entry.read_text('utf-8', errors='replace').splitlines() if rx.search(ln)]
+            except Exception:
+                continue
+            if lines:
+                hits[entry.name] = lines[-cap:]
+    except Exception as error:
+        return {'error': type(error).__name__}
+    return hits
+
+
 def report(home=HOME):
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0}
+    value['handlerdiag_state'] = handlerdiag_state(home)
+    value['conflict_scan'] = conflict_scan(home)
     value['recent_files'] = recent_files(home)
     value['start_window'] = {name: window_events(home / name) for name in WINDOW_LOGS}
     # Masked CONTENT of the link/security logs around our /start, to read the exception text.
