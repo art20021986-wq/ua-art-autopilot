@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_delete_001/20261209-R2.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "b6f58e9f01a0db60b6c9282c4af579ad381320a3102d002dee06caa2d89f00c5",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48363405511",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GRPDEL-20261209-R2",
+  "tests": "PASS",
+  "tests_scope": "GROUP_DELETE_BOTH",
+  "unexpected_changes": 0
+}

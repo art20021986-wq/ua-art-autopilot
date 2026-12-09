@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T17:37:55Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T17:37:55Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T17:41:27Z",
+  "heartbeat_at": "2026-12-09T17:41:27Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48363405511",
     "task_id": "GRPDEL-20261209-R2",
     "task_sha256": "b6f58e9f01a0db60b6c9282c4af579ad381320a3102d002dee06caa2d89f00c5"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-d514c419dc999e90-a748645f1d772800",
   "receipt_path": "state/receipts/GRPDEL-20261209-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "bd76721b348ccb1c8339cf0eb14b0ffa261dbe08482478a1921b334d158b9453",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GRPDEL-20261209-R2.json",
   "request_sha256": "b6f58e9f01a0db60b6c9282c4af579ad381320a3102d002dee06caa2d89f00c5",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "87cb7a0749d95cf14ee2f398a69b95df063c55f4",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90649640960,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.503
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T17:37:55Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "4974acb64f35afe74a9a9d5aeab18febda6efbe94fa584dc6df2385eaff67690",
+    "file_sha256": {
+      "cloud/group_delete_001/bootstrap.py": "79788c2b3febd0f4e8cbddd60dce6b4dd0edc105f3a5b128f73ef4379713f5d7",
+      "cloud/group_delete_001/make_request.py": "6cbfb055faaff42e39103f509b3b3950022334ea32e57eeff83a9b8aa46d4e04",
+      "cloud/group_delete_001/source_remote.py": "47c9f5a9b8043f0c06cd1cefb6db13b2acaf23ab923187436b24675ea3ccf226",
+      "cloud/group_delete_001/test_group_delete.py": "76abf29be4beb4c560f3a55b081d56d674907ea44f6724359982cce4c0e6f29b",
+      "cloud/group_delete_001/transport.py": "a10cdff2379c6909d2a7035baf37675dbac5db10b022b8115563798ad1aff781"
+    }
+  },
+  "updated_at": "2026-12-09T17:41:27Z"
 }
