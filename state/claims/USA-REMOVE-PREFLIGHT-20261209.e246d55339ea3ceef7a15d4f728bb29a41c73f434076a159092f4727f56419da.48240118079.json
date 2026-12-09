@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T06:12:37Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T06:12:37Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T06:19:52Z",
+  "heartbeat_at": "2026-12-09T06:19:52Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48240118079",
     "task_id": "USA-REMOVE-PREFLIGHT-20261209",
     "task_sha256": "e246d55339ea3ceef7a15d4f728bb29a41c73f434076a159092f4727f56419da"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-a38fec8a441d30f2-a82488be73d6324b",
   "receipt_path": "state/receipts/USA-REMOVE-PREFLIGHT-20261209.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "9f0a1f34efdf66465c34eaceb84bf122766b8562cb9cacf63f6e2778f431fb45",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/USA-REMOVE-PREFLIGHT-20261209.json",
   "request_sha256": "e246d55339ea3ceef7a15d4f728bb29a41c73f434076a159092f4727f56419da",
   "resource_locks": [
@@ -29,8 +31,32 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "9a4b353783da01a6dda6754c8a732b3b08304446",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90684366848,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.481
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T06:12:37Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "699600a3ee80146b213ee57b2e74fe3385e89d7ae5c51077d496cb2d3b291c0e",
+    "file_sha256": {
+      "cloud/usa_remove_001/candidate_builder.py": "00bb00d17defd4ab07aacde8ac527479fff2a3f68629438147bf5c801c5eab64",
+      "cloud/usa_remove_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/usa_remove_001/deployment_bootstrap.py": "d404a8da7c7974acf86d463fe52e35f37bc6d66513b1c871ee2ddd3b1d0cf338",
+      "cloud/usa_remove_001/deployment_remote.py": "14082ed111970b60fecc98f27443ce0776d5654dd068160b16e4a52d4fd28310",
+      "cloud/usa_remove_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/usa_remove_001/deployment_transport.py": "6808de0c9a812750cf603129d20a0f006c76543107696145354914d7a230cadd",
+      "cloud/usa_remove_001/make_release.py": "712a8ee2b08cfc6065c04cbc38bef03edce1a86f796161a04b434039b7d58017",
+      "cloud/usa_remove_001/release_constants.py": "2b4314a1cc14004ecc55bca185ab58c3040e539e344800e66ad4e88fab242f98",
+      "cloud/usa_remove_001/test_deployment.py": "da7a5e67a3d36f0db9a9f33302f1c216c94c264f800a365a9a4a2f9fa24b6217",
+      "cloud/usa_remove_001/test_release.py": "e68f242ad662ff37d01896eace5e772fb33e235ca4d3675817fcafd06a38a8a4"
+    }
+  },
+  "updated_at": "2026-12-09T06:19:52Z"
 }
