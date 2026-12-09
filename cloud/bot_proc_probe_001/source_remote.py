@@ -157,9 +157,82 @@ def recent_files(home, max_age=18000, cap=80):
     return out[:cap]
 
 
+MASK7 = re.compile(r'\d{7,}')  # mask chat/user ids & phones (7+ digits) but KEEP handler group numbers (<=5-6 digits)
+REG_MARKER = re.compile(r'register|add_handler|\bgroup\s*=|start_link|start_screen|_zaglushka|ApplicationHandlerStop|'
+                        r'run_all|apply_all|CommandHandler|MessageHandler|CallbackQueryHandler|Updater|'
+                        r'build_application|run_polling|start_polling|avariynyy|аварийн', re.I)
+# Our bind /start was 09:20:18Z. Logs may be UTC (09:20) or Kyiv local UTC+2 (11:20); match both, with ' ' or 'T'.
+START_NEEDLES = ('09:20:1', '09:20:2', '11:20:1', '11:20:2')
+
+
+def mask_log(line):
+    line = re.sub(r'"[^"\n]*"', '"<s>"', line)
+    line = re.sub(r"'[^'\n]*'", "'<s>'", line)
+    line = MASK7.sub('<id>', line)
+    return line.strip()[:240]
+
+
+def log_markers(path, max_bytes=2_000_000, cap=160):
+    """Return structural registration/handler marker lines (masked) from a log tail — the LIVE process's own record."""
+    try:
+        size = path.stat().st_size
+    except Exception as error:
+        return {'exists': False, 'error': type(error).__name__}
+    try:
+        with path.open('rb') as handle:
+            if size > max_bytes:
+                handle.seek(-max_bytes, os.SEEK_END)
+            raw = handle.read()
+        text = raw.decode('utf-8', errors='replace')
+    except Exception as error:
+        return {'exists': True, 'size': size, 'error': type(error).__name__}
+    lines = [mask_log(ln) for ln in text.splitlines() if REG_MARKER.search(ln)]
+    return {'exists': True, 'size': size, 'marker_lines': lines[-cap:], 'marker_total': len(lines)}
+
+
+def who_answered_start(home, max_file_size=26_000_000):
+    """For each *_log.txt / *.log, report whether it has a line at our /start time (09:20 UTC or 11:20 Kyiv).
+    Returns filename -> matched timestamp strings only (no content) -> identifies the handler that logged then."""
+    hits = {}
+    skipped = []
+    try:
+        for entry in sorted(home.iterdir()):
+            name = entry.name.lower()
+            if not entry.is_file() or not (name.endswith('.log') or name.endswith('_log.txt')):
+                continue
+            try:
+                size = entry.stat().st_size
+            except Exception:
+                continue
+            if size > max_file_size:
+                skipped.append({'name': entry.name, 'size': size})
+                continue
+            found = []
+            try:
+                with entry.open('r', encoding='utf-8', errors='replace') as handle:
+                    for line in handle:
+                        if any(n in line for n in START_NEEDLES):
+                            tsm = LOG_TS.search(line)
+                            if tsm:
+                                found.append(tsm.group(1) + 'T' + tsm.group(2))
+                            if len(found) >= 8:
+                                break
+            except Exception:
+                continue
+            if found:
+                hits[entry.name] = sorted(set(found))
+    except Exception as error:
+        return {'error': type(error).__name__}
+    return {'hits': hits, 'skipped_large': skipped[:20]}
+
+
 def report(home=HOME):
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0}
     value['recent_files'] = recent_files(home)
+    # Live-process logs: the real startup registration + which handler logged our /start.
+    value['startup_log'] = {name: log_markers(home / name) for name in ('zapusk_log.txt', 'run_all_log.txt',
+                                                                         'svyaz_log.txt')}
+    value['who_answered_start'] = who_answered_start(home)
     try:
         value['uptime_proc'] = stat_file(Path('/proc/uptime'))
     except Exception:

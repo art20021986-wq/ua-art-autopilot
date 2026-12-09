@@ -84,6 +84,29 @@ class RecentFilesTests(unittest.TestCase):
             self.assertNotIn('stale.lock', names)      # too old, excluded
 
 
+class LogProbeTests(unittest.TestCase):
+    def test_markers_keep_groups_mask_ids_and_identify_handler(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            (home / 'zapusk_log.txt').write_text(
+                "2026-12-09 08:48:10 register ua_lot_alerts start_link group=-4\n"
+                "2026-12-09 08:48:10 client_ui start_screen group=-1 token=123456789012\n"
+                "2026-12-09 08:48:11 noise line without markers\n")
+            (home / 'vitrina_log.txt').write_text(
+                "2026-12-09 09:20:19 vitrina answered /start from 987654321 'Привіт Віталій'\n")
+            markers = remote.log_markers(home / 'zapusk_log.txt')['marker_lines']
+            joined = '\n'.join(markers)
+            self.assertIn('group=-4', joined)       # group numbers kept
+            self.assertIn('start_link', joined)
+            self.assertNotIn('123456789012', joined)  # 7+ digit id masked
+            self.assertNotIn('noise line', joined)     # non-marker lines dropped
+            wa = remote.who_answered_start(home)
+            self.assertIn('vitrina_log.txt', wa['hits'])
+            blob = json.dumps(wa, ensure_ascii=False)
+            self.assertNotIn('Привіт', blob)           # no raw content, timestamp only
+            self.assertNotIn('987654321', blob)
+
+
 class TransportTests(unittest.TestCase):
     def test_run_uses_schedule(self):
         calls = []
