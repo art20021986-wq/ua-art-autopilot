@@ -21,7 +21,7 @@ SCHEMA = ('CREATE TABLE cars(id INTEGER PRIMARY KEY, auto_number TEXT, vin TEXT,
 S9, S12 = card_eta.STALE[0], card_eta.STALE[2]
 TEXT9 = 'Автомобіль уже викуплений, перевірений за VIN та завантажений у контейнер. ' + S9 + '\n\nСаме зараз бронюйте.'
 TEXT12 = 'Отличная возможность.\n\n' + S12 + ' Этапы доставки фиксируются и контролируются.\n\nЗадаток 500 $.'
-UK12 = card_eta.STALE[3] + ' Етапи доставки фіксуються й контролюються.'
+UK12 = card_eta.STALE[4] + ' Етапи доставки фіксуються й контролюються.'
 V9, V10, V12 = (card_eta.CARDS[n] for n in ('UA-0009', 'UA-0010', 'UA-0012'))
 ROWS = [(9, 'UA-0009', V9, 1, 'K5', '2018', 'ge_customs', '2026-09-28', '2026-07-01', TEXT9, None, 11500),
         (10, 'UA-0010', V10, 1, 'K5', '2018', 'ge_customs', '2026-09-28', '2026-07-01', 'Машина в пути.', None, 11700),
@@ -29,12 +29,12 @@ ROWS = [(9, 'UA-0009', V9, 1, 'K5', '2018', 'ge_customs', '2026-09-28', '2026-07
         (7, 'UA-0007', 'WDD2452322J660244', 1, 'B 180', '2012', 'ua_kyiv', '2026-09-28', None, S12, None, 9900)]
 DICT = {'ru': {'Повторити': 'Повторить', 'Автомобіль уже викуплений, перевірений за VIN та завантажений у контейнер. ' + S9:
                'Автомобіль уже викуплений, перевірений за VIN та завантажений у контейнер. ' + S9,
-               card_eta.STALE[3] + ' Етапи доставки фіксуються й контролюються.':
+               card_eta.STALE[4] + ' Етапи доставки фіксуються й контролюються.':
                S12 + ' Этапы доставки фиксируются и контролируются.'},
         'uk': {'Повторить': 'Повторити', S12 + ' Этапы доставки фиксируются и контролируются.':
-               card_eta.STALE[3] + ' Етапи доставки фіксуються й контролюються.'},
+               card_eta.STALE[4] + ' Етапи доставки фіксуються й контролюються.'},
         'ka': {S12 + ' Этапы доставки фиксируются и контролируются.':
-               card_eta.STALE[4] + ' მიწოდების ეტაპები ფიქსირდება და კონტროლდება.'}}
+               card_eta.STALE[5] + ' მიწოდების ეტაპები ფიქსირდება და კონტროლდება.'}}
 SCRIPT = '(function(){var dictionaries = ' + json.dumps(DICT, ensure_ascii=False) + ';})();'
 COLUMNS = ('id', 'auto_number', 'vin', 'published', 'model', 'year', 'status', 'eta_manual', 'sea_date_out',
            'opisanie', 'opisanie_uk', 'price_uah')
@@ -98,6 +98,8 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(card_eta.strip('без изменений'), 'без изменений')
         crm = S12.replace(' Ориентировочное', '\nОриентировочное').replace('—', '-').replace('2026 года', '2026  года')
         self.assertEqual(card_eta.strip('• ' + crm + ' Этапы.'), '• Этапы.')
+        crm = S12.replace('паромом', 'морем')
+        self.assertEqual(card_eta.strip('x.\n\n' + crm + ' Этапы.'), 'x.\n\nЭтапы.')
 
     def test_script_edit_touches_only_the_stale_entries(self):
         edited = card_eta.script_edit(SCRIPT)
