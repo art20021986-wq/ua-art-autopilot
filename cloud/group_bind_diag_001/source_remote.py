@@ -119,6 +119,29 @@ def read_lead_desk_source(home=HOME):
     return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'lines': keep[:140]}
 
 
+def read_bot_setup(home=HOME):
+    """Read installed run_all.py / lead_bot.py / team_bot.py registration+token-source lines (PII-safe: structure only,
+    any 20+ char token-like run masked) — to map which app (client lead_bot / internal team_bot) uses which bot."""
+    out = {}
+    pattern = re.compile(r'build_application|ApplicationBuilder|\.token\(|getenv|environ|TOKEN|token\s*=|'
+                         r'def run_bots|клиентск|внутренн|lead_bot|team_bot|username|\.bot\b|register_token|register_pokaz')
+    for fname in ('run_all.py', 'lead_bot.py', 'team_bot.py'):
+        path = Path(home) / fname
+        try:
+            raw = path.read_bytes()
+        except Exception as error:
+            out[fname] = {'present': False, 'error': type(error).__name__}
+            continue
+        lines = raw.decode('utf-8', errors='replace').splitlines()
+        keep = []
+        for i, ln in enumerate(lines):
+            if pattern.search(ln):
+                masked = re.sub(r'[A-Za-z0-9_-]{20,}', '<tok>', ln)
+                keep.append({'n': i + 1, 'ln': masked[:200]})
+        out[fname] = {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'lines': keep[:80]}
+    return out
+
+
 def scan_logs(home=HOME):
     """Best-effort read of the bot log files for lines around the controlled /start (16:0x) mentioning the bind path.
     PII-safe: 7+ digit runs masked, lines truncated; only keyword-matching lines kept."""
@@ -239,6 +262,25 @@ def report(alerts=None, work=None, text=None):
                     out['bot_is_admin'] = role in ('ChatParticipantAdmin', 'ChatParticipantCreator')
             except Exception as error:
                 out['bot_admin_error'] = type(error).__name__
+            # Enumerate the group's BOT members (id/username/admin) — to see if the client bot (holding start_link) is
+            # even in this group, or whether the only bot here is a different one than the client app.
+            try:
+                bots = []
+                if type(entity).__name__ != 'Channel':
+                    full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+                    admins = {p.user_id for p in full.full_chat.participants.participants
+                              if type(p).__name__ in ('ChatParticipantAdmin', 'ChatParticipantCreator')}
+                    for p in full.full_chat.participants.participants:
+                        try:
+                            ent = await client_tg.get_entity(p.user_id)
+                        except Exception:
+                            continue
+                        if getattr(ent, 'bot', False):
+                            bots.append({'id': ent.id, 'username': getattr(ent, 'username', None),
+                                         'is_workbot': ent.id == bot.id, 'admin': p.user_id in admins})
+                out['group_bots'] = bots
+            except Exception as error:
+                out['group_bots_error'] = type(error).__name__
             # Walk recent messages. For each bot reply: PII-safe identity + reply_markup button shape.
             # For each user '/start': did it carry a bot_command entity, and did it address THIS bot?
             msgs = []
@@ -301,6 +343,7 @@ def report(alerts=None, work=None, text=None):
 
     value['alerts_source'] = read_alerts_source()
     value['lead_desk_source'] = read_lead_desk_source()
+    value['bot_setup'] = read_bot_setup()
     value['logs'] = scan_logs()
     value['chat_id_holders'] = scan_chat_id_holders(alerts)
     value.update(asyncio.run(asyncio.wait_for(job(), TIMEOUT)))
