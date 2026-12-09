@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-09T08:27:59Z",
+  "created_at": "2026-12-09T08:25:37Z",
+  "expires_at": "2026-12-09T10:15:37Z",
+  "launch_path": "tasks/launch/AUTO-UATEXTS-INSTALL-20261209-R3-20261209T082537Z.json",
+  "launch_sha256": "413b9b1c22b643b1f77ddffa7969069159829f4de0eff9c94c3176152cf43562",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "uatexts-install-20261209-r3-20261209t082537z",
+  "nonce_reservation_path": "state/autostart_nonces/uatexts-install-20261209-r3-20261209t082537z.json",
+  "nonce_reservation_sha256": "ea6bd9be3e30428598ab3b0d80c7abb41861c297dfb37f27d4da6acbf27d740e",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/UATEXTS-INSTALL-20261209-R3.production.json",
+  "production_approval_sha256": "0d3670976125f850a80d0e4ee5bad002259c2826381776d64aeaa3ab3547cd6b",
+  "production_required": true,
+  "request_path": "tasks/requests/UATEXTS-INSTALL-20261209-R3.json",
+  "request_sha256": "ce25ad888d38c9d5f45f2a2286818e9d01b69b01b1ce4cfefa72edbe057d8dfd",
+  "request_subject_sha256": "d407eae22872879dd72e67d4c2aec16463fd3e18d558ddc12e90052042b1078a",
+  "run_id": "48260923531",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "fe82244c6796800ab03d982df40d88e557dd196a",
+  "status": "CONSUMED",
+  "task_id": "UATEXTS-INSTALL-20261209-R3"
+}
