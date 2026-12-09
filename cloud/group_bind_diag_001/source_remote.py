@@ -69,6 +69,59 @@ def modules():
     return alerts, work, text
 
 
+def read_alerts_source(home=HOME):
+    """Installed ua_lot_alerts.py: sha256 + link_group/link_code bodies (only 7+ digit runs masked, SQL kept) +
+    whether the pre-clear `SET chat_id=NULL WHERE chat_id=?` line exists — to detect drift from the repo copy."""
+    path = Path(home) / 'ua_lot_alerts.py'
+    try:
+        raw = path.read_bytes()
+    except Exception as error:
+        return {'present': False, 'error': type(error).__name__}
+    content = raw.decode('utf-8', errors='replace')
+    lines = content.splitlines()
+
+    def body(name):
+        defre = re.compile(r'^\s*def\s+' + name + r'\b')
+        out = []
+        i = 0
+        while i < len(lines):
+            if defre.match(lines[i]):
+                indent = len(lines[i]) - len(lines[i].lstrip())
+                out.append(lines[i])
+                j = i + 1
+                while j < len(lines) and len(out) < 60:
+                    cur = lines[j]
+                    if cur.strip() and (len(cur) - len(cur.lstrip())) <= indent:
+                        break
+                    out.append(cur)
+                    j += 1
+                break
+            i += 1
+        return [re.sub(r'\d{7,}', '<id>', ln)[:200] for ln in out]
+
+    return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
+            'link_group': body('link_group'), 'link_code': body('link_code'),
+            'has_preclear': bool(re.search(r'chat_id\s*=\s*NULL\s+WHERE\s+chat_id', content, re.I))}
+
+
+def scan_chat_id_holders(alerts):
+    """Which contact rows hold this group's chat_id (either Bot-API form). PII-safe: form/is_vitalik/has_code/id-hash."""
+    targets = {'basic': -KEEP_ID, 'super': -(10 ** 12 + KEEP_ID)}
+    holders = []
+    try:
+        for contact in alerts.contacts():
+            cid = contact.get('chat_id')
+            form = next((k for k, v in targets.items() if cid == v), None)
+            if form:
+                is_vit = bool(contact.get('phone')
+                              and hashlib.sha256(str(contact['phone']).encode()).hexdigest() == PHONE_SHA256)
+                holders.append({'form': form, 'is_vitalik': is_vit, 'has_code': bool(contact.get('code')),
+                                'id_sha8': hashlib.sha256(str(contact.get('id')).encode()).hexdigest()[:8]})
+    except Exception as error:
+        return {'error': type(error).__name__}
+    return {'targets': targets, 'holders': holders}
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
@@ -208,6 +261,8 @@ def report(alerts=None, work=None, text=None):
         finally:
             await client_tg.disconnect()
 
+    value['alerts_source'] = read_alerts_source()
+    value['chat_id_holders'] = scan_chat_id_holders(alerts)
     value.update(asyncio.run(asyncio.wait_for(job(), TIMEOUT)))
     return value
 

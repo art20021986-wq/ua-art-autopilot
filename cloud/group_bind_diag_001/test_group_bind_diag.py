@@ -100,6 +100,49 @@ class ReplyIdentityTests(unittest.TestCase):
         self.assertEqual(set(tag), {'len', 'sha8'})
 
 
+class AlertsSourceAndHoldersTests(unittest.TestCase):
+    def test_source_body_and_preclear(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            (home / 'ua_lot_alerts.py').write_text(
+                "def link_code(contact_id, db=None):\n"
+                "    code = secrets.token_urlsafe(12)\n"
+                "    return code\n"
+                "def link_group(code, chat_id, title, db=None):\n"
+                "    with closing(_connect(db)) as connection, connection:\n"
+                "        row = connection.execute('SELECT * FROM contacts WHERE code = ?').fetchone()\n"
+                "        connection.execute('UPDATE contacts SET chat_id = NULL WHERE chat_id = ?', (int(chat_id),))\n"
+                "    return contact(row['id'])\n")
+            out = remote.read_alerts_source(home)
+            self.assertTrue(out['present'])
+            self.assertTrue(out['has_preclear'])
+            self.assertTrue(any('link_group' in ln for ln in out['link_group']))
+            self.assertTrue(any('link_code' in ln for ln in out['link_code']))
+
+    def test_source_missing_preclear_detected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            (home / 'ua_lot_alerts.py').write_text(
+                "def link_group(code, chat_id, title, db=None):\n"
+                "    row = c.execute('SELECT * FROM contacts WHERE code = ?').fetchone()\n"
+                "    c.execute('UPDATE contacts SET chat_id = ? WHERE id = ?', (int(chat_id), row['id']))\n")
+            out = remote.read_alerts_source(home)
+            self.assertFalse(out['has_preclear'])
+
+    def test_chat_id_holders(self):
+        KEEP = remote.KEEP_ID
+
+        class A:
+            def contacts(self):
+                return [{'id': 1, 'phone': '+100', 'chat_id': -KEEP, 'code': None},
+                        {'id': 2, 'phone': '+200', 'chat_id': -(10 ** 12 + KEEP), 'code': 'x'},
+                        {'id': 3, 'phone': '+300', 'chat_id': None, 'code': None}]
+        out = remote.scan_chat_id_holders(A())
+        forms = sorted(h['form'] for h in out['holders'])
+        self.assertEqual(forms, ['basic', 'super'])
+
+
 class TransportTests(unittest.TestCase):
     def test_run_uses_schedule(self):
         calls = []
