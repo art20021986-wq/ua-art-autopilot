@@ -1,0 +1,882 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4999.024072,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "entry_structure": {
+    "run_all.py": {
+      "bodies": {
+        "run_bots": [
+          "async def run_bots():",
+          "db.init_db()",
+          "_v144_zhurnal(\"<str>\")",
+          "",
+          "# UA-V144 · обработчик диагностики живёт внутри этого процесса",
+          "try:",
+          "import kadry_diagnostiki as _kd144",
+          "_v144_zhurnal(\"<str>\" if _kd144.zapustit_iz_run_all()",
+          "else \"<str>\")",
+          "except Exception as _e144:",
+          "_v144_zhurnal(\"<str>\" % _e144)",
+          "",
+          "apps = []",
+          "",
+          "# --- Клиентский бот ---",
+          "try:",
+          "import lead_bot",
+          "client_app = lead_bot.build_application()",
+          "if client_app:",
+          "apps.append((\"<str>\", client_app))",
+          "except Exception as e:",
+          "logging.error(f\"<str>\", exc_info=True)",
+          "",
+          "# --- Внутренний бот ---",
+          "try:",
+          "import team_bot",
+          "team_app = team_bot.build_application()",
+          "if team_app:",
+          "apps.append((\"<str>\", team_app))",
+          "except Exception as e:",
+          "logging.error(f\"<str>\", exc_info=True)",
+          "",
+          "if not apps:",
+          "logging.error(\"<str>\")",
+          "return",
+          "",
+          "for name, app in apps:",
+          "await app.initialize()",
+          "await app.start()",
+          "await app.updater.start_polling(drop_pending_updates=False)",
+          "logging.info(f\"<str>\")",
+          "_v144_zhurnal(\"<str>\" % name)",
+          "",
+          "logging.info(f\"<str>\")",
+          "_v144_zhurnal(\"<str>\" % len(apps))",
+          "",
+          "try:",
+          "# Держим процесс живым",
+          "while True:",
+          "await asyncio.sleep(<num>)",
+          "finally:",
+          "_v144_zhurnal(\"<str>\")",
+          "for name, app in apps:",
+          "try:",
+          "await app.updater.stop()",
+          "await app.stop()",
+          "await app.shutdown()",
+          "logging.info(f\"<str>\")",
+          "except Exception as e:",
+          "logging.warning(f\"<str>\")",
+          "",
+          ""
+        ]
+      },
+      "builds": [
+        {
+          "line": 92,
+          "snippet": "client_app = lead_bot.build_application()"
+        },
+        {
+          "line": 101,
+          "snippet": "team_app = team_bot.build_application()"
+        }
+      ],
+      "builds_inprocess": true,
+      "bytes": 5823,
+      "defs": [
+        "_v144_zhurnal",
+        "_v144_konec",
+        "_v144_lovushka",
+        "run_bots"
+      ],
+      "imports": [
+        "asyncio",
+        "atexit",
+        "db",
+        "kadry_diagnostiki",
+        "lead_bot",
+        "logging",
+        "os",
+        "sys",
+        "team_bot",
+        "time",
+        "traceback"
+      ],
+      "present": true,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9",
+      "spawns": [],
+      "spawns_child": false
+    },
+    "start_safe.py": {
+      "bodies": {
+        "apply_all": [
+          "def apply_all():",
+          "ok = True",
+          "for func in (",
+          "patch_request_timeouts,",
+          "patch_bot_methods,",
+          "patch_error_handlers,",
+          "patch_register_hook,",
+          "patch_card_html_budget,",
+          "patch_download_cache,",
+          "):",
+          "try:",
+          "func()",
+          "except Exception as e:",
+          "ok = False",
+          "log.warning(\"<str>\", func.__name__, e)",
+          "return ok",
+          "",
+          ""
+        ],
+        "avariynyy_rezhim": [
+          "def avariynyy_rezhim(zhivoy, slomannyy_fayl):",
+          "\"<str>\"\"<str>\"\"<str>\"",
+          "from telegram.ext import ApplicationBuilder",
+          "",
+          "log.warning(\"<str>\", slomannyy_fayl)",
+          "app = ApplicationBuilder().token(zhivoy).build()",
+          "register_token(app)",
+          "",
+          "async def pri_starte(application):",
+          "try:",
+          "hozyain = None",
+          "put = os.path.join(BASE, \"<str>\")",
+          "if os.path.exists(put):",
+          "with open(put, \"<str>\", encoding=\"<str>\") as fh:",
+          "hozyain = int(fh.read().strip())",
+          "if hozyain:",
+          "await application.bot.send_message(",
+          "hozyain,",
+          "\"<str>\"",
+          "\"<str>\"",
+          "\"<str>\" % slomannyy_fayl)",
+          "except Exception as e:",
+          "log.warning(\"<str>\", e)",
+          "",
+          "app.post_init = pri_starte",
+          "app.run_polling(drop_pending_updates=True)",
+          "",
+          ""
+        ],
+        "main": [
+          "def main():",
+          "# UA-TASK084-START-SINGLETON",
+          "import fcntl as _v184_fcntl",
+          "_v184_singleton = open(",
+          "os.path.join(BASE, \"<str>\"), \"<str>\", encoding=\"<str>\")",
+          "try:",
+          "_v184_fcntl.flock(",
+          "_v184_singleton.fileno(), _v184_fcntl.LOCK_EX | _v184_fcntl.LOCK_NB)",
+          "except BlockingIOError:",
+          "log.warning(\"<str>\")",
+          "return",
+          "if not os.path.exists(TARGET):",
+          "log.error(\"<str>\", TARGET)",
+          "raise SystemExit(1)",
+          "",
+          "os.chdir(BASE)",
+          "if BASE not in sys.path:",
+          "sys.path.insert(0, BASE)",
+          "",
+          "novye = pochinit_imena()",
+          "ubrat_musor()",
+          "if novye:",
+          "log.warning(\"<str>\"",
+          "\"<str>\", \"<str>\".join(novye))",
+          "",
+          "apply_all()",
+          "db_clean_split()",
+          "",
+          "# проверяем токены до запуска: один битый больше не роняет обоих",
+          "klient = _token_iz(\"<str>\")",
+          "krm = _token_iz(\"<str>\")",
+          "ok_klient = _zhivoy_token(klient)",
+          "ok_krm = _zhivoy_token(krm)",
+          "",
+          "if ok_krm is False and ok_klient is not False:",
+          "avariynyy_rezhim(klient, \"<str>\")",
+          "return",
+          "if ok_klient is False and ok_krm is not False:",
+          "avariynyy_rezhim(krm, \"<str>\")",
+          "return",
+          "if ok_klient is False and ok_krm is False:",
+          "log.error(\"<str>\")",
+          "",
+          "log.info(\"<str>\")",
+          "",
+          "while True:",
+          "try:",
+          "runpy.run_path(TARGET, run_name=\"<str>\")",
+          "log.warning(\"<str>\")",
+          "except SystemExit:",
+          "raise",
+          "except KeyboardInterrupt:",
+          "raise",
+          "except Exception as e:",
+          "tekst = \"<str>\" % e",
+          "if \"<str>\" in tekst or \"<str>\" in tekst:",
+          "# какой именно токен отвергли — видно в тексте ошибки",
+          "klient = _token_iz(\"<str>\")",
+          "krm = _token_iz(\"<str>\")",
+          "if klient and klient in tekst and krm and krm not in tekst:",
+          "avariynyy_rezhim(krm, \"<str>\")",
+          "return",
+          "if krm and krm in tekst and klient and klient not in tekst:",
+          "avariynyy_rezhim(klient, \"<str>\")",
+          "return",
+          "log.error(\"<str>\"",
+          "\"<str>\")",
+          "time.sleep(60)",
+          "continue",
+          "log.exception(\"<str>\", e)",
+          "time.sleep(10)",
+          "",
+          ""
+        ],
+        "patch_bot_methods": [
+          "def patch_bot_methods():",
+          "\"<str>\"\"<str>\"\"<str>\"",
+          "from telegram import Bot",
+          "from telegram.error import TimedOut, NetworkError, RetryAfter",
+          "",
+          "errors = (TimedOut, NetworkError, RetryAfter)",
+          "",
+          "# ВАЖНО: ExtBot наследуется от Bot. Если обернуть оба класса,",
+          "# повторы вкладываются друг в друга: 4 попытки превращаются в 16.",
+          "# Поэтому Bot трогаем только там, где ExtBot своего метода не имеет.",
+          "ext = None",
+          "try:",
+          "from telegram.ext import ExtBot",
+          "ext = ExtBot",
+          "except Exception:",
+          "ext = None",
+          "",
+          "n = 0",
+          "for name in TEXT_METHODS + MEDIA_METHODS + SILENT_METHODS:",
+          "target = None",
+          "if ext is not None and name in ext.__dict__:",
+          "target = ext",
+          "elif name in Bot.__dict__:",
+          "target = Bot",
+          "if target is None:",
+          "continue",
+          "orig = target.__dict__.get(name)",
+          "if orig is None or getattr(orig, \"<str>\", False):",
+          "continue",
+          "if name in SILENT_METHODS:",
+          "setattr(target, name, _wrap_silent(orig))",
+          "else:",
+          "setattr(target, name, _wrap_send(orig, name in MEDIA_METHODS, errors))",
+          "n += 1",
+          "log.info(\"<str>\", n)",
+          "",
+          ""
+        ],
+        "patch_error_handlers": [
+          "def patch_error_handlers():",
+          "\"<str>\"\"<str>\"\"<str>\"",
+          "from telegram.ext import Application",
+          "from telegram.error import TimedOut, NetworkError",
+          "",
+          "orig = Application.add_error_handler",
+          "if getattr(orig, \"<str>\", False):",
+          "return",
+          "",
+          "def filtered(callback):",
+          "@functools.wraps(callback)",
+          "async def inner(update, context):",
+          "err = getattr(context, \"<str>\", None)",
+          "if isinstance(err, (TimedOut, NetworkError)):",
+          "log.warning(\"<str>\", err)",
+          "return",
+          "return await callback(update, context)",
+          "",
+          "inner._ns_filtered = True",
+          "return inner",
+          "",
+          "@functools.wraps(orig)",
+          "def inner(self, callback, block=True, *args, **kwargs):",
+          "if not getattr(callback, \"<str>\", False):",
+          "callback = filtered(callback)",
+          "try:",
+          "return orig(self, callback, block, *args, **kwargs)",
+          "except TypeError:",
+          "return orig(self, callback)",
+          "",
+          "inner._ns_wrapped = True",
+          "Application.add_error_handler = inner",
+          "log.info(\"<str>\")",
+          "",
+          ""
+        ],
+        "patch_register_hook": [
+          "def patch_register_hook():",
+          "\"<str>\"\"<str>\"\"<str>\"",
+          "from telegram.ext import Application",
+          "",
+          "team_token = \"<str>\"",
+          "path = os.path.join(BASE, \"<str>\")",
+          "if os.path.exists(path):",
+          "try:",
+          "with open(path, \"<str>\", encoding=\"<str>\") as fh:",
+          "team_token = fh.read().strip()",
+          "except Exception:",
+          "team_token = \"<str>\"",
+          "",
+          "orig = Application.initialize",
+          "if getattr(orig, \"<str>\", False):",
+          "return",
+          "",
+          "@functools.wraps(orig)",
+          "async def inner(self, *args, **kwargs):",
+          "result = await orig(self, *args, **kwargs)",
+          "try:",
+          "register_token(self)          # смена токена работает в обоих ботах",
+          "token = getattr(getattr(self, \"<str>\", None), \"<str>\", \"<str>\")",
+          "if not team_token or token == team_token:",
+          "register_pokaz(self)",
+          "except Exception as e:",
+          "log.warning(\"<str>\", e)",
+          "return result",
+          "",
+          "inner._ns_wrapped = True",
+          "Application.initialize = inner",
+          "",
+          ""
+        ],
+        "patch_request_timeouts": [
+          "def patch_request_timeouts():",
+          "\"<str>\"\"<str>\"\"<str>\"",
+          "from telegram.request import HTTPXRequest",
+          "",
+          "orig = HTTPXRequest.__init__",
+          "if getattr(orig, \"<str>\", False):",
+          "return",
+          "",
+          "@functools.wraps(orig)",
+          "def inner(self, *args, **kwargs):",
+          "# ГЛАВНОЕ: по умолчанию соединение с Telegram всего одно.",
+          "# Пока уходит альбом фото, все остальные запросы стоят в очереди",
+          "# и умирают по таймауту. Даём 16 параллельных соединений.",
+          "try:",
+          "size = int(kwargs.get(\"<str>\") or 1)",
+          "except (TypeError, ValueError):",
+          "size = 1",
+          "kwargs[\"<str>\"] = max(size, 16)",
+          "",
+          "kwargs[\"<str>\"] = _bump(kwargs.get(\"<str>\", 5), READ_TIMEOUT)",
+          "kwargs[\"<str>\"] = _bump(kwargs.get(\"<str>\", 5), WRITE_TIMEOUT_TEXT)",
+          "kwargs[\"<str>\"] = _bump(kwargs.get(\"<str>\", 5), CONNECT_TIMEOUT)",
+          "kwargs[\"<str>\"] = _bump(kwargs.get(\"<str>\", 1), POOL_TIMEOUT)",
+          "try:",
+          "return orig(self, *args, **kwargs)",
+          "except TypeError:",
+          "# версия библиотеки не знает таких аргументов — идём как есть",
+          "for k in (",
+          "\"<str>\", \"<str>\", \"<str>\",",
+          "\"<str>\", \"<str>\",",
+          "):",
+          "kwargs.pop(k, None)",
+          "return orig(self, *args, **kwargs)",
+          "",
+          "inner._ns_wrapped = True",
+          "HTTPXRequest.__init__ = inner",
+          "log.info(\"<str>\")",
+          "",
+          ""
+        ]
+      },
+      "builds": [
+        {
+          "line": 962,
+          "snippet": "app.add_handler("
+        },
+        {
+          "line": 1089,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", video_master))"
+        },
+        {
+          "line": 1092,
+          "snippet": "app.add_handler("
+        },
+        {
+          "line": 1097,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", kanal))"
+        },
+        {
+          "line": 1098,
+          "snippet": "app.add_handler(CommandHandler([\"<str>\", \"<str>\"], sostoyanie))"
+        },
+        {
+          "line": 1099,
+          "snippet": "app.add_handler(CommandHandler([\"<str>\", \"<str>\"], cmd))"
+        },
+        {
+          "line": 1100,
+          "snippet": "app.add_handler(CallbackQueryHandler(press, pattern=r\"<str>\"))"
+        },
+        {
+          "line": 1210,
+          "snippet": "app.add_handler(CommandHandler(\"<str>\", token))"
+        },
+        {
+          "line": 1385,
+          "snippet": "app = ApplicationBuilder().token(zhivoy).build()"
+        },
+        {
+          "line": 1405,
+          "snippet": "app.run_polling(drop_pending_updates=True)"
+        }
+      ],
+      "builds_inprocess": true,
+      "bytes": 60667,
+      "defs": [
+        "_bump",
+        "patch_request_timeouts",
+        "inner",
+        "_wrap_send",
+        "inner",
+        "_videos_after_html",
+        "_cache_path",
+        "_cache_get",
+        "_cache_put",
+        "patch_download_cache",
+        "inner",
+        "_doc_bytes",
+        "_karty",
+        "_dopisat_video",
+        "_wrap_silent",
+        "inner",
+        "patch_card_html_budget",
+        "patch_bot_methods",
+        "patch_error_handlers",
+        "filtered",
+        "inner",
+        "inner",
+        "clean_split",
+        "fix_split_text",
+        "db_clean_split",
+        "_rows",
+        "_car_columns",
+        "_ids",
+        "_money",
+        "_dash",
+        "client_text",
+        "_send_client_card",
+        "register_pokaz",
+        "cmd",
+        "press",
+        "sostoyanie",
+        "est",
+        "kanal",
+        "pro_video",
+        "video_master",
+        "video_otvet",
+        "register_token",
+        "vladelec",
+        "token",
+        "chey",
+        "patch_register_hook",
+        "inner",
+        "_v_arhiv",
+        "pochinit_imena",
+        "ubrat_musor",
+        "apply_all",
+        "_zhivoy_token",
+        "_token_iz",
+        "avariynyy_rezhim",
+        "pri_starte",
+        "main"
+      ],
+      "imports": [
+        "asyncio",
+        "card_html",
+        "fcntl",
+        "functools",
+        "hashlib",
+        "json",
+        "logging",
+        "os",
+        "re",
+        "runpy",
+        "shutil",
+        "sqlite3",
+        "sys",
+        "telegram",
+        "telegram.error",
+        "telegram.ext",
+        "telegram.request",
+        "time",
+        "urllib.request",
+        "video_helper"
+      ],
+      "present": true,
+      "sha256": "21aded2b576b36c6cea84b431c691b22eb09105ca5ec13bb6fd0910452c2cbeb",
+      "spawns": [
+        {
+          "line": 1455,
+          "snippet": "runpy.run_path(TARGET, run_name=\"<str>\")"
+        }
+      ],
+      "spawns_child": true
+    }
+  },
+  "mode": "probe",
+  "now": "2026-12-09T10:36:09Z",
+  "remote_write_count": 0,
+  "run_id": "48281924461",
+  "runtime": {
+    "attempts": [
+      {
+        "net_attempts": 0,
+        "other_apps": 0,
+        "result": "NO_CAPTURE",
+        "strategy": "start_safe_main"
+      },
+      {
+        "client_app": true,
+        "dump": {
+          "group_keys": [
+            -9053,
+            -9052,
+            -9051,
+            -4,
+            -3,
+            -2,
+            -1,
+            0
+          ],
+          "groups": [
+            {
+              "count": 3,
+              "group": -9053,
+              "handlers": [
+                {
+                  "callback": "ua_lead_desk.Desk.callback",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_lead_desk.Desk.cancel",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_lead_desk.Desk.message",
+                  "chat_types": [],
+                  "filters": "<<<filters.TEXT and <inverted filters.COMMAND>> or filters.Document.ALL> or filters.PHOTO>",
+                  "type": "MessageHandler"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "group": -9052,
+              "handlers": [
+                {
+                  "callback": "ua_bid_chat.replies",
+                  "chat_types": [
+                    "GROUPS"
+                  ],
+                  "filters": "<<filters.ChatType.GROUPS and filters.REPLY> and <inverted filters.COMMAND>>",
+                  "type": "MessageHandler"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "group": -9051,
+              "handlers": [
+                {
+                  "callback": "ua_lot_alerts_bot.answered",
+                  "chat_types": [
+                    "GROUPS"
+                  ],
+                  "filters": "<<filters.ChatType.GROUPS and <inverted filters.COMMAND>> and <inverted filters.StatusUpdate.ALL>>",
+                  "type": "MessageHandler"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "group": -4,
+              "handlers": [
+                {
+                  "callback": "ua_lot_alerts_bot.start_link",
+                  "chat_types": [
+                    "GROUPS"
+                  ],
+                  "commands": [
+                    "start"
+                  ],
+                  "filters": "<filters.ChatType.GROUPS and filters.Regex(re.compile('<str>'))>",
+                  "type": "CommandHandler"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "group": -3,
+              "handlers": [
+                {
+                  "callback": "ua_order.telegram.CRMAdapter.callback",
+                  "type": "CallbackQueryHandler"
+                }
+              ]
+            },
+            {
+              "count": 9,
+              "group": -2,
+              "handlers": [
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.start",
+                  "chat_types": [],
+                  "commands": [
+                    "order"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.start",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.start",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.start",
+                  "chat_types": [],
+                  "filters": "filters.Regex(re.compile('<str>'))",
+                  "type": "MessageHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.callback",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.webapp",
+                  "chat_types": [],
+                  "filters": "filters.StatusUpdate.WEB_APP_DATA",
+                  "type": "MessageHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.clear",
+                  "chat_types": [],
+                  "commands": [
+                    "cancel",
+                    "cars",
+                    "help",
+                    "mycar",
+                    "start",
+                    "terms"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.clear",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_order.telegram.CustomerAdapter.message",
+                  "chat_types": [],
+                  "filters": "<filters.TEXT and <inverted filters.COMMAND>>",
+                  "type": "MessageHandler"
+                }
+              ]
+            },
+            {
+              "count": 23,
+              "group": -1,
+              "handlers": [
+                {
+                  "callback": "client_ui.start_screen",
+                  "chat_types": [],
+                  "commands": [
+                    "start"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "client_ui.catalog",
+                  "chat_types": [],
+                  "commands": [
+                    "cars"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "client_ui.terms_screen",
+                  "chat_types": [],
+                  "commands": [
+                    "terms"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "client_ui.menu_cb",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.catalog",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.car_screen",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.bron",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.vopros",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.order_start",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.order_answer",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.terms_screen",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.contacts_screen",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.catalog",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.terms_screen",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.contacts_screen",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.order_start",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "client_ui.start_screen",
+                  "chat_types": [],
+                  "commands": [
+                    "help"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "client_ui.catalog",
+                  "chat_types": [],
+                  "commands": [
+                    "mycar"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                },
+                {
+                  "callback": "ua_lot_alerts_bot.ask",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_lot_alerts_bot.like",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_lot_alerts_bot.member",
+                  "type": "ChatMemberHandler"
+                },
+                {
+                  "callback": "ua_bid_chat.put",
+                  "type": "CallbackQueryHandler"
+                },
+                {
+                  "callback": "ua_bid_chat.outcome",
+                  "type": "CallbackQueryHandler"
+                }
+              ]
+            },
+            {
+              "count": 1,
+              "group": 0,
+              "handlers": [
+                {
+                  "callback": "lead_bot.build_application.<locals>._zaglushka",
+                  "chat_types": [],
+                  "commands": [
+                    "start"
+                  ],
+                  "filters": "filters.UpdateType.MESSAGES",
+                  "type": "CommandHandler"
+                }
+              ]
+            }
+          ],
+          "start_command_groups": [
+            -4,
+            -2,
+            -1,
+            0
+          ],
+          "watch_groups": {
+            "_zaglushka": [
+              0
+            ],
+            "start_link": [
+              -4
+            ],
+            "start_screen": [
+              -1,
+              -1
+            ]
+          }
+        },
+        "net_attempts": 0,
+        "other_apps": 0,
+        "patchers_applied_no_arg": [
+          "apply_all",
+          "patch_request_timeouts",
+          "patch_bot_methods",
+          "patch_error_handlers",
+          "patch_card_html_budget",
+          "patch_download_cache",
+          "patch_register_hook"
+        ],
+        "result": "CAPTURED",
+        "strategy": "patched_run_all"
+      }
+    ],
+    "captured_strategy": "patched_run_all"
+  },
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTHDUMP-20261209-R2"
+}
