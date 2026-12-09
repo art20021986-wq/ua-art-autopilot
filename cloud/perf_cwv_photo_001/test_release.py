@@ -1,5 +1,7 @@
 """PERF-CWV-002 candidate: the inject wrapper and the revision on copies of the installed sources."""
+import importlib.util
 from pathlib import Path
+import tempfile
 import unittest
 
 import candidate_builder as builder
@@ -18,6 +20,18 @@ SEO = b"x = 1\nSEO_REVISION = 'PERF-CWV-001'\ny = 2\n"
 OWN = (HERE/'fixtures/ua_own_strip.py').read_bytes()
 
 
+def loaded(source, name):
+    """The built source as a module, from a temporary file."""
+    folder = tempfile.TemporaryDirectory()
+    path = Path(folder.name)/(name + '.py')
+    path.write_bytes(source)
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module._folder = folder
+    return module
+
+
 class Candidate(unittest.TestCase):
     def build(self):
         return builder.build({'site_ge_inject.py': INJECT, 'ua_seo_metadata.py': SEO, 'ua_own_strip.py': OWN}, {})
@@ -33,14 +47,13 @@ class Candidate(unittest.TestCase):
         text = self.build()['site_ge_inject.py'].decode()
         self.assertTrue(text.startswith(INJECT.decode().rstrip('\n')))
         self.assertTrue(text.endswith(builder.INJECT_TAIL))
-        scope = {}
-        exec(text, scope)
+        module = loaded(text.encode(), 'built_site_ge_inject')
         import ua_light_photo
         page = '<a class="catalog-photo" href="x"><img src="/video/foto/UA-0001/001.jpg"></a>'
         original = ua_light_photo.ensure
         ua_light_photo.ensure = lambda r, w, b: [('/video/opt/w/a-%d.webp' % x, x) for x in w]
         try:
-            self.assertIn('data-ua-light="1"', scope['inject_html'](page))
+            self.assertIn('data-ua-light="1"', module.inject_html(page))
         finally:
             ua_light_photo.ensure = original
 
@@ -54,14 +67,13 @@ class Candidate(unittest.TestCase):
         self.assertEqual(new.count('ua_light_photo.apply(render('), 1)
 
     def test_own_strip_output_gets_copies(self):
-        import types, sys, ua_light_photo
-        scope = {'__name__': 'own'}
-        exec(self.build()['ua_own_strip.py'].decode(), scope)
+        import ua_light_photo
+        module = loaded(self.build()['ua_own_strip.py'], 'built_ua_own_strip')
         card = ('<a class="kt-item kt-own" href="x"><span>l</span><img src="https://www.uaart.com.ua/video/foto/'
                 'UA-0001/001.jpg" width="240"></a>')
-        scope['render'] = lambda own, ticker: card
-        scope['cars'] = lambda page, catalog, collect: []
-        scope['_modules'] = lambda root: (None, None, None)
+        module.render = lambda own, ticker: card
+        module.cars = lambda page, catalog, collect: []
+        module._modules = lambda root: (None, None, None)
         import tempfile, pathlib
         with tempfile.TemporaryDirectory() as root:
             (pathlib.Path(root)/'video').mkdir()
@@ -69,7 +81,7 @@ class Candidate(unittest.TestCase):
             original = ua_light_photo.ensure
             ua_light_photo.ensure = lambda r, w, b: [('/video/opt/w/a-%d.webp' % x, x) for x in w]
             try:
-                self.assertIn('data-ua-light="1"', scope['build'](root))
+                self.assertIn('data-ua-light="1"', module.build(root))
             finally:
                 ua_light_photo.ensure = original
 
