@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T05:44:03Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T05:44:03Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T05:50:14Z",
+  "heartbeat_at": "2026-12-09T05:50:14Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48237971710",
     "task_id": "CARD-ETA-GE-PREFLIGHT-20261209",
     "task_sha256": "dfcb7a686b0ccb2e49960d8fad4fda181248f0cc1994f075f2ed3c04c04d1bbe"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-70ffd01b834d9d7d-ff2b04869e5c35eb",
   "receipt_path": "state/receipts/CARD-ETA-GE-PREFLIGHT-20261209.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "cd6053453b05960a75720e0d5b4b414661323d9f40cac452643b3da87691ae2e",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CARD-ETA-GE-PREFLIGHT-20261209.json",
   "request_sha256": "dfcb7a686b0ccb2e49960d8fad4fda181248f0cc1994f075f2ed3c04c04d1bbe",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "387079699900fece41e819bdcf6ae8f277495944",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90684907520,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 67108864,
+    "status": "PASS",
+    "usage_percent": 41.48
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T05:44:03Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "bf37ab0df9917e6906fda5b2c332daa24fa1dbd2bab39b0ebfa9d60b36ef8ec9",
+    "file_sha256": {
+      "cloud/card_eta_ge_001/card_eta.py": "9ff9a9f6bbecca72a61e8fa3421ec11f213ed0363d649e8679c36a31f667e890",
+      "cloud/card_eta_ge_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/card_eta_ge_001/deployment_bootstrap.py": "fa28c394f8fa8950b6486f0d15c63ddf5c60f920a13759f19a0dcfc46701eaa3",
+      "cloud/card_eta_ge_001/deployment_remote.py": "af041fbf3cdaeb4a5a39027995b852c6b926fd58c5612d77030cb7488ed3d110",
+      "cloud/card_eta_ge_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/card_eta_ge_001/deployment_transport.py": "8f0c50e3fe1732b93d59304936ccd0703d6a6fe25b948738f9074feab2a73577",
+      "cloud/card_eta_ge_001/make_release.py": "d5f998583f79b31637c6078d3c5890c5799ff9b0de893062faf37a673887637d",
+      "cloud/card_eta_ge_001/release_constants.py": "539e09cd975479358548f20dab21fb24b435b59c58c38ffbb8e946fe689599b4",
+      "cloud/card_eta_ge_001/test_card_eta.py": "1932ec5748f36c0621ce45739411e8b3a46a80c763a2a60da6779ea9e7ef7d8b"
+    }
+  },
+  "updated_at": "2026-12-09T05:50:14Z"
 }
