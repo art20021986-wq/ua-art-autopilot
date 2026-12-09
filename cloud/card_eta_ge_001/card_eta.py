@@ -8,6 +8,7 @@ Cards are identified by VIN; every other field and row stays as it is.
 """
 import datetime
 import json
+import re
 
 CARDS = {'UA-0009': 'KNAGU416BJA242741', 'UA-0010': 'KNAGU416BKA324445', 'UA-0012': 'KNAGU416BJA244187'}
 TEXT_CARDS = ('UA-0009', 'UA-0012')
@@ -46,14 +47,46 @@ def parse_date(value):
     return None
 
 
+def pattern(sentence):
+    """The sentence as the CRM may keep it: any run of spaces/line breaks, any dash, for the reviewed words."""
+    parts = []
+    for char in sentence:
+        if char == ' ':
+            parts.append(r'\s+')
+        elif char in '—–-':
+            parts.append('[—–-]')
+        else:
+            parts.append(re.escape(char))
+    return re.compile(''.join(parts).replace(r'\s+\s+', r'\s+'))
+
+
+PATTERNS = tuple(pattern(sentence) for sentence in STALE)
+
+
 def strip(text):
     """The text without the stale sentences; one neighbouring space goes with each, nothing else changes."""
-    for sentence in STALE:
-        for form in (' ' + sentence, sentence + ' ', sentence):
-            if form in text:
-                text = text.replace(form, '')
+    for compiled in PATTERNS:
+        while True:
+            found = compiled.search(text)
+            if not found:
                 break
+            start, end = found.span()
+            if start > 0 and text[start - 1] == ' ':
+                start -= 1
+            elif text[end:end + 1] == ' ':
+                end += 1
+            text = text[:start] + text[end:]
     return text
+
+
+def excerpt(value):
+    """Where a stale date still is in a field (for the preview report)."""
+    text = str(value)
+    for mark in LEFTOVER:
+        if mark in text:
+            i = text.index(mark)
+            return text[max(i - 220, 0):i + 80]
+    return ''
 
 
 def card(rows, number):
@@ -103,8 +136,8 @@ def plan_for(rows, today):
             edits = text_changes(row)
             changes += edits
             after = dict(row, **{c['field']: c['after'] for c in edits})
-            found = sorted(f for f, v in after.items() if f not in IDENTITY + (ETA_FIELD,)
-                           and any(mark in str(v) for mark in LEFTOVER))
+            found = {f: excerpt(v) for f, v in after.items() if f not in IDENTITY + (ETA_FIELD,)
+                     and any(mark in str(v) for mark in LEFTOVER)}
             if found:
                 leftover[number] = found
     return {'changes': changes, 'context': context, 'leftover': leftover}
