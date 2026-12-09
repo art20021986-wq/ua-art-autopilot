@@ -7,21 +7,23 @@
   "created_at": "2026-12-09T05:51:41Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-09T05:51:41Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-09T05:55:01Z",
+  "heartbeat_at": "2026-12-09T05:55:01Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48238098941",
     "task_id": "GRPRECON-20261209",
     "task_sha256": "fd677528c348ee5589ee32e3d6c6b0269974fe88b78a6aaaf3b09f103e7ca8bb"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-43d852672f32a028-932f5b460a2ab7ab",
   "receipt_path": "state/receipts/GRPRECON-20261209.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "7562173e12e2ede12b488b0a93c8d70fed47e5d32c55062e86570f4e38ad6e97",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GRPRECON-20261209.json",
   "request_sha256": "fd677528c348ee5589ee32e3d6c6b0269974fe88b78a6aaaf3b09f103e7ca8bb",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "728185f0cc66b79f3dd557caa3ccd985e4b87202",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 94353190912,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.114
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-09T05:51:41Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "0fdc66197038bb7d854542f35862733a43524aff276c97ee4c283602e60c63e5",
+    "file_sha256": {
+      "cloud/group_recon_001/bootstrap.py": "e7156cbd4bc51780ec49a013e097ac27217fa59aa8d047677c4c39a46539ac97",
+      "cloud/group_recon_001/make_request.py": "8b6e5024bfa6cf550bee849e95838fcc1e4975bac1e10195138475d3c2af9940",
+      "cloud/group_recon_001/source_remote.py": "4809b44270119ae0563961a116f373a161b9314aaed9f2367707e9cd36a046cf",
+      "cloud/group_recon_001/test_group_recon.py": "1989fc8af15b5c5ed6b4f7739075433f0b0c9b769db7a6d9ecdd841d5f5253ce",
+      "cloud/group_recon_001/transport.py": "3169d49d17e643049dc4dbb5324aa1ff50cb3ee567ed5978dc95479468d569f9"
+    }
+  },
+  "updated_at": "2026-12-09T05:55:01Z"
 }
