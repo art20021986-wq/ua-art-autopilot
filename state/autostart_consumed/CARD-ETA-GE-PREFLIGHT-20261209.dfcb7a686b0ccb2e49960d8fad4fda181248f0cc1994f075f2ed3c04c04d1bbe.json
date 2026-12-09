@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-09T05:42:59Z",
+  "created_at": "2026-12-09T05:41:42Z",
+  "expires_at": "2026-12-09T07:31:42Z",
+  "launch_path": "tasks/launch/AUTO-CARD-ETA-GE-PREFLIGHT-20261209-20261209T054142Z.json",
+  "launch_sha256": "4f5bcc74157c332e9e90ce0c3f906385e09d222519d94ba329161fe645be2ff0",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "card-eta-ge-preflight-20261209-20261209t054142z",
+  "nonce_reservation_path": "state/autostart_nonces/card-eta-ge-preflight-20261209-20261209t054142z.json",
+  "nonce_reservation_sha256": "b3d377d9feaa30922b4e6653b70cc137f99a3a056e93020e4fe9a966d1c141fe",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CARD-ETA-GE-PREFLIGHT-20261209.json",
+  "request_sha256": "dfcb7a686b0ccb2e49960d8fad4fda181248f0cc1994f075f2ed3c04c04d1bbe",
+  "request_subject_sha256": "",
+  "run_id": "48237971710",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "4a37560b42d50f4116433eaf3460b3fbb27ac0f6",
+  "status": "CONSUMED",
+  "task_id": "CARD-ETA-GE-PREFLIGHT-20261209"
+}
