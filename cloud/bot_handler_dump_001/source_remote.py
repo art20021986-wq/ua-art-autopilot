@@ -214,38 +214,57 @@ def _install_guards(holder):
     async def noop_async(self, *a, **k):
         return None
 
-    # Capture at the first app-level call that carries the Application and runs after handlers are registered.
-    # initialize() is always awaited first in PTB's run sequence; for the client app we grab it and stop, for any
-    # other app (start_safe's emergency bot, the team bot) we no-op so execution proceeds to the client app.
-    async def capture_async(self, *a, **k):
-        if _is_client_app(self):
-            holder['app'] = self
-            raise _Captured(self)
+    # Track every Application built, so we can resolve the one about to poll from its updater.
+    holder.setdefault('all_apps', [])
+    _orig_init = Application.__init__
+
+    def tracking_init(self, *a, **k):
+        _orig_init(self, *a, **k)
+        try:
+            holder['all_apps'].append(self)
+        except Exception:
+            pass
+    Application.__init__ = tracking_init
+
+    def _grab(app):
+        holder['app'] = app
+        raise _Captured(app)
+
+    def _noop_count():
         holder['other_apps'] += 1
         holder['noop_polls'] += 1
         if holder['noop_polls'] > 8:
             raise _Captured(holder.get('app'))
-        return None
 
+    # Capture at the LATEST point before the bot goes online (run_polling / Updater.start_polling), so any handler
+    # changes run_bots makes AFTER initialize are included. initialize/start are no-ops (offline). For the async
+    # updater path (PTB v20, where Updater has no back-ref to its Application) we resolve the app via app.updater.
     def capture_sync(self, *a, **k):
         if _is_client_app(self):
-            holder['app'] = self
-            raise _Captured(self)
-        holder['other_apps'] += 1
-        holder['noop_polls'] += 1
-        if holder['noop_polls'] > 8:
-            raise _Captured(holder.get('app'))
+            _grab(self)
+        _noop_count()
         return None
 
-    Application.initialize = capture_async
+    async def capture_updater(self, *a, **k):
+        owner = None
+        for app in holder.get('all_apps', []):
+            if getattr(app, 'updater', None) is self:
+                owner = app
+                break
+        if owner is not None and _is_client_app(owner):
+            _grab(owner)
+        _noop_count()
+        return None
+
     Application.run_polling = capture_sync
     Application.run_webhook = capture_sync
-    for name in ('start', 'stop', 'shutdown'):
+    for name in ('initialize', 'start', 'stop', 'shutdown'):
         if hasattr(Application, name):
             setattr(Application, name, noop_async)
     try:
         from telegram.ext import Updater
-        for name in ('start_polling', 'initialize', 'start', 'stop', 'shutdown'):
+        Updater.start_polling = capture_updater
+        for name in ('initialize', 'start', 'stop', 'shutdown'):
             if hasattr(Updater, name):
                 setattr(Updater, name, noop_async)
     except Exception:
