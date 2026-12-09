@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BINDDIAG-20261209-R12.37dc58ba7a10d132d560aa18ed5c7e6e7a0fd7c8cf3df69968d8e6861337410a.json",
+  "autostart_ledger_sha256": "33a127af50558ce5d4c29496289e8de040e7ec22973da61349afd57a5c01af37",
+  "autostart_source_commit": "de8d1a3afac68e59b88f603c6a0a83c74931d2e3",
+  "created_at": "2026-12-09T18:38:16Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T18:38:16Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48375752171",
+    "task_id": "BINDDIAG-20261209-R12",
+    "task_sha256": "37dc58ba7a10d132d560aa18ed5c7e6e7a0fd7c8cf3df69968d8e6861337410a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-3cd36cc7dd01b833-a9bdd523be2310a6",
+  "receipt_path": "state/receipts/BINDDIAG-20261209-R12.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/BINDDIAG-20261209-R12.json",
+  "request_sha256": "37dc58ba7a10d132d560aa18ed5c7e6e7a0fd7c8cf3df69968d8e6861337410a",
+  "resource_locks": [
+    "READ_ONLY:3cd36cc7dd01b833"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "9e9a317ed3d32ba041afffc530040c10d61a07b1",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T18:38:16Z"
+}
