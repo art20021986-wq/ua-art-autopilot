@@ -93,7 +93,7 @@ class LogProbeTests(unittest.TestCase):
                 "2026-12-09 08:48:10 client_ui start_screen group=-1 token=123456789012\n"
                 "2026-12-09 08:48:11 noise line without markers\n")
             (home / 'vitrina_log.txt').write_text(
-                "2026-12-09 09:20:19 vitrina answered /start from 987654321 'Привіт Віталій'\n")
+                "2026-12-09 12:56:19 vitrina answered /start from 987654321 'Привіт Віталій'\n")
             markers = remote.log_markers(home / 'zapusk_log.txt')['marker_lines']
             joined = '\n'.join(markers)
             self.assertIn('group=-4', joined)       # group numbers kept
@@ -112,9 +112,9 @@ class WindowEventsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             log = Path(temp) / 'svyaz_log.txt'
             log.write_text(
-                "2026-12-09 09:20:18 start_link привязка: неверный код bad_code, клиент Віталій 987654321\n"
-                "2026-12-09 09:20:19 ApplicationHandlerStop\n"
-                "2026-12-08 09:20:18 other day must be ignored\n")
+                "2026-12-09 12:56:18 start_link привязка: неверный код bad_code, клиент Віталій 987654321\n"
+                "2026-12-09 12:56:19 ApplicationHandlerStop\n"
+                "2026-12-08 12:56:18 other day must be ignored\n")
             res = remote.window_events(log)
             self.assertEqual(len(res['events']), 2)   # only 2026-12-09 lines in window
             kws0 = res['events'][0]['kws']
@@ -131,8 +131,8 @@ class WindowContentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             log = Path(temp) / 'svyaz_log.txt'
             log.write_text(
-                "2026-12-09 09:20:11 привязка не выполнена: OperationalError('database is locked') client 12345678\n"
-                "2026-12-09 09:25:00 outside window\n")
+                "2026-12-09 12:56:11 привязка не выполнена: OperationalError('database is locked') client 12345678\n"
+                "2026-12-09 12:59:00 outside window\n")
             res = remote.window_content(log)
             self.assertEqual(len(res['lines']), 1)
             line = res['lines'][0]
