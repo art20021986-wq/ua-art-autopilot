@@ -277,10 +277,39 @@ def window_events(path, date='2026-12-09', lo='09:20:05', hi='09:20:30', cap=120
     return {'exists': True, 'size': size, 'truncated_tail': size > max_bytes, 'events': events}
 
 
+def window_content(path, date='2026-12-09', lo='09:20:05', hi='09:20:20', cap=60, max_bytes=8_000_000):
+    """Masked line CONTENT for the /start window (to read the exception class/message). mask_log strips quoted
+    strings and 7+ digit ids; group numbers and exception class names remain. Used only for the link/security logs."""
+    try:
+        size = path.stat().st_size
+    except Exception as error:
+        return {'exists': False, 'error': type(error).__name__}
+    try:
+        with path.open('rb') as handle:
+            if size > max_bytes:
+                handle.seek(-max_bytes, os.SEEK_END)
+            raw = handle.read()
+        text = raw.decode('utf-8', errors='replace')
+    except Exception as error:
+        return {'exists': True, 'size': size, 'error': type(error).__name__}
+    out = []
+    for line in text.splitlines():
+        tsm = LOG_TS.search(line)
+        if not tsm or tsm.group(1) != date or not (lo <= tsm.group(2) <= hi):
+            continue
+        out.append(mask_log(line))
+        if len(out) >= cap:
+            break
+    return {'exists': True, 'size': size, 'lines': out}
+
+
 def report(home=HOME):
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0}
     value['recent_files'] = recent_files(home)
     value['start_window'] = {name: window_events(home / name) for name in WINDOW_LOGS}
+    # Masked CONTENT of the link/security logs around our /start, to read the exception text.
+    value['window_content'] = {name: window_content(home / name)
+                               for name in ('svyaz_log.txt', 'bezopasnost_log.txt', 'otvet_log.txt')}
     # Live-process logs: the real startup registration + which handler logged our /start.
     value['startup_log'] = {name: log_markers(home / name) for name in ('zapusk_log.txt', 'run_all_log.txt',
                                                                          'svyaz_log.txt')}
