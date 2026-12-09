@@ -16,6 +16,14 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "1fb7da0e9b99594d"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-09T05:30:02Z",
+      "by": "coordinator",
+      "rule": "cloud/coordinator.md rule 9 (read-only STANDARD stuck claim; site/CRM not written)",
+      "message": "Terminally closed stalled STANDARD read-only preview (always-on slot contention on run 48234712332). production_required=false, critical gate NOT_REQUIRED, no receipt produced, no site/CRM write. Superseded by R2.",
+      "reconciliation": "state/reconciliations/UATEXTS-PREFLIGHT-20261209.48234712332.authenticated-evidence.json"
     }
   ],
   "heartbeat_at": "2026-12-09T05:18:21Z",
@@ -35,13 +43,11 @@
   "receipt_validation_status": "PENDING",
   "request_path": "tasks/requests/UATEXTS-PREFLIGHT-20261209.json",
   "request_sha256": "4536313583ae309547d24a72d900a20552983cdddc76d25084d71af5ba8d2934",
-  "resource_locks": [
-    "PATH_SCOPE:8d177191ad45436c"
-  ],
+  "resource_locks": [],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "750e7aea7e21e2e3ca514b33545f7670df125567",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "FAILED",
   "updated_at": "2026-12-09T05:26:44Z"
 }
