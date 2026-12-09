@@ -1,0 +1,58 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/TURBO-POST-20261209.ec0631877e24d93e631af1f9d0217d9948be59d41ab8170720abeaf8f87c162e.json",
+  "autostart_ledger_sha256": "2ff6ede3faf8e039fd30d181f1cd78bf131e197b1f69e166960d887d2d844516",
+  "autostart_source_commit": "557633dec3af14c35c532d9f36e879bd68ea80c1",
+  "created_at": "2026-12-09T11:50:22Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-09T11:57:00Z",
+  "heartbeat_at": "2026-12-09T11:57:00Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "48295105225",
+    "task_id": "TURBO-POST-20261209",
+    "task_sha256": "ec0631877e24d93e631af1f9d0217d9948be59d41ab8170720abeaf8f87c162e"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-03fd75f24333be7c-2f382e28b551ccbf",
+  "receipt_path": "state/receipts/TURBO-POST-20261209.json",
+  "receipt_sha256": "f734025862302762485e81b93edb11a8164f86da40155aab669e957417271cac",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/TURBO-POST-20261209.json",
+  "request_sha256": "ec0631877e24d93e631af1f9d0217d9948be59d41ab8170720abeaf8f87c162e",
+  "resource_locks": [
+    "PATH_SCOPE:03fd75f24333be7c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "6a0f57f5647b38d42c8265248dbb695b0c8100ea",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90673356800,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.488
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "b1e8410ec3357365e92edfa57ca140fbc6beb33a66a0638c03c22487968c48b6",
+    "file_sha256": {
+      "cloud/turbo_post_001/ad.py": "5f8eb63ae9737cd0352167c3e8dc762057ef68b7436e7279812f53d2639d335d",
+      "cloud/turbo_post_001/bootstrap.py": "6ae22a49dba4d2c6832e1ea76fb861da3d01fc19af3ecfebe15abe0681d33581",
+      "cloud/turbo_post_001/make_request.py": "4c0e4e35329f7a9376121ad9926d56a5b5bbc860f48d17ef72944ddde4851b84",
+      "cloud/turbo_post_001/source_remote.py": "75acf28ec825088349c7c7ef403ac1a9c8fc7e45d97d9baf4238a753d5a3aa32",
+      "cloud/turbo_post_001/test_turbo_post.py": "8ad5caff40147a97746543dcaeabc56538f7735e1f9dea1d08d2a93e6e52c122",
+      "cloud/turbo_post_001/transport.py": "567967f75be75dec1022c41f5497c653ac861f210f2afcbd7674c0b1f9fc3176"
+    }
+  },
+  "updated_at": "2026-12-09T11:57:00Z"
+}
