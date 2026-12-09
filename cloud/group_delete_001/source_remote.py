@@ -61,11 +61,18 @@ def report(work=None):
         await client_tg.connect()
         out = {'work': 'on', 'remote_write_count': 0, 'groups': []}
         try:
+            # Resolve each target via iter_dialogs (a bare id is not a usable InputPeer for a basic group).
+            found = {}
+            async for dialog in client_tg.iter_dialogs(limit=400):
+                try:
+                    if getattr(dialog, 'is_group', False) and int(dialog.entity.id) in TARGETS:
+                        found[int(dialog.entity.id)] = dialog.entity
+                except Exception:
+                    continue
             for gid in TARGETS:
                 rec = {'id': gid}
-                try:
-                    entity = await client_tg.get_entity(gid)
-                except Exception:
+                entity = found.get(gid)
+                if entity is None:
                     rec['present'] = False
                     rec['deleted'] = False
                     out['groups'].append(rec)
@@ -93,11 +100,14 @@ def report(work=None):
                         await client_tg(functions.messages.DeleteChatRequest(chat_id=entity.id))
                     out['remote_write_count'] += 1
                     rec['deleted'] = True
-                    gone = False
-                    try:
-                        await client_tg.get_entity(gid)
-                    except Exception:
-                        gone = True
+                    gone = True
+                    async for dialog in client_tg.iter_dialogs(limit=400):
+                        try:
+                            if getattr(dialog, 'is_group', False) and int(dialog.entity.id) == gid:
+                                gone = False
+                                break
+                        except Exception:
+                            continue
                     rec['verified_gone'] = gone
                 except Exception as error:
                     rec['deleted'] = False
