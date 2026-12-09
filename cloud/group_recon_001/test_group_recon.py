@@ -39,7 +39,7 @@ class FakeWork:
 
 class HelperTests(unittest.TestCase):
     def test_tokens_drops_short(self):
-        self.assertEqual(remote._tokens('Олійник Віталій'), ['Олійник', 'Віталій'])
+        self.assertEqual(remote._tokens('Петренко Петро'), ['Петренко', 'Петро'])
 
     def test_old_brand_description(self):
         self.assertTrue(remote._old_brand('UA ART COMPANY · автомобили из Кореи', 'desc'))
@@ -53,17 +53,17 @@ class ReportTests(unittest.TestCase):
         remote.PHONE_SHA256 = hashlib.sha256(PHONE.encode()).hexdigest()
 
     def test_contact_found_and_no_raw_name_or_title(self):
-        out = remote.report(alerts=FakeAlerts('Олійник Віталій'), work=FakeWork(),
+        out = remote.report(alerts=FakeAlerts('Петренко Петро'), work=FakeWork(),
                             text=type('T', (), {'DESCRIPTION': 'd'}))
         self.assertEqual(out['contact_matches'], 1)
         self.assertEqual(out['work'], 'off')          # no session -> no network, safe
         blob = json.dumps(out, ensure_ascii=False)
-        self.assertNotIn('Олійник', blob)             # raw name never in report
+        self.assertNotIn('Петренко', blob)             # raw name never in report
         self.assertNotIn(PHONE, blob)
 
     def test_no_contact_fails_cleanly(self):
         remote.PHONE_SHA256 = 'f' * 64
-        out = remote.report(alerts=FakeAlerts('Олійник Віталій'), work=FakeWork(),
+        out = remote.report(alerts=FakeAlerts('Петренко Петро'), work=FakeWork(),
                             text=type('T', (), {'DESCRIPTION': 'd'}))
         self.assertEqual(out['status'], 'FAIL')
         self.assertEqual(out['error'], 'CONTACT_MATCHES')
