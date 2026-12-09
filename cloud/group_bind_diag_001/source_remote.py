@@ -104,6 +104,44 @@ def read_alerts_source(home=HOME):
             'has_preclear': bool(re.search(r'chat_id\s*=\s*NULL\s+WHERE\s+chat_id', content, re.I))}
 
 
+def read_lead_desk_source(home=HOME):
+    """Installed ua_lead_desk.py: sha256 + the registration / handler-filter lines (PII-safe: code only, 7+ digit runs
+    masked) — to see whether Desk.message catches bot commands and at what group it registers (min(handlers)-1)."""
+    path = Path(home) / 'ua_lead_desk.py'
+    try:
+        raw = path.read_bytes()
+    except Exception as error:
+        return {'present': False, 'error': type(error).__name__}
+    lines = raw.decode('utf-8', errors='replace').splitlines()
+    pattern = re.compile(r'def register|first_group|min\(.*handler|add_handler|MessageHandler|CommandHandler|'
+                         r'CallbackQueryHandler|TypeHandler|filters\.|ApplicationHandlerStop|group\s*=|desk\.register')
+    keep = [{'n': i + 1, 'ln': re.sub(r'\d{7,}', '<id>', ln)[:200]} for i, ln in enumerate(lines) if pattern.search(ln)]
+    return {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'lines': keep[:140]}
+
+
+def scan_logs(home=HOME):
+    """Best-effort read of the bot log files for lines around the controlled /start (16:0x) mentioning the bind path.
+    PII-safe: 7+ digit runs masked, lines truncated; only keyword-matching lines kept."""
+    keys = re.compile(r'start_link|привязк|подключен|bad_code|handlerdiag|автопоиск|lead_desk|Desk|HandlerStop|/start',
+                      re.I)
+    out = {}
+    try:
+        for p in sorted(Path(home).glob('*')):
+            if not p.is_file() or 'log' not in p.name.lower():
+                continue
+            try:
+                txt = p.read_text('utf-8', errors='replace')
+            except Exception:
+                continue
+            hits = [re.sub(r'\d{7,}', '<id>', ln)[:200] for ln in txt.splitlines()[-600:]
+                    if ('2026-12-09T16' in ln or '2026-12-09 16' in ln) and keys.search(ln)]
+            if hits:
+                out[p.name] = hits[-25:]
+    except Exception as error:
+        out['error'] = type(error).__name__
+    return out
+
+
 def scan_chat_id_holders(alerts):
     """Which contact rows hold this group's chat_id (either Bot-API form). PII-safe: form/is_vitalik/has_code/id-hash."""
     targets = {'basic': -KEEP_ID, 'super': -(10 ** 12 + KEEP_ID)}
@@ -262,6 +300,8 @@ def report(alerts=None, work=None, text=None):
             await client_tg.disconnect()
 
     value['alerts_source'] = read_alerts_source()
+    value['lead_desk_source'] = read_lead_desk_source()
+    value['logs'] = scan_logs()
     value['chat_id_holders'] = scan_chat_id_holders(alerts)
     value.update(asyncio.run(asyncio.wait_for(job(), TIMEOUT)))
     return value
