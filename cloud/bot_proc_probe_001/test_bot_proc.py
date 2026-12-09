@@ -70,6 +70,20 @@ class ParseLogTests(unittest.TestCase):
             self.assertNotIn('380991112233', blob)
 
 
+class RecentFilesTests(unittest.TestCase):
+    def test_recent_only_and_digits_masked(self):
+        import os
+        import time
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            (home / 'client_99999.json').write_text('x')
+            (home / 'stale.lock').write_text('')
+            os.utime(home / 'stale.lock', (time.time() - 99999, time.time() - 99999))
+            names = [e['name'] for e in remote.recent_files(home)]
+            self.assertIn('client_<n>.json', names)   # digits masked
+            self.assertNotIn('stale.lock', names)      # too old, excluded
+
+
 class TransportTests(unittest.TestCase):
     def test_run_uses_schedule(self):
         calls = []

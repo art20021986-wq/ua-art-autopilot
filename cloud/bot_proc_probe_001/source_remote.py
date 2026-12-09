@@ -135,8 +135,31 @@ def parse_log(path, tail_bytes=200000):
     return result
 
 
+def recent_files(home, max_age=18000, cap=80):
+    """Top-level files touched in the last ~5h: shows what the LIVE process is actually writing since the restart.
+    Normal mode (run_all) touches lead_bot/ua_lot_alerts/team_bot/kadry artifacts; emergency mode touches only
+    start_safe's own. PII-safe: masked filenames + mtime + size only (4+ digit runs masked), never file contents."""
+    cutoff = time.time() - max_age
+    out = []
+    try:
+        for entry in home.iterdir():
+            try:
+                if not entry.is_file():
+                    continue
+                st = entry.stat()
+                if st.st_mtime >= cutoff:
+                    out.append({'name': LONGNUM.sub('<n>', entry.name), 'mtime': stamp(st.st_mtime), 'size': st.st_size})
+            except Exception:
+                continue
+    except Exception as error:
+        return [{'error': type(error).__name__}]
+    out.sort(key=lambda x: x.get('mtime', ''))
+    return out[:cap]
+
+
 def report(home=HOME):
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0}
+    value['recent_files'] = recent_files(home)
     try:
         value['uptime_proc'] = stat_file(Path('/proc/uptime'))
     except Exception:
