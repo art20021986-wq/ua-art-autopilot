@@ -1,26 +1,24 @@
 """BOTHDUMP read-only probe: build the LIVE bot Application in-process and dump app.handlers groups.
 
 Why: GROUP-LINK-FIX-001 (fixed group -10000) and -002 (min(handlers)-1) both lose to the storefront /start in the
-LIVE bot, yet a bare build_application() had start_link winning. The live process is `python3.10 start_safe.py`, whose
-real assembly (start_safe -> run_all -> ...) differs from build_application(). Static reading (BOTSCHED3) showed the
-storefront (client_ui.start_screen, no chat filter) registers in lead_bot BEFORE ua_lot_alerts_bot.start_link, but
-the live order is unknown. This probe measures the TRUTH: it runs the real entrypoint far enough to assemble the
-telegram Application, then reads Application.handlers = {group: [handler, ...]} and reports, per group, each handler's
-type, callback (module.qualname), command name(s) and chat-type filter. From that we see which handler group holds
-start_link vs start_screen vs _zaglushka and who is lowest (runs first).
+LIVE bot, yet a bare build_application() had start_link winning. The live process is `python3.10 start_safe.py`, which
+applies monkeypatches and then runpy-runs the real target (run_all.py -> lead_bot.build_application()). R1 captured the
+run_all-DIRECT client app (start_link at -4, storefront start_screen at -1, _zaglushka at 0) but could not capture the
+start_safe-PATCHED client app. R2 adds: masked bodies of start_safe's patch/main functions (to see whether
+patch_register_hook re-orders handlers), and a client-app-targeted capture that survives start_safe's startup by
+treating network as a soft outage.
 
-SAFETY — this never runs the bot, never sends Telegram, never touches the network, never spawns a process, never
+SAFETY — never runs the bot online, never sends Telegram, never touches the network, never spawns a process, never
 writes the site/CRM:
-  * subprocess.Popen, os.system/popen, os.fork*/exec*/posix_spawn* are replaced with functions that raise _Blocked,
-    so a supervisor-style start_safe that would re-launch the bot is stopped, not executed.
-  * socket.connect/connect_ex raise _Blocked, so no outbound connection can be made.
-  * telegram Application.run_polling/run_webhook/initialize/start (and Updater.start_polling/initialize) are replaced
-    with functions that capture the assembled Application and raise _Captured, so the event loop never starts and the
-    bot never goes online. Handlers are registered BEFORE any of those, so the capture sees the full handler set.
-The entrypoint is executed with runpy under those guards; we catch _Captured (success), _Blocked (the entry spawns a
-child — we then try the child module in-process instead), SystemExit and any error. Tokens, 4+ digit runs and string
-literal contents are masked in every snippet/repr. The report carries only structure: ints, booleans, names, and
-masked reprs. remote_write_count is always 0.
+  * subprocess.Popen, os.system/popen, os.fork*/exec*/posix_spawn* raise _Blocked (a supervisor that would re-launch
+    is stopped). start_safe hands off via runpy (in-process), so blocking real subprocesses does not hurt it.
+  * socket.connect/connect_ex and urllib.request.urlopen raise ORDINARY connection errors (ConnectionError/URLError),
+    so the bot's own try/except treats them as a transient outage and keeps assembling, while no real socket opens.
+  * telegram Application.initialize captures the CLIENT app (handlers already registered) and raises before any loop;
+    start/stop/shutdown and Updater.* become async no-ops; run_polling/run_webhook capture the client app too. A
+    non-client app (start_safe's emergency bot / the team bot) is a no-op so execution proceeds to the client app; a
+    small cap stops any restart loop. A wall-clock watchdog aborts a hung strategy so a receipt is always written.
+Tokens, 4+ digit runs and string-literal contents are masked in every snippet/body/repr. remote_write_count is 0.
 """
 import argparse
 import datetime
@@ -35,11 +33,9 @@ import time
 HERE = Path(__file__).resolve().parent
 HOME = Path('/home/Carix')
 
-# Candidate live entrypoints, in the order start_safe -> run_all. Both are read for structure; the runtime dump picks
-# the one that assembles the app in-process (a supervisor that spawns is detected and its child is used instead).
 ENTRY_FILES = ('start_safe.py', 'run_all.py')
-# Names we specifically locate in the handler dump.
 WATCH = ('start_link', 'start_screen', '_zaglushka')
+CLIENT_MODULES = ('client_ui', 'ua_lot_alerts_bot')
 
 TOKEN = re.compile(r'\d{5,}:[A-Za-z0-9_-]{30,}')
 LONGNUM = re.compile(r'\d{4,}')
@@ -49,6 +45,17 @@ SPAWN = re.compile(r'subprocess|os\.system|os\.popen|os\.exec|os\.fork|os\.posix
 BUILD = re.compile(r'run_polling|run_webhook|ApplicationBuilder|Application\.builder|build_application|add_handler')
 IMPORT = re.compile(r'^\s*(?:from\s+([A-Za-z_][\w.]*)\s+import|import\s+([A-Za-z_][\w.]*))')
 DEF = re.compile(r'^\s*(?:async\s+)?def\s+([A-Za-z_]\w*)')
+
+# Masked bodies of the functions that decide the live assembly, so we can see whether start_safe re-registers or
+# re-orders handlers (patch_register_hook) rather than guessing. Source is masked line-by-line; never raw.
+BODY_FUNCS = {
+    'start_safe.py': ('main', 'apply_all', 'patch_register_hook', 'patch_bot_methods', 'patch_error_handlers',
+                      'patch_request_timeouts', 'avariynyy_rezhim', 'pri_starte'),
+    'run_all.py': ('run_bots',),
+}
+
+GLOBAL_PATCHERS = ('apply_all', 'patch_request_timeouts', 'patch_bot_methods', 'patch_error_handlers',
+                   'patch_card_html_budget', 'patch_download_cache', 'patch_register_hook')
 
 
 def stamp(seconds):
@@ -63,9 +70,33 @@ def mask(text):
     return text.strip()[:200]
 
 
+def function_bodies(text, names):
+    """Return {name: [masked source lines]} for each top-level def in names (body ends at the next same/less indent)."""
+    lines = text.splitlines()
+    want = set(names)
+    out = {}
+    i = 0
+    while i < len(lines):
+        found = DEF.match(lines[i])
+        if found and found.group(1) in want and found.group(1) not in out:
+            indent = len(lines[i]) - len(lines[i].lstrip())
+            body = [mask(lines[i])]
+            j = i + 1
+            while j < len(lines) and len(body) < 90:
+                current = lines[j]
+                if current.strip() and (len(current) - len(current.lstrip())) <= indent:
+                    break
+                body.append(mask(current))
+                j += 1
+            out[found.group(1)] = body
+            i = j
+        else:
+            i += 1
+    return out
+
+
 def read_entry_structure(home):
-    """Structure only of the live entrypoint files: sha, bytes, imports, defs, and whether each line spawns or builds.
-    Lets us see whether start_safe assembles in-process or supervises a child, and which module does the building."""
+    """Structure only of the live entrypoint files: sha, bytes, imports, defs, spawn/build lines, and masked bodies."""
     out = {}
     for name in ENTRY_FILES:
         path = Path(home) / name
@@ -89,7 +120,8 @@ def read_entry_structure(home):
         out[name] = {'present': True, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
                      'imports': sorted(imports), 'defs': defs,
                      'spawns': spawn_lines, 'builds': build_lines,
-                     'spawns_child': bool(spawn_lines), 'builds_inprocess': bool(build_lines)}
+                     'spawns_child': bool(spawn_lines), 'builds_inprocess': bool(build_lines),
+                     'bodies': function_bodies(text, BODY_FUNCS.get(name, ()))}
     return out
 
 
@@ -102,10 +134,35 @@ class _Captured(Exception):
         self.app = app
 
 
+class _Timeout(Exception):
+    pass
+
+
+def _on_timeout(signum, frame):
+    raise _Timeout()
+
+
+def _is_client_app(app):
+    """True if this Application holds the client bot's handlers (storefront / autosearch), not the team/emergency bot."""
+    try:
+        for group in app.handlers:
+            for handler in app.handlers[group]:
+                callback = getattr(handler, 'callback', None)
+                if callback is not None and getattr(callback, '__module__', '') in CLIENT_MODULES:
+                    return True
+    except Exception:
+        pass
+    return False
+
+
 def _install_guards(holder):
-    """Block every path to a subprocess, the network, and the bot going online; capture the assembled Application."""
+    """Make the bot never reach the network, a subprocess, or online polling; capture the CLIENT Application."""
     import socket
     import subprocess
+
+    holder.setdefault('net_attempts', 0)
+    holder.setdefault('noop_polls', 0)
+    holder.setdefault('other_apps', 0)
 
     def blocker(label):
         def guard(*a, **k):
@@ -122,34 +179,60 @@ def _install_guards(holder):
     subprocess.Popen = blocker('subprocess.Popen')
 
     def no_connect(self, *a, **k):
-        raise _Blocked('socket.connect')
+        holder['net_attempts'] += 1
+        raise ConnectionError('probe-no-network')
     socket.socket.connect = no_connect
     socket.socket.connect_ex = no_connect
+    try:
+        import urllib.error
+        import urllib.request
+
+        def no_urlopen(*a, **k):
+            holder['net_attempts'] += 1
+            raise urllib.error.URLError('probe-no-network')
+        urllib.request.urlopen = no_urlopen
+    except Exception:
+        pass
 
     from telegram.ext import Application
 
-    def capture_sync(self, *a, **k):
-        holder['app'] = self
-        raise _Captured(self)
+    async def noop_async(self, *a, **k):
+        return None
 
+    # Capture at the first app-level call that carries the Application and runs after handlers are registered.
+    # initialize() is always awaited first in PTB's run sequence; for the client app we grab it and stop, for any
+    # other app (start_safe's emergency bot, the team bot) we no-op so execution proceeds to the client app.
     async def capture_async(self, *a, **k):
-        holder['app'] = self
-        raise _Captured(self)
+        if _is_client_app(self):
+            holder['app'] = self
+            raise _Captured(self)
+        holder['other_apps'] += 1
+        holder['noop_polls'] += 1
+        if holder['noop_polls'] > 8:
+            raise _Captured(holder.get('app'))
+        return None
 
+    def capture_sync(self, *a, **k):
+        if _is_client_app(self):
+            holder['app'] = self
+            raise _Captured(self)
+        holder['other_apps'] += 1
+        holder['noop_polls'] += 1
+        if holder['noop_polls'] > 8:
+            raise _Captured(holder.get('app'))
+        return None
+
+    Application.initialize = capture_async
     Application.run_polling = capture_sync
     Application.run_webhook = capture_sync
-    Application.initialize = capture_async
-    Application.start = capture_async
+    for name in ('start', 'stop', 'shutdown'):
+        if hasattr(Application, name):
+            setattr(Application, name, noop_async)
     try:
         from telegram.ext import Updater
-
-        async def capture_updater(self, *a, **k):
-            app = getattr(self, '_app', None) or getattr(self, 'application', None)
-            if app is not None:
-                holder['app'] = app
-            raise _Captured(app)
-        Updater.start_polling = capture_updater
-        Updater.initialize = capture_updater
+        for name in ('start_polling', 'initialize', 'start', 'stop', 'shutdown'):
+            if hasattr(Updater, name):
+                setattr(Updater, name, noop_async)
     except Exception:
         pass
 
@@ -187,55 +270,111 @@ def dump_handlers(app):
             'watch_groups': watch_groups, 'start_command_groups': sorted(set(start_command_groups))}
 
 
+def _run_entry(holder, action, label):
+    """Run one assembly strategy under the guards; return an outcome dict and (if captured) the client-app dump."""
+    import signal
+    holder['noop_polls'] = 0
+    holder['other_apps'] = 0
+    holder['net_attempts'] = 0
+    holder.pop('app', None)
+    outcome = {'strategy': label}
+    try:
+        signal.signal(signal.SIGALRM, _on_timeout)
+        signal.setitimer(signal.ITIMER_REAL, 45)
+    except Exception:
+        pass
+    try:
+        action()
+        outcome['result'] = 'NO_CAPTURE'
+    except _Captured:
+        outcome['result'] = 'CAPTURED'
+    except _Timeout:
+        outcome['result'] = 'TIMEOUT'
+    except _Blocked as blocked:
+        outcome['result'] = 'BLOCKED'
+        outcome['blocked_on'] = str(blocked)
+    except SystemExit as exit_code:
+        outcome['result'] = 'SYSTEM_EXIT'
+        outcome['code'] = str(exit_code.code)[:60]
+    except Exception as error:
+        outcome['result'] = 'ERROR'
+        outcome['error'] = type(error).__name__ + ':' + mask(str(error))
+    finally:
+        try:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        except Exception:
+            pass
+    outcome['net_attempts'] = holder.get('net_attempts', 0)
+    outcome['other_apps'] = holder.get('other_apps', 0)
+    if holder.get('app') is not None and _is_client_app(holder['app']):
+        try:
+            outcome['dump'] = dump_handlers(holder['app'])
+            outcome['client_app'] = True
+        except Exception as error:
+            outcome['dump_error'] = type(error).__name__ + ':' + mask(str(error))
+    return outcome
+
+
 def runtime_dump(home, structure):
-    """Run the real entrypoint under the guards until the Application is assembled, then dump its handlers."""
+    """Capture the CLIENT Application three ways and return the first that yields its handler layout.
+
+    1) start_safe_main  - run start_safe.py as __main__ (the exact live path: patches + runpy of the target).
+    2) patched_run_all  - import start_safe as a module, apply its zero-arg global monkeypatches, then run run_all.py.
+    3) run_all_direct   - run run_all.py as __main__ (client app as built by lead_bot.build_application()).
+    """
+    import importlib
     import runpy
     import sys
-
-    # Pick entry order: a start_safe that only spawns a child (no in-process build) -> try the child (run_all) first.
-    order = list(ENTRY_FILES)
-    ss = structure.get('start_safe.py', {})
-    if ss.get('present') and ss.get('spawns_child') and not ss.get('builds_inprocess') \
-            and structure.get('run_all.py', {}).get('present'):
-        order = ['run_all.py', 'start_safe.py']
 
     os.chdir(str(home))
     if str(home) not in sys.path:
         sys.path.insert(0, str(home))
 
-    attempts = []
     holder = {}
     _install_guards(holder)
-    for name in order:
-        path = Path(home) / name
-        if not path.is_file():
-            attempts.append({'entry': name, 'result': 'ABSENT'})
-            continue
-        holder.clear()
-        outcome = {'entry': name}
-        try:
-            runpy.run_path(str(path), run_name='__main__')
-            outcome['result'] = 'NO_CAPTURE'  # entry returned without ever calling run/initialize
-        except _Captured:
-            outcome['result'] = 'CAPTURED'
-        except _Blocked as blocked:
-            outcome['result'] = 'BLOCKED'
-            outcome['blocked_on'] = str(blocked)
-        except SystemExit as exit_code:
-            outcome['result'] = 'SYSTEM_EXIT'
-            outcome['code'] = str(exit_code.code)[:60]
-        except Exception as error:
-            outcome['result'] = 'ERROR'
-            outcome['error'] = type(error).__name__ + ':' + mask(str(error))
-        if holder.get('app') is not None:
-            try:
-                outcome['dump'] = dump_handlers(holder['app'])
-            except Exception as error:
-                outcome['dump_error'] = type(error).__name__ + ':' + mask(str(error))
-            attempts.append(outcome)
-            return attempts
+    attempts = []
+
+    start_safe = Path(home) / 'start_safe.py'
+    run_all = Path(home) / 'run_all.py'
+
+    def strat_start_safe_main():
+        runpy.run_path(str(start_safe), run_name='__main__')
+
+    def strat_patched_run_all():
+        module = importlib.import_module('start_safe')
+        applied = []
+        for name in GLOBAL_PATCHERS:
+            func = getattr(module, name, None)
+            if callable(func):
+                try:
+                    func()
+                    applied.append(name)
+                except Exception:
+                    pass
+        holder['patchers_applied_no_arg'] = applied
+        runpy.run_path(str(run_all), run_name='__main__')
+
+    def strat_run_all_direct():
+        runpy.run_path(str(run_all), run_name='__main__')
+
+    plan = []
+    if start_safe.is_file():
+        plan.append(('start_safe_main', strat_start_safe_main))
+        if run_all.is_file():
+            plan.append(('patched_run_all', strat_patched_run_all))
+    if run_all.is_file():
+        plan.append(('run_all_direct', strat_run_all_direct))
+
+    captured = None
+    for label, action in plan:
+        outcome = _run_entry(holder, action, label)
+        if 'patchers_applied_no_arg' in holder:
+            outcome['patchers_applied_no_arg'] = holder.pop('patchers_applied_no_arg')
         attempts.append(outcome)
-    return attempts
+        if outcome.get('client_app'):
+            captured = label
+            break
+    return {'captured_strategy': captured, 'attempts': attempts}
 
 
 def report(home=HOME):
@@ -254,7 +393,12 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+', args.run):
         raise SystemExit('RUN_ID')
-    resource.setrlimit(resource.RLIMIT_CPU, (180, 200))
+    import signal
+    try:  # a CPU-soft-limit hit raises instead of killing us, so we still write a receipt
+        signal.signal(signal.SIGXCPU, _on_timeout)
+    except Exception:
+        pass
+    resource.setrlimit(resource.RLIMIT_CPU, (150, 200))
     work = HERE / 'runs' / args.run
     work.mkdir(parents=True, exist_ok=True, mode=0o700)
     receipt = work / 'receipt-probe.json'
