@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GRPFIX-20261209-R2.acc62c8908e6ea31e0b1acc986cb6198a251cd7f976f0e6d49da0e9af4a5456f.json",
+  "autostart_ledger_sha256": "e6365c499df53b2e8095661541868a98a23036b10ac51da590d8438ce9d763ee",
+  "autostart_source_commit": "397624b537e1a9abbc942867794e3df4cb991635",
+  "created_at": "2026-12-09T09:00:29Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48266016877",
+    "task_id": "GRPFIX-20261209-R2",
+    "task_sha256": "acc62c8908e6ea31e0b1acc986cb6198a251cd7f976f0e6d49da0e9af4a5456f"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-1dbcea5b664d4e19-5427a77c855bff9e",
+  "request_path": "tasks/requests/GRPFIX-20261209-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:1dbcea5b664d4e19"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
