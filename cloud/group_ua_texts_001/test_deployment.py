@@ -337,11 +337,17 @@ class CandidateTests(unittest.TestCase):
         for marker in ('%s · Автоподбор UA ART', 'UA ART company — подбор и доставка',
                        '🔥 <b>Сейчас на торгах', '⭐ <b>%s, нам важно ваше мнение', 'спрашивает об этом авто'):
             self.assertIn(marker, tg_new)
-        # bot: phone-SHA vocative override, 7-day WAIT repeat with a soft seed; registration UNCHANGED
+        # bot: phone-SHA vocative override, brand-skip, 7-day WAIT repeat with a soft seed; registration UNCHANGED
+        self.assertIn("_VITALIK_PHONE_SHA256 = '94a00c6e25f3beecbf1c34cf1a044a9efdf939a23aca3de65a24ff1ee2a0747f'", bot_new)
         self.assertIn('def _greet(client)', bot_new)
-        self.assertIn("'94a00c6e25f3beecbf1c34cf1a044a9efdf939a23aca3de65a24ff1ee2a0747f': 'Віталію'", bot_new)
+        self.assertIn('GREET_OVERRIDE = {_VITALIK_PHONE_SHA256: ', bot_new)
         self.assertIn('text.hello(_greet(client))', bot_new)
         self.assertIn('text.welcome(_greet(client)', bot_new)
+        # brand-skip: Vitalik's existing group is not renamed/re-photographed/re-described on binding
+        self.assertIn('BRAND_SKIP = frozenset({_VITALIK_PHONE_SHA256})', bot_new)
+        brand_body = bot_new[bot_new.index('async def brand('):bot_new.index('async def _greeted')]
+        self.assertIn('if _phone_sha(client) in BRAND_SKIP:', brand_body)
+        self.assertIn('return', brand_body)
         self.assertIn('WAIT_REPEAT = 7 * 24 * 60 * 60', bot_new)
         self.assertIn('def _wait_seed()', bot_new)
         self.assertIn('group=min(app.handlers, default=0) - 1)', bot_new)

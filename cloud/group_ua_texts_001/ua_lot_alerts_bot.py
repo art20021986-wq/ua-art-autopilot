@@ -44,19 +44,26 @@ PHOTO = Path(__file__).resolve().with_name('ua_lot_alerts_photo.jpg')  # лог�
 # WAIT-REPEAT-001 (владелец 09.12): «поки не знайдено» повторять раз в 7 дней, пока авто не найдено.
 WAIT_REPEAT = 7 * 24 * 60 * 60
 WAIT_STATE = Path(__file__).resolve().with_name('ua_lot_alerts_wait.json')  # request_id -> время последнего показа (UTC)
-# GREET-VOCATIVE-001 (владелец 09.12): точечный вокатив имени в приветствии. Ключ — SHA-256 телефона (одностороннее,
-# не хранит сам телефон), значение — имя в звательном. Пока только для Виталика; остальным — имя из карточки (номинатив).
-GREET_OVERRIDE = {'94a00c6e25f3beecbf1c34cf1a044a9efdf939a23aca3de65a24ff1ee2a0747f': 'Віталію'}
+# Точечные настройки по клиенту. Ключ — SHA-256 телефона (одностороннее, сам телефон не храним). Пока только Виталик.
+_VITALIK_PHONE_SHA256 = '94a00c6e25f3beecbf1c34cf1a044a9efdf939a23aca3de65a24ff1ee2a0747f'
+# GREET-VOCATIVE-001 (владелец 09.12): имя в звательном в приветствии (владелец утвердил «Віталію»); остальным — номинатив.
+GREET_OVERRIDE = {_VITALIK_PHONE_SHA256: 'Віталію'}
+# BRAND-SKIP-001 (владелец 09.12): группу, которую команда оформила сама (имя/фото/описание/состав), при привязке НЕ
+# трогаем — пропускаем косметику brand(). Привязка и welcome при этом работают как обычно.
+BRAND_SKIP = frozenset({_VITALIK_PHONE_SHA256})
 _running = asyncio.Lock()
+
+
+def _phone_sha(client):
+    phone = client.get('phone')
+    return hashlib.sha256(str(phone).encode()).hexdigest() if phone else ''
 
 
 def _greet(client):
     """Имя для приветствия: точечное переопределение по SHA-256 телефона, иначе первое слово имени из карточки."""
-    phone = client.get('phone')
-    if phone:
-        override = GREET_OVERRIDE.get(hashlib.sha256(str(phone).encode()).hexdigest())
-        if override:
-            return override
+    override = GREET_OVERRIDE.get(_phone_sha(client))
+    if override:
+        return override
     return (str(client.get('name') or '').split() or [''])[0]
 
 
@@ -114,7 +121,11 @@ async def _try(call, what):
 
 
 async def brand(bot, client):
-    """Название, фото-логотип, описание и ссылка-приглашение группы клиента."""
+    """Название, фото-логотип, описание и ссылка-приглашение группы клиента.
+    BRAND-SKIP-001 (владелец 09.12): группу, которую команда оформила сама, не переоформляем — привязка и welcome идут
+    как обычно, но косметику (название/фото/описание/инвайт) пропускаем, чтобы её имя/вид/состав остались как есть."""
+    if _phone_sha(client) in BRAND_SKIP:
+        return
     chat = client['chat_id']
     name = client['name'][:128] if alerts.is_purchase(client) else text.title(client['name'])  # CABINET-FIX-001
     if await _try(bot.set_chat_title(chat, name), 'название'):
