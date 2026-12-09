@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BINDDIAG-20261209-R4.18ab26522b38aa9f520debdb3c32464c6a953d1d9a22d87234ab488c6c472bbd.json",
+  "autostart_ledger_sha256": "abb3a897f264aa7f5b94a0481840049c6adc80633a09f2d58d4a879716a5b355",
+  "autostart_source_commit": "39cb7a6b3284535b55bba946f719991362215dff",
+  "created_at": "2026-12-09T12:34:45Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48302690904",
+    "task_id": "BINDDIAG-20261209-R4",
+    "task_sha256": "18ab26522b38aa9f520debdb3c32464c6a953d1d9a22d87234ab488c6c472bbd"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-da8279aca16183e1-3f0d2d2b1730e1f0",
+  "request_path": "tasks/requests/BINDDIAG-20261209-R4.json",
+  "resource_locks": [
+    "READ_ONLY:da8279aca16183e1"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
