@@ -90,6 +90,39 @@ class EntryStructureTests(unittest.TestCase):
             self.assertFalse(out['start_safe.py']['present'])
 
 
+class TargetAndReplyScanTests(unittest.TestCase):
+    def test_target_assignment_extracted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            (home / 'start_safe.py').write_text(
+                "import os\nBASE='/home/x'\nTARGET = os.path.join(BASE, 'run_all.py')\n"
+                "def main():\n    pass\n")
+            (home / 'run_all.py').write_text("def run_bots():\n    pass\n")
+            out = remote.read_entry_structure(home)
+            self.assertIn('target_assignment', out['start_safe.py'])
+            self.assertIn('TARGET', out['start_safe.py']['target_assignment'])
+
+    def test_reply_scan_finds_by_sha8(self):
+        import types
+        import hashlib
+        import sys
+        target_text = 'Z' * 97
+        want = hashlib.sha256((remote.REPLY_SALT + target_text).encode()).hexdigest()[:8]
+        mod = types.ModuleType('ua_order')
+        mod.SOME_TEXT = target_text
+        mod.MENU = {'hint': 'short'}
+        sys.modules['ua_order'] = mod
+        try:
+            saved = remote.REPLY_TARGET_SHA8
+            remote.REPLY_TARGET_SHA8 = want
+            res = remote.scan_reply_source()
+            names = [(m['module'], m['attr']) for m in res['matches']]
+            self.assertIn(('ua_order', 'SOME_TEXT'), names)
+        finally:
+            remote.REPLY_TARGET_SHA8 = saved
+            del sys.modules['ua_order']
+
+
 class DumpHandlersTests(unittest.TestCase):
     def _app(self):
         def start_link(u, ctx):
