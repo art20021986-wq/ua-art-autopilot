@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GRPDEL-20261209-R3.1199bc614902ce57e4d4fb370348c190304ddc08b28459dc3107126c1b938a2c.json",
+  "autostart_ledger_sha256": "cb7c63d4ef1681fe116a34f9e8c0a7dc7711d35adb2ca683132eb3d118c766a7",
+  "autostart_source_commit": "b853e57d826c2d0192de03bd5547f7f1f22f3227",
+  "created_at": "2026-12-09T19:11:44Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-09T19:11:44Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48382482319",
+    "task_id": "GRPDEL-20261209-R3",
+    "task_sha256": "1199bc614902ce57e4d4fb370348c190304ddc08b28459dc3107126c1b938a2c"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-d514c419dc999e90-a748645f1d772800",
+  "receipt_path": "state/receipts/GRPDEL-20261209-R3.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GRPDEL-20261209-R3.json",
+  "request_sha256": "1199bc614902ce57e4d4fb370348c190304ddc08b28459dc3107126c1b938a2c",
+  "resource_locks": [
+    "PATH_SCOPE:d514c419dc999e90"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0ecce608c2ac4d0451b3d00a4c1029bb20413410",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-09T19:11:44Z"
+}
