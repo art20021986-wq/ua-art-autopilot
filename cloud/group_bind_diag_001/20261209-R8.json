@@ -1,0 +1,877 @@
+{
+  "alerts_source": {
+    "bytes": 40309,
+    "has_preclear": true,
+    "link_code": [
+      "def link_code(contact_id, db=None):",
+      "    \"\"\"Одноразовый код привязки группы (для ссылки t.me/<бот>?startgroup=<код>): A-Z a-z 0-9 _ -, 16 знаков.\"\"\"",
+      "    code = secrets.token_urlsafe(12)",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        if not connection.execute('UPDATE contacts SET code = ?, code_until = ? WHERE id = ?',",
+      "                                  (code, _now(datetime.timedelta(days=CODE_DAYS)), int(contact_id))).rowcount:",
+      "            raise AlertError('client')",
+      "    return code",
+      "",
+      ""
+    ],
+    "link_group": [
+      "def link_group(code, chat_id, title, db=None):",
+      "    \"\"\"Привязать группу по коду: клиент или None (код неверный, использован или истёк). Код сгорает.\"\"\"",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        connection.execute('BEGIN IMMEDIATE')",
+      "        row = connection.execute('SELECT * FROM contacts WHERE code = ? AND code_until > ?',",
+      "                                 (str(code), _now())).fetchone()",
+      "        if row is None:",
+      "            return None",
+      "        connection.execute('UPDATE contacts SET chat_id = NULL WHERE chat_id = ?', (int(chat_id),))",
+      "        connection.execute(\"UPDATE contacts SET chat_id = ?, chat_title = ?, code = NULL, code_until = '' WHERE id = ?\",",
+      "                           (int(chat_id), _text(title, 128), row['id']))",
+      "    return contact(row['id'], db)",
+      "",
+      ""
+    ],
+    "present": true,
+    "sha256": "4cb79d049cd40897d6302b3abdba7f6613c9d1b5fc7ebcd87779fc3ad7dfbace"
+  },
+  "bot_id": 8799904147,
+  "bot_identities": {
+    "client_lead_bot": {
+      "bot_id": 8799904147,
+      "present": true,
+      "token_file": "bot_token.txt",
+      "username": "UA_artcompany_LLC_bot",
+      "webhook": {
+        "has_custom_certificate": false,
+        "has_url": false,
+        "ip_address": null,
+        "last_error_date": null,
+        "last_error_message": "",
+        "max_connections": null,
+        "pending_update_count": 0,
+        "url": ""
+      }
+    },
+    "internal_team_bot": {
+      "bot_id": 8715813415,
+      "present": true,
+      "token_file": "team_token.txt",
+      "username": "UA_artcompany_team_bot",
+      "webhook": {
+        "has_custom_certificate": false,
+        "has_url": false,
+        "ip_address": null,
+        "last_error_date": null,
+        "last_error_message": "",
+        "max_connections": null,
+        "pending_update_count": 0,
+        "url": ""
+      }
+    }
+  },
+  "bot_is_admin": true,
+  "bot_role": "ChatParticipantAdmin",
+  "bot_setup": {
+    "lead_bot.py": {
+      "bytes": 101470,
+      "lines": [
+        {
+          "ln": "10. Кнопка \"Купить авто\" теперь тоже собирает телефон, а не только username.",
+          "n": 17
+        },
+        {
+          "ln": "    ApplicationBuilder,",
+          "n": 55
+        },
+        {
+          "ln": "TOKEN_FILE = os.path.join(BASE_DIR, \"bot_token.txt\")",
+          "n": 73
+        },
+        {
+          "ln": "    env_token = os.environ.get(\"BOT_TOKEN\", \"\").strip()",
+          "n": 79
+        },
+        {
+          "ln": "    if os.path.exists(TOKEN_FILE):",
+          "n": 82
+        },
+        {
+          "ln": "        with open(TOKEN_FILE, \"r\", encoding=\"utf-8\") as f:",
+          "n": 83
+        },
+        {
+          "ln": "BOT_TOKEN = read_token()",
+          "n": 88
+        },
+        {
+          "ln": "MANAGER_CHAT_ID = os.environ.get(\"MANAGER_CHAT_ID\", \"397376186\")",
+          "n": 99
+        },
+        {
+          "ln": "# что заведены напрямую в клиентском боте через /addcar.",
+          "n": 316
+        },
+        {
+          "ln": "    \"\"\"Карточка из crm.db в том виде, в каком её ждёт клиентский каталог.",
+          "n": 321
+        },
+        {
+          "ln": "    \"\"\"Каталог = машины, заведённые в клиентском боте, плюс подтверждённые",
+          "n": 366
+        },
+        {
+          "ln": "    во внутреннем боте, здесь их трогать нельзя.\"\"\"",
+          "n": 381
+        },
+        {
+          "ln": "        # Статусы машин из CRM меняются во внутреннем боте",
+          "n": 401
+        },
+        {
+          "ln": "    entry[\"username\"] = user.username",
+          "n": 495
+        },
+        {
+          "ln": "        telegram_handle = f\"@{lead['username']}\" if lead.get(\"username\") else None",
+          "n": 583
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 664
+        },
+        {
+          "ln": "    username_line = f\"@{user.username}\" if user.username else \"(username не указан)\"",
+          "n": 692
+        },
+        {
+          "ln": "        f\"<b>Telegram:</b> {username_line}\\n\"",
+          "n": 695
+        },
+        {
+          "ln": "            await context.bot.send_message(chat_id=uid, text=message, parse_mode=\"HTML\")",
+          "n": 712
+        },
+        {
+          "ln": "        who = f\"@{l['username']}\" if l.get(\"username\") else l.get(\"full_name\", \"клиент\")",
+          "n": 732
+        },
+        {
+          "ln": "                await context.bot.send_message(",
+          "n": 738
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 781
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 808
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 904
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1010
+        },
+        {
+          "ln": "                \"username\": user.username,",
+          "n": 1088
+        },
+        {
+          "ln": "                await context.bot.forward_message(",
+          "n": 1133
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1195
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1215
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1223
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1249
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1261
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1273
+        },
+        {
+          "ln": "                    await context.bot.send_photo(",
+          "n": 1324
+        },
+        {
+          "ln": "                    await context.bot.send_photo(chat_id=chat_id, photo=photo_id)",
+          "n": 1329
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1331
+        },
+        {
+          "ln": "            await context.bot.send_video(chat_id=chat_id, video=video_id)",
+          "n": 1337
+        },
+        {
+          "ln": "            await context.bot.send_photo(chat_id=chat_id, photo=p, caption=\"📋 Техотчёт: фото\")",
+          "n": 1340
+        },
+        {
+          "ln": "            await context.bot.send_video(chat_id=chat_id, video=v, caption=\"📋 Техотчёт: видео\")",
+          "n": 1342
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1346
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1379
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1422
+        },
+        {
+          "ln": "        who = f\"@{l['username']}\" if l.get(\"username\") else l.get(\"full_name\", \"?\")",
+          "n": 1480
+        },
+        {
+          "ln": "        fields = [\"id\", \"created_at\", \"type\", \"full_name\", \"username\", \"phone\",",
+          "n": 1491
+        },
+        {
+          "ln": "            await context.bot.send_document(",
+          "n": 1500
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1843
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1937
+        },
+        {
+          "ln": "    await application.bot.set_my_commands([",
+          "n": 1948
+        },
+        {
+          "ln": "            await application.bot.set_my_commands(",
+          "n": 1958
+        },
+        {
+          "ln": "def build_application():",
+          "n": 1981
+        },
+        {
+          "ln": "    поднять клиентский и внутренний ботов в одном процессе.\"\"\"",
+          "n": 1983
+        },
+        {
+          "ln": "    if not BOT_TOKEN:",
+          "n": 1984
+        },
+        {
+          "ln": "            f\"Токен клиентского бота не найден. Создайте {TOKEN_FILE} \"",
+          "n": 1986
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()",
+          "n": 1991
+        },
+        {
+          "ln": "    # v27-pustoy — клиентский бот пуст. Всё, что было собрано выше,",
+          "n": 2170
+        },
+        {
+          "ln": "    # --- витрина UA ART: подключение клиентских экранов ---",
+          "n": 2194
+        },
+        {
+          "ln": "        await application.bot.set_my_commands(klientu, scope=<tok>())",
+          "n": 2277
+        },
+        {
+          "ln": "            await application.bot.set_my_commands(",
+          "n": 2279
+        },
+        {
+          "ln": "    app = build_application()",
+          "n": 2289
+        }
+      ],
+      "present": true,
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff"
+    },
+    "run_all.py": {
+      "bytes": 5823,
+      "lines": [
+        {
+          "ln": "клиентский (lead_bot) и внутренний для сотрудников (team_bot). Этот скрипт",
+          "n": 47
+        },
+        {
+          "ln": "    bot_token.txt   — клиентский бот",
+          "n": 54
+        },
+        {
+          "ln": "    team_token.txt  — внутренний бот",
+          "n": 55
+        },
+        {
+          "ln": "async def run_bots():",
+          "n": 75
+        },
+        {
+          "ln": "        import lead_bot",
+          "n": 91
+        },
+        {
+          "ln": "        client_app = lead_bot.build_application()",
+          "n": 92
+        },
+        {
+          "ln": "            apps.append((\"клиентский\", client_app))",
+          "n": 94
+        },
+        {
+          "ln": "        import team_bot",
+          "n": 100
+        },
+        {
+          "ln": "        team_app = team_bot.build_application()",
+          "n": 101
+        },
+        {
+          "ln": "            apps.append((\"внутренний\", team_app))",
+          "n": 103
+        }
+      ],
+      "present": true,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9"
+    },
+    "team_bot.py": {
+      "bytes": 64145,
+      "lines": [
+        {
+          "ln": "UA Art Company — внутренний бот для сотрудников (Этап 1)",
+          "n": 2
+        },
+        {
+          "ln": "ЗАПУСК: через run_all.py вместе с клиентским ботом.",
+          "n": 19
+        },
+        {
+          "ln": "    ApplicationBuilder,",
+          "n": 35
+        },
+        {
+          "ln": "TEAM_TOKEN_FILE = os.path.join(BASE_DIR, \"team_token.txt\")",
+          "n": 52
+        },
+        {
+          "ln": "OWNER_ID = int(os.environ.get(\"OWNER_ID\", \"397376186\"))",
+          "n": 55
+        },
+        {
+          "ln": "# Публиковать карточку авто в клиентском боте сразу или только после",
+          "n": 57
+        },
+        {
+          "ln": "    env = os.environ.get(\"TEAM_BOT_TOKEN\", \"\").strip()",
+          "n": 63
+        },
+        {
+          "ln": "    if os.path.exists(TEAM_TOKEN_FILE):",
+          "n": 66
+        },
+        {
+          "ln": "        with open(TEAM_TOKEN_FILE, \"r\", encoding=\"utf-8\") as f:",
+          "n": 67
+        },
+        {
+          "ln": "        db.ensure_owner(user.id, user.full_name, user.username or \"\")",
+          "n": 79
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 165
+        },
+        {
+          "ln": "        \"Это внутренний бот UA Art Company LLC.\\n\\n\"",
+          "n": 221
+        },
+        {
+          "ln": "    role = db.use_invite(text, user.id, user.full_name, user.username or \"\")",
+          "n": 233
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 244
+        },
+        {
+          "ln": "                f\"{user.full_name} (@{user.username or 'без username'})\\n\"",
+          "n": 247
+        },
+        {
+          "ln": "        tg_file = await context.bot.get_file(fid)",
+          "n": 339
+        },
+        {
+          "ln": "    note = \"\\nОпубликовано в клиентском каталоге.\" if table == \"cars\" else \"\"",
+          "n": 553
+        },
+        {
+          "ln": "                await context.bot.send_message(",
+          "n": 641
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 652
+        },
+        {
+          "ln": "                \"photo\": context.bot.send_photo,",
+          "n": 716
+        },
+        {
+          "ln": "                \"video\": context.bot.send_video,",
+          "n": 717
+        },
+        {
+          "ln": "                \"voice\": context.bot.send_voice,",
+          "n": 718
+        },
+        {
+          "ln": "                \"audio\": context.bot.send_audio,",
+          "n": 719
+        },
+        {
+          "ln": "                \"document\": context.bot.send_document,",
+          "n": 720
+        },
+        {
+          "ln": "                \"video_note\": context.bot.send_video_note,",
+          "n": 721
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 869
+        },
+        {
+          "ln": "        note = \"\\nКарточка опубликована в клиентском каталоге.\" if table == \"cars\" else \"\"",
+          "n": 959
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 979
+        },
+        {
+          "ln": "    bot_username = (await context.bot.get_me()).username",
+          "n": 1100
+        },
+        {
+          "ln": "        f\"«Открой @{bot_username}, нажми Start и отправь код {code}»\\n\\n\"",
+          "n": 1105
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1230
+        },
+        {
+          "ln": "    \"\"\"Раньше ошибка внутреннего бота уходила только в лог, который",
+          "n": 1243
+        },
+        {
+          "ln": "    logging.error(\"Ошибка в team_bot:\", exc_info=context.error)",
+          "n": 1245
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1251
+        },
+        {
+          "ln": "                f\"⚠️ <b>Сбой во внутреннем боте</b>\\n\\n<code>{tb[-1000:]}</code>\",",
+          "n": 1253
+        },
+        {
+          "ln": "    _v184_state = \"/home/Carix/.<tok>\"",
+          "n": 1305
+        },
+        {
+          "ln": "    _v184_lock = \"/home/Carix/.<tok>.lock\"",
+          "n": 1306
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1336
+        },
+        {
+          "ln": "    await application.bot.set_my_commands([",
+          "n": 1356
+        },
+        {
+          "ln": "    logging.info(\"team_bot готов.\")",
+          "n": 1360
+        },
+        {
+          "ln": "def build_application():",
+          "n": 1370
+        },
+        {
+          "ln": "    token = read_team_token()",
+          "n": 1371
+        },
+        {
+          "ln": "            f\"Токен внутреннего бота не найден. Создайте {TEAM_TOKEN_FILE} \"",
+          "n": 1374
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(token).post_init(post_init).build()",
+          "n": 1379
+        },
+        {
+          "ln": "    app = build_application()",
+          "n": 1453
+        }
+      ],
+      "present": true,
+      "sha256": "6c8940cb676fbe462607b9eb97ed9cbd2625ba38c67780984ac53f1141b49742"
+    }
+  },
+  "bot_username": "UA_artcompany_LLC_bot",
+  "botapi_basic": -5464248373,
+  "botapi_super": -1005464248373,
+  "chat_id_holders": {
+    "holders": [],
+    "targets": {
+      "basic": -5464248373,
+      "super": -1005464248373
+    }
+  },
+  "client_ui_candidate_count": 8,
+  "code_present": true,
+  "code_until": "2026-12-11T16:09:13+00:00",
+  "code_valid": true,
+  "contact_chat_id": null,
+  "contact_matches": 1,
+  "entity_type": "Chat",
+  "facts_work": "on",
+  "group_bots": [
+    {
+      "admin": true,
+      "id": 8799904147,
+      "is_workbot": true,
+      "username": "UA_artcompany_LLC_bot"
+    }
+  ],
+  "group_facts": [
+    {
+      "bots": [
+        {
+          "admin": true,
+          "id": 8799904147,
+          "username": "UA_artcompany_LLC_bot"
+        }
+      ],
+      "creator_id_sha8": "4d02ea61",
+      "creator_is_work_account": true,
+      "entity_type": "Chat",
+      "exists_in_work_dialogs": true,
+      "id": 5464248373,
+      "member_count": 3
+    },
+    {
+      "bots": [
+        {
+          "admin": true,
+          "id": 8799904147,
+          "username": "UA_artcompany_LLC_bot"
+        }
+      ],
+      "creator_id_sha8": "4d02ea61",
+      "creator_is_work_account": true,
+      "entity_type": "Chat",
+      "exists_in_work_dialogs": true,
+      "id": 5347153313,
+      "member_count": 3
+    }
+  ],
+  "group_found": true,
+  "had_group": false,
+  "keep_id": 5464248373,
+  "lead_desk_source": {
+    "bytes": 12545,
+    "lines": [
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 84
+      },
+      {
+        "ln": "            raise ApplicationHandlerStop",
+        "n": 88
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 103
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 108
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 122
+      },
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 126
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 153
+      },
+      {
+        "ln": "    def register(self, app, *, group):",
+        "n": 201
+      },
+      {
+        "ln": "        from telegram.ext import CallbackQueryHandler, MessageHandler, filters",
+        "n": 202
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.callback, pattern=r'^ld:'), group=group)",
+        "n": 205
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.cancel), group=group)",
+        "n": 206
+      },
+      {
+        "ln": "        app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.Document.ALL | filters.PHOTO,",
+        "n": 207
+      },
+      {
+        "ln": "                                       self.message), group=group)",
+        "n": 208
+      },
+      {
+        "ln": "def register(app, *, owners):",
+        "n": 218
+      },
+      {
+        "ln": "    from ua_order.bindings import first_group",
+        "n": 223
+      },
+      {
+        "ln": "    desk.register(app, group=first_group(app))",
+        "n": 246
+      }
+    ],
+    "present": true,
+    "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df"
+  },
+  "logs": {},
+  "matches_target": false,
+  "messages": [
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T16:09:15Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T16:09:15Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T12:56:09Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T12:56:09Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T09:20:19Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T09:20:18Z",
+      "who": "user"
+    },
+    {
+      "is_start": false,
+      "t": "2026-12-09T09:03:22Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T08:01:34Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T08:01:34Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T07:02:23Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T07:02:23Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T05:30:43Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T05:30:43Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-07T04:55:22Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-07T04:55:22Z",
+      "who": "user"
+    },
+    {
+      "is_start": false,
+      "t": "2026-12-07T04:55:21Z",
+      "who": "user"
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-09T18:07:13Z",
+  "remote_write_count": 0,
+  "reply_labels_after_last_start": [
+    "other"
+  ],
+  "request_count": 1,
+  "request_welcomed": [
+    false
+  ],
+  "run_id": "48368865733",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BINDDIAG-20261209-R8",
+  "text_candidate_count": 3,
+  "username_matches_workbot": true,
+  "web_bot": {
+    "lines": [
+      {
+        "ln": "BOT = 'UA_artcompany_LLC_bot'",
+        "n": 60
+      },
+      {
+        "ln": "RIGHTS = 'change_info+pin_messages+invite_users'",
+        "n": 62
+      },
+      {
+        "ln": "def group_link(code):",
+        "n": 65
+      },
+      {
+        "ln": "    return 'https://t.me/%s?startgroup=%s&admin=%s' % (BOT, code, RIGHTS)",
+        "n": 66
+      }
+    ],
+    "present": true,
+    "sha256": "0a2da666822618bb15e2128f4214e0bcf1e604df981b334dd8db78dca5904300"
+  },
+  "work": "on"
+}
