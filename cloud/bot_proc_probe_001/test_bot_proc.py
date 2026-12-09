@@ -126,6 +126,21 @@ class WindowEventsTests(unittest.TestCase):
             self.assertNotIn('987654321', blob)     # no id
 
 
+class WindowContentTests(unittest.TestCase):
+    def test_keeps_exception_class_masks_ids_and_quotes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            log = Path(temp) / 'svyaz_log.txt'
+            log.write_text(
+                "2026-12-09 09:20:11 привязка не выполнена: OperationalError('database is locked') client 12345678\n"
+                "2026-12-09 09:25:00 outside window\n")
+            res = remote.window_content(log)
+            self.assertEqual(len(res['lines']), 1)
+            line = res['lines'][0]
+            self.assertIn('OperationalError', line)   # exception class kept (diagnostic)
+            self.assertNotIn('12345678', line)          # id masked
+            self.assertNotIn('database is locked', line)  # quoted message masked
+
+
 class TransportTests(unittest.TestCase):
     def test_run_uses_schedule(self):
         calls = []
