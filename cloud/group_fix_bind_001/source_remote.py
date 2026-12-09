@@ -69,8 +69,26 @@ def report(alerts=None, work=None):
         out = {'work': 'on', 'remote_write_count': 0}
         try:
             bot = await client_tg.get_entity(work.BOT)
-            entity = await client_tg.get_entity(KEEP_ID)
+            # resolve the kept group by iterating dialogs (a bare id is NOT a usable InputPeer) — get the real entity
+            entity = None
+            async for dialog in client_tg.iter_dialogs(limit=200):
+                if dialog.is_group and int(dialog.entity.id) == KEEP_ID:
+                    entity = dialog.entity
+                    break
+            if entity is None:
+                return {'work': 'on', 'status': 'FAIL', 'error': 'KEEP_GROUP_NOT_FOUND', 'remote_write_count': 0}
             is_channel = type(entity).__name__ == 'Channel'
+
+            async def _full():
+                return await (client_tg(functions.channels.GetFullChannelRequest(entity)) if is_channel
+                              else client_tg(functions.messages.GetFullChatRequest(entity.id)))
+
+            def _title_of(full):
+                for chat in getattr(full, 'chats', []):
+                    if int(chat.id) == int(entity.id):
+                        return getattr(chat, 'title', None)
+                return None
+
             # 1) rename
             if is_channel:
                 await client_tg(functions.channels.EditTitleRequest(channel=entity, title=title))
@@ -81,23 +99,19 @@ def report(alerts=None, work=None):
             await client_tg(functions.messages.EditChatAboutRequest(peer=entity, about=''))
             out['remote_write_count'] += 1
             # verify rename / about
+            full = await _full()
+            about = full.full_chat.about or ''
             if is_channel:
-                full = await client_tg(functions.channels.GetFullChannelRequest(entity))
-                new_title = (await client_tg.get_entity(KEEP_ID)).title
-                about = full.full_chat.about or ''
                 people_ids = set()
+                out['participant_count'] = getattr(full.full_chat, 'participants_count', None)
             else:
-                full = await client_tg(functions.messages.GetFullChatRequest(KEEP_ID))
-                about = full.full_chat.about or ''
-                people = full.full_chat.participants.participants
-                people_ids = {p.user_id for p in people}
-                new_title = (await client_tg.get_entity(KEEP_ID)).title
-            out['title_set'] = (new_title == title)
+                people_ids = {p.user_id for p in full.full_chat.participants.participants}
+                out['participant_count'] = len(people_ids)
+            out['title_set'] = (_title_of(full) == title)
             out['about_cleared'] = (about == '')
-            out['participant_count'] = (full.full_chat.participants_count if is_channel else len(people_ids))
-            out['bot_in_group'] = bot.id in people_ids if not is_channel else None
+            out['bot_in_group'] = (bot.id in people_ids) if not is_channel else None
             # 3) bind: one /start with a fresh code into this exact chat
-            await client_tg.send_message(KEEP_ID, '/start@' + work.BOT + ' ' + code)
+            await client_tg.send_message(entity, '/start@' + work.BOT + ' ' + code)
             out['remote_write_count'] += 1
             out['start_sent'] = True
             # 4) wait for the client bot to link the group
@@ -110,7 +124,7 @@ def report(alerts=None, work=None):
             out['linked'] = linked
             # 5) verify the Ukrainian greeting landed from the bot
             greeting = False
-            async for message in client_tg.iter_messages(KEEP_ID, limit=10):
+            async for message in client_tg.iter_messages(entity, limit=10):
                 if message.sender_id == bot.id and (message.message or '').startswith(GREETING_PREFIX):
                     greeting = True
                     break
