@@ -5,6 +5,6 @@ ultra-low group traces, on a group /start, which handlers' check_update match th
 writing to /home/Carix/ua_handler_diag.json. It never stops/consumes updates. Used to find why start_link (group -4
 in every build) does not win the live group /start; removed by a follow-up once the cause is fixed.
 """
-PREVIEW_TASK = 'HANDLERDIAG-PREFLIGHT-20261209'
-INSTALL_TASK = 'HANDLERDIAG-INSTALL-20261209'
+PREVIEW_TASK = 'HANDLERDIAG-PREFLIGHT-20261209-R2'
+INSTALL_TASK = 'HANDLERDIAG-INSTALL-20261209-R2'
 PACKAGE = 'cloud/group_handler_diag_001'
