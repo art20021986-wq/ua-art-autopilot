@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOTCRM-NEWOFF-INSTALL-20261210-R2.14018b0a13ea947150fda345935fedec33c36201ffd24fa36ea3d36059fe1249.json",
+  "autostart_ledger_sha256": "e5639b3c8b159350f8414da9050ec8bd89ecdca7fdebb69e274d985801201a00",
+  "autostart_source_commit": "4ecb18e51e8f5c1b609a2122e83338debf1b1906",
+  "created_at": "2026-12-10T08:29:55Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-10T08:29:55Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48504721915",
+    "task_id": "BOTCRM-NEWOFF-INSTALL-20261210-R2",
+    "task_sha256": "14018b0a13ea947150fda345935fedec33c36201ffd24fa36ea3d36059fe1249"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/BOTCRM-NEWOFF-INSTALL-20261210-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/BOTCRM-NEWOFF-INSTALL-20261210-R2.json",
+  "request_sha256": "14018b0a13ea947150fda345935fedec33c36201ffd24fa36ea3d36059fe1249",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c8c0ad33a0284229ceb7a2b57e04d78e16a75c9f",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-10T08:29:55Z"
+}
