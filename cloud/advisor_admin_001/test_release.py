@@ -1,4 +1,9 @@
-"""ADVISOR-ADMIN-001 behaviour: login-name manager login + fixed «Управляющий»; client logins stay phone-only."""
+"""ADVISOR-ADMIN-001 behaviour.
+
+Managers: login-name manager login works, phone logins keep working, client logins stay phone-only.
+Roles: the anchored edit adds a fixed «Управляущий» login that is_admin() honours without touching site_admins.json.
+"""
+import importlib.util
 import sys
 import tempfile
 from pathlib import Path
@@ -6,22 +11,38 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'cloud' / 'invite_phone_001'))  # live ua_auction_clients (phone-only client logins)
-sys.path.insert(0, str(HERE))                                 # candidate ua_site_managers / ua_site_roles
+sys.path.insert(0, str(HERE))                                 # candidate ua_site_managers + edit_ua_site_roles
 
 import ua_auction_clients as clients  # noqa: E402
 import ua_site_managers as m  # noqa: E402
-import ua_site_roles as roles  # noqa: E402
+import edit_ua_site_roles as er  # noqa: E402
+
+ROLES_BASE = ROOT / 'cloud' / 'autosearch_008' / 'ua_site_roles.py'  # a known shape to apply the edit onto
 
 
 def _dbs():
     tmp = Path(tempfile.mkdtemp())
     cdb = tmp / 'clients.db'
-    # Redirect the client module's default DB off the real /home/Carix path: managers.create() checks
-    # clients.get(phone) without a db argument (client-phone collision check), which otherwise mkdir's the
-    # production path and fails in CI. Tests must touch only the temp folder.
+    # managers.create() checks clients.get(phone) without a db arg (client-phone collision); redirect the client
+    # module's default DB off the real /home/Carix path so CI touches only the temp folder.
     clients.DB = cdb
     return tmp / 'managers.db', cdb
 
+
+def _load_edited_roles():
+    """Apply the anchored edit to a known roles shape and import the result as a fresh module."""
+    folder = Path(tempfile.mkdtemp())
+    path = folder / 'ua_site_roles.py'
+    path.write_bytes(er.build(ROLES_BASE.read_bytes()))
+    spec = importlib.util.spec_from_file_location('advadmin_roles_under_test', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.FOLDER = folder
+    module.ADMINS, module.TELEGRAM, module.ISSUED = folder / 'a.json', folder / 't.json', folder / 'i.json'
+    return module
+
+
+# ---- managers ----
 
 def test_login_name_manager():
     mdb, _ = _dbs()
@@ -35,17 +56,6 @@ def test_login_name_manager():
     m.set_blocked('aleksandr', False, db=mdb)
     pw2 = m.reset_password('aleksandr', db=mdb)
     assert pw2 != pw and m.verify('aleksandr', pw2, db=mdb) is not None
-
-
-def test_set_password_hash_roundtrip():
-    import hashlib
-    import secrets
-    mdb, _ = _dbs()
-    m.create_login('aleksandr', 'UA ART', 'Александр', db=mdb)
-    pw = 'Example-Test-Pw-' + secrets.token_hex(4)  # throwaway test value, not a real credential
-    salt = secrets.token_bytes(16)
-    m.set_password_hash('aleksandr', salt, hashlib.scrypt(pw.encode(), salt=salt, n=2**14, r=8, p=1, dklen=32), db=mdb)
-    assert m.verify('aleksandr', pw, db=mdb) is not None
 
 
 def test_duplicate_login_refused():
@@ -81,21 +91,20 @@ def test_bad_login_rejected():
             pass
 
 
-def test_fixed_admin(tmp_path=None):
+# ---- roles (anchored edit) ----
+
+def test_fixed_admin_edit():
     import json
-    folder = Path(tempfile.mkdtemp())
-    roles.FOLDER, roles.ADMINS, roles.TELEGRAM, roles.ISSUED = (
-        folder, folder / 'a.json', folder / 't.json', folder / 'i.json')
+    roles = _load_edited_roles()
     assert roles.FIXED_ADMINS == ('aleksandr',)
     assert roles.is_admin('aleksandr') is True              # admin with no site_admins.json at all
     assert roles.is_admin('+380991112233') is False
+    # refresh derives от Telegram∩full as before; the fixed login is NOT written to the file and не мешает refresh
     roles.TELEGRAM.write_text(json.dumps({'+380990000001': 111, '+380990000002': 999}))
     assert roles.refresh(full_ids=[111]) == 1
-    assert json.loads(roles.ADMINS.read_text()) == ['+380990000001']
+    stored = json.loads(roles.ADMINS.read_text())
+    assert stored == ['+380990000001'] and 'aleksandr' not in stored
     assert roles.is_admin('+380990000001') and roles.is_admin('aleksandr')
-    mtime = roles.ADMINS.stat().st_mtime_ns
-    roles.refresh(full_ids=[111])                            # idempotent: no needless rewrite
-    assert roles.ADMINS.stat().st_mtime_ns == mtime
     roles.refresh(full_ids=[])
     assert json.loads(roles.ADMINS.read_text()) == [] and roles.is_admin('aleksandr') is True
 

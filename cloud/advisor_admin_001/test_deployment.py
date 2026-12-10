@@ -1,4 +1,4 @@
-"""ADVISOR-ADMIN-001 candidate build: full replacement of two files, live hashes pinned, candidate compiles."""
+"""ADVISOR-ADMIN-001 candidate build: managers full replacement (pinned), roles anchored edit (version-agnostic)."""
 import hashlib
 import sys
 from pathlib import Path
@@ -8,46 +8,57 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import candidate_builder as cb  # noqa: E402
+import edit_ua_site_roles as er  # noqa: E402
 
-# Current prod versions (as of AUTOSEARCH-008): managers = autosearch_004 copy, roles = autosearch_008 copy.
-LIVE = {
-    'ua_site_managers.py': ROOT / 'cloud' / 'autosearch_004' / 'ua_site_managers.py',
-    'ua_site_roles.py': ROOT / 'cloud' / 'autosearch_008' / 'ua_site_roles.py',
+# Live managers version (confirmed on preview R3): autosearch_004 copy. Two known roles shapes to prove the edit is
+# version-agnostic: cabinet_fix_001 (with is_owner/label) and autosearch_008 (without).
+MANAGERS_LIVE = ROOT / 'cloud' / 'autosearch_004' / 'ua_site_managers.py'
+ROLES_SHAPES = {
+    'cabinet_fix_001': ROOT / 'cloud' / 'cabinet_fix_001' / 'ua_site_roles.py',
+    'autosearch_008': ROOT / 'cloud' / 'autosearch_008' / 'ua_site_roles.py',
 }
 
 
-def _source():
-    return {name: path.read_bytes() for name, path in LIVE.items()}
+def _source(roles_path):
+    return {'ua_site_managers.py': MANAGERS_LIVE.read_bytes(), 'ua_site_roles.py': roles_path.read_bytes()}
 
 
-def test_source_files_and_pins():
+def test_pins_and_source_files():
     assert cb.SOURCE_FILES == ('ua_site_managers.py', 'ua_site_roles.py')
-    assert set(cb.LIVE_SHA256) == set(cb.SOURCE_FILES)
-    for name, path in LIVE.items():
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == cb.LIVE_SHA256[name], name
+    assert set(cb.LIVE_SHA256) == {'ua_site_managers.py'}  # only the full-replacement file is pinned
+    assert hashlib.sha256(MANAGERS_LIVE.read_bytes()).hexdigest() == cb.LIVE_SHA256['ua_site_managers.py']
 
 
-def test_build_returns_candidate_and_compiles():
-    candidate = cb.build(_source(), {})
-    assert set(candidate) == set(cb.SOURCE_FILES)
-    for name in cb.SOURCE_FILES:
-        assert candidate[name] == (HERE / name).read_bytes()  # candidate is this package's new file
-        compile(candidate[name], name, 'exec')
+def test_build_managers_full_and_roles_edit_on_each_shape():
+    for name, path in ROLES_SHAPES.items():
+        candidate = cb.build(_source(path), {})
+        assert set(candidate) == {'ua_site_managers.py', 'ua_site_roles.py'}, name
+        # managers: exact package file (full replacement)
+        assert candidate['ua_site_managers.py'] == (HERE / 'ua_site_managers.py').read_bytes()
+        # roles: anchored edit applied, compiles, carries FIXED_ADMINS and the OR gate
+        roles = candidate['ua_site_roles.py'].decode('utf-8')
+        assert "FIXED_ADMINS = ('aleksandr',)" in roles, name
+        assert 'return phone in admins() or phone in FIXED_ADMINS' in roles, name
+        assert 'return phone in admins()\n\n' not in roles.replace('or phone in FIXED_ADMINS', 'X'), name
+        compile(candidate['ua_site_roles.py'], 'ua_site_roles.py', 'exec')
 
 
-def test_input_hash_guard():
-    tampered = _source()
-    tampered['ua_site_roles.py'] += b'\n# drift\n'
+def test_managers_input_hash_guard():
+    src = _source(ROLES_SHAPES['autosearch_008'])
+    src['ua_site_managers.py'] += b'\n# drift\n'
     try:
-        cb.build(tampered, {})
-        assert False, 'INPUT_HASH must fire on drifted source'
+        cb.build(src, {})
+        assert False, 'INPUT_HASH must fire on drifted managers source'
     except ValueError as error:
-        assert str(error) == 'INPUT_HASH:ua_site_roles.py'
+        assert str(error) == 'INPUT_HASH:ua_site_managers.py'
 
 
-def test_new_file_only_changes_two():
-    candidate = cb.build(_source(), {})
-    assert 'ua_auction_web.py' not in candidate and 'ua_auction_clients.py' not in candidate
+def test_roles_edit_target_guard():
+    try:
+        er.build(b'nothing to anchor here\n')
+        assert False, 'EDIT_TARGET must fire when the is_admin anchor is absent'
+    except ValueError as error:
+        assert str(error) == 'EDIT_TARGET:ua_site_roles.py'
 
 
 def _run_all():

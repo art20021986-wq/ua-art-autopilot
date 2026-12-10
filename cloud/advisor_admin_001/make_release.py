@@ -22,7 +22,7 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'make_release.py', 'release_constants.py', 'ua_site_managers.py', 'ua_site_roles.py')]
+                                'edit_ua_site_roles.py', 'make_release.py', 'release_constants.py', 'ua_site_managers.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'crm.db', 'cars_schema.py', 'cars_ui.py', 'catalog_design_guard.py', 'db.py',
