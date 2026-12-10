@@ -22,22 +22,23 @@ def request(day):
     task = 'BINDTEST-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Read-only group /start probe: capture ALL bot replies + bot privacy flag (NO restart; bot is '
-                       'online after R7). R7 showed the bot still answers a group /start with the storefront while the '
-                       'diagnostic never fires — likely the storefront is the add-to-group greeting, not the /start '
-                       'reply, and my earlier test stopped at the FIRST reply. This run creates ONE throwaway group '
-                       'with the client bot, sends a plain message and «/start@<bot> <garbage 16-char code>» (matches '
-                       'NO contact → start_link cannot bind, nothing written to the CRM), and collects EVERY bot reply '
-                       'in the window classified PII-safely (a bad_code reply would prove start_link processed the '
-                       '/start). It also calls getMe for the bot token to read can_read_all_group_messages (privacy '
-                       'mode) — username/booleans only, never the token. Then DELETES the throwaway group. Writes: one '
-                       'ephemeral group + two messages. No restart, no contact, no link_code, no CRM, no site.',
+        'description': 'Owner-ordered (10.12): create the client\'s auto-search Telegram group from his EXISTING CRM '
+                       'data and bind it, finishing the task without the broken /start auto-bind. The work account '
+                       '(…7740) resolves the client by his CRM phone, creates ONE group with the client bot '
+                       '@UA_artcompany_LLC_bot, makes the bot admin, confirms the client is in the group, then binds '
+                       'DIRECTLY via alerts.link_group (rotates a fresh link_code and ties the contact to the new '
+                       'group chat_id — the exact CRM call start_link makes, just invoked directly to bypass the '
+                       'group-/start dispatch fault). After the bind the LIVE bot\'s own job delivers the approved '
+                       'welcome + matching cars on its next cycle (no hand-sent client messages). If the client cannot '
+                       'be resolved on Telegram or added (privacy), the host ABORTS and deletes any partial group. '
+                       'Writes: alerts.db (link_code + chat_id bind), ONE new Telegram group, bot made admin. No site '
+                       'page change, no other group, no restart. PII-safe report (ids/booleans/keys only). One-shot.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
         'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
-        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Group /start: capture all replies + privacy'}
+        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Create client auto-search group + direct bind'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))

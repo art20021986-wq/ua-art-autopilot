@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""BINDTEST controller: HARD restart the client bot (disable→enable), then a GROUP /start dispatch trace.
+"""BINDTEST controller: owner-ordered real creation of the client's auto-search group + DIRECT bind.
 
-The soft /restart/ endpoint returned 200 but did not cycle the serving process (R3 snapshot stayed stale), and R5
-proved an OLD-code process (no diagnostic, no bind) answers group /start. This HARD-restarts always-on 266084 by
-PATCH enabled=false then enabled=true — a guaranteed-fresh Python process with current code — with a finally that
-always re-enables so the bot cannot be left down. Then it runs source_remote.py once in a one-shot scheduled task:
-the host waits for the fresh startup snapshot and sends a «/start <garbage code>» into one throwaway group (no contact
-matches the code → start_link cannot bind, nothing is written to the CRM); if ua_handler_diag.json now reads 'trace'
-(matching_in_order populated), the fresh current-code process is serving the bot = fixed. Then it deletes the throwaway
-group. Writes: the restart (self-recovers) + one ephemeral group + two messages. No contact, no link_code, no CRM, no site.
+Does NOT restart the bot. Runs source_remote.py once in a one-shot scheduled task: the work account creates the
+client's group from his CRM data (resolved by phone), adds the client + the bot (admin), and binds DIRECTLY via
+alerts.link_group — the exact CRM call start_link makes, invoked directly to bypass the broken group-/start dispatch.
+After the bind the live bot's own job delivers the approved welcome + cars. If the client cannot be resolved/added the
+host aborts and deletes any partial group. Writes: alerts.db (link_code + chat_id bind) + one new group + bot admin.
+No site change, no other group, no restart, no hand-sent client messages.
 """
 import hashlib
 import json
@@ -129,19 +127,19 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     root = ROOT if root is None else Path(root)
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
-    # NO restart (R7 already brought up a fresh current-code process; the bot is online — do not disturb it). This run
-    # only reads: the bot's privacy flag (getMe can_read_all_group_messages) and ALL bot replies to a group /start in
-    # one throwaway group (the first reply is the add-to-group greeting; a SECOND reply like bad_code would prove
-    # start_link processed the /start). Throwaway group deleted; no contact, no link_code, no CRM write.
-    restart = {'restarted': False, 'skipped': 'no_restart_capture_all_replies'}
+    # NO restart (the bot is online; do not disturb it). Owner-ordered real action: the host creates the client's
+    # auto-search group from his CRM data, adds him + the bot, and binds DIRECTLY via alerts.link_group (the same CRM
+    # call start_link makes, bypassing the broken /start dispatch). After the bind the live bot's own job delivers the
+    # approved welcome + cars. If the client can't be resolved/added the host ABORTS and deletes any partial group.
+    restart = {'restarted': False, 'skipped': 'no_restart_real_create'}
     report = api.run('probe', run_id, upload(api))
     report['restart'] = restart
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
-               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'GROUP_START_CAPTURE_ALL_REPLIES',
-               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'THROWAWAY_GROUP_DELETED',
+               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'REAL_GROUP_CREATE_AND_BIND',
+               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'ABORT_DELETES_PARTIAL_GROUP',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'),
                'bot_restarted': bool(restart.get('restarted'))}

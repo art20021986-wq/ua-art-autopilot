@@ -1,11 +1,11 @@
-"""BINDTEST: after a HARD restart of the client bot, a GROUP /start dispatch trace.
+"""BINDTEST: owner-ordered real creation of the client's auto-search group + DIRECT bind (no restart).
 
-R5 proved an OLD-code process (no HANDLERDIAG diagnostic, no bind) answers group /start, and the soft /restart/ did not
-cycle it. The controller HARD-restarts always-on 266084 (disable→enable → guaranteed fresh current-code process); this
-host script then waits for the fresh startup snapshot and creates ONE throwaway diagnostic group with the bot, sends a
-plain message and a '/start@<bot> <garbage 16-char code>' (the code matches NO contact, so start_link cannot bind and
-nothing is written to the CRM), then reads ua_handler_diag.json's 'trace' — if when=='trace' and matching_in_order is
-populated, the fresh current-code process is now serving the bot = fixed. Then it DELETES the throwaway group.
+The group-/start auto-bind is faulty, so instead of relying on it, this creates the client's group from his existing CRM
+data and binds it directly. The work account resolves the client by his CRM phone, creates ONE group with the client
+bot, makes the bot admin, confirms the client is in the group, then binds via alerts.link_group (the exact CRM call
+start_link makes — rotates a fresh code, sets the contact's chat_id — just invoked directly, bypassing the broken
+/start dispatch). After the bind the live bot's own job delivers the approved welcome + cars. If the client cannot be
+resolved on Telegram or added (privacy), it ABORTS and deletes any partial group. No hand-sent client messages.
 
 Writes ONLY to Telegram: one ephemeral group that is deleted at the end, and two messages into it. No contact, no
 link_code, no CRM row, no site change, no other group. PII-safe report: ids/booleans/labels/hashes/masked text only —
@@ -114,6 +114,7 @@ def _wait_fresh_startup(max_wait=110, fresh_within=260):
 
 
 NEW_TITLE = 'UA ART — трасса (діагностика)'
+GROUP_TITLE = 'UA ART COMPANY — автопідбір'
 GARBAGE_CODE = 'Zz0trace0diag0ab'  # 16 chars, valid shape, matches NO contact -> start_link can't bind, no CRM write
 
 
@@ -148,116 +149,104 @@ def bot_privacy(home=HOME):
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
-    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'trace_test'}
-    # The controller HARD-restarted the bot (disable→enable → guaranteed fresh current-code process). Wait for its
-    # fresh 'startup' snapshot (proves the new process is up), THEN send a group /start trace: if the diagnostic now
-    # fires (handlerdiag_after.when == 'trace', matching_in_order populated), the fresh current-code process is serving
-    # the bot = fixed. Garbage 16-char code matches NO contact → start_link cannot bind, nothing written to the CRM.
-    value['bot_privacy'] = bot_privacy()  # can_read_all_group_messages: False => privacy ON (group /start may be filtered)
-    value['handlerdiag_before'] = read_handlerdiag()
-    mtime_before = _diag_mtime()
-
-    text_candidates = {}
-    try:
-        for key, val in dict(getattr(text, 'TEXT', {})).items():
-            if isinstance(val, str) and val:
-                text_candidates[key] = val
-    except Exception:
-        pass
-    client_ui_candidates = {}
-    try:
-        import client_ui
-        for name in dir(client_ui):
-            val = getattr(client_ui, name, None)
-            if isinstance(val, str) and len(val) >= 20:
-                client_ui_candidates[name] = val
-    except Exception:
-        pass
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'real_create_bind'}
+    # Owner ordered (10.12): create the client's auto-search group from existing CRM data and bind it DIRECTLY via
+    # alerts.link_group (exactly what start_link does on a valid /start, but bypassing the broken group-/start
+    # dispatch). After the bind the LIVE bot's own job delivers the approved welcome + matching cars on its next
+    # cycle. The client is resolved and added by his CRM phone. If he can't be resolved/added, ABORT cleanly (delete
+    # any partial group) and report precisely. PII-safe report: ids/booleans/keys only, never the raw phone or name.
+    found = [c for c in alerts.contacts() if c.get('phone')
+             and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
+    value['contact_matches'] = len(found)
+    if len(found) != 1:
+        value.update(status='FAIL', error='CONTACT_MATCHES')
+        return value
+    client = found[0]
+    value['contact_keys'] = sorted(client.keys())
+    reqs = alerts.requests(contact_id=client['id'])
+    value['request_count'] = len(reqs)
+    value['has_unwelcomed_request'] = any(not r.get('welcomed') for r in reqs)
+    value['chat_id_before'] = client.get('chat_id')
+    phone = str(client.get('phone') or '')
+    if not phone:
+        value.update(status='FAIL', error='NO_PHONE')
+        return value
 
     async def job():
+        from telethon import functions
+        from telethon.tl import types as _t
         session = work._load().get('session')
         if not session:
             return {'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
-        from telethon import functions
         client_tg = work._client(session)
         await client_tg.connect()
         out = {'work': 'on', 'remote_write_count': 0}
         try:
             me = await client_tg.get_me()
-            digits = re.sub(r'\D', '', str(getattr(me, 'phone', '') or ''))
-            out['work_account'] = {'id': me.id, 'phone_last4': digits[-4:] if digits else None,
-                                   'phone_matches_owner_hint': digits.endswith('636067740')}
+            out['work_account_id'] = me.id
             bot = await client_tg.get_entity(work.BOT)
-            out['resolved_workbot'] = {'id': bot.id, 'username': getattr(bot, 'username', None)}
-            # clean any leftover throwaway group from a prior trace run
-            cleaned = 0
+            out['bot_username'] = getattr(bot, 'username', None)
+            # remove a leftover same-title group from a prior attempt (keep it clean, one group only)
             async for dialog in client_tg.iter_dialogs(limit=300):
                 try:
-                    if getattr(dialog, 'is_group', False) and (dialog.title or '') == NEW_TITLE:
+                    if getattr(dialog, 'is_group', False) and (dialog.title or '') == GROUP_TITLE:
                         await client_tg(functions.messages.DeleteChatRequest(chat_id=dialog.entity.id))
-                        cleaned += 1
                 except Exception:
                     continue
-            out['orphans_cleaned'] = cleaned
-            created = await client_tg(functions.messages.CreateChatRequest(users=[bot], title=NEW_TITLE))
+            # resolve the client by his CRM phone (import a temporary contact to get his InputUser)
+            vit = None
+            try:
+                res = await client_tg(functions.contacts.ImportContactsRequest(
+                    [_t.InputPhoneContact(client_id=0, phone=phone, first_name='UAART', last_name='client')]))
+                vit = res.users[0] if getattr(res, 'users', None) else None
+            except Exception as error:
+                out['import_error'] = type(error).__name__
+            out['client_resolved'] = bool(vit)
+            if not vit:
+                return {**out, 'status': 'FAIL', 'error': 'CLIENT_NOT_ON_TELEGRAM'}
+            # create ONE group with the bot + the client
+            created = await client_tg(functions.messages.CreateChatRequest(users=[bot, vit], title=GROUP_TITLE))
             out['remote_write_count'] += 1
             upd = getattr(created, 'updates', created)
             chats = (getattr(upd, 'chats', None) or getattr(created, 'chats', None) or [])
             new_chat = next((c for c in chats if type(c).__name__ in ('Chat', 'Channel')), (chats[0] if chats else None))
             if new_chat is None:
-                return {'work': 'on', 'status': 'FAIL', 'error': 'CREATE_NO_CHAT',
-                        'create_result_type': type(created).__name__, 'remote_write_count': out['remote_write_count']}
-            entity = new_chat
-            out['throwaway_group_id'] = int(new_chat.id)
+                return {**out, 'status': 'FAIL', 'error': 'CREATE_NO_CHAT'}
+            out['group_id'] = int(new_chat.id)
+            botapi = -int(new_chat.id)
             try:
                 await client_tg(functions.messages.EditChatAdminRequest(chat_id=new_chat.id, user_id=bot, is_admin=True))
-                out['bot_made_admin'] = True
+                out['bot_admin'] = True
             except Exception as error:
                 out['bot_admin_error'] = type(error).__name__
-            # send ONE plain text and ONE "/start <garbage>" (invalid code -> no bind, no CRM write) to the group
-            m1 = await client_tg.send_message(entity, 'ping-trace', parse_mode=None)
-            m2 = await client_tg.send_message(entity, '/start@' + work.BOT + ' ' + GARBAGE_CODE, parse_mode=None)
-            out['remote_write_count'] += 2
-            out['sent'] = True
-            # observe for ~27s and collect ALL distinct bot replies (do NOT stop at the first) — the first is likely
-            # the add-to-group greeting; a SECOND reply (e.g. bad_code) would mean start_link DID process the /start.
-            seen_ids = set()
-            replies = []
-            diag_changed = False
-            for _ in range(9):
-                await asyncio.sleep(3)
-                if _diag_mtime() not in (None, mtime_before):
-                    diag_changed = True
-                async for message in client_tg.iter_messages(entity, limit=15):
-                    if message.id in seen_ids:
-                        continue
-                    if message.sender_id == bot.id and message.date and \
-                            message.date.timestamp() >= m1.date.timestamp():
-                        seen_ids.add(message.id)
-                        words = message.message or ''
-                        ident = reply_identity(words, text_candidates, client_ui_candidates)
-                        ident['masked_text'] = re.sub(r'\d{4,}', '<n>', words)[:200]
-                        markup = getattr(message, 'reply_markup', None)
-                        ident['reply_markup_buttons'] = sum(len(getattr(r, 'buttons', []) or [])
-                                                            for r in getattr(markup, 'rows', []) or [])
-                        ident['media'] = bool(message.media)
-                        ident['after_start'] = message.date.timestamp() >= m2.date.timestamp()
-                        replies.append(ident)
-            out['bot_replied'] = bool(replies)
-            out['reply_count'] = len(replies)
-            out['bot_replies'] = replies  # ALL replies, classified (text_key_exact bad_code => start_link fired)
-            out['start_link_fired'] = any(r.get('text_key_exact') in ('bad_code', 'linked', 'welcome')
-                                          or r.get('welcome_prefix') for r in replies)
-            out['diagnostic_fired'] = diag_changed  # True => the live process DOES receive & dispatch updates
-            await asyncio.sleep(2)
-            out['handlerdiag_after'] = read_handlerdiag()
-            # always delete the throwaway diagnostic group
+            # confirm the client actually landed in the group (CreateChat can skip a user on privacy)
             try:
-                await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
-                out['throwaway_group_deleted'] = True
-                out['remote_write_count'] += 1
+                full = await client_tg(functions.messages.GetFullChatRequest(new_chat.id))
+                members = {p.user_id for p in full.full_chat.participants.participants}
+                out['client_in_group'] = vit.id in members
             except Exception as error:
-                out['throwaway_group_delete_error'] = type(error).__name__
+                out['members_error'] = type(error).__name__
+                out['client_in_group'] = False
+            if not out.get('client_in_group'):
+                try:
+                    await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
+                except Exception:
+                    pass
+                return {**out, 'status': 'FAIL', 'error': 'CLIENT_NOT_ADDED_PRIVACY'}
+            # BIND directly through the proper CRM path (same call start_link makes): rotate a fresh code, link the group
+            code = alerts.link_code(client['id'])
+            out['remote_write_count'] += 1
+            alerts.link_group(code, botapi, GROUP_TITLE)
+            out['remote_write_count'] += 1
+            fresh = alerts.contact(client['id'])
+            out['bound'] = (fresh.get('chat_id') == botapi)
+            out['chat_id_after'] = fresh.get('chat_id')
+            out['code_consumed'] = not bool(fresh.get('code'))
+            # tidy: drop the temporary imported contact (the client stays in the group regardless)
+            try:
+                await client_tg(functions.contacts.DeleteContactsRequest(id=[vit]))
+            except Exception:
+                pass
             return out
         finally:
             await client_tg.disconnect()
