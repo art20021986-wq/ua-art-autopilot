@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "93f11fefc0ad1390"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-10T06:25:23+00:00",
+      "class": "PREVIEW_EXECUTE_FAILED",
+      "evidence_path": "state/reconciliations/BOTCRM-NEWOFF-PREFLIGHT-20261210.48483659633.authenticated-evidence.json",
+      "message": "Read-only preview failed in 'execute / standard / execute' (run 48483659633): REMOTE_PREVIEW:ValueError:INPUT_HASH:ua_auction_clients_view.py — pinned view hash was stale (live view = AUTOSEARCH8-INSTALL 571aeb5c, rename of f3f1f04f base); nothing written to site or CRM (production_required:false, no receipt, no transaction). Cleared under coordinator.md p.9 (owner event 39fcc463) to release the CRM_DB lock; session 54 re-runs re-anchored preview R3.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-10T06:01:30Z",
@@ -42,6 +51,6 @@
   "source_commit": "715ab97b29d69868c5e33ea2a01ed53290a1b863",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-10T06:05:53Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-10T06:25:23+00:00"
 }

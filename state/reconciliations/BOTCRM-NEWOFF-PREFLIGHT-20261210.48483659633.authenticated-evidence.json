@@ -1,0 +1,17 @@
+{
+  "cause": "My package pinned the view at f3f1f04f (AUCTION-NO-DEPOSIT); live view was since renamed in place by AUTOSEARCH8-INSTALL to 571aeb5c. The hash-anchored build refused (INPUT_HASH) — the intended fail-safe.",
+  "claim_before_sha256": "5d985aa865ab234f5acca17fc013fedee5e9bb3dabee4d1b15c54c49ee9846d0",
+  "error": "REMOTE_PREVIEW:ValueError:INPUT_HASH:ua_auction_clients_view.py -> ExecutionContractError:CONTROLLER_FAILED:1",
+  "failed_step": "execute / standard / execute",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-TERMS-PREFLIGHT-20261130.46463040053.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-10T06:25:23+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "BOTCRM-NEWOFF-PREFLIGHT-20261210-R3 (session 54, view re-anchored to 571aeb5c)",
+  "run_id": "48483659633",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "BOTCRM-NEWOFF-PREFLIGHT-20261210"
+}
