@@ -1,0 +1,18 @@
+{
+  "bot_restarted": false,
+  "evidence_path": "cloud/group_autocreate_001/20261210-R5.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "9403c8afa95ce548e508eb63a883e77959be37669efb3b44c09b2126ca8ae6ff",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_WRITES",
+  "run_id": "48542189823",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "AUTOCREATE-20261210-R5",
+  "tests": "PASS",
+  "tests_scope": "AUTO_GROUP_CREATE_DRYRUN",
+  "unexpected_changes": 0
+}
