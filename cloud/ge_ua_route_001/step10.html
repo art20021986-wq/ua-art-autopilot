@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#f5f0ea;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f0610;padding:24px;width:1762px}
+body{background:#f5f0ea;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f0610;padding:24px;width:1880px}
 .wrap{display:flex;gap:22px;align-items:flex-start}
 .cap{font-size:13px;color:#5e1230;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
 .ph{width:412px;border:1px solid #8a5a68;border-radius:28px;padding:16px 14px 18px}
@@ -128,15 +128,31 @@ h2 b{color:#5e1230}
 .vid{width:52px;height:40px;border-radius:7px;background:linear-gradient(135deg,#eadde1,#d9c3ca);display:flex;align-items:center;justify-content:center;font-size:15px}
 .dis2{text-align:center;border-radius:12px;padding:10px 4px;font-weight:800;font-size:12.5px;background:#eadde1;color:#5a3a44;border:1px solid #8a5a68}
 .multi{margin-top:5px;border:1px dashed #8a5a68;color:#5e1230;border-radius:10px;text-align:center;padding:8px;font-size:12px;font-weight:800}
+.q1{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;font-size:12.5px;padding:9px 10px;border:1px solid #c9b3ba;border-radius:12px;margin-bottom:6px;background:#faf6f7}
+.q1>b{width:24px;height:24px;border-radius:50%;border:1.5px solid #8a5a68;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5e1230}
+.q1 small{display:block;color:#4a2a34;font-size:11px;margin-top:1px}.q1>span{font-size:11px;color:#4a2a34;font-weight:700}
+.q1.dn1{opacity:.6}.q1.dn1>span{color:#14532d}
+.q1.nx{border:2px solid #5e1230;background:#f4ecee;box-shadow:0 0 0 3px rgba(94,18,48,.12)}.q1.nx>b{background:#5e1230;color:#fff;border-color:#5e1230}.q1.nx>span{color:#5e1230}
 </style></head><body><div class="wrap" style="width:1328px">
 
-<div><div class="cap">1 · Этап 1<br>рабочий кабинет · вручную</div>
+<div><div class="cap">1 · Этап 1 · список машин<br>рабочий кабинет · строго по очереди</div>
 <div class="ph site">
  <div class="beta">BETA</div>
  <h2>Этап 1 · <b>забор с паркинга</b></h2>
- <div class="client"><span>Контейнер <b>№ 001</b></span></div>
  <div class="rule" style="margin:0 0 9px;font-size:12.5px"><b>🇬🇪 Грузия отвечает:</b> фото, видео, полный пакет документов.</div>
- <div class="car2"><div class="t">Kia K5 2022</div><span class="cap2">VIN KNAGT41… · 🔒 UA-0002 · Клиент 2</span>
+ <div class="lbl">Оплаченные машины · по очереди</div>
+ <div class="q1 dn1"><b>1</b><div>🔒 UA-0001 · Toyota Camry 2021<small>Иван Петренко · Поти, площадка → порт Поти</small></div><span>✓ забрано</span></div>
+ <div class="q1 nx"><b>2</b><div>🔒 UA-0002 · Kia K5 2022<small>Авто-Дилер ТОВ · Рустави → порт Поти</small></div><span>▶ следующая</span></div>
+ <div class="q1"><b>3</b><div>🔒 UA-0003 · Hyundai Sonata 2021<small>Авто-Дилер ТОВ · Рустави → порт Поти</small></div><span>ждёт</span></div>
+ <div class="q1"><b>4</b><div>🔒 UA-0004 · Mazda CX-5 2020<small>Олена Коваль · Поти, площадка → порт Поти</small></div><span>ждёт</span></div>
+ <div class="note2">Забираем строго по очереди: 1, 2, 3… Следующая машина подсвечена. Нажмите на машину — откроется её карточка этапа 1.</div>
+</div></div>
+
+<div><div class="cap">2 · Нажали на машину<br>карточка этапа 1 · UA-0002</div>
+<div class="ph site">
+ <div class="beta">BETA</div>
+ <h2>🔒 UA-0002 · <b>этап 1</b></h2>
+ <div class="car2"><div class="t">Kia K5 2022</div><span class="cap2">VIN KNAGT41… · Авто-Дилер ТОВ · Рустави → порт Поти</span>
   <div class="req">● На паркинге — обязательно: фото со всех сторон авто и видео</div>
   <div class="ths"><div class="th">📷</div><div class="th">📷</div><div class="th">📷</div><div class="vid">🎥</div><div class="th" style="border:1px dashed #8a5a68;background:none;color:#5e1230">+</div></div>
   <div class="multi">📤 Загрузить все фото и видео сразу</div>
@@ -144,15 +160,11 @@ h2 b{color:#5e1230}
   <div class="opt">○ На лафете — по возможности</div>
   <div class="ths"><div class="th">📷</div><div class="th" style="border:1px dashed #8a5a68;background:none;color:#5e1230">+</div></div>
   <div class="in" style="font-size:12px;margin-top:4px">Подпись: «Забрано с паркинга, Рустави»</div></div>
- <div class="car2"><div class="t">Hyundai Sonata 2021</div><span class="cap2">VIN KMHL341… · 🔒 UA-0003 · Клиент 2</span>
-  <div class="req">● На паркинге — обязательно</div>
-  <div class="multi">📤 Загрузить все фото и видео сразу</div>
-  <div class="blk">Нет фото со всех сторон и видео — забор не отметить.</div></div>
  <div class="b2"><div class="go">▶️ Забрано с паркинга</div><div class="dn">✅ Доставлено в порт Поти</div></div>
- <div class="note2">Из галереи телефона можно выбрать сразу все файлы. Кнопка «Забрано с паркинга» работает только после фото со всех сторон и видео по каждой машине.</div>
+ <div class="note2">Из галереи телефона можно выбрать сразу все файлы. «Забрано с паркинга» работает только после фото со всех сторон и видео.</div>
 </div></div>
 
-<div><div class="cap">2 · Клиенту в Telegram-группу<br>автоматически, с фото</div>
+<div><div class="cap">3 · Клиенту в Telegram-группу<br>автоматически, с фото</div>
 <div class="ph tg">
  <div class="bar">Клиент 2 · UA ART<small>группа клиента · BETA</small></div>
  <div class="msg"><div class="h">▶️ Этап 1 · авто забрано с паркинга</div>
@@ -167,7 +179,7 @@ h2 b{color:#5e1230}
   <div class="time">13 дек, 11:15</div></div>
 </div></div>
 
-<div><div class="cap">3 · Клиент — кабинет<br>ход этапов и фото</div>
+<div><div class="cap">4 · Клиент — кабинет<br>ход этапов и фото</div>
 <div class="ph site">
  <div class="beta">BETA</div>
  <h2>Kia K5 <b>2022</b></h2>
