@@ -5,20 +5,45 @@
   "autostart_ledger_sha256": "e5639b3c8b159350f8414da9050ec8bd89ecdca7fdebb69e274d985801201a00",
   "autostart_source_commit": "4ecb18e51e8f5c1b609a2122e83338debf1b1906",
   "created_at": "2026-12-10T08:29:55Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "4eee90ae6642dd81fee561c3d2428099d6f6b47cad8fc4d9883766e86491a7ce",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-10T08:29:55Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-10T08:31:47Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "48504721915",
     "task_id": "BOTCRM-NEWOFF-INSTALL-20261210-R2",
     "task_sha256": "14018b0a13ea947150fda345935fedec33c36201ffd24fa36ea3d36059fe1249"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 132.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 50.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-48504721915-14018b0a13ea9471",
+  "production_transaction_path": "state/transactions/BOTCRM-NEWOFF-INSTALL-20261210-R2.14018b0a13ea947150fda345935fedec33c36201ffd24fa36ea3d36059fe1249.48504721915.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/BOTCRM-NEWOFF-INSTALL-20261210-R2.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +54,39 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "c8c0ad33a0284229ceb7a2b57e04d78e16a75c9f",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 492.437,
+    "allowed": true,
+    "evidence_path": "state/storage/BOTCRM-NEWOFF-INSTALL-20261210-R2.json",
+    "evidence_sha256": "4d1679f60568475e7e87c166ddb17e76fabeeaa3ac2867e6995409d5edad4fc9",
+    "free_bytes": 15550365184,
+    "heavy": true,
+    "measured_at": "2026-12-10T08:23:33.384506+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 134217728,
+    "status": "PASS",
+    "usage_percent": 55.57038518857143
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-10T08:29:55Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "2b0f6377af2ca43fe002cb5ccbd9bc83eeb2481950b4e448b01b719043ce511c",
+    "file_sha256": {
+      "cloud/botcrm_clients_off_001/candidate_builder.py": "a86527690c9355c8dfa63da1940022655c79477d1ce8814e7a4545c8e4a9fdda",
+      "cloud/botcrm_clients_off_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/botcrm_clients_off_001/deployment_bootstrap.py": "c5c969b4784569a2967941decbcb6495b0776c87ed9360ca769b192acffed02d",
+      "cloud/botcrm_clients_off_001/deployment_remote.py": "9a507c2266c840fabd473c8453cdc0e3cbcb36c70c541c3c9471edd27447b26b",
+      "cloud/botcrm_clients_off_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/botcrm_clients_off_001/deployment_transport.py": "2120e5f09d609b92bcaf34368892f2c08a9f730cef5c84ee0e48452c2d05707e",
+      "cloud/botcrm_clients_off_001/edit_bot.py": "ff0dec3b4062d058e803e6acb2e100b996b5238d870e9a6e3beee114a12fd2c7",
+      "cloud/botcrm_clients_off_001/edit_view.py": "88ac0f853a64b69380fb1e16a0293e1ecf3991aac583f9bd571e9a5251127428",
+      "cloud/botcrm_clients_off_001/make_release.py": "66971b95d3ff525e6bcec3df1495e7f9c267242414ee79684915c85324ad6eff",
+      "cloud/botcrm_clients_off_001/release_constants.py": "ca7ba29482814aa38dfc78f8f1ecb07df974c38c14a3661b86ed69f78c7797bc",
+      "cloud/botcrm_clients_off_001/test_deployment.py": "95b04a6fe77decd8db4db5f9998787197fe5a15d5f705048c5990475e2c98c79",
+      "cloud/botcrm_clients_off_001/test_edits.py": "6e83c5d0e9562bb10f2886c68ab7fbe3a8ece0381e5172cacfb0aa8e6389976f",
+      "cloud/botcrm_clients_off_001/test_release.py": "7a3c15c6a5c6340b79e6972c65f1e2cf02e654ef7baaee09e4eb561565aa6bf0"
+    }
+  },
+  "updated_at": "2026-12-10T08:31:47Z"
 }
