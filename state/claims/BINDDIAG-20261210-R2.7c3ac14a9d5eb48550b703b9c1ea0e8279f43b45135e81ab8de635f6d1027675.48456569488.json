@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "e7e12dc1a7dbec37"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-10T02:35:02Z",
+      "class": "UNKNOWN",
+      "message": "dump() SECRET filter fail-closed (KEY_MATERIAL_IN_REPORT) on a content-free report due to too-broad word matching; no data written anywhere. Filter narrowed to secret values. Superseded by BINDDIAG-20261210-R3.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "dcc3a1b11b2d4635"
     }
   ],
   "heartbeat_at": "2026-12-10T02:29:15Z",
@@ -42,6 +51,6 @@
   "source_commit": "6af58ce6a3dca5afd2798af44d8ce7fbe8ce1a78",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-10T02:32:53Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-10T02:35:02Z"
 }
