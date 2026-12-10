@@ -1,8 +1,9 @@
 """TURBO-POST on the server (owner 02.12: «Размести правильно объявление … в эту группу», «Только Варна»).
 
 One bounded run with the work Telegram account: posts the owner-approved ad (ad.py, part of this package) to the group
-Turbo-ИМПОРТ. Idempotent per UTC day (owner 08.12 wants one post per day across a multi-day series): if the account
-already posted this exact text there earlier today, nothing is sent again; the same text on another day posts anew.
+Turbo-ИМПОРТ. Idempotent within a short window (owner 10.12 wants two posts per day, 09:00 and 17:00 Kyiv): if the
+account already posted this exact text there within the last RECENT_HOURS hours, nothing is sent again; the two daily
+slots are ~8 h apart so both post, while a quick re-run inside the window does not double-post.
 The account is already a member (TURBO-WATCH-20261202-R2: import_join already). The report holds only the message id,
 date and a t.me/c link — no session, phone or api keys. No site, CRM or bot change.
 """
@@ -49,9 +50,13 @@ def posted(chat_id, message):
             'link': 'https://t.me/c/%d/%d' % (chat_id, message.id)}
 
 
-def same_utc_day(message_date, now):
-    """True when message_date and now fall on the same UTC calendar day."""
-    return message_date.astimezone(datetime.timezone.utc).date() == now.astimezone(datetime.timezone.utc).date()
+RECENT_HOURS = 4
+
+
+def recently_posted(message_date, now, hours=RECENT_HOURS):
+    """True when message_date is within the last `hours` before now (both tz-aware)."""
+    delta = now.astimezone(datetime.timezone.utc) - message_date.astimezone(datetime.timezone.utc)
+    return delta < datetime.timedelta(hours=hours)
 
 
 async def work(session, api_id, api_hash, text):
@@ -67,12 +72,12 @@ async def work(session, api_id, api_hash, text):
         if not isinstance(check, types.ChatInviteAlready):
             return {'status': 'FAIL', 'error': 'NOT_A_MEMBER'}
         chat = check.chat
-        # Idempotent per UTC day: one post of this text per day. A re-run on the
-        # same day finds today's post and skips; the same text on a later day
-        # (the owner's daily series) is not today's, so it posts again.
+        # Idempotent within RECENT_HOURS: a re-run inside the window finds the
+        # recent post and skips; the two daily slots (09:00 and 17:00 Kyiv, ~8 h
+        # apart) fall outside each other's window, so both post.
         now = datetime.datetime.now(datetime.timezone.utc)
         async for message in client.iter_messages(chat, from_user='me', limit=50):
-            if (getattr(message, 'message', None) or '').strip() == text and same_utc_day(message.date, now):
+            if (getattr(message, 'message', None) or '').strip() == text and recently_posted(message.date, now):
                 return {'status': 'PASS', 'state': 'already_posted', 'title': chat.title, **posted(chat.id, message)}
         message = await client.send_message(chat, text, link_preview=False)
         return {'status': 'PASS', 'state': 'posted', 'title': chat.title, **posted(chat.id, message)}

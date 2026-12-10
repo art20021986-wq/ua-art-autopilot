@@ -30,13 +30,13 @@ class RemoteTests(unittest.TestCase):
             receipt = json.loads((home / 'pkg/runs/7/receipt-probe.json').read_text())
         self.assertEqual((receipt['status'], receipt['safe_to_stop']), ('PASS', True))
 
-    def test_same_utc_day_idempotency(self):
+    def test_recent_window_idempotency(self):
         import datetime
-        now = datetime.datetime(2026, 12, 9, 8, 30, tzinfo=datetime.timezone.utc)
-        today = datetime.datetime(2026, 12, 9, 7, 0, tzinfo=datetime.timezone.utc)
-        yesterday = datetime.datetime(2026, 12, 8, 8, 52, tzinfo=datetime.timezone.utc)
-        self.assertTrue(remote.same_utc_day(today, now))      # posted earlier today -> skip
-        self.assertFalse(remote.same_utc_day(yesterday, now))  # same text yesterday -> post again
+        now = datetime.datetime(2026, 12, 10, 15, 0, tzinfo=datetime.timezone.utc)  # 17:00 Kyiv slot
+        one_hour_ago = now - datetime.timedelta(hours=1)
+        morning_slot = now - datetime.timedelta(hours=8)  # 09:00 Kyiv, same UTC day
+        self.assertTrue(remote.recently_posted(one_hour_ago, now))   # same text 1 h ago -> skip
+        self.assertFalse(remote.recently_posted(morning_slot, now))  # morning slot 8 h ago -> post again
 
     def test_no_session_fails_cleanly(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(remote, 'HOME', Path(temp)):
