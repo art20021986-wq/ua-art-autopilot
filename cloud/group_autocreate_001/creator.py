@@ -1,0 +1,242 @@
+"""UA ART auto group creator (host-side, work account) — makes every new client's Telegram group by itself.
+
+Runs on the PythonAnywhere host as an hourly scheduled task. For every real client that has at least one auto-search
+request but no bound Telegram group yet, the work account (…7740) creates ONE group «{Name} · UA ART», makes the client
+bot an admin, adds the client (resolved by CRM phone, else by @nick), and binds the group DIRECTLY via
+alerts.link_group — the exact CRM call start_link makes, invoked here so group creation never depends on the broken
+group-/start dispatch. After the bind the live bot's own job delivers the approved greeting + the client's request echo
++ matching cars (outgoing Bot API, unaffected by the /start fault).
+
+Fully idempotent and safe:
+- a client already bound (chat_id set) is skipped forever;
+- a client not on Telegram, or whose privacy blocks being added, is skipped this run and retried next hour (any
+  half-made group is deleted — nothing is left behind);
+- owner purchase groups (no phone and no nick) are never touched;
+- at most MAX_PER_RUN groups per run (flood-safe); the rest wait for the next hourly run;
+- --mode dryrun creates NOTHING — it only reports who is eligible.
+
+PII-safe report: contact ids / booleans / counts / exception type names only — never a raw name, phone, nick, code or
+message text.
+"""
+import argparse
+import asyncio
+import datetime
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import sys
+import time
+
+HOME = Path('/home/Carix')
+MANAGER_USERNAME = 'Beetle204'   # Oleg (manager): added best-effort when his Telegram privacy allows (owner 10.12)
+MAX_PER_RUN = 5                  # cap groups created per run; the rest are handled on the next hourly run
+LOG = HOME / 'uaart_autocreate_log.json'   # last runs' PII-safe reports (host-only, not committed)
+LOG_KEEP = 20
+
+
+def _modules():
+    if str(HOME) not in sys.path:
+        sys.path.insert(0, str(HOME))
+    import ua_lot_alerts as alerts
+    import ua_lot_alerts_telegram as text
+    import ua_work_tg as work
+    return alerts, work, text
+
+
+def title_for(client):
+    """Approved group title for ALL groups (owner 10.12): «{Name Surname} · UA ART» — company, not a service."""
+    return (' '.join(str(client.get('name') or '').split()) + ' · UA ART').strip(' ·')[:128]
+
+
+def eligible(alerts):
+    """Real clients with >=1 request and no bound group yet. Pure, so it is easy to test.
+
+    Skips: already-bound clients (chat_id set), owner purchase groups (no phone and no nick), and clients with no
+    request yet (nothing to create a group for). Ordered by contact id for a stable, fair run order."""
+    out = []
+    for client in alerts.contacts():
+        if client.get('chat_id'):
+            continue
+        if not (client.get('phone') or client.get('nick')):
+            continue
+        if alerts.requests(contact_id=client['id']):
+            out.append(client)
+    return sorted(out, key=lambda c: c['id'])
+
+
+async def _resolve(client_tg, functions, types, client, out):
+    """Resolve the client's Telegram user by CRM phone, else by @nick. Returns the user or None (never raises)."""
+    phone = str(client.get('phone') or '')
+    nick = str(client.get('nick') or '').lstrip('@')
+    if phone:
+        try:
+            res = await client_tg(functions.contacts.ImportContactsRequest(
+                [types.InputPhoneContact(client_id=0, phone=phone, first_name='UAART', last_name='client')]))
+            if getattr(res, 'users', None):
+                return res.users[0]
+        except Exception as error:
+            out['import_error'] = type(error).__name__
+    if nick:
+        try:
+            return await client_tg.get_entity(nick)
+        except Exception as error:
+            out['nick_error'] = type(error).__name__
+    return None
+
+
+async def _members(client_tg, functions, chat_id):
+    full = await client_tg(functions.messages.GetFullChatRequest(chat_id))
+    return {p.user_id for p in full.full_chat.participants.participants}
+
+
+async def create_one(client_tg, functions, types, bot, client, alerts):
+    """Create + bind ONE client's group. Returns (report, bound_bool). Never raises; leaves no partial group behind."""
+    out = {'id': client['id']}
+    title = title_for(client)
+    user = await _resolve(client_tg, functions, types, client, out)
+    out['resolved'] = user is not None
+    if user is None:
+        out['skipped'] = 'NOT_ON_TELEGRAM'
+        return out, False
+    # drop a leftover same-title group from a previous failed attempt (keep exactly one group per client)
+    async for dialog in client_tg.iter_dialogs(limit=300):
+        try:
+            if getattr(dialog, 'is_group', False) and (dialog.title or '') == title:
+                await client_tg(functions.messages.DeleteChatRequest(chat_id=dialog.entity.id))
+        except Exception:
+            continue
+    created = await client_tg(functions.messages.CreateChatRequest(users=[bot, user], title=title))
+    upd = getattr(created, 'updates', created)
+    chats = getattr(upd, 'chats', None) or getattr(created, 'chats', None) or []
+    new_chat = next((c for c in chats if type(c).__name__ in ('Chat', 'Channel')), (chats[0] if chats else None))
+    if new_chat is None:
+        out['skipped'] = 'CREATE_NO_CHAT'
+        return out, False
+    out['group_id'] = int(new_chat.id)
+    botapi = -int(new_chat.id)
+    try:
+        await client_tg(functions.messages.EditChatAdminRequest(chat_id=new_chat.id, user_id=bot, is_admin=True))
+        out['bot_admin'] = True
+    except Exception as error:
+        out['bot_admin_error'] = type(error).__name__
+    # CreateChat can silently skip a user whose privacy blocks being added — confirm the client actually landed
+    try:
+        out['client_in_group'] = user.id in await _members(client_tg, functions, new_chat.id)
+    except Exception as error:
+        out['members_error'] = type(error).__name__
+        out['client_in_group'] = False
+    if not out['client_in_group']:
+        try:
+            await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
+        except Exception:
+            pass
+        out['skipped'] = 'CLIENT_PRIVACY_BLOCKS_ADD'
+        return out, False
+    # best-effort: add the manager (Oleg); his privacy may block it — that never fails the client's group
+    try:
+        oleg = await client_tg.get_entity(MANAGER_USERNAME)
+        await client_tg(functions.messages.AddChatUserRequest(chat_id=new_chat.id, user_id=oleg, fwd_limit=0))
+        out['manager_added'] = oleg.id in await _members(client_tg, functions, new_chat.id)
+    except Exception as error:
+        out['manager_added'] = False
+        out['manager_error'] = type(error).__name__
+    # BIND directly through the proper CRM path (exactly what start_link does): rotate a fresh code, link the group
+    code = alerts.link_code(client['id'])
+    alerts.link_group(code, botapi, title)
+    fresh = alerts.contact(client['id'])
+    out['bound'] = (fresh.get('chat_id') == botapi)
+    # tidy: drop the temporary imported contact (the client stays in the group regardless)
+    try:
+        await client_tg(functions.contacts.DeleteContactsRequest(id=[user]))
+    except Exception:
+        pass
+    return out, bool(out['bound'])
+
+
+def _base_report(alerts, dry_run, limit):
+    targets = eligible(alerts)
+    return {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+            'dry_run': bool(dry_run), 'limit': limit, 'linked_count': len(alerts.linked()),
+            'eligible_count': len(targets), 'eligible_ids': [c['id'] for c in targets]}, targets
+
+
+async def run(alerts=None, work=None, text=None, dry_run=True, limit=MAX_PER_RUN):
+    """Scan eligible clients and, unless dry_run, create + bind a group for up to `limit` of them."""
+    if alerts is None:
+        alerts, work, text = _modules()
+    report, targets = _base_report(alerts, dry_run, limit)
+    if dry_run:
+        report['status'] = 'PASS'
+        return report
+    session = work._load().get('session')
+    if not session:
+        return {**report, 'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
+    from telethon import functions
+    from telethon.tl import types
+    client_tg = work._client(session)
+    await client_tg.connect()
+    results = []
+    try:
+        bot = await client_tg.get_entity(work.BOT)
+        for client in targets[:limit]:
+            if alerts.contact(client['id']).get('chat_id'):   # re-check: bound since the scan -> skip
+                continue
+            res, _ok = await create_one(client_tg, functions, types, bot, client, alerts)
+            results.append(res)
+            await asyncio.sleep(2)   # gentle pacing between group creations
+    finally:
+        await client_tg.disconnect()
+    report['work'] = 'on'
+    report['results'] = results
+    report['created_count'] = sum(1 for r in results if r.get('bound'))
+    report['status'] = 'PASS'
+    return report
+
+
+def _write_log(report):
+    try:
+        history = json.loads(LOG.read_text(encoding='utf-8')) if LOG.exists() else []
+    except Exception:
+        history = []
+    history = (history + [report])[-LOG_KEEP:]
+    tmp = LOG.with_suffix('.tmp')
+    tmp.write_text(json.dumps(history, ensure_ascii=False), encoding='utf-8')
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, LOG)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mode', choices=('dryrun', 'real'), default='real')
+    parser.add_argument('--run', default='')          # set by the autopilot one-shot probe (writes a receipt)
+    parser.add_argument('--limit', type=int, default=MAX_PER_RUN)
+    args = parser.parse_args()
+    resource.setrlimit(resource.RLIMIT_CPU, (170, 180))
+    try:
+        report = asyncio.run(asyncio.wait_for(run(dry_run=(args.mode == 'dryrun'), limit=max(1, args.limit)), 230))
+    except Exception as error:
+        report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
+    report.setdefault('mode', args.mode)
+    try:
+        _write_log({**report, 'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+    except Exception:
+        pass
+    # autopilot one-shot: also drop a receipt the transport reads back
+    if re.fullmatch(r'[0-9]+', args.run or ''):
+        here = Path(__file__).resolve().parent
+        work_dir = here / 'runs' / args.run
+        work_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+        receipt = work_dir / 'receipt-probe.json'
+        if not receipt.exists():
+            value = {**report, 'run_id': args.run, 'mode': 'probe', 'safe_to_stop': True}
+            tmp = work_dir / '.receipt-probe.tmp'
+            tmp.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True), encoding='utf-8')
+            os.chmod(tmp, 0o600)
+            os.replace(tmp, receipt)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
