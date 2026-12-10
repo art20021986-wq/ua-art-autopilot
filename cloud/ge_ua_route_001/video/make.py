@@ -18,7 +18,7 @@ env = dict(os.environ, THEME=getattr(MOD, 'THEME', ''), NATIVE=','.join(map(str,
            VERTICAL='1' if getattr(MOD, 'VERTICAL', False) else '')
 subprocess.run(['node', os.path.join(HERE, 'render.js'), sj, OUT], check=True, env=env)
 
-LEAD, TAIL, FADE = 0.6, 0.9, 0.35
+LEAD, TAIL, FADE = getattr(MOD, 'LEAD', 0.6), getattr(MOD, 'TAIL', 0.9), 0.35
 # Stress marks the voice gets wrong without help (checked by ear and speech recognition, 08.12).
 STRESS = {r'Батуми': 'Бату\u0301ми', r'морск(ой|ом|ого|ому)\b': lambda m: 'морско\u0301' + m.group(1)[1:]}
 
@@ -32,8 +32,8 @@ parts = []
 for k, s in enumerate(SLIDES):
     base = os.path.join(OUT, f'slide_{k:02d}')
     wav = base + '.wav'
-    subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', wav, '--sentence-silence', '0.45',
-                    '--length-scale', '1.08'], input=voiced(s['say']).encode(), check=True, capture_output=True)
+    subprocess.run([sys.executable, '-m', 'piper', '-m', VOICE, '-f', wav, '--sentence-silence', str(getattr(MOD, 'PAUSE', 0.45)),
+                    '--length-scale', str(getattr(MOD, 'TEMPO', 1.08))], input=voiced(s['say']).encode(), check=True, capture_output=True)
     with wave.open(wav) as w:
         dur = w.getnframes() / w.getframerate() + LEAD + TAIL
     mp4 = base + '.mp4'
