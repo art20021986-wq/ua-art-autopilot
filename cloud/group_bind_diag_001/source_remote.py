@@ -1,13 +1,11 @@
-"""BINDDIAG read-only probe: why did OP-A not link group 5464248373 / send the greeting? Facts only, no writes.
+"""BINDDIAG read-only probe: hunt the stale DUPLICATE client-bot process. Facts only, no writes.
 
-After OP-A renamed 5464248373 and sent «/start@<bot> <code>» the verify showed linked=False, greeting_sent=False. This
-reads (NO writes, NO link_code call — link_code rotates the stored code, which would be a write; NO /start, NO delete):
-- the client's current chat_id in CRM (is the group bound, and in what sign — bot stores the Bot-API id, negative) and
-  whether it equals the Bot-API form of 5464248373 (basic -id, or supergroup -100…id);
-- whether a link code is currently stored and still valid (code present + code_until in the future) — read from the row;
-- each of the client's requests' `welcomed` flag (a true explains a missing fresh greeting even when bound);
-- the kinds of the last bot messages in the group (hello/welcome/bad_code/car/other) — tells us if the bot answered.
-PII-safe: ids/booleans/categories only; no raw name, phone, code or message text. remote_write_count = 0.
+R4 proved a second process (old code: storefront reply, no group bind, no HANDLERDIAG diagnostic) serves the client bot
+and survives the always-on 266084 restart. find_duplicate() READ-ONLY host forensics locate it: every copy of the bot
+entry files under /home/Carix (sha8/mtime/has current HANDLERDIAG+start_link?), lock/pid files, bot-log tail + signal
+lines (polling/PID/Conflict/restart), and a live getUpdates conflict peek. The legacy per-contact/bind inspection below
+is kept intact (group 5464248373 is now deleted, so group_found is False). PII-safe: ids/tokens masked; no raw name,
+phone, code or message text. remote_write_count = 0.
 """
 import argparse
 import asyncio
@@ -363,11 +361,90 @@ def scan_chat_id_holders(alerts):
     return {'targets': targets, 'holders': holders}
 
 
+def _mask(line):
+    line = re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', line)        # bot tokens
+    line = re.sub(r'(?<!\d)\d{7,}(?!\d)', '<id>', line)               # chat/user ids (PIDs are <=6 digits, kept)
+    return line[:220]
+
+
+def find_duplicate(home=HOME):
+    """Hunt the stale duplicate bot process that serves the client bot (old code: storefront, no bind, no diagnostic)
+    and survives the always-on 266084 restart. READ-ONLY host forensics: (1) every copy of the bot entry files under
+    HOME (sha8/mtime/does it carry the current HANDLERDIAG+start_link?) to find an OLD copy a rogue process runs; (2)
+    lock/pid files (a PID pins the live process; two is a duplicate); (3) the tail + signal lines of the bot logs
+    (polling start, PIDs, Conflict, restart/singleton); (4) a live getUpdates conflict peek. PII masked throughout."""
+    home = Path(home)
+    out = {}
+    entry = ('run_all.py', 'lead_bot.py', 'ua_lot_alerts_bot.py', 'start_safe.py', 'team_bot.py')
+    copies = {}
+    try:
+        seen = 0
+        for p in home.rglob('*.py'):
+            seen += 1
+            if seen > 6000:
+                break
+            if p.name in entry:
+                try:
+                    raw = p.read_bytes()
+                    st = p.stat()
+                except Exception:
+                    continue
+                copies.setdefault(p.name, []).append(
+                    {'path': str(p).replace(str(home), '~'), 'sha8': hashlib.sha256(raw).hexdigest()[:8],
+                     'bytes': len(raw), 'mtime': stamp(st.st_mtime),
+                     'has_handlerdiag': (b'_handlerdiag_register' in raw) or (b'ua_handler_diag' in raw),
+                     'has_start_link': (b'start_link' in raw)})
+        out['bot_file_copies'] = copies
+    except Exception as error:
+        out['bot_file_copies'] = {'error': type(error).__name__}
+    locks = []
+    try:
+        for p in sorted(home.glob('*')):
+            n = p.name.lower()
+            if p.is_file() and (n.endswith('.pid') or n.endswith('.lock') or 'lock' in n or n.endswith('.sock')):
+                info = {'name': p.name, 'bytes': p.stat().st_size, 'mtime': stamp(p.stat().st_mtime)}
+                try:
+                    txt = p.read_text('utf-8', errors='replace')[:200]
+                    info['pid'] = txt.strip() if re.fullmatch(r'\s*\d{1,6}\s*', txt) else None
+                    if info['pid'] is None and txt.strip():
+                        info['preview'] = _mask(txt)
+                except Exception:
+                    pass
+                locks.append(info)
+        out['lock_pid_files'] = locks
+    except Exception as error:
+        out['lock_pid_files'] = {'error': type(error).__name__}
+    sig = re.compile(r'start_polling|run_polling|Application started|Updater|Conflict|terminated by other|'
+                     r'\bpid\b|getUpdates|restart|run_all|flock|singleton|already running|lock', re.I)
+    logs = {}
+    try:
+        for p in sorted(home.glob('*')):
+            n = p.name.lower()
+            if not p.is_file() or not ('log' in n or n.endswith('.out') or n.endswith('.err') or 'nohup' in n):
+                continue
+            try:
+                if p.stat().st_size > 40_000_000:
+                    continue
+                lines = p.read_text('utf-8', errors='replace').splitlines()
+                mtime = stamp(p.stat().st_mtime)
+            except Exception:
+                continue
+            signal = [_mask(ln) for ln in lines[-2500:] if sig.search(ln)]
+            logs[p.name] = {'mtime': mtime, 'lines': len(lines), 'tail': [_mask(ln) for ln in lines[-10:]],
+                            'signal': signal[-18:]}
+        out['bot_logs'] = logs
+    except Exception as error:
+        out['bot_logs'] = {'error': type(error).__name__}
+    out['getupdates_peek'] = getupdates_peek(home)
+    return out
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID,
              'botapi_basic': -KEEP_ID, 'botapi_super': -(10 ** 12 + KEEP_ID), 'remote_write_count': 0}
+    value['duplicate_hunt'] = find_duplicate(HOME)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
     value['contact_matches'] = len(found)

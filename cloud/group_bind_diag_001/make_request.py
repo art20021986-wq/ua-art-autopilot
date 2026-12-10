@@ -22,22 +22,23 @@ def request(day):
     task = 'BINDDIAG-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Read-only diagnosis of why OP-A did not link group 5464248373 / send the greeting. Finds the client '
-                       'by phone-SHA and reports, WITHOUT any write (no link_code call — it rotates the stored code; no '
-                       '/start; no delete): current chat_id (bound? which Bot-API sign vs -id / -100id of 5464248373), '
-                       'whether a link code is stored and still valid (read from the row), each request welcomed flag, and '
-                       'the last bot messages in the group. For each bot reply it reports a PII-SAFE identity: which '
-                       'text.TEXT key it equals (e.g. bad_code), which client_ui storefront constant it matches, whether '
-                       'it starts with the welcome marker, its reply_markup button shape and a salted short hash — never '
-                       'the raw text. For the most recent user /start it reports whether it carried a bot_command entity '
-                       'addressed to this bot and the arg count. This tells apart filter-mismatch (storefront answered) '
-                       'from bad_code from success. PII-safe (names/keys/booleans only). Runs via a one-shot scheduled task.',
+        'description': 'Read-only hunt for the stale DUPLICATE client-bot process. R4 proved a second process (old code: '
+                       'storefront reply, no group bind, no HANDLERDIAG diagnostic) serves the client bot and survives the '
+                       'always-on 266084 restart. This probe writes NOTHING (no link_code, no /start, no delete) and only '
+                       'READS the host: (1) every copy of the bot entry files (run_all.py/lead_bot.py/ua_lot_alerts_bot.py/'
+                       'start_safe.py/team_bot.py) under /home/Carix with sha8/mtime and whether it carries the current '
+                       'HANDLERDIAG+start_link (to spot an OLD copy a rogue process runs); (2) lock/pid files (a PID pins '
+                       'the live process; two PIDs = duplicate); (3) the tail and signal lines of the bot logs (polling '
+                       'start, PIDs, Conflict, restart/singleton); (4) a live getUpdates conflict peek; plus the controller '
+                       'lists always-on tasks and consoles and scans console output for a poller. Tokens/ids masked '
+                       'throughout. Goal: locate the duplicate so it can be removed directly (no token change). One-shot '
+                       'scheduled task.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
         'production_required': False, 'read_only': True, 'requested_min_class': 'STANDARD',
-        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Diagnose group bind (scheduled, read-only)'}
+        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Hunt the duplicate client-bot process (read-only)'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))
