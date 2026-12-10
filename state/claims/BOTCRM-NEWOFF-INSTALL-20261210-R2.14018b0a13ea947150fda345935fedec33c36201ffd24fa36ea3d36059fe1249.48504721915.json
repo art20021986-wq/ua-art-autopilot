@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "4eee90ae6642dd81fee561c3d2428099d6f6b47cad8fc4d9883766e86491a7ce",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-10T08:31:47Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-10T08:36:01Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48504721915",
     "task_id": "BOTCRM-NEWOFF-INSTALL-20261210-R2",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48504721915-14018b0a13ea9471",
   "production_transaction_path": "state/transactions/BOTCRM-NEWOFF-INSTALL-20261210-R2.14018b0a13ea947150fda345935fedec33c36201ffd24fa36ea3d36059fe1249.48504721915.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/BOTCRM-NEWOFF-INSTALL-20261210-R2.json",
   "receipt_validation_status": "PENDING",
@@ -88,5 +88,5 @@
       "cloud/botcrm_clients_off_001/test_release.py": "7a3c15c6a5c6340b79e6972c65f1e2cf02e654ef7baaee09e4eb561565aa6bf0"
     }
   },
-  "updated_at": "2026-12-10T08:31:47Z"
+  "updated_at": "2026-12-10T08:36:01Z"
 }
