@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "992f6ee272049a26"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-10T07:44:35+00:00",
+      "class": "PREVIEW_EXECUTE_FAILED",
+      "evidence_path": "state/reconciliations/TURBO-POST-20261210-am.48497284976.authenticated-evidence.json",
+      "message": "Read-only Turbo post controller stopped at identity (run 48497284976): TURBO_POST_STOP:IDENTITY. The package controller.py TASK regex 'TURBO-POST-(20[0-9]{6}(?:-R[0-9])?)' rejects the twice-daily slot suffix '-am'/'-pm' that make_request.py now emits, so validate_identity refused BEFORE any Telegram send. No slot receipt written, nothing posted to Telegram, no site/CRM/source/bot change (production_required:false). Cleared under coordinator.md p.9 (owner event 39fcc463) to release the PATH_SCOPE lock; Turbo session fixes the regex, then re-run the am slot.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-10T07:40:10Z",
@@ -42,6 +51,6 @@
   "source_commit": "7bc86dd95d42a62bc37ff275f900f5c47983c5ba",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-10T07:41:19Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-10T07:44:35+00:00"
 }

@@ -1,0 +1,18 @@
+{
+  "cause": "Turbo controller.py validate_identity() TASK regex accepts only base date or -R<digit>; the twice-daily make_request.py emits a -am/-pm slot suffix (task_id TURBO-POST-20261210-am), so fullmatch failed and raised ProbeError('IDENTITY') at controller start, before uploading the inbox package or sending the ad. Fail-closed, nothing posted.",
+  "claim_before_sha256": "8e7a7d1ef5e31f86b17c5ef1d809dd671355db7b9bf2ec3561e2ef5a45e92871",
+  "error": "TURBO_POST_STOP:IDENTITY -> ExecutionContractError:CONTROLLER_FAILED:1",
+  "failed_step": "execute / standard / execute (Execute STANDARD controller without repository write credential)",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-TERMS-PREFLIGHT-20261130.46463040053.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-10T07:44:35+00:00",
+  "remote_mode": "telegram one-group post (controller stopped at identity, nothing sent)",
+  "retry": "re-run am slot after Turbo session fixes the controller slot-suffix regex",
+  "run_id": "48497284976",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "TURBO-POST-20261210-am",
+  "telegram_posted": false
+}
