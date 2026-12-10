@@ -7,21 +7,23 @@
   "created_at": "2026-12-10T01:13:20Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-10T01:13:20Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-10T01:19:53Z",
+  "heartbeat_at": "2026-12-10T01:19:53Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48446244456",
     "task_id": "TURBO-WATCH-20261210",
     "task_sha256": "adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-367e3fe79ae2f805-1be26269c7af650b",
   "receipt_path": "state/receipts/TURBO-WATCH-20261210.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "49df45120f65eeb67e936ab7415ba61a97a6c9b3757057e59dbdfd0409492d6c",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/TURBO-WATCH-20261210.json",
   "request_sha256": "adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "0f5d68a28280f701e3ea138940a72d85a4196143",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90653147136,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.501
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-10T01:13:20Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "9066cdb24626c2f83b47a51d057158aa079b5bc99b2cfef11200b61e5b9f4aa3",
+    "file_sha256": {
+      "cloud/turbo_watch_001/bootstrap.py": "d2f6dec91ce30c57a8cbc34dd1fa8fc893555b407a835bd2ed231ff72ff9f0c6",
+      "cloud/turbo_watch_001/make_request.py": "b3ed6fd26526cb243d59046c4df49aba505e91f619b6bd985174f17c71b41c5e",
+      "cloud/turbo_watch_001/source_remote.py": "ee89a8c99c0fc5de7b417b2015537f1249cabe2c5d447dc5b5d4e6ca94e67b53",
+      "cloud/turbo_watch_001/test_turbo_watch.py": "bbd5ca6e9b36b9d01847daecd2040e669c78468761550e6b201584a16bcd7c0e",
+      "cloud/turbo_watch_001/transport.py": "c975ac28d428fc6840cbe02fcf61e373530b1f16badc58106b31231874bac406"
+    }
+  },
+  "updated_at": "2026-12-10T01:19:53Z"
 }
