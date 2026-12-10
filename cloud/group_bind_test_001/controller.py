@@ -76,14 +76,27 @@ def hard_restart_bot(api):
     disabled even if a step raises. Down-time ~20-30s, same order as a restart; reversible by design."""
     if not hasattr(api, 'request'):
         return {'restarted': False, 'skipped': 'api_has_no_request'}
+    import urllib.parse
     ep = 'always_on/%d/' % BOT_ALWAYS_ON
+    form = 'application/x-www-form-urlencoded'
+
+    def patch_enabled(value):
+        # idempotent=True so a transient network blip RETRIES instead of leaving the bot disabled (R6 failure mode).
+        body = urllib.parse.urlencode({'enabled': value}).encode()
+        status, b = api.request('PATCH', ep, body, form, (200, 202), idempotent=True)
+        try:
+            return status, json.loads(b or b'{}')
+        except Exception:
+            return status, {}
+
     out = {'mode': 'hard_disable_enable'}
     try:
-        api.json('PATCH', ep, {'enabled': 'false'}, (200, 202))
+        patch_enabled('false')
         out['disabled'] = True
         time.sleep(15)
-        info = api.json('PATCH', ep, {'enabled': 'true'}, (200, 202))
+        status, info = patch_enabled('true')
         out['enabled'] = True
+        out['http'] = status
         out['status'] = info.get('status') if isinstance(info, dict) else None
         time.sleep(12)
         return {'restarted': True, **out}
@@ -91,9 +104,9 @@ def hard_restart_bot(api):
         out['error'] = type(error).__name__
         return {'restarted': False, **out}
     finally:
-        # guarantee the bot is re-enabled no matter what happened above
+        # guarantee the bot is re-enabled no matter what happened above (retried)
         try:
-            api.json('PATCH', ep, {'enabled': 'true'}, (200, 202))
+            patch_enabled('true')
         except Exception:
             pass
 
