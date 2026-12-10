@@ -114,7 +114,6 @@ def _wait_fresh_startup(max_wait=110, fresh_within=260):
 
 
 NEW_TITLE = 'UA ART — трасса (діагностика)'
-GROUP_TITLE = 'UA ART COMPANY — автопідбір'
 MANAGER_USERNAME = 'Beetle204'  # Oleg (manager), owner-given 10.12: add to every client group
 # Owner-approved universal greeting (coordinator.md rule 25, owner «первое да» 10.12). 1st message for every client.
 _GREETING_BODY = (
@@ -175,6 +174,9 @@ def report(alerts=None, work=None, text=None):
         value.update(status='FAIL', error='CONTACT_MATCHES')
         return value
     client = found[0]
+    # Approved group title for ALL groups (owner 10.12): «{Name Surname} · UA ART» — the company, not a service,
+    # since one client group can carry several services. Used for both the create and the finalize branches.
+    client_title = (' '.join(str(client.get('name') or '').split()) + ' · UA ART').strip(' ·')[:128]
     value['contact_keys'] = sorted(client.keys())
     reqs = alerts.requests(contact_id=client['id'])
     value['request_count'] = len(reqs)
@@ -230,11 +232,9 @@ def report(alerts=None, work=None, text=None):
                 reqs = alerts.requests(contact_id=client['id'])
                 out['request_count'] = len(reqs)
                 purchase = alerts.is_purchase(client)
-                # 1) rename the group to the approved title: «{Name Surname} · UA ART» — company, not a service,
-                #    because one client group can hold several services (auto-search / logistics / future).
-                group_title = (' '.join(str(client.get('name') or '').split()) + ' · UA ART').strip(' ·')[:128]
+                # 1) rename the group to the approved title (client_title = «{Name Surname} · UA ART»)
                 try:
-                    await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=group_title))
+                    await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=client_title))
                     out['renamed'] = True
                     out['remote_write_count'] += 1
                 except Exception as error:
@@ -298,7 +298,7 @@ def report(alerts=None, work=None, text=None):
             # remove a leftover same-title group from a prior attempt (keep it clean, one group only)
             async for dialog in client_tg.iter_dialogs(limit=300):
                 try:
-                    if getattr(dialog, 'is_group', False) and (dialog.title or '') == GROUP_TITLE:
+                    if getattr(dialog, 'is_group', False) and (dialog.title or '') == client_title:
                         await client_tg(functions.messages.DeleteChatRequest(chat_id=dialog.entity.id))
                 except Exception:
                     continue
@@ -314,7 +314,7 @@ def report(alerts=None, work=None, text=None):
             if not vit:
                 return {**out, 'status': 'FAIL', 'error': 'CLIENT_NOT_ON_TELEGRAM'}
             # create ONE group with the bot + the client
-            created = await client_tg(functions.messages.CreateChatRequest(users=[bot, vit], title=GROUP_TITLE))
+            created = await client_tg(functions.messages.CreateChatRequest(users=[bot, vit], title=client_title))
             out['remote_write_count'] += 1
             upd = getattr(created, 'updates', created)
             chats = (getattr(upd, 'chats', None) or getattr(created, 'chats', None) or [])
@@ -345,7 +345,7 @@ def report(alerts=None, work=None, text=None):
             # BIND directly through the proper CRM path (same call start_link makes): rotate a fresh code, link the group
             code = alerts.link_code(client['id'])
             out['remote_write_count'] += 1
-            alerts.link_group(code, botapi, GROUP_TITLE)
+            alerts.link_group(code, botapi, client_title)
             out['remote_write_count'] += 1
             fresh = alerts.contact(client['id'])
             out['bound'] = (fresh.get('chat_id') == botapi)
