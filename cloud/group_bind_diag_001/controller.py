@@ -71,14 +71,17 @@ def list_runtime(api):
             out[name] = rows[:50]
         except Exception as error:
             out[name] = {'error': type(error).__name__}
-    # For each console, fetch its latest output and flag any that looks like a running Telegram bot / poller — the
-    # likely stale process answering /start and starving start_safe of getUpdates. Read-only; secrets masked.
-    marker = re.compile(r'getUpdates|get_updates|start_polling|run_polling|Updater|Application|Conflict|'
-                        r'terminated by other|lead_bot|run_all|автопоис|Вітає|подключ|/start|polling|telegram', re.I)
+    # For each console, peek at its latest output but EMIT ONLY COUNTS/BOOLEANS — never any raw line (console output
+    # can contain credentials/PII; that was the earlier leak vector). We only report, per console, how many bot/poller
+    # markers appear and whether a getUpdates Conflict is present. A console with bot markers is the likely stale
+    # process answering /start; a Conflict line means two processes are fighting for the long-poll.
+    marker = re.compile(r'getUpdates|start_polling|run_polling|Updater|Application|lead_bot|run_all|ua_lot_alerts|'
+                        r'telegram\.ext|HANDLERDIAG|handlerdiag|TeleBot|/start', re.I)
+    conflict = re.compile(r'Conflict|terminated by other|make sure that only one', re.I)
+    diag_marker = re.compile(r'handlerdiag|_handlerdiag_register|ua_handler_diag', re.I)
     hits = []
     try:
-        consoles = out.get('consoles') or []
-        for row in (consoles if isinstance(consoles, list) else []):
+        for row in (out.get('consoles') if isinstance(out.get('consoles'), list) else []):
             cid = row.get('id')
             if cid is None:
                 continue
@@ -86,13 +89,17 @@ def list_runtime(api):
                 _, body = api.request('GET', 'consoles/%s/get_latest_output/' % cid, allowed=(200, 404, 403))
                 text = json.loads(body or b'{}').get('output', '') if body else ''
             except Exception:
-                continue
-            matched = [_mask_secret(ln) for ln in text.splitlines() if marker.search(ln)]
-            if matched:
-                hits.append({'console_id': cid, 'matched_lines': matched[-8:]})
-        out['console_activity'] = hits[:20]
+                text = ''
+            lines = text.splitlines()
+            bot_hits = sum(1 for ln in lines if marker.search(ln))
+            if bot_hits:
+                hits.append({'console_id': cid, 'bot_marker_hits': bot_hits,  # COUNTS ONLY, no raw text
+                             'has_conflict': any(conflict.search(ln) for ln in lines),
+                             'has_handlerdiag': any(diag_marker.search(ln) for ln in lines),
+                             'last_line_len': len(lines[-1]) if lines else 0})
+        out['console_bot_signal'] = hits[:30]
     except Exception as error:
-        out['console_activity'] = {'error': type(error).__name__}
+        out['console_bot_signal'] = {'error': type(error).__name__}
     return out
 
 
