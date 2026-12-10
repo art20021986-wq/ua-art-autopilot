@@ -39,7 +39,10 @@ class API:
             raise TransportError('TOKEN_UNAVAILABLE')
         self.token = token
 
-    def request(self, method, endpoint, data=None, content_type=None, allowed=(200,)):
+    def request(self, method, endpoint, data=None, content_type=None, allowed=(200,), idempotent=False):
+        # retryable = GET, or an explicitly idempotent call (upload has a read-back; restart just re-restarts). A
+        # non-idempotent POST (schedule/) is never retried, so a transient timeout can't create a duplicate task.
+        retryable = method == 'GET' or idempotent
         headers = {'Authorization': 'Token '+self.token}
         if content_type:
             headers['Content-Type'] = content_type
@@ -51,7 +54,7 @@ class API:
             except urllib.error.HTTPError as error:
                 status, body = error.code, error.read(4096)
             except (urllib.error.URLError, TimeoutError) as error:
-                if method != 'GET' or attempt == 2:
+                if not retryable or attempt == 2:
                     raise TransportError('NETWORK_'+type(error).__name__) from error
                 time.sleep(2**attempt)
                 continue
@@ -59,7 +62,7 @@ class API:
                 raise TransportError('RESPONSE_SIZE')
             if status in allowed:
                 return status, body
-            if method != 'GET' or status not in (500, 502, 503, 504) or attempt == 2:
+            if not retryable or status not in (500, 502, 503, 504) or attempt == 2:
                 raise TransportError('HTTP_'+str(status))
             time.sleep(2**attempt)
 
@@ -84,7 +87,7 @@ class API:
         boundary = '----bindtest-'+uuid.uuid4().hex
         content = ('--'+boundary+'\r\nContent-Disposition: form-data; name="content"; filename="'+PurePosixPath(path).name+'"\r\nContent-Type: application/octet-stream\r\n\r\n').encode()+payload+('\r\n--'+boundary+'--\r\n').encode()
         self.request('POST', 'files/path'+urllib.parse.quote(path, safe='/'), content,
-                     'multipart/form-data; boundary='+boundary, (200, 201))
+                     'multipart/form-data; boundary='+boundary, (200, 201), idempotent=True)
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 

@@ -46,7 +46,7 @@ class ControllerTests(unittest.TestCase):
                 def run(self, mode, run_id, bundle):
                     return {'status': 'PASS', 'mode': mode, 'remote_write_count': 0}
 
-                def request(self, method, endpoint, data=None, content_type=None, allowed=(200,)):
+                def request(self, method, endpoint, data=None, content_type=None, allowed=(200,), idempotent=False):
                     return 200, b'{"status": "running"}'
 
             receipt = c.execute(env, root=root, api=Api(), upload=lambda api: 'b' * 64)

@@ -53,7 +53,8 @@ def restart_bot(api):
     if not hasattr(api, 'request'):
         return {'restarted': False, 'skipped': 'api_has_no_request'}
     try:
-        status, body = api.request('POST', 'always_on/%d/restart/' % BOT_ALWAYS_ON, allowed=(200, 201, 202))
+        status, body = api.request('POST', 'always_on/%d/restart/' % BOT_ALWAYS_ON, allowed=(200, 201, 202),
+                                    idempotent=True)
         try:
             info = json.loads(body or b'{}')
         except Exception:
