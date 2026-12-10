@@ -539,12 +539,86 @@ def diagnose_prod_fix(home=HOME):
     return out
 
 
+def diagnose_updater_wrap(home=HOME):
+    """READ-ONLY: is a leftover monkey-patch wrapping updater.start_polling (capture_updater from an old task_068
+    probe) still infecting the live bot and diverting updates past start_link/the diagnostic? Looks for sitecustomize/
+    usercustomize/.pth auto-import hooks, any top-level .py that patches start_polling / imports the old probe, and the
+    old probe file itself. Masked; no messages; no writes."""
+    home = Path(home)
+    import sys as _sys
+
+    def mask(ln):
+        ln = re.sub(r'(?i)\b(?:password|passwd|pwd|secret|api[_-]?key)\b\s*[:=]\s*\S+', '<redacted>', ln)
+        ln = re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', ln)
+        return re.sub(r'(?<!\d)\d{7,}(?!\d)', '<id>', ln)[:220]
+
+    out = {}
+    cust = {}
+    try:
+        import importlib.util as _u
+        for mod in ('sitecustomize', 'usercustomize'):
+            try:
+                spec = _u.find_spec(mod)
+                cust[mod] = getattr(spec, 'origin', None) if spec else None
+            except Exception as error:
+                cust[mod] = 'ERR:' + type(error).__name__
+    except Exception as error:
+        cust = {'error': type(error).__name__}
+    out['customize'] = cust
+    pths = []
+    try:
+        for dnm in (set(_sys.path) | {str(home)}):
+            try:
+                dp = Path(dnm)
+                if dp.is_dir():
+                    for p in dp.glob('*.pth'):
+                        pths.append({'path': str(p).replace(str(home), '~'),
+                                     'lines': [mask(x) for x in p.read_text('utf-8', 'replace').splitlines()[:8]]})
+            except Exception:
+                continue
+    except Exception as error:
+        pths = [{'error': type(error).__name__}]
+    out['pth_files'] = pths[:40]
+    marks = re.compile(r'capture_updater|start_polling\s*=|\.start_polling\s*=|Updater\.start_polling|autopilot_inbox|'
+                       r'task_068|monkey|setattr\([^)]*start_polling|import\s+source_remote|_orig_start_polling|'
+                       r'Application\.initialize\s*=|updater\s*=\s*lambda')
+    refs = {}
+    try:
+        for p in sorted(home.glob('*.py')):
+            try:
+                lines = p.read_text('utf-8', 'replace').splitlines()
+            except Exception:
+                continue
+            m = [{'n': i + 1, 'ln': mask(x)} for i, x in enumerate(lines) if marks.search(x)]
+            if m:
+                refs[p.name] = m[:25]
+    except Exception as error:
+        refs = {'error': type(error).__name__}
+    out['wrapper_refs'] = refs
+    cap = {}
+    try:
+        import glob as _g
+        for fp in _g.glob(str(home / 'autopilot_inbox/cloud/task_068_ferry_vin/bothdump-*/source_remote.py'))[:3]:
+            try:
+                lines = Path(fp).read_text('utf-8', 'replace').splitlines()
+                idx = [i for i, x in enumerate(lines) if 'capture_updater' in x or 'start_polling' in x
+                       or 'start_polling' in x or 'setattr' in x]
+                cap[fp.replace(str(home), '~')] = {'mtime': stamp(Path(fp).stat().st_mtime),
+                                                    'lines': [{'n': i + 1, 'ln': mask(lines[i])} for i in idx[:30]]}
+            except Exception as error:
+                cap[fp] = 'ERR:' + type(error).__name__
+    except Exception as error:
+        cap = {'error': type(error).__name__}
+    out['task068_capture'] = cap
+    return out
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID,
              'botapi_basic': -KEEP_ID, 'botapi_super': -(10 ** 12 + KEEP_ID), 'remote_write_count': 0}
-    value['prod_fix_state'] = diagnose_prod_fix(HOME)
+    value['updater_wrap'] = diagnose_updater_wrap(HOME)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
     value['contact_matches'] = len(found)
