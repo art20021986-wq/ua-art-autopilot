@@ -1,0 +1,18 @@
+{
+  "bot_restarted": true,
+  "evidence_path": "cloud/group_bind_test_001/20261210-R3.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "83be53b6eb3495b2b1c5d0cbf77f120a85c2c5e69212cbec726d554d854f1564",
+  "rollback_ready": true,
+  "rollback_ready_scope": "RESTART_SELF_RECOVERS",
+  "run_id": "48449288534",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BINDTEST-20261210-R3",
+  "tests": "PASS",
+  "tests_scope": "BOT_RESTART_HEALTHCHECK",
+  "unexpected_changes": 0
+}
