@@ -1,14 +1,17 @@
-"""BINDTEST: health check AFTER the controller's owner-approved clean restart of the client bot (NO writes).
+"""BINDTEST: trace test AFTER the controller's owner-approved clean restart of the client bot.
 
-The controller (which holds the API token) restarts the client bot's always-on task before this host script runs. This
-script only READS, to confirm the restart took and the freshly-started process came back healthy: it waits for a FRESH
-'startup' snapshot of ua_handler_diag.json (new mtime == run_all re-ran and re-registered its handlers), reports the
-handler groups of that fresh process (is start_link present and at which group), and reads the work account's own
-identity (get_me) to re-confirm the account/bot. It creates no group, sends no Telegram message, and writes nothing to
-the site or CRM — remote_write_count stays 0. The controlled /start bind test is a separate later step.
+R3 showed the live client-bot process has all handlers registered (start_link at -4, the _handlerdiag_trace TypeHandler
+at -1e9) yet its ua_handler_diag.json has only ever shown 'startup' — no dispatched update has touched it. CORE
+QUESTION this answers: does that process actually RECEIVE updates? The controller restarts the bot, then this host
+script creates ONE throwaway diagnostic group with the bot, sends a plain message and a '/start <garbage 16-char code>'
+(the code matches NO contact, so start_link cannot bind and nothing is written to the CRM), and watches whether (a) the
+diagnostic file changes (the TypeHandler fired = updates ARE received and dispatched) and (b) the bot replies, and with
+what (storefront / invalid-code / nothing). Then it DELETES the throwaway group.
 
-PII-safe report: ids/booleans/labels/hashes only — no raw name, phone, code value, or message text. (The full
-create+/start bind flow is kept below as _unused_create_and_bind for that later step.)
+Writes ONLY to Telegram: one ephemeral group that is deleted at the end, and two messages into it. No contact, no
+link_code, no CRM row, no site change, no other group. PII-safe report: ids/booleans/labels/hashes/masked text only —
+no raw name, phone, or code value. (The full create+bind flow for a real client is kept below as
+_unused_create_and_bind.)
 """
 import argparse
 import asyncio
@@ -111,44 +114,135 @@ def _wait_fresh_startup(max_wait=110, fresh_within=260):
     return last
 
 
-NEW_TITLE = 'UA ART — автопошук (нова)'
+NEW_TITLE = 'UA ART — трасса (діагностика)'
+GARBAGE_CODE = 'Zz0trace0diag0ab'  # 16 chars, valid shape, matches NO contact -> start_link can't bind, no CRM write
+
+
+def _diag_mtime():
+    try:
+        return HANDLERDIAG.stat().st_mtime
+    except Exception:
+        return None
 
 
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
-    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'restart_healthcheck'}
-    # The controller just restarted the client bot. Confirm the restarted process re-registered: a FRESH 'startup'
-    # snapshot of ua_handler_diag.json (new mtime) proves run_all came back up and re-installed its handlers.
-    value['startup_after_restart'] = _wait_fresh_startup()
-    value['handlerdiag'] = read_handlerdiag()  # handler groups of the freshly-started process (start_link present?)
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'trace_test'}
+    # The controller just restarted the client bot. CORE QUESTION: does the live client-bot process actually RECEIVE
+    # updates? Its handlers (start_link at -4, the _handlerdiag_trace TypeHandler at -1e9) are all registered, but the
+    # diagnostic file has only ever shown 'startup' -> maybe no update is dispatched to it. Send a throwaway message
+    # into a throwaway group and watch whether (a) the diagnostic file changes (the TypeHandler fired = updates ARE
+    # received) and (b) the bot replies, and with what. Then delete the throwaway group. No contact, no link_code, no
+    # CRM row, no site change -- only an ephemeral diagnostic group that is deleted at the end.
+    value['startup_after_restart'] = _wait_fresh_startup()  # give the restarted process time to come up (best effort)
+    value['handlerdiag_before'] = read_handlerdiag()
+    mtime_before = _diag_mtime()
 
-    async def who():
+    text_candidates = {}
+    try:
+        for key, val in dict(getattr(text, 'TEXT', {})).items():
+            if isinstance(val, str) and val:
+                text_candidates[key] = val
+    except Exception:
+        pass
+    client_ui_candidates = {}
+    try:
+        import client_ui
+        for name in dir(client_ui):
+            val = getattr(client_ui, name, None)
+            if isinstance(val, str) and len(val) >= 20:
+                client_ui_candidates[name] = val
+    except Exception:
+        pass
+
+    async def job():
         session = work._load().get('session')
         if not session:
             return {'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
+        from telethon import functions
         client_tg = work._client(session)
         await client_tg.connect()
+        out = {'work': 'on', 'remote_write_count': 0}
         try:
             me = await client_tg.get_me()
-            phone = str(getattr(me, 'phone', '') or '')
-            digits = re.sub(r'\D', '', phone)
-            bot = None
+            digits = re.sub(r'\D', '', str(getattr(me, 'phone', '') or ''))
+            out['work_account'] = {'id': me.id, 'phone_last4': digits[-4:] if digits else None,
+                                   'phone_matches_owner_hint': digits.endswith('636067740')}
+            bot = await client_tg.get_entity(work.BOT)
+            out['resolved_workbot'] = {'id': bot.id, 'username': getattr(bot, 'username', None)}
+            # clean any leftover throwaway group from a prior trace run
+            cleaned = 0
+            async for dialog in client_tg.iter_dialogs(limit=300):
+                try:
+                    if getattr(dialog, 'is_group', False) and (dialog.title or '') == NEW_TITLE:
+                        await client_tg(functions.messages.DeleteChatRequest(chat_id=dialog.entity.id))
+                        cleaned += 1
+                except Exception:
+                    continue
+            out['orphans_cleaned'] = cleaned
+            created = await client_tg(functions.messages.CreateChatRequest(users=[bot], title=NEW_TITLE))
+            out['remote_write_count'] += 1
+            upd = getattr(created, 'updates', created)
+            chats = (getattr(upd, 'chats', None) or getattr(created, 'chats', None) or [])
+            new_chat = next((c for c in chats if type(c).__name__ in ('Chat', 'Channel')), (chats[0] if chats else None))
+            if new_chat is None:
+                return {'work': 'on', 'status': 'FAIL', 'error': 'CREATE_NO_CHAT',
+                        'create_result_type': type(created).__name__, 'remote_write_count': out['remote_write_count']}
+            entity = new_chat
+            out['throwaway_group_id'] = int(new_chat.id)
             try:
-                b = await client_tg.get_entity(work.BOT)
-                bot = {'id': b.id, 'username': getattr(b, 'username', None)}
+                await client_tg(functions.messages.EditChatAdminRequest(chat_id=new_chat.id, user_id=bot, is_admin=True))
+                out['bot_made_admin'] = True
             except Exception as error:
-                bot = {'error': type(error).__name__}
-            return {'work': 'on',
-                    'work_account': {'id': me.id, 'username': getattr(me, 'username', None),
-                                     'is_bot': bool(getattr(me, 'bot', False)),
-                                     'phone_last4': digits[-4:] if digits else None,
-                                     'phone_matches_owner_hint': digits.endswith('636067740')},
-                    'configured_workbot_username': str(work.BOT), 'resolved_workbot': bot}
+                out['bot_admin_error'] = type(error).__name__
+            # send ONE plain text and ONE "/start <garbage>" (invalid code -> no bind, no CRM write) to the group
+            m1 = await client_tg.send_message(entity, 'ping-trace', parse_mode=None)
+            m2 = await client_tg.send_message(entity, '/start@' + work.BOT + ' ' + GARBAGE_CODE, parse_mode=None)
+            out['remote_write_count'] += 2
+            out['sent'] = True
+            # observe for ~24s: does the bot reply at all, and did the diagnostic file change (TypeHandler fired)?
+            replies = []
+            diag_changed = False
+            for _ in range(8):
+                await asyncio.sleep(3)
+                if _diag_mtime() not in (None, mtime_before):
+                    diag_changed = True
+                if not replies:
+                    async for message in client_tg.iter_messages(entity, limit=8):
+                        if message.sender_id == bot.id and message.date and \
+                                message.date.timestamp() >= m1.date.timestamp():
+                            words = message.message or ''
+                            ident = reply_identity(words, text_candidates, client_ui_candidates)
+                            ident['masked_text'] = re.sub(r'\d{4,}', '<n>', words)[:200]
+                            markup = getattr(message, 'reply_markup', None)
+                            ident['reply_markup_buttons'] = sum(len(getattr(r, 'buttons', []) or [])
+                                                                for r in getattr(markup, 'rows', []) or [])
+                            ident['media'] = bool(message.media)
+                            replies.append(ident)
+                if replies and diag_changed:
+                    break
+            out['bot_replied'] = bool(replies)
+            out['bot_reply'] = replies[0] if replies else None
+            out['diagnostic_fired'] = diag_changed  # True => the live process DOES receive & dispatch updates
+            await asyncio.sleep(2)
+            out['handlerdiag_after'] = read_handlerdiag()
+            # always delete the throwaway diagnostic group
+            try:
+                await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
+                out['throwaway_group_deleted'] = True
+                out['remote_write_count'] += 1
+            except Exception as error:
+                out['throwaway_group_delete_error'] = type(error).__name__
+            return out
         finally:
             await client_tg.disconnect()
 
-    value.update(asyncio.run(asyncio.wait_for(who(), 90)))
+    result = asyncio.run(asyncio.wait_for(job(), TIMEOUT))
+    value.update(result)
+    value['remote_write_count'] = result.get('remote_write_count', 0)
+    if result.get('status') == 'FAIL':
+        value['status'] = 'FAIL'
     return value
 
 

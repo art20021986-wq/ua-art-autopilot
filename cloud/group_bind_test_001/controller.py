@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""BINDTEST controller: owner-approved clean restart of the client bot, then a read-only host health check.
+"""BINDTEST controller: owner-approved clean restart of the client bot, then a host trace test.
 
 First POSTs always_on/266084/restart/ to restart the client bot's always-on task (reversible: it comes back up on its
 own; that is the rollback). Then uploads this package to the existing private inbox and runs source_remote.py once in a
-one-shot scheduled task (removed after its receipt), which only READS to confirm the restarted process re-registered
-(fresh ua_handler_diag.json startup snapshot, handler groups, work-account identity). No group, no Telegram message, no
-site/CRM write. The restart is the only production-affecting action and it self-recovers.
+one-shot scheduled task (removed after its receipt). The host script creates ONE throwaway diagnostic group with the
+client bot, sends a plain message and a «/start <garbage code>» (no contact matches the code, so start_link cannot bind
+and nothing is written to the CRM), records whether the diagnostic TypeHandler fired (the process receives updates) and
+what the bot replied, then deletes the throwaway group. Writes only to Telegram: one ephemeral group + two messages. No
+contact, no link_code, no CRM row, no site change.
 """
 import hashlib
 import json
@@ -92,7 +94,7 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
-               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BOT_RESTART_HEALTHCHECK',
+               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BOT_RESTART_AND_TRACE',
                'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'RESTART_SELF_RECOVERS',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'),

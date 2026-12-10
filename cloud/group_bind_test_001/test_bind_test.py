@@ -51,7 +51,7 @@ class ControllerTests(unittest.TestCase):
 
             receipt = c.execute(env, root=root, api=Api(), upload=lambda api: 'b' * 64)
             self.assertEqual(receipt['evidence_path'], 'cloud/group_bind_test_001/20261209.json')
-            self.assertEqual(receipt['tests_scope'], 'BOT_RESTART_HEALTHCHECK')
+            self.assertEqual(receipt['tests_scope'], 'BOT_RESTART_AND_TRACE')
             self.assertEqual(receipt['rollback_ready_scope'], 'RESTART_SELF_RECOVERS')
             self.assertTrue(receipt['bot_restarted'])
 

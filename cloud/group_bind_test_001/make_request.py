@@ -22,16 +22,17 @@ def request(day):
     task = 'BINDTEST-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Owner-approved clean restart of the client bot + read-only health check (owner said «Давай» '
-                       '10.12). The controller (holds the PA API token) POSTs always_on/266084/restart/ — a reversible '
-                       'restart of the client bot always-on task (~1 min; it comes back up on its own, which is the '
-                       'rollback). This clears any stuck polling state so the freshly re-registered process handles the '
-                       'next /start. Then a one-shot scheduled task runs source_remote.py on the host, which only READS: '
-                       'it waits for a FRESH startup snapshot of ua_handler_diag.json (proves run_all re-ran and '
-                       're-installed handlers), reports the handler groups of that fresh process (is start_link present), '
-                       'and reads the work account identity (get_me). No group is created, no Telegram message is sent, '
-                       'and nothing is written to the site or CRM — remote_write_count stays 0. The controlled /start '
-                       'bind test is a separate later step.',
+        'description': 'Owner-approved clean restart of the client bot + TRACE TEST (owner said «Давай» 10.12). R3 '
+                       'proved the live client-bot process has all handlers (start_link at -4, the diagnostic '
+                       'TypeHandler at -1e9) yet its ua_handler_diag.json never leaves "startup" — no update has been '
+                       'dispatched to it. The controller POSTs always_on/266084/restart/ (reversible; self-recovers), '
+                       'then a one-shot scheduled task runs source_remote.py on the host, which creates ONE throwaway '
+                       'diagnostic group with the client bot, sends a plain message and a «/start@<bot> <garbage 16-char '
+                       'code>» (the code matches NO contact, so start_link cannot bind and nothing is written to the '
+                       'CRM), and watches whether the diagnostic file changes (the TypeHandler fired = the process DOES '
+                       'receive updates) and whether/what the bot replies. Then it DELETES the throwaway group. Writes '
+                       'only to Telegram: one ephemeral group (deleted at end) + two messages. No contact, no link_code, '
+                       'no CRM row, no site change, no other group. One-shot scheduled task.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
