@@ -14,7 +14,7 @@ const RECOLOR = {'#0b1524': '#ffffff', '#060d18': '#f5f0ea', '#0e1621': '#ffffff
   '#9fb0c8': '#4a2a34', '#8ea3b8': '#4a2a34', '#6c7883': '#5a3a44', '#5d6f88': '#5a3a44', '#c7d3e4': '#2a0d18',
   '#b9c5d4': '#2a0d18', '#e8edf5': '#1f0610', '#3a2b55': '#d9c3ca', '#2a1f3a': '#eadde1',
   '#f2c867': '#5e1230', '#f2b544': '#5e1230', '#c9a24a': '#8a5a68', '#fcd34d': '#5e1230', '#ffd18c': '#5e1230',
-  '#ffc66b': '#5e1230', '#f2b45d': '#5e1230', '#86efac': '#14532d', '#4ade80': '#15803d', '#fca5a5': '#7f1d1d', '#f87171': '#b91c1c'};
+  '#ffc66b': '#5e1230', '#f2b45d': '#5e1230', '#86efac': '#14532d', '#4ade80': '#15803d', '#fca5a5': '#7f1d1d', '#f87171': '#b91c1c', '#6ab3f3': '#1e3a8a'};
 const themed = (n) => {
   const src = path.join(DIR, `step${n}.html`);
   if (!CARIX) return src;
