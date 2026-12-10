@@ -2,50 +2,50 @@
 <html lang="ru"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#060d18;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#e8edf5;padding:24px;width:1328px}
+body{background:#f5f0ea;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f0610;padding:24px;width:1328px}
 .wrap{display:flex;gap:22px;align-items:flex-start}
-.cap{font-size:13px;color:#f2c867;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
-.ph{width:412px;border:1px solid #2a3b55;border-radius:28px;padding:16px 14px 18px}
-.site{background:#0B1524}.tg{background:#0e1621}
-.kick{font-size:10.5px;color:#c9a24a;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.cap{font-size:13px;color:#5e1230;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
+.ph{width:412px;border:1px solid #8a5a68;border-radius:28px;padding:16px 14px 18px}
+.site{background:#ffffff}.tg{background:#ffffff}
+.kick{font-size:10.5px;color:#8a5a68;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 h2{font-size:17px;font-weight:800;margin:3px 0 10px}
-h2 b{color:#f2b544}
-.client{background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:10px}
-.client b{font-size:13px}.client span{color:#7f91ab}
-.lbl{font-size:10.5px;color:#7f91ab;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 4px}
+h2 b{color:#5e1230}
+.client{background:#f4ecee;border:1px solid #8a5a68;border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:10px}
+.client b{font-size:13px}.client span{color:#4a2a34}
+.lbl{font-size:10.5px;color:#4a2a34;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 4px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.seg div{border:1px solid #2a3b55;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;background:#0f1d31;color:#c7d3e4}
-.seg .on{border-color:#f2b544;background:rgba(242,181,68,.12);color:#fff;font-weight:700}
-.chk{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid #1c2f4a}
-.box{width:18px;height:18px;border-radius:5px;border:2px solid #c9a24a;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#0B1524}
-.box.y{background:#f2b544}
-.off{color:#5d6f88}
+.seg div{border:1px solid #8a5a68;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;background:#faf6f7;color:#2a0d18}
+.seg .on{border-color:#5e1230;background:rgba(94,18,48,.12);color:#1f0610;font-weight:700}
+.chk{display:grid;grid-template-columns:22px 1fr auto;gap:6px;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid #eadde1}
+.box{width:18px;height:18px;border-radius:5px;border:2px solid #8a5a68;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#ffffff}
+.box.y{background:#5e1230}
+.off{color:#5a3a44}
 .off .box{border-color:#3a4b65}
-.chk i{font-style:normal;color:#f2c867;font-weight:700;white-space:nowrap}
-.off i{color:#5d6f88}
-.tot{margin-top:10px;background:#14233a;border:1px solid #c9a24a;border-radius:12px;padding:9px 11px;font-size:12px}
+.chk i{font-style:normal;color:#5e1230;font-weight:700;white-space:nowrap}
+.off i{color:#5a3a44}
+.tot{margin-top:10px;background:#f4ecee;border:1px solid #8a5a68;border-radius:12px;padding:9px 11px;font-size:12px}
 .tot .r{display:flex;justify-content:space-between;padding:2px 0}
-.tot b{color:#f2c867}
-.btn{text-align:center;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:800;border-radius:12px;padding:11px;font-size:13.5px;margin-top:10px}
-.q{background:#13233a;border:1px solid #2a3b55;border-radius:14px;padding:10px;margin-bottom:10px}
+.tot b{color:#5e1230}
+.btn{text-align:center;background:linear-gradient(#5e1230,#5e1230);color:#ffffff;font-weight:800;border-radius:12px;padding:11px;font-size:13.5px;margin-top:10px}
+.q{background:#f4ecee;border:1px solid #8a5a68;border-radius:14px;padding:10px;margin-bottom:10px}
 .q h3{font-size:14px;margin-bottom:6px;display:flex;justify-content:space-between}
-.q h3 span{font-size:11px;color:#f2c867;border:1px solid #c9a24a;border-radius:10px;padding:1px 8px}
-.it{display:grid;grid-template-columns:18px 1fr auto;gap:6px;font-size:11.8px;padding:5px 0;border-top:1px solid #1c2f4a;align-items:center}
-.it small{display:block;color:#7f91ab;font-size:10.5px}
-.tag{font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid #c9a24a;color:#f2c867}
-.btn2{text-align:center;border:1px solid #f2b544;color:#f2c867;font-weight:800;border-radius:10px;padding:8px;font-size:12.5px;margin-top:8px}
-.bar{font-size:13px;font-weight:700;color:#fff;padding:0 4px 10px;border-bottom:1px solid #1f2c3a;margin-bottom:12px}
-.bar small{display:block;color:#6c7883;font-weight:500;font-size:11px}
-.msg{background:#182533;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:12.4px;line-height:1.45;margin-bottom:6px}
+.q h3 span{font-size:11px;color:#5e1230;border:1px solid #8a5a68;border-radius:10px;padding:1px 8px}
+.it{display:grid;grid-template-columns:18px 1fr auto;gap:6px;font-size:11.8px;padding:5px 0;border-top:1px solid #eadde1;align-items:center}
+.it small{display:block;color:#4a2a34;font-size:10.5px}
+.tag{font-size:10px;padding:1px 6px;border-radius:8px;border:1px solid #8a5a68;color:#5e1230}
+.btn2{text-align:center;border:1px solid #5e1230;color:#5e1230;font-weight:800;border-radius:10px;padding:8px;font-size:12.5px;margin-top:8px}
+.bar{font-size:13px;font-weight:700;color:#1f0610;padding:0 4px 10px;border-bottom:1px solid #d9c3ca;margin-bottom:12px}
+.bar small{display:block;color:#5a3a44;font-weight:500;font-size:11px}
+.msg{background:#f4ecee;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:12.4px;line-height:1.45;margin-bottom:6px}
 .msg .h{font-size:13.5px;font-weight:800;margin-bottom:4px}
-.msg .m{color:#8ea3b8;font-size:11.5px}
+.msg .m{color:#4a2a34;font-size:11.5px}
 .msg table{width:100%;border-collapse:collapse;margin:4px 0}
-.msg td{padding:3px 0;font-size:11.8px;border-bottom:1px solid #22313f}
+.msg td{padding:3px 0;font-size:11.8px;border-bottom:1px solid #d9c3ca}
 .msg td.r{text-align:right;white-space:nowrap;padding-left:6px}
-.msg td.o{color:#86efac}.msg td.d{color:#8ea3b8}
+.msg td.o{color:#14532d}.msg td.d{color:#4a2a34}
 .sep{font-weight:800;margin-top:8px}
 .kb{display:grid;gap:4px;margin-bottom:8px}
-.kb div{background:#2b5278;border-radius:8px;text-align:center;font-size:12px;padding:8px 4px;color:#fff}
+.kb div{background:#eadde1;border-radius:8px;text-align:center;font-size:12px;padding:8px 4px;color:#1f0610}
 .k5{grid-template-columns:repeat(5,1fr)}
 </style></head><body>
 <div class="wrap">
@@ -94,7 +94,7 @@ h2 b{color:#f2b544}
   <div class="it"><div class="box"></div><div>Сергей М. · Kia Sportage 2021<small>из Поти · до Одессы</small></div><span class="tag">розн.</span></div>
   <div class="btn2">🚚 Отправить автовоз с отмеченными</div>
  </div>
- <div style="font-size:11px;color:#7f91ab;line-height:1.5">Клиент в очереди видит у себя в кабинете: «Ожидает отправки». После формирования — «В составе отправки» и ориентировочную дату.</div>
+ <div style="font-size:11px;color:#4a2a34;line-height:1.5">Клиент в очереди видит у себя в кабинете: «Ожидает отправки». После формирования — «В составе отправки» и ориентировочную дату.</div>
 </div>
 </div>
 
