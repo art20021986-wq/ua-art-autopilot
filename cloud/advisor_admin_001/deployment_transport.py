@@ -106,6 +106,22 @@ class API:
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 
+    def assert_no_orphan(self):
+        """ADVADMIN-R7 pre-flight: refuse to create an install/rollback task while a PREVIOUS advadmin install/rollback
+        Always-On task is still present (a timed-out orphan occupies the single slot). Precise match on our own bootstrap
+        + mode, so the CRM bot and the monitor never trip it. A list-call failure never blocks the install (degrade)."""
+        try:
+            tasks = self.json('GET', 'always_on/')
+        except TransportError:
+            return
+        items = tasks if isinstance(tasks, list) else (tasks.get('results') or []) if isinstance(tasks, dict) else []
+        for task in items:
+            if not isinstance(task, dict) or task.get('id') == BOT_ID:
+                continue
+            command = str(task.get('command', ''))
+            if PREFIX+'_bootstrap.py' in command and ('--mode install' in command or '--mode rollback' in command):
+                raise TransportError('SLOT_BUSY_ORPHAN:%s' % task.get('id'))
+
     def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
@@ -116,6 +132,8 @@ class API:
         prior = self.file(receipt, missing=True)
         if prior:
             return json.loads(prior)
+        if mode in ('install', 'rollback'):  # ADVADMIN-R7: fail fast on a leftover orphan instead of piling another
+            self.assert_no_orphan()
         args = ['python3.10', INBOX+'/'+PREFIX+'_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
         trigger = self.json('POST', 'always_on/', {'command': shlex.join(args),
