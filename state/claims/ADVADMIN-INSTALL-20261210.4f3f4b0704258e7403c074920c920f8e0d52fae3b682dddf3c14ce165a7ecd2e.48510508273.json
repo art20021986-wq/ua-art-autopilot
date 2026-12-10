@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48510508273-4f3f4b0704258e74",
   "production_transaction_path": "state/transactions/ADVADMIN-INSTALL-20261210.4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e.48510508273.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "ROLLING_BACK",
   "queue_key": "path_scope-32769297609bc3c8-dc4a753f0b0f480c",
   "receipt_path": "state/receipts/ADVADMIN-INSTALL-20261210.json",
   "receipt_validation_status": "PENDING",
@@ -87,5 +87,5 @@
       "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
     }
   },
-  "updated_at": "2026-12-10T09:12:19Z"
+  "updated_at": "2026-12-10T09:38:54Z"
 }
