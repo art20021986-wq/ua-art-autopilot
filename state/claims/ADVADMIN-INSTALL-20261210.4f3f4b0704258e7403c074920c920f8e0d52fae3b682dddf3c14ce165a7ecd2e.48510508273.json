@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-INSTALL-20261210.4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e.json",
+  "autostart_ledger_sha256": "72c09f4cbad3f9df45ea6d4320947e30a182d170f38ab980e7f26c5e9b950b37",
+  "autostart_source_commit": "6534ed829c1422aede5b511a985027902445be7b",
+  "created_at": "2026-12-10T09:05:00Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-10T09:05:00Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48510508273",
+    "task_id": "ADVADMIN-INSTALL-20261210",
+    "task_sha256": "4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-32769297609bc3c8-dc4a753f0b0f480c",
+  "receipt_path": "state/receipts/ADVADMIN-INSTALL-20261210.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/ADVADMIN-INSTALL-20261210.json",
+  "request_sha256": "4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e",
+  "resource_locks": [
+    "PATH_SCOPE:32769297609bc3c8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "00b655e06b6c386b2e10e380f156ceaa829c877e",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-10T09:05:00Z"
+}
