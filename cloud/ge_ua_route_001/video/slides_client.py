@@ -1,6 +1,7 @@
 # Client video (owner 10.12): vertical phone format (like TikTok), one screen per slide, as the client sees it.
 # Owner 10.12: ~1.5 min — short, clear, competent; confident announcer delivery. After the order — only the
-# logistics cabinet. Route number from day one, GPS from dispatch to Kyiv; no container number.
+# logistics cabinet. Flow (owner 10.12): payment → car accepted → container formation → port loading.
+# Route number from day one, GPS from dispatch to Kyiv; no container number.
 # Brand (owner 08.12): Carix LLC (Georgia) — logo only, the name is not spoken or written in the text.
 THEME = 'carix'
 VERTICAL = True
@@ -26,8 +27,10 @@ SLIDES = [
       say='В Одессе — таможня и выдача. В Киев доставим по согласованию.'),
  dict(img=[(9, 1)], chip='Оплата', title='Без скрытых доплат',
       say='Одна цена до Одессы. Без скрытых доплат.'),
- dict(img=[(8, 2)], chip='GPS', title='От отправки до Киева',
-      say='На машине — GPS, от отправки до прибытия в Киев.'),
+ dict(img=[(10, 2)], chip='Шаг 1', title='Авто принято',
+      say='После оплаты принимаем ваше авто: фото со всех сторон и видео — сразу вам в Telegram.'),
+ dict(img=[(8, 2)], chip='Шаг 2', title='Формирование контейнера',
+      say='Затем формируем контейнер — строго по очереди оплаты — и отправляем на загрузку в порт. GPS на машине — от отправки до Киева.'),
  dict(img=[(11, 1)], chip='Фото', title='На каждом этапе',
       say='Фото вашей машины на каждом этапе — сразу в Telegram.'),
  dict(img=[(19, 1)], chip='Киев', title='До вашего адреса',
