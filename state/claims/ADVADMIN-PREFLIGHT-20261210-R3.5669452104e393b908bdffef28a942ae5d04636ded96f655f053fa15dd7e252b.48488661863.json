@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "2d89e9ac870eba2f"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-10T06:44:31+00:00",
+      "class": "PREVIEW_EXECUTE_FAILED",
+      "evidence_path": "state/reconciliations/ADVADMIN-PREFLIGHT-20261210-R3.48488661863.authenticated-evidence.json",
+      "message": "Read-only preview failed in 'execute / standard / execute' (run 48488661863): REMOTE_PREVIEW:ValueError:INPUT_HASH:ua_site_roles.py — package pinned a stale hash for the live prod ua_site_roles.py; the hash-anchored build refused (intended fail-safe). Nothing written to site or CRM (production_required:false). Cleared under coordinator.md p.9 (owner event 39fcc463) to release the PATH_SCOPE lock; retry: re-anchor ua_site_roles.py (and verify all pinned files) to live prod hashes.",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-10T06:38:21Z",
@@ -42,6 +51,6 @@
   "source_commit": "1d2f858096e5d0197827df383c01fdc826da1f2b",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-10T06:42:49Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-10T06:44:31+00:00"
 }
