@@ -397,44 +397,29 @@ def find_duplicate(home=HOME):
         out['bot_file_copies'] = copies
     except Exception as error:
         out['bot_file_copies'] = {'error': type(error).__name__}
+    # lock/pid files: names/mtimes/sizes only, plus a PID ONLY when the whole file is strictly digits (a real pid file).
+    # NEVER read or echo any other file content here — some files in HOME hold credentials/config.
     locks = []
     try:
         for p in sorted(home.glob('*')):
             n = p.name.lower()
-            if p.is_file() and (n.endswith('.pid') or n.endswith('.lock') or 'lock' in n or n.endswith('.sock')):
-                info = {'name': p.name, 'bytes': p.stat().st_size, 'mtime': stamp(p.stat().st_mtime)}
+            if p.is_file() and (n.endswith('.pid') or n.endswith('.lock') or n.endswith('.sock')
+                                or n == '.start_safe.singleton.lock'):
+                info = {'name': p.name, 'bytes': p.stat().st_size, 'mtime': stamp(p.stat().st_mtime), 'pid': None}
                 try:
-                    txt = p.read_text('utf-8', errors='replace')[:200]
-                    info['pid'] = txt.strip() if re.fullmatch(r'\s*\d{1,6}\s*', txt) else None
-                    if info['pid'] is None and txt.strip():
-                        info['preview'] = _mask(txt)
+                    if 0 < p.stat().st_size <= 40:
+                        head = p.read_text('utf-8', errors='replace').strip().split()
+                        if head and re.fullmatch(r'\d{1,6}', head[0]):
+                            info['pid'] = head[0]
                 except Exception:
                     pass
                 locks.append(info)
         out['lock_pid_files'] = locks
     except Exception as error:
         out['lock_pid_files'] = {'error': type(error).__name__}
-    sig = re.compile(r'start_polling|run_polling|Application started|Updater|Conflict|terminated by other|'
-                     r'\bpid\b|getUpdates|restart|run_all|flock|singleton|already running|lock', re.I)
-    logs = {}
-    try:
-        for p in sorted(home.glob('*')):
-            n = p.name.lower()
-            if not p.is_file() or not ('log' in n or n.endswith('.out') or n.endswith('.err') or 'nohup' in n):
-                continue
-            try:
-                if p.stat().st_size > 40_000_000:
-                    continue
-                lines = p.read_text('utf-8', errors='replace').splitlines()
-                mtime = stamp(p.stat().st_mtime)
-            except Exception:
-                continue
-            signal = [_mask(ln) for ln in lines[-2500:] if sig.search(ln)]
-            logs[p.name] = {'mtime': mtime, 'lines': len(lines), 'tail': [_mask(ln) for ln in lines[-10:]],
-                            'signal': signal[-18:]}
-        out['bot_logs'] = logs
-    except Exception as error:
-        out['bot_logs'] = {'error': type(error).__name__}
+    # NOTE: bot-log tailing was removed — a filename filter is unsafe (files such as auction_logins.json contain
+    # credentials). Reading a specific bot log, if needed, is a separate step with an EXACT filename allow-list and
+    # explicit password masking. find_duplicate stays content-free: code shas, pid files, and the conflict peek only.
     out['getupdates_peek'] = getupdates_peek(home)
     return out
 

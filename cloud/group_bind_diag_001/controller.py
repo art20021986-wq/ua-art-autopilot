@@ -16,7 +16,8 @@ from transport import API, upload_package
 TASK = re.compile(r'BINDDIAG-(20[0-9]{6}(?:-R[0-9]+)?)')
 PACKAGE = 'cloud/group_bind_diag_001'
 ROOT = Path(__file__).resolve().parents[2]
-SECRET = re.compile(r'-----BEGIN|private_key"|\d{5,}:[A-Za-z0-9_-]{30,}')
+SECRET = re.compile(r'-----BEGIN|private_key"|\d{5,}:[A-Za-z0-9_-]{30,}|'
+                    r'"?(?:password|passwd|pwd|pw|secret|api[_-]?key|token|login|accounts)"?\s*[:=]', re.I)
 
 
 class ProbeError(RuntimeError):
