@@ -9,6 +9,46 @@ sys.path.insert(0, str(HERE))
 
 import candidate_builder as cb  # noqa: E402
 import edit_ua_site_roles as er  # noqa: E402
+import deployment_transport as dt  # noqa: E402
+
+
+class _StubAPI(dt.API):
+    def __init__(self, tasks):
+        self._tasks = tasks  # list, or an Exception instance to raise
+
+    def json(self, method, endpoint, fields=None, allowed=(200,)):
+        if isinstance(self._tasks, Exception):
+            raise self._tasks
+        return list(self._tasks)
+
+
+def _task(task_id, command):
+    return {'id': task_id, 'command': command}
+
+
+BOOT = dt.INBOX + '/' + dt.PREFIX + '_bootstrap.py'
+
+
+def test_orphan_blocks_a_prior_foreign_install_task():
+    api = _StubAPI([_task(111, 'python3.10 %s --mode install --run 1500' % BOOT)])
+    try:
+        api.assert_no_orphan('9999')
+        assert False, 'a prior foreign install task must block a new install'
+    except dt.TransportError as error:
+        assert str(error) == 'SLOT_BUSY_ORPHAN:111'
+
+
+def test_orphan_ignores_our_own_run_and_the_bot():
+    api = _StubAPI([
+        _task(dt.BOT_ID, dt.BOT_COMMAND),                                   # the CRM bot — never matches
+        _task(222, 'python3.10 %s --mode install --run 9999' % BOOT),       # our own run — must be skipped
+        _task(333, 'python3.10 %s --mode rollback --run 9999' % BOOT),      # our own rollback — must be skipped
+    ])
+    api.assert_no_orphan('9999')  # no raise
+
+
+def test_orphan_degrades_when_listing_fails():
+    _StubAPI(dt.TransportError('NETWORK_URLError')).assert_no_orphan('9999')  # no raise
 
 # Live managers version (confirmed on preview R3): autosearch_004 copy. Two known roles shapes to prove the edit is
 # version-agnostic: cabinet_fix_001 (with is_owner/label) and autosearch_008 (without).
