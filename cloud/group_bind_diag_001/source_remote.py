@@ -458,13 +458,42 @@ def dump_build_wiring(home=HOME):
     return out
 
 
+def dump_ranges(home=HOME):
+    """READ-ONLY: dump exact line ranges of the polling path so we can see WHICH Application actually polls the client
+    token. run_all.run_bots (is client_app the one initialized/polled?), lead_bot.build_application (the start_link
+    register try/except), and start_safe's own ApplicationBuilder+run_polling guard bot (does IT poll the client
+    token, bypassing start_link?). Code only; masked; no secret values, no messages."""
+    home = Path(home)
+
+    def mask(ln):
+        ln = re.sub(r'(?i)\b(?:password|passwd|passphrase|pwd|secret|api[_-]?key)\b\s*[:=]\s*\S+',
+                    '<credential-assignment-redacted>', ln)
+        return re.sub(r'[A-Za-z0-9_-]{25,}', '<tok>', ln)[:220]
+
+    specs = {'run_all.py': [(60, 140)], 'lead_bot.py': [(1981, 2300)], 'start_safe.py': [(1340, 1482), (1200, 1260)]}
+    out = {}
+    for fname, ranges in specs.items():
+        p = home / fname
+        try:
+            lines = p.read_text('utf-8', errors='replace').splitlines()
+        except Exception as error:
+            out[fname] = {'error': type(error).__name__}
+            continue
+        blocks = []
+        for a, b in ranges:
+            seg = [{'n': i + 1, 'ln': mask(lines[i])} for i in range(max(0, a - 1), min(len(lines), b))
+                   if lines[i].strip()]
+            blocks.append({'range': [a, b], 'code': seg})
+        out[fname] = {'line_count': len(lines), 'blocks': blocks}
+    return out
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID,
              'botapi_basic': -KEEP_ID, 'botapi_super': -(10 ** 12 + KEEP_ID), 'remote_write_count': 0}
-    value['build_wiring'] = dump_build_wiring(HOME)
-    value['duplicate_hunt'] = find_duplicate(HOME)
+    value['build_ranges'] = dump_ranges(HOME)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
     value['contact_matches'] = len(found)
