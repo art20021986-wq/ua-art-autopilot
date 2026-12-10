@@ -46,10 +46,15 @@ def main():
                 with target.open('xb') as handle:
                     os.chmod(target, 0o600)
                     handle.write(payload)
+    # ADVADMIN-R8: the install/rollback lifecycle can legitimately take up to ~1050 s of wall time — the CRM bot may need
+    # up to 480 s to stop AND up to 480 s to come back (an Always-On task "can take minutes to stop"), plus file apply and
+    # the post-install issue step. The old 900 s cut below that, killing deployment_remote mid-run (often during the bot
+    # RESUME), so no receipt was written and the Always-On task auto-restarted and showed "Starting" again. 1400 s gives
+    # the lifecycle room while staying under the transport's 1500 s install deadline, so the receipt lands first.
     result = subprocess.run([
         sys.executable, '-B', str(package / 'deployment_remote.py'),
         '--mode', args.mode, '--run', args.run, '--plan', args.plan, '--backup', args.backup,
-    ], timeout=900, check=False)
+    ], timeout=1400, check=False)
     return result.returncode
 
 
