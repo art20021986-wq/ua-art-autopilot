@@ -230,9 +230,11 @@ def report(alerts=None, work=None, text=None):
                 reqs = alerts.requests(contact_id=client['id'])
                 out['request_count'] = len(reqs)
                 purchase = alerts.is_purchase(client)
-                # 1) rename the group to the approved title
+                # 1) rename the group to the approved title: «{Name Surname} · UA ART» — company, not a service,
+                #    because one client group can hold several services (auto-search / logistics / future).
+                group_title = (' '.join(str(client.get('name') or '').split()) + ' · UA ART').strip(' ·')[:128]
                 try:
-                    await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=text.title(client['name'])[:128]))
+                    await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=group_title))
                     out['renamed'] = True
                     out['remote_write_count'] += 1
                 except Exception as error:
@@ -253,29 +255,35 @@ def report(alerts=None, work=None, text=None):
                         out['rule25_removed'] = 0
                 except Exception as error:
                     out['rule25_remove_error'] = type(error).__name__
-                # 3) send the approved welcome (UA-TEXTS greeting + car-request echo) now, then mark welcomed
+                # 3) send the approved welcome (UA-TEXTS greeting + car-request echo) now, then mark welcomed.
+                #    Idempotent: if this request is already welcomed (e.g. an earlier run sent it), skip the send so
+                #    a re-run only fixes the title and never double-posts the greeting.
                 if reqs:
                     req0 = reqs[0]
-                    try:
-                        wtext = text.welcome(greet_name, req0['criteria'], True, purchase, False)
-                        import urllib.request as _u
-                        import urllib.parse as _up
-                        token = (HOME / 'bot_token.txt').read_text(encoding='utf-8').strip()
-                        data = _up.urlencode({'chat_id': str(bound_chat_id), 'text': wtext, 'parse_mode': 'HTML',
-                                              'disable_web_page_preview': 'true'}).encode()
-                        with _u.urlopen(_u.Request('https://api.telegram.org/bot%s/sendMessage' % token, data=data), timeout=25) as resp:
-                            ok = json.loads(resp.read().decode('utf-8', errors='replace')).get('ok')
-                        out['welcome_sent'] = bool(ok)
-                        out['remote_write_count'] += 1
-                        if ok:
-                            try:
-                                alerts.mark_welcomed(req0['id'])
-                                out['marked_welcomed'] = True
-                                out['remote_write_count'] += 1
-                            except Exception as error:
-                                out['mark_welcomed_error'] = type(error).__name__
-                    except Exception as error:
-                        out['welcome_error'] = type(error).__name__
+                    if req0.get('welcomed'):
+                        out['welcome_sent'] = False
+                        out['already_welcomed'] = True
+                    else:
+                        try:
+                            wtext = text.welcome(greet_name, req0['criteria'], True, purchase, False)
+                            import urllib.request as _u
+                            import urllib.parse as _up
+                            token = (HOME / 'bot_token.txt').read_text(encoding='utf-8').strip()
+                            data = _up.urlencode({'chat_id': str(bound_chat_id), 'text': wtext, 'parse_mode': 'HTML',
+                                                  'disable_web_page_preview': 'true'}).encode()
+                            with _u.urlopen(_u.Request('https://api.telegram.org/bot%s/sendMessage' % token, data=data), timeout=25) as resp:
+                                ok = json.loads(resp.read().decode('utf-8', errors='replace')).get('ok')
+                            out['welcome_sent'] = bool(ok)
+                            out['remote_write_count'] += 1
+                            if ok:
+                                try:
+                                    alerts.mark_welcomed(req0['id'])
+                                    out['marked_welcomed'] = True
+                                    out['remote_write_count'] += 1
+                                except Exception as error:
+                                    out['mark_welcomed_error'] = type(error).__name__
+                        except Exception as error:
+                            out['welcome_error'] = type(error).__name__
                 else:
                     out['no_request'] = True
                 try:
