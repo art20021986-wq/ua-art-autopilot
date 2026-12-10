@@ -118,6 +118,40 @@ NEW_TITLE = 'UA ART — автопошук (нова)'
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'identity'}
+
+    async def who():
+        session = work._load().get('session')
+        if not session:
+            return {'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
+        client_tg = work._client(session)
+        await client_tg.connect()
+        try:
+            me = await client_tg.get_me()
+            phone = str(getattr(me, 'phone', '') or '')
+            digits = re.sub(r'\D', '', phone)
+            bot = None
+            try:
+                b = await client_tg.get_entity(work.BOT)
+                bot = {'id': b.id, 'username': getattr(b, 'username', None)}
+            except Exception as error:
+                bot = {'error': type(error).__name__}
+            return {'work': 'on',
+                    'work_account': {'id': me.id, 'username': getattr(me, 'username', None),
+                                     'is_bot': bool(getattr(me, 'bot', False)),
+                                     'phone_last4': digits[-4:] if digits else None,
+                                     'phone_matches_owner_hint': digits.endswith('636067740')},
+                    'configured_workbot_username': str(work.BOT), 'resolved_workbot': bot}
+        finally:
+            await client_tg.disconnect()
+
+    value.update(asyncio.run(asyncio.wait_for(who(), 90)))
+    return value
+
+
+def _unused_create_and_bind(alerts=None, work=None, text=None):
+    if alerts is None:
+        alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'create_and_bind'}
     value['handlerdiag_before'] = read_handlerdiag()  # startup snapshot of the live app.handlers (before our /start)
     found = [c for c in alerts.contacts() if c.get('phone')
