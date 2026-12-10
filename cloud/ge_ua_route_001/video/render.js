@@ -23,7 +23,7 @@ const themed = (n) => {
   const src = path.join(DIR, `step${n}.html`);
   if (!CARIX || NATIVE.has(n)) return src;
   const html = fs.readFileSync(src, 'utf8').replace(/#[0-9a-fA-F]{6}\b/g, c => RECOLOR[c.toLowerCase()] || c)
-    .replace(/rgba\(242,\s*181,\s*68,/g, 'rgba(94,18,48,').replace(/#fff\b/gi, '#1f0610').replace(/UA ART/g, 'CARIX').replace(/<div class="ua">UA<\/div>/g, '');
+    .replace(/rgba\(242,\s*181,\s*68,/g, 'rgba(94,18,48,').replace(/#fff\b/gi, '#1f0610').replace(/UA ART company/gi, 'CARIX LLC').replace(/UA ART/g, 'CARIX').replace(/<div class="ua">UA<\/div>/g, '');
   const f = path.join(OUT, `themed_step${n}.html`);
   fs.writeFileSync(f, html);
   return f;

@@ -4,7 +4,7 @@
 # Brand (owner 08.12): Carix LLC look; the name is not spoken.
 THEME = 'carix'
 VERTICAL = True
-NATIVE = [7, 27, 28, 29]  # UA ART screens (incl. approved work cabinet, picture 27) keep their own colours
+NATIVE = [7, 28, 29, 30]  # UA ART client screens and the Carix work cabinet (picture 30) keep their own colours
 TEMPO, PAUSE, LEAD, TAIL = 1.0, 0.3, 0.4, 0.6
 SLIDES = [
  dict(kind='title', title='Мультимодальная доставка авто', accent='из Грузии в Украину',
@@ -12,7 +12,7 @@ SLIDES = [
       say='Мультимодальная доставка авто из Грузии в Украину. Коротко — что видит клиент и что делаем мы на каждом шаге.'),
  dict(img=[(28, 2)], chip='Клиент', title='Вход и заявка',
       say='Клиент входит по личной ссылке и в кабинете видит плитку доставки. Нажимает «Оформить доставку».'),
- dict(img=[(27, 2)], chip='Рабочий кабинет', title='Где мы работаем',
+ dict(img=[(30, 0)], chip='Рабочий кабинет', title='Где мы работаем',
       say='Мы работаем в рабочем кабинете, в разделе «Грузия — Украина». Сверху — новые заявки, ждут оплаты, очередь и контейнеры в пути.'),
  dict(img=[(3, 0, 'top')], chip='Маршрут', title='9 этапов',
       say='Маршрут — девять этапов. Забор из Рустави, Поти или Батуми, погрузка в контейнер, паром в Варну или Констанцу.'),

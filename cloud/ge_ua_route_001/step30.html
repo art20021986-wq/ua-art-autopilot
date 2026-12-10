@@ -1,0 +1,68 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="caption" content="Рабочий кабинет Carix — для сотрудников"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f0ea;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1f0610;padding:24px;width:500px}
+.wrap{display:flex;gap:22px;align-items:flex-start}
+.cap{font-size:13px;color:#5e1230;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
+.ph{width:410px;background:#ffffff;border:1px solid #8a5a68;border-radius:28px;padding:14px 14px 18px}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eadde1}
+.ua{width:42px;height:42px;border-radius:10px;background:linear-gradient(#5e1230,#5e1230);color:#ffffff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.brand{font-weight:900;letter-spacing:.12em;color:#5e1230;font-size:13px}.brand small{display:block;font-size:8px;color:#4a2a34;letter-spacing:.15em}
+.lang{margin-left:auto;border:1px solid #8a5a68;border-radius:10px;padding:5px 8px;font-size:11px;color:#4a2a34}.lang b{color:#5e1230}
+h1{font-size:26px;font-weight:850;margin:14px 0 10px}
+.me{background:#f4ecee;border:1px solid #8a5a68;border-radius:14px;padding:11px 12px;font-size:13px}
+.me b{font-size:15px}.me span{color:#4a2a34}
+h3{font-size:17px;font-weight:800;margin:16px 0 8px}
+.box{background:#f4ecee;border:1px solid #8a5a68;border-radius:14px;padding:11px 12px;font-size:12.5px;line-height:1.5}
+.k{font-size:10.5px;color:#5e1230;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.mut{color:#4a2a34}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips span{border:1px solid #8a5a68;border-radius:9px;padding:4px 8px;font-size:12px}
+.new{position:relative;border:2px solid #5e1230;background:linear-gradient(180deg,rgba(94,18,48,.16),#f4ecee 70%);border-radius:16px;padding:13px 12px;margin-top:12px}
+.new .tag{position:absolute;top:-11px;right:12px;background:#15803d;color:#06240f;font-weight:900;font-size:10.5px;border-radius:8px;padding:3px 8px;letter-spacing:.05em}
+.new h4{font-size:16px;font-weight:850}.new h4 b{color:#5e1230}
+.beta{display:inline-block;background:linear-gradient(90deg,#8a5a68,#5e1230);color:#ffffff;font-size:9.5px;font-weight:900;letter-spacing:.2em;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.new p{font-size:12.5px;color:#dfe7f2;line-height:1.5;margin:6px 0 8px}
+.ticks{font-size:12px;line-height:1.7;color:#2a0d18}
+.btn{text-align:center;background:linear-gradient(#5e1230,#5e1230);color:#ffffff;font-weight:850;border-radius:12px;padding:11px;font-size:14px;margin-top:10px}
+.btn2{text-align:center;background:#eadde1;color:#1f0610;font-weight:700;border-radius:10px;padding:8px;font-size:12.5px;margin-top:8px}
+.car{display:flex;justify-content:space-between;align-items:center}
+.st{font-size:12px;color:#14532d;margin-top:3px}
+.ghost{opacity:.45}
+.arrow{font-size:12px;color:#15803d;font-weight:700;margin:6px 2px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.n{background:#faf6f7;border:1px solid #8a5a68;border-radius:11px;padding:8px 9px;font-size:11.5px;color:#4a2a34}.n b{display:block;font-size:20px;color:#5e1230}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.tabs div{text-align:center;border:1px solid #8a5a68;border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700;color:#5e1230}
+.own{font-size:11.5px;color:#5e1230;margin-top:9px;background:rgba(94,18,48,.08);border-left:3px solid #5e1230;border-radius:6px;padding:6px 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tile{position:relative;border:2px solid #8a5a68;background:#f4ecee;border-radius:16px;padding:12px 9px 10px;display:flex;flex-direction:column}
+.tile.nw{border-color:#5e1230;background:linear-gradient(180deg,rgba(94,18,48,.16),#f4ecee 75%)}
+.tile .tag{position:absolute;top:-11px;right:8px;background:#15803d;color:#06240f;font-weight:900;font-size:10px;border-radius:8px;padding:3px 7px}
+.tile .ic{font-size:24px}.tile h5{font-size:13.5px;font-weight:850;line-height:1.25;margin:4px 0 5px}
+.tile p{font-size:11.5px;color:#2a0d18;line-height:1.45}
+.tile .pr{font-size:19px;font-weight:900;color:#5e1230;margin-top:6px;line-height:1.1}.tile .pr small{display:block;font-size:10.5px;font-weight:600;color:#2a0d18;margin-top:2px}
+.tile .tt{font-size:12px;font-weight:700;color:#1f0610;margin-top:5px}
+.chain{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;margin:2px 0 8px;padding:6px 4px;background:rgba(255,255,255,.04);border:1px solid #8a5a68;border-radius:10px}.chain span{display:flex;flex-direction:column;align-items:center;font-size:9.5px;color:#2a0d18;letter-spacing:.02em}.chain i{font-style:normal;font-size:19px;line-height:1.15}.chain b{color:#5e1230;font-size:14px;align-self:center;margin-top:-10px}
+.li{list-style:none;margin:2px 0 0;font-size:11.5px;color:#2a0d18;line-height:1.45;flex:1}.li li{padding-left:12px;position:relative;margin-bottom:4px}.li li:before{content:"•";position:absolute;left:1px;color:#5e1230;font-weight:900}
+.tile .btn{font-size:12.5px;padding:9px 4px;margin-top:auto}
+/* Owner 10.12: logistics tile in Carix light tones, no logos */
+.tile.nw{background:#f7f2ec;border-color:#7a1638;color:#1f0610}
+.tile.nw h5{color:#1f0610}
+.tile.nw .beta{background:#5e1230;color:#ffffff}
+.tile.nw .pr{color:#5e1230}.tile.nw .pr small{color:#4a2a34}
+.tile.nw .tt{color:#1f0610}
+.tile.nw .btn{background:linear-gradient(180deg,#8a1f47,#5e1230);color:#ffffff}
+</style></head><body><div class="wrap"><div><div class="cap">Рабочий кабинет<br>сотрудники</div>
+<div class="ph">
+ <div class="top"><div class="brand">CARIX LLC<small>РАБОЧИЙ КАБИНЕТ</small></div><div class="lang"><b>RU</b> · UA · GE</div></div>
+ <h1>Мой кабинет</h1>
+ <div class="me"><b>Сотрудник</b> <span>· CARIX LLC</span></div>
+ <div class="new">
+  <h4>🚢 Грузия → Украина · <b>контейнеры</b><span class="beta">BETA</span></h4>
+  <div class="grid">
+   <div class="n"><b>2</b>новые заявки</div>
+   <div class="n"><b>1</b>ждёт оплаты</div>
+   <div class="n"><b>4</b>в очереди на отправку</div>
+   <div class="n"><b>2</b>контейнера в пути</div>
+  </div>
+  <div class="tabs"><div>📝 Заявки</div><div>📦 Очередь</div><div>📷 Этапы и фото</div><div>🗂 База контейнеров</div></div>
+ </div>
+</div></div></div></body></html>
