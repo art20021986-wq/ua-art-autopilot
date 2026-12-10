@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "c24eb5a9457048616f362259b66b4294c9acbbf18cd6c4fa3e218cc32e70f799",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-10T13:14:51Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 48547505692",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "3b10b7e28cc6b7fa"
+    }
+  ],
   "heartbeat_at": "2026-12-10T12:46:45Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -69,7 +80,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "8e2dbb33ba52bfa2849df8a61168dec6fdc6357f7b70caa6d43f8655aa47cc75",
     "file_sha256": {
@@ -87,5 +98,5 @@
       "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
     }
   },
-  "updated_at": "2026-12-10T13:13:19Z"
+  "updated_at": "2026-12-10T13:14:51Z"
 }
