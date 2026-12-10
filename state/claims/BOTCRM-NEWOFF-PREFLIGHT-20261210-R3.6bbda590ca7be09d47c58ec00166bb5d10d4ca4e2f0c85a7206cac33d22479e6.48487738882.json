@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "9d5a039deba930ef"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-10T06:34:56+00:00",
+      "class": "PREVIEW_EXECUTE_FAILED",
+      "evidence_path": "state/reconciliations/BOTCRM-NEWOFF-PREFLIGHT-20261210-R3.48487738882.authenticated-evidence.json",
+      "message": "Read-only preview failed in 'execute / standard / execute (Execute STANDARD controller without repository write credential)' (run 48487738882): REMOTE_CONTROLLER:RuntimeError:TASK_IDENTITY -> ExecutionContractError:CONTROLLER_FAILED:1. Nothing written to site or CRM (production_required:false, no receipt, no transaction). Cleared under coordinator.md p.9 (owner event 39fcc463) to release the CRM_DB lock; retry: BOTCRM-NEWOFF-...-R4 (session 54; bump release_constants.PREVIEW_TASK to match the retry task_id and re-push the package).",
+      "retries_remaining": 0,
+      "retry_allowed": false
     }
   ],
   "heartbeat_at": "2026-12-10T06:31:35Z",
@@ -42,6 +51,6 @@
   "source_commit": "b1513286c708c6375ff15c3631858ec03f400a24",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-10T06:32:44Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-10T06:34:56+00:00"
 }

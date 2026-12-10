@@ -1,0 +1,17 @@
+{
+  "cause": "Controller context() guard in cloud/botcrm_clients_off_001/deployment_controller.py accepts only task_id in (PREVIEW_TASK, INSTALL_TASK) from release_constants.py; PREVIEW_TASK on main is still the base 'BOTCRM-NEWOFF-PREFLIGHT-20261210' while the request task_id is the '-R3' retry, so the identity guard raised TASK_IDENTITY before any work. Nothing written to site/CRM (production_required:false).",
+  "claim_before_sha256": "a590a6a0803a56e6072cb3c5159d7feb31f91a37e8792d600a6a96d444646d2b",
+  "error": "REMOTE_CONTROLLER:RuntimeError:TASK_IDENTITY -> ExecutionContractError:CONTROLLER_FAILED:1",
+  "failed_step": "execute / standard / execute (Execute STANDARD controller without repository write credential)",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-TERMS-PREFLIGHT-20261130.46463040053.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-10T06:34:56+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "BOTCRM-NEWOFF-...-R4 (session 54; bump release_constants.PREVIEW_TASK to match the retry task_id and re-push the package)",
+  "run_id": "48487738882",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "BOTCRM-NEWOFF-PREFLIGHT-20261210-R3"
+}

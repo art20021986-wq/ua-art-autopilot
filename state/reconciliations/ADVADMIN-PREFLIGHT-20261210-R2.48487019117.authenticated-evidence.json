@@ -1,0 +1,17 @@
+{
+  "cause": "Package test test_phone_manager_still_works called managers.create() with a phone login, which reaches clients.get(phone) in cloud/invite_phone_001/ua_auction_clients.py; the test harness did not redirect that module's DB path, so _connect() tried to mkdir the real prod path /home/Carix/auction_clients -> FileNotFoundError/PermissionError in CI. Test-sandbox bug only; prod code ua_site_managers.py/ua_site_roles.py unchanged; nothing written to site/CRM.",
+  "claim_before_sha256": "0b50585860d49b30da05305e553c71504abd2290f572decc1214c7020c086f1c",
+  "error": "TEST_FAILED:cloud/advisor_admin_001/test_release.py",
+  "failed_step": "execute / standard / execute (Compile and test isolated STANDARD package)",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-TERMS-PREFLIGHT-20261130.46463040053.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-10T06:34:56+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "ADVADMIN-PREFLIGHT-20261210-R3 (Сотрудники session; test_release.py redirects ua_auction_clients.DB to temp)",
+  "run_id": "48487019117",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN-PREFLIGHT-20261210-R2"
+}
