@@ -115,6 +115,18 @@ def _wait_fresh_startup(max_wait=110, fresh_within=260):
 
 NEW_TITLE = 'UA ART — трасса (діагностика)'
 GROUP_TITLE = 'UA ART COMPANY — автопідбір'
+# Owner-approved universal greeting (coordinator.md rule 25, owner «первое да» 10.12). 1st message for every client.
+_GREETING_BODY = (
+    "Цю групу створено спеціально для Вас — сюди надходитимуть усі повідомлення, оновлення та пропозиції щодо "
+    "співпраці з UA ART COMPANY.\n"
+    "Чим ми можемо бути корисні:\n"
+    "🚗 Автопідбір — добір авто з аукціонів Кореї, США, Європи та інших країн під Ваш запит;\n"
+    "📦 Логістика — доставка та супровід (запускаємо найближчим часом);\n"
+    "✨ Нові сервіси — поступово додаємо більше можливостей.\n"
+    "Щойно з'являться підходящі пропозиції за Вашим запитом — вони автоматично надходитимуть сюди. "
+    "Раді бути поруч на кожному етапі!")
+GREETING_UA = "Вітаємо, {name}! 🤝\n" + _GREETING_BODY
+GREETING_UA_NONAME = "Вітаємо! 🤝\n" + _GREETING_BODY
 GARBAGE_CODE = 'Zz0trace0diag0ab'  # 16 chars, valid shape, matches NO contact -> start_link can't bind, no CRM write
 
 
@@ -231,19 +243,42 @@ def report(alerts=None, work=None, text=None):
                 else:
                     out['manager_phone_present'] = False
                 # read recent bot messages to confirm delivery (welcome / cars)
+                already_greeted = False
                 try:
                     bot_msgs = []
                     async for message in client_tg.iter_messages(entity, limit=20):
                         if message.sender_id == bot.id:
                             words = message.message or ''
+                            is_welcome = words.startswith('Вітаєм') or 'Ваш запит' in words
+                            already_greeted = already_greeted or is_welcome
                             bot_msgs.append({'len': len(words), 'media': bool(message.media),
                                              'sha8': hashlib.sha256(('fin|' + words).encode()).hexdigest()[:8],
-                                             'is_welcome': words.startswith('Вітаєм') or 'Ваш запит' in words})
+                                             'is_welcome': is_welcome})
                     out['bot_message_count'] = len(bot_msgs)
                     out['bot_delivered'] = len(bot_msgs) > 0
                     out['bot_messages'] = bot_msgs[:8]
                 except Exception as error:
                     out['read_error'] = type(error).__name__
+                # If the bot has not greeted yet, send the APPROVED universal greeting (rule-25, owner-approved) FROM
+                # the bot via Bot API so the client sees the 1st message now; the bot's job adds the service echo + cars.
+                if not already_greeted:
+                    try:
+                        import urllib.request as _u
+                        import urllib.parse as _up
+                        token = (HOME / 'bot_token.txt').read_text(encoding='utf-8').strip()
+                        name = str(client.get('name') or '').strip()
+                        greet = GREETING_UA.format(name=name) if name else GREETING_UA_NONAME
+                        data = _up.urlencode({'chat_id': str(bound_chat_id), 'text': greet,
+                                              'disable_web_page_preview': 'true'}).encode()
+                        req = _u.Request('https://api.telegram.org/bot%s/sendMessage' % token, data=data)
+                        with _u.urlopen(req, timeout=20) as resp:
+                            ok = json.loads(resp.read().decode('utf-8', errors='replace')).get('ok')
+                        out['greeting_sent'] = bool(ok)
+                        out['remote_write_count'] += 1
+                    except Exception as error:
+                        out['greeting_error'] = type(error).__name__   # never str(): URL carries the token
+                else:
+                    out['greeting_sent'] = 'already_greeted'
                 return out
 
             # remove a leftover same-title group from a prior attempt (keep it clean, one group only)
