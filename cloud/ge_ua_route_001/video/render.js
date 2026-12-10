@@ -8,6 +8,8 @@ const DIR = path.join(__dirname, '..');
 // Optional brand theme (env THEME=carix, owner-approved picture 25): Saperavi wine + platinum, logo, panels recoloured.
 const CARIX = process.env.THEME === 'carix';
 // Pictures shown in their own colours (owner 10.12: UA ART screens stay UA ART; Carix cabinet already light).
+// Vertical phone video 1080x1920 (owner 10.12: client sees it as on his phone, like TikTok): one screen per slide.
+const V = process.env.VERTICAL === '1';
 const NATIVE = new Set((process.env.NATIVE || '').split(',').filter(Boolean).map(Number));
 // Light high-contrast recolour (owner 08.12: white letters read badly): dark text on pearl/white, wine accents, all >= 7:1.
 const RECOLOR = {'#0b1524': '#ffffff', '#060d18': '#f5f0ea', '#0e1621': '#ffffff', '#13233a': '#f4ecee', '#14233a': '#f4ecee',
@@ -66,7 +68,7 @@ const esc = s => String(s).replace(/ (%|\$|дня|дней|день)/g, '\u00a0$
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({viewport: {width: 1800, height: 1000}, deviceScaleFactor: 2});
+  const p = await b.newPage({viewport: {width: 1800, height: 1000}, deviceScaleFactor: V ? 3 : 2});
   const shots = {};
   for (const s of slides) for (const [n, i] of (s.img || [])) {
     const key = `${n}_${i}`;
@@ -78,7 +80,56 @@ const esc = s => String(s).replace(/ (%|\$|дня|дней|день)/g, '\u00a0$
     const bb = await el.boundingBox();
     shots[key] = {f, w: bb.width, h: bb.height};
   }
-  const q = await b.newPage({viewport: {width: 1920, height: 1080}, deviceScaleFactor: 1});
+  const q = await b.newPage({viewport: V ? {width: 1080, height: 1920} : {width: 1920, height: 1080}, deviceScaleFactor: 1});
+  if (V) {
+    for (let k = 0; k < slides.length; k++) {
+      const s = slides[k], title = s.kind === 'title';
+      const prog = `<div class="prog"><i style="width:${((k + 1) / slides.length * 100).toFixed(1)}%"></i></div>`;
+      let scr = '';
+      if (s.img) {
+        const [n, i, part] = s.img[0], sh = shots[`${n}_${i}`], W = 1000, H = 1460;
+        if (part) {
+          const h = sh.h * W / sh.w;
+          scr = `<div class="crop" style="width:${W}px;height:${H}px"><img src="file://${sh.f}" style="width:${W}px;margin-top:${part === 'top' ? 0 : H - h}px"></div>`;
+        } else {
+          const sc = Math.min(W / sh.w, H / sh.h);
+          scr = `<img class="pn" src="file://${sh.f}" style="width:${sh.w * sc}px">`;
+        }
+      }
+      const bl = title ? `<ul>${(s.bullets || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+      const html = `<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#f7f2ec;color:#1f0610;font-family:Inter,Arial,sans-serif}
+.top{position:absolute;left:0;right:0;top:44px;display:flex;align-items:center;justify-content:center;gap:14px}
+.wm{font-family:"Liberation Serif",serif;font-weight:700;letter-spacing:.3em;color:#4a0d26;font-size:34px}
+.beta{font:800 15px Inter,sans-serif;letter-spacing:.2em;color:#5e1230;border:2px solid #5e1230;border-radius:6px;padding:3px 9px}
+.hd{position:absolute;left:50px;right:50px;top:130px;text-align:center}
+.chip{display:inline-block;color:#5e1230;border:3px solid #5e1230;border-radius:8px;font:800 30px Inter,sans-serif;padding:5px 18px;margin-bottom:14px}
+h1{font-weight:800;font-size:${title ? 84 : 54}px;line-height:1.12}h1 b{color:#7a1638;font-weight:800}
+.scr{position:absolute;left:0;right:0;top:${s.chip ? 380 : 330}px;bottom:80px;display:flex;justify-content:center;align-items:center}
+.pn,.crop{border-radius:34px;box-shadow:0 0 0 3px #8a5a68,0 24px 60px rgba(74,13,38,.25);overflow:hidden}.crop img{display:block}
+.title .hd{top:560px}.logo-big{position:absolute;left:0;right:0;top:250px;text-align:center}
+.logo-big .wm{font-size:64px;margin:8px 0 0 .3em}.logo-big .tg{font:700 20px Inter,sans-serif;letter-spacing:.45em;color:#4a2a34;margin-top:8px}
+.sub{font:600 38px Inter,sans-serif;color:#3a1a24;margin-top:34px;line-height:1.3}
+ul{list-style:none;display:inline-block;text-align:left;margin-top:50px}
+li{font-weight:600;font-size:40px;line-height:1.3;padding:16px 0 16px 50px;position:relative;border-bottom:2px solid #d9c3ca}
+li:before{content:"";position:absolute;left:6px;top:34px;width:16px;height:16px;transform:rotate(45deg);background:#7a1638}
+.prog{position:absolute;left:80px;right:80px;bottom:40px;height:6px;border-radius:3px;background:#e5d6da}.prog i{display:block;height:100%;border-radius:3px;background:#5e1230}
+</style></head><body class="${title ? 'title' : ''}">${EMB}${title
+  ? '<div class="logo-big"><svg width="170" height="170"><use href="#emb"/></svg><div class="wm">CARIX</div><div class="tg">LLC · GEORGIA</div></div>'
+  : '<div class="top"><svg width="54" height="54"><use href="#emb"/></svg><span class="wm">CARIX</span><span class="beta">BETA</span></div>'}
+<div class="hd">${s.chip ? `<div class="chip">${esc(s.chip)}</div>` : ''}<h1>${esc(s.title)}${s.accent ? `<br><b>${esc(s.accent)}</b>` : ''}</h1>
+${s.sub ? `<div class="sub">${esc(s.sub)}</div>` : ''}${bl}</div>${scr ? `<div class="scr">${scr}</div>` : ''}${prog}</body></html>`;
+      const hf = path.join(OUT, `slide_${String(k).padStart(2, '0')}.html`);
+      fs.writeFileSync(hf, html);
+      await q.goto('file://' + hf);
+      await q.waitForTimeout(150);
+      await q.screenshot({path: hf.replace('.html', '.png')});
+    }
+    await b.close();
+    console.log('slides', slides.length);
+    return;
+  }
   for (let k = 0; k < slides.length; k++) {
     const s = slides[k];
     const prog = `<div class="prog"><i style="width:${((k + 1) / slides.length * 100).toFixed(1)}%"></i></div>`;

@@ -14,7 +14,8 @@ os.makedirs(OUT, exist_ok=True)
 sj = os.path.join(OUT, 'slides.json')
 json.dump(SLIDES, open(sj, 'w'), ensure_ascii=False)
 MOD = importlib.import_module(SCRIPT)
-env = dict(os.environ, THEME=getattr(MOD, 'THEME', ''), NATIVE=','.join(map(str, getattr(MOD, 'NATIVE', []))))
+env = dict(os.environ, THEME=getattr(MOD, 'THEME', ''), NATIVE=','.join(map(str, getattr(MOD, 'NATIVE', []))),
+           VERTICAL='1' if getattr(MOD, 'VERTICAL', False) else '')
 subprocess.run(['node', os.path.join(HERE, 'render.js'), sj, OUT], check=True, env=env)
 
 LEAD, TAIL, FADE = 0.6, 0.9, 0.35
