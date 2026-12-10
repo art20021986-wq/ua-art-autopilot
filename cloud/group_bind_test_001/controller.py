@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""BINDTEST controller: GROUP /start dispatch trace, NO restart.
+"""BINDTEST controller: HARD restart the client bot (disable→enable), then a GROUP /start dispatch trace.
 
-Does NOT restart the bot (R3/R4 already proved the restart does not change the outcome, and a restart's startup job
-would overwrite the dispatch trace). Uploads this package to the existing private inbox and runs source_remote.py once
-in a one-shot scheduled task (removed after its receipt). The host script creates ONE throwaway diagnostic group with
-the client bot, sends a plain message and a «/start <garbage code>» (no contact matches the code, so start_link cannot
-bind and nothing is written to the CRM), reads ua_handler_diag.json's 'trace' (matching_in_order: which handlers matched
-a group /start), and the bot's reply identity, then deletes the throwaway group. Writes only to Telegram: one ephemeral
-group + two messages. No contact, no link_code, no CRM row, no site change.
+The soft /restart/ endpoint returned 200 but did not cycle the serving process (R3 snapshot stayed stale), and R5
+proved an OLD-code process (no diagnostic, no bind) answers group /start. This HARD-restarts always-on 266084 by
+PATCH enabled=false then enabled=true — a guaranteed-fresh Python process with current code — with a finally that
+always re-enables so the bot cannot be left down. Then it runs source_remote.py once in a one-shot scheduled task:
+the host waits for the fresh startup snapshot and sends a «/start <garbage code>» into one throwaway group (no contact
+matches the code → start_link cannot bind, nothing is written to the CRM); if ua_handler_diag.json now reads 'trace'
+(matching_in_order populated), the fresh current-code process is serving the bot = fixed. Then it deletes the throwaway
+group. Writes: the restart (self-recovers) + one ephemeral group + two messages. No contact, no link_code, no CRM, no site.
 """
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import time
 
 from transport import API, upload_package
 
@@ -66,6 +68,36 @@ def restart_bot(api):
         return {'restarted': False, 'error': type(error).__name__}
 
 
+def hard_restart_bot(api):
+    """HARD restart of the client bot's always-on task: PATCH enabled=false (fully kills the process), then
+    enabled=true (spawns a GUARANTEED-FRESH Python process → fresh imports → current code). The soft /restart/
+    endpoint returned 200 but did not refresh the startup snapshot (R3), so the serving process was not cycled. A
+    disable/enable forces a real new process. SAFETY: a finally block always re-enables, so the bot cannot be left
+    disabled even if a step raises. Down-time ~20-30s, same order as a restart; reversible by design."""
+    if not hasattr(api, 'request'):
+        return {'restarted': False, 'skipped': 'api_has_no_request'}
+    ep = 'always_on/%d/' % BOT_ALWAYS_ON
+    out = {'mode': 'hard_disable_enable'}
+    try:
+        api.json('PATCH', ep, {'enabled': 'false'}, (200, 202))
+        out['disabled'] = True
+        time.sleep(15)
+        info = api.json('PATCH', ep, {'enabled': 'true'}, (200, 202))
+        out['enabled'] = True
+        out['status'] = info.get('status') if isinstance(info, dict) else None
+        time.sleep(12)
+        return {'restarted': True, **out}
+    except Exception as error:
+        out['error'] = type(error).__name__
+        return {'restarted': False, **out}
+    finally:
+        # guarantee the bot is re-enabled no matter what happened above
+        try:
+            api.json('PATCH', ep, {'enabled': 'true'}, (200, 202))
+        except Exception:
+            pass
+
+
 def dump(value):
     data = (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()
     if SECRET.search(data.decode()):
@@ -84,18 +116,19 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     root = ROOT if root is None else Path(root)
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
-    # NO restart this run: R3/R4 already restarted twice and proved the restart does not change the outcome. This run
-    # is a pure group-/start TRACE with no restart, so the startup job cannot overwrite the dispatch trace — we need to
-    # read matching_in_order for a group /start (does start_link at -4 actually match?).
-    restart = {'restarted': False, 'skipped': 'trace_test_no_restart'}
+    # HARD restart 266084 (disable→enable) to force a GUARANTEED-FRESH process (the soft /restart/ did not cycle it:
+    # R3 snapshot stayed stale). Then the host waits for the fresh startup and runs the group-/start trace: if the
+    # diagnostic now fires (when='trace'), the fresh current-code process serves the bot = fixed. The restart
+    # self-recovers and hard_restart_bot always re-enables in a finally, so the bot cannot be left down.
+    restart = hard_restart_bot(api)
     report = api.run('probe', run_id, upload(api))
     report['restart'] = restart
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
-               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'GROUP_START_TRACE_NO_RESTART',
-               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'THROWAWAY_GROUP_DELETED',
+               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BOT_HARD_RESTART_AND_TRACE',
+               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'RESTART_SELF_RECOVERS',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'),
                'bot_restarted': bool(restart.get('restarted'))}

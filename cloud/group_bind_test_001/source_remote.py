@@ -1,12 +1,11 @@
-"""BINDTEST: GROUP /start dispatch trace, NO restart (so the startup job can't overwrite the trace).
+"""BINDTEST: after a HARD restart of the client bot, a GROUP /start dispatch trace.
 
-R4 (with a restart) showed the bot replied storefront to a group /start while ua_handler_diag.json read 'startup' — but
-the restart's startup job may have overwritten a real trace, and there is no second live code copy (BINDDIAG). CORE
-QUESTION: on a GROUP /start, does start_link (-4) actually match/run, or does only the client_ui storefront (-1) answer?
-This host script (the controller does NOT restart) creates ONE throwaway diagnostic group with the bot, sends a plain
-message and a '/start@<bot> <garbage 16-char code>' (the code matches NO contact, so start_link cannot bind and nothing
-is written to the CRM), then reads ua_handler_diag.json's 'trace' — matching_in_order lists exactly which handlers
-matched check_update, in order — and the bot's reply identity. Then it DELETES the throwaway group.
+R5 proved an OLD-code process (no HANDLERDIAG diagnostic, no bind) answers group /start, and the soft /restart/ did not
+cycle it. The controller HARD-restarts always-on 266084 (disable→enable → guaranteed fresh current-code process); this
+host script then waits for the fresh startup snapshot and creates ONE throwaway diagnostic group with the bot, sends a
+plain message and a '/start@<bot> <garbage 16-char code>' (the code matches NO contact, so start_link cannot bind and
+nothing is written to the CRM), then reads ua_handler_diag.json's 'trace' — if when=='trace' and matching_in_order is
+populated, the fresh current-code process is now serving the bot = fixed. Then it DELETES the throwaway group.
 
 Writes ONLY to Telegram: one ephemeral group that is deleted at the end, and two messages into it. No contact, no
 link_code, no CRM row, no site change, no other group. PII-safe report: ids/booleans/labels/hashes/masked text only —
@@ -129,11 +128,11 @@ def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'trace_test'}
-    # NO restart this run (so the startup job cannot overwrite the dispatch trace). CORE QUESTION: on a GROUP /start,
-    # does start_link (-4) actually match/run, or does only the client_ui storefront (-1) answer? Send a throwaway
-    # message and a «/start <garbage code>» into a throwaway group and read ua_handler_diag.json's 'trace' —
-    # matching_in_order shows exactly which handlers matched check_update, in order. Then delete the throwaway group.
-    # No contact, no link_code, no CRM row, no site change -- only an ephemeral group that is deleted at the end.
+    # The controller HARD-restarted the bot (disable→enable → guaranteed fresh current-code process). Wait for its
+    # fresh 'startup' snapshot (proves the new process is up), THEN send a group /start trace: if the diagnostic now
+    # fires (handlerdiag_after.when == 'trace', matching_in_order populated), the fresh current-code process is serving
+    # the bot = fixed. Garbage 16-char code matches NO contact → start_link cannot bind, nothing written to the CRM.
+    value['startup_after_restart'] = _wait_fresh_startup(max_wait=70)
     value['handlerdiag_before'] = read_handlerdiag()
     mtime_before = _diag_mtime()
 
