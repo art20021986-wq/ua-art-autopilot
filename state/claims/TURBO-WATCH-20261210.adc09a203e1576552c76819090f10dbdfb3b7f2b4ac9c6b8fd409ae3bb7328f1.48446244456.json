@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/TURBO-WATCH-20261210.adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1.json",
+  "autostart_ledger_sha256": "ec1ac05933c499dc3e9af190451cdddc391fa869847d430c8deb578e5f779fbf",
+  "autostart_source_commit": "b7d7858b0b49e06743a6ede6bce358ca50270b5e",
+  "created_at": "2026-12-10T01:13:20Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-10T01:13:20Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48446244456",
+    "task_id": "TURBO-WATCH-20261210",
+    "task_sha256": "adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-367e3fe79ae2f805-1be26269c7af650b",
+  "receipt_path": "state/receipts/TURBO-WATCH-20261210.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/TURBO-WATCH-20261210.json",
+  "request_sha256": "adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1",
+  "resource_locks": [
+    "PATH_SCOPE:367e3fe79ae2f805"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0f5d68a28280f701e3ea138940a72d85a4196143",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-10T01:13:20Z"
+}

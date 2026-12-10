@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/TURBO-WATCH-20261210.adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1.json",
+  "autostart_ledger_sha256": "ec1ac05933c499dc3e9af190451cdddc391fa869847d430c8deb578e5f779fbf",
+  "autostart_source_commit": "b7d7858b0b49e06743a6ede6bce358ca50270b5e",
+  "created_at": "2026-12-10T01:13:20Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48446244456",
+    "task_id": "TURBO-WATCH-20261210",
+    "task_sha256": "adc09a203e1576552c76819090f10dbdfb3b7f2b4ac9c6b8fd409ae3bb7328f1"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-367e3fe79ae2f805-1be26269c7af650b",
+  "request_path": "tasks/requests/TURBO-WATCH-20261210.json",
+  "resource_locks": [
+    "PATH_SCOPE:367e3fe79ae2f805"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
