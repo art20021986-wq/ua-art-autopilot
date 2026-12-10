@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/pa_tasks_probe_001/20261210.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "b08a3cd4568f0cebe8b4a13bec7eeab47d539dd07e0defb8caa111bc1708aee7",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48540777334",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "PATASKS-PROBE-20261210",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
