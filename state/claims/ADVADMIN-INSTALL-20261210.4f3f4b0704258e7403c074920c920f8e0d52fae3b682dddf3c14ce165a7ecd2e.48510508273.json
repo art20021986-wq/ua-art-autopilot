@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "811ccccae35c5beef8b8422dce81030f1697f96ab79cd0b1ce769a24567721c9",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-10T09:06:51Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-10T09:12:19Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48510508273",
     "task_id": "ADVADMIN-INSTALL-20261210",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48510508273-4f3f4b0704258e74",
   "production_transaction_path": "state/transactions/ADVADMIN-INSTALL-20261210.4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e.48510508273.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-32769297609bc3c8-dc4a753f0b0f480c",
   "receipt_path": "state/receipts/ADVADMIN-INSTALL-20261210.json",
   "receipt_validation_status": "PENDING",
@@ -87,5 +87,5 @@
       "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
     }
   },
-  "updated_at": "2026-12-10T09:06:51Z"
+  "updated_at": "2026-12-10T09:12:19Z"
 }
