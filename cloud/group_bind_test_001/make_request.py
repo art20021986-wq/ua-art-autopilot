@@ -22,23 +22,22 @@ def request(day):
     task = 'BINDTEST-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Owner-approved clean restart of the client bot + TRACE TEST (owner said «Давай» 10.12). R3 '
-                       'proved the live client-bot process has all handlers (start_link at -4, the diagnostic '
-                       'TypeHandler at -1e9) yet its ua_handler_diag.json never leaves "startup" — no update has been '
-                       'dispatched to it. The controller POSTs always_on/266084/restart/ (reversible; self-recovers), '
-                       'then a one-shot scheduled task runs source_remote.py on the host, which creates ONE throwaway '
-                       'diagnostic group with the client bot, sends a plain message and a «/start@<bot> <garbage 16-char '
-                       'code>» (the code matches NO contact, so start_link cannot bind and nothing is written to the '
-                       'CRM), and watches whether the diagnostic file changes (the TypeHandler fired = the process DOES '
-                       'receive updates) and whether/what the bot replies. Then it DELETES the throwaway group. Writes '
-                       'only to Telegram: one ephemeral group (deleted at end) + two messages. No contact, no link_code, '
-                       'no CRM row, no site change, no other group. One-shot scheduled task.',
+        'description': 'GROUP /start dispatch trace, NO restart. R4 showed the bot answered a group /start with the '
+                       'storefront while ua_handler_diag.json read "startup", and BINDDIAG found no second live code '
+                       'copy. This run does NOT restart (so the startup job cannot overwrite the trace): a one-shot '
+                       'scheduled task runs source_remote.py on the host, which creates ONE throwaway diagnostic group '
+                       'with the client bot, sends a plain message and a «/start@<bot> <garbage 16-char code>» (the code '
+                       'matches NO contact, so start_link cannot bind and nothing is written to the CRM), then reads '
+                       'ua_handler_diag.json\'s "trace" (matching_in_order = which handlers matched a group /start, in '
+                       'order) and the bot reply identity. Then it DELETES the throwaway group. Writes only to Telegram: '
+                       'one ephemeral group (deleted at end) + two messages. No contact, no link_code, no CRM row, no '
+                       'site change, no other group. One-shot scheduled task.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
         'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
-        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Bot clean restart + health check (owner-approved)'}
+        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Group /start dispatch trace (no restart)'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))

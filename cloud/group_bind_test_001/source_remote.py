@@ -1,12 +1,12 @@
-"""BINDTEST: trace test AFTER the controller's owner-approved clean restart of the client bot.
+"""BINDTEST: GROUP /start dispatch trace, NO restart (so the startup job can't overwrite the trace).
 
-R3 showed the live client-bot process has all handlers registered (start_link at -4, the _handlerdiag_trace TypeHandler
-at -1e9) yet its ua_handler_diag.json has only ever shown 'startup' — no dispatched update has touched it. CORE
-QUESTION this answers: does that process actually RECEIVE updates? The controller restarts the bot, then this host
-script creates ONE throwaway diagnostic group with the bot, sends a plain message and a '/start <garbage 16-char code>'
-(the code matches NO contact, so start_link cannot bind and nothing is written to the CRM), and watches whether (a) the
-diagnostic file changes (the TypeHandler fired = updates ARE received and dispatched) and (b) the bot replies, and with
-what (storefront / invalid-code / nothing). Then it DELETES the throwaway group.
+R4 (with a restart) showed the bot replied storefront to a group /start while ua_handler_diag.json read 'startup' — but
+the restart's startup job may have overwritten a real trace, and there is no second live code copy (BINDDIAG). CORE
+QUESTION: on a GROUP /start, does start_link (-4) actually match/run, or does only the client_ui storefront (-1) answer?
+This host script (the controller does NOT restart) creates ONE throwaway diagnostic group with the bot, sends a plain
+message and a '/start@<bot> <garbage 16-char code>' (the code matches NO contact, so start_link cannot bind and nothing
+is written to the CRM), then reads ua_handler_diag.json's 'trace' — matching_in_order lists exactly which handlers
+matched check_update, in order — and the bot's reply identity. Then it DELETES the throwaway group.
 
 Writes ONLY to Telegram: one ephemeral group that is deleted at the end, and two messages into it. No contact, no
 link_code, no CRM row, no site change, no other group. PII-safe report: ids/booleans/labels/hashes/masked text only —
@@ -129,13 +129,11 @@ def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'trace_test'}
-    # The controller just restarted the client bot. CORE QUESTION: does the live client-bot process actually RECEIVE
-    # updates? Its handlers (start_link at -4, the _handlerdiag_trace TypeHandler at -1e9) are all registered, but the
-    # diagnostic file has only ever shown 'startup' -> maybe no update is dispatched to it. Send a throwaway message
-    # into a throwaway group and watch whether (a) the diagnostic file changes (the TypeHandler fired = updates ARE
-    # received) and (b) the bot replies, and with what. Then delete the throwaway group. No contact, no link_code, no
-    # CRM row, no site change -- only an ephemeral diagnostic group that is deleted at the end.
-    value['startup_after_restart'] = _wait_fresh_startup()  # give the restarted process time to come up (best effort)
+    # NO restart this run (so the startup job cannot overwrite the dispatch trace). CORE QUESTION: on a GROUP /start,
+    # does start_link (-4) actually match/run, or does only the client_ui storefront (-1) answer? Send a throwaway
+    # message and a «/start <garbage code>» into a throwaway group and read ua_handler_diag.json's 'trace' —
+    # matching_in_order shows exactly which handlers matched check_update, in order. Then delete the throwaway group.
+    # No contact, no link_code, no CRM row, no site change -- only an ephemeral group that is deleted at the end.
     value['handlerdiag_before'] = read_handlerdiag()
     mtime_before = _diag_mtime()
 

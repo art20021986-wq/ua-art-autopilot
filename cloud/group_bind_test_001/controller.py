@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""BINDTEST controller: owner-approved clean restart of the client bot, then a host trace test.
+"""BINDTEST controller: GROUP /start dispatch trace, NO restart.
 
-First POSTs always_on/266084/restart/ to restart the client bot's always-on task (reversible: it comes back up on its
-own; that is the rollback). Then uploads this package to the existing private inbox and runs source_remote.py once in a
-one-shot scheduled task (removed after its receipt). The host script creates ONE throwaway diagnostic group with the
-client bot, sends a plain message and a «/start <garbage code>» (no contact matches the code, so start_link cannot bind
-and nothing is written to the CRM), records whether the diagnostic TypeHandler fired (the process receives updates) and
-what the bot replied, then deletes the throwaway group. Writes only to Telegram: one ephemeral group + two messages. No
-contact, no link_code, no CRM row, no site change.
+Does NOT restart the bot (R3/R4 already proved the restart does not change the outcome, and a restart's startup job
+would overwrite the dispatch trace). Uploads this package to the existing private inbox and runs source_remote.py once
+in a one-shot scheduled task (removed after its receipt). The host script creates ONE throwaway diagnostic group with
+the client bot, sends a plain message and a «/start <garbage code>» (no contact matches the code, so start_link cannot
+bind and nothing is written to the CRM), reads ua_handler_diag.json's 'trace' (matching_in_order: which handlers matched
+a group /start), and the bot's reply identity, then deletes the throwaway group. Writes only to Telegram: one ephemeral
+group + two messages. No contact, no link_code, no CRM row, no site change.
 """
 import hashlib
 import json
@@ -84,18 +84,18 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     root = ROOT if root is None else Path(root)
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
-    # Owner-approved clean restart of the client bot (reversible, ~1 min): clears any stuck polling state so the
-    # freshly re-registered process handles the next /start. Done BEFORE scheduling the host read so the host sees
-    # the restarted process. No site/CRM write; rollback = the bot simply comes back up on its own.
-    restart = restart_bot(api)
+    # NO restart this run: R3/R4 already restarted twice and proved the restart does not change the outcome. This run
+    # is a pure group-/start TRACE with no restart, so the startup job cannot overwrite the dispatch trace — we need to
+    # read matching_in_order for a group /start (does start_link at -4 actually match?).
+    restart = {'restarted': False, 'skipped': 'trace_test_no_restart'}
     report = api.run('probe', run_id, upload(api))
     report['restart'] = restart
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
-               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BOT_RESTART_AND_TRACE',
-               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'RESTART_SELF_RECOVERS',
+               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'GROUP_START_TRACE_NO_RESTART',
+               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'THROWAWAY_GROUP_DELETED',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'),
                'bot_restarted': bool(restart.get('restarted'))}
