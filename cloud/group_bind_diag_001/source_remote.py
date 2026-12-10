@@ -424,11 +424,46 @@ def find_duplicate(home=HOME):
     return out
 
 
+def dump_build_wiring(home=HOME):
+    """READ-ONLY: extract how the LIVE client app is assembled — is ua_lot_alerts_bot.register (which hangs start_link
+    at -4) actually called in the running build_application/run_bots, how many Application instances exist, and the
+    order of register vs start_polling. Explains 'snapshot shows start_link at -4 but the dispatcher never runs it'.
+    Code only; 25+ char token-like runs masked; no messages, no Telegram, no secret values."""
+    home = Path(home)
+
+    def mask(ln):
+        # fully drop any credential assignment (key AND value) so no 'secret=...'/'password=...' residue can trip the
+        # controller's fail-closed SECRET filter, then mask long token-like runs.
+        ln = re.sub(r'(?i)\b(?:password|passwd|passphrase|pwd|secret|api[_-]?key)\b\s*[:=]\s*\S+',
+                    '<credential-assignment-redacted>', ln)
+        return re.sub(r'[A-Za-z0-9_-]{25,}', '<tok>', ln)[:200]
+
+    keys = re.compile(r'ua_lot_alerts|alerts_bot|\.register\b|register\(|def build_application|def run_bots|'
+                      r'def main|ApplicationBuilder|Application\(|\.build\(\)|start_polling|run_polling|\.initialize|'
+                      r'updater|allowed_updates|\.token\(|lead_bot\.|team_bot\.|post_init|import ')
+    out = {}
+    for fname in ('run_all.py', 'lead_bot.py', 'start_safe.py'):
+        p = home / fname
+        try:
+            raw = p.read_bytes()
+            lines = raw.decode('utf-8', errors='replace').splitlines()
+        except Exception as error:
+            out[fname] = {'error': type(error).__name__}
+            continue
+        info = {'sha8': hashlib.sha256(raw).hexdigest()[:8], 'line_count': len(lines)}
+        info['registers_alerts'] = bool(re.search(r'ua_lot_alerts(_bot)?\.register|from ua_lot_alerts_bot import|'
+                                                   r'import ua_lot_alerts_bot', raw.decode('utf-8', 'replace')))
+        info['hits'] = [{'n': i + 1, 'ln': mask(ln)} for i, ln in enumerate(lines) if keys.search(ln)][:150]
+        out[fname] = info
+    return out
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID,
              'botapi_basic': -KEEP_ID, 'botapi_super': -(10 ** 12 + KEEP_ID), 'remote_write_count': 0}
+    value['build_wiring'] = dump_build_wiring(HOME)
     value['duplicate_hunt'] = find_duplicate(HOME)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
