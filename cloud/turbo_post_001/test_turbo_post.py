@@ -66,6 +66,34 @@ class ControllerTests(unittest.TestCase):
             receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'b' * 64)
             self.assertEqual(receipt['evidence_path'], 'cloud/turbo_post_001/20261202.json')
 
+    def test_task_regex_accepts_slots_and_retries(self):
+        for ok in ('TURBO-POST-20261210', 'TURBO-POST-20261210-am', 'TURBO-POST-20261210-pm',
+                   'TURBO-POST-20261202-R2', 'TURBO-POST-20261210-am-r2'):
+            self.assertTrue(c.TASK.fullmatch(ok), ok)
+        for bad in ('TURBO-POST-20261210-xx', 'TURBO-POST-2026121', 'TURBO-POST-20261210-am-pm'):
+            self.assertFalse(c.TASK.fullmatch(bad), bad)
+
+    def test_execute_accepts_slot_suffix_evidence(self):
+        task = 'TURBO-POST-20261210-am'
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            request = root / ('tasks/requests/%s.json' % task)
+            request.parent.mkdir(parents=True)
+            request.write_text(json.dumps({'production_required': False}))
+            env = {'UAART_TASK_ID': task, 'UAART_RECEIPT_PATH': 'state/receipts/%s.json' % task,
+                   'UAART_REQUEST_PATH': 'tasks/requests/%s.json' % task, 'UAART_RUN_ID': '7',
+                   'UAART_REQUEST_SHA256': c.sha(request.read_bytes())}
+
+            class FakeAPI:
+                def run(self, mode, run_id, bundle):
+                    return {'status': 'PASS', 'mode': mode}
+
+                def json(self, method, path):
+                    return {'daily_cpu_limit_seconds': 1}
+
+            receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'b' * 64)
+            self.assertEqual(receipt['evidence_path'], 'cloud/turbo_post_001/20261210-am.json')
+
 
 if __name__ == '__main__':
     unittest.main()
