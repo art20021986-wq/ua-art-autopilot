@@ -15,7 +15,12 @@ import ua_site_roles as roles  # noqa: E402
 
 def _dbs():
     tmp = Path(tempfile.mkdtemp())
-    return tmp / 'managers.db', tmp / 'clients.db'
+    cdb = tmp / 'clients.db'
+    # Redirect the client module's default DB off the real /home/Carix path: managers.create() checks
+    # clients.get(phone) without a db argument (client-phone collision check), which otherwise mkdir's the
+    # production path and fails in CI. Tests must touch only the temp folder.
+    clients.DB = cdb
+    return tmp / 'managers.db', cdb
 
 
 def test_login_name_manager():
