@@ -163,3 +163,38 @@ def uninstall_permanent(api):
         api.request('DELETE', 'schedule/%d/' % old['id'], allowed=(200, 202, 204, 404))
         removed.append(old['id'])
     return removed
+
+
+LOOP_SECONDS = 60
+
+
+def _alwayson_ours(api):
+    tasks = api.json('GET', 'always_on/')
+    rows = tasks if isinstance(tasks, list) else tasks.get('results', [])
+    return [t for t in rows if isinstance(t, dict) and HOST_SCRIPT in (t.get('command') or '')]
+
+
+def install_alwayson(api, seconds=LOOP_SECONDS):
+    """Install the creator as an ALWAYS-ON task that loops every `seconds` — so a client gets a group within ~a minute
+    of registering. Idempotent (replaces our earlier copy). Returns a result dict; installed=False (e.g. no free slot)
+    lets the caller fall back to the hourly scheduled task."""
+    command = shlex.join(['python3.10', HOST_SCRIPT, '--loop', str(seconds)])
+    for old in _alwayson_ours(api):
+        api.request('DELETE', 'always_on/%d/' % old['id'], allowed=(200, 202, 204, 404))
+    try:
+        task = api.json('POST', 'always_on/', {'command': command, 'enabled': 'true',
+                        'description': PERMANENT_DESC}, (200, 201, 202))
+    except TransportError as error:
+        return {'installed': False, 'error': str(error)}       # usually no free always-on slot
+    task_id = task.get('id')
+    if type(task_id) is not int:
+        return {'installed': False, 'error': 'NO_ID'}
+    return {'installed': True, 'alwayson_id': task_id, 'status': task.get('status'), 'loop_seconds': seconds}
+
+
+def uninstall_alwayson(api):
+    removed = []
+    for old in _alwayson_ours(api):
+        api.request('DELETE', 'always_on/%d/' % old['id'], allowed=(200, 202, 204, 404))
+        removed.append(old['id'])
+    return removed

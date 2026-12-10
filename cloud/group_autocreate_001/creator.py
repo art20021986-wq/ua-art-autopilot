@@ -207,12 +207,32 @@ def _write_log(report):
     os.replace(tmp, LOG)
 
 
+def _loop(seconds):
+    """Always-on mode: scan + create every `seconds` so a newly registered client gets a group within ~a minute.
+    Resilient — one failing cycle is logged and the loop continues; never sets a CPU cap (it runs for days)."""
+    while True:
+        try:
+            report = asyncio.run(asyncio.wait_for(run(dry_run=False, limit=MAX_PER_RUN), 230))
+        except Exception as error:
+            report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
+        try:
+            _write_log({**report, 'mode': 'loop',
+                        'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+        except Exception:
+            pass
+        time.sleep(max(20, seconds))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--mode', choices=('dryrun', 'real'), default='real')
     parser.add_argument('--run', default='')          # set by the autopilot one-shot probe (writes a receipt)
     parser.add_argument('--limit', type=int, default=MAX_PER_RUN)
+    parser.add_argument('--loop', type=int, default=0)   # >0: run forever every N sec (always-on). No CPU cap.
     args = parser.parse_args()
+    if args.loop > 0:
+        _loop(args.loop)
+        return 0
     resource.setrlimit(resource.RLIMIT_CPU, (170, 180))
     try:
         report = asyncio.run(asyncio.wait_for(run(dry_run=(args.mode == 'dryrun'), limit=max(1, args.limit)), 230))

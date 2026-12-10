@@ -16,7 +16,7 @@ import os
 from pathlib import Path
 import re
 
-from transport import API, install_permanent, run_oneshot, upload_creator
+from transport import API, install_alwayson, install_permanent, run_oneshot, upload_creator
 
 TASK = re.compile(r'AUTOCREATE-(20[0-9]{6}(?:-R[0-9]+)?)')
 PACKAGE = 'cloud/group_autocreate_001'
@@ -73,7 +73,12 @@ def execute(env, *, root=None, api=None):
     creator_sha = upload_creator(api)
     report = {'mode': mode, 'creator_sha256': creator_sha}
     if mode == 'install':
-        report['permanent_task_id'] = install_permanent(api)
+        # Prefer a continuous always-on task (group within ~a minute of registration); if no free slot, fall back to
+        # the hourly scheduled task so creation still happens automatically, just slower.
+        always = install_alwayson(api)
+        report['alwayson'] = always
+        if not always.get('installed'):
+            report['permanent_task_id'] = install_permanent(api)
         report.update(run_oneshot(api, 'real', run_id))         # one immediate pass so results are visible now
     else:
         report.update(run_oneshot(api, 'dryrun' if mode == 'dryrun' else 'real', run_id))
@@ -85,7 +90,7 @@ def execute(env, *, root=None, api=None):
                'live_source_environment': 'production', 'tests': 'PASS',
                'tests_scope': 'AUTO_GROUP_CREATE_' + mode.upper(),
                'unexpected_changes': 0, 'rollback_ready': True,
-               'rollback_ready_scope': 'UNINSTALL_PERMANENT_TASK' if mode == 'install' else 'NO_WRITES' if not writes
+               'rollback_ready_scope': 'UNINSTALL_AUTO_TASK' if mode == 'install' else 'NO_WRITES' if not writes
                else 'PARTIAL_GROUP_DELETED_ON_FAIL',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'), 'bot_restarted': False}

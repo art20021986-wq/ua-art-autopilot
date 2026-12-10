@@ -13,8 +13,9 @@ import transport           # noqa: E402
 
 
 class FakeApi:
-    def __init__(self, run_id, mode):
+    def __init__(self, run_id, mode, alwayson_capacity=True):
         self.mode = mode
+        self.alwayson_capacity = alwayson_capacity
         self.uploaded = {}
         self.schedule_posts = []
         self.deleted = []
@@ -32,12 +33,18 @@ class FakeApi:
         return None if self._file_calls == 1 else json.dumps(self.receipt).encode()
 
     def json(self, method, endpoint, fields=None, allowed=(200,)):
-        if method == 'GET' and endpoint == 'schedule/':
+        if method == 'GET' and endpoint in ('schedule/', 'always_on/'):
             return []
+        if method == 'POST' and endpoint == 'always_on/':
+            self.schedule_posts.append(fields)
+            return {'id': 303, 'status': 'running'} if self.alwayson_capacity else self._raise_full()
         if method == 'POST' and endpoint == 'schedule/':
             self.schedule_posts.append(fields)
             return {'id': 202 if fields.get('description') == transport.PERMANENT_DESC else 101}
         return {}
+
+    def _raise_full(self):
+        raise transport.TransportError('HTTP_400')
 
     def request(self, method, endpoint, data=None, content_type=None, allowed=(200,), idempotent=False):
         if method == 'DELETE':
@@ -74,16 +81,27 @@ class TestController(unittest.TestCase):
             evidence = json.loads((root / controller.PACKAGE / '20261210-R9.json').read_text())
             self.assertNotIn('permanent_task_id', evidence)
 
-    def test_install_creates_permanent_task_and_runs_once(self):
+    def test_install_alwayson_when_slot_free(self):
         with tempfile.TemporaryDirectory() as tmp:
             env, root, task = _env_root(tmp, 'install')
-            api = FakeApi('5', 'install')
+            api = FakeApi('5', 'install', alwayson_capacity=True)
             receipt = controller.execute(env, root=root, api=api)
             self.assertEqual(receipt['tests_scope'], 'AUTO_GROUP_CREATE_INSTALL')
-            self.assertEqual(receipt['rollback_ready_scope'], 'UNINSTALL_PERMANENT_TASK')
-            self.assertTrue(any(p['description'] == transport.PERMANENT_DESC for p in api.schedule_posts))
+            self.assertEqual(receipt['rollback_ready_scope'], 'UNINSTALL_AUTO_TASK')
             evidence = json.loads((root / controller.PACKAGE / '20261210-R9.json').read_text())
+            self.assertTrue(evidence['alwayson']['installed'])
+            self.assertEqual(evidence['alwayson']['alwayson_id'], 303)
+            self.assertNotIn('permanent_task_id', evidence)      # no hourly fallback needed
+
+    def test_install_falls_back_to_hourly_when_no_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            env, root, task = _env_root(tmp, 'install')
+            api = FakeApi('5', 'install', alwayson_capacity=False)
+            controller.execute(env, root=root, api=api)
+            evidence = json.loads((root / controller.PACKAGE / '20261210-R9.json').read_text())
+            self.assertFalse(evidence['alwayson']['installed'])
             self.assertEqual(evidence['permanent_task_id'], 202)
+            self.assertTrue(any(p['description'] == transport.PERMANENT_DESC for p in api.schedule_posts))
 
     def test_bad_mode_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
