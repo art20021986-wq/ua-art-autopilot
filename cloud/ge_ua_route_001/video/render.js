@@ -7,6 +7,8 @@ const slides = JSON.parse(fs.readFileSync(SJ, 'utf8'));
 const DIR = path.join(__dirname, '..');
 // Optional brand theme (env THEME=carix, owner-approved picture 25): Saperavi wine + platinum, logo, panels recoloured.
 const CARIX = process.env.THEME === 'carix';
+// Pictures shown in their own colours (owner 10.12: UA ART screens stay UA ART; Carix cabinet already light).
+const NATIVE = new Set((process.env.NATIVE || '').split(',').filter(Boolean).map(Number));
 // Light high-contrast recolour (owner 08.12: white letters read badly): dark text on pearl/white, wine accents, all >= 7:1.
 const RECOLOR = {'#0b1524': '#ffffff', '#060d18': '#f5f0ea', '#0e1621': '#ffffff', '#13233a': '#f4ecee', '#14233a': '#f4ecee',
   '#14263c': '#f4ecee', '#0f1d31': '#faf6f7', '#1c2f4a': '#eadde1', '#1c2a3e': '#eadde1', '#182533': '#f4ecee',
@@ -17,7 +19,7 @@ const RECOLOR = {'#0b1524': '#ffffff', '#060d18': '#f5f0ea', '#0e1621': '#ffffff
   '#ffc66b': '#5e1230', '#f2b45d': '#5e1230', '#86efac': '#14532d', '#4ade80': '#15803d', '#fca5a5': '#7f1d1d', '#f87171': '#b91c1c', '#6ab3f3': '#1e3a8a'};
 const themed = (n) => {
   const src = path.join(DIR, `step${n}.html`);
-  if (!CARIX) return src;
+  if (!CARIX || NATIVE.has(n)) return src;
   const html = fs.readFileSync(src, 'utf8').replace(/#[0-9a-fA-F]{6}\b/g, c => RECOLOR[c.toLowerCase()] || c)
     .replace(/rgba\(242,\s*181,\s*68,/g, 'rgba(94,18,48,').replace(/#fff\b/gi, '#1f0610').replace(/UA ART/g, 'CARIX');
   const f = path.join(OUT, `themed_step${n}.html`);
