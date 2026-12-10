@@ -1,7 +1,7 @@
 """Build the BOTCRM-CLIENTS-OFF candidate from the installed sources: remove «➕ Создать клиента»
 and its manual-create flow with two exact edits — ua_auction_clients_view.py (edit_view.py) and
 ua_auction_clients_bot.py (edit_bot.py). The installed files must be the ones last installed by
-AUTOSEARCH3-INSTALL (bot) and AUCTION-NO-DEPOSIT-INSTALL (view) — any other version is refused.
+AUTOSEARCH3-INSTALL (bot a564a899) and AUTOSEARCH8-INSTALL (view 571aeb5c) — any other version is refused.
 No other file, CRM row, schema, page or catalog changes."""
 import hashlib
 from pathlib import Path
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE_FILES = (edit_bot.NAME, edit_view.NAME)
 LIVE_SHA256 = {
     edit_bot.NAME: 'a564a89956f3d54480b7c8c9e11ddec14617854f3cb74a1d01564caec4da55c0',
-    edit_view.NAME: 'f3f1f04fc26d8bcdaba8e9e98a35d6572acb4bbfd2faaf76c57b577288cafb0c',
+    edit_view.NAME: '571aeb5c98ef23687362b1c74481e7154b663d65c9e84aeda9c2a9edd08625a0',
 }
 DEPENDENCY_SHA256 = {}
 _EDIT = {edit_bot.NAME: edit_bot.build, edit_view.NAME: edit_view.build}

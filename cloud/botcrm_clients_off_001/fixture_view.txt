@@ -1,6 +1,6 @@
 """Texts and buttons of auction clients in the CRM bot (JPAUTO-KOREA-001). Pure functions, no I/O.
 
-Buttons are (label, callback_data). Callback data: 'ac:home' («🔨 Клиенты аукциона», main menu), 'ac:new' (start),
+Buttons are (label, callback_data). Callback data: 'ac:home' («🤝 Оптовые клиенты», main menu), 'ac:new' (start),
 'ac:city:<city>', 'ac:ok' / 'ac:cancel' (confirm the new client), 'ac:c:<phone>' (card), 'ac:pw:<phone>',
 'ac:block:<phone>', 'ac:unblock:<phone>', 'ac:dep:<phone>', 'ac:list', 'ac:days' (bids by date),
 'ac:day:<YYYY-MM-DD>' (the bids of one date), 'ac:mgrs' (bids by manager), 'ac:mgr:<telegram id>' (one manager),
@@ -13,7 +13,7 @@ from html import escape
 
 NEW = ('➕ Создать клиента', 'ac:new')
 LIST = 'ac:list'
-HOME = ('🔨 Клиенты аукциона', 'ac:home')
+HOME = ('🤝 Оптовые клиенты', 'ac:home')
 DAYS = ('📋 Ставки по датам', 'ac:days')
 MANAGERS = ('👔 По менеджерам', 'ac:mgrs')
 # A refused bid of the manager's dialogue (ua_auction_bids.BidError codes).
@@ -42,7 +42,7 @@ CANCEL_HINT = '\n\nОтмена — любая кнопка меню.'
 def ask(step):
     field, question = STEPS[step]
     buttons = [[(CITY, 'ac:city:' + CITY)]] if field == 'city' else []
-    return {'text': '<b>Новый клиент аукционов</b> · шаг %d из %d\n%s%s' % (step + 1, len(STEPS), question, CANCEL_HINT),
+    return {'text': '<b>Новый оптовый клиент</b> · шаг %d из %d\n%s%s' % (step + 1, len(STEPS), question, CANCEL_HINT),
             'buttons': buttons}
 
 
@@ -127,9 +127,9 @@ def _fit(text, limit=3900):
 
 
 def home(numbers):
-    """«🔨 Клиенты аукциона»: the statistics and the buttons."""
+    """«🤝 Оптовые клиенты»: the statistics and the buttons."""
     n = numbers
-    text = ('<b>🔨 Клиенты аукциона</b>\n'
+    text = ('<b>🤝 Оптовые клиенты</b>\n'
             'Клиентов: %d (активных %d, заблокировано %d)\n'
             'Депозиты: %s $\n\n'
             '<b>Ставки</b>\nСегодня: %d · за 7 дней: %d · всего: %d\n'
@@ -146,7 +146,7 @@ def days_view(dates):
     """The dates with bids, newest first; each opens that date's bids."""
     buttons = [[('%s · ставок: %d' % (_date(day), count), 'ac:day:' + day)] for day, count in dates[:SHOWN_DATES]]
     text = '<b>📋 Ставки по датам</b> (время Кореи)\n' + ('Выберите дату.' if dates else 'Ставок пока нет.')
-    return {'text': text, 'buttons': buttons + [[('← Клиенты аукциона', HOME[1])]]}
+    return {'text': text, 'buttons': buttons + [[('← Оптовые клиенты', HOME[1])]]}
 
 
 def day_view(day, bids, names, staff=None):
@@ -156,7 +156,7 @@ def day_view(day, bids, names, staff=None):
     lines = ['<b>Ставки за %s</b> (время Кореи): %d' % (_date(day), len(bids))]
     lines += [_bid_line(bid, '%s (%s) · %s' % (names.get(bid['phone'], ''), bid['phone'], _placed(bid, staff)))
               for bid in bids]
-    return {'text': _fit('\n'.join(lines)), 'buttons': [[('← Ставки по датам', DAYS[1])], [('← Клиенты аукциона', HOME[1])]]}
+    return {'text': _fit('\n'.join(lines)), 'buttons': [[('← Ставки по датам', DAYS[1])], [('← Оптовые клиенты', HOME[1])]]}
 
 
 def created(client, password):
@@ -174,8 +174,8 @@ def password_changed(client, password):
 def list_view(clients, back):
     buttons = [[('%s%s %s · %s' % ('⛔ ' if c['blocked'] else '', c['surname'], c['name'], c['phone']),
                  'ac:c:' + c['phone'])] for c in clients[:40]]
-    buttons += [[('Назад', back)]]  # «➕ Создать клиента» is on «🔨 Клиенты аукциона» (no duplicates)
-    text = '<b>Клиенты аукционов онлайн</b>\n%s' % ('Всего: %d' % len(clients) if clients else 'Пока нет клиентов')
+    buttons += [[('Назад', back)]]  # «➕ Создать клиента» is on «🤝 Оптовые клиенты» (no duplicates)
+    text = '<b>Оптовые клиенты</b>\n%s' % ('Всего: %d' % len(clients) if clients else 'Пока нет клиентов')
     return {'text': text, 'buttons': buttons}
 
 
