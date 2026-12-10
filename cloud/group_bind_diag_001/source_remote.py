@@ -488,12 +488,63 @@ def dump_ranges(home=HOME):
     return out
 
 
+def diagnose_prod_fix(home=HOME):
+    """DECISIVE read-only (i)/(ii) check: is the EXECUTING client code fresh (has GROUP-LINK-FIX-002 that puts
+    start_link below the storefront) or is an OLD module live? Reads file identity + fix markers, __pycache__ mtimes,
+    and the operational startup logs (WHEN the client bot last (re)started = proxy for a real process restart, and any
+    'ua_lot_alerts_bot не подключён'). Masked, exact-named logs only — no credential/PII, no messages."""
+    home = Path(home)
+
+    def mask(ln):
+        ln = re.sub(r'(?i)\b(?:password|passwd|passphrase|pwd|secret|api[_-]?key)\b\s*[:=]\s*\S+', '<redacted>', ln)
+        ln = re.sub(r'\d{6,}:[A-Za-z0-9_-]{30,}', '<tok>', ln)
+        return re.sub(r'(?<!\d)\d{7,}(?!\d)', '<id>', ln)[:220]
+
+    out = {}
+    for fname in ('ua_lot_alerts_bot.py', 'lead_bot.py'):
+        p = home / fname
+        try:
+            raw = p.read_bytes()
+            txt = raw.decode('utf-8', errors='replace')
+            out[fname] = {'sha8': hashlib.sha256(raw).hexdigest()[:8], 'mtime': stamp(p.stat().st_mtime),
+                          'has_start_link_def': 'def start_link' in txt,
+                          'has_group_link_fix': ('GROUP-LINK-FIX-002' in txt) or ('min(app.handlers' in txt),
+                          'has_handlerdiag_register': '_handlerdiag_register' in txt,
+                          'calls_alerts_register': 'ua_lot_alerts_bot.register(app)' in txt}
+        except Exception as error:
+            out[fname] = {'error': type(error).__name__}
+    pyc = {}
+    try:
+        for p in (home / '__pycache__').glob('*.pyc'):
+            n = p.name.lower()
+            if 'lead_bot' in n or 'ua_lot_alerts_bot' in n:
+                pyc[p.name] = {'mtime': stamp(p.stat().st_mtime), 'bytes': p.stat().st_size}
+    except Exception as error:
+        pyc = {'error': type(error).__name__}
+    out['pycache'] = pyc
+    marks = re.compile(r'ua_lot_alerts|не подключ|start_link|группа подключена|автопоис|Conflict|terminated by other|'
+                       r'Traceback|GROUP-LINK|handlerdiag|запущен бот|run_bots|клиентск|InvalidToken|updater', re.I)
+    logs = {}
+    for lname in ('run_all_log.txt', 'zapusk_log.txt', 'trace_log.txt', 'svyaz_log.txt', 'teh_log.txt'):
+        p = home / lname
+        try:
+            if not p.exists() or p.stat().st_size > 50_000_000:
+                continue
+            lines = p.read_text('utf-8', errors='replace').splitlines()
+            hits = [mask(ln) for ln in lines[-5000:] if marks.search(ln)]
+            logs[lname] = {'mtime': stamp(p.stat().st_mtime), 'line_count': len(lines), 'hits': hits[-25:]}
+        except Exception as error:
+            logs[lname] = {'error': type(error).__name__}
+    out['runlogs'] = logs
+    return out
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
     value = {'status': 'PASS', 'now': stamp(time.time()), 'keep_id': KEEP_ID,
              'botapi_basic': -KEEP_ID, 'botapi_super': -(10 ** 12 + KEEP_ID), 'remote_write_count': 0}
-    value['build_ranges'] = dump_ranges(HOME)
+    value['prod_fix_state'] = diagnose_prod_fix(HOME)
     found = [c for c in alerts.contacts() if c.get('phone')
              and hashlib.sha256(str(c['phone']).encode()).hexdigest() == PHONE_SHA256]
     value['contact_matches'] = len(found)
