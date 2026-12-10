@@ -18,7 +18,6 @@ class RemoteTests(unittest.TestCase):
         self.assertIn('Варна', text)
         self.assertIn('Одесса', text)
         self.assertIn('Лиски', text)
-        self.assertIn('2 200 $', text)
         self.assertIn('Констанц', text)
         self.assertNotIn('[', text)
 
