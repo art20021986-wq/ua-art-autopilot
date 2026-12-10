@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "1bbc62458857ff0f"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-10T01:29:52Z",
+      "class": "TRANSIENT",
+      "message": "Transient PythonAnywhere API upload timeout after a successful bot restart; nothing written to site/CRM, no host task scheduled. Superseded by BINDTEST-20261210-R2. Closed terminally to release the package lock.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "454d55680067dd86"
     }
   ],
   "heartbeat_at": "2026-12-10T01:20:56Z",
@@ -42,6 +51,6 @@
   "source_commit": "56683177a78fe533319c76a826cbf4959a811d5b",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-10T01:22:46Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-10T01:29:52Z"
 }
