@@ -5,7 +5,7 @@
 # Brand (owner 08.12): Carix LLC (Georgia) — logo only, the name is not spoken or written in the text.
 THEME = 'carix'
 VERTICAL = True
-NATIVE = [7, 28, 29]  # UA ART screens and the two-cabinet picture keep their own colours
+NATIVE = [7, 28, 29, 31]  # UA ART screens and the two-cabinet picture keep their own colours
 TEMPO, PAUSE, LEAD, TAIL = 1.0, 0.3, 0.4, 0.6  # announcer: brisk and firm
 SLIDES = [
  dict(kind='title', title='Ваш автомобиль из Грузии —', accent='под контролем',
@@ -22,7 +22,7 @@ SLIDES = [
  dict(img=[(29, 1)], chip='Кабинет логистики', title='Вся доставка — здесь',
       say='Кабинет логистики: этапы, стоимость и маршрут онлайн.'),
  dict(img=[(3, 0, 'top')], chip='Маршрут', title='9 этапов',
-      say='Девять этапов: из Грузии через Чёрное море до Одессы.'),
+      say='Девять этапов: из Грузии через Чёрное море до Одессы. Первый — приняли авто.'),
  dict(img=[(3, 0, 'bottom')], chip='Одесса', title='Таможня и выдача',
       say='В Одессе — таможня и выдача. В Киев доставим по согласованию.'),
  dict(img=[(9, 1)], chip='Оплата', title='Без скрытых доплат',
@@ -33,6 +33,8 @@ SLIDES = [
       say='Затем формируем контейнер — строго по очереди оплаты — и отправляем на загрузку в порт. GPS на машине — от отправки до Киева.'),
  dict(img=[(11, 1)], chip='Фото', title='На каждом этапе',
       say='Фото вашей машины на каждом этапе — сразу в Telegram.'),
+ dict(img=[(31, 1)], chip='Кабинет', title='Всё — и в кабинете',
+      say='Всё, что приходит в Telegram, дублируется в кабинете — с фото и видео. Можно и без Telegram.'),
  dict(img=[(19, 1)], chip='Киев', title='До вашего адреса',
       say='В Киев — автовозом или лафетом, прямо по вашему адресу.'),
  dict(img=[(20, 2)], chip='Финал', title='Разрешено к выдаче',
