@@ -202,84 +202,89 @@ def report(alerts=None, work=None, text=None):
             bot = await client_tg.get_entity(work.BOT)
             out['bot_username'] = getattr(bot, 'username', None)
 
-            # FINALIZE/VERIFY branch: client already bound. VERIFY the real membership of the bound group (is the bot,
-            # the client, and Oleg @Beetle204 actually in it?), list ALL of the work account's groups (to catch a
-            # duplicate/mismatched group), re-add Oleg with a membership CONFIRMATION, and export an invite link if the
-            # auto-add does not stick (privacy). Greeting is NOT removed here (owner wants to see the real state).
+            # FINALIZE/APPLY branch (owner approved 10.12: rename to «{name} · Автоподбор UA ART» + system texts).
+            # Rename the bound group to the approved title, remove my earlier rule-25 greeting, send the APPROVED
+            # text.welcome (UA-TEXTS greeting + the client's car-request echo) now (owner wants to see it; the bot's own
+            # job is silent in quiet hours 22-08 Kyiv), and mark the request welcomed so the job will not double-send.
+            # PII-safe report: booleans/counts only — never the title, name, or message text.
             if bound_chat_id:
-                out['mode'] = 'finalize_verify'
+                out['mode'] = 'finalize_apply'
                 out['bound_chat_id'] = bound_chat_id
-                # list every group the work account is in (title + id + member count) — PII-safe
-                groups = []
                 entity = None
                 async for dialog in client_tg.iter_dialogs(limit=400):
                     try:
-                        if not getattr(dialog, 'is_group', False):
-                            continue
                         eid = int(dialog.entity.id)
-                        groups.append({'id': eid, 'title': (dialog.title or '')[:40]})
-                        if bound_chat_id == -eid or bound_chat_id == -(10 ** 12 + eid):
+                        if getattr(dialog, 'is_group', False) and (bound_chat_id == -eid or bound_chat_id == -(10 ** 12 + eid)):
                             entity = dialog.entity
+                            break
                     except Exception:
                         continue
-                # groups: only COUNT + whether a group with our title exists (no other titles -> avoid client PII)
-                out['work_account_group_count'] = len(groups)
-                out['our_title_groups'] = [g['id'] for g in groups if g['title'] == GROUP_TITLE]
                 out['group_found'] = entity is not None
                 if entity is None:
                     return {**out, 'status': 'FAIL', 'error': 'BOUND_GROUP_NOT_FOUND'}
-                out['group_id'] = int(entity.id)
-                # Oleg @Beetle204 id (needed to check membership) — resolved id not emitted raw
-                mgr = None
                 try:
-                    mgr = await client_tg.get_entity(MANAGER_USERNAME)
-                    out['manager_resolved'] = True
+                    import ua_lot_alerts_bot as alerts_bot
+                    greet_name = alerts_bot._greet(client)
+                except Exception:
+                    greet_name = (str(client.get('name') or '').split() or [''])[0]
+                reqs = alerts.requests(contact_id=client['id'])
+                out['request_count'] = len(reqs)
+                purchase = alerts.is_purchase(client)
+                # 1) rename the group to the approved title
+                try:
+                    await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=text.title(client['name'])[:128]))
+                    out['renamed'] = True
+                    out['remote_write_count'] += 1
                 except Exception as error:
-                    out['manager_resolve_error'] = type(error).__name__
-
-                async def member_facts():
-                    # PII-safe: counts + booleans only (bot present, Oleg present, how many humans). No raw ids/usernames.
-                    full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
-                    ids = [p.user_id for p in full.full_chat.participants.participants]
-                    bot_in = any(i == bot.id for i in ids)
-                    oleg = bool(mgr) and any(i == mgr.id for i in ids)
-                    humans = sum(1 for i in ids if i != bot.id)
-                    return {'count': len(ids), 'bot_present': bot_in, 'oleg_present': oleg, 'human_members': humans}
-
-                facts = await member_facts()
-                out['membership_before'] = facts
-                oleg_in = facts['oleg_present']
-                if mgr is not None and not oleg_in:
-                    try:
-                        await client_tg(functions.messages.AddChatUserRequest(
-                            chat_id=entity.id, user_id=mgr, fwd_limit=100))
-                        out['manager_add_call'] = 'ok'
-                        out['remote_write_count'] += 1
-                    except Exception as error:
-                        out['manager_add_call'] = type(error).__name__
-                    facts2 = await member_facts()
-                    out['membership_after'] = facts2
-                    out['oleg_in_group_after'] = facts2['oleg_present']
-                    if not out['oleg_in_group_after']:
-                        # auto-add did not stick (likely Oleg's privacy «who can add me to groups») — owner adds @Beetle204
-                        # manually in the app (one tap). No invite link emitted into the repo (group-access).
-                        out['oleg_needs_manual_add'] = True
-                else:
-                    out['oleg_in_group_after'] = oleg_in
-                # bot messages present (greeting / echo) — report only, do NOT delete
+                    out['rename_error'] = type(error).__name__
+                # 2) remove my earlier extra rule-25 greeting
                 try:
-                    bot_msgs = []
+                    to_del = []
                     async for message in client_tg.iter_messages(entity, limit=30):
                         if message.sender_id == bot.id:
-                            words = message.message or ''
-                            bot_msgs.append({'len': len(words), 'media': bool(message.media),
-                                             'rule25': ('спеціально для Вас' in words) or ('🤝' in words),
-                                             'uatexts_welcome': 'персональна група' in words,
-                                             'has_echo': 'Ваш запит' in words})
-                    out['bot_message_count'] = len(bot_msgs)
-                    out['bot_messages'] = bot_msgs[:8]
+                            w = message.message or ''
+                            if ('спеціально для Вас' in w) or ('\U0001f91d' in w) or ('🤝' in w):
+                                to_del.append(message.id)
+                    if to_del:
+                        await client_tg.delete_messages(entity, to_del)
+                        out['rule25_removed'] = len(to_del)
+                        out['remote_write_count'] += 1
+                    else:
+                        out['rule25_removed'] = 0
                 except Exception as error:
-                    out['read_error'] = type(error).__name__
+                    out['rule25_remove_error'] = type(error).__name__
+                # 3) send the approved welcome (UA-TEXTS greeting + car-request echo) now, then mark welcomed
+                if reqs:
+                    req0 = reqs[0]
+                    try:
+                        wtext = text.welcome(greet_name, req0['criteria'], True, purchase, False)
+                        import urllib.request as _u
+                        import urllib.parse as _up
+                        token = (HOME / 'bot_token.txt').read_text(encoding='utf-8').strip()
+                        data = _up.urlencode({'chat_id': str(bound_chat_id), 'text': wtext, 'parse_mode': 'HTML',
+                                              'disable_web_page_preview': 'true'}).encode()
+                        with _u.urlopen(_u.Request('https://api.telegram.org/bot%s/sendMessage' % token, data=data), timeout=25) as resp:
+                            ok = json.loads(resp.read().decode('utf-8', errors='replace')).get('ok')
+                        out['welcome_sent'] = bool(ok)
+                        out['remote_write_count'] += 1
+                        if ok:
+                            try:
+                                alerts.mark_welcomed(req0['id'])
+                                out['marked_welcomed'] = True
+                                out['remote_write_count'] += 1
+                            except Exception as error:
+                                out['mark_welcomed_error'] = type(error).__name__
+                    except Exception as error:
+                        out['welcome_error'] = type(error).__name__
+                else:
+                    out['no_request'] = True
+                try:
+                    full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+                    ids = [pp.user_id for pp in full.full_chat.participants.participants]
+                    out['member_count'] = len(ids)
+                    out['bot_present'] = any(i == bot.id for i in ids)
+                except Exception as error:
+                    out['members_error'] = type(error).__name__
                 return out
 
             # remove a leftover same-title group from a prior attempt (keep it clean, one group only)

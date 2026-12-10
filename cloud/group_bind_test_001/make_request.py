@@ -22,17 +22,17 @@ def request(day):
     task = 'BINDTEST-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Owner-ordered (10.12): create the client\'s auto-search Telegram group from his EXISTING CRM '
-                       'data and bind it, finishing the task without the broken /start auto-bind. The work account '
-                       '(…7740) resolves the client by his CRM phone, creates ONE group with the client bot '
-                       '@UA_artcompany_LLC_bot, makes the bot admin, confirms the client is in the group, then binds '
-                       'DIRECTLY via alerts.link_group (rotates a fresh link_code and ties the contact to the new '
-                       'group chat_id — the exact CRM call start_link makes, just invoked directly to bypass the '
-                       'group-/start dispatch fault). After the bind the LIVE bot\'s own job delivers the approved '
-                       'welcome + matching cars on its next cycle (no hand-sent client messages). If the client cannot '
-                       'be resolved on Telegram or added (privacy), the host ABORTS and deletes any partial group. '
-                       'Writes: alerts.db (link_code + chat_id bind), ONE new Telegram group, bot made admin. No site '
-                       'page change, no other group, no restart. PII-safe report (ids/booleans/keys only). One-shot.',
+        'description': 'Owner-approved (10.12): finalize the client\'s already-bound auto-search group. The work '
+                       'account (…7740, group admin) renames the existing bound group to the approved title '
+                       'text.title(name) = «{name} · Автоподбор UA ART», removes the earlier extra greeting so the '
+                       'only greeting is the approved UA-TEXTS one, and sends the APPROVED text.welcome (UA-TEXTS '
+                       'greeting + the client\'s car-request echo) once via the client bot\'s Bot API, then marks '
+                       'that request welcomed so the bot\'s own job will not re-send it. If no group is bound yet it '
+                       'falls back to the create+direct-bind path (work account creates ONE group with the client bot '
+                       '@UA_artcompany_LLC_bot, bot admin, bind via alerts.link_group). Writes: ONE EditChatTitle, '
+                       'delete of my own earlier greeting, ONE welcome message, alerts.db mark_welcomed. No site page '
+                       'change, no other group, no restart, Oleg not touched (owner handling his privacy). PII-safe '
+                       'report (ids/booleans/counts only — never title, name or message text). One-shot.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
