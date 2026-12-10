@@ -1,15 +1,14 @@
-"""BINDTEST: one controlled /start into the kept group with parse_mode=None + IMMEDIATE capture of the live truth.
+"""BINDTEST: health check AFTER the controller's owner-approved clean restart of the client bot (NO writes).
 
-All read-only diagnosis is clean: installed ua_lot_alerts.py == repo (link_group has the pre-clear), no conflicting
-chat_id row, the stored link code is valid, start_link is at group -4 in every build. Yet the group never links. This
-sends ONE /start (fresh code, parse_mode=None so Telethon's default markdown can't alter the code/mention) and then,
-within a few seconds, reads the live outcome: did a bind happen (contact.chat_id set, code consumed), what did the bot
-reply (matched verbatim against text.TEXT keys / client_ui storefront constants / welcome prefix — label + reply_markup
-+ salted hash, never raw text), and whether the Ukrainian greeting landed.
+The controller (which holds the API token) restarts the client bot's always-on task before this host script runs. This
+script only READS, to confirm the restart took and the freshly-started process came back healthy: it waits for a FRESH
+'startup' snapshot of ua_handler_diag.json (new mtime == run_all re-ran and re-registered its handlers), reports the
+handler groups of that fresh process (is start_link present and at which group), and reads the work account's own
+identity (get_me) to re-confirm the account/bot. It creates no group, sends no Telegram message, and writes nothing to
+the site or CRM — remote_write_count stays 0. The controlled /start bind test is a separate later step.
 
-It writes ONLY: alerts.db (link_code rotates the stored code) and ONE Telegram message (/start) into group 5464248373,
-whose greeting to this client the owner already approved. No rename, no deletion, no site/CRM page change, no other
-group. PII-safe report: ids/booleans/labels/hashes only — no raw name, phone, code value, or message text.
+PII-safe report: ids/booleans/labels/hashes only — no raw name, phone, code value, or message text. (The full
+create+/start bind flow is kept below as _unused_create_and_bind for that later step.)
 """
 import argparse
 import asyncio
@@ -118,7 +117,11 @@ NEW_TITLE = 'UA ART — автопошук (нова)'
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
-    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'identity'}
+    value = {'status': 'PASS', 'now': stamp(time.time()), 'remote_write_count': 0, 'mode': 'restart_healthcheck'}
+    # The controller just restarted the client bot. Confirm the restarted process re-registered: a FRESH 'startup'
+    # snapshot of ua_handler_diag.json (new mtime) proves run_all came back up and re-installed its handlers.
+    value['startup_after_restart'] = _wait_fresh_startup()
+    value['handlerdiag'] = read_handlerdiag()  # handler groups of the freshly-started process (start_link present?)
 
     async def who():
         session = work._load().get('session')

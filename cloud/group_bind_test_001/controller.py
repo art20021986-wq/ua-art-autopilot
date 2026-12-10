@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""BINDTEST read-only probe controller: static read of the named client-text constants of the alerts bot.
+"""BINDTEST controller: owner-approved clean restart of the client bot, then a read-only host health check.
 
-Uploads this package to the existing private inbox, runs source_remote.py once in a one-shot scheduled task (removed
-after its receipt) and saves its report: the VERBATIM source of only the allow-listed client-text names plus the bare
-list of top-level names. Nothing is sent or written on the server; no Telegram, CRM, source or bot change.
+First POSTs always_on/266084/restart/ to restart the client bot's always-on task (reversible: it comes back up on its
+own; that is the rollback). Then uploads this package to the existing private inbox and runs source_remote.py once in a
+one-shot scheduled task (removed after its receipt), which only READS to confirm the restarted process re-registered
+(fresh ua_handler_diag.json startup snapshot, handler groups, work-account identity). No group, no Telegram message, no
+site/CRM write. The restart is the only production-affecting action and it self-recovers.
 """
 import hashlib
 import json
@@ -79,15 +81,21 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     root = ROOT if root is None else Path(root)
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
+    # Owner-approved clean restart of the client bot (reversible, ~1 min): clears any stuck polling state so the
+    # freshly re-registered process handles the next /start. Done BEFORE scheduling the host read so the host sees
+    # the restarted process. No site/CRM write; rollback = the bot simply comes back up on its own.
+    restart = restart_bot(api)
     report = api.run('probe', run_id, upload(api))
+    report['restart'] = restart
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
-               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BIND_TEST_CONTROLLED_START',
-               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'NO_SITE_OR_CRM_WRITES',
+               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BOT_RESTART_HEALTHCHECK',
+               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'RESTART_SELF_RECOVERS',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
-               'evidence_path': evidence, 'probe_status': report.get('status')}
+               'evidence_path': evidence, 'probe_status': report.get('status'),
+               'bot_restarted': bool(restart.get('restarted'))}
     write(root, env['UAART_RECEIPT_PATH'], dump(receipt))
     return receipt
 

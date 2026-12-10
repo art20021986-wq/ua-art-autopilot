@@ -44,12 +44,16 @@ class ControllerTests(unittest.TestCase):
 
             class Api:
                 def run(self, mode, run_id, bundle):
-                    return {'status': 'PASS', 'mode': mode, 'linked': True, 'remote_write_count': 2}
+                    return {'status': 'PASS', 'mode': mode, 'remote_write_count': 0}
+
+                def request(self, method, endpoint, data=None, content_type=None, allowed=(200,)):
+                    return 200, b'{"status": "running"}'
 
             receipt = c.execute(env, root=root, api=Api(), upload=lambda api: 'b' * 64)
             self.assertEqual(receipt['evidence_path'], 'cloud/group_bind_test_001/20261209.json')
-            self.assertEqual(receipt['tests_scope'], 'BIND_TEST_CONTROLLED_START')
-            self.assertEqual(receipt['rollback_ready_scope'], 'NO_SITE_OR_CRM_WRITES')
+            self.assertEqual(receipt['tests_scope'], 'BOT_RESTART_HEALTHCHECK')
+            self.assertEqual(receipt['rollback_ready_scope'], 'RESTART_SELF_RECOVERS')
+            self.assertTrue(receipt['bot_restarted'])
 
 
 if __name__ == '__main__':

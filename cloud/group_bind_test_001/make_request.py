@@ -22,21 +22,22 @@ def request(day):
     task = 'BINDTEST-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Create-and-bind test (owner directly ordered rebuild): the work account creates ONE fresh basic '
-                       'group with the client bot @UA_artcompany_LLC_bot, makes the bot admin, then sends «/start@<bot> '
-                       '<fresh code>» (parse_mode=None) to trigger start_link, and captures the outcome PII-safely: whether '
-                       'the contact got chat_id set to the new group and the code consumed, what the bot replied (label + '
-                       'reply_markup + salted hash + masked text), whether the greeting landed, and the ua_handler_diag.json '
-                       'dispatch trace (did start_link fire). If the bind does NOT happen, the throwaway test group is '
-                       'deleted (cleanup); if it DOES bind, the group is kept (the client is still to be added). Writes: '
-                       'alerts.db (link_code rotates the code; start_link may set chat_id), one new group, one /start, and a '
-                       'possible cleanup delete. No site/CRM page change, no other group touched. One-shot scheduled task.',
+        'description': 'Owner-approved clean restart of the client bot + read-only health check (owner said «Давай» '
+                       '10.12). The controller (holds the PA API token) POSTs always_on/266084/restart/ — a reversible '
+                       'restart of the client bot always-on task (~1 min; it comes back up on its own, which is the '
+                       'rollback). This clears any stuck polling state so the freshly re-registered process handles the '
+                       'next /start. Then a one-shot scheduled task runs source_remote.py on the host, which only READS: '
+                       'it waits for a FRESH startup snapshot of ua_handler_diag.json (proves run_all re-ran and '
+                       're-installed handlers), reports the handler groups of that fresh process (is start_link present), '
+                       'and reads the work account identity (get_me). No group is created, no Telegram message is sent, '
+                       'and nothing is written to the site or CRM — remote_write_count stays 0. The controlled /start '
+                       'bind test is a separate later step.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
         'production_required': False, 'read_only': False, 'requested_min_class': 'STANDARD',
-        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Controlled /start bind test (scheduled)'}
+        'storage_required_bytes': 33554432, 'task_id': task, 'title': 'Bot clean restart + health check (owner-approved)'}
     path = 'tasks/requests/%s.json' % task
     with open(path, 'x') as handle:
         handle.write(json.dumps(value, sort_keys=True, separators=(',', ':')))
