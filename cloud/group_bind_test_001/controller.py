@@ -129,19 +129,19 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     root = ROOT if root is None else Path(root)
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
-    # HARD restart 266084 (disable→enable) to force a GUARANTEED-FRESH process (the soft /restart/ did not cycle it:
-    # R3 snapshot stayed stale). Then the host waits for the fresh startup and runs the group-/start trace: if the
-    # diagnostic now fires (when='trace'), the fresh current-code process serves the bot = fixed. The restart
-    # self-recovers and hard_restart_bot always re-enables in a finally, so the bot cannot be left down.
-    restart = hard_restart_bot(api)
+    # NO restart (R7 already brought up a fresh current-code process; the bot is online — do not disturb it). This run
+    # only reads: the bot's privacy flag (getMe can_read_all_group_messages) and ALL bot replies to a group /start in
+    # one throwaway group (the first reply is the add-to-group greeting; a SECOND reply like bad_code would prove
+    # start_link processed the /start). Throwaway group deleted; no contact, no link_code, no CRM write.
+    restart = {'restarted': False, 'skipped': 'no_restart_capture_all_replies'}
     report = api.run('probe', run_id, upload(api))
     report['restart'] = restart
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
     receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
-               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'BOT_HARD_RESTART_AND_TRACE',
-               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'RESTART_SELF_RECOVERS',
+               'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'GROUP_START_CAPTURE_ALL_REPLIES',
+               'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'THROWAWAY_GROUP_DELETED',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'),
                'bot_restarted': bool(restart.get('restarted'))}

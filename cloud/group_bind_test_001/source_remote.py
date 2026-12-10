@@ -124,6 +124,27 @@ def _diag_mtime():
         return None
 
 
+def bot_privacy(home=HOME):
+    """getMe for the client bot token -> privacy/visibility flags ONLY (username/id/booleans), never the token.
+    can_read_all_group_messages=False means privacy mode is ON (in groups the bot sees only commands/mentions/service
+    messages) — a prime suspect for why a group /start is not processed."""
+    import urllib.request
+    try:
+        token = (Path(home) / 'bot_token.txt').read_text(encoding='utf-8').strip()
+    except Exception as error:
+        return {'error': type(error).__name__}
+    try:
+        with urllib.request.urlopen('https://api.telegram.org/bot%s/getMe' % token, timeout=20) as resp:
+            data = json.loads(resp.read().decode('utf-8', errors='replace'))
+        u = data.get('result', {}) if isinstance(data, dict) else {}
+        return {'username': u.get('username'), 'id': u.get('id'),
+                'can_read_all_group_messages': u.get('can_read_all_group_messages'),
+                'can_join_groups': u.get('can_join_groups'),
+                'supports_inline_queries': u.get('supports_inline_queries')}
+    except Exception as error:
+        return {'error': type(error).__name__}  # never str(error): the URL carries the token
+
+
 def report(alerts=None, work=None, text=None):
     if alerts is None:
         alerts, work, text = modules()
@@ -132,7 +153,7 @@ def report(alerts=None, work=None, text=None):
     # fresh 'startup' snapshot (proves the new process is up), THEN send a group /start trace: if the diagnostic now
     # fires (handlerdiag_after.when == 'trace', matching_in_order populated), the fresh current-code process is serving
     # the bot = fixed. Garbage 16-char code matches NO contact → start_link cannot bind, nothing written to the CRM.
-    value['startup_after_restart'] = _wait_fresh_startup(max_wait=70)
+    value['bot_privacy'] = bot_privacy()  # can_read_all_group_messages: False => privacy ON (group /start may be filtered)
     value['handlerdiag_before'] = read_handlerdiag()
     mtime_before = _diag_mtime()
 
@@ -198,29 +219,35 @@ def report(alerts=None, work=None, text=None):
             m2 = await client_tg.send_message(entity, '/start@' + work.BOT + ' ' + GARBAGE_CODE, parse_mode=None)
             out['remote_write_count'] += 2
             out['sent'] = True
-            # observe for ~24s: does the bot reply at all, and did the diagnostic file change (TypeHandler fired)?
+            # observe for ~27s and collect ALL distinct bot replies (do NOT stop at the first) — the first is likely
+            # the add-to-group greeting; a SECOND reply (e.g. bad_code) would mean start_link DID process the /start.
+            seen_ids = set()
             replies = []
             diag_changed = False
-            for _ in range(8):
+            for _ in range(9):
                 await asyncio.sleep(3)
                 if _diag_mtime() not in (None, mtime_before):
                     diag_changed = True
-                if not replies:
-                    async for message in client_tg.iter_messages(entity, limit=8):
-                        if message.sender_id == bot.id and message.date and \
-                                message.date.timestamp() >= m1.date.timestamp():
-                            words = message.message or ''
-                            ident = reply_identity(words, text_candidates, client_ui_candidates)
-                            ident['masked_text'] = re.sub(r'\d{4,}', '<n>', words)[:200]
-                            markup = getattr(message, 'reply_markup', None)
-                            ident['reply_markup_buttons'] = sum(len(getattr(r, 'buttons', []) or [])
-                                                                for r in getattr(markup, 'rows', []) or [])
-                            ident['media'] = bool(message.media)
-                            replies.append(ident)
-                if replies and diag_changed:
-                    break
+                async for message in client_tg.iter_messages(entity, limit=15):
+                    if message.id in seen_ids:
+                        continue
+                    if message.sender_id == bot.id and message.date and \
+                            message.date.timestamp() >= m1.date.timestamp():
+                        seen_ids.add(message.id)
+                        words = message.message or ''
+                        ident = reply_identity(words, text_candidates, client_ui_candidates)
+                        ident['masked_text'] = re.sub(r'\d{4,}', '<n>', words)[:200]
+                        markup = getattr(message, 'reply_markup', None)
+                        ident['reply_markup_buttons'] = sum(len(getattr(r, 'buttons', []) or [])
+                                                            for r in getattr(markup, 'rows', []) or [])
+                        ident['media'] = bool(message.media)
+                        ident['after_start'] = message.date.timestamp() >= m2.date.timestamp()
+                        replies.append(ident)
             out['bot_replied'] = bool(replies)
-            out['bot_reply'] = replies[0] if replies else None
+            out['reply_count'] = len(replies)
+            out['bot_replies'] = replies  # ALL replies, classified (text_key_exact bad_code => start_link fired)
+            out['start_link_fired'] = any(r.get('text_key_exact') in ('bad_code', 'linked', 'welcome')
+                                          or r.get('welcome_prefix') for r in replies)
             out['diagnostic_fired'] = diag_changed  # True => the live process DOES receive & dispatch updates
             await asyncio.sleep(2)
             out['handlerdiag_after'] = read_handlerdiag()
