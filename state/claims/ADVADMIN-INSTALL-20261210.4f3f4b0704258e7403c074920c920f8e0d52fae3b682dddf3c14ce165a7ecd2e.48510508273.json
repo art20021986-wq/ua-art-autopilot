@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "811ccccae35c5beef8b8422dce81030f1697f96ab79cd0b1ce769a24567721c9",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "STOP_AFTER_VERIFIED_ROLLBACK",
+      "at": "2026-12-10T09:48:29Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 48510508273",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "27b58d0d6c0daf45"
+    }
+  ],
   "heartbeat_at": "2026-12-10T09:12:19Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -43,7 +54,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48510508273-4f3f4b0704258e74",
   "production_transaction_path": "state/transactions/ADVADMIN-INSTALL-20261210.4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e.48510508273.json",
-  "production_transaction_status": "ROLLING_BACK",
+  "production_transaction_status": "ROLLED_BACK",
   "queue_key": "path_scope-32769297609bc3c8-dc4a753f0b0f480c",
   "receipt_path": "state/receipts/ADVADMIN-INSTALL-20261210.json",
   "receipt_validation_status": "PENDING",
@@ -69,7 +80,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "ROLLED_BACK",
   "trusted_package": {
     "controller_sha256": "8e2dbb33ba52bfa2849df8a61168dec6fdc6357f7b70caa6d43f8655aa47cc75",
     "file_sha256": {
@@ -87,5 +98,5 @@
       "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
     }
   },
-  "updated_at": "2026-12-10T09:38:54Z"
+  "updated_at": "2026-12-10T09:48:29Z"
 }
