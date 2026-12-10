@@ -61,7 +61,18 @@ def _manager_present(managers_db):
         return False
 
 
-def preview(clients_db, managers_db):
+def orphan_bid_count(bids_db):
+    """Best-effort read-only count of the target's bids. These are NOT deleted (owner 2026-12-10:
+    only the client card was asked for) — reported so the state is visible. None if unreadable."""
+    try:
+        with _connect_ro(bids_db) as con:
+            row = con.execute('SELECT COUNT(*) AS n FROM bids WHERE phone = ?', (TARGET_PHONE,)).fetchone()
+        return int(row['n'])
+    except (sqlite3.OperationalError, FileNotFoundError):
+        return None
+
+
+def preview(clients_db, managers_db, bids_db):
     """Read-only «before»: counts, a masked list, the target card and that the manager record is separate."""
     rows = _clients(clients_db)
     targets = _target_rows(rows)
@@ -78,6 +89,8 @@ def preview(clients_db, managers_db):
         'client_list_masked': [_mask(r) for r in rows],
         'manager_record_present_separate_db': _manager_present(managers_db),
         'managers_db_sha256': _file_sha256(managers_db),
+        'orphan_bids_target': orphan_bid_count(bids_db),
+        'orphan_bids_policy': 'left untouched (owner 2026-12-10: only the client card)',
         'remote_write_count': 0,
     }
     if len(targets) != 1 or not report['target_name_ok']:
@@ -86,7 +99,7 @@ def preview(clients_db, managers_db):
     return report
 
 
-def apply_delete(clients_db, managers_db, backup_path):
+def apply_delete(clients_db, managers_db, bids_db, backup_path):
     """Back up clients.db, delete the one target row under guards, verify the rest is unchanged."""
     before = _clients(clients_db)
     targets = _target_rows(before)
@@ -130,6 +143,8 @@ def apply_delete(clients_db, managers_db, backup_path):
         'target_phone': TARGET_PHONE,
         'deleted': True,
         'remote_write_count': 1,
+        'orphan_bids_target': orphan_bid_count(bids_db),
+        'orphan_bids_policy': 'left untouched (owner 2026-12-10: only the client card)',
         'clients_before': len(before),
         'clients_after': len(after),
         'others_fingerprint_before': others_fp_before,
