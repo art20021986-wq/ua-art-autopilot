@@ -115,6 +115,7 @@ def _wait_fresh_startup(max_wait=110, fresh_within=260):
 
 NEW_TITLE = 'UA ART — трасса (діагностика)'
 GROUP_TITLE = 'UA ART COMPANY — автопідбір'
+MANAGER_USERNAME = 'Beetle204'  # Oleg (manager), owner-given 10.12: add to every client group
 # Owner-approved universal greeting (coordinator.md rule 25, owner «первое да» 10.12). 1st message for every client.
 _GREETING_BODY = (
     "Цю групу створено спеціально для Вас — сюди надходитимуть усі повідомлення, оновлення та пропозиції щодо "
@@ -218,30 +219,31 @@ def report(alerts=None, work=None, text=None):
                 out['group_found'] = entity is not None
                 if entity is None:
                     return {**out, 'status': 'FAIL', 'error': 'BOUND_GROUP_NOT_FOUND'}
-                # add the manager (Oleg) by manager_phone, if present and not already a member
-                if manager_phone:
+                # add the manager Oleg by his Telegram @username (owner gave @Beetle204 on 10.12; the card's
+                # manager_phone is NOT a Telegram account). Resolve the username, add to the group if not already in.
+                mgr = None
+                try:
+                    mgr = await client_tg.get_entity(MANAGER_USERNAME)
+                    out['manager_resolved'] = True
+                except Exception as error:
+                    out['manager_resolve_error'] = type(error).__name__
+                if mgr is not None:
                     try:
-                        mres = await client_tg(functions.contacts.ImportContactsRequest(
-                            [_t.InputPhoneContact(client_id=1, phone=manager_phone, first_name='UAART', last_name='manager')]))
-                        mgr = mres.users[0] if getattr(mres, 'users', None) else None
-                        if mgr:
-                            try:
-                                await client_tg(functions.messages.AddChatUserRequest(
-                                    chat_id=entity.id, user_id=mgr, fwd_limit=50))
-                                out['manager_added'] = True
-                                out['remote_write_count'] += 1
-                            except Exception as error:
-                                out['manager_add_error'] = type(error).__name__
-                            try:
-                                await client_tg(functions.contacts.DeleteContactsRequest(id=[mgr]))
-                            except Exception:
-                                pass
-                        else:
-                            out['manager_resolved'] = False
-                    except Exception as error:
-                        out['manager_import_error'] = type(error).__name__
-                else:
-                    out['manager_phone_present'] = False
+                        full0 = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+                        already = mgr.id in {p.user_id for p in full0.full_chat.participants.participants}
+                    except Exception:
+                        already = False
+                    out['manager_already_in_group'] = already
+                    if not already:
+                        try:
+                            await client_tg(functions.messages.AddChatUserRequest(
+                                chat_id=entity.id, user_id=mgr, fwd_limit=50))
+                            out['manager_added'] = True
+                            out['remote_write_count'] += 1
+                        except Exception as error:
+                            out['manager_add_error'] = type(error).__name__
+                    else:
+                        out['manager_added'] = 'already_present'
                 # read recent bot messages to confirm delivery (welcome / cars)
                 already_greeted = False
                 try:
