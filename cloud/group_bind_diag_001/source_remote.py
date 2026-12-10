@@ -303,8 +303,9 @@ def read_bot_setup(home=HOME):
     any 20+ char token-like run masked) — to map which app (client lead_bot / internal team_bot) uses which bot."""
     out = {}
     pattern = re.compile(r'build_application|ApplicationBuilder|\.token\(|getenv|environ|TOKEN|token\s*=|'
-                         r'def run_bots|клиентск|внутренн|lead_bot|team_bot|username|\.bot\b|register_token|register_pokaz')
-    for fname in ('run_all.py', 'lead_bot.py', 'team_bot.py'):
+                         r'def run_bots|клиентск|внутренн|lead_bot|team_bot|username|\.bot\b|register_token|register_pokaz|'
+                         r'start_polling|run_polling|allowed_updates|initialize|\.start\(|updater|drop_pending|poll_interval')
+    for fname in ('run_all.py', 'lead_bot.py', 'team_bot.py', 'start_safe.py'):
         path = Path(home) / fname
         try:
             raw = path.read_bytes()
