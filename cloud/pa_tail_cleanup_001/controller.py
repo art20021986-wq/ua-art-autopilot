@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete two leftover always-on tasks (coordinator 09.12, PATASKS-PROBE run 48247537359).
+"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 10.12, PATASKS-PROBE run 48540777334).
 
-The account's always-on list held, besides the CRM bot (266084) and the connection monitor (270984), two tasks left by
-cancelled/halted autopilot runs: 287428 (usa remove backup 48245527683, cancelled USA-REMOVE install) and 287312
-(quick lead backup 48113064119, GROUPLINK3-INSTALL halted 08.12). Each is fetched, compared exactly with the pinned
-description and command markers, deleted only on a match, and checked to be gone. Nothing else is touched: no file,
-site, CRM or other task.
+The account's always-on list held, besides the CRM bot (266084), the connection monitor (270984) and the live
+autocreate loop (287615), one task left by the failed ADVADMIN install run: 287601 (ADVADMIN install 48510508273,
+stuck in Starting after the install transport timeout). It is fetched, compared exactly with the pinned description
+and command markers, deleted only on a match, and checked to be gone. Nothing else is touched: no file, site, CRM or
+other task.
 """
 import hashlib
 import json
@@ -20,8 +20,7 @@ PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = (BOT_ID, 270984)
 TARGETS = {
-    287428: ('usa remove backup 48245527683', '/usaremove_bootstrap.py', '--run 48245527683 --mode backup'),
-    287312: ('quick lead backup 48113064119', '/grouplink3_bootstrap.py', '--run 48113064119 --mode backup'),
+    287601: ('ADVADMIN install 48510508273', '/advadmin_bootstrap.py', '--run 48510508273 --mode install'),
 }
 
 
