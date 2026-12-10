@@ -17,7 +17,7 @@ import time
 
 from transport import API, upload_package
 
-TASK = re.compile(r'BINDTEST-(20[0-9]{6}(?:-R[0-9])?)')
+TASK = re.compile(r'BINDTEST-(20[0-9]{6}(?:-R[0-9]+)?)')
 PACKAGE = 'cloud/group_bind_test_001'
 ROOT = Path(__file__).resolve().parents[2]
 SECRET = re.compile(r'-----BEGIN|private_key"|\d{5,}:[A-Za-z0-9_-]{30,}')

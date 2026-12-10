@@ -168,6 +168,8 @@ def report(alerts=None, work=None, text=None):
     value['has_unwelcomed_request'] = any(not r.get('welcomed') for r in reqs)
     value['chat_id_before'] = client.get('chat_id')
     phone = str(client.get('phone') or '')
+    manager_phone = str(client.get('manager_phone') or '')
+    bound_chat_id = client.get('chat_id')
     if not phone:
         value.update(status='FAIL', error='NO_PHONE')
         return value
@@ -186,6 +188,64 @@ def report(alerts=None, work=None, text=None):
             out['work_account_id'] = me.id
             bot = await client_tg.get_entity(work.BOT)
             out['bot_username'] = getattr(bot, 'username', None)
+
+            # FINALIZE branch: the client is ALREADY bound (group exists) — do NOT recreate. Add the manager (Oleg) by
+            # his manager_phone from the card, and read recent messages to confirm the bot delivered welcome + cars.
+            if bound_chat_id:
+                out['mode'] = 'finalize'
+                out['bound_chat_id'] = bound_chat_id
+                entity = None
+                async for dialog in client_tg.iter_dialogs(limit=400):
+                    try:
+                        eid = int(dialog.entity.id)
+                        if getattr(dialog, 'is_group', False) and (bound_chat_id == -eid or bound_chat_id == -(10 ** 12 + eid)):
+                            entity = dialog.entity
+                            break
+                    except Exception:
+                        continue
+                out['group_found'] = entity is not None
+                if entity is None:
+                    return {**out, 'status': 'FAIL', 'error': 'BOUND_GROUP_NOT_FOUND'}
+                # add the manager (Oleg) by manager_phone, if present and not already a member
+                if manager_phone:
+                    try:
+                        mres = await client_tg(functions.contacts.ImportContactsRequest(
+                            [_t.InputPhoneContact(client_id=1, phone=manager_phone, first_name='UAART', last_name='manager')]))
+                        mgr = mres.users[0] if getattr(mres, 'users', None) else None
+                        if mgr:
+                            try:
+                                await client_tg(functions.messages.AddChatUserRequest(
+                                    chat_id=entity.id, user_id=mgr, fwd_limit=50))
+                                out['manager_added'] = True
+                                out['remote_write_count'] += 1
+                            except Exception as error:
+                                out['manager_add_error'] = type(error).__name__
+                            try:
+                                await client_tg(functions.contacts.DeleteContactsRequest(id=[mgr]))
+                            except Exception:
+                                pass
+                        else:
+                            out['manager_resolved'] = False
+                    except Exception as error:
+                        out['manager_import_error'] = type(error).__name__
+                else:
+                    out['manager_phone_present'] = False
+                # read recent bot messages to confirm delivery (welcome / cars)
+                try:
+                    bot_msgs = []
+                    async for message in client_tg.iter_messages(entity, limit=20):
+                        if message.sender_id == bot.id:
+                            words = message.message or ''
+                            bot_msgs.append({'len': len(words), 'media': bool(message.media),
+                                             'sha8': hashlib.sha256(('fin|' + words).encode()).hexdigest()[:8],
+                                             'is_welcome': words.startswith('Вітаєм') or 'Ваш запит' in words})
+                    out['bot_message_count'] = len(bot_msgs)
+                    out['bot_delivered'] = len(bot_msgs) > 0
+                    out['bot_messages'] = bot_msgs[:8]
+                except Exception as error:
+                    out['read_error'] = type(error).__name__
+                return out
+
             # remove a leftover same-title group from a prior attempt (keep it clean, one group only)
             async for dialog in client_tg.iter_dialogs(limit=300):
                 try:
