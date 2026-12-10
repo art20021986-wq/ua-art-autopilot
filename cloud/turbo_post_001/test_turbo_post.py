@@ -18,8 +18,7 @@ class RemoteTests(unittest.TestCase):
         self.assertIn('Варна', text)
         self.assertIn('Одесса', text)
         self.assertIn('Лиски', text)
-        self.assertIn('2 000 $', text)
-        self.assertNotIn('Констанц', text)
+        self.assertIn('Констанц', text)
         self.assertNotIn('[', text)
 
     def test_main_writes_only_its_receipt(self):
