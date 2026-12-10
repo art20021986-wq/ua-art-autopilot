@@ -7,21 +7,23 @@
   "created_at": "2026-12-10T11:56:29Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-10T11:56:29Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-10T12:00:53Z",
+  "heartbeat_at": "2026-12-10T12:00:53Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48540081260",
     "task_id": "AUTOCREATE-20261210-R4",
     "task_sha256": "ec3b459dc9fa759a5fe1a0abdaa5736dd1625f8d3ab76affb9e90c5a859387e2"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-b0884ed19ebb0a16-db4bd82fadbe8980",
   "receipt_path": "state/receipts/AUTOCREATE-20261210-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "ec5510458011e569697e8ab65781fa801ae4d640d5fafb6da27b4e371d20009a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AUTOCREATE-20261210-R4.json",
   "request_sha256": "ec3b459dc9fa759a5fe1a0abdaa5736dd1625f8d3ab76affb9e90c5a859387e2",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "9409bdea018d29d3c56e9b073bb341d0d247c4b3",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90552918016,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.566
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-10T11:56:29Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "577cec34b6fe6f6b3b9559b96103bdd22706325872eaf4c4efb5888af11607c8",
+    "file_sha256": {
+      "cloud/group_autocreate_001/creator.py": "503775033357ecf8d1047b7165b278b102b9399e17534ae09a401ffabcda07ff",
+      "cloud/group_autocreate_001/make_request.py": "b024705ba404ad518e2112ae31ce37e44c2c20eb0e35afba42fe47396592039a",
+      "cloud/group_autocreate_001/test_autocreate.py": "a679eac85a887e1a9826dc26c00e4d79946dc86f15e58379b0936751ab6e95b3",
+      "cloud/group_autocreate_001/test_controller.py": "2e0e7304eb0f4703657ecdd5e44453e34c7b1e26db0e1ebf8770b9fca9c4d744",
+      "cloud/group_autocreate_001/transport.py": "9718d91aae9bdf2f2c6550fde82a7afa37d0380314a93f9a83a4507efab46421"
+    }
+  },
+  "updated_at": "2026-12-10T12:00:53Z"
 }
