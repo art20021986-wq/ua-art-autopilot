@@ -30,7 +30,7 @@ OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Live data the install must not touch, besides the source files pinned in the plan.
 LIVE_DATA = ['.crm_publish_requests', 'crm.db']
 # Owner's words in chat, filled in when the owner says «да».
-APPROVAL = ''
+APPROVAL = '«Да» in chat 2026-12-11 to «Ставим на сайт вариант с Картинки 2 (Япония — аккуратное «Скоро», как у остальных стран; Корея без изменений)?»'
 
 
 def sha(path):
