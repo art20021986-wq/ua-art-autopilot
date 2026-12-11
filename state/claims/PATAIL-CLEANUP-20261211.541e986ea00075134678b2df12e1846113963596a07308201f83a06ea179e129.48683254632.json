@@ -7,21 +7,23 @@
   "created_at": "2026-12-11T00:40:02Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T00:40:02Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-11T00:41:26Z",
+  "heartbeat_at": "2026-12-11T00:41:26Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48683254632",
     "task_id": "PATAIL-CLEANUP-20261211",
     "task_sha256": "541e986ea00075134678b2df12e1846113963596a07308201f83a06ea179e129"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-5f94da074fb6dca6-c507644799e1ce68",
   "receipt_path": "state/receipts/PATAIL-CLEANUP-20261211.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "090319dd79b158975cb4e97aba5ae77ac26a72c597b4bf44d66b27385dcaaae7",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/PATAIL-CLEANUP-20261211.json",
   "request_sha256": "541e986ea00075134678b2df12e1846113963596a07308201f83a06ea179e129",
   "resource_locks": [
@@ -29,8 +31,25 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "b84a4e29838469379155a74fa39d9035c85fdda6",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 94209159168,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.207
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-11T00:40:02Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "b1cced46731b0a93deac90259f1a8940418131b6f7e786b50765a89d070d8bf6",
+    "file_sha256": {
+      "cloud/pa_tail_cleanup_001/make_request.py": "e00157b1f974e37c7cb0a35480e5092a9cd00527b675df51f5ee4b460720f2bd",
+      "cloud/pa_tail_cleanup_001/test_pa_tail_cleanup.py": "0b5edc5a076f7ef2780b0010ed6fad4ffc105cb0f95c7ae0c2f2af90bafafc2c",
+      "cloud/pa_tail_cleanup_001/transport.py": "b10f1870422392c3b85e11d8137a78cff8a2d78d04d2266df0033aadf0accff5"
+    }
+  },
+  "updated_at": "2026-12-11T00:41:26Z"
 }

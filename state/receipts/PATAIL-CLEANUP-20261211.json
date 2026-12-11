@@ -1,0 +1,16 @@
+{
+  "evidence_path": "cloud/pa_tail_cleanup_001/20261211.json",
+  "live_source_environment": "production",
+  "production_required": false,
+  "request_sha256": "541e986ea00075134678b2df12e1846113963596a07308201f83a06ea179e129",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48683254632",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "PATAIL-CLEANUP-20261211",
+  "tests": "PASS",
+  "tests_scope": "ALWAYS_ON_LEFTOVER_CLEANUP",
+  "unexpected_changes": 0
+}
