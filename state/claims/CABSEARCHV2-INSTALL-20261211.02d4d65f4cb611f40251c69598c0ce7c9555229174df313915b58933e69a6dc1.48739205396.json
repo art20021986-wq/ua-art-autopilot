@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "f15bc41575e1bfeed1567a2d97b36f2579b0d38ec499fe5604e90e88f4b5e6c4",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T07:58:41Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-11T08:13:30Z",
+  "heartbeat_at": "2026-12-11T08:13:30Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "48739205396",
     "task_id": "CABSEARCHV2-INSTALL-20261211",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 316.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 69.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 82.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-48739205396-02d4d65f4cb611f4",
   "production_transaction_path": "state/transactions/CABSEARCHV2-INSTALL-20261211.02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1.48739205396.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-ae16e150d8112f1c-475a4d8bc83e9081",
   "receipt_path": "state/receipts/CABSEARCHV2-INSTALL-20261211.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "e27d491b81e56b8309c2dffcb6778cce8702452d451c352320d421e0cdc0e0e3",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CABSEARCHV2-INSTALL-20261211.json",
   "request_sha256": "02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "821928918845dc612a9c382a3d0bd1b3db1df808c4777a15883169d022aa3a78",
     "file_sha256": {
@@ -101,5 +132,5 @@
       "cloud/cabinet_search2_001/ua_lot_alerts_web.py": "6e99433a3553fef981ecd61673c68af1612350673e88e850a0a3a3ab5aa047e8"
     }
   },
-  "updated_at": "2026-12-11T07:58:41Z"
+  "updated_at": "2026-12-11T08:13:30Z"
 }
