@@ -7,21 +7,23 @@
   "created_at": "2026-12-11T04:27:21Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T04:27:21Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-11T04:31:38Z",
+  "heartbeat_at": "2026-12-11T04:31:38Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "48713086588",
     "task_id": "ADVADMIN-PREFLIGHT-20261211-R9D",
     "task_sha256": "ba2b1aff477ff6d50ea6b8689916d747e54523272cdb56cdd4effc8fed7e49ce"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-ffdd428f8a7c244c-299970f5824521f1",
   "receipt_path": "state/receipts/ADVADMIN-PREFLIGHT-20261211-R9D.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "d74ef101544e69d52ccb9253d5ea7632bcb6095ed9409ca1dffc9cb9ee6560a1",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/ADVADMIN-PREFLIGHT-20261211-R9D.json",
   "request_sha256": "ba2b1aff477ff6d50ea6b8689916d747e54523272cdb56cdd4effc8fed7e49ce",
   "resource_locks": [
@@ -29,8 +31,34 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "4468207e8c80b013d7561fbc80d736d4780f63ff",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90523721728,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.584
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-11T04:27:21Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "8e2dbb33ba52bfa2849df8a61168dec6fdc6357f7b70caa6d43f8655aa47cc75",
+    "file_sha256": {
+      "cloud/advisor_admin_001/candidate_builder.py": "fc97b13ce43e662c6b015976ddce6907adebd219f2814280c7a80880db42ce58",
+      "cloud/advisor_admin_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/advisor_admin_001/deployment_bootstrap.py": "df7286aa6e3d008b0f8df29008475ab406a702b6ae3599e40e48dde466676086",
+      "cloud/advisor_admin_001/deployment_remote.py": "3a987e3af6663e9f9d15cd73d74b086d587680658551525db074e4910c7e0b9b",
+      "cloud/advisor_admin_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/advisor_admin_001/deployment_transport.py": "48e61838270e8609e24ef6eabf269647dcb49b0ddafa0f90556c0be471f2812f",
+      "cloud/advisor_admin_001/edit_ua_site_roles.py": "fc4250cbfe23a4bdd4699434131eded16dd1c903254d262fad931e95ee0760f6",
+      "cloud/advisor_admin_001/make_release.py": "f29d2dc597850780b7e00e0a5d4f555c095fc49654b3a24b420829086d30c7b3",
+      "cloud/advisor_admin_001/release_constants.py": "ebff402e86210732b2774ea62dac6791b025377425a1cb4e92ab0aad1788af70",
+      "cloud/advisor_admin_001/test_deployment.py": "ceaa1446aee686bd8553eadfb3d10e116579fdf387246c09ad75fab26a2c2863",
+      "cloud/advisor_admin_001/test_release.py": "4d9a33ef9145b45d5e0e862462aac9e7875174c7735100176c368d439264726d",
+      "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
+    }
+  },
+  "updated_at": "2026-12-11T04:31:38Z"
 }
