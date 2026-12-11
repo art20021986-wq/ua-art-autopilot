@@ -98,7 +98,7 @@ def execute(env, *, root=None, api=None):
     if not login or not password:
         raise CredsendError('CREDENTIAL_INCOMPLETE')
     token = get_file(api, TOKEN_PATH, (TOKEN_PATH,)).decode('utf-8').strip()
-    text = ('🔑 Советник Александр — вход на САЙТ (не CRM).\n'
+    text = ('🔑 Александр — вход на сайт (не CRM).\n'
             'Логин: %s\nПароль: %s\n\n'
             'Вход: сайт uaart.com.ua → «Вхід для клієнтів» → «Мій кабінет».\n'
             'Сохраните и передайте Александру. Пароль показан один раз.' % (login, password))
