@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 10.12, PATASKS-PROBE run 48540777334).
+"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 11.12, PATASKS-PROBE run 48680535872).
 
 The account's always-on list held, besides the CRM bot (266084), the connection monitor (270984) and the live
-autocreate loop (287615), one task left by the failed ADVADMIN install run: 287601 (ADVADMIN install 48510508273,
-stuck in Starting after the install transport timeout). It is fetched, compared exactly with the pinned description
-and command markers, deleted only on a match, and checked to be gone. Nothing else is touched: no file, site, CRM or
-other task.
+autocreate loop (287615), one task left by the failed ADVADMIN install run: 287625 (ADVADMIN install 48547505692,
+stuck in Starting after the install transport timeout, auto-restarting on the old R7 bundle). It is fetched, compared
+exactly with the pinned description and command markers, deleted only on a match, and checked to be gone. Deleting the
+always-on task stops the restart loop; it does NOT touch the on-disk install journal or the production files. Nothing
+else is touched: no file, site, CRM or other task.
 """
 import hashlib
 import json
@@ -20,7 +21,7 @@ PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = (BOT_ID, 270984)
 TARGETS = {
-    287601: ('ADVADMIN install 48510508273', '/advadmin_bootstrap.py', '--run 48510508273 --mode install'),
+    287625: ('ADVADMIN install 48547505692', '/advadmin_bootstrap.py', '--run 48547505692 --mode install'),
 }
 
 

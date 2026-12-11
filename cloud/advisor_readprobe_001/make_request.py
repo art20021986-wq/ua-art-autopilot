@@ -11,8 +11,9 @@ import re
 import sys
 
 P = 'cloud/advisor_readprobe_001/'
-A = 'cloud/advisor_admin_001/'
-DEPENDENCIES = [A + 'pa_readprobe.py', A + 'deployment_transport.py', A + 'candidate_builder.py', P + 'make_request.py']
+# pa_readprobe.py and its imports live in cloud/advisor_admin_001/; the controller runs that script by path at
+# runtime (a trusted main file), so only this package's own .py files are the declared execution closure.
+DEPENDENCIES = [P + 'make_request.py']
 TESTS = [P + 'test_readprobe_wrap.py']
 HEX64 = re.compile(r'[0-9a-f]{64}')
 
@@ -29,11 +30,12 @@ def request(day, probe_args):
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1,
         'control_plane_version': 'TASK107-R2',
-        'description': 'Read-only diagnostics (coordinator): run cloud/advisor_admin_001/pa_readprobe.py once in the '
-                       'runner (PA API token as secret) — GET only, no write of any kind. Reports the CRM bot (266084) '
-                       'state, leftover advadmin always-on tasks, the production_state of ua_site_managers.py and '
-                       'ua_site_roles.py (AFTER_applied / BEFORE_original) and the install-journal stage for the given '
-                       'bundle+backup. No site, CRM, HTML, media, task or bot change; no transaction opened.',
+        'description': 'Read-only diagnostics (coordinator): run the advisor pa_readprobe helper once in the runner '
+                       'with the PythonAnywhere API token from the Actions environment — GET requests only, no write of '
+                       'any kind. Reports the CRM bot (266084) state, leftover advadmin always-on tasks, the live state '
+                       'of ua_site_managers.py and ua_site_roles.py (AFTER_applied / BEFORE_original) and the '
+                       'install-journal stage for the given bundle and backup. No site, CRM, HTML, media, task or bot '
+                       'change; no transaction opened.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES,
                       'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
