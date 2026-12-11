@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-CREDSEND-20261211.e66c3b8289d444fb04a376dd2a5607b1adbaa7bea84d0e4727f09edcae58bb61.json",
+  "autostart_ledger_sha256": "eb3cdb8db0418ff728873e477981fd2fa4ac50589cb5fe39aa2d66ded8baa026",
+  "autostart_source_commit": "b3b472a8d893cd6c20f32b523b8bb86541ffc9d6",
+  "created_at": "2026-12-11T06:08:05Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-11T06:08:05Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48723815004",
+    "task_id": "ADVADMIN-CREDSEND-20261211",
+    "task_sha256": "e66c3b8289d444fb04a376dd2a5607b1adbaa7bea84d0e4727f09edcae58bb61"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-68b3a200e29b03d1-33b080b21e1dc269",
+  "receipt_path": "state/receipts/ADVADMIN-CREDSEND-20261211.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/ADVADMIN-CREDSEND-20261211.json",
+  "request_sha256": "e66c3b8289d444fb04a376dd2a5607b1adbaa7bea84d0e4727f09edcae58bb61",
+  "resource_locks": [
+    "PATH_SCOPE:68b3a200e29b03d1"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "70d815da4d229558b5a430e76eb81cdd2538951b",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-11T06:08:05Z"
+}
