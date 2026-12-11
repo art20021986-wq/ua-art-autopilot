@@ -39,7 +39,7 @@ PAUSE = 2
 MEMBER = re.compile(r'[0-9]{3,6}')  # the site's own test for an auction member number
 DIRECT = ('0010', '0120')
 DONE = ('ok', 'refused', 'captcha')
-DIAGNOSE = True  # one-off read-only deep member-catalog discovery (owner 11.12, authorized); off after
+DIAGNOSE = False  # off (diagnostics 03.12 + 11.12 done); flip True only for a one-off read-only probe
 
 
 class Stop(RuntimeError):
