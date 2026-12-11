@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "80282e6bf08642dc"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-11T07:32:47Z",
+      "class": "UNKNOWN",
+      "message": "R1 preview SMOKE out-of-scope; superseded by -R2",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "028b0eccbdd4739d"
     }
   ],
   "heartbeat_at": "2026-12-11T07:12:53Z",
@@ -42,6 +51,6 @@
   "source_commit": "b03e3bc97b44545fe02cc3cadbeff05d878d429b",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-11T07:18:17Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-11T07:32:47Z"
 }
