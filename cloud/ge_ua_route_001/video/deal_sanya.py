@@ -28,8 +28,8 @@ S.append(ph('<div class="bk">‹ Мой кабинет</div>' + step(2, '💳 О
     '<div class="b">3 × 850 $ — Киев, 1-я половина (50 %)<br>1 × 1 700 $ — Одесса, 100 %</div>'
     '<div class="th"><b><em>🧾</em>фото оплаты</b></div><div class="gb">✅ Подтвердить</div></div>'))
 # 2 номера маршрута
-S.append(ph('<div class="bk">‹ Оплаты</div>' + chip(2, 'ОПЛАТЫ') + '<div class="okb">✅ <b>Оплата подтверждена · 4 250 $</b><br>Номера маршрута — сами, по порядку оплаты:</div>' + ''.join(
-    f'<div class="clx">🔒 <b>{r}</b> · {c}<small>Поти → {d} · оплачено {p}</small></div>' for c, r, d, p in CARS) +
+S.append(ph('<div class="bk">‹ Оплаты</div>' + chip(2, 'ОПЛАТЫ') + '<div class="okb">✅ <b>Оплата подтверждена · 4 250 $</b><br>Подтверждено владельцем: <b>21 дек 2026, 11:05</b><br>Номера маршрута — сами, по порядку оплаты:</div>' + ''.join(
+    f'<div class="clx">🔒 <b>{r}</b> · {c}<small>Поти → {d} · оплачено {p} · 21 дек, 11:05</small></div>' for c, r, d, p in CARS) +
     '<div class="nb">Сане — уведомление в кабинет и в Telegram-группу.</div>'))
 # 3 главная
 S.append(ph('<div class="tb"><div><div class="hi" style="margin:0">Мой кабинет</div><div class="dt">Понедельник, 21 декабря</div></div><div class="bell">🔔<i>4</i></div></div>'
@@ -83,7 +83,7 @@ S.append(ph('<div class="bk">‹ Мой кабинет</div>' + step(6, '🔑 В
     '<div class="th"><b><em>🧾</em>фото оплаты</b></div><div class="gb">✅ Подтвердить оплату</div></div>'
     '<div class="pc"><div class="a"><span>Hyundai Tucson · UA-0024</span><span class="okk">к выдаче</span></div><div class="okl">✓ Одесса · оплачено полностью</div></div>'))
 # 14 выдано
-S.append(ph('<div class="bk">‹ Мой кабинет</div>' + step(6, '🔑 Выдача авто') + '<div class="okb">✓ <b>Саня · оплачено полностью · 6 800 $</b><br>✓ Разрешено к выдаче</div>' + ''.join(
+S.append(ph('<div class="bk">‹ Мой кабинет</div>' + step(6, '🔑 Выдача авто') + '<div class="okb">✓ <b>Саня · оплачено полностью · 6 800 $</b><br>✓ 2-я половина подтверждена: <b>29 дек 2026, 10:20</b><br>✓ Разрешено к выдаче</div>' + ''.join(
     f'<div class="pc"><div class="a"><span>{c} · {r}</span><span class="okk">✓ выдано</span></div><div class="okl">{d} · 🚗 Авто выдано</div></div>' for c, r, d, _ in CARS)))
 # 15 закрыть
 S.append(ph('<div class="bk">‹ Мой кабинет</div>' + step(6, '🔑 Выдача авто') + '<div class="grp">Все 4 машины выданы · оплачено полностью</div>'
