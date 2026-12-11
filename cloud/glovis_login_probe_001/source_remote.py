@@ -500,25 +500,40 @@ def diagnose(browser, data, secrets):
                            msg=clean((value.get('statusinfo') or {}).get('message')
                                      or (value.get('statusinfo') or {}).get('returnmsg') or '', secrets)))
 
+    def answer_of(text):
+        try:
+            return answer(text)
+        except Exception:
+            return {}, 'NOT_JSON'
+
     status, text = safe_get(browser, '/api/autoauction/selectAuctionHouseList.do')
+    value, _ = answer_of(text)
     rooms = []
-    try:
-        value, _ = answer(text)
-        for row in (value.get('data') or []):
-            rid = str(row.get('auctId') or '').strip()
-            if rid and rid not in rooms:
-                rooms.append(rid)
-    except Exception:
-        pass
-    for rid in (rooms or ['1100', '2100', '3100']):
-        for name in ('selectAuctNoList', 'selectAuctInfo', 'selectExhibitCarList'):
-            path = '/api/autoauction/%s.do' % name
-            s, t = safe_get(browser, path + '?auctId=' + urllib.parse.quote(rid))
-            record('room:' + rid, name, 'GET', s, t)
-            s, t = safe_post(browser, path, {'auctId': rid, 'searchAuctId': rid, 'auctRoomCd': rid,
-                                             'searchAuctRoomCd': rid, 'pageIndex': '1', 'searchPageUnit': '20'})
-            record('room:' + rid, name, 'POST', s, t)
-    return {'rooms': rooms, 'probes': probes}
+    for row in (value.get('data') or []):
+        rid = str(row.get('auctId') or '').strip()
+        if rid and rid not in rooms:
+            rooms.append(rid)
+    plan = []
+    for rid in (rooms or ['1100', '2100', '3100', '5100']):
+        s, t = safe_get(browser, '/api/autoauction/selectAuctNoList.do?auctId=' + urllib.parse.quote(rid))
+        value, code = answer_of(t)
+        record('room:' + rid, 'selectAuctNoList', 'GET', s, t)
+        for row in (value.get('data') or [])[:3]:
+            an = str(row.get('auctNo') or '').strip()
+            if an:
+                plan.append((rid, an))
+    # the real exhibited list is likely keyed by room + event together — try the sensible combos
+    for rid, an in plan[:8]:
+        for query in ('auctId=%s&auctNo=%s' % (rid, an), 'auctNo=%s&auctRoomCd=%s' % (an, rid),
+                      'auctNo=%s&auctId=%s' % (an, rid), 'auctNo=%s' % an):
+            s, t = safe_get(browser, '/api/autoauction/selectExhibitCarList.do?' + query)
+            value, code = answer_of(t)
+            rows = {k: shape(v, secrets) for k, v in lists(value).items()}
+            if any(r.get('count') for r in rows.values()):  # cars! keep the full shape + a sample
+                record('room:%s/auct:%s' % (rid, an), 'selectExhibitCarList', 'GET ' + query, s, t, cars=rows)
+                break
+            record('room:%s/auct:%s' % (rid, an), 'selectExhibitCarList', 'GET ' + query, s, t)
+    return {'rooms': rooms, 'plan': [list(x) for x in plan[:8]], 'probes': probes}
 
 
 def auction(browser, secrets):
