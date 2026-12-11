@@ -1,0 +1,67 @@
+{
+  "probe": {
+    "advadmin_tasks": [],
+    "advisor_issued": null,
+    "bot": {
+      "command_matches": true,
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    "install_journal": {
+      "mode": "install",
+      "result": {
+        "crm_resume": {
+          "enabled": true,
+          "id": 266084,
+          "state": "running"
+        },
+        "crm_unchanged": true,
+        "installed": true,
+        "preservation_scope": "WHILE_BOT_PAUSED_UNDER_WRITER_LOCKS",
+        "protected_data_sha256": "7a2a1fa03e992f7604d2e609d7f2ddc8e7428e775d72f490e1f01ef6fbbfcd72",
+        "protected_files_unchanged": true,
+        "status": "PASS"
+      },
+      "stage": "FINISHED"
+    },
+    "production_files": [
+      {
+        "applied_markers": {
+          "def create_login(": true,
+          "def login_key(": true
+        },
+        "bytes": 6467,
+        "name": "ua_site_managers.py",
+        "present": true,
+        "sha256": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
+      },
+      {
+        "applied_markers": {
+          "FIXED_ADMINS = ('aleksandr',)": true,
+          "or phone in FIXED_ADMINS": true
+        },
+        "bytes": 6979,
+        "name": "ua_site_roles.py",
+        "present": true,
+        "sha256": "84065fd1146c417a6cce3f6fda421da8d795591dc027ea19259bc237cd698bed"
+      }
+    ],
+    "production_state": {
+      "ua_site_managers.py": "AFTER_applied",
+      "ua_site_roles.py": "AFTER_applied"
+    },
+    "read_only": true,
+    "reference": {
+      "managers_after_sha256": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38",
+      "managers_before_sha256": "bf4e7b675b82380bcc40c5265566ca69a4d47be2ad2689b71802c4a25ad5662f"
+    },
+    "wrote_anything": false
+  },
+  "probe_args": [
+    "f35c5972f5fa9f435840672fb66624433d15dd1e0878b83d758d8d07adcf704d",
+    "3bb849761d4185e3de96561d621605e674ba4d62cac9e80e3cdc497a1842888b"
+  ],
+  "run_id": "48683858787",
+  "task_id": "ADVADMIN-READPROBE-20261211-R2"
+}
