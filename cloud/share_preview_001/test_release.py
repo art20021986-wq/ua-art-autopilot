@@ -16,7 +16,7 @@ FIX = HERE/'fixtures'
 
 
 def source():
-    return {candidate_builder.WEB: (FIX/'ua_auction_web.py').read_bytes(),
+    return {candidate_builder.WEB: (FIX/'ua_auction_web.txt').read_bytes(),
             candidate_builder.SCRIPT: (FIX/'video'/'order'/'lot-share.js').read_bytes()}
 
 
