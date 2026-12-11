@@ -5,7 +5,7 @@
 меняется — вход, сессия и «действовать за любого» уже идут через managers.* и роли.
 """
 # Одно место для имён задач: make_release.py пишет запросы, контроллер принимает только эти.
-PREVIEW_TASK = 'ADVADMIN-PREFLIGHT-20261211-R9B'
+PREVIEW_TASK = 'ADVADMIN-PREFLIGHT-20261211-R9C'
 INSTALL_TASK = 'ADVADMIN-INSTALL-20261211'
 PACKAGE = 'cloud/advisor_admin_001'
 PREFIX = 'advadmin'
