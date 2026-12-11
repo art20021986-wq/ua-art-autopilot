@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "6dd98f5076ac6002650fd8f7f155d8041dabcae176b631f48e9e31ae4698e43f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-11T08:57:56Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 48745242561",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "477f633c7887627a"
+    }
+  ],
   "heartbeat_at": "2026-12-11T08:38:30Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -69,7 +80,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "8156e62b92355a7906adb257461254c3026aad6deecf787b4c2b69ecbd13ad38",
     "file_sha256": {
@@ -86,5 +97,5 @@
       "cloud/home_japan_soon_001/test_edit_home.py": "e6dee7cad8277ea152ed706a882120b87228fa4fff4c256a48446fc2936c49dc"
     }
   },
-  "updated_at": "2026-12-11T08:53:14Z"
+  "updated_at": "2026-12-11T08:57:56Z"
 }
