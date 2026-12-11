@@ -30,7 +30,7 @@ DEPENDENCIES = [P + n for n in ('cabinet_manager.py', 'cabinet_search.py', 'cand
 TESTS = [P + n for n in ('test_deployment.py', 'test_search_collapse.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # The owner's words in this chat, filled in when the owner says «Да» to the install (event uuid; coordinator «можно»).
-APPROVAL = 'PENDING'
+APPROVAL = ('2026-12-11, CABINET-SEARCH-V2, pictures «Картинка 1-5» in chat (session_012KEXaaRHoKmBhGti8q55kb): owner «Да» to «Выкладываем на сайт по этим картинкам (1–5)?»; coordinator «слот чист».')
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
