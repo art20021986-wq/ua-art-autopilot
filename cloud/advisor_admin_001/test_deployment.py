@@ -50,9 +50,9 @@ def test_orphan_ignores_our_own_run_and_the_bot():
 def test_orphan_degrades_when_listing_fails():
     _StubAPI(dt.TransportError('NETWORK_URLError')).assert_no_orphan('9999')  # no raise
 
-# Live managers version (confirmed on preview R3): autosearch_004 copy. Two known roles shapes to prove the edit is
-# version-agnostic: cabinet_fix_001 (with is_owner/label) and autosearch_008 (without).
-MANAGERS_LIVE = ROOT / 'cloud' / 'autosearch_004' / 'ua_site_managers.py'
+# R9' доустановка: живой прод managers уже = целевому «после» = файлу пакета (sha d328e6bc, = пин). Две известные
+# ДО-формы roles, чтобы правка была версионно-независимой: cabinet_fix_001 (с is_owner/label) и autosearch_008 (без).
+MANAGERS_LIVE = HERE / 'ua_site_managers.py'
 ROLES_SHAPES = {
     'cabinet_fix_001': ROOT / 'cloud' / 'cabinet_fix_001' / 'ua_site_roles.py',
     'autosearch_008': ROOT / 'cloud' / 'autosearch_008' / 'ua_site_roles.py',
@@ -81,6 +81,22 @@ def test_build_managers_full_and_roles_edit_on_each_shape():
         assert 'return phone in admins() or phone in FIXED_ADMINS' in roles, name
         assert 'return phone in admins()\n\n' not in roles.replace('or phone in FIXED_ADMINS', 'X'), name
         compile(candidate['ua_site_roles.py'], 'ua_site_roles.py', 'exec')
+
+
+def test_roles_edit_is_idempotent_when_already_applied():
+    before = ROLES_SHAPES['autosearch_008'].read_bytes()
+    after = er.build(before)  # BEFORE -> AFTER (anchor applied once)
+    assert after != before and b"FIXED_ADMINS = ('aleksandr',)" in after
+    assert er.build(after) == after  # idempotent: applying on an already-applied file changes nothing
+
+
+def test_build_is_noop_when_prod_already_after():
+    # R9' доустановка: живой прод уже в целевом «после» -> candidate == source (before==after), нулевой diff.
+    managers_after = MANAGERS_LIVE.read_bytes()
+    roles_after = er.build(ROLES_SHAPES['autosearch_008'].read_bytes())
+    candidate = cb.build({'ua_site_managers.py': managers_after, 'ua_site_roles.py': roles_after}, {})
+    assert candidate['ua_site_managers.py'] == managers_after
+    assert candidate['ua_site_roles.py'] == roles_after
 
 
 def test_managers_input_hash_guard():
