@@ -369,8 +369,7 @@ class CandidateTests(unittest.TestCase):
 
 class SmokeVerdictTests(unittest.TestCase):
     GOOD = {'first': '200 OK', 'second': {'error': 'limit'}, 'stranger': {'error': 'no_group'}, 'colours': [True, False],
-            'meanings': True, 'wait': True, 'form': [1, 1, True], 'edited': ['200 OK', True, 50000, True],
-            'deleted': ['200 OK', 0]}
+            'form': [1, 1, True], 'edited': ['200 OK', True, 50000, True], 'deleted': ['200 OK', 0]}
 
     def run_smoke(self, value, page):
         result = SimpleNamespace(returncode=0, stdout=json.dumps(value) + '\n', stderr='')
@@ -386,8 +385,8 @@ class SmokeVerdictTests(unittest.TestCase):
 
     def test_the_real_built_page_passes_and_a_failure_is_named(self):
         self.assertTrue(self.run_smoke(dict(self.GOOD), self.page())['cabinet'])
-        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:second,wait:'):
-            self.run_smoke(dict(self.GOOD, second={'error': 'none'}, wait=False), self.page())
+        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:edited,second:'):
+            self.run_smoke(dict(self.GOOD, second={'error': 'none'}, edited=['200 OK', False, 50000, True]), self.page())
 
     def test_old_page_fails(self):
         with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:cabinet:'):
