@@ -188,10 +188,10 @@ S['archc'] = ('UA-0001 · история', '<div class="tl3">Toyota RAV4 · UA-0
 # ── статистика
 S['stat'] = ('Статистика', title('', '📊 Статистика', 'Мультимодальные маршруты за период') +
     '<div class="chips"><span>Месяц</span><span class="on">с 01.11 по 17.12</span><span>Свой период</span></div>'
-    '<div class="big"><div><b>7</b>маршрутов всего</div><div><b>2</b>закрыто</div><div><b>4</b>не закрыто<br>(в пути, раскрытие)</div><div><b>1</b>формируется</div>'
-    '<div><b>30</b>машин</div><div><b>15,5</b>дней в среднем</div></div>' + f'<div class="ad"{g("statb")}>📄 Отчёт за период</div>')
-S['statb'] = ('Отчёт за период', '<div class="tl3">📄 Отчёт · 01.11 – 17.12</div><table class="tbl"><tr><th>Маршрут</th><th>авто</th><th>статус</th><th>дней</th></tr>' + ''.join(
-    f'<tr><td>№ {n}</td><td>{k}</td><td>{s}</td><td>{t}</td></tr>' for n, s, d, t, k, c in R) + '<tr><th>Итого</th><th>30</th><th>2 закрыто</th><th>15,5</th></tr></table>'
+    '<div class="big"><div><b>7</b>мультимодальных маршрутов всего</div><div><b>2</b>маршрута закрыто</div><div><b>4</b>маршрута не закрыто: 3 в пути, 1 на раскрытии</div><div><b>1</b>маршрут формируется (ещё не отправлен)</div>'
+    '<div><b>30</b>машин во всех маршрутах</div><div><b>15,5</b>дней в среднем от приёма авто до раскрытия контейнера</div></div>' + f'<div class="ad"{g("statb")}>📄 Отчёт за период</div>')
+S['statb'] = ('Отчёт за период', '<div class="tl3">📄 Отчёт · 01.11 – 17.12</div><table class="tbl"><tr><th>Маршрут</th><th>машин</th><th>статус</th><th>дней в пути</th></tr>' + ''.join(
+    f'<tr><td>№ {n}</td><td>{k}</td><td>{s}</td><td>{t}</td></tr>' for n, s, d, t, k, c in R) + '<tr><th>Итого 7 маршрутов</th><th>30 машин</th><th>2 закрыто</th><th>15,5 в среднем</th></tr></table>'
     '<div class="nb">Минимальный отчёт. Что добавить — скажете.</div>')
 # ── сборка
 screens = ''.join(f'<section class="scr" id="{k}" data-title="{H.escape(t)}"><div class="ph cxp">{HD}{b}</div></section>' for k, (t, b) in S.items())
