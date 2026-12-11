@@ -22,6 +22,9 @@ DESCRIPTIONS = {
            'manager Oleg, and binds via alerts.link_group. Any client not on Telegram / blocked by privacy is skipped '
            'and leaves no partial group. The live bot job then delivers the approved greeting + request echo + cars. '
            'At most 5 per run. PII-safe.',
+    'diag': 'Read-only diagnostics: upload the creator and run it once in diag mode — reports, per bound client '
+            '(ids/booleans/counts only, no names/phones/titles), whether the title is the approved «· UA ART» or the '
+            'old one, request/welcome state, and group membership (work account / bot / Oleg) where visible. No writes.',
     'install': 'Go live: upload the creator, install the PERMANENT hourly scheduled task (idempotent — replaces any '
                'earlier copy), and run one immediate real pass. From then on the host creates every new client\'s '
                'group by itself each hour (work account + bot admin + client + manager Oleg best-effort + direct '
@@ -34,7 +37,7 @@ def sha(path):
 
 
 def request(day, mode):
-    assert mode in ('dryrun', 'run', 'install'), mode
+    assert mode in ('dryrun', 'run', 'install', 'diag'), mode
     task = 'AUTOCREATE-' + day
     value = {
         'ai_requested': False, 'autocreate_mode': mode, 'changed_paths': [P + day + '.json'], 'complexity': 1,
@@ -44,7 +47,7 @@ def request(day, mode):
                       'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
                       'receipt_path': 'state/receipts/%s.json' % task, 'test_paths': TESTS, 'timeout_seconds': 900},
-        'production_required': False, 'read_only': mode == 'dryrun', 'requested_min_class': 'STANDARD',
+        'production_required': False, 'read_only': mode in ('dryrun', 'diag'), 'requested_min_class': 'STANDARD',
         'storage_required_bytes': 33554432, 'task_id': task,
         'title': 'Auto group creator — ' + mode}
     path = 'tasks/requests/%s.json' % task

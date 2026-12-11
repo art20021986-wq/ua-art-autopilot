@@ -195,6 +195,63 @@ async def run(alerts=None, work=None, text=None, dry_run=True, limit=MAX_PER_RUN
     return report
 
 
+async def diagnose(alerts=None, work=None, text=None):
+    """Read-only, PII-safe per-linked-client state: title suffix correctness, request/welcome state, and (where the work
+    account is a member) group membership. No writes. Lets us see exactly why welcome/title/Oleg differ, without leaking
+    names/phones/titles — booleans/counts/ids only."""
+    if alerts is None:
+        alerts, work, text = _modules()
+    linked = alerts.linked()
+    rows = []
+    for client in linked:
+        reqs = alerts.requests(contact_id=client['id'])
+        title = str(client.get('chat_title') or '')
+        rows.append({'id': client['id'], 'is_purchase': alerts.is_purchase(client),
+                     'request_count': len(reqs), 'unwelcomed': sum(1 for r in reqs if not r.get('welcomed')),
+                     'title_ok': title.endswith('· UA ART'),
+                     'title_old': ('Автоподбор' in title) or ('Автопідбір' in title),
+                     'chat_id': client.get('chat_id')})
+    out = {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+           'linked_count': len(linked), 'eligible_count': len(eligible(alerts)),
+           'quiet_now': bool(text.quiet()) if hasattr(text, 'quiet') else None, 'clients': rows, 'status': 'PASS'}
+    # membership (only for groups the work account is actually in)
+    session = work._load().get('session')
+    if session:
+        from telethon import functions
+        client_tg = work._client(session)
+        await client_tg.connect()
+        try:
+            bot = await client_tg.get_entity(work.BOT)
+            try:
+                oleg = await client_tg.get_entity(MANAGER_USERNAME)
+                oleg_id = oleg.id
+            except Exception:
+                oleg_id = None
+            seen = {}
+            async for dialog in client_tg.iter_dialogs(limit=400):
+                try:
+                    eid = int(dialog.entity.id)
+                    if getattr(dialog, 'is_group', False):
+                        seen[-eid] = dialog.entity
+                        seen[-(10 ** 12 + eid)] = dialog.entity
+                except Exception:
+                    continue
+            for row in rows:
+                entity = seen.get(row['chat_id'])
+                row['work_in_group'] = entity is not None
+                if entity is not None:
+                    try:
+                        ids = await _members(client_tg, functions, entity.id)
+                        row['member_count'] = len(ids)
+                        row['bot_in'] = bot.id in ids
+                        row['oleg_in'] = (oleg_id in ids) if oleg_id else None
+                    except Exception as error:
+                        row['members_error'] = type(error).__name__
+        finally:
+            await client_tg.disconnect()
+    return out
+
+
 def _write_log(report):
     try:
         history = json.loads(LOG.read_text(encoding='utf-8')) if LOG.exists() else []
@@ -225,7 +282,7 @@ def _loop(seconds):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('dryrun', 'real'), default='real')
+    parser.add_argument('--mode', choices=('dryrun', 'real', 'diag'), default='real')
     parser.add_argument('--run', default='')          # set by the autopilot one-shot probe (writes a receipt)
     parser.add_argument('--limit', type=int, default=MAX_PER_RUN)
     parser.add_argument('--loop', type=int, default=0)   # >0: run forever every N sec (always-on). No CPU cap.
@@ -235,7 +292,10 @@ def main():
         return 0
     resource.setrlimit(resource.RLIMIT_CPU, (170, 180))
     try:
-        report = asyncio.run(asyncio.wait_for(run(dry_run=(args.mode == 'dryrun'), limit=max(1, args.limit)), 230))
+        if args.mode == 'diag':
+            report = asyncio.run(asyncio.wait_for(diagnose(), 230))
+        else:
+            report = asyncio.run(asyncio.wait_for(run(dry_run=(args.mode == 'dryrun'), limit=max(1, args.limit)), 230))
     except Exception as error:
         report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
     report.setdefault('mode', args.mode)

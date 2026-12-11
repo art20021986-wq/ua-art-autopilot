@@ -23,7 +23,7 @@ PACKAGE = 'cloud/group_autocreate_001'
 ROOT = Path(__file__).resolve().parents[2]
 SECRET = re.compile(r'-----BEGIN|private_key"|\d{5,}:[A-Za-z0-9_-]{30,}|'
                     r'(?:password|passwd|passphrase|pwd|secret|api_key|token)\s*[:=]\s*\S')
-MODES = ('dryrun', 'run', 'install')
+MODES = ('dryrun', 'run', 'install', 'diag')
 
 
 class ProbeError(RuntimeError):
@@ -81,7 +81,8 @@ def execute(env, *, root=None, api=None):
             report['permanent_task_id'] = install_permanent(api)
         report.update(run_oneshot(api, 'real', run_id))         # one immediate pass so results are visible now
     else:
-        report.update(run_oneshot(api, 'dryrun' if mode == 'dryrun' else 'real', run_id))
+        creator_mode = {'dryrun': 'dryrun', 'diag': 'diag', 'run': 'real'}[mode]
+        report.update(run_oneshot(api, creator_mode, run_id))
     writes = mode in ('run', 'install')
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))

@@ -108,7 +108,7 @@ def _schedule_command(mode, run_id=None):
 
 def run_oneshot(api, mode, run_id, now=None):
     """Create a throwaway hourly task that runs creator.py once with --run, poll its receipt, then delete the task."""
-    if mode not in ('dryrun', 'real') or not re.fullmatch(r'[0-9]+', run_id):
+    if mode not in ('dryrun', 'real', 'diag') or not re.fullmatch(r'[0-9]+', run_id):
         raise TransportError('RUN_IDENTITY')
     receipt = INBOX + '/runs/' + run_id + '/receipt-probe.json'
     prior = api.file(receipt, missing=True)
