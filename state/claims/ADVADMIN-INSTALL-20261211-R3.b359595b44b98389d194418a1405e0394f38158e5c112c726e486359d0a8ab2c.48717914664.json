@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "58c378205a83c14d185892803798cc741c8872a62b5d5d07ffdfd10cdf98615d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T05:14:59Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-11T05:33:18Z",
+  "heartbeat_at": "2026-12-11T05:33:18Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "48717914664",
     "task_id": "ADVADMIN-INSTALL-20261211-R3",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 553.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 292.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-48717914664-b359595b44b98389",
   "production_transaction_path": "state/transactions/ADVADMIN-INSTALL-20261211-R3.b359595b44b98389d194418a1405e0394f38158e5c112c726e486359d0a8ab2c.48717914664.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-32769297609bc3c8-dc4a753f0b0f480c",
   "receipt_path": "state/receipts/ADVADMIN-INSTALL-20261211-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "aced954ec15c024280714ff218b3c41dfe1901b7853d16972abedfee9528ca42",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/ADVADMIN-INSTALL-20261211-R3.json",
   "request_sha256": "b359595b44b98389d194418a1405e0394f38158e5c112c726e486359d0a8ab2c",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "8e2dbb33ba52bfa2849df8a61168dec6fdc6357f7b70caa6d43f8655aa47cc75",
     "file_sha256": {
@@ -87,5 +110,5 @@
       "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
     }
   },
-  "updated_at": "2026-12-11T05:14:59Z"
+  "updated_at": "2026-12-11T05:33:18Z"
 }
