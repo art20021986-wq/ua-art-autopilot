@@ -3,8 +3,10 @@
 Changes two files only: ua_site_managers.py (a manager login may be a login-name; client logins stay phone-only) and
 ua_site_roles.py (FIXED_ADMINS: a login with full rights that site_admins.json refresh never clears). After a finished
 install, once: the «aleksandr» login is ensured (unblocked) with его own new random password generated on the server —
-nothing secret is in the repo/package; the plaintext is sent only to the owner's private CRM-bot chat (the owner's own
-login and password are not touched). No crm.db row, no HTML, no client record, no other code changes.
+nothing secret is in the repo/package. The plaintext is written only to a transient 0600 credential file inside the
+inbox package (never to the CRM bot, never to the install receipt, never to the repo); the operator reads it read-only,
+hands the login to the owner in chat, then deletes it. The owner's own login and password are not touched. No crm.db
+row, no HTML, no client record, no other code changes.
 """
 import argparse
 import datetime
@@ -417,59 +419,53 @@ def installed(run_id, expected_plan, backup_sha):
 
 
 # After a finished install, once: ensure the «aleksandr» login exists and is unblocked with его ОWN new random password,
-# generated here on the server. Nothing secret is in the repo/package. The plaintext is sent only to the owner's private
-# CRM-bot chat (owner's own login/password are not touched). A retry never issues twice — the once-marker lives next to
-# the backup; stdout carries no password (only login and how many owner chats got it).
+# generated here on the server. Nothing secret is in the repo/package. The plaintext is written only to a transient 0600
+# credential file inside the inbox package (NOT the CRM bot, NOT the receipt, NOT the repo); the operator reads it
+# read-only, delivers the login to the owner in chat, then deletes it (owner's own login/password are not touched). A
+# retry never issues twice — the once-marker lives next to the backup; stdout and the marker carry no password.
 ISSUE = r"""
-import json, sys, urllib.parse, urllib.request
-root = sys.argv[1]
+import json, pathlib, sys
+root, credfile = sys.argv[1], sys.argv[2]
 sys.path.insert(0, root)
-import db, ua_site_managers as m
+import ua_site_managers as m
 login, surname, name = %r, %r, %r
-owners = [int(i) for i in db.staff_ids_by_role(db.ROLE_OWNER)]
-if not owners:
-    raise SystemExit('NO_OWNER_CHAT')
 if m.get(login) is None:
-    _, password = m.create_login(login, surname, name)
+    _rec, password = m.create_login(login, surname, name)
 else:
     password = m.reset_password(login)
 m.set_blocked(login, False)
-site = 'https://www.uaart.com.ua/video/kabinet.html'
-lines = ['\U0001F511 <b>Вход «Советник» (Александр)</b>', '',
-         'Логин: <b>%s</b>' % login, 'Пароль: <code>%s</code>' % password, '',
-         'Вход: %s → «Вхід для клієнтів» → «Мій кабінет».' % site,
-         'Пароль показан один раз — сохраните и передайте Александру.']
-token = open(root + '/team_token.txt', encoding='utf-8').read().strip()
-sent = 0
-for chat in owners:
-    data = urllib.parse.urlencode({'chat_id': chat, 'text': '\n'.join(lines), 'parse_mode': 'HTML',
-                                   'disable_web_page_preview': 'true'}).encode()
-    try:
-        with urllib.request.urlopen('https://api.telegram.org/bot%s/sendMessage' % token, data, timeout=20) as answer:
-            sent += json.loads(answer.read()).get('ok') is True
-    except Exception as error:
-        sys.stderr.write('SEND:%s\n' % type(error).__name__)
+path = pathlib.Path(credfile)
+path.parent.mkdir(parents=True, exist_ok=True)
+tmp = path.with_name(path.name + '.tmp')
+tmp.write_text(json.dumps({'login': login, 'password': password}, ensure_ascii=False), encoding='utf-8')
+tmp.chmod(0o600)
+tmp.replace(path)
 rec = m.get(login)
-print(json.dumps({'login': login, 'ensured': bool(rec and not rec['blocked']), 'owners': len(owners), 'sent': sent}))
+print(json.dumps({'login': login, 'issued': bool(rec and not rec['blocked']), 'delivered_via': 'inbox_credential_file'}))
 """
 
 
 def issue(backup_sha):
     # Post-install side step: NEVER raises. The install is already FINISHED and verified; a failure here must not stop
     # main() from writing the receipt (a missing receipt makes the transport time out and needlessly roll back a good
-    # install). Any error is captured into the returned dict and surfaced in the receipt for the operator to retry.
+    # install). The plaintext password is written ONLY to a transient 0600 credential file inside the inbox package
+    # (advisor_credential.json next to the once-marker): never to the CRM bot, never to this receipt, never to the repo.
+    # The operator reads that file read-only, delivers the login to the owner in chat, then deletes it. The marker and
+    # the returned dict carry login + status ONLY (no plaintext).
     marker = HERE/'backups'/backup_sha/'advisor_issued.json'
     try:
         if marker.exists():  # once per install: a retry never issues a new password
             return json.loads(read(marker))
+        cred = HERE/'backups'/backup_sha/'advisor_credential.json'
         script = ISSUE % (ADMIN_LOGIN, ADMIN_SURNAME, ADMIN_NAME)
-        result = subprocess.run(['python3.10', '-B', '-c', script, str(ROOT)], capture_output=True, text=True,
-                                timeout=120, check=False, cwd=str(ROOT))
+        result = subprocess.run(['python3.10', '-B', '-c', script, str(ROOT), str(cred)], capture_output=True,
+                                text=True, timeout=120, check=False, cwd=str(ROOT))
         if result.returncode != 0:
             value = {'issued': False, 'error': (result.stderr.strip().splitlines() or [''])[-1][-200:]}
         else:
             out = result.stdout.strip().splitlines()
-            value = dict(json.loads(out[-1]), issued=True) if out else {'issued': False, 'error': 'ISSUE_NO_OUTPUT'}
+            value = dict(json.loads(out[-1]), issued=True, credential_path=str(cred)) if out \
+                else {'issued': False, 'error': 'ISSUE_NO_OUTPUT'}
         atomic(marker, canonical(value))
         return value
     except Exception as error:
