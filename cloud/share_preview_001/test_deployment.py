@@ -337,7 +337,7 @@ class SmokeTests(unittest.TestCase):
         fixtures = Path(__file__).resolve().parent/'fixtures'
         (root/'video'/'order').mkdir(parents=True, exist_ok=True)
         (root/'video'/'japan').mkdir(parents=True, exist_ok=True)
-        (root/'ua_auction_web.py').write_bytes((fixtures/'ua_auction_web.py').read_bytes())
+        (root/'ua_auction_web.py').write_bytes((fixtures/'ua_auction_web.txt').read_bytes())
         (root/'video'/'order'/'lot-share.js').write_bytes((fixtures/'video'/'order'/'lot-share.js').read_bytes())
         (root/'video'/'japan'/'lots.json').write_bytes((fixtures/'video'/'japan'/'lots.json').read_bytes())
         for name in ('start_safe.py', 'run_all.py', 'team_bot.py', 'lead_bot.py', 'db.py', 'publication_fence.py',
