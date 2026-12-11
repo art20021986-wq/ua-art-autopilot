@@ -30,10 +30,52 @@ import sys
 import time
 
 HOME = Path('/home/Carix')
-MANAGER_USERNAME = 'Beetle204'   # Oleg (manager): added best-effort when his Telegram privacy allows (owner 10.12)
-MAX_PER_RUN = 5                  # cap groups created per run; the rest are handled on the next hourly run
+MANAGER_USERNAME = 'Beetle204'   # Oleg (manager): added when his Telegram privacy allows (owner 10.12)
+MAX_PER_RUN = 2                  # gentle: at most 2 group creations per run; the rest wait for the next run
+PAUSE = 4                        # seconds between Telegram operations (flood-safety)
+RETRY_BACKOFF = 6 * 3600         # do not re-attempt a client that just failed to create for this long (anti-flood)
 LOG = HOME / 'uaart_autocreate_log.json'   # last runs' PII-safe reports (host-only, not committed)
 LOG_KEEP = 20
+STATE = HOME / 'uaart_autocreate_state.json'  # {flood_until: epoch, attempts: {id: epoch}} — anti-flood memory
+
+
+def _load_state():
+    try:
+        return json.loads(STATE.read_text(encoding='utf-8'))
+    except Exception:
+        return {'flood_until': 0, 'attempts': {}}
+
+
+def _save_state(state):
+    try:
+        tmp = STATE.with_suffix('.tmp')
+        tmp.write_text(json.dumps(state), encoding='utf-8')
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, STATE)
+    except Exception:
+        pass
+
+
+def _flood_from_log():
+    """If the loop's log shows a recent FloodWait we have not yet recorded in state, derive flood_until from it so the
+    creator waits it out instead of making another CreateChat attempt during an active ban. Returns an epoch or 0."""
+    try:
+        history = json.loads(LOG.read_text(encoding='utf-8')) if LOG.exists() else []
+    except Exception:
+        return 0
+    best = 0
+    for entry in history[-12:]:
+        err = str(entry.get('error') or '')
+        match = re.search(r'wait of (\d+) seconds', err)
+        at = entry.get('at')
+        if match and at:
+            try:
+                base = datetime.datetime.strptime(at, '%Y-%m-%dT%H:%M:%SZ').replace(
+                    tzinfo=datetime.timezone.utc).timestamp()
+                best = max(best, base + int(match.group(1)))
+            except Exception:
+                continue
+    return best
 
 
 def _modules():
@@ -91,7 +133,51 @@ async def _members(client_tg, functions, chat_id):
     return {p.user_id for p in full.full_chat.participants.participants}
 
 
-async def create_one(client_tg, functions, types, bot, client, alerts):
+async def lock_group(client_tg, functions, types, chat_entity, out):
+    """Make the group read-only for members (owner 11.12): they can't send messages/media/etc. and can't start calls
+    (voice chats stay admin-only). Admins (work account, bot, manager) are unaffected. Best-effort — never fatal."""
+    try:
+        banned = types.ChatBannedRights(
+            until_date=0, send_messages=True, send_media=True, send_stickers=True, send_gifs=True,
+            send_games=True, send_inline=True, embed_links=True, send_polls=True, change_info=True,
+            invite_users=True, pin_messages=True)
+        await client_tg(functions.messages.EditChatDefaultBannedRightsRequest(peer=chat_entity, banned_rights=banned))
+        out['locked'] = True
+    except Exception as error:
+        out['lock_error'] = type(error).__name__
+
+
+def send_welcome(alerts, text, client, out):
+    """Send the approved welcome (UA-TEXTS greeting + the client's request echo) once via the client bot's Bot API, then
+    mark the request welcomed so the bot's own job will not re-send. Immediate — not gated by quiet hours."""
+    reqs = alerts.requests(contact_id=client['id'])
+    req = next((r for r in reqs if not r.get('welcomed')), None)
+    if req is None:
+        out['welcome_sent'] = False
+        return
+    try:
+        import ua_lot_alerts_bot as alerts_bot
+        name = alerts_bot._greet(client)
+    except Exception:
+        name = (str(client.get('name') or '').split() or [''])[0]
+    try:
+        import urllib.request as _u
+        import urllib.parse as _up
+        token = (HOME / 'bot_token.txt').read_text(encoding='utf-8').strip()
+        body = text.welcome(name, req['criteria'], True, alerts.is_purchase(client), False)
+        data = _up.urlencode({'chat_id': str(client['chat_id']), 'text': body, 'parse_mode': 'HTML',
+                              'disable_web_page_preview': 'true'}).encode()
+        with _u.urlopen(_u.Request('https://api.telegram.org/bot%s/sendMessage' % token, data=data), timeout=25) as r:
+            ok = json.loads(r.read().decode('utf-8', errors='replace')).get('ok')
+        out['welcome_sent'] = bool(ok)
+        if ok:
+            alerts.mark_welcomed(req['id'])
+            out['marked_welcomed'] = True
+    except Exception as error:
+        out['welcome_error'] = type(error).__name__
+
+
+async def create_one(client_tg, functions, types, bot, client, alerts, text=None):
     """Create + bind ONE client's group. Returns (report, bound_bool). Never raises; leaves no partial group behind."""
     out = {'id': client['id']}
     title = title_for(client)
@@ -142,17 +228,59 @@ async def create_one(client_tg, functions, types, bot, client, alerts):
     except Exception as error:
         out['manager_added'] = False
         out['manager_error'] = type(error).__name__
+    # make the group read-only for members (no writing, no calls) — owner 11.12
+    await lock_group(client_tg, functions, types, new_chat, out)
     # BIND directly through the proper CRM path (exactly what start_link does): rotate a fresh code, link the group
     code = alerts.link_code(client['id'])
     alerts.link_group(code, botapi, title)
     fresh = alerts.contact(client['id'])
     out['bound'] = (fresh.get('chat_id') == botapi)
+    # send the approved welcome (greeting + request echo) immediately, not gated by quiet hours
+    if out['bound'] and text is not None:
+        send_welcome(alerts, text, fresh, out)
     # tidy: drop the temporary imported contact (the client stays in the group regardless)
     try:
         await client_tg(functions.contacts.DeleteContactsRequest(id=[user]))
     except Exception:
         pass
     return out, bool(out['bound'])
+
+
+async def maintain_one(client_tg, functions, types, bot, oleg_id, client, alerts, text, entity):
+    """Bring one EXISTING linked group (work account is a member) to the approved state, acting only where needed so it
+    is a no-op in steady state: add the manager Oleg if missing, lock the group read-only if not locked, fix the title,
+    and send the approved welcome if a request is still un-welcomed. Returns a PII-safe per-group report."""
+    out = {'id': client['id']}
+    try:
+        full = await client_tg(functions.messages.GetFullChatRequest(entity.id))
+        members = {p.user_id for p in full.full_chat.participants.participants}
+        banned = getattr(full.full_chat, 'default_banned_rights', None)
+    except Exception as error:
+        return {**out, 'maintain_error': type(error).__name__}
+    # 1) manager Oleg
+    if oleg_id and oleg_id not in members:
+        try:
+            await client_tg(functions.messages.AddChatUserRequest(chat_id=entity.id,
+                            user_id=await client_tg.get_entity(MANAGER_USERNAME), fwd_limit=0))
+            out['oleg_added'] = oleg_id in await _members(client_tg, functions, entity.id)
+        except Exception as error:
+            out['oleg_error'] = type(error).__name__
+    # 2) read-only lock (only if not already locked)
+    if not (banned and getattr(banned, 'send_messages', False)):
+        await lock_group(client_tg, functions, types, entity, out)
+    # 3) title
+    desired = title_for(client)
+    if (getattr(entity, 'title', '') or '') != desired:
+        try:
+            await client_tg(functions.messages.EditChatTitleRequest(chat_id=entity.id, title=desired))
+            alerts.set_group(client['id'], title=desired)
+            out['renamed'] = True
+        except Exception as error:
+            out['rename_error'] = type(error).__name__
+    # 4) welcome if still un-welcomed
+    if any(not r.get('welcomed') for r in alerts.requests(contact_id=client['id'])):
+        send_welcome(alerts, text, client, out)
+    return out
 
 
 def _base_report(alerts, dry_run, limit):
@@ -163,31 +291,83 @@ def _base_report(alerts, dry_run, limit):
 
 
 async def run(alerts=None, work=None, text=None, dry_run=True, limit=MAX_PER_RUN):
-    """Scan eligible clients and, unless dry_run, create + bind a group for up to `limit` of them."""
+    """Scan eligible clients and, unless dry_run, create + bind a group for up to `limit` of them. Anti-flood: honour a
+    standing Telegram FloodWait, back off a client that just failed to create, and stop the cycle the moment a
+    FloodWait is raised (never hammer CreateChat)."""
     if alerts is None:
         alerts, work, text = _modules()
     report, targets = _base_report(alerts, dry_run, limit)
     if dry_run:
         report['status'] = 'PASS'
         return report
+    now = time.time()
+    state = _load_state()
+    flood_until = max(float(state.get('flood_until', 0) or 0), _flood_from_log())
+    if flood_until > float(state.get('flood_until', 0) or 0):
+        state['flood_until'] = flood_until
+        _save_state(state)
+    creation_blocked = flood_until > now
+    report['flood_wait_active'] = creation_blocked
+    if creation_blocked:
+        report['flood_seconds_left'] = int(flood_until - now)
+    attempts = state.get('attempts', {})
+    # skip clients attempted (and not yet bound) within the back-off window — prevents repeated CreateChat for a client
+    # Telegram keeps refusing (privacy / not reachable)
+    targets = [c for c in targets if (now - float(attempts.get(str(c['id']), 0) or 0)) >= RETRY_BACKOFF]
+    report['targets_after_backoff'] = len(targets)
     session = work._load().get('session')
     if not session:
         return {**report, 'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
     from telethon import functions
     from telethon.tl import types
+    from telethon.errors import FloodWaitError
     client_tg = work._client(session)
     await client_tg.connect()
     results = []
     try:
         bot = await client_tg.get_entity(work.BOT)
-        for client in targets[:limit]:
+        # creation is skipped while a Telegram FloodWait is active (maintenance below still runs — it never uses CreateChat)
+        for client in ([] if creation_blocked else targets[:limit]):
             if alerts.contact(client['id']).get('chat_id'):   # re-check: bound since the scan -> skip
                 continue
-            res, _ok = await create_one(client_tg, functions, types, bot, client, alerts)
+            try:
+                res, ok = await create_one(client_tg, functions, types, bot, client, alerts, text)
+            except FloodWaitError as error:
+                state['flood_until'] = time.time() + int(getattr(error, 'seconds', 3600))
+                report['flood_wait_hit'] = int(getattr(error, 'seconds', 3600))
+                break    # stop the cycle immediately — do not try another CreateChat
+            attempts[str(client['id'])] = time.time()   # remember the attempt (cleared on success below)
+            if ok:
+                attempts.pop(str(client['id']), None)
             results.append(res)
-            await asyncio.sleep(2)   # gentle pacing between group creations
+            await asyncio.sleep(PAUSE)
+        # maintenance: bring EXISTING linked groups (work account is a member) to the approved state (Oleg / read-only /
+        # title / welcome), acting only where needed. CreateChat is never used here, so the flood never blocks it.
+        maintenance = []
+        try:
+            oleg_id = (await client_tg.get_entity(MANAGER_USERNAME)).id
+        except Exception:
+            oleg_id = None
+        seen = {}
+        async for dialog in client_tg.iter_dialogs(limit=400):
+            try:
+                if getattr(dialog, 'is_group', False):
+                    eid = int(dialog.entity.id)
+                    seen[-eid] = dialog.entity
+                    seen[-(10 ** 12 + eid)] = dialog.entity
+            except Exception:
+                continue
+        for client in alerts.linked():
+            entity = seen.get(client.get('chat_id'))
+            if entity is None:
+                continue
+            maintenance.append(await maintain_one(client_tg, functions, types, bot, oleg_id, client, alerts, text, entity))
+            await asyncio.sleep(PAUSE)
+        report['maintenance'] = maintenance
     finally:
         await client_tg.disconnect()
+    state['attempts'] = attempts
+    _save_state(state)
     report['work'] = 'on'
     report['results'] = results
     report['created_count'] = sum(1 for r in results if r.get('bound'))

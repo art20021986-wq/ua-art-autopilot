@@ -165,7 +165,7 @@ def uninstall_permanent(api):
     return removed
 
 
-LOOP_SECONDS = 60
+LOOP_SECONDS = 300    # gentle cadence: scan every 5 min (anti-flood); creation is further rate-limited in creator.run
 
 
 def _alwayson_ours(api):

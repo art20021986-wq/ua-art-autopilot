@@ -55,14 +55,15 @@ def _functions():
                    CreateChatRequest=lambda **kw: {'op': 'create', **kw},
                    EditChatAdminRequest=lambda **kw: {'op': 'admin', **kw},
                    GetFullChatRequest=lambda chat_id: {'op': 'full', 'chat_id': chat_id},
-                   AddChatUserRequest=lambda **kw: {'op': 'add', **kw})
+                   AddChatUserRequest=lambda **kw: {'op': 'add', **kw},
+                   EditChatDefaultBannedRightsRequest=lambda **kw: {'op': 'lock', **kw})
     contacts = _ns(ImportContactsRequest=lambda items: {'op': 'import', 'items': items},
                    DeleteContactsRequest=lambda **kw: {'op': 'delcontacts', **kw})
     return _ns(messages=messages, contacts=contacts)
 
 
 def _types():
-    return _ns(InputPhoneContact=lambda **kw: kw)
+    return _ns(InputPhoneContact=lambda **kw: kw, ChatBannedRights=lambda **kw: kw)
 
 
 class FakeTg:
@@ -115,7 +116,7 @@ class FakeTg:
             self.deleted.append(req['chat_id'])
             self.groups.pop(req['chat_id'], None)
             return _ns()
-        if op in ('admin', 'delcontacts'):
+        if op in ('admin', 'delcontacts', 'lock'):
             return _ns()
         raise AssertionError('unexpected op %r' % op)
 
@@ -165,6 +166,7 @@ class TestCreateOne(unittest.TestCase):
         self.assertTrue(out['bound'])
         self.assertTrue(out['client_in_group'])
         self.assertFalse(out['manager_added'])          # Oleg privacy blocks -> best-effort, does not fail creation
+        self.assertTrue(out['locked'])                   # group made read-only for members
         self.assertEqual(alerts.contact(1)['chat_id'], -out['group_id'])
         self.assertEqual(alerts.contact(1)['chat_title'], 'Іван Петренко · UA ART')
         self.assertEqual(tg.deleted, [])
