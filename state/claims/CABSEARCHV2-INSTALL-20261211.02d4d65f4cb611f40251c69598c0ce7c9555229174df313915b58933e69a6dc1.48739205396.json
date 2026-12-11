@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f15bc41575e1bfeed1567a2d97b36f2579b0d38ec499fe5604e90e88f4b5e6c4",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T07:51:04Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-11T07:58:41Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48739205396",
     "task_id": "CABSEARCHV2-INSTALL-20261211",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48739205396-02d4d65f4cb611f4",
   "production_transaction_path": "state/transactions/CABSEARCHV2-INSTALL-20261211.02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1.48739205396.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-ae16e150d8112f1c-475a4d8bc83e9081",
   "receipt_path": "state/receipts/CABSEARCHV2-INSTALL-20261211.json",
   "receipt_validation_status": "PENDING",
@@ -101,5 +101,5 @@
       "cloud/cabinet_search2_001/ua_lot_alerts_web.py": "6e99433a3553fef981ecd61673c68af1612350673e88e850a0a3a3ab5aa047e8"
     }
   },
-  "updated_at": "2026-12-11T07:51:04Z"
+  "updated_at": "2026-12-11T07:58:41Z"
 }
