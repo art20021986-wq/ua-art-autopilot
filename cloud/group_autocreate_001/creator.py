@@ -213,7 +213,15 @@ async def diagnose(alerts=None, work=None, text=None):
                      'chat_id': client.get('chat_id')})
     out = {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'linked_count': len(linked), 'eligible_count': len(eligible(alerts)),
+           'eligible_ids': [c['id'] for c in eligible(alerts)],
            'quiet_now': bool(text.quiet()) if hasattr(text, 'quiet') else None, 'clients': rows, 'status': 'PASS'}
+    # tail of the always-on loop's own log (PII-safe: ids / counts / skip-reasons only), to see what it did each cycle
+    try:
+        history = json.loads(LOG.read_text(encoding='utf-8')) if LOG.exists() else []
+        out['loop_log_tail'] = [{k: e.get(k) for k in ('at', 'mode', 'status', 'eligible_count', 'created_count',
+                                 'error', 'work', 'results')} for e in history[-6:]]
+    except Exception as error:
+        out['loop_log_error'] = type(error).__name__
     # membership (only for groups the work account is actually in)
     session = work._load().get('session')
     if session:
