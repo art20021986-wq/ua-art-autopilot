@@ -1,0 +1,16 @@
+{
+  "applied_at": "2026-12-11T03:46:52Z",
+  "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "authorized_by": "owner command in coordinator session: '\u0417\u0430\u043a\u0440\u044b\u0432\u0430\u0439' (2026-12-11)",
+  "evidence_path": "cloud/advisor_readprobe_001/20261211-R2.json",
+  "evidence_sha256": "a66a0adeaef90cf60710f44e92d46da6014b4dd0810a170f99c5d97b7fa9512f",
+  "from": "ROLLING_BACK",
+  "live_pages_health": "200 (/, /video/index.html, /video/kabinet.html)",
+  "readprobe_run_id": "48683858787",
+  "reason": "transport-timeout false-rollback; install de-facto FINISHED/PASS, prod==plan.after (both files AFTER_applied), no advisor_issued (no leak). Physical prod unchanged; this is a one-off authorized ledger reconciliation of a single stuck transaction. Contract guard (close_production_transaction forbids ROLLING_BACK->FINISHED) left intact for all future transactions.",
+  "run_id": "48547505692",
+  "superseded_by": "clean idempotent reinstall ADVADMIN-INSTALL-20261211 (R9') issues the login",
+  "task_id": "ADVADMIN-INSTALL-20261210",
+  "to": "FINISHED",
+  "transaction_id": "tx-48547505692-e0974bc4164ff21d"
+}
