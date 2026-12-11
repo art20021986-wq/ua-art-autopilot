@@ -2,17 +2,17 @@
 import re, json, html as H
 D='..'
 def panel(n,i):
-    s=open(f'{D}/step{n}.html').read()
+    s=open(n if isinstance(n,str) else f'{D}/step{n}.html').read()
     head=re.search(r'<head>(.*?)</head>',s,re.S).group(1)
     body=re.search(r'<div class="wrap">(.*)</div></body>',s,re.S).group(1)
     ps=['<div><div class="cap">'+p for p in body.split('<div><div class="cap">')[1:]]
     p=re.sub(r'<div class="cap">.*?</div>','',ps[i],count=1,flags=re.S)
-    p=re.sub(r'<div class="pt[^"]*"[^>]*>[^<]*</div>','',p)  # убрать жёлтые подсказки
+    p=re.sub(r'<div class="pt[^"]*"[^>]*>[^<]*</div>','',p).replace('<div class="sum">','<div class="sum" style="cursor:pointer">')  # убрать жёлтые подсказки
     p=p.replace(' hl2','')
-    js='''<script>document.addEventListener('click',function(e){var el=e.target.closest('.it2,.row,.vc,.pc,.zc,.bk,.ed,.ad,.gb,.bell,.gr4>div,.cls,.two>div,.dn,.go2,.go3,.ok2,.add2,.t,.cn,.ac,.tl2');if(el)parent.go(el.className,el.textContent.replace(/\\s+/g,' ').trim());});</script>'''
-    css='<style>body{padding:12px!important;width:auto!important;background:#f5f0ea}.wrap{display:block!important}*{cursor:pointer}</style>'
+    js='''<script>document.addEventListener('click',function(e){var el=e.target.closest('.it2,.row,.vc,.pc,.zc,.bk,.ed,.ad,.gb,.bell,.gr4>div,.cls,.two>div,.dn,.go2,.go3,.ok2,.add2,.t,.cn,.ac,.tl2,.sum>div');if(el)parent.go(el.className,el.textContent.replace(/\\s+/g,' ').trim());});</script>'''
+    css='<style>body{padding:12px!important;width:auto!important;background:#f5f0ea}.wrap{display:block!important}.ph{width:auto!important;max-width:520px}*{cursor:pointer}</style>'
     return f'<!doctype html><html lang="ru"><head>{head}{css}</head><body><div class="wrap">{p}</div>{js}</body></html>'
-S={'home':(48,0,'Главная'),'bell':(41,1,'Уведомления'),
+S={'home':(48,0,'Главная'),'todo':('screens.html',0,'Сделать сегодня'),'zo':('screens.html',1,'Заявки и оплаты'),'bell':(41,1,'Уведомления'),
  's1':(42,0,'1 · Заявки'),'s1b':(42,1,'1 · Заявка'),
  's2':(35,0,'2 · Оплаты'),'s2b':(35,1,'2 · Оплата подтверждена'),
  's3':(47,1,'3 · Оформление авто'),'s3b':(47,2,'3 · Оформление машины'),'s3c':(46,1,'3 · Добавить фото'),'s3d':(46,2,'3 · Фото загружены'),
@@ -20,7 +20,7 @@ S={'home':(48,0,'Главная'),'bell':(41,1,'Уведомления'),
  's5':(34,1,'5 · Контейнеры в пути'),'s5b':(40,1,'5 · Контейнер № 001'),
  's6':(49,0,'6 · Выдача авто'),'s6b':(49,1,'6 · Машина'),'s6c':(49,2,'6 · Выдать'),
  'a1':(44,1,'Архив · Этапы и фото'),'a2':(44,2,'Архив · Машина'),'a3':(44,3,'Архив · Правка этапа')}
-R=[('home','bell','bell'),('home','Заявки','s1'),('home','Оплаты','s2'),('home','Оформление','s3'),('home','Формирование','s4'),
+R=[('home','bell','bell'),('home','сделать сегодня','todo'),('home','заявки и оплаты','zo'),('home','контейнера в пути','s5'),('home','к выдаче','s6'),('todo','Петренко','s2'),('todo','Коваль','s2'),('todo','Hyundai','s3b'),('todo','№ 003','s4'),('todo','№ 001','s5b'),('todo','Toyota','s6b'),('zo','Nissan','s1b'),('zo','Subaru','s1'),('zo','Петренко','s2'),('zo','Коваль','s2'),('home','Заявки','s1'),('home','Оплаты','s2'),('home','Оформление','s3'),('home','Формирование','s4'),
  ('home','Контейнеры в пути','s5'),('home','Выдача','s6'),('home','Этапы и фото','a1'),
  ('s1','Nissan','s1b'),('s2','Подтвердить','s2b'),('s3','Hyundai','s3b'),('s3b','Добавить','s3c'),('s3c','Загрузить','s3d'),
  ('s4','Сформировать','s4b'),('s5','№ 001','s5b'),('s6','Toyota','s6b'),('s6b','Подтвердить','s6c'),
