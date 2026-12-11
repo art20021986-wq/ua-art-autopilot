@@ -455,18 +455,25 @@ print(json.dumps({'login': login, 'ensured': bool(rec and not rec['blocked']), '
 
 
 def issue(backup_sha):
+    # Post-install side step: NEVER raises. The install is already FINISHED and verified; a failure here must not stop
+    # main() from writing the receipt (a missing receipt makes the transport time out and needlessly roll back a good
+    # install). Any error is captured into the returned dict and surfaced in the receipt for the operator to retry.
     marker = HERE/'backups'/backup_sha/'advisor_issued.json'
-    if marker.exists():  # once per install: a retry never issues a new password
-        return json.loads(read(marker))
-    script = ISSUE % (ADMIN_LOGIN, ADMIN_SURNAME, ADMIN_NAME)
-    result = subprocess.run(['python3.10', '-B', '-c', script, str(ROOT)], capture_output=True, text=True,
-                            timeout=120, check=False, cwd=str(ROOT))
-    if result.returncode != 0:
-        value = {'issued': False, 'error': (result.stderr.strip().splitlines() or [''])[-1][-200:]}
-    else:
-        value = dict(json.loads(result.stdout.strip().splitlines()[-1]), issued=True)
-    atomic(marker, canonical(value))
-    return value
+    try:
+        if marker.exists():  # once per install: a retry never issues a new password
+            return json.loads(read(marker))
+        script = ISSUE % (ADMIN_LOGIN, ADMIN_SURNAME, ADMIN_NAME)
+        result = subprocess.run(['python3.10', '-B', '-c', script, str(ROOT)], capture_output=True, text=True,
+                                timeout=120, check=False, cwd=str(ROOT))
+        if result.returncode != 0:
+            value = {'issued': False, 'error': (result.stderr.strip().splitlines() or [''])[-1][-200:]}
+        else:
+            out = result.stdout.strip().splitlines()
+            value = dict(json.loads(out[-1]), issued=True) if out else {'issued': False, 'error': 'ISSUE_NO_OUTPUT'}
+        atomic(marker, canonical(value))
+        return value
+    except Exception as error:
+        return {'issued': False, 'error': 'ISSUE_'+type(error).__name__+':'+str(error)[:160]}
 
 
 def account_used_bytes():
@@ -538,9 +545,15 @@ def main():
                 value['safe_to_stop'] = True
             else:
                 journal = HERE/'backups'/args.backup/('journal-'+args.mode+'.json')
+                interrupted = False
                 if journal.exists():
+                    try:
+                        interrupted = json.loads(read(journal)).get('stage') != 'FINISHED'
+                    except Exception:
+                        interrupted = True
+                if interrupted:  # genuinely stopped mid-lifecycle: no receipt → the watchdog rolls back
                     return 1
-                value['safe_to_stop'] = True
+                value['safe_to_stop'] = True  # lifecycle FINISHED (bot resumed); a later step failed — still report
         value['cpu_seconds'] = round(time.process_time()-cpu_start, 3)
         atomic(receipt, canonical(value))
     print(json.dumps(value, sort_keys=True))

@@ -106,10 +106,12 @@ class API:
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 
-    def assert_no_orphan(self):
-        """ADVADMIN-R7 pre-flight: refuse to create an install/rollback task while a PREVIOUS advadmin install/rollback
-        Always-On task is still present (a timed-out orphan occupies the single slot). Precise match on our own bootstrap
-        + mode, so the CRM bot and the monitor never trip it. A list-call failure never blocks the install (degrade)."""
+    def assert_no_orphan(self, run_id):
+        """ADVADMIN-R8 pre-flight (install only): refuse to create a new install task while a PREVIOUS advadmin
+        install/rollback Always-On task is still present (a timed-out orphan occupies the single slot). Precise match on
+        our own bootstrap + mode, EXCLUDING the current run's own task (--run run_id), so a slow install never blocks its
+        own rollback and a retry never trips on itself. The CRM bot and the monitor never match. A list-call failure
+        never blocks the install (degrade silently). Rollback never calls this — an orphan must never block recovery."""
         try:
             tasks = self.json('GET', 'always_on/')
         except TransportError:
@@ -119,6 +121,8 @@ class API:
             if not isinstance(task, dict) or task.get('id') == BOT_ID:
                 continue
             command = str(task.get('command', ''))
+            if ('--run ' + run_id) in command:  # never trip on our own run's task (install or its rollback)
+                continue
             if PREFIX+'_bootstrap.py' in command and ('--mode install' in command or '--mode rollback' in command):
                 raise TransportError('SLOT_BUSY_ORPHAN:%s' % task.get('id'))
 
@@ -132,8 +136,8 @@ class API:
         prior = self.file(receipt, missing=True)
         if prior:
             return json.loads(prior)
-        if mode in ('install', 'rollback'):  # ADVADMIN-R7: fail fast on a leftover orphan instead of piling another
-            self.assert_no_orphan()
+        if mode == 'install':  # ADVADMIN-R8: fail fast on a leftover orphan; rollback must NEVER be blocked by one
+            self.assert_no_orphan(run_id)
         args = ['python3.10', INBOX+'/'+PREFIX+'_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
         trigger = self.json('POST', 'always_on/', {'command': shlex.join(args),
