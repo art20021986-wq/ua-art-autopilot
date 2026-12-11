@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/turbo_post_001/20261211-am.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "3503a20cd1d045f6378daf52f9da3a8125c8335a69c7b2511f781a9d7ebbc53e",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48734154466",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "TURBO-POST-20261211-am",
+  "tests": "PASS",
+  "tests_scope": "TELEGRAM_ONE_GROUP_POST",
+  "unexpected_changes": 0
+}
