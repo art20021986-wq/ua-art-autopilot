@@ -22,6 +22,8 @@ DESCRIPTIONS = {
            'manager Oleg, and binds via alerts.link_group. Any client not on Telegram / blocked by privacy is skipped '
            'and leaves no partial group. The live bot job then delivers the approved greeting + request echo + cars. '
            'At most 5 per run. PII-safe.',
+    'off': 'Emergency stop: remove the always-on auto-creator loop and any hourly fallback scheduled task. No upload, '
+           'no Telegram calls, no group creation — just stops the running process. Reversible by re-installing.',
     'diag': 'Read-only diagnostics: upload the creator and run it once in diag mode — reports, per bound client '
             '(ids/booleans/counts only, no names/phones/titles), whether the title is the approved «· UA ART» or the '
             'old one, request/welcome state, and group membership (work account / bot / Oleg) where visible. No writes.',
@@ -37,7 +39,7 @@ def sha(path):
 
 
 def request(day, mode):
-    assert mode in ('dryrun', 'run', 'install', 'diag'), mode
+    assert mode in ('dryrun', 'run', 'install', 'diag', 'off'), mode
     task = 'AUTOCREATE-' + day
     value = {
         'ai_requested': False, 'autocreate_mode': mode, 'changed_paths': [P + day + '.json'], 'complexity': 1,

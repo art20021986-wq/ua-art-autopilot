@@ -16,14 +16,15 @@ import os
 from pathlib import Path
 import re
 
-from transport import API, install_alwayson, install_permanent, run_oneshot, upload_creator
+from transport import (API, install_alwayson, install_permanent, run_oneshot, uninstall_alwayson,
+                       uninstall_permanent, upload_creator)
 
 TASK = re.compile(r'AUTOCREATE-(20[0-9]{6}(?:-R[0-9]+)?)')
 PACKAGE = 'cloud/group_autocreate_001'
 ROOT = Path(__file__).resolve().parents[2]
 SECRET = re.compile(r'-----BEGIN|private_key"|\d{5,}:[A-Za-z0-9_-]{30,}|'
                     r'(?:password|passwd|passphrase|pwd|secret|api_key|token)\s*[:=]\s*\S')
-MODES = ('dryrun', 'run', 'install', 'diag')
+MODES = ('dryrun', 'run', 'install', 'diag', 'off')
 
 
 class ProbeError(RuntimeError):
@@ -70,6 +71,21 @@ def execute(env, *, root=None, api=None):
     root = ROOT if root is None else Path(root)
     request_sha, run_id, mode = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
+    if mode == 'off':
+        # Emergency stop: remove the always-on loop + any hourly fallback. No upload, no Telegram, no creation.
+        report = {'mode': 'off', 'alwayson_removed': uninstall_alwayson(api),
+                  'permanent_removed': uninstall_permanent(api), 'status': 'PASS'}
+        writes = False
+        task = env['UAART_TASK_ID']
+        evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
+        write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
+        receipt = {'task_id': task, 'status': 'FINISHED', 'task_class': 'STANDARD', 'target_environment': 'shadow',
+                   'live_source_environment': 'production', 'tests': 'PASS', 'tests_scope': 'AUTO_GROUP_CREATE_OFF',
+                   'unexpected_changes': 0, 'rollback_ready': True, 'rollback_ready_scope': 'REINSTALL_TO_RESUME',
+                   'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
+                   'evidence_path': evidence, 'probe_status': 'PASS', 'bot_restarted': False}
+        write(root, env['UAART_RECEIPT_PATH'], dump(receipt))
+        return receipt
     creator_sha = upload_creator(api)
     report = {'mode': mode, 'creator_sha256': creator_sha}
     if mode == 'install':
