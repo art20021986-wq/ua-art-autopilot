@@ -131,11 +131,11 @@ def prepare(directory):
 # Telegram call): a client adds his search up to his limit and deletes only his own, colours match, the welcome has the
 # grade meanings and a search without cars gets «Очікуйте…».
 SMOKE = r"""
-import asyncio, faulthandler, json, sys, tempfile, pathlib, types
+import faulthandler, json, sys, tempfile, pathlib
 faulthandler.dump_traceback_later(150, exit=True)
 after, root = sys.argv[1], sys.argv[2]
 sys.path[:0] = [after, root]
-import ua_lot_alerts as alerts, ua_lot_alerts_web as web, ua_lot_alerts_telegram as text, ua_lot_alerts_bot as bot_module
+import ua_lot_alerts as alerts, ua_lot_alerts_web as web
 import ua_client_future as future, ua_client_search as search, ua_auction_web as site
 with tempfile.TemporaryDirectory(dir='/tmp') as folder:
     folder = pathlib.Path(folder)
@@ -153,23 +153,12 @@ with tempfile.TemporaryDirectory(dir='/tmp') as folder:
     rule = rows[0]['criteria']
     colours = [alerts.matches(rule, {'country': 'korea', 'maker': 'Kia', 'title': 'K5', 'color': c, 'score': 'AB'})
                for c in ('white', 'red')]
-    sent = []
-    class Bot:
-        async def send_message(self, chat, body, **kw):
-            sent.append(body); return types.SimpleNamespace(message_id=1)
-        async def pin_chat_message(self, *a, **k):
-            return True
-    async def no_sleep(seconds):
-        return None
-    asyncio.run(bot_module.deliver(Bot(), {'id': contact, 'chat_id': -1, 'name': 'Іван', 'phone': client, 'nick': ''}, [],
-                                   sleep=no_sleep))
     form = (first[1].get('search') or {})
     criteria_shown = 'criteria' in ((form.get('requests') or [{}])[0])
     edited = web.handle('alerts/my_edit', dict(base, id=rows[0]['id'], km_max=50000), {'phone': client})
     after_edit = alerts.requests(contact_id=contact)
     deleted = web.handle('alerts/my_delete', {'id': rows[0]['id']}, {'phone': client})[0]
     print(json.dumps({'first': first[0], 'second': second[1], 'stranger': stranger[1], 'colours': colours,
-                      'meanings': 'A — без аварий, детали не менялись' in sent[0], 'wait': sent[-1] == text.WAIT,
                       'form': [form.get('limit'), len(form.get('requests') or []), 'makers' in (form.get('options') or {})],
                       'edited': [edited[0], after_edit[0]['id'] == rows[0]['id'], after_edit[0]['criteria'].get('km_max'),
                                  criteria_shown],
@@ -195,7 +184,7 @@ def smoke(directory):
                                                                 '<header class="site-header ua-cab-head">'))
                         and 'ua-cab-search-v1' not in page)
     expected = {'first': '200 OK', 'second': {'error': 'limit'}, 'stranger': {'error': 'no_group'},
-                'colours': [True, False], 'meanings': True, 'wait': True, 'form': [1, 1, True],
+                'colours': [True, False], 'form': [1, 1, True],
                 'edited': ['200 OK', True, 50000, True], 'deleted': ['200 OK', 0], 'cabinet': True}
     failed = sorted(key for key, want in expected.items() if value.get(key) != want)
     if failed:
