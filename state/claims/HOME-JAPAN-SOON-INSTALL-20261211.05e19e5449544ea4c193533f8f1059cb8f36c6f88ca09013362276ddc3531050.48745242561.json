@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "6dd98f5076ac6002650fd8f7f155d8041dabcae176b631f48e9e31ae4698e43f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T08:33:06Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-11T08:38:30Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48745242561",
     "task_id": "HOME-JAPAN-SOON-INSTALL-20261211",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48745242561-05e19e5449544ea4",
   "production_transaction_path": "state/transactions/HOME-JAPAN-SOON-INSTALL-20261211.05e19e5449544ea4c193533f8f1059cb8f36c6f88ca09013362276ddc3531050.48745242561.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "homepage-68ed6564ebea221c",
   "receipt_path": "state/receipts/HOME-JAPAN-SOON-INSTALL-20261211.json",
   "receipt_validation_status": "PENDING",
@@ -86,5 +86,5 @@
       "cloud/home_japan_soon_001/test_edit_home.py": "e6dee7cad8277ea152ed706a882120b87228fa4fff4c256a48446fc2936c49dc"
     }
   },
-  "updated_at": "2026-12-11T08:33:06Z"
+  "updated_at": "2026-12-11T08:38:30Z"
 }
