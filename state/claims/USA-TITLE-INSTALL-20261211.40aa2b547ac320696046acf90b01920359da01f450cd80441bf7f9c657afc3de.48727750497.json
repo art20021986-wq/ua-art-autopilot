@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "e6599d0d16d6b0076ed706d89f23a77bb3d6f8bc82889bd41139669614ee2149",
   "autostart_source_commit": "0195c80e94467c335c72f427cf3873597229bc51",
   "created_at": "2026-12-11T06:25:18Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "14161e849731346bf2381d4f7313ce305bdb744af773298f2b286514f006f68c",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T06:25:18Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-11T06:27:34Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "48727750497",
     "task_id": "USA-TITLE-INSTALL-20261211",
     "task_sha256": "40aa2b547ac320696046acf90b01920359da01f450cd80441bf7f9c657afc3de"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 287.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 288.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 290.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-48727750497-40aa2b547ac32069",
+  "production_transaction_path": "state/transactions/USA-TITLE-INSTALL-20261211.40aa2b547ac320696046acf90b01920359da01f450cd80441bf7f9c657afc3de.48727750497.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-54000eb74b2dba73-ba2f73b06272eed6",
   "receipt_path": "state/receipts/USA-TITLE-INSTALL-20261211.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,36 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "49af1cda5b180535aeef7dd53599c59d2a3b5e56",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 519.735,
+    "allowed": true,
+    "evidence_path": "state/storage/USA-TITLE-INSTALL-20261211.json",
+    "evidence_sha256": "5427f0dec505ebf606645c75316c41f95b8e5c5d6770530f27c6d8f4da81de4d",
+    "free_bytes": 14642044416,
+    "heavy": true,
+    "measured_at": "2026-12-11T06:18:51.410655+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 58.16558738285714
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-11T06:25:18Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "d546977a31388c224e32805ac19548f244740a127e1d4ccf47c0f5dec8678908",
+    "file_sha256": {
+      "cloud/usa_title_001/candidate_builder.py": "619628e34fcece4588d5b60f2114d705103931abee881854de3bddd46ff4cc01",
+      "cloud/usa_title_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/usa_title_001/deployment_bootstrap.py": "4dbb47f43967a68cdb7c37112479750e9e69e429422626815fb773886c71bfed",
+      "cloud/usa_title_001/deployment_remote.py": "76dbd9ccb1d59c10ecef47691fa1fc2e7ab385439cd41938e16236dd2eea1243",
+      "cloud/usa_title_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/usa_title_001/deployment_transport.py": "10b6de65396432bd8b56da476074da0a3db907489dc5be9390431e12781cd351",
+      "cloud/usa_title_001/make_release.py": "e8b52fa0d77b68cc9f8ed0d8e7acd347e606b083707a8cf17e85636be0ea4dca",
+      "cloud/usa_title_001/release_constants.py": "e32e6d7e3ee12521b39af22e4f8866571733563cf0e7fdae6320f703c57eba0d",
+      "cloud/usa_title_001/test_deployment.py": "9b689259964c61782a393ea6b34823ac3622a1c2ec2f5daf0c06c48187fba2ec",
+      "cloud/usa_title_001/test_release.py": "8b4896d803f89198df82ebe3e248906d0224c5afc01a44607303d947abbe302a"
+    }
+  },
+  "updated_at": "2026-12-11T06:27:34Z"
 }
