@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOT-WATCH-20261211.bc96a39a49f06c33a5a6e5d9ac3558f1917ce618a7505252e860cc51f730f6f9.json",
+  "autostart_ledger_sha256": "5ae44dafc2fa2afb5f0f2e5bab95bd9810032e25a1102fb93bfec9dd030ba18c",
+  "autostart_source_commit": "bcd6479cbf6cdab61c45daef3280316aaaaacb61",
+  "created_at": "2026-12-11T03:22:03Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48704284105",
+    "task_id": "BOT-WATCH-20261211",
+    "task_sha256": "bc96a39a49f06c33a5a6e5d9ac3558f1917ce618a7505252e860cc51f730f6f9"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-066561f4b075c574-ee1acb66762d0e9b",
+  "request_path": "tasks/requests/BOT-WATCH-20261211.json",
+  "resource_locks": [
+    "PATH_SCOPE:066561f4b075c574"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
