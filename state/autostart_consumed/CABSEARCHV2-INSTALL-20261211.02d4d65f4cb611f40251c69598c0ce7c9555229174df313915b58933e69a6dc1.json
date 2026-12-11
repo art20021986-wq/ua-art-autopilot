@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-11T07:48:26Z",
+  "created_at": "2026-12-11T07:45:40Z",
+  "expires_at": "2026-12-11T09:35:40Z",
+  "launch_path": "tasks/launch/AUTO-CABSEARCHV2-INSTALL-20261211-20261211T074540Z.json",
+  "launch_sha256": "fe12e77abe31d4769656b49416603866ed114523e86e85df15f6a37aeeeb4e45",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "cabsearchv2-install-20261211-20261211t074540z",
+  "nonce_reservation_path": "state/autostart_nonces/cabsearchv2-install-20261211-20261211t074540z.json",
+  "nonce_reservation_sha256": "3a984e1e8bc64308f678a0051eec6c1c9b267d38e9d70b6cc6ca9c6e83407863",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CABSEARCHV2-INSTALL-20261211.production.json",
+  "production_approval_sha256": "cfa26eed822ad285df05090fd55a836bbee131a4b2bae8f390b8399312523fb1",
+  "production_required": true,
+  "request_path": "tasks/requests/CABSEARCHV2-INSTALL-20261211.json",
+  "request_sha256": "02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1",
+  "request_subject_sha256": "9a4d5b2a033c392e6c57e02f698e19a2836add4cbe01961d85b6b33b70457b01",
+  "run_id": "48739205396",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "7f2c7e5d9bbca524078e852fd53fe151f3f944da",
+  "status": "CONSUMED",
+  "task_id": "CABSEARCHV2-INSTALL-20261211"
+}
