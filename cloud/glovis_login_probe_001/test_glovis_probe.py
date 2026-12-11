@@ -204,6 +204,33 @@ class ProbeTests(unittest.TestCase):
         self.assertTrue(hit and hit[0]['lists'].get('data.list', {}).get('count') == 4)
         self.assertNotIn('010-1234-5678', json.dumps(value, ensure_ascii=False))
 
+    def test_deep_finds_member_catalog_list_by_post(self):
+        s.DIAGNOSE = True
+        self.addCleanup(setattr, s, 'DIAGNOSE', False)
+        browser = FakeBrowser()
+        base = browser.fetch
+
+        def fetch(path, body=None):
+            if path == '/autoAuction/auctionGate':
+                browser.requests += 1
+                return 200, '<script src="/_next/static/chunks/cat.js"></script>'
+            if path == '/_next/static/chunks/cat.js':
+                browser.requests += 1
+                return 200, 'x.post("/api/autoauction/selectCatalogList.do")'
+            if path == '/api/autoauction/selectCatalogList.do' and body is not None:
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': {'list': [
+                    {'carNm': 'SONATA', 'year': '2021', 'tel': '010-1234-5678'}] * 6}})
+            return base(path, body)
+
+        browser.fetch = fetch
+        deepres = self.run_report(browser)['auction']['deep']
+        self.assertIsNotNone(deepres['found_list'])
+        self.assertEqual(deepres['found_list']['endpoint'], '/api/autoauction/selectCatalogList.do')
+        self.assertEqual(deepres['found_list']['method'], 'POST')
+        self.assertEqual(deepres['found_list']['lists']['data.list']['count'], 6)
+        self.assertNotIn('010-1234-5678', json.dumps(deepres, ensure_ascii=False))
+
     def test_second_step_code_stops_before_token_and_is_not_retried(self):
         browser = FakeBrowser(member='0030')
         self.assertEqual(self.run_report(browser)['status'], 'STOPPED_SECOND_STEP')

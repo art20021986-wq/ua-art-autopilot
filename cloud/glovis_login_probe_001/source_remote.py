@@ -39,7 +39,7 @@ PAUSE = 2
 MEMBER = re.compile(r'[0-9]{3,6}')  # the site's own test for an auction member number
 DIRECT = ('0010', '0120')
 DONE = ('ok', 'refused', 'captcha')
-DIAGNOSE = False  # one-off read-only check: force-read the car lists for a live auction (coordinator 03.12); normally off
+DIAGNOSE = True  # one-off read-only deep member-catalog discovery (owner 11.12, authorized); off after
 
 
 class Stop(RuntimeError):
@@ -379,11 +379,74 @@ API_RE = re.compile(r'/api/[\w/]*(?:auct|exhibit|schedule|calendar)[\w/]*\.do', 
 SKIP_EP = re.compile(r'(exhibitCarList|checkMemberType|token|login|logout|bid|regist|insert|update|delete)', re.I)
 
 
+MEMBER_PAGES = ('/autoAuction/auctionGate', '/autoAuction', '/autoAuction/list', '/autoAuction/catalog',
+                '/autoAuction/entryList', '/autoAuction/exhibitList', '/autoAuction/progress', '/mypage',
+                '/mypage/dealer', '/buycar', '/main', '/')
+API_ANY = re.compile(r'/api/[\w/]+\.do')
+CATALOG_EP = re.compile(r'(list|catalog|entry|exhibit|progress|sale|search|car)', re.I)
+WRITE_EP = re.compile(r'(insert|update|delete|regist|save|login|logout|token|cancel|pay|remove|modify|checkmember)', re.I)
+
+
 def safe_get(browser, path):
     try:
         return browser.fetch(path)
     except Exception:
         return 0, ''
+
+
+def safe_post(browser, path, body):
+    try:
+        return browser.fetch(path, body)
+    except Exception:
+        return 0, ''
+
+
+def deep(browser, data, secrets):
+    """Read-only (owner 11.12, authorized account): find how the member's own pages list the exhibited/catalog cars.
+    Maps every /api/*.do the member pages reference, then calls the catalog/list ones by POST (search params) and GET,
+    to find a pre-sale car list the plain selectExhibitCarList did not return. Honest UA, no bypass, no bid, no write."""
+    pages, chunks, endpoints = {}, set(), set()
+    for page in MEMBER_PAGES:
+        status, html = safe_get(browser, page)
+        if status != 200:
+            pages[page] = status
+            continue
+        srcs = set(re.findall(r'/_next/static/[\w/.-]+\.js', html))
+        endpoints.update(API_ANY.findall(html))
+        chunks.update(srcs)
+        pages[page] = {'http': status, 'chunks': len(srcs), 'inline_apis': len(set(API_ANY.findall(html)))}
+    for src in sorted(chunks)[:40]:
+        _, js = safe_get(browser, src)
+        endpoints.update(API_ANY.findall(js))
+    nums = [('' if data.get(k) is None else str(data.get(k)).strip()) for k in ('auctNo', 'auctId', 'auctYmd')]
+    nums = [n for n in nums if n and n.lower() not in ('null', 'none')] + ['1160', '20261204']
+    num = nums[0]
+    ymd = next((n for n in nums if len(n) == 8), '20261204')
+    body = {'searchAuctNo': num, 'auctNo': num, 'auctId': num, 'searchAuctDt': ymd, 'searchAuctYmd': ymd,
+            'pageIndex': '1', 'searchPageUnit': '20'}
+    targets = sorted(e for e in endpoints if CATALOG_EP.search(e) and not WRITE_EP.search(e))
+    tried, found_list = [], None
+    for endpoint in targets[:16]:
+        for method in ('POST', 'GET'):
+            status, text = (safe_post(browser, endpoint, body) if method == 'POST' else safe_get(browser, endpoint))
+            try:
+                value, code = answer(text)
+            except Exception:
+                value, code = {}, 'NOT_JSON'
+            rows = {k: shape(v, secrets) for k, v in lists(value).items()}
+            nonempty = any(r.get('count') for r in rows.values())
+            tried.append({'endpoint': endpoint, 'method': method, 'http': status, 'returncd': clean(code, secrets),
+                          'counts': {k: r.get('count') for k, r in rows.items()},
+                          'msg': clean((value.get('statusinfo') or {}).get('message')
+                                       or (value.get('statusinfo') or {}).get('returnmsg') or '', secrets)})
+            if nonempty:
+                found_list = {'endpoint': endpoint, 'method': method, 'lists': rows,
+                              'sample': {k: clean(v, secrets) for k, v in scalars(value).items()}}
+                break
+        if found_list:
+            break
+    return {'pages': pages, 'endpoint_count': len(endpoints), 'endpoints': sorted(endpoints)[:120],
+            'targets': targets[:16], 'tried': tried, 'found_list': found_list}
 
 
 def discover(browser, secrets):
@@ -466,6 +529,7 @@ def auction(browser, secrets):
     found['discover'] = discover(browser, secrets)  # read-only: which auctions are coming up in the next week
     if DIAGNOSE:
         found['diagnose'] = diagnose(browser, data, secrets)
+        found['deep'] = deep(browser, data, secrets)
     try:
         has_cars = int(str(count)) > 0
     except (TypeError, ValueError):
