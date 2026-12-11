@@ -1,0 +1,1045 @@
+{
+  "account": "13***",
+  "accounts": 3,
+  "auction": {
+    "deep": {
+      "endpoint_count": 241,
+      "endpoints": [
+        "/api//member/selectEntrInfo.do",
+        "/api/admin/buycar/selectStd360File.do",
+        "/api/admin/cs/faq/selectFaqList.do",
+        "/api/admin/cs/faq/selectFaqTabList.do",
+        "/api/api/homeservice/selectAutobellPerfinsRecord.do",
+        "/api/api/homeservice/selectAutobellPerfinsRecordSecond.do",
+        "/api/api/homeservice/selectCarInfo.do",
+        "/api/api/homeservice/selectPerfinsRecord.do",
+        "/api/api/homeservice/selectTerms.do",
+        "/api/auth/appAutoLoginUpdateUuid.do",
+        "/api/auth/checkDealerHpNo.do",
+        "/api/auth/checkMemberType.do",
+        "/api/auth/checkOtp.do",
+        "/api/auth/main/selectMenuInfo.do",
+        "/api/auth/main/selectMenuMetaInfo.do",
+        "/api/auth/nonmembertoken.do",
+        "/api/auth/rememberLoginToken.do",
+        "/api/auth/sendOtp.do",
+        "/api/auth/snsLink.do",
+        "/api/auth/token.do",
+        "/api/auth/tokenRefresh.do",
+        "/api/auth/updateRememberInfo.do",
+        "/api/autoauction/selectAuctInfo.do",
+        "/api/autoauction/selectAuctNoList.do",
+        "/api/autoauction/selectAuctionConsignFee.do",
+        "/api/autoauction/selectAuctionHouseList.do",
+        "/api/autoauction/selectBankAccList.do",
+        "/api/autoauction/selectCashReceiptCodeList.do",
+        "/api/autoauction/selectExhibitCarList.do",
+        "/api/autoauction/selectMemberInfo.do",
+        "/api/autoauction/selectNextAuctionInfo.do",
+        "/api/autoauction/selectPolicyList.do",
+        "/api/autobell/auction/custcenter/selectCuBoardNotice.do",
+        "/api/autobell/auction/custcenter/selectCuBoardNoticeList.do",
+        "/api/autobell/mypage/dealer/selectHomeServiceList.do",
+        "/api/autobell/sitemanagement/carHistory/carHistoryView.do",
+        "/api/bbsMgnt/getCounselOpt.do",
+        "/api/buycar/carTaxCalculation.do",
+        "/api/buycar/locCodeInfo.do",
+        "/api/buycar/searchSellerInfoByDlr.do",
+        "/api/buycar/searchSellerInformation.do",
+        "/api/buycar/selectAllyAllList.do",
+        "/api/buycar/selectAreaMallList.do",
+        "/api/buycar/selectBrndMallList.do",
+        "/api/buycar/selectCarAmtScatterChartData.do",
+        "/api/buycar/selectCarFilterList.do",
+        "/api/buycar/selectCarInfoList.do",
+        "/api/buycar/selectCarSalesModelList.do",
+        "/api/buycar/selectCarTypeList.do",
+        "/api/buycar/selectCertiMallArea.do",
+        "/api/buycar/selectCertiMallAreaMain.do",
+        "/api/buycar/selectCertiMallBrnd.do",
+        "/api/buycar/selectCertiMallBrndDetail.do",
+        "/api/buycar/selectCertiMallBrndList.do",
+        "/api/buycar/selectCertiMallBrndMain.do",
+        "/api/buycar/selectCertiMallFin.do",
+        "/api/buycar/selectCertiMallFinMain.do",
+        "/api/buycar/selectCertiMallMrktCmplxList.do",
+        "/api/buycar/selectCertifiedMall.do",
+        "/api/buycar/selectCertifiedMallFuelList.do",
+        "/api/buycar/selectCertifiedMallList.do",
+        "/api/buycar/selectCertifiedMallLocList.do",
+        "/api/buycar/selectCertifiedMallMnfcList.do",
+        "/api/buycar/selectCertifiedMallModelList.do",
+        "/api/buycar/selectCertifiedMallShopList.do",
+        "/api/buycar/selectEquivalentRecommendedProduct.do",
+        "/api/buycar/selectFilterTreedata.do",
+        "/api/buycar/selectFinMallList.do",
+        "/api/buycar/selectGeneralList.do",
+        "/api/buycar/selectGeneralListLogin.do",
+        "/api/buycar/selectHomeServiceStt.do",
+        "/api/buycar/selectMonthlyInstallmentList.do",
+        "/api/buycar/selectPersonalRecommendProductList.do",
+        "/api/buycar/selectPopularProductMainList.do",
+        "/api/buycar/selectProductDetailAuctionInfo.do",
+        "/api/buycar/selectProductDetailCarCertiInfo.do",
+        "/api/buycar/selectProductDetailCarContent.do",
+        "/api/buycar/selectProductDetailCarOption.do",
+        "/api/buycar/selectProductDetailCarPhoto.do",
+        "/api/buycar/selectProductQuickViewInfo.do",
+        "/api/buycar/selectRecomandWord.do",
+        "/api/buycar/selectSearchCarListCnt.do",
+        "/api/buycar/selectSmartRecommendedProduct.do",
+        "/api/buycar/toggleCompareCar.do",
+        "/api/buycar/toggleInterestCar.do",
+        "/api/buycar/totalCostCalculation.do",
+        "/api/cmm/file/download.do",
+        "/api/common/locationcityinfo.do",
+        "/api/common/log/setTraceLog.do",
+        "/api/common/selectLocationInfoList.do",
+        "/api/common/terms/getTerms.do",
+        "/api/common/terms/insertAgreeTerms.do",
+        "/api/commonCarInfo/selectAllCarTypeList.do",
+        "/api/commonCarInfo/selectAllOptionList.do",
+        "/api/commonCarInfo/selectManufacturerList.do",
+        "/api/commonCarInfo/selectModelList.do",
+        "/api/commonCode/selectCommonCodeList.do",
+        "/api/dashboard/selectPageAuthCheck.do",
+        "/api/estimate/myCarEstimateInfo2.do",
+        "/api/format/selectAutoBellFormat.do",
+        "/api/format/selectFormatList.do",
+        "/api/front/selectPageAuthCheck.do",
+        "/api/homeservice/selectEwList.do",
+        "/api/homeservice/selectHomeServiceRequestYn.do",
+        "/api/kcbcertification/certRequest.do",
+        "/api/livestudio/selectBrncList.do",
+        "/api/livestudio/selectLivePopupDealerList.do",
+        "/api/main/apply/applyFrontEndBanner.do",
+        "/api/main/apply/updateBnrClick.do",
+        "/api/main/carlist.do",
+        "/api/main/deleteCarCompareBox.do",
+        "/api/main/insertCarCompareBox.do",
+        "/api/main/insertPartnerQuest.do",
+        "/api/main/selectCarCompareBoxList.do",
+        "/api/main/selectMainBanner.do",
+        "/api/main/selectMainBannerInfo.do",
+        "/api/main/selectMainEventList.do",
+        "/api/main/selectMainSvEmgenInspec.do",
+        "/api/main/selectPolicyEfrcDtList.do",
+        "/api/main/selectPolicyInfo.do"
+      ],
+      "found_list": {
+        "endpoint": "/api/autoauction/selectAuctionHouseList.do",
+        "lists": {
+          "data": {
+            "count": 4,
+            "keys": [
+              "auctAddr",
+              "auctFaxNo",
+              "auctId",
+              "auctNm",
+              "auctTelNo",
+              "auctType",
+              "lng",
+              "lot",
+              "regDt",
+              "rgstId",
+              "updDt",
+              "updtId"
+            ],
+            "rows": [
+              {
+                "auctAddr": "경기도 광주시 오포읍 능평리 174-25",
+                "auctFaxNo": "[PHONE]",
+                "auctId": "1100",
+                "auctNm": "분당경매장   ",
+                "auctTelNo": "[PHONE]",
+                "auctType": "01",
+                "lng": "127.17398",
+                "lot": "37.34699",
+                "regDt": "2020-02-10 01:00:36",
+                "rgstId": "D191379",
+                "updDt": "2020-02-10 01:00:36",
+                "updtId": "D191379"
+              },
+              {
+                "auctAddr": "경기도 시흥시 정왕천로 271",
+                "auctFaxNo": "[PHONE]",
+                "auctId": "2100",
+                "auctNm": "시화경매장   ",
+                "auctTelNo": "[PHONE]",
+                "auctType": "02",
+                "lng": "126.741221",
+                "lot": "37.334577",
+                "regDt": "2020-02-10 01:00:46",
+                "rgstId": "D191379",
+                "updDt": "2020-02-10 01:00:46",
+                "updtId": "D191379"
+              },
+              {
+                "auctAddr": "경남 양산시 산막공단북9길 33",
+                "auctFaxNo": "[PHONE]",
+                "auctId": "3100",
+                "auctNm": "양산경매장   ",
+                "auctTelNo": "[PHONE]",
+                "auctType": "03",
+                "lng": "129.063928",
+                "lot": "35.370286",
+                "regDt": "2020-02-10 01:00:49",
+                "rgstId": "D191379",
+                "updDt": "2020-02-10 01:00:49",
+                "updtId": "D191379"
+              }
+            ]
+          }
+        },
+        "method": "GET",
+        "sample": {
+          "data[0].auctAddr": "경기도 광주시 오포읍 능평리 174-25",
+          "data[0].auctFaxNo": "[PHONE]",
+          "data[0].auctId": "1100",
+          "data[0].auctNm": "분당경매장   ",
+          "data[0].auctTelNo": "[PHONE]",
+          "data[0].auctType": "01",
+          "data[0].lng": "127.17398",
+          "data[0].lot": "37.34699",
+          "data[0].regDt": "2020-02-10 01:00:36",
+          "data[0].rgstId": "D191379",
+          "data[0].updDt": "2020-02-10 01:00:36",
+          "data[0].updtId": "D191379",
+          "statusinfo.returncd": "000",
+          "statusinfo.returnmsg": "정상"
+        }
+      },
+      "pages": {
+        "/": {
+          "chunks": 32,
+          "http": 200,
+          "inline_apis": 1
+        },
+        "/autoAuction": 404,
+        "/autoAuction/auctionGate": {
+          "chunks": 31,
+          "http": 200,
+          "inline_apis": 0
+        },
+        "/autoAuction/catalog": 404,
+        "/autoAuction/entryList": 404,
+        "/autoAuction/exhibitList": 404,
+        "/autoAuction/list": 404,
+        "/autoAuction/progress": 404,
+        "/buycar": 404,
+        "/main": {
+          "chunks": 32,
+          "http": 200,
+          "inline_apis": 1
+        },
+        "/mypage": 404,
+        "/mypage/dealer": 404
+      },
+      "targets": [
+        "/api/admin/buycar/selectStd360File.do",
+        "/api/admin/cs/faq/selectFaqList.do",
+        "/api/admin/cs/faq/selectFaqTabList.do",
+        "/api/api/homeservice/selectCarInfo.do",
+        "/api/autoauction/selectAuctNoList.do",
+        "/api/autoauction/selectAuctionHouseList.do",
+        "/api/autoauction/selectBankAccList.do",
+        "/api/autoauction/selectCashReceiptCodeList.do",
+        "/api/autoauction/selectExhibitCarList.do",
+        "/api/autoauction/selectPolicyList.do",
+        "/api/autobell/auction/custcenter/selectCuBoardNoticeList.do",
+        "/api/autobell/mypage/dealer/selectHomeServiceList.do",
+        "/api/autobell/sitemanagement/carHistory/carHistoryView.do",
+        "/api/buycar/carTaxCalculation.do",
+        "/api/buycar/locCodeInfo.do",
+        "/api/buycar/searchSellerInfoByDlr.do"
+      ],
+      "tried": [
+        {
+          "counts": {},
+          "endpoint": "/api/admin/buycar/selectStd360File.do",
+          "http": 200,
+          "method": "POST",
+          "msg": "Method Not Allowed",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/admin/buycar/selectStd360File.do",
+          "http": 200,
+          "method": "GET",
+          "msg": "Bad Request",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/admin/cs/faq/selectFaqList.do",
+          "http": 200,
+          "method": "POST",
+          "msg": "Internal Server Error",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/admin/cs/faq/selectFaqList.do",
+          "http": 200,
+          "method": "GET",
+          "msg": "Method Not Allowed",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/admin/cs/faq/selectFaqTabList.do",
+          "http": 200,
+          "method": "POST",
+          "msg": "예상할 수 없는 오류 발생",
+          "returncd": "SYS9999"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/admin/cs/faq/selectFaqTabList.do",
+          "http": 200,
+          "method": "GET",
+          "msg": "Method Not Allowed",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/api/homeservice/selectCarInfo.do",
+          "http": 200,
+          "method": "POST",
+          "msg": "Method Not Allowed",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/api/homeservice/selectCarInfo.do",
+          "http": 200,
+          "method": "GET",
+          "msg": "Bad Request",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/autoauction/selectAuctNoList.do",
+          "http": 200,
+          "method": "POST",
+          "msg": "Method Not Allowed",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/autoauction/selectAuctNoList.do",
+          "http": 200,
+          "method": "GET",
+          "msg": "Bad Request",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {},
+          "endpoint": "/api/autoauction/selectAuctionHouseList.do",
+          "http": 200,
+          "method": "POST",
+          "msg": "Method Not Allowed",
+          "returncd": "SUCCESS"
+        },
+        {
+          "counts": {
+            "data": 4
+          },
+          "endpoint": "/api/autoauction/selectAuctionHouseList.do",
+          "http": 200,
+          "method": "GET",
+          "msg": "정상",
+          "returncd": "000"
+        }
+      ]
+    },
+    "diagnose": {
+      "nums": [
+        "1164",
+        "20261215",
+        "1159",
+        "1160"
+      ],
+      "probes": [
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "statusinfo.returncd": "009",
+            "statusinfo.returnmsg": "데이터가 없습니다."
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 0,
+              "keys": [],
+              "rows": []
+            }
+          },
+          "num": "1164",
+          "param": "auctId",
+          "returncd": "009"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/autoauction/selectExhibitCarList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131638"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "num": "1164",
+          "param": "auctNo",
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "statusinfo.returncd": "009",
+            "statusinfo.returnmsg": "데이터가 없습니다."
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 0,
+              "keys": [],
+              "rows": []
+            }
+          },
+          "num": "20261215",
+          "param": "auctId",
+          "returncd": "009"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/autoauction/selectExhibitCarList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131644"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "num": "20261215",
+          "param": "auctNo",
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "statusinfo.returncd": "009",
+            "statusinfo.returnmsg": "데이터가 없습니다."
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 0,
+              "keys": [],
+              "rows": []
+            }
+          },
+          "num": "1159",
+          "param": "auctId",
+          "returncd": "009"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/autoauction/selectExhibitCarList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131649"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "num": "1159",
+          "param": "auctNo",
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "statusinfo.returncd": "009",
+            "statusinfo.returnmsg": "데이터가 없습니다."
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 0,
+              "keys": [],
+              "rows": []
+            }
+          },
+          "num": "1160",
+          "param": "auctId",
+          "returncd": "009"
+        },
+        {
+          "endpoint": "selectExhibitCarList",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/autoauction/selectExhibitCarList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131655"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "num": "1160",
+          "param": "auctNo",
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "/api/mypage/dealer/selectAuctionSellCarList.do",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Method Not Allowed",
+            "statusinfo.path": "/api/mypage/dealer/selectAuctionSellCarList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "405",
+            "statusinfo.timestamp": "20261211131658"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "/api/mypage/dealer/selectAuctionBidInfoList.do",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Method Not Allowed",
+            "statusinfo.path": "/api/mypage/dealer/selectAuctionBidInfoList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "405",
+            "statusinfo.timestamp": "20261211131701"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "/api/mypage/dealer/selectAuctionSuccBidList.do",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Method Not Allowed",
+            "statusinfo.path": "/api/mypage/dealer/selectAuctionSuccBidList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "405",
+            "statusinfo.timestamp": "20261211131704"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        },
+        {
+          "endpoint": "/api/buycar/selectProductDetailAuctionInfo.do",
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/buycar/selectProductDetailAuctionInfo.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131707"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        }
+      ]
+    },
+    "discover": {
+      "endpoints": [
+        "/api/autoauction/selectAuctInfo.do",
+        "/api/autoauction/selectAuctNoList.do",
+        "/api/autoauction/selectAuctionConsignFee.do",
+        "/api/autoauction/selectAuctionHouseList.do",
+        "/api/autoauction/selectBankAccList.do",
+        "/api/autoauction/selectCashReceiptCodeList.do",
+        "/api/autoauction/selectExhibitCarList.do",
+        "/api/autoauction/selectMemberInfo.do",
+        "/api/autoauction/selectNextAuctionInfo.do",
+        "/api/autoauction/selectPolicyList.do",
+        "/api/autobell/auction/custcenter/selectCuBoardNotice.do",
+        "/api/autobell/auction/custcenter/selectCuBoardNoticeList.do",
+        "/api/buycar/selectProductDetailAuctionInfo.do",
+        "/api/mypage/dealer/insertAutoAuctionDealer.do",
+        "/api/mypage/dealer/insertAutoAuctionJoin.do",
+        "/api/mypage/dealer/selectAuctionBidInfoList.do",
+        "/api/mypage/dealer/selectAuctionSellCarList.do",
+        "/api/mypage/dealer/selectAuctionSuccBidList.do",
+        "/api/mypage/dealer/selectDealerAutoAuctionPolicy.do"
+      ],
+      "page": "/autoAuction/auctionGate",
+      "schedule": {
+        "/api/autoauction/selectAuctInfo.do": {
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/autoauction/selectAuctInfo.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131617"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        },
+        "/api/autoauction/selectAuctNoList.do": {
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Bad Request",
+            "statusinfo.path": "/api/autoauction/selectAuctNoList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "400",
+            "statusinfo.timestamp": "20261211131620"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        },
+        "/api/autoauction/selectAuctionConsignFee.do": {
+          "fields": {
+            "data[0].areaDomaNo": "01",
+            "data[0].areaNm": "서울특별시1",
+            "data[0].areaNo": "001",
+            "data[0].auctRoomCd": "1100",
+            "data[0].contAreaNm": "강남구,강동구,서초구,송파구",
+            "data[0].deliCost1": "40000",
+            "data[0].deliCost2": "40000",
+            "data[0].deliCost3": "85000",
+            "statusinfo.returncd": "000",
+            "statusinfo.returnmsg": "정상"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 265,
+              "keys": [
+                "areaDomaNo",
+                "areaNm",
+                "areaNo",
+                "auctRoomCd",
+                "contAreaNm",
+                "deliCost1",
+                "deliCost2",
+                "deliCost3"
+              ],
+              "rows": [
+                {
+                  "areaDomaNo": "01",
+                  "areaNm": "서울특별시1",
+                  "areaNo": "001",
+                  "auctRoomCd": "1100",
+                  "contAreaNm": "강남구,강동구,서초구,송파구",
+                  "deliCost1": "40000",
+                  "deliCost2": "40000",
+                  "deliCost3": "85000"
+                },
+                {
+                  "areaDomaNo": "01",
+                  "areaNm": "서울특별시2",
+                  "areaNo": "002",
+                  "auctRoomCd": "1100",
+                  "contAreaNm": "강서구,관악구,광진구,구로구,금천구,동작구,성동구,양천구,영등포구,용산구",
+                  "deliCost1": "44000",
+                  "deliCost2": "44000",
+                  "deliCost3": "84000"
+                },
+                {
+                  "areaDomaNo": "01",
+                  "areaNm": "서울특별시3",
+                  "areaNo": "003",
+                  "auctRoomCd": "1100",
+                  "contAreaNm": "강북구,노원구,도봉구,동대문구,마포구,서대문구,성북구,은평구,종로구,중구,중랑구",
+                  "deliCost1": "48000",
+                  "deliCost2": "48000",
+                  "deliCost3": "84000"
+                }
+              ]
+            }
+          },
+          "returncd": "000"
+        },
+        "/api/autoauction/selectAuctionHouseList.do": {
+          "fields": {
+            "data[0].auctAddr": "경기도 광주시 오포읍 능평리 174-25",
+            "data[0].auctFaxNo": "[PHONE]",
+            "data[0].auctId": "1100",
+            "data[0].auctNm": "분당경매장   ",
+            "data[0].auctTelNo": "[PHONE]",
+            "data[0].auctType": "01",
+            "data[0].lng": "127.17398",
+            "data[0].lot": "37.34699",
+            "data[0].regDt": "2020-02-10 01:00:36",
+            "data[0].rgstId": "D191379",
+            "data[0].updDt": "2020-02-10 01:00:36",
+            "data[0].updtId": "D191379",
+            "statusinfo.returncd": "000",
+            "statusinfo.returnmsg": "정상"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 4,
+              "keys": [
+                "auctAddr",
+                "auctFaxNo",
+                "auctId",
+                "auctNm",
+                "auctTelNo",
+                "auctType",
+                "lng",
+                "lot",
+                "regDt",
+                "rgstId",
+                "updDt",
+                "updtId"
+              ],
+              "rows": [
+                {
+                  "auctAddr": "경기도 광주시 오포읍 능평리 174-25",
+                  "auctFaxNo": "[PHONE]",
+                  "auctId": "1100",
+                  "auctNm": "분당경매장   ",
+                  "auctTelNo": "[PHONE]",
+                  "auctType": "01",
+                  "lng": "127.17398",
+                  "lot": "37.34699",
+                  "regDt": "2020-02-10 01:00:36",
+                  "rgstId": "D191379",
+                  "updDt": "2020-02-10 01:00:36",
+                  "updtId": "D191379"
+                },
+                {
+                  "auctAddr": "경기도 시흥시 정왕천로 271",
+                  "auctFaxNo": "[PHONE]",
+                  "auctId": "2100",
+                  "auctNm": "시화경매장   ",
+                  "auctTelNo": "[PHONE]",
+                  "auctType": "02",
+                  "lng": "126.741221",
+                  "lot": "37.334577",
+                  "regDt": "2020-02-10 01:00:46",
+                  "rgstId": "D191379",
+                  "updDt": "2020-02-10 01:00:46",
+                  "updtId": "D191379"
+                },
+                {
+                  "auctAddr": "경남 양산시 산막공단북9길 33",
+                  "auctFaxNo": "[PHONE]",
+                  "auctId": "3100",
+                  "auctNm": "양산경매장   ",
+                  "auctTelNo": "[PHONE]",
+                  "auctType": "03",
+                  "lng": "129.063928",
+                  "lot": "35.370286",
+                  "regDt": "2020-02-10 01:00:49",
+                  "rgstId": "D191379",
+                  "updDt": "2020-02-10 01:00:49",
+                  "updtId": "D191379"
+                }
+              ]
+            }
+          },
+          "returncd": "000"
+        },
+        "/api/autoauction/selectBankAccList.do": {
+          "fields": {
+            "result": "False",
+            "statusinfo.message": "Method Not Allowed",
+            "statusinfo.path": "/api/autoauction/selectBankAccList.do",
+            "statusinfo.returncd": "SUCCESS",
+            "statusinfo.returnmsg": "불편을 드려 죄송합니다. 빠른 시간안에 조치 하도록 하겠습니다.",
+            "statusinfo.status": "405",
+            "statusinfo.timestamp": "20261211131629"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "result",
+            "statusinfo"
+          ],
+          "lists": {},
+          "returncd": "SUCCESS"
+        },
+        "/api/autoauction/selectCashReceiptCodeList.do": {
+          "fields": {
+            "data[0].attr1": "None",
+            "data[0].attr10": "None",
+            "data[0].attr11": "None",
+            "data[0].attr12": "None",
+            "data[0].attr2": "None",
+            "data[0].attr3": "None",
+            "data[0].attr4": "None",
+            "data[0].attr5": "None",
+            "data[0].attr6": "None",
+            "data[0].attr7": "None",
+            "data[0].attr8": "None",
+            "data[0].attr9": "None",
+            "data[0].cdCmnt": "None",
+            "data[0].cdId": "None",
+            "data[0].cdNm": "None",
+            "data[0].cmCdTpId": "None",
+            "data[0].cmCdTpNm": "None",
+            "data[0].id": "None",
+            "data[0].label": "세금계산서(출품자)",
+            "data[0].osdCdId": "None",
+            "data[0].regDt": "None",
+            "data[0].rgstId": "None",
+            "data[0].sortNo": "0",
+            "data[0].spls1": "None",
+            "data[0].title": "None",
+            "data[0].updDt": "None",
+            "data[0].updtId": "None",
+            "data[0].useYn": "None",
+            "data[0].value": "01",
+            "statusinfo.returncd": "000",
+            "statusinfo.returnmsg": "정상"
+          },
+          "http": 200,
+          "keys": [
+            "data",
+            "statusinfo"
+          ],
+          "lists": {
+            "data": {
+              "count": 2,
+              "keys": [
+                "attr1",
+                "attr10",
+                "attr11",
+                "attr12",
+                "attr2",
+                "attr3",
+                "attr4",
+                "attr5",
+                "attr6",
+                "attr7",
+                "attr8",
+                "attr9",
+                "cdCmnt",
+                "cdId",
+                "cdNm",
+                "cmCdTpId",
+                "cmCdTpNm",
+                "id",
+                "label",
+                "osdCdId",
+                "regDt",
+                "rgstId",
+                "sortNo",
+                "spls1",
+                "title",
+                "updDt",
+                "updtId",
+                "useYn",
+                "value"
+              ],
+              "rows": [
+                {
+                  "attr1": "None",
+                  "attr10": "None",
+                  "attr11": "None",
+                  "attr12": "None",
+                  "attr2": "None",
+                  "attr3": "None",
+                  "attr4": "None",
+                  "attr5": "None",
+                  "attr6": "None",
+                  "attr7": "None",
+                  "attr8": "None",
+                  "attr9": "None",
+                  "cdCmnt": "None",
+                  "cdId": "None",
+                  "cdNm": "None",
+                  "cmCdTpId": "None",
+                  "cmCdTpNm": "None",
+                  "id": "None",
+                  "label": "세금계산서(출품자)",
+                  "osdCdId": "None",
+                  "regDt": "None",
+                  "rgstId": "None",
+                  "sortNo": "0",
+                  "spls1": "None",
+                  "title": "None",
+                  "updDt": "None",
+                  "updtId": "None",
+                  "useYn": "None",
+                  "value": "01"
+                },
+                {
+                  "attr1": "None",
+                  "attr10": "None",
+                  "attr11": "None",
+                  "attr12": "None",
+                  "attr2": "None",
+                  "attr3": "None",
+                  "attr4": "None",
+                  "attr5": "None",
+                  "attr6": "None",
+                  "attr7": "None",
+                  "attr8": "None",
+                  "attr9": "None",
+                  "cdCmnt": "None",
+                  "cdId": "None",
+                  "cdNm": "None",
+                  "cmCdTpId": "None",
+                  "cmCdTpNm": "None",
+                  "id": "None",
+                  "label": "현금영수증(소유자)",
+                  "osdCdId": "None",
+                  "regDt": "None",
+                  "rgstId": "None",
+                  "sortNo": "0",
+                  "spls1": "None",
+                  "title": "None",
+                  "updDt": "None",
+                  "updtId": "None",
+                  "useYn": "None",
+                  "value": "03"
+                }
+              ]
+            }
+          },
+          "returncd": "000"
+        }
+      }
+    },
+    "exhibit": {
+      "auct_id": "1164",
+      "exhibit_count": 0,
+      "skipped": "NO_CARS_YET"
+    },
+    "next": {
+      "auct_no": "1164",
+      "exhibit_count": 0,
+      "fields": {
+        "data.auctDate": "화",
+        "data.auctDay": "15",
+        "data.auctDt": "20261215130000",
+        "data.auctId": "None",
+        "data.auctMonth": "12월",
+        "data.auctNo": "1164",
+        "data.auctTime": "13:00",
+        "data.auctTitle": "1215실시간경매[시화/분당메인]",
+        "data.auctType": "20",
+        "data.auctYmd": "20261215",
+        "data.exhibitCount": "0",
+        "statusinfo.returncd": "000",
+        "statusinfo.returnmsg": "정상"
+      },
+      "http": 200,
+      "keys": [
+        "data",
+        "statusinfo"
+      ],
+      "lists": {},
+      "returncd": "000"
+    }
+  },
+  "login": {
+    "member_type": "0120",
+    "returncd": "SUCCESS",
+    "step": "token",
+    "token": true
+  },
+  "mode": "probe",
+  "requests": 121,
+  "run_id": "48710922226",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "GLOVIS-LOGIN-PROBE-20261211"
+}
