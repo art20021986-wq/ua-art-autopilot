@@ -1,0 +1,20 @@
+{
+  "chat": 397376186,
+  "deleted": true,
+  "evidence_path": "cloud/advadmin_tgdelete_001/20261211.json",
+  "live_source_environment": "production",
+  "message_id": 28870,
+  "production_required": false,
+  "request_sha256": "2a193085f9d877d5faff623843bd087dc5fd8bdf6c295df57d14dc132f5246ee",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48727438309",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN-TGDELETE-20261211",
+  "telegram_note": "",
+  "tests": "PASS",
+  "tests_scope": "TELEGRAM_MESSAGE_DELETE",
+  "unexpected_changes": 0
+}
