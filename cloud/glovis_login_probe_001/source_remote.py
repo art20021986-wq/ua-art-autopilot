@@ -482,38 +482,43 @@ def discover(browser, secrets):
 
 
 def diagnose(browser, data, secrets):
-    """Read-only (coordinator 03.12): the Dec 3 live auction passed with exhibitCount 0 the whole time. Force-read the
-    exhibited/sell car lists for the current and next auction numbers, ignoring exhibitCount, and a couple of dealer
-    lists, to tell whether a live auction's cars are readable by another path/counter. No bid, no write."""
-    nums = []
-    for key in ('auctNo', 'auctId', 'auctYmd'):
-        raw = '' if data.get(key) is None else str(data.get(key)).strip()
-        if raw and raw.lower() not in ('null', 'none') and raw not in nums:
-            nums.append(raw)
-    for extra in ('1159', '1160'):
-        if extra not in nums:
-            nums.append(extra)
+    """Read-only (owner 11.12, authorized): selectExhibitCarList by the auction EVENT number returned 'no data'. The site
+    also has auction-ROOM ids (1100/2100/3100 from selectAuctionHouseList). Try the auction list endpoints keyed by the
+    ROOM id (GET ?auctId= and POST), to see whether a room's exhibited-car list / its auction numbers are readable that
+    way. No bid, no write, honest UA, no bypass."""
     probes = []
 
-    def record(endpoint, status, text, **extra):
+    def record(label, endpoint, method, status, text, **extra):
         try:
             value, code = answer(text)
         except Exception:
             value, code = {}, 'NOT_JSON'
-        probes.append(dict(extra, endpoint=endpoint, http=status, returncd=clean(code, secrets),
-                           keys=sorted(value)[:25], lists={k: shape(v, secrets) for k, v in lists(value).items()},
-                           fields={k: clean(v, secrets) for k, v in scalars(value).items()}))
+        rows = {k: shape(v, secrets) for k, v in lists(value).items()}
+        probes.append(dict(extra, label=label, endpoint=endpoint, method=method, http=status,
+                           returncd=clean(code, secrets), counts={k: r.get('count') for k, r in rows.items()},
+                           sample={k: clean(v, secrets) for k, v in scalars(value).items()},
+                           msg=clean((value.get('statusinfo') or {}).get('message')
+                                     or (value.get('statusinfo') or {}).get('returnmsg') or '', secrets)))
 
-    for num in nums[:4]:
-        for param in ('auctId', 'auctNo'):
-            status, text = safe_get(browser, '/api/autoauction/selectExhibitCarList.do?%s=%s'
-                                    % (param, urllib.parse.quote(num)))
-            record('selectExhibitCarList', status, text, param=param, num=clean(num, secrets))
-    for endpoint in ('/api/mypage/dealer/selectAuctionSellCarList.do', '/api/mypage/dealer/selectAuctionBidInfoList.do',
-                     '/api/mypage/dealer/selectAuctionSuccBidList.do', '/api/buycar/selectProductDetailAuctionInfo.do'):
-        status, text = safe_get(browser, endpoint)
-        record(endpoint, status, text)
-    return {'nums': [clean(n, secrets) for n in nums[:4]], 'probes': probes}
+    status, text = safe_get(browser, '/api/autoauction/selectAuctionHouseList.do')
+    rooms = []
+    try:
+        value, _ = answer(text)
+        for row in (value.get('data') or []):
+            rid = str(row.get('auctId') or '').strip()
+            if rid and rid not in rooms:
+                rooms.append(rid)
+    except Exception:
+        pass
+    for rid in (rooms or ['1100', '2100', '3100']):
+        for name in ('selectAuctNoList', 'selectAuctInfo', 'selectExhibitCarList'):
+            path = '/api/autoauction/%s.do' % name
+            s, t = safe_get(browser, path + '?auctId=' + urllib.parse.quote(rid))
+            record('room:' + rid, name, 'GET', s, t)
+            s, t = safe_post(browser, path, {'auctId': rid, 'searchAuctId': rid, 'auctRoomCd': rid,
+                                             'searchAuctRoomCd': rid, 'pageIndex': '1', 'searchPageUnit': '20'})
+            record('room:' + rid, name, 'POST', s, t)
+    return {'rooms': rooms, 'probes': probes}
 
 
 def auction(browser, secrets):
@@ -529,7 +534,6 @@ def auction(browser, secrets):
     found['discover'] = discover(browser, secrets)  # read-only: which auctions are coming up in the next week
     if DIAGNOSE:
         found['diagnose'] = diagnose(browser, data, secrets)
-        found['deep'] = deep(browser, data, secrets)
     try:
         has_cars = int(str(count)) > 0
     except (TypeError, ValueError):
