@@ -17,8 +17,15 @@ NEW = (
 )
 
 
+# Признаки уже применённой правки (идемпотентность): если живой файл УЖЕ несёт FIXED_ADMINS и OR-ветку is_admin —
+# кандидат равен живому (before==after), правка не нужна. Нужна для доустановки, когда прод уже в целевом состоянии.
+APPLIED = ("FIXED_ADMINS = ('aleksandr',)", 'return phone in admins() or phone in FIXED_ADMINS')
+
+
 def build(source):
     text = source.decode('utf-8')
+    if all(mark in text for mark in APPLIED):
+        return source  # уже применено: кандидат == живой файл, ничего не меняем (идемпотентно)
     if text.count(OLD) != 1:
         raise ValueError('EDIT_TARGET:' + NAME)
     return text.replace(OLD, NEW).encode('utf-8')
