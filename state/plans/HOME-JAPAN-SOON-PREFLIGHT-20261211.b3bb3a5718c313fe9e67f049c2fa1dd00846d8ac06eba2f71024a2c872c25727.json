@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HOME-JAPAN-SOON-PREFLIGHT-20261211.b3bb3a5718c313fe9e67f049c2fa1dd00846d8ac06eba2f71024a2c872c25727.json",
+  "autostart_ledger_sha256": "e4d15dcb55609cd522e61f29b958f622eba6b24cfe5730cd873473ec14ee308a",
+  "autostart_source_commit": "803bc492fd675276b75eed8836075cb092bda61a",
+  "created_at": "2026-12-11T08:21:19Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48743714926",
+    "task_id": "HOME-JAPAN-SOON-PREFLIGHT-20261211",
+    "task_sha256": "b3bb3a5718c313fe9e67f049c2fa1dd00846d8ac06eba2f71024a2c872c25727"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-0549d9e187ecd811-e228b973b02111d7",
+  "request_path": "tasks/requests/HOME-JAPAN-SOON-PREFLIGHT-20261211.json",
+  "resource_locks": [
+    "PATH_SCOPE:0549d9e187ecd811"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
