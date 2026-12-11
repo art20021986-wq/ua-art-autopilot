@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-TGDELETE-20261211.2a193085f9d877d5faff623843bd087dc5fd8bdf6c295df57d14dc132f5246ee.json",
+  "autostart_ledger_sha256": "abfe349d0164203c540b0ed4126426d51cd029af6456542987371c0c41a3533d",
+  "autostart_source_commit": "8bf82dfb92e836da13a53452beae9af36c5ffd71",
+  "created_at": "2026-12-11T06:22:53Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-11T06:22:53Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48727438309",
+    "task_id": "ADVADMIN-TGDELETE-20261211",
+    "task_sha256": "2a193085f9d877d5faff623843bd087dc5fd8bdf6c295df57d14dc132f5246ee"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-0966494242c49718-fab4f139bfdc6aee",
+  "receipt_path": "state/receipts/ADVADMIN-TGDELETE-20261211.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/ADVADMIN-TGDELETE-20261211.json",
+  "request_sha256": "2a193085f9d877d5faff623843bd087dc5fd8bdf6c295df57d14dc132f5246ee",
+  "resource_locks": [
+    "PATH_SCOPE:0966494242c49718"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "b96414f3784aa0cfd1bf24028e55cabf5c94a4e4",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-11T06:22:53Z"
+}
