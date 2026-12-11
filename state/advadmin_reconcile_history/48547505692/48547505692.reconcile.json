@@ -9,6 +9,23 @@
   "readprobe_run_id": "48683858787",
   "reason": "transport-timeout false-rollback; install de-facto FINISHED/PASS, prod==plan.after (both files AFTER_applied), no advisor_issued (no leak). Physical prod unchanged; this is a one-off authorized ledger reconciliation of a single stuck transaction. Contract guard (close_production_transaction forbids ROLLING_BACK->FINISHED) left intact for all future transactions.",
   "run_id": "48547505692",
+  "step2": {
+    "applied_at": "2026-12-11T04:45:43Z",
+    "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+    "authorized_by": "owner command in coordinator session: '\u0417\u0430\u043a\u0440\u044b\u0432\u0430\u0439' (2026-12-11) \u2014 full record closure",
+    "field": "task_execution_status",
+    "from": "BLOCKED_ROOT_CAUSE",
+    "reason": "BLOCKED_ROOT_CAUSE is in ACTIVE_EXECUTION_STATUSES, so the claim stayed ACTIVE and held resource lock PATH_SCOPE:32769297609bc3c8, raising RESOURCE_BUSY at claim_request for the de-facto-finished install's reinstall. tx already FINISHED; install de-facto FINISHED/PASS per R2 evidence. FINISHED is a valid terminal status; this releases the stale lock. Prod unchanged; contract code unchanged.",
+    "to": "FINISHED",
+    "updated_at_from": "2026-12-11T03:46:52Z",
+    "updated_at_to": "2026-12-11T04:45:43Z",
+    "verified_code": [
+      "control_plane.py:32 ACTIVE_EXECUTION_STATUSES includes BLOCKED_ROOT_CAUSE",
+      "control_plane.py:2792 _is_active",
+      "control_plane.py:2882 RESOURCE_BUSY",
+      "control_plane.py:2739 locks_conflict (a & b)"
+    ]
+  },
   "superseded_by": "clean idempotent reinstall ADVADMIN-INSTALL-20261211 (R9') issues the login",
   "task_id": "ADVADMIN-INSTALL-20261210",
   "to": "FINISHED",
