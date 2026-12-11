@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "14161e849731346bf2381d4f7313ce305bdb744af773298f2b286514f006f68c",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T06:27:34Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-11T06:30:47Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "48727750497",
     "task_id": "USA-TITLE-INSTALL-20261211",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-48727750497-40aa2b547ac32069",
   "production_transaction_path": "state/transactions/USA-TITLE-INSTALL-20261211.40aa2b547ac320696046acf90b01920359da01f450cd80441bf7f9c657afc3de.48727750497.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-54000eb74b2dba73-ba2f73b06272eed6",
   "receipt_path": "state/receipts/USA-TITLE-INSTALL-20261211.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/usa_title_001/test_release.py": "8b4896d803f89198df82ebe3e248906d0224c5afc01a44607303d947abbe302a"
     }
   },
-  "updated_at": "2026-12-11T06:27:34Z"
+  "updated_at": "2026-12-11T06:30:47Z"
 }
