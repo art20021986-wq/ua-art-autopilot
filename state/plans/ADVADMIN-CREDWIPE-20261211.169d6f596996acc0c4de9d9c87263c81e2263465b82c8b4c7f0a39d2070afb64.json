@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-CREDWIPE-20261211.169d6f596996acc0c4de9d9c87263c81e2263465b82c8b4c7f0a39d2070afb64.json",
+  "autostart_ledger_sha256": "8dca7a4459ad48e312deaad6411b331c792405b064e8ae70404fbd87662c323a",
+  "autostart_source_commit": "1c0b0d6b6f619bae8c3517854ca15c5abf62171e",
+  "created_at": "2026-12-11T06:48:17Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48728299912",
+    "task_id": "ADVADMIN-CREDWIPE-20261211",
+    "task_sha256": "169d6f596996acc0c4de9d9c87263c81e2263465b82c8b4c7f0a39d2070afb64"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-4ed610fadfdfb600-ee5e222596745095",
+  "request_path": "tasks/requests/ADVADMIN-CREDWIPE-20261211.json",
+  "resource_locks": [
+    "PATH_SCOPE:4ed610fadfdfb600"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
