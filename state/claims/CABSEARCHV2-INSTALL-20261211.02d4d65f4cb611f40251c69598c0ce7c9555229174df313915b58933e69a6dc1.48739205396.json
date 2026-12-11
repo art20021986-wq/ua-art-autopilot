@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABSEARCHV2-INSTALL-20261211.02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1.json",
+  "autostart_ledger_sha256": "75af8ecefec95befec3f9e3c9ffbe78d9493d294473b880dd9d92aac95f5bff1",
+  "autostart_source_commit": "7f2c7e5d9bbca524078e852fd53fe151f3f944da",
+  "created_at": "2026-12-11T07:49:27Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-11T07:49:27Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48739205396",
+    "task_id": "CABSEARCHV2-INSTALL-20261211",
+    "task_sha256": "02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-ae16e150d8112f1c-475a4d8bc83e9081",
+  "receipt_path": "state/receipts/CABSEARCHV2-INSTALL-20261211.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CABSEARCHV2-INSTALL-20261211.json",
+  "request_sha256": "02d4d65f4cb611f40251c69598c0ce7c9555229174df313915b58933e69a6dc1",
+  "resource_locks": [
+    "PATH_SCOPE:ae16e150d8112f1c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "18be77d6d7eec40adb73c3bd39ea04da87cefd32",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-11T07:49:27Z"
+}
