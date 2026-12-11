@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "14161e849731346bf2381d4f7313ce305bdb744af773298f2b286514f006f68c",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-11T06:30:47Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-11T06:47:01Z",
+  "heartbeat_at": "2026-12-11T06:47:01Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "48727750497",
     "task_id": "USA-TITLE-INSTALL-20261211",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 545.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 170.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 209.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-48727750497-40aa2b547ac32069",
   "production_transaction_path": "state/transactions/USA-TITLE-INSTALL-20261211.40aa2b547ac320696046acf90b01920359da01f450cd80441bf7f9c657afc3de.48727750497.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-54000eb74b2dba73-ba2f73b06272eed6",
   "receipt_path": "state/receipts/USA-TITLE-INSTALL-20261211.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "7b39b88ce1a6c9537ff2243e7e35847207f5a6a0cf035157e3b43638af20d20a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/USA-TITLE-INSTALL-20261211.json",
   "request_sha256": "40aa2b547ac320696046acf90b01920359da01f450cd80441bf7f9c657afc3de",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "d546977a31388c224e32805ac19548f244740a127e1d4ccf47c0f5dec8678908",
     "file_sha256": {
@@ -93,5 +124,5 @@
       "cloud/usa_title_001/test_release.py": "8b4896d803f89198df82ebe3e248906d0224c5afc01a44607303d947abbe302a"
     }
   },
-  "updated_at": "2026-12-11T06:30:47Z"
+  "updated_at": "2026-12-11T06:47:02Z"
 }
