@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 14.12, HOME-JAPAN-SOON install run 48745242561).
+"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 14.12, cancelled TURBO post probe run 49322847979).
 
 The account's always-on list holds, besides the CRM bot (266084), the connection monitor (270984) and the live
-autocreate loop (287723), one task left by the failed HOME-JAPAN-SOON install run: 287779 (Home Japan soon install
-48745242561, left by the install transport after its finalize timed out — the install mode does not self-delete its
-own trigger — holding the account's always-on slot and so blocking any new install/probe). Its on-disk transaction was
-already forward-reconciled to FINISHED (state/home_japan_reconcile_history/48745242561). The task is fetched, compared
-exactly with the pinned description and command markers, deleted only on a match, and checked to be gone. Deleting the
-always-on task frees the slot; it does NOT touch the on-disk install journal or the production files. Nothing else is
-touched: no file, site, CRM or other task. Same proven path used on 11.12 to remove 287625 (ADVADMIN 48547505692).
+autocreate loop (287723), one task left by the cancelled TURBO post run: 288323 (TURBO post probe 49322847979, created
+by the turbo transport before the GitHub run was cancelled by the owner — cancellation interrupts the transport before
+its own DELETE, so the probe is left enabled, holding the account's always-on slot and able to send the post late,
+against the owner's cancel). The task is fetched, compared exactly with the pinned description and command markers,
+deleted only on a match, and checked to be gone. Deleting the always-on task frees the slot and stops the late send; it
+does NOT touch any file or the production site/CRM. Nothing else is touched: no other task. Same proven path used on
+11.12 to remove 287625 and on 14.12 to remove 287779.
 """
 import hashlib
 import json
@@ -23,7 +23,7 @@ PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = (BOT_ID, 270984, 287723)
 TARGETS = {
-    287779: ('Home Japan soon install 48745242561', '/homejapansoon_bootstrap.py', '--run 48745242561 --mode install'),
+    288323: ('TURBO post probe 49322847979', '/turbopost_bootstrap.py', '--run 49322847979'),
 }
 
 

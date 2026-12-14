@@ -36,9 +36,9 @@ TASKS = [
     {'id': 266084, 'enabled': True, 'state': 'Running', 'command': 'python3.10 /home/Carix/start_safe.py', 'description': ''},
     {'id': 270984, 'command': 'python3.10 -I /home/Carix/uaart_connection_monitor.py', 'description': 'watch'},
     {'id': 287723, 'command': 'python3.10 /x/task_068_ferry_vin/uaart_autocreate.py --loop 300', 'description': ''},
-    {'id': 287779, 'description': 'Home Japan soon install 48745242561',
-     'command': "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/homejapansoon_bootstrap.py "
-                "--bundle b --run 48745242561 --mode install --plan p --backup q"},
+    {'id': 288323, 'description': 'TURBO post probe 49322847979',
+     'command': "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/turbopost_bootstrap.py "
+                "--bundle e29a31da --run 49322847979"},
 ]
 
 
@@ -57,7 +57,7 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             receipt = c.execute(self.env(Path(temp)), root=Path(temp), api=api)
         self.assertEqual(receipt['status'], 'FINISHED')
-        self.assertEqual(sorted(api.deleted), [287779])
+        self.assertEqual(sorted(api.deleted), [288323])
         self.assertEqual(sorted(api.tasks), [266084, 270984, 287723])
 
     def test_mismatch_kept(self):
