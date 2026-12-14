@@ -1,0 +1,195 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="caption" content="Кабинет клиента: мои авто, маршрут по этапам с фото, видео и GPS, контейнер раскрыт"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060d18;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#e8edf5;padding:24px;width:960px}
+.wrap{display:flex;gap:22px;align-items:flex-start}
+.cap{font-size:13px;color:#f2c867;letter-spacing:.07em;text-transform:uppercase;margin:0 0 10px 4px;font-weight:700;height:34px}
+.ph{width:410px;background:#0B1524;border:1px solid #2a3b55;border-radius:28px;padding:14px 14px 18px}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1c2f4a}
+.ua{width:42px;height:42px;border-radius:10px;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:900;display:flex;align-items:center;justify-content:center}
+.brand{font-weight:900;letter-spacing:.12em;color:#f2c867;font-size:13px}.brand small{display:block;font-size:8px;color:#9fb0c8;letter-spacing:.15em}
+.lang{margin-left:auto;border:1px solid #2a3b55;border-radius:10px;padding:5px 8px;font-size:11px;color:#9fb0c8}.lang b{color:#f2c867}
+h1{font-size:26px;font-weight:850;margin:14px 0 10px}
+.me{background:#13233a;border:1px solid #2a3b55;border-radius:14px;padding:11px 12px;font-size:13px}
+.me b{font-size:15px}.me span{color:#9fb0c8}
+h3{font-size:17px;font-weight:800;margin:16px 0 8px}
+.box{background:#13233a;border:1px solid #2a3b55;border-radius:14px;padding:11px 12px;font-size:12.5px;line-height:1.5}
+.k{font-size:10.5px;color:#f2c867;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.mut{color:#9fb0c8}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips span{border:1px solid #2a3b55;border-radius:9px;padding:4px 8px;font-size:12px}
+.new{position:relative;border:2px solid #f2b544;background:linear-gradient(180deg,rgba(242,181,68,.16),#13233a 70%);border-radius:16px;padding:13px 12px;margin-top:12px}
+.new .tag{position:absolute;top:-11px;right:12px;background:#4ade80;color:#06240f;font-weight:900;font-size:10.5px;border-radius:8px;padding:3px 8px;letter-spacing:.05em}
+.new h4{font-size:16px;font-weight:850}.new h4 b{color:#f2c867}
+.beta{display:inline-block;background:linear-gradient(90deg,#c9a24a,#f2c867);color:#0B1524;font-size:9.5px;font-weight:900;letter-spacing:.2em;border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.new p{font-size:12.5px;color:#c7d3e4;line-height:1.5;margin:6px 0 8px}
+.ticks{font-size:12px;line-height:1.7;color:#c7d3e4}
+.btn{text-align:center;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:850;border-radius:12px;padding:11px;font-size:14px;margin-top:10px}
+.btn2{text-align:center;background:#2b5278;color:#fff;font-weight:700;border-radius:10px;padding:8px;font-size:12.5px;margin-top:8px}
+.car{display:flex;justify-content:space-between;align-items:center}
+.st{font-size:12px;color:#86efac;margin-top:3px}
+.ghost{opacity:.45}
+.arrow{font-size:12px;color:#4ade80;font-weight:700;margin:6px 2px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.n{background:#0f1d31;border:1px solid #2a3b55;border-radius:11px;padding:8px 9px;font-size:11.5px;color:#9fb0c8}.n b{display:block;font-size:20px;color:#f2c867}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}.tabs div{text-align:center;border:1px solid #c9a24a;border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700;color:#f2c867}
+.own{font-size:11.5px;color:#fcd34d;margin-top:9px;background:rgba(242,181,68,.08);border-left:3px solid #f2b544;border-radius:6px;padding:6px 8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tile{position:relative;border:2px solid #2a3b55;background:#13233a;border-radius:16px;padding:12px 9px 10px;display:flex;flex-direction:column}
+.tile.nw{border-color:#f2b544;background:linear-gradient(180deg,rgba(242,181,68,.16),#13233a 75%)}
+.tile .tag{position:absolute;top:-11px;right:8px;background:#4ade80;color:#06240f;font-weight:900;font-size:10px;border-radius:8px;padding:3px 7px}
+.tile .ic{font-size:24px}.tile h5{font-size:13.5px;font-weight:850;line-height:1.25;margin:4px 0 5px}
+.tile p{font-size:11.5px;color:#c7d3e4;line-height:1.45}
+.tile .pr{font-size:19px;font-weight:900;color:#f2c867;margin-top:6px;line-height:1.1}.tile .pr small{display:block;font-size:10.5px;font-weight:600;color:#c7d3e4;margin-top:2px}
+.tile .tt{font-size:12px;font-weight:700;color:#e8edf5;margin-top:5px}
+.chain{display:flex;align-items:flex-start;justify-content:space-between;gap:2px;margin:2px 0 8px;padding:6px 4px;background:rgba(255,255,255,.04);border:1px solid #2a3b55;border-radius:10px}.chain span{display:flex;flex-direction:column;align-items:center;font-size:9.5px;color:#c7d3e4;letter-spacing:.02em}.chain i{font-style:normal;font-size:19px;line-height:1.15}.chain b{color:#f2c867;font-size:14px;align-self:center;margin-top:-10px}
+.li{list-style:none;margin:2px 0 0;font-size:11.5px;color:#c7d3e4;line-height:1.45;flex:1}.li li{padding-left:12px;position:relative;margin-bottom:4px}.li li:before{content:"•";position:absolute;left:1px;color:#f2c867;font-weight:900}
+.tile .btn{font-size:12.5px;padding:9px 4px;margin-top:auto}
+
+.tg{background:#0e1621;border-radius:16px;padding:10px 8px 12px;margin-top:10px}
+.tgh{display:flex;align-items:center;gap:9px;padding:2px 4px 10px;border-bottom:1px solid #1c2f4a}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tgh b{font-size:14px}.tgh small{display:block;color:#9fb0c8;font-size:11px}
+.bub{background:#182533;border-radius:14px 14px 14px 4px;padding:10px 11px;font-size:13px;line-height:1.5;margin:10px 4px 0;color:#e8edf5}
+.bub .tm{display:block;text-align:right;font-size:10px;color:#9fb0c8;margin-top:3px}
+.lnk{display:block;margin-top:8px;background:#2b5278;color:#fff;border-radius:10px;text-align:center;padding:9px;font-weight:700;font-size:13px}
+.or{font-size:11px;color:#9fb0c8;text-align:center;margin:12px 0 0;letter-spacing:.06em;text-transform:uppercase}
+.inv{background:#0f1d31;border:1px solid #2a3b55;border-radius:22px;padding:26px 18px 20px;margin-top:10px;text-align:center}
+.eb{font-size:11px;letter-spacing:.32em;color:#c9a24a;font-weight:700}
+.mono{font-family:Georgia,"Times New Roman",serif;font-size:40px;color:#f2c867;margin:10px 0 6px;letter-spacing:.04em}
+.ln{width:60px;height:2px;background:#c9a24a;margin:0 auto 14px}
+.ttl{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.15;color:#e8edf5;margin-bottom:10px}
+.lead{font-size:13px;color:#c7d3e4;line-height:1.55}
+.gbtn{display:flex;align-items:center;gap:10px;justify-content:center;background:#ffffff;color:#1f1f1f;border-radius:22px;padding:10px;font-weight:600;font-size:14px;margin-top:10px;border:2px solid #c9a24a}
+.gbtn i{font-style:normal;font-weight:900;color:#4285f4;font-size:18px}
+.q{font-size:12px;color:#9fb0c8;margin-top:9px}
+.apl{display:flex;align-items:center;justify-content:center;gap:8px;background:#8d8a84;color:#0b0d12;border-radius:14px;padding:11px;font-weight:800;font-size:14.5px;margin-top:16px}
+.apl span{border:1.5px solid #0b0d12;border-radius:10px;padding:1px 7px;font-size:10px;letter-spacing:.12em;font-weight:700}
+.hr{height:1px;background:#2a3b55;margin:16px 0 12px}
+.cn{font-family:Georgia,"Times New Roman",serif;font-size:21px;color:#e8edf5}.cn i{font-style:normal;color:#c9a24a}
+.cnt{font-size:12.5px;color:#c7d3e4;margin-top:4px}.cnt b{color:#f2c867}
+.ft{font-size:10.5px;letter-spacing:.3em;color:#9fb0c8;margin-top:12px}
+.pin{font-size:11.5px;color:#9fb0c8;padding:8px 6px;border-bottom:1px solid #1c2f4a}.pin b{color:#6ab3f3}
+.svc{font-size:11px;color:#9fb0c8;text-align:center;margin-top:10px}
+.gl{color:#6ab3f3;text-decoration:underline}
+.safe{font-size:11px;color:#86efac;margin-top:14px}
+.wel{background:linear-gradient(180deg,rgba(74,222,128,.14),#13233a 80%);border:1px solid #2a3b55;border-radius:14px;padding:11px 12px;margin-top:4px}
+.wel b{font-size:16px}.wel p{font-size:12.5px;color:#c7d3e4;line-height:1.5;margin-top:4px}
+.menu{margin-top:10px}.menu div{background:#13233a;border:1px solid #2a3b55;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:700;margin-top:6px}
+.menu .hl{border:2px solid #f2b544;color:#f2c867}
+.menu .dim{opacity:.5}
+
+.ord{background:#13233a;border:1px solid #2a3b55;border-radius:14px;padding:11px 12px;margin-top:12px;font-size:12.5px;line-height:1.55}
+.ord .k{margin-bottom:2px}.ord b{font-size:14px}.ord .g{color:#86efac}.ord .y{color:#f2c867;font-weight:700}.ord .w{color:#9fb0c8}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}.hrow h1{margin:0;font-size:24px}
+.cx{display:flex;align-items:center;gap:8px;border-radius:14px;padding:7px 9px;color:#1f0610;
+ background:#f7f2ec;box-shadow:0 0 0 2px #7a1638, 0 0 0 5px rgba(247,242,236,.18)}
+.cx .t{flex:1}.cx .w1{font-family:Georgia,"Liberation Serif",serif;font-weight:700;letter-spacing:.3em;font-size:11px;color:#5e1230}
+.cx .t2{font-size:12px;font-weight:800;margin-top:1px;line-height:1.2}.cx .t3{font-size:11px;color:#4a2a34;margin-top:2px}
+.cx .go{font-size:20px;color:#5e1230;font-weight:400}
+.cxp{width:410px;border-radius:28px;padding:16px 14px 18px;color:#1f0610;background:#f7f2ec;border:1px solid #c9b3ba;position:relative}
+.cxp:before{content:"";position:absolute;inset:6px;border:1px solid #e2d3d8;border-radius:23px;pointer-events:none}
+.cxt{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2d3d8}
+.cxt .wm{font-family:Georgia,"Liberation Serif",serif;font-weight:700;letter-spacing:.2em;font-size:14px;color:#5e1230}.cxt .wm small{display:block;font-family:Inter,Arial,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.4em;color:#4a2a34;margin-top:2px}
+.cxt .bk{margin-left:auto;font-size:11.5px;color:#4a2a34;border:1px solid #c9b3ba;border-radius:10px;padding:5px 8px}
+.cxp h1{font-family:Georgia,"Liberation Serif",serif;font-size:26px;font-weight:700;line-height:1.15;white-space:nowrap}
+.cxl{border-color:#c9b3ba;color:#4a2a34}.cxl b{color:#5e1230}
+.uab{display:flex;align-items:center;gap:8px;border-radius:14px;padding:7px 9px;background:#0B1524;color:#e8edf5;box-shadow:0 0 0 2px #f2b544, 0 0 0 5px rgba(11,21,36,.12)}
+.uab .ua.sm{width:34px;height:34px;font-size:13px;border-radius:9px}.uab .w1{font-weight:900;letter-spacing:.14em;font-size:10.5px;color:#f2c867}.uab .t2{font-size:12px;font-weight:800;margin-top:1px;line-height:1.2}.uab .go{font-size:20px;color:#f2c867}
+.cxp .who{font-size:13px;color:#4a2a34;background:#ffffff;border:1px solid #d9c3ca;border-radius:14px;padding:11px 12px;margin-top:10px}.cxp .who b{font-size:15px;color:#1f0610}
+.cxc{margin-top:12px;border:1px solid #d9c3ca;border-radius:16px;padding:12px;background:#ffffff}
+.chip{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:#ffffff;background:#5e1230;border-radius:6px;padding:4px 9px}
+.cxc h3{font-family:Georgia,"Liberation Serif",serif;font-size:19px;margin:8px 0 2px}
+.kk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5e1230;font-weight:800;margin-bottom:8px;line-height:1.4}
+.cxc p{font-size:12.5px;color:#4a2a34;line-height:1.5}
+.st{font-size:12.5px;line-height:1.85;margin-top:8px}.st .g{color:#14532d;font-weight:700}.st .y{color:#5e1230;font-weight:800}.st .w{color:#4a2a34}
+.pr2{display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px;padding-top:8px;border-top:1px solid #e2d3d8}.pr2 b{font-size:14px;color:#5e1230}
+.bt{margin-top:12px;text-align:center;font-weight:800;font-size:13.5px;border-radius:10px;padding:11px;color:#fff;background:linear-gradient(180deg,#8a1f47,#5e1230);}
+.cx .t,.uab .t{flex:1;white-space:nowrap}
+.cx,.uab{width:170px;height:62px;flex:none;padding:0 10px;gap:9px;border-radius:14px}
+.cx svg,.uab .ua.sm{width:36px;height:36px;flex:none}.uab .ua.sm{font-size:13px;border-radius:9px}
+.cx .w1,.uab .w1{font-size:10.5px;letter-spacing:.22em;line-height:1.1}
+.cx .t2,.uab .t2{font-size:14px;font-weight:800;margin-top:2px;line-height:1.2}
+.cx .go,.uab .go{font-size:20px;font-weight:400}
+.cxt svg{width:42px;height:42px}
+
+.nt{margin-top:12px;border:2px solid #5e1230;border-radius:16px;padding:11px 12px;background:#ffffff;color:#1f0610}
+.nt .hh{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:15px}
+.nt .hh i{font-style:normal;background:#5e1230;color:#fff;border-radius:10px;font-size:11.5px;padding:2px 8px}
+.nt .it{background:#ffffff;border:1px solid #d9c3ca;border-left:4px solid #5e1230;border-radius:12px;padding:9px 10px;margin-top:8px;font-size:12.5px;line-height:1.5;color:#2a0d18}
+.nt .it .h{font-weight:850;font-size:13px;color:#1f0610}
+.nt .tm{display:flex;justify-content:space-between;font-size:10.5px;color:#4a2a34;margin-top:4px}.nt .tm span{color:#14532d;font-weight:700}
+.nt .op{margin-top:8px;text-align:center;font-weight:800;font-size:13px;color:#5e1230;border:1px solid #5e1230;border-radius:10px;padding:8px}
+.nt .dp{font-size:11px;color:#14532d;margin-top:7px}
+
+.cars{margin-top:12px}.cars .kk{margin-bottom:6px}
+.cc{border:1px solid #d9c3ca;border-radius:14px;background:#ffffff;padding:10px 11px;margin-top:8px;color:#1f0610}
+.cc .r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cc .nm{font-family:Georgia,"Liberation Serif",serif;font-size:16px;font-weight:700}
+.cc .sx{font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.sx.go{background:#5e1230;color:#fff}.sx.ok{background:#15803d;color:#fff}.sx.wt{background:#f4ecee;color:#5e1230;border:1px solid #c9b3ba}
+.cc .ln2{font-size:12px;color:#4a2a34;margin-top:3px;line-height:1.45}.cc .ln2 b{color:#1f0610}
+.cc .tk{margin-top:7px;text-align:center;font-weight:800;font-size:12.5px;border-radius:9px;padding:7px;color:#fff;background:linear-gradient(180deg,#8a1f47,#5e1230)}
+.cc .pay{margin-top:6px;font-size:12px;color:#5e1230;font-weight:800}
+
+.pd{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-top:7px;padding-top:7px;border-top:1px solid #e2d3d8;color:#4a2a34}
+.pd b{white-space:nowrap;flex:none;font-size:12.5px;border-radius:7px;padding:2px 8px}.pd .p50{background:#fef3c7;color:#7a4a00}.pd .p100{background:#dcfce7;color:#14532d}.pd .p0{background:#f4ecee;color:#5e1230}
+
+body{background:#f5f0ea!important;width:1380px!important}
+.cap{color:#5e1230!important}
+.gps{display:flex;gap:9px;align-items:center;background:#eef6ef;border:1px solid #b9dcc0;border-radius:14px;padding:9px 11px;margin-top:10px;font-size:12px;color:#1f4d2b;line-height:1.45}
+.gps i{font-style:normal;font-size:22px}.gps b{color:#14532d}
+.rt{background:#fff;border:1px solid #d9c3ca;border-radius:16px;padding:10px 12px;margin-top:10px}
+.rt .t{font-family:Georgia,"Liberation Serif",serif;font-size:20px;font-weight:700}
+.rt .s{font-size:12px;color:#6b4a55;margin-top:2px}
+.stg{position:relative;margin-top:8px;padding-left:4px}
+.sg{position:relative;padding:0 0 9px 24px;font-size:12.5px;color:#1f0610}
+.sg:before{content:"";position:absolute;left:5px;top:12px;bottom:-2px;width:2px;background:#1f7a3a}
+.sg:last-child:before{display:none}
+.sg .dt{position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:#1f7a3a}
+.sg b{font-weight:700}.sg small{display:block;font-size:11px;color:#6b4a55;margin-top:1px}
+.sg.cur .dt{background:#7a1f3d;box-shadow:0 0 0 4px #f0d9e0}.sg.cur:before{background:#e2d3d8}.sg.cur b{color:#7a1f3d}
+.sg.nx{color:#9b8a90}.sg.nx .dt{background:#e2d3d8}.sg.nx:before{background:#e2d3d8}
+.gp{color:#1f7a3a;font-weight:700}
+.ths{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.th{width:54px;height:40px;border-radius:8px;background:linear-gradient(135deg,#7d8ea3,#46566b);color:#fff;font-size:9px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.th.v{background:linear-gradient(135deg,#7a1f3d,#3d0b1e)}.th i{font-style:normal;font-size:14px}
+.pay{background:#fff;border:1px solid #d9c3ca;border-radius:14px;padding:9px 12px;margin-top:10px;font-size:12px;line-height:1.6;color:#4a2a34}
+.pay b{color:#1f0610}.pay .ok{color:#1f7a3a;font-weight:700}
+.big2{border-radius:14px;padding:12px;margin-top:10px;text-align:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(#2f8f4e,#1f7a3a)}
+.big2.kv{background:linear-gradient(#8a2347,#5e1230)}
+.nb2{font-size:11px;color:#6b4a55;margin-top:9px;line-height:1.5}
+.sx.rd{background:#1f7a3a;color:#fff}
+</style></head><body><div class="wrap"><div><div class="cap">1 · Мой кабинет<br>уведомления и мои авто</div><div class="ph cxp"><div class="cxt"><div class="wm">КАБИНЕТ ЛОГИСТИКИ<small>ДОСТАВКА ИЗ ГРУЗИИ В УКРАИНУ</small></div><div class="lang cxl"><b>RU</b> · UA · GE</div></div>
+ <div class="hrow"><h1>Мой кабинет</h1></div>
+ <div class="who"><b>Петренко Иван</b> · +380…055</div>
+ <div class="nt"><div class="hh">🔔 Уведомления <i>2 новых</i></div>
+  <div class="it"><div class="h">📡 Toyota Camry · UA-0001 — этап 4 «Паром Батуми → Варна» пройден по GPS</div><div class="tm">16 дек, 14:00<span>● новое</span></div></div>
+  <div class="it"><div class="h">📷 Toyota Camry · UA-0001 — фото с парома</div><div class="tm">16 дек, 11:30 · 📷 3 фото<span>● новое</span></div></div>
+  <div class="op">Открыть все уведомления ›</div>
+  <div class="dp">✓ Параллельно — в вашей Telegram-группе.</div></div>
+ <div class="cars"><div class="kk">Мои авто · мультимодальная доставка из Грузии в Украину · 2</div>
+  <div class="cc"><div class="r1"><span class="nm">Toyota Camry 2021</span><span class="sx go">В ПУТИ</span></div>
+   <div class="ln2">🔒 Маршрут <b>UA-0001</b> · Поти → Киев<br>Этап 5 из 9 · Варна · 📡 GPS ✓</div>
+   <div class="pd"><span>Оплачено 850 $ из 1 700 $ · остаток — до прибытия</span><b class="p50">50 %</b></div>
+   <div class="tk">📍 Отследить маршрут</div></div>
+  <div class="cc"><div class="r1"><span class="nm">Honda Accord 2020</span><span class="sx ok">АВТО ПРИНЯТО</span></div>
+   <div class="ln2">🔒 Маршрут <b>UA-0005</b> · Рустави → Одесса<br>Этап 1 из 9 · приняли авто</div>
+   <div class="pd"><span>Оплачено 1 700 $ из 1 700 $</span><b class="p50">100 %</b></div>
+   <div class="tk">📍 Отследить маршрут</div></div></div>
+</div></div><div><div class="cap">2 · «Отследить маршрут»<br>этапы, фото и видео, GPS</div><div class="ph cxp"><div class="cxt"><div class="wm">КАБИНЕТ ЛОГИСТИКИ<small>ДОСТАВКА ИЗ ГРУЗИИ В УКРАИНУ</small></div><div class="lang cxl"><b>RU</b> · UA · GE</div></div>
+ <div class="rt"><div class="t">Toyota Camry 2021</div><div class="s">🔒 Маршрут <b>UA-0001</b> · Поти → Киев · ≈ 13–19 дней</div></div>
+ <div class="gps"><i>📡</i><div><b>GPS: Варна, порт</b> · обновлено 16 дек, 14:00<br>Проверка раз в час — пройденный этап отмечается сам.</div></div>
+ <div class="stg"><div class="sg"><span class="dt"></span><b>1. Приняли авто ✓</b><small>11 дек · ✋ сотрудник</small><div class="ths"><div class="th"><i>📷</i>спереди</div><div class="th"><i>📷</i>сзади</div><div class="th"><i>📷</i>салон</div><div class="th v"><i>▶</i>видео</div></div></div><div class="sg"><span class="dt"></span><b>2. Загрузка в контейнер, Поти ✓</b><small>12 дек · ✋ сотрудник</small><div class="ths"><div class="th"><i>📷</i>фото</div><div class="th"><i>📷</i>фото</div><div class="th v"><i>▶</i>видео</div></div></div><div class="sg"><span class="dt"></span><b>3. Поти → Батуми ✓</b><small>13 дек · <span class="gp">📡 по GPS</span></small></div><div class="sg"><span class="dt"></span><b>4. Паром Батуми → Варна ✓</b><small>16 дек, 14:00 · <span class="gp">📡 по GPS</span></small><div class="ths"><div class="th"><i>📷</i>фото</div><div class="th"><i>📷</i>фото</div><div class="th"><i>📷</i>фото</div></div></div><div class="sg cur"><span class="dt"></span><b>5. Варна: выгрузка, погрузка на контейнеровоз · сейчас</b><small>фото и видео появятся здесь и в Telegram</small></div><div class="sg nx"><span class="dt"></span>6. Варна → Одесса</div><div class="sg nx"><span class="dt"></span>7. Таможня, Одесса</div><div class="sg nx"><span class="dt"></span>8. Выгрузка на спецплощадке</div><div class="sg nx"><span class="dt"></span>9. Раскрытие контейнера</div></div>
+ <div class="pay">💳 Оплачено <b>850 $ из 1 700 $ · 50 %</b><br><span class="ok">✓ Оплата подтверждена: 11 дек 2026, 15:32</span><br>Остаток 850 $ — до прибытия</div>
+ <div class="nb2">Нажмите на фото — откроется во весь экран.</div>
+</div></div><div><div class="cap">3 · Контейнер раскрыт<br>авто готово</div><div class="ph cxp"><div class="cxt"><div class="wm">КАБИНЕТ ЛОГИСТИКИ<small>ДОСТАВКА ИЗ ГРУЗИИ В УКРАИНУ</small></div><div class="lang cxl"><b>RU</b> · UA · GE</div></div>
+ <div class="nt"><div class="hh">🔔 Уведомление <i>новое</i></div>
+  <div class="it"><div class="h">🚚 Toyota Camry · UA-0001 — контейнер раскрыт, авто готово к отправке в Киев</div><div class="tm">26 дек, 12:10 · 📷 5 фото, 🎥 видео<span>● новое</span></div></div></div>
+ <div class="rt"><div class="t">Toyota Camry 2021</div><div class="s">🔒 Маршрут <b>UA-0001</b> · Одесса, спецплощадка</div>
+  <div class="sg" style="margin-top:8px"><span class="dt"></span><b>9. Раскрытие контейнера ✓</b><small>26 дек, 12:10 · ✋ сотрудник</small><div class="ths"><div class="th"><i>📷</i>спереди</div><div class="th"><i>📷</i>сзади</div><div class="th"><i>📷</i>слева</div><div class="th"><i>📷</i>справа</div><div class="th"><i>📷</i>салон</div><div class="th v"><i>▶</i>видео</div></div></div></div>
+ <div class="big2 kv">🚚 Готово к отправке в Киев</div>
+ <div class="nb2">Доставка в Киев — по согласованию адреса с вами.</div>
+ <div class="pay">💳 Оплачено <b>850 $ из 1 700 $ · 50 %</b><br>Остаток <b>850 $</b> — до прибытия<br><span class="ok">✓ 1-я половина подтверждена: 11 дек 2026, 15:32</span></div>
+ <div class="kk" style="margin-top:14px">Если авто едет в Одессу</div>
+ <div class="big2">✅ Готово к выдаче</div>
+ <div class="nb2">Фото и видео по вашей машине — сразу в кабинете и в Telegram.</div>
+</div></div></div></body></html>
