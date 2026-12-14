@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-14T17:10:00Z",
+  "created_at": "2026-12-14T16:45:08Z",
+  "expires_at": "2026-12-14T18:35:08Z",
+  "launch_path": "tasks/launch/AUTO-GE-UA-CRM-INSTALL-20261214-20261214T164508Z.json",
+  "launch_sha256": "c2d3e960bd56257f4adde4dda26698e673b4d05ef5a11fe98702fd63f0829ac8",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "ge-ua-crm-install-20261214-20261214t164508z",
+  "nonce_reservation_path": "state/autostart_nonces/ge-ua-crm-install-20261214-20261214t164508z.json",
+  "nonce_reservation_sha256": "bf8c4e4d16b6fbe1b34ec46e892dcbe85dfaedc72ed85d35c74a39996353dd50",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/GE-UA-CRM-INSTALL-20261214.production.json",
+  "production_approval_sha256": "f374b08ff6455b4c9b4675283bb98ceda64e867cdb53ff255fd184b3cd0755ee",
+  "production_required": true,
+  "request_path": "tasks/requests/GE-UA-CRM-INSTALL-20261214.json",
+  "request_sha256": "8e451d4ef810bbc510b6994b7262d583cc96e4d8cffde85961254835315bbf73",
+  "request_subject_sha256": "add0d0cb9cdc2520c5913809a6ae0162ee3eb51abf8a6b8743309edc84b03c29",
+  "run_id": "49343908822",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d791ace970355922983c905ec10b36fbb21ed9c2",
+  "status": "CONSUMED",
+  "task_id": "GE-UA-CRM-INSTALL-20261214"
+}

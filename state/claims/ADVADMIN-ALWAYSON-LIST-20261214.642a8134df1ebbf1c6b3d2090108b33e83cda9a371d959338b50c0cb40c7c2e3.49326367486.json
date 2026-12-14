@@ -1,0 +1,55 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-ALWAYSON-LIST-20261214.642a8134df1ebbf1c6b3d2090108b33e83cda9a371d959338b50c0cb40c7c2e3.json",
+  "autostart_ledger_sha256": "fc793cbad551fc72cefd5b9c57072ee1c7135db5341db23b16b5a9c188b43451",
+  "autostart_source_commit": "640a3470c36494657939481573e6b1a96dc6061c",
+  "created_at": "2026-12-14T15:50:19Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-14T15:51:54Z",
+  "heartbeat_at": "2026-12-14T15:51:54Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "49326367486",
+    "task_id": "ADVADMIN-ALWAYSON-LIST-20261214",
+    "task_sha256": "642a8134df1ebbf1c6b3d2090108b33e83cda9a371d959338b50c0cb40c7c2e3"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-c8cc2fde4682a4dc-27a86eff14701a28",
+  "receipt_path": "state/receipts/ADVADMIN-ALWAYSON-LIST-20261214.json",
+  "receipt_sha256": "f18e0934ed5dcda29faba0278c9b2402bd47f5dfa63f9d711b633c5b7371d4e5",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/ADVADMIN-ALWAYSON-LIST-20261214.json",
+  "request_sha256": "642a8134df1ebbf1c6b3d2090108b33e83cda9a371d959338b50c0cb40c7c2e3",
+  "resource_locks": [
+    "PATH_SCOPE:c8cc2fde4682a4dc"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "8f459c55fa2b41f6c3ade6d071fc03aebc6dcd3b",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90522550272,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 16777216,
+    "status": "PASS",
+    "usage_percent": 41.585
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "cb2c9e412370125d2ebec9f47419bd58b2204e562c0b90bc7f6a03458137d83e",
+    "file_sha256": {
+      "cloud/advadmin_alwayson_list_001/make_request.py": "71e9c05dc6caa36c731c353416d560c57fbd6cd8a0db0411bb16f5c281cec03a",
+      "cloud/advadmin_alwayson_list_001/test_alwayson_list.py": "733ca392d52582e4422cd30e468cc73a94bb296a5281448b24bed43676a797bd",
+      "cloud/advadmin_alwayson_list_001/transport.py": "4bfda4657dfac79e62c86b3d336b453095cac3f15ccf958e3860cff22af37fec"
+    }
+  },
+  "updated_at": "2026-12-14T15:51:54Z"
+}

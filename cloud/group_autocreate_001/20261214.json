@@ -1,0 +1,92 @@
+{
+  "clients": [
+    {
+      "bot_in": true,
+      "chat_id": -5109741631,
+      "id": 1,
+      "is_purchase": false,
+      "member_count": 3,
+      "oleg_in": false,
+      "request_count": 1,
+      "title_ok": false,
+      "title_old": false,
+      "unwelcomed": 0,
+      "work_in_group": true
+    }
+  ],
+  "creator_sha256": "b5547aceb8b855e73dd7fccd93b8daa8dcf9d292853f1e09956e68cb3a08d85d",
+  "eligible_count": 1,
+  "eligible_ids": [
+    2
+  ],
+  "linked_count": 1,
+  "loop_log_tail": [
+    {
+      "at": "2026-12-14T16:24:24Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-14T16:29:30Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-14T16:34:36Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-14T16:39:41Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-14T16:44:47Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-14T16:49:53Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-14T16:51:10Z",
+  "quiet_now": false,
+  "run_id": "49338195475",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUTOCREATE-20261214"
+}

@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/alerts_db_probe_001/20261214.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "850f562a76b3dd2c1dfdf90e70827c78f4ab545d81000a346a3ac91edd2c2fa0",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "49337938500",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ALERTSDB-20261214",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_RUNTIME",
+  "unexpected_changes": 0
+}

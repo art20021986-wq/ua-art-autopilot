@@ -1,0 +1,18 @@
+{
+  "always_on_count": 4,
+  "evidence_path": "cloud/advadmin_alwayson_list_001/20261214.json",
+  "live_source_environment": "production",
+  "mine_count": 0,
+  "production_required": false,
+  "request_sha256": "642a8134df1ebbf1c6b3d2090108b33e83cda9a371d959338b50c0cb40c7c2e3",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "49326367486",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN-ALWAYSON-LIST-20261214",
+  "tests": "PASS",
+  "tests_scope": "PA_ALWAYS_ON_LIST_READ_ONLY",
+  "unexpected_changes": 0
+}

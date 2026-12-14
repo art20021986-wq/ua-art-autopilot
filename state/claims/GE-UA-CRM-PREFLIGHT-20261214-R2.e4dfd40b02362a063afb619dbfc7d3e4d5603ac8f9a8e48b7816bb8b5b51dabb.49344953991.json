@@ -1,0 +1,66 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GE-UA-CRM-PREFLIGHT-20261214-R2.e4dfd40b02362a063afb619dbfc7d3e4d5603ac8f9a8e48b7816bb8b5b51dabb.json",
+  "autostart_ledger_sha256": "d4c8ca6a083bec9cc3820af6bb2d41562d4de2ce737ec5b09e5d2ffe47210f2a",
+  "autostart_source_commit": "b127481a80d16fa7c712c8acd9d1eda3b8904d1a",
+  "created_at": "2026-12-14T17:15:53Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-14T17:22:05Z",
+  "heartbeat_at": "2026-12-14T17:22:05Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "49344953991",
+    "task_id": "GE-UA-CRM-PREFLIGHT-20261214-R2",
+    "task_sha256": "e4dfd40b02362a063afb619dbfc7d3e4d5603ac8f9a8e48b7816bb8b5b51dabb"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/GE-UA-CRM-PREFLIGHT-20261214-R2.json",
+  "receipt_sha256": "45040ab76bcdd4f7077cb50dde7d3c9f5ae0880ad84db901fd9b6cb79c7d6981",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/GE-UA-CRM-PREFLIGHT-20261214-R2.json",
+  "request_sha256": "e4dfd40b02362a063afb619dbfc7d3e4d5603ac8f9a8e48b7816bb8b5b51dabb",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a4c4d2b56bdc88cf02d43796f894b8434c785731",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90521382912,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.586
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "f0cb86f04b671bf13fde83b8be26357d044f75be7ae864293d9829f1b5cdf506",
+    "file_sha256": {
+      "cloud/ge_ua_crm_001/candidate_builder.py": "15e28561e9e3a53e001f4911cad5f8e721d3d6116001253c9e7c9c63953d63b2",
+      "cloud/ge_ua_crm_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/ge_ua_crm_001/deployment_bootstrap.py": "713875b2a5554e45af5d1e7156e122bd1ea008cbf5e65c65eeb92ed4a51ab3fb",
+      "cloud/ge_ua_crm_001/deployment_remote.py": "6e6bac5034fd97b7a19368fee725a62011a5cf7275dcf611d2ca7f80df7af261",
+      "cloud/ge_ua_crm_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/ge_ua_crm_001/deployment_transport.py": "220fe961e2102ea320b12eda6aceccb953ac393c5d1fcf6f82fe52a48722c05a",
+      "cloud/ge_ua_crm_001/make_release.py": "b36d80694eeb00554a093b0e9aeb5ff668ba7887fe170361e808c2f7724bae7a",
+      "cloud/ge_ua_crm_001/release_constants.py": "00d152606ab03d788393e0680faa13ee1f4805fd4b4978f0db25c82fff091561",
+      "cloud/ge_ua_crm_001/test_deployment.py": "bb15d56378184d41eea74cf0588210949336334bb363125099bf8e06ee69b50f",
+      "cloud/ge_ua_crm_001/test_logistics.py": "f36dc402c99a3d2f6c5eb55f7d0669cf64cc0d428a5f9548db4c252b67eae098",
+      "cloud/ge_ua_crm_001/test_release.py": "c9ff1f614521907b0989a3522f747a20bc9dfa2a1c1ac7c5efbb94f835d7640d",
+      "cloud/ge_ua_crm_001/ua_logistics.py": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5",
+      "cloud/ge_ua_crm_001/ua_logistics_web.py": "716a367312621c8521cd41552229d6860b888b98f2eec755f07144f77047fe95",
+      "cloud/ge_ua_crm_001/work_page.py": "1bdacb805488ed1861c575e00497c8c7e718637f117d67229e9d3b58522466b5"
+    }
+  },
+  "updated_at": "2026-12-14T17:22:05Z"
+}
