@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Кабінет логістики</title>
+<!-- GE-UA-CRM-001 (владелец 14.12): кабинет логистики клиента — картинки 29, 31, 32, 50. Тона как на утверждённых
+     картинках; названия торговой компании нет. Данные — /api/logistics/my (тот же вход, что «Мій кабінет»). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f0ea;color:#1f0610;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.cxp{max-width:520px;margin:12px auto 40px;border-radius:28px;padding:16px 14px 18px;background:#f7f2ec;border:1px solid #c9b3ba;position:relative}
+.cxp:before{content:"";position:absolute;inset:6px;border:1px solid #e2d3d8;border-radius:23px;pointer-events:none}
+.cxt{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2d3d8}
+.wm{font-family:Georgia,"Liberation Serif",serif;font-weight:700;letter-spacing:.2em;font-size:14px;color:#5e1230}
+.wm small{display:block;font-family:Inter,Arial,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.3em;color:#4a2a34;margin-top:3px}
+.lng{margin-left:auto;display:flex;border:1px solid #c9b3ba;border-radius:10px;overflow:hidden;position:relative;z-index:1}
+.lng button{border:0;background:none;font:inherit;font-size:11.5px;color:#4a2a34;padding:6px 8px;cursor:pointer}
+.lng button.on{color:#5e1230;font-weight:800}
+h1{font-family:Georgia,"Liberation Serif",serif;font-size:26px;font-weight:700;line-height:1.15}
+h2{font-family:Georgia,"Liberation Serif",serif;font-size:21px;font-weight:700;line-height:1.2}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
+.uab{display:flex;align-items:center;gap:8px;border-radius:14px;padding:0 12px;height:52px;background:#0B1524;color:#e8edf5;
+ box-shadow:0 0 0 2px #f2b544,0 0 0 5px rgba(11,21,36,.12);text-decoration:none;font-weight:800;font-size:13px;line-height:1.2;position:relative;z-index:1}
+.uab i{font-style:normal;font-size:20px;font-weight:400}
+.who{font-size:13px;color:#4a2a34;background:#fff;border:1px solid #d9c3ca;border-radius:14px;padding:11px 12px}
+.who b{font-size:15px;color:#1f0610}
+.nt{margin-top:12px;border:2px solid #5e1230;border-radius:16px;padding:11px 12px;background:#fff}
+.hh{display:flex;justify-content:space-between;align-items:center;font-weight:850;font-size:15px}
+.hh i{font-style:normal;background:#5e1230;color:#fff;border-radius:10px;font-size:11.5px;padding:2px 8px}
+.it{border:1px solid #d9c3ca;border-left:4px solid #5e1230;border-radius:12px;padding:9px 10px;margin-top:8px;font-size:12.5px;line-height:1.5;color:#2a0d18}
+.it .h{font-weight:850;font-size:13px;color:#1f0610}
+.it.old{border-left-color:#d9c3ca}
+.tm{display:flex;justify-content:space-between;font-size:10.5px;color:#4a2a34;margin-top:4px}.tm span{color:#14532d;font-weight:700}
+.op{display:block;width:100%;margin-top:8px;text-align:center;font:inherit;font-weight:800;font-size:13px;color:#5e1230;border:1px solid #5e1230;border-radius:10px;padding:8px;background:#fff;cursor:pointer}
+.dp{font-size:11px;color:#14532d;margin-top:7px}
+.kk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5e1230;font-weight:800;margin:14px 0 6px;line-height:1.4}
+.cc{border:1px solid #d9c3ca;border-radius:14px;background:#fff;padding:10px 11px;margin-top:8px}
+.r1{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font-family:Georgia,"Liberation Serif",serif;font-size:17px;font-weight:700}
+.sx{font-size:10.5px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:3px 8px;white-space:nowrap;text-transform:uppercase}
+.sx.go{background:#5e1230;color:#fff}.sx.ok{background:#1f7a3a;color:#fff}.sx.wt{background:#f4ecee;color:#5e1230;border:1px solid #c9b3ba}
+.ln2{font-size:12.5px;color:#4a2a34;margin-top:3px;line-height:1.5}
+.pd{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;margin-top:7px;padding-top:7px;border-top:1px solid #e2d3d8;color:#4a2a34}
+.pd b{white-space:nowrap;flex:none;font-size:12.5px;border-radius:7px;padding:2px 8px}
+.p100{background:#dcfce7;color:#14532d}.p50{background:#fef3c7;color:#7a4a00}.p0{background:#f4ecee;color:#5e1230}
+.tk{display:block;width:100%;margin-top:8px;text-align:center;font:inherit;font-weight:800;font-size:13px;border:0;border-radius:10px;padding:10px;color:#fff;background:linear-gradient(180deg,#8a1f47,#5e1230);cursor:pointer;text-decoration:none}
+.tk.gr{background:linear-gradient(#2f8f4e,#1f7a3a)}
+.rt{background:#fff;border:1px solid #d9c3ca;border-radius:16px;padding:10px 12px;margin-top:10px}
+.rt .s{font-size:12.5px;color:#6b4a55;margin-top:2px}
+.gps{display:flex;gap:9px;align-items:center;background:#eef6ef;border:1px solid #b9dcc0;border-radius:14px;padding:9px 11px;margin-top:10px;font-size:12.5px;color:#1f4d2b;line-height:1.45}
+.gps i{font-style:normal;font-size:22px}
+.stg{margin-top:10px;padding-left:4px}
+.sg{position:relative;padding:0 0 10px 24px;font-size:13px}
+.sg:before{content:"";position:absolute;left:5px;top:12px;bottom:-2px;width:2px;background:#1f7a3a}
+.sg:last-child:before{display:none}
+.sg .dt{position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:#1f7a3a}
+.sg b{font-weight:700}.sg small{display:block;font-size:11.5px;color:#6b4a55;margin-top:1px}
+.sg.cur .dt{background:#7a1f3d;box-shadow:0 0 0 4px #f0d9e0}.sg.cur:before{background:#e2d3d8}.sg.cur b{color:#7a1f3d}
+.sg.nx{color:#9b8a90}.sg.nx .dt{background:#e2d3d8}.sg.nx:before{background:#e2d3d8}
+.gp{color:#1f7a3a;font-weight:700}
+.ths{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.th{width:64px;height:48px;border-radius:8px;background:#46566b center/cover no-repeat;border:0;cursor:pointer;color:#fff;font-size:18px}
+.th.v{background:linear-gradient(135deg,#7a1f3d,#3d0b1e)}
+.pay{background:#fff;border:1px solid #d9c3ca;border-radius:14px;padding:9px 12px;margin-top:10px;font-size:12.5px;line-height:1.65;color:#4a2a34}
+.pay b{color:#1f0610}.pay .ok{color:#1f7a3a;font-weight:700}
+.big{border-radius:14px;padding:12px;margin-top:10px;text-align:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(#8a2347,#5e1230)}
+.big.gr{background:linear-gradient(#2f8f4e,#1f7a3a)}
+.nb{font-size:11.5px;color:#6b4a55;margin-top:8px;line-height:1.5}
+.back{display:inline-block;margin:12px 0 0;font:inherit;font-weight:800;font-size:13px;color:#5e1230;background:none;border:0;cursor:pointer;padding:4px 0}
+.fm label{display:block;font-size:12px;font-weight:700;color:#4a2a34;margin:10px 0 4px}
+.fm input,.fm select,.fm textarea{width:100%;font:inherit;font-size:15px;border:1px solid #c9b3ba;border-radius:10px;padding:10px;background:#fff;color:#1f0610}
+.ch{display:flex;gap:6px;flex-wrap:wrap}.ch button{font:inherit;font-size:13px;border:1px solid #c9b3ba;border-radius:10px;padding:8px 12px;background:#fff;color:#4a2a34;cursor:pointer}
+.ch button.on{background:#5e1230;border-color:#5e1230;color:#fff;font-weight:700}
+.err{color:#b91c1c;font-size:12.5px;margin-top:8px;min-height:1em}
+.view{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9}
+.view.on{display:flex}.view img,.view video{max-width:100%;max-height:100%}
+.view button{position:absolute;top:10px;right:12px;font-size:28px;color:#fff;background:none;border:0;cursor:pointer}
+.empty{font-size:13px;color:#4a2a34;background:#fff;border:1px dashed #c9b3ba;border-radius:14px;padding:14px;margin-top:8px;line-height:1.5}
+</style></head><body>
+<div class="cxp">
+ <div class="cxt"><div class="wm" data-t="title">КАБІНЕТ ЛОГІСТИКИ<small data-t="sub">ДОСТАВКА З ГРУЗІЇ В УКРАЇНУ</small></div>
+  <div class="lng"><button data-l="ru">RU</button><button data-l="uk">UA</button><button data-l="ka">GE</button></div></div>
+ <div id="app"><p class="nb">…</p></div>
+</div>
+<div class="view" id="view"><button type="button" aria-label="×">×</button><div id="vbox"></div></div>
+<script>
+(function(){
+"use strict";
+var API="/api/logistics/",LS="ua_logist_lang";
+var T={
+ title:["КАБИНЕТ ЛОГИСТИКИ","КАБІНЕТ ЛОГІСТИКИ","ლოჯისტიკის კაბინეტი"],
+ sub:["ДОСТАВКА ИЗ ГРУЗИИ В УКРАИНУ","ДОСТАВКА З ГРУЗІЇ В УКРАЇНУ","მიწოდება საქართველოდან უკრაინაში"],
+ my:["Мой кабинет","Мій кабінет","ჩემი კაბინეტი"],
+ auto:["Автопоиск<br>авто","Автопошук<br>авто","ავტოძიება"],
+ login:["Войдите в «Мой кабинет», чтобы видеть свои авто.","Увійдіть у «Мій кабінет», щоб бачити свої авто.","შედით კაბინეტში, რომ ნახოთ თქვენი ავტომობილები."],
+ enter:["Войти","Увійти","შესვლა"],
+ notes:["🔔 Уведомления","🔔 Сповіщення","🔔 შეტყობინებები"],
+ nnew:[["новое","новых","новых"],["нове","нових","нових"],["ახალი","ახალი","ახალი"]],
+ allN:["Открыть все уведомления ›","Відкрити всі сповіщення ›","ყველა შეტყობინება ›"],
+ lessN:["Свернуть","Згорнути","დაკეცვა"],
+ par:["✓ Параллельно — в вашей Telegram-группе.","✓ Паралельно — у вашій Telegram-групі.","✓ პარალელურად — თქვენს Telegram-ჯგუფში."],
+ isnew:["● новое","● нове","● ახალი"],
+ nonotes:["Пока уведомлений нет.","Поки сповіщень немає.","შეტყობინებები ჯერ არ არის."],
+ cars:["Мои авто · мультимодальная доставка из Грузии в Украину","Мої авто · мультимодальна доставка з Грузії в Україну","ჩემი ავტომობილები · მულტიმოდალური მიწოდება"],
+ nocars:["Пока нет авто в доставке. Оформите доставку — менеджер свяжется с вами.","Поки немає авто в доставці. Оформіть доставку — менеджер зв'яжеться з вами.","მიწოდებაში ავტომობილი ჯერ არ არის."],
+ order:["📝 Оформить доставку","📝 Оформити доставку","📝 მიწოდების გაფორმება"],
+ track:["📍 Отследить маршрут","📍 Відстежити маршрут","📍 მარშრუტის თვალყური"],
+ st_new:["Заявка создана","Заявку створено","განაცხადი შექმნილია"],
+ st_paid:["Оплачено","Оплачено","გადახდილია"],
+ st_acc:["Авто принято","Авто прийнято","ავტო მიღებულია"],
+ st_way:["В пути","В дорозі","გზაში"],
+ st_odesa:["Готово к выдаче","Готове до видачі","მზადაა გასაცემად"],
+ st_kyiv:["Готово к отправке в Киев","Готове до відправки в Київ","მზადაა კიევში გასაგზავნად"],
+ route:["Маршрут","Маршрут","მარშრუტი"],
+ after:["номер маршрута — после оплаты","номер маршруту — після оплати","მარშრუტის ნომერი — გადახდის შემდეგ"],
+ stage:["Этап","Етап","ეტაპი"],of:["из","з","/"],
+ paidOf:["Оплачено %a $ из %b $","Оплачено %a $ з %b $","გადახდილია %a $ / %b $"],
+ rest:["остаток — до прибытия","залишок — до прибуття","დარჩენილი — ჩამოსვლამდე"],
+ agree:["согласуйте оплату с менеджером","погодьте оплату з менеджером","შეათანხმეთ გადახდა მენეჯერთან"],
+ conf:["✓ Оплата подтверждена: ","✓ Оплату підтверджено: ","✓ გადახდა დადასტურებულია: "],
+ conf2:["✓ 2-я половина подтверждена: ","✓ 2-гу половину підтверджено: ","✓ მე-2 ნახევარი დადასტურებულია: "],
+ restS:["Остаток %a $ — до прибытия","Залишок %a $ — до прибуття","დარჩენილი %a $ — ჩამოსვლამდე"],
+ full:["Оплачено полностью","Оплачено повністю","სრულად გადახდილია"],
+ days:["≈ 13–19 дней","≈ 13–19 днів","≈ 13–19 დღე"],
+ gpsOn:["📡","📡","📡"],
+ gpsT:["GPS подключён · проверка раз в час — пройденный этап отмечается сам.","GPS підключено · перевірка раз на годину — пройдений етап позначається сам.","GPS ჩართულია · შემოწმება საათში ერთხელ."],
+ now:["сейчас","зараз","ახლა"],
+ soon:["фото и видео появятся здесь и в Telegram","фото і відео з'являться тут і в Telegram","ფოტო და ვიდეო გამოჩნდება აქ და Telegram-ში"],
+ hand:["✋ сотрудник","✋ співробітник","✋ თანამშრომელი"],
+ bygps:["📡 по GPS","📡 за GPS","📡 GPS-ით"],
+ tap:["Нажмите на фото — откроется во весь экран.","Натисніть на фото — відкриється на весь екран.","დააჭირეთ ფოტოს — გაიხსნება სრულ ეკრანზე."],
+ kyivN:["Доставка в Киев — по согласованию адреса с вами.","Доставка в Київ — за погодженням адреси з вами.","მიწოდება კიევში — მისამართის შეთანხმებით."],
+ back:["‹ Мои авто","‹ Мої авто","‹ ჩემი ავტომობილები"],
+ f_t:["Оформить доставку","Оформити доставку","მიწოდების გაფორმება"],
+ f_car:["Авто: марка, модель, год","Авто: марка, модель, рік","ავტო: მარკა, მოდელი, წელი"],
+ f_vin:["VIN (17 знаков)","VIN (17 знаків)","VIN (17 სიმბოლო)"],
+ f_from:["Откуда забрать","Звідки забрати","საიდან"],
+ f_to:["Куда доставить","Куди доставити","სად"],
+ f_note:["Комментарий (необязательно)","Коментар (необов'язково)","კომენტარი"],
+ f_price:["Стоимость до Одессы · с брокером: 1 700 $ (50/50 — 850 $). Срок ≈ 13–19 дней. В Киев — по согласованию.","Вартість до Одеси · з брокером: 1 700 $ (50/50 — 850 $). Термін ≈ 13–19 днів. До Києва — за погодженням.","ფასი ოდესამდე · ბროკერით: 1 700 $ (50/50 — 850 $). ≈ 13–19 დღე."],
+ f_go:["📝 Отправить заявку","📝 Надіслати заявку","📝 გაგზავნა"],
+ f_ok:["✅ Заявка создана — менеджер свяжется с вами. Уведомление — в вашей Telegram-группе.","✅ Заявку створено — менеджер зв'яжеться з вами. Сповіщення — у вашій Telegram-групі.","✅ განაცხადი შექმნილია."],
+ e_vin:["Проверьте VIN: 17 латинских букв и цифр.","Перевірте VIN: 17 латинських літер і цифр.","შეამოწმეთ VIN."],
+ e_vin_twice:["Заявка на этот VIN уже есть.","Заявка на цей VIN вже є.","ამ VIN-ზე განაცხადი უკვე არსებობს."],
+ e_field:["Заполните все поля.","Заповніть усі поля.","შეავსეთ ყველა ველი."],
+ e_any:["Не получилось. Попробуйте ещё раз.","Не вийшло. Спробуйте ще раз.","ვერ მოხერხდა. სცადეთ თავიდან."],
+ odesa:["Одесса","Одеса","ოდესა"],kyiv:["Киев","Київ","კიევი"],
+ Поти:["Поти","Поті","ფოთი"],Батуми:["Батуми","Батумі","ბათუმი"],Рустави:["Рустави","Руставі","რუსთავი"],
+ stages:[["Приняли авто","Загрузка в контейнер, Поти","Поти → Батуми","Паром Батуми → Варна","Варна: выгрузка, погрузка на контейнеровоз","Варна → Одесса","Таможня, Одесса","Выгрузка на спецплощадке","Раскрытие контейнера"],
+  ["Прийняли авто","Завантаження в контейнер, Поті","Поті → Батумі","Пором Батумі → Варна","Варна: вивантаження, завантаження на контейнеровоз","Варна → Одеса","Митниця, Одеса","Вивантаження на спецмайданчику","Розкриття контейнера"],
+  ["ავტო მიღებულია","კონტეინერში ჩატვირთვა, ფოთი","ფოთი → ბათუმი","ბორანი ბათუმი → ვარნა","ვარნა: გადმოტვირთვა, კონტეინერმზიდზე","ვარნა → ოდესა","საბაჟო, ოდესა","გადმოტვირთვა სპეცმოედანზე","კონტეინერის გახსნა"]],
+ n_created:["📝 %c — заявка создана","📝 %c — заявку створено","📝 %c — განაცხადი შექმნილია"],
+ n_paid:["💳 Оплата получена · ваш номер маршрута %r","💳 Оплату отримано · ваш номер маршруту %r","💳 გადახდა მიღებულია · მარშრუტი %r"],
+ n_paid2:["💳 %c · %r — 2-я половина получена","💳 %c · %r — 2-гу половину отримано","💳 %c · %r — მე-2 ნახევარი მიღებულია"],
+ n_accepted:["✅ %c · %r — авто принято","✅ %c · %r — авто прийнято","✅ %c · %r — ავტო მიღებულია"],
+ n_stage:["%i %c · %r — этап %n «%s» пройден","%i %c · %r — етап %n «%s» пройдено","%i %c · %r — ეტაპი %n «%s» გავლილია"],
+ n_ready_odesa:["✅ %c · %r — контейнер раскрыт, авто готово к выдаче","✅ %c · %r — контейнер розкрито, авто готове до видачі","✅ %c · %r — მზადაა გასაცემად"],
+ n_ready_kyiv:["🚚 %c · %r — контейнер раскрыт, авто готово к отправке в Киев","🚚 %c · %r — контейнер розкрито, авто готове до відправки в Київ","🚚 %c · %r — მზადაა კიევში გასაგზავნად"]
+};
+var ICON={2:"📦",3:"🚛",4:"⛴",5:"🏗",6:"🚢",7:"🛃",8:"🅿",9:"📭"};
+var MON=[["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"],["იან","თებ","მარ","აპრ","მაი","ივნ","ივლ","აგვ","სექ","ოქტ","ნოე","დეკ"]];
+var lang=localStorage.getItem(LS)||(document.documentElement.lang==="ru"?"ru":"uk"),D=null,open=null,showAll=false;
+function L(){return lang==="ru"?0:lang==="ka"?2:1;}
+function t(k){var v=T[k];return v?v[L()]:k;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+function when(iso,year){if(!iso)return"";var d=new Date(iso);var s=d.getDate()+" "+MON[L()][d.getMonth()];if(year)s+=" "+d.getFullYear();return s+", "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
+function day(iso){if(!iso)return"";var d=new Date(iso);return d.getDate()+" "+MON[L()][d.getMonth()];}
+function api(path,body){return fetch(API+path,body?{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json().then(function(j){j._s=r.status;return j;});});}
+function status(c){if(c.ready_at)return["sx ok",c.dest==="kyiv"?t("st_kyiv"):t("st_odesa")];if(c.container&&c.container.stage>=2)return["sx go",t("st_way")];if(c.accepted_at)return["sx ok",t("st_acc")];if(c.route)return["sx go",t("st_paid")];return["sx wt",t("st_new")];}
+function stageName(n){return T.stages[L()][n-1];}
+function lastConf(c,part){var p=(c.payments||[]).filter(function(x){return part?x.part===part:x.part!=="second";});return p.length?p[p.length-1].confirmed_at:"";}
+function payBox(c){
+ var pc=Math.round(100*c.paid/c.price),cls=pc>=100?"p100":pc>0?"p50":"p0";
+ var line=c.paid?t("paidOf").replace("%a",money(c.paid)).replace("%b",money(c.price))+(c.paid<c.price?" · "+t("rest"):""):t("paidOf").replace("%a","0").replace("%b",money(c.price))+" · "+t("agree");
+ return '<div class="pd"><span>'+esc(line)+'</span><b class="'+cls+'">'+pc+' %</b></div>';}
+function header(){
+ return '<div class="hrow"><h1>'+t("my")+'</h1><a class="uab" href="/video/kabinet.html">'+t("auto")+' <i>›</i></a></div>'+
+  '<div class="who"><b>'+esc(D.name||"")+'</b>'+(D.phone?' · '+esc(D.phone):'')+'</div>';}
+function noteText(f){var a=f.args,k=f.kind==="ready"?"n_ready_"+(a.dest==="kyiv"?"kyiv":"odesa"):"n_"+f.kind;var s=t(k);
+ return s.replace("%c",a.car||"").replace("%r",a.route||"").replace("%i",ICON[a.stage]||"✅").replace("%n",a.stage||"").replace("%s",a.stage?stageName(a.stage):"")+(a.via==="gps"?" · "+t("bygps"):"");}
+function notes(){
+ var f=D.feed||[],fresh=f.filter(function(x){return!x.seen;}).length,list=showAll?f:f.slice(0,2),h='<div class="nt"><div class="hh">'+t("notes")+(fresh?'<i>'+fresh+' '+T.nnew[L()][fresh%10===1&&fresh%100!==11?0:fresh%10>=2&&fresh%10<=4&&(fresh%100<12||fresh%100>14)?1:2]+'</i>':'')+'</div>';
+ if(!f.length)h+='<div class="it old">'+t("nonotes")+'</div>';
+ list.forEach(function(x){h+='<div class="it'+(x.seen?" old":"")+'"><div class="h">'+esc(noteText(x))+'</div><div class="tm">'+esc(when(x.at))+(x.seen?'':'<span>'+t("isnew")+'</span>')+'</div></div>';});
+ if(f.length>2)h+='<button class="op" data-a="all">'+(showAll?t("lessN"):t("allN"))+'</button>';
+ return h+'<div class="dp">'+t("par")+'</div></div>';}
+function card(c){
+ var s=status(c),stage=c.stage||0,ln=c.route?"🔒 "+t("route")+" <b>"+esc(c.route)+"</b> · ":"";
+ ln+=esc(t(c.origin))+" → "+esc(t(c.dest));
+ var cur=c.ready_at?9:Math.min(stage+1,9);
+ var l2=c.route?t("stage")+" "+cur+" "+t("of")+" 9 · "+esc(stageName(cur)):t("after");
+ if(c.container&&c.container.gps)l2+=" · 📡 GPS ✓";
+ return '<div class="cc"><div class="r1"><span class="nm">'+esc(c.car)+'</span><span class="'+s[0]+'">'+esc(s[1])+'</span></div>'+
+  '<div class="ln2">'+ln+'<br>'+l2+'</div>'+payBox(c)+(c.route?'<button class="tk" data-open="'+c.id+'">'+t("track")+'</button>':'')+'</div>';}
+function home(){
+ var h=header()+notes()+'<div class="kk">'+t("cars")+' · '+(D.cars||[]).length+'</div>';
+ if(!(D.cars||[]).length)h+='<div class="empty">'+t("nocars")+'</div>';
+ (D.cars||[]).forEach(function(c){h+=card(c);});
+ return h+'<button class="tk" data-a="form" style="margin-top:12px">'+t("order")+'</button>';}
+function thumbs(list){if(!list.length)return"";return '<div class="ths">'+list.map(function(m){return m.kind==="video"?'<button class="th v" data-m="'+m.id+'" data-k="v">▶</button>':'<button class="th" data-m="'+m.id+'" data-k="p" style="background-image:url('+API+'media/'+m.id+')"></button>';}).join("")+'</div>';}
+function detail(c){
+ var k=c.container,done={},h='<button class="back" data-a="home">'+t("back")+'</button>';
+ h+='<div class="rt"><h2>'+esc(c.car)+'</h2><div class="s">🔒 '+t("route")+' <b>'+esc(c.route)+'</b> · '+esc(t(c.origin))+' → '+esc(t(c.dest))+' · '+t("days")+'</div></div>';
+ if(k&&k.gps)h+='<div class="gps"><i>📡</i><div>'+t("gpsT")+'</div></div>';
+ if(c.accepted_at)done[1]={at:c.accepted_at,via:"hand"};
+ if(k)k.stages.forEach(function(s){if(s.stage<9)done[s.stage]={at:s.done_at,via:s.via};});
+ if(c.ready_at)done[9]={at:c.ready_at,via:"hand"};
+ var cur=1;while(done[cur]&&cur<10)cur++;
+ h+='<div class="stg">';
+ for(var n=1;n<=9;n++){
+  var media=(n===1||n===9?c.media:(k?k.media:[])).filter(function(m){return m.stage===n;});
+  if(done[n])h+='<div class="sg"><span class="dt"></span><b>'+n+'. '+esc(stageName(n))+' ✓</b><small>'+esc(day(done[n].at))+' · '+(done[n].via==="gps"?'<span class="gp">'+t("bygps")+'</span>':t("hand"))+'</small>'+thumbs(media)+'</div>';
+  else if(n===cur)h+='<div class="sg cur"><span class="dt"></span><b>'+n+'. '+esc(stageName(n))+' · '+t("now")+'</b><small>'+t("soon")+'</small>'+thumbs(media)+'</div>';
+  else h+='<div class="sg nx"><span class="dt"></span>'+n+'. '+esc(stageName(n))+'</div>';}
+ h+='</div>';
+ if(c.ready_at)h+='<div class="big'+(c.dest==="kyiv"?"":" gr")+'">'+(c.dest==="kyiv"?"🚚 "+t("st_kyiv"):"✅ "+t("st_odesa"))+'</div>'+(c.dest==="kyiv"?'<div class="nb">'+t("kyivN")+'</div>':'');
+ var p='<div class="pay">💳 '+esc(t("paidOf").replace("%a",money(c.paid)).replace("%b",money(c.price)))+' · <b>'+Math.round(100*c.paid/c.price)+' %</b>';
+ var c1=lastConf(c,""),c2=lastConf(c,"second");
+ if(c1)p+='<br><span class="ok">'+t("conf")+esc(when(c1,true))+'</span>';
+ if(c2)p+='<br><span class="ok">'+t("conf2")+esc(when(c2,true))+'</span>';
+ p+='<br>'+(c.paid<c.price?esc(t("restS").replace("%a",money(c.price-c.paid))):t("full"))+'</div>';
+ return h+p+'<div class="nb">'+t("tap")+'</div>';}
+var F={origin:"Поти",dest:"odesa"};
+function form(){
+ function chips(name,vals){return '<div class="ch">'+vals.map(function(v){return '<button type="button" data-f="'+name+'" data-v="'+v+'"'+(F[name]===v?' class="on"':'')+'>'+esc(t(v))+'</button>';}).join("")+'</div>';}
+ return '<button class="back" data-a="home">'+t("back")+'</button><div class="rt fm"><h2>'+t("f_t")+'</h2>'+
+  '<label>'+t("f_car")+'</label><input id="f_car" maxlength="80" value="'+esc(F.car||"")+'">'+
+  '<label>'+t("f_vin")+'</label><input id="f_vin" maxlength="20" autocapitalize="characters" value="'+esc(F.vin||"")+'">'+
+  '<label>'+t("f_from")+'</label>'+chips("origin",["Поти","Батуми","Рустави"])+
+  '<label>'+t("f_to")+'</label>'+chips("dest",["odesa","kyiv"])+
+  '<label>'+t("f_note")+'</label><textarea id="f_note" rows="2" maxlength="300">'+esc(F.note||"")+'</textarea>'+
+  '<div class="nb">'+t("f_price")+'</div><button class="tk" data-a="send">'+t("f_go")+'</button><div class="err" id="ferr"></div></div>';}
+function keep(){["car","vin","note"].forEach(function(k){var e=document.getElementById("f_"+k);if(e)F[k]=e.value;});}
+var screen="home";
+function draw(){
+ document.documentElement.lang=lang;
+ [].forEach.call(document.querySelectorAll("[data-l]"),function(b){b.className=b.getAttribute("data-l")===lang?"on":"";});
+ [].forEach.call(document.querySelectorAll("[data-t]"),function(e){var k=e.getAttribute("data-t");e.firstChild.nodeValue=t(k);});
+ var app=document.getElementById("app");
+ if(!D){return;}
+ if(D._s===401){app.innerHTML='<div class="empty" style="margin-top:14px">'+t("login")+'</div><a class="tk" href="/video/kabinet.html">'+t("enter")+'</a>';return;}
+ if(screen==="form"){app.innerHTML=form();return;}
+ var c=open&&(D.cars||[]).filter(function(x){return x.id===open;})[0];
+ app.innerHTML=c?detail(c):home();}
+function load(){return api("my").then(function(d){D=d;if(location.hash==="#order"&&d._s===200){screen="form";history.replaceState(null,"",location.pathname);}draw();if(d.feed&&d.feed.some(function(x){return!x.seen;}))api("seen",{});}).catch(function(){D={_s:0,cars:[],feed:[]};draw();});}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button,a");if(!b)return;
+ if(b.hasAttribute("data-l")){keep();lang=b.getAttribute("data-l");localStorage.setItem(LS,lang);draw();return;}
+ if(b.hasAttribute("data-open")){open=+b.getAttribute("data-open");draw();scrollTo(0,0);return;}
+ if(b.hasAttribute("data-m")){var id=b.getAttribute("data-m"),v=b.getAttribute("data-k")==="v";
+  document.getElementById("vbox").innerHTML=v?'<video src="'+API+'media/'+id+'" controls autoplay playsinline></video>':'<img src="'+API+'media/'+id+'" alt="">';
+  document.getElementById("view").className="view on";return;}
+ if(b.parentNode&&b.parentNode.id==="view"){document.getElementById("view").className="view";document.getElementById("vbox").innerHTML="";return;}
+ if(b.hasAttribute("data-f")){keep();F[b.getAttribute("data-f")]=b.getAttribute("data-v");draw();return;}
+ var a=b.getAttribute("data-a");
+ if(a==="all"){showAll=!showAll;draw();}
+ else if(a==="home"){keep();open=null;screen="home";draw();}
+ else if(a==="form"){screen="form";draw();scrollTo(0,0);}
+ else if(a==="send"){keep();var err=document.getElementById("ferr");
+  if(!F.car||!F.vin){err.textContent=t("e_field");return;}
+  b.disabled=true;
+  api("order",{car:F.car,vin:F.vin,origin:F.origin,dest:F.dest,note:F.note||""}).then(function(r){
+   b.disabled=false;if(r._s===200){F={origin:"Поти",dest:"odesa"};screen="home";load().then(function(){alert(t("f_ok"));});}
+   else err.textContent=t(r.error==="vin"?"e_vin":r.error==="vin_twice"?"e_vin_twice":r.error==="field"?"e_field":"e_any");
+  }).catch(function(){b.disabled=false;err.textContent=t("e_any");});}
+});
+draw();load();
+})();
+</script>
+</body></html>
