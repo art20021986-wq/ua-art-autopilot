@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_bind_test_001/20261209-R6.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "15cf4c310f3d8ea26b7c13ff11879bee483121deb6b4f78c2d4fae26e48db672",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48442551444",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BINDTEST-20261209-R6",
+  "tests": "PASS",
+  "tests_scope": "BIND_TEST_CONTROLLED_START",
+  "unexpected_changes": 0
+}

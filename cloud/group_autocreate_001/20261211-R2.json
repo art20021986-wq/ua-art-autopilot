@@ -1,0 +1,92 @@
+{
+  "clients": [
+    {
+      "bot_in": true,
+      "chat_id": -5109741631,
+      "id": 1,
+      "is_purchase": false,
+      "member_count": 3,
+      "oleg_in": false,
+      "request_count": 1,
+      "title_ok": false,
+      "title_old": false,
+      "unwelcomed": 0,
+      "work_in_group": true
+    }
+  ],
+  "creator_sha256": "8141ac04b62300ae54d378825b092cbfc857a5fbb9ba1d48c911a9fc75e186a9",
+  "eligible_count": 1,
+  "eligible_ids": [
+    2
+  ],
+  "linked_count": 1,
+  "loop_log_tail": [
+    {
+      "at": "2026-12-11T02:54:03Z",
+      "created_count": null,
+      "eligible_count": null,
+      "error": "FloodWaitError:A wait of 82343 seconds is required (caused by InvokeWithoutUpdatesRequest(Creat",
+      "mode": "loop",
+      "results": null,
+      "status": "FAIL",
+      "work": null
+    },
+    {
+      "at": "2026-12-11T02:55:04Z",
+      "created_count": null,
+      "eligible_count": null,
+      "error": "FloodWaitError:A wait of 82282 seconds is required (caused by InvokeWithoutUpdatesRequest(Creat",
+      "mode": "loop",
+      "results": null,
+      "status": "FAIL",
+      "work": null
+    },
+    {
+      "at": "2026-12-11T02:56:05Z",
+      "created_count": null,
+      "eligible_count": null,
+      "error": "FloodWaitError:A wait of 82221 seconds is required (caused by InvokeWithoutUpdatesRequest(Creat",
+      "mode": "loop",
+      "results": null,
+      "status": "FAIL",
+      "work": null
+    },
+    {
+      "at": "2026-12-11T02:57:06Z",
+      "created_count": null,
+      "eligible_count": null,
+      "error": "FloodWaitError:A wait of 82160 seconds is required (caused by InvokeWithoutUpdatesRequest(Creat",
+      "mode": "loop",
+      "results": null,
+      "status": "FAIL",
+      "work": null
+    },
+    {
+      "at": "2026-12-11T02:58:07Z",
+      "created_count": null,
+      "eligible_count": null,
+      "error": "FloodWaitError:A wait of 82099 seconds is required (caused by InvokeWithoutUpdatesRequest(Creat",
+      "mode": "loop",
+      "results": null,
+      "status": "FAIL",
+      "work": null
+    },
+    {
+      "at": "2026-12-11T02:59:08Z",
+      "created_count": null,
+      "eligible_count": null,
+      "error": "FloodWaitError:A wait of 82038 seconds is required (caused by InvokeWithoutUpdatesRequest(Creat",
+      "mode": "loop",
+      "results": null,
+      "status": "FAIL",
+      "work": null
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-11T02:59:12Z",
+  "quiet_now": true,
+  "run_id": "48701785298",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUTOCREATE-20261211-R2"
+}

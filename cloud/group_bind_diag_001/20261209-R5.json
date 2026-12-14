@@ -1,0 +1,301 @@
+{
+  "alerts_source": {
+    "bytes": 40309,
+    "has_preclear": true,
+    "link_code": [
+      "def link_code(contact_id, db=None):",
+      "    \"\"\"Одноразовый код привязки группы (для ссылки t.me/<бот>?startgroup=<код>): A-Z a-z 0-9 _ -, 16 знаков.\"\"\"",
+      "    code = secrets.token_urlsafe(12)",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        if not connection.execute('UPDATE contacts SET code = ?, code_until = ? WHERE id = ?',",
+      "                                  (code, _now(datetime.timedelta(days=CODE_DAYS)), int(contact_id))).rowcount:",
+      "            raise AlertError('client')",
+      "    return code",
+      "",
+      ""
+    ],
+    "link_group": [
+      "def link_group(code, chat_id, title, db=None):",
+      "    \"\"\"Привязать группу по коду: клиент или None (код неверный, использован или истёк). Код сгорает.\"\"\"",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        connection.execute('BEGIN IMMEDIATE')",
+      "        row = connection.execute('SELECT * FROM contacts WHERE code = ? AND code_until > ?',",
+      "                                 (str(code), _now())).fetchone()",
+      "        if row is None:",
+      "            return None",
+      "        connection.execute('UPDATE contacts SET chat_id = NULL WHERE chat_id = ?', (int(chat_id),))",
+      "        connection.execute(\"UPDATE contacts SET chat_id = ?, chat_title = ?, code = NULL, code_until = '' WHERE id = ?\",",
+      "                           (int(chat_id), _text(title, 128), row['id']))",
+      "    return contact(row['id'], db)",
+      "",
+      ""
+    ],
+    "present": true,
+    "sha256": "4cb79d049cd40897d6302b3abdba7f6613c9d1b5fc7ebcd87779fc3ad7dfbace"
+  },
+  "bot_id": 8799904147,
+  "bot_is_admin": true,
+  "bot_role": "ChatParticipantAdmin",
+  "bot_username": "UA_artcompany_LLC_bot",
+  "botapi_basic": -5464248373,
+  "botapi_super": -1005464248373,
+  "chat_id_holders": {
+    "holders": [],
+    "targets": {
+      "basic": -5464248373,
+      "super": -1005464248373
+    }
+  },
+  "client_ui_candidate_count": 8,
+  "code_present": true,
+  "code_until": "2026-12-11T16:09:13+00:00",
+  "code_valid": true,
+  "contact_chat_id": null,
+  "contact_matches": 1,
+  "entity_type": "Chat",
+  "group_found": true,
+  "had_group": false,
+  "keep_id": 5464248373,
+  "lead_desk_source": {
+    "bytes": 12545,
+    "lines": [
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 84
+      },
+      {
+        "ln": "            raise ApplicationHandlerStop",
+        "n": 88
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 103
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 108
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 122
+      },
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 126
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 153
+      },
+      {
+        "ln": "    def register(self, app, *, group):",
+        "n": 201
+      },
+      {
+        "ln": "        from telegram.ext import CallbackQueryHandler, MessageHandler, filters",
+        "n": 202
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.callback, pattern=r'^ld:'), group=group)",
+        "n": 205
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.cancel), group=group)",
+        "n": 206
+      },
+      {
+        "ln": "        app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.Document.ALL | filters.PHOTO,",
+        "n": 207
+      },
+      {
+        "ln": "                                       self.message), group=group)",
+        "n": 208
+      },
+      {
+        "ln": "def register(app, *, owners):",
+        "n": 218
+      },
+      {
+        "ln": "    from ua_order.bindings import first_group",
+        "n": 223
+      },
+      {
+        "ln": "    desk.register(app, group=first_group(app))",
+        "n": 246
+      }
+    ],
+    "present": true,
+    "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df"
+  },
+  "logs": {},
+  "matches_target": false,
+  "messages": [
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T16:09:15Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T16:09:15Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T12:56:09Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T12:56:09Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-09T09:20:19Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-09T09:20:18Z",
+      "who": "user"
+    },
+    {
+      "is_start": false,
+      "t": "2026-12-09T09:03:22Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T08:01:34Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T08:01:34Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T07:02:23Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T07:02:23Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-08T05:30:43Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-08T05:30:43Z",
+      "who": "user"
+    },
+    {
+      "bot_reply": {
+        "label": "other",
+        "len": 97,
+        "media": false,
+        "reply_markup_buttons": 0,
+        "reply_markup_rows": 0,
+        "sha8": "ae8945c9"
+      },
+      "t": "2026-12-07T04:55:22Z",
+      "who": "bot"
+    },
+    {
+      "is_start": true,
+      "start_arg_count": 1,
+      "start_has_command_entity": true,
+      "start_mentions_bot": true,
+      "t": "2026-12-07T04:55:22Z",
+      "who": "user"
+    },
+    {
+      "is_start": false,
+      "t": "2026-12-07T04:55:21Z",
+      "who": "user"
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-09T16:25:10Z",
+  "remote_write_count": 0,
+  "reply_labels_after_last_start": [
+    "other"
+  ],
+  "request_count": 1,
+  "request_welcomed": [
+    false
+  ],
+  "run_id": "48347676914",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BINDDIAG-20261209-R5",
+  "text_candidate_count": 3,
+  "username_matches_workbot": true,
+  "work": "on"
+}

@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/advisor_readprobe_001/20261211-R2.json",
+  "live_source_environment": "production",
+  "probe_classification": null,
+  "production_required": false,
+  "request_sha256": "01dd7f4a0c39f211f014cad94a247a0a69bb16c89300864def4f14c626ddde70",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48683858787",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN-READPROBE-20261211-R2",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

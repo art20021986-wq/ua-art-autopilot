@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-09T04:30:19Z",
+  "created_at": "2026-12-09T04:28:48Z",
+  "expires_at": "2026-12-09T06:23:48Z",
+  "launch_path": "tasks/launch/AUTO-TEXTREAD-20261209-20261209T042848Z.json",
+  "launch_sha256": "be6d99daa3082b4ab9a8e39e33bc24b69fd1436e1cd828e812e418ecba3ab45f",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "textread-20261209-20261209t042848z",
+  "nonce_reservation_path": "state/autostart_nonces/textread-20261209-20261209t042848z.json",
+  "nonce_reservation_sha256": "65f626886eedc649fd88b83edac4ffd2d23c098c130b96ee4f45133fbbf47dee",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/TEXTREAD-20261209.json",
+  "request_sha256": "39529b261dd13078de1d7e3f368f441090a77650c2ce292d9b48bc1800dec07d",
+  "request_subject_sha256": "",
+  "run_id": "48228839635",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "e6d9514c250e9d5efafcd304954f659c2bf3a15c",
+  "status": "CONSUMED",
+  "task_id": "TEXTREAD-20261209"
+}

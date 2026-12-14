@@ -1,0 +1,848 @@
+{
+  "SANITIZED_NOTE": "bot_logs and lock-file previews removed: a too-broad log filter had captured files whose name contains \"login\" (auction credentials). Scrubbed from main. Probe fixed to never read such files.",
+  "duplicate_hunt": {
+    "bot_file_copies": {
+      "lead_bot.py": [
+        {
+          "bytes": 101470,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-11-29T09:33:46Z",
+          "path": "~/lead_bot.py",
+          "sha8": "c22758cf"
+        },
+        {
+          "bytes": 100314,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-09-27T12:26:50Z",
+          "path": "~/order_release_check_20260927T1226_install/sources/lead_bot.py",
+          "sha8": "27270e38"
+        },
+        {
+          "bytes": 100314,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-09-27T12:08:46Z",
+          "path": "~/order_release_check_20260927T1209/sources/lead_bot.py",
+          "sha8": "27270e38"
+        },
+        {
+          "bytes": 100314,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T20:11:10Z",
+          "path": "~/backups/task_067/20260828T201110Z/lead_bot.py",
+          "sha8": "27270e38"
+        },
+        {
+          "bytes": 100314,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:13:08Z",
+          "path": "~/backups/task_067/20260828T211308Z/lead_bot.py",
+          "sha8": "27270e38"
+        },
+        {
+          "bytes": 100313,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T19:48:17Z",
+          "path": "~/backups/task_067/20260828T194817Z/lead_bot.py",
+          "sha8": "118573df"
+        },
+        {
+          "bytes": 100314,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:36:11Z",
+          "path": "~/backups/task_067/20260828T213611Z/lead_bot.py",
+          "sha8": "27270e38"
+        },
+        {
+          "bytes": 100314,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:24:09Z",
+          "path": "~/backups/task_067/20260828T212409Z/lead_bot.py",
+          "sha8": "27270e38"
+        },
+        {
+          "bytes": 100313,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T19:59:15Z",
+          "path": "~/backups/task_067/20260828T195915Z/lead_bot.py",
+          "sha8": "118573df"
+        },
+        {
+          "bytes": 100157,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-10T07:04:45Z",
+          "path": "~/archive/backups/rezerv_20260817_0633/kod/lead_bot.py",
+          "sha8": "48ef22b3"
+        },
+        {
+          "bytes": 100157,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-10T07:04:45Z",
+          "path": "~/archive/backups/rezerv_analitika_20260823_073732/lead_bot.py",
+          "sha8": "48ef22b3"
+        },
+        {
+          "bytes": 100313,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-23T07:37:32Z",
+          "path": "~/archive/backups/rezerv_knopka_20260823_090813/lead_bot.py",
+          "sha8": "118573df"
+        },
+        {
+          "bytes": 100313,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-23T07:37:32Z",
+          "path": "~/archive/backups/rezerv_remont_20260823_120021/kod/lead_bot.py",
+          "sha8": "118573df"
+        },
+        {
+          "bytes": 100758,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-11-17T09:28:23Z",
+          "path": "~/autopilot_inbox/cloud/task_068_ferry_vin/autosearch-8789f18cb595d240260405790b506ff4d096f8bf5446ec3c98b031d99fe1f1f1/runs/44055303607/preview/before/lead_bot.py",
+          "sha8": "4f5441f7"
+        },
+        {
+          "bytes": 101049,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-11-17T09:28:23Z",
+          "path": "~/autopilot_inbox/cloud/task_068_ferry_vin/autosearch-8789f18cb595d240260405790b506ff4d096f8bf5446ec3c98b031d99fe1f1f1/runs/44055303607/preview/after/lead_bot.py",
+          "sha8": "817ae45b"
+        }
+      ],
+      "run_all.py": [
+        {
+          "bytes": 5823,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:41:10Z",
+          "path": "~/run_all.py",
+          "sha8": "cc996b82"
+        },
+        {
+          "bytes": 5823,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T20:11:10Z",
+          "path": "~/backups/task_067/20260828T201110Z/run_all.py",
+          "sha8": "cc996b82"
+        },
+        {
+          "bytes": 5823,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:13:08Z",
+          "path": "~/backups/task_067/20260828T211308Z/run_all.py",
+          "sha8": "cc996b82"
+        },
+        {
+          "bytes": 5822,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T19:48:17Z",
+          "path": "~/backups/task_067/20260828T194817Z/run_all.py",
+          "sha8": "7deb1869"
+        },
+        {
+          "bytes": 5823,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:36:11Z",
+          "path": "~/backups/task_067/20260828T213611Z/run_all.py",
+          "sha8": "cc996b82"
+        },
+        {
+          "bytes": 5823,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:24:09Z",
+          "path": "~/backups/task_067/20260828T212409Z/run_all.py",
+          "sha8": "cc996b82"
+        },
+        {
+          "bytes": 5822,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T19:59:15Z",
+          "path": "~/backups/task_067/20260828T195915Z/run_all.py",
+          "sha8": "7deb1869"
+        },
+        {
+          "bytes": 3093,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-06T18:41:02Z",
+          "path": "~/archive/backups/rezerv_20260817_0633/kod/run_all.py",
+          "sha8": "c93cc11f"
+        },
+        {
+          "bytes": 3479,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-17T10:55:35Z",
+          "path": "~/archive/backups/tochka_v142_20260817_1131/run_all.py",
+          "sha8": "1f8cff12"
+        },
+        {
+          "bytes": 5822,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-17T12:21:54Z",
+          "path": "~/archive/backups/rezerv_v180_20260818_1942/kod/run_all.py",
+          "sha8": "7deb1869"
+        },
+        {
+          "bytes": 5822,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-17T12:21:54Z",
+          "path": "~/archive/backups/rezerv_remont_20260823_120021/kod/run_all.py",
+          "sha8": "7deb1869"
+        },
+        {
+          "bytes": 3093,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-06T18:41:02Z",
+          "path": "~/archive/backups/tochka_v142_20260817_1055/run_all.py",
+          "sha8": "c93cc11f"
+        }
+      ],
+      "start_safe.py": [
+        {
+          "bytes": 60667,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T09:05:23Z",
+          "path": "~/start_safe.py",
+          "sha8": "21aded2b"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T08:36:09Z",
+          "path": "~/backups/task_084/20260829T084109Z/start_safe.py",
+          "sha8": "2daefa4e"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T09:03:11Z",
+          "path": "~/backups/task_084/20260829T090523Z/start_safe.py",
+          "sha8": "2daefa4e"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-14T12:21:40Z",
+          "path": "~/backups/task_084/20260829T083109Z/start_safe.py",
+          "sha8": "2daefa4e"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T08:55:12Z",
+          "path": "~/backups/task_084/20260829T085810Z/start_safe.py",
+          "sha8": "2daefa4e"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T08:46:08Z",
+          "path": "~/backups/task_084/20260829T085009Z/start_safe.py",
+          "sha8": "2daefa4e"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-14T12:21:40Z",
+          "path": "~/archive/backups/rezerv_20260817_0633/kod/start_safe.py",
+          "sha8": "2daefa4e"
+        },
+        {
+          "bytes": 60219,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-14T12:21:40Z",
+          "path": "~/archive/backups/rezerv_remont_20260823_120021/kod/start_safe.py",
+          "sha8": "2daefa4e"
+        }
+      ],
+      "team_bot.py": [
+        {
+          "bytes": 64145,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-11-30T05:27:52Z",
+          "path": "~/team_bot.py",
+          "sha8": "6c8940cb"
+        },
+        {
+          "bytes": 65247,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-09-27T12:26:50Z",
+          "path": "~/order_release_check_20260927T1226_install/sources/team_bot.py",
+          "sha8": "aebe2c09"
+        },
+        {
+          "bytes": 65247,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-09-27T12:08:46Z",
+          "path": "~/order_release_check_20260927T1209/sources/team_bot.py",
+          "sha8": "aebe2c09"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T08:36:09Z",
+          "path": "~/backups/task_084/20260829T084109Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T09:03:11Z",
+          "path": "~/backups/task_084/20260829T090523Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:41:10Z",
+          "path": "~/backups/task_084/20260829T083109Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T08:55:12Z",
+          "path": "~/backups/task_084/20260829T085810Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T08:46:08Z",
+          "path": "~/backups/task_084/20260829T085009Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62509,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T17:50:14Z",
+          "path": "~/backups/task_065/20260828T175014Z/team_bot.py",
+          "sha8": "4e0ede93"
+        },
+        {
+          "bytes": 62509,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T17:59:15Z",
+          "path": "~/backups/task_065/20260828T175915Z/team_bot.py",
+          "sha8": "4e0ede93"
+        },
+        {
+          "bytes": 62366,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T06:18:12Z",
+          "path": "~/backups/task_062/20260828T065018Z/team_bot.py",
+          "sha8": "0dddd71c"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T20:11:10Z",
+          "path": "~/backups/task_067/20260828T201110Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:13:08Z",
+          "path": "~/backups/task_067/20260828T211308Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62702,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T19:48:17Z",
+          "path": "~/backups/task_067/20260828T194817Z/team_bot.py",
+          "sha8": "70b349cd"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:36:11Z",
+          "path": "~/backups/task_067/20260828T213611Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62703,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T21:24:09Z",
+          "path": "~/backups/task_067/20260828T212409Z/team_bot.py",
+          "sha8": "bbd644ea"
+        },
+        {
+          "bytes": 62702,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T19:59:15Z",
+          "path": "~/backups/task_067/20260828T195915Z/team_bot.py",
+          "sha8": "70b349cd"
+        },
+        {
+          "bytes": 65553,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-09T00:34:18Z",
+          "path": "~/backups/task_059_ai_fast_schema/20260828T050127Z/team_bot.py",
+          "sha8": "059e3e04"
+        },
+        {
+          "bytes": 65071,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-29T10:34:44Z",
+          "path": "~/backups/task_089_crm_voice_photo_repair/20260829T103444Z/team_bot.py",
+          "sha8": "b640a4dd"
+        },
+        {
+          "bytes": 61832,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T05:57:08Z",
+          "path": "~/backups/task_061/20260828T061812Z/team_bot.py",
+          "sha8": "cfb1f52e"
+        },
+        {
+          "bytes": 65272,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-28T05:01:27Z",
+          "path": "~/backups/task_060/20260828T055708Z/team_bot.py",
+          "sha8": "6f34c77e"
+        },
+        {
+          "bytes": 65553,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-09T00:34:18Z",
+          "path": "~/archive/backups/rezerv_20260817_0633/kod/team_bot.py",
+          "sha8": "059e3e04"
+        },
+        {
+          "bytes": 65553,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-09T00:34:18Z",
+          "path": "~/archive/backups/rezerv_v180_20260818_1942/kod/team_bot.py",
+          "sha8": "059e3e04"
+        },
+        {
+          "bytes": 65553,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-08-09T00:34:18Z",
+          "path": "~/archive/backups/rezerv_remont_20260823_120021/kod/team_bot.py",
+          "sha8": "059e3e04"
+        },
+        {
+          "bytes": 65247,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-11-01T12:12:06Z",
+          "path": "~/autopilot_inbox/cloud/task_068_ferry_vin/photocard-42ba352c4655fa6313f5034e439a218f61b2ec588089b4931f5d04592d7a7b96/runs/41304959041/preview/before/team_bot.py",
+          "sha8": "aebe2c09"
+        },
+        {
+          "bytes": 64336,
+          "has_handlerdiag": false,
+          "has_start_link": false,
+          "mtime": "2026-11-01T12:12:06Z",
+          "path": "~/autopilot_inbox/cloud/task_068_ferry_vin/photocard-42ba352c4655fa6313f5034e439a218f61b2ec588089b4931f5d04592d7a7b96/runs/41304959041/preview/after/team_bot.py",
+          "sha8": "bfd2ada5"
+        }
+      ],
+      "ua_lot_alerts_bot.py": [
+        {
+          "bytes": 26500,
+          "has_handlerdiag": true,
+          "has_start_link": true,
+          "mtime": "2026-12-09T15:50:03Z",
+          "path": "~/ua_lot_alerts_bot.py",
+          "sha8": "a643d4c8"
+        },
+        {
+          "bytes": 5811,
+          "has_handlerdiag": false,
+          "has_start_link": true,
+          "mtime": "2026-11-17T09:28:21Z",
+          "path": "~/autopilot_inbox/cloud/task_068_ferry_vin/autosearch-8789f18cb595d240260405790b506ff4d096f8bf5446ec3c98b031d99fe1f1f1/ua_lot_alerts_bot.py",
+          "sha8": "c40341f9"
+        },
+        {
+          "bytes": 5811,
+          "has_handlerdiag": false,
+          "has_start_link": true,
+          "mtime": "2026-11-17T09:28:23Z",
+          "path": "~/autopilot_inbox/cloud/task_068_ferry_vin/autosearch-8789f18cb595d240260405790b506ff4d096f8bf5446ec3c98b031d99fe1f1f1/runs/44055303607/preview/after/ua_lot_alerts_bot.py",
+          "sha8": "c40341f9"
+        }
+      ]
+    },
+    "getupdates_peek": {
+      "conflict": false,
+      "http": 200,
+      "ok": true,
+      "result_count": 0
+    },
+    "lock_pid_files": [
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T16:56:24Z",
+        "name": ".crm_db.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T20:20:46Z",
+        "name": ".crm_field_spool.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T19:50:14Z",
+        "name": ".crm_guard_events.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T18:34:13Z",
+        "name": ".crm_media_drain.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T06:13:41Z",
+        "name": ".crm_media_receipts.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T17:54:30Z",
+        "name": ".crm_media_spool.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-26T12:02:19Z",
+        "name": ".crm_public_sync_worker.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-11-27T04:21:22Z",
+        "name": ".japan_auction_job.lock",
+        "pid": null
+      },
+      {
+        "bytes": 22,
+        "mtime": "2026-12-10T01:52:58Z",
+        "name": ".kadry_diagnostiki.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-11-10T15:07:15Z",
+        "name": ".korea_auction_job.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-11-29T15:55:53Z",
+        "name": ".lotte_auction_job.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T21:28:10Z",
+        "name": ".seo_rehab_guard_068.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T08:41:17Z",
+        "name": ".start_safe.singleton.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T17:00:56Z",
+        "name": ".task064_diagnostics.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T18:05:24Z",
+        "name": ".task066_stage_anchor.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T19:46:09Z",
+        "name": ".task067_guard.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T20:52:08Z",
+        "name": ".task068_ferry_vin.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-28T21:44:08Z",
+        "name": ".task069_container.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T05:55:14Z",
+        "name": ".task074_catalog_unify.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-13T08:02:14Z",
+        "name": ".task082_catalog_stage_guard.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-13T08:02:14Z",
+        "name": ".task082_catalog_stage_repair.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T07:53:11Z",
+        "name": ".task082_vin4_title.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-13T08:02:14Z",
+        "name": ".task083_catalog_dedup.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T08:05:25Z",
+        "name": ".task083_publish_install.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-04T02:34:09Z",
+        "name": ".task109_container_inline.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-04T04:06:08Z",
+        "name": ".task110_vin_spec.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-04T05:23:12Z",
+        "name": ".task111_vin_spec.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-05T03:46:08Z",
+        "name": ".task115_no_vin_ads.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T08:41:23Z",
+        "name": ".team_bot_start_notice.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T08:29:10Z",
+        "name": ".ua_art_production_writer.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-08-29T09:11:10Z",
+        "name": ".ua_art_publish_transaction.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-10T08:20:07Z",
+        "name": ".ua_spec84_worker.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-10T08:20:07Z",
+        "name": ".ua_spec84_write.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-11-17T09:14:39Z",
+        "name": ".ua_vin_mvs.lock",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-11-27T11:21:23Z",
+        "name": ".usa_auction_job.lock",
+        "pid": null
+      },
+      {
+        "bytes": 22531,
+        "mtime": "2026-08-25T07:51:25Z",
+        "name": "lock1.py",
+        "pid": null
+      },
+      {
+        "bytes": 25641,
+        "mtime": "2026-08-25T08:03:22Z",
+        "name": "lock2.py",
+        "pid": null
+      },
+      {
+        "bytes": 16126,
+        "mtime": "2026-08-25T08:16:08Z",
+        "name": "lock3.py",
+        "pid": null
+      },
+      {
+        "bytes": 23591,
+        "mtime": "2026-08-25T08:34:33Z",
+        "name": "lock4.py",
+        "pid": null
+      },
+      {
+        "bytes": 319499555,
+        "mtime": "2026-12-10T02:05:54Z",
+        "name": "lock4_log.txt",
+        "pid": null
+      },
+      {
+        "bytes": 571,
+        "mtime": "2026-08-25T08:37:24Z",
+        "name": "lock4_log_do_v2.txt",
+        "pid": null
+      },
+      {
+        "bytes": 3429,
+        "mtime": "2026-08-29T09:50:28Z",
+        "name": "lock4_zhurnal.py",
+        "pid": null
+      },
+      {
+        "bytes": 4170,
+        "mtime": "2026-08-25T09:03:54Z",
+        "name": "lock5.py",
+        "pid": null
+      },
+      {
+        "bytes": 17682,
+        "mtime": "2026-08-25T08:53:24Z",
+        "name": "lock6.py",
+        "pid": null
+      },
+      {
+        "bytes": 17001,
+        "mtime": "2026-08-25T09:30:42Z",
+        "name": "lock7.py",
+        "pid": null
+      },
+      {
+        "bytes": 4750,
+        "mtime": "2026-08-25T09:36:38Z",
+        "name": "lock8.py",
+        "pid": null
+      },
+      {
+        "bytes": 1354,
+        "mtime": "2026-08-24T04:12:15Z",
+        "name": "master_lock.json",
+        "pid": null
+      },
+      {
+        "bytes": 0,
+        "mtime": "2026-09-27T12:26:50Z",
+        "name": "order_install.lock",
+        "pid": null
+      },
+      {
+        "bytes": 15846,
+        "mtime": "2026-11-03T17:55:32Z",
+        "name": "publish_block.txt",
+        "pid": null
+      },
+      {
+        "bytes": 1279,
+        "mtime": "2026-11-26T09:07:55Z",
+        "name": "ua_head_block.py",
+        "pid": null
+      },
+      {
+        "bytes": 30310,
+        "mtime": "2026-12-02T03:55:19Z",
+        "name": "ua_home_blocks.py",
+        "pid": null
+      }
+    ]
+  },
+  "now": "2026-12-10T02:05:33Z",
+  "remote_write_count": 0,
+  "run_id": "48452982288",
+  "status": "PASS",
+  "task_id": "BINDDIAG-20261210"
+}

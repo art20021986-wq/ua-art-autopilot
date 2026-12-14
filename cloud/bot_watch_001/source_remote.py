@@ -23,6 +23,8 @@ import sqlite3
 HERE = Path(__file__).resolve().parent
 LOG = Path('/var/log/www.uaart.com.ua.access.log')
 DB = Path('/home/Carix/analytics.db')
+ERROR_LOG = Path('/var/log/www.uaart.com.ua.error.log')
+COUNTER = re.compile(r'analitika|ua_bot_guard|/ua/a')
 HEAVY = 300  # page views a day from one non-robot address (pictures and scripts are not counted)
 ASSET = re.compile(r'\.(?:jpe?g|png|webp|gif|svg|ico|css|js|woff2?|ttf|mp4|webm|json|txt|xml|map)$', re.I)
 ROBOT = re.compile(r'(?<!cu)bot|crawl|spider|slurp|python|curl|wget|headless|externalhit|okhttp|scrapy|lighthouse|'
@@ -72,7 +74,7 @@ def access(texts):
             except ValueError:
                 continue
             d = days.setdefault(day, {'requests': 0, 'robot_requests': 0, 'errors_5xx': 0, 'limited_429': 0,
-                                      'beacons': 0, 'order_submits': 0, 'people_pages': 0, 'by_address': Counter(),
+                                      'beacons': 0, 'order_submits': 0, 'people_pages': 0, 'script_ok': 0, 'script_failed': 0, 'by_address': Counter(),
                                       'agents': {}, 'addresses': set()})
             d['requests'] += 1
             d['addresses'].add(address)
@@ -87,6 +89,8 @@ def access(texts):
                 d['errors_5xx'] += 1
             if status == '429':
                 d['limited_429'] += 1
+            if method == 'GET' and clean == '/ua/a.js':  # the counter script itself
+                d['script_ok' if status in ('200', '304') else 'script_failed'] += 1
             if method == 'POST' and clean == '/ua/a/e':
                 d['beacons'] += 1
             if method == 'POST' and clean == '/api/orders/submit':
@@ -95,7 +99,8 @@ def access(texts):
     for day, d in sorted(days.items()):
         busiest = d['by_address'].most_common(1)
         result[day] = {key: d[key] for key in ('requests', 'robot_requests', 'errors_5xx', 'limited_429',
-                                               'beacons', 'order_submits', 'people_pages')}
+                                               'beacons', 'order_submits', 'people_pages', 'script_ok',
+                                               'script_failed')}
         result[day].update(addresses=len(d['addresses']),
                            heavy_addresses=sum(1 for n in d['by_address'].values() if n > HEAVY),
                            busiest={'network': masked(busiest[0][0]), 'requests': busiest[0][1],
@@ -116,12 +121,22 @@ def recorded(days):
         con.close()
 
 
+def counter_errors(limit=20):
+    """The last error-log lines about the own counter (no addresses: the error log keeps none for these)."""
+    try:
+        lines = ERROR_LOG.read_text(encoding='utf-8', errors='replace').splitlines()
+    except OSError as error:
+        return ['unreadable: ' + type(error).__name__]
+    hits = [line[:300] for line in lines if COUNTER.search(line)]
+    return hits[-limit:]
+
+
 def report():
     days = access(log_texts())
     stored = recorded(days)
     for day, value in days.items():
         value['recorded'] = stored.get(day, 0)
-    return {'status': 'PASS', 'days': days}
+    return {'status': 'PASS', 'days': days, 'counter_errors': counter_errors()}
 
 
 def main():

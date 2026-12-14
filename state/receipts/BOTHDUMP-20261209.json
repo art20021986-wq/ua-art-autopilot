@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/bot_handler_dump_001/20261209.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "19f03881a1bb9258fb7616c80eb14539662486880914dcdf4c199be960166df3",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48278087111",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOTHDUMP-20261209",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_RUNTIME_HANDLER_DUMP",
+  "unexpected_changes": 0
+}

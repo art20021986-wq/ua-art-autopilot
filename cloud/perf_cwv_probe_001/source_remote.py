@@ -10,6 +10,9 @@ Reads only:
 R2: also the writers of the blocks appended at the end of the cards (UA-BRAND-HOME, UA-CHAT-GLASS, UA-SOCIAL,
 UA-AUTORIA-BADGE), the photo gallery (um-gallery) and the callers of ua_korea_home / the ticker; archive, sandbox
 and spec_* copies are skipped; files up to 2 MB.
+20261209 (PERF-CWV-002, light photo copies): also the page writer chain (site_ge_inject.py), the home ticker writer
+(korea_auction/ticker.py, job.py) and the writers of the lot photos (korea/img, japan/lots, usa/lots); photo folder
+counts and sizes, free disk space, and the time Pillow takes to make one WebP copy (written to memory only).
 No CRM read, nothing written outside this run's own receipt.
 """
 import argparse
@@ -30,7 +33,8 @@ MAX_TOTAL = 7 * 1024 * 1024
 MAX_FULL = 40
 # Always read in full: the page writers and the catalog renderer.
 ALWAYS = ('catalog_design_guard.py', 'catalog_stage_guard_core.py', 'master_card.py', 'stranica.py', 'yadro.py',
-          'publish_transaction_guard.py', 'publikaciya.py', USERCUSTOMIZE)
+          'publish_transaction_guard.py', 'publikaciya.py', USERCUSTOMIZE, 'site_ge_inject.py',
+          'korea_auction/ticker.py', 'korea_auction/job.py')
 SKIP_DIRS = {'backups', 'backup', 'autopilot_inbox', 'node_modules', 'staroe', '__pycache__', 'opt', 'foto', 'archive',
              'sandbox'}
 SKIP_PREFIX = ('spec_',)
@@ -44,6 +48,8 @@ MARKERS = {
     'srcset': 2, 'ua-v203.css': 2, 'mcf-chat': 2, 'shapka': 1,
     'UA-BRAND-HOME': 8, 'ua-brand-home': 8, 'UA-CHAT-GLASS': 5, 'UA-SOCIAL-V1': 5, 'UA-AUTORIA-BADGE': 5,
     'um-thumbs': 5, 'ua_korea_home': 6, 'ticker.html': 3,
+    'japan/lots': 5, 'usa/lots': 5, 'korea/img': 5, 'catalog-photo': 5, 'ua_photo_copies': 6, 'ua_stage_images': 6,
+    'opt/s': 3, 'def inject_html': 8, 'kt-item': 4,
 }
 SECRET = re.compile(r'(?i)(token|password|passwd|secret|api_key|api_hash|authorization|private_key)\w*\s*[\'"]?\s*[:=]'
                     r'|\b\d{6,12}:[A-Za-z0-9_-]{25,}\b|-----BEGIN')
@@ -150,6 +156,51 @@ def light_images():
             'sample': sorted(p.name for p in files)[:15]}
 
 
+def folder(path, deep=False):
+    if not path.is_dir():
+        return {'exists': False}
+    files = [p for p in (path.rglob('*') if deep else path.iterdir()) if p.is_file() and not p.is_symlink()]
+    by = {}
+    for p in files:
+        key = p.suffix.lower()
+        by.setdefault(key, [0, 0])
+        by[key][0] += 1
+        by[key][1] += p.stat().st_size
+    return {'exists': True, 'count': len(files), 'bytes': sum(v[1] for v in by.values()), 'by_suffix': by}
+
+
+def photo_stats():
+    video = HOME / 'video'
+    value = {name: folder(video / name) for name in ('korea/img', 'japan/lots', 'usa/lots', 'opt', 'opt/s')}
+    foto = video / 'foto'
+    cars = sorted(p for p in foto.iterdir() if p.is_dir()) if foto.is_dir() else []
+    value['foto'] = {'cars': len(cars), 'top': folder(foto, deep=True),
+                     'sample': {c.name: {'top': folder(c), 'm': folder(c / 'm'), 's': folder(c / 's')} for c in cars[:3]},
+                     'other_dirs': sorted({d.name for c in cars for d in c.iterdir() if d.is_dir()})[:20]}
+    usage = shutil.disk_usage(HOME)
+    value['disk'] = {'total': usage.total, 'used': usage.used, 'free': usage.free}
+    return value
+
+
+def webp_timing():
+    import time
+    from io import BytesIO
+    from PIL import Image
+    foto = HOME / 'video' / 'foto'
+    sample = next((p for c in sorted(foto.iterdir()) if c.is_dir() for p in sorted(c.glob('*.jpg'))), None)
+    if sample is None:
+        return {'sample': None}
+    start = time.process_time()
+    with Image.open(sample) as image:
+        size = image.size
+        copy = image.convert('RGB')
+        copy.thumbnail((960, 960 * 4))
+        out = BytesIO()
+        copy.save(out, 'WEBP', quality=78, method=6)
+    return {'original': size, 'original_bytes': sample.stat().st_size, 'webp_960_bytes': len(out.getvalue()),
+            'cpu_seconds': round(time.process_time() - start, 3)}
+
+
 def report():
     value = {'status': 'PASS', 'now': stamp(datetime.datetime.now(datetime.timezone.utc).timestamp())}
     try:
@@ -158,7 +209,8 @@ def report():
         value['files'] = {k: {x: y for x, y in v.items() if x != '_text'} for k, v in found.items()}
     except Exception as error:
         value['files'] = {'error': type(error).__name__ + ':' + LONG_NUMBER.sub('[N]', str(error))[:160]}
-    for key, call in (('image_tools', image_tools), ('light_images', light_images)):
+    for key, call in (('image_tools', image_tools), ('light_images', light_images), ('photo_stats', photo_stats),
+                      ('webp_timing', webp_timing)):
         try:
             value[key] = call()
         except Exception as error:

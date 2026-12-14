@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-11T05:05:37Z",
+  "created_at": "2026-12-11T05:04:18Z",
+  "expires_at": "2026-12-11T06:54:18Z",
+  "launch_path": "tasks/launch/AUTO-ADVADMIN-INSTALL-20261211-R3-20261211T050418Z.json",
+  "launch_sha256": "3d8e6ceb49032a147810b66680d20744da8b267a452e1738d9e160beed536336",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "advadmin-install-20261211-r3-20261211t050418z",
+  "nonce_reservation_path": "state/autostart_nonces/advadmin-install-20261211-r3-20261211t050418z.json",
+  "nonce_reservation_sha256": "0992bdf43d69e78b613422fe1702658d5957d39b0d941faba95b5a8c53f8e2d2",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/ADVADMIN-INSTALL-20261211-R3.production.json",
+  "production_approval_sha256": "705ab68cfa190538ed23f0a9a30f0932af2057dd7b95a97680f198e2ba8d2348",
+  "production_required": true,
+  "request_path": "tasks/requests/ADVADMIN-INSTALL-20261211-R3.json",
+  "request_sha256": "b359595b44b98389d194418a1405e0394f38158e5c112c726e486359d0a8ab2c",
+  "request_subject_sha256": "c90f07dcfada1a80881ddce916cab5b12e78a77c61baa735cde488dfdd54ad36",
+  "run_id": "48717914664",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "7984bbbaaf9ba078dd31901dac2675ca7576eced",
+  "status": "CONSUMED",
+  "task_id": "ADVADMIN-INSTALL-20261211-R3"
+}

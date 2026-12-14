@@ -1,0 +1,102 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-INSTALL-20261210.4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e.json",
+  "autostart_ledger_sha256": "72c09f4cbad3f9df45ea6d4320947e30a182d170f38ab980e7f26c5e9b950b37",
+  "autostart_source_commit": "6534ed829c1422aede5b511a985027902445be7b",
+  "created_at": "2026-12-10T09:05:00Z",
+  "critical_gate_evidence_sha256": "811ccccae35c5beef8b8422dce81030f1697f96ab79cd0b1ce769a24567721c9",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "STOP_AFTER_VERIFIED_ROLLBACK",
+      "at": "2026-12-10T09:48:29Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 48510508273",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "27b58d0d6c0daf45"
+    }
+  ],
+  "heartbeat_at": "2026-12-10T09:12:19Z",
+  "heartbeat_sequence": 7,
+  "identity": {
+    "run_id": "48510508273",
+    "task_id": "ADVADMIN-INSTALL-20261210",
+    "task_sha256": "4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 225.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 212.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-48510508273-4f3f4b0704258e74",
+  "production_transaction_path": "state/transactions/ADVADMIN-INSTALL-20261210.4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e.48510508273.json",
+  "production_transaction_status": "ROLLED_BACK",
+  "queue_key": "path_scope-32769297609bc3c8-dc4a753f0b0f480c",
+  "receipt_path": "state/receipts/ADVADMIN-INSTALL-20261210.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/ADVADMIN-INSTALL-20261210.json",
+  "request_sha256": "4f3f4b0704258e7403c074920c920f8e0d52fae3b682dddf3c14ce165a7ecd2e",
+  "resource_locks": [
+    "PATH_SCOPE:32769297609bc3c8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "00b655e06b6c386b2e10e380f156ceaa829c877e",
+  "storage_preflight": {
+    "age_seconds": 497.556,
+    "allowed": true,
+    "evidence_path": "state/storage/ADVADMIN-INSTALL-20261210.json",
+    "evidence_sha256": "d60e87ff46b417eb3503f39ad68236ed5d81292c6ab12f9ae7352b2b273b6acd",
+    "free_bytes": 15542222336,
+    "heavy": true,
+    "measured_at": "2026-12-10T08:58:30.778829+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 55.593650468571425
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "ROLLED_BACK",
+  "trusted_package": {
+    "controller_sha256": "8e2dbb33ba52bfa2849df8a61168dec6fdc6357f7b70caa6d43f8655aa47cc75",
+    "file_sha256": {
+      "cloud/advisor_admin_001/candidate_builder.py": "6d9e067edd0857361d83bf16f9a405568bf658ac5610ecdf4b4cb2797e5f2103",
+      "cloud/advisor_admin_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/advisor_admin_001/deployment_bootstrap.py": "09f8f520cccd7f0a154a7fe7e5738613d836e944a8b1a198548cb43a87f3d4c8",
+      "cloud/advisor_admin_001/deployment_remote.py": "ba7c961d4d67a6c42d78f8dc3e38847bbebbf0d95d2a2de7e78c3de7e8283c68",
+      "cloud/advisor_admin_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/advisor_admin_001/deployment_transport.py": "d66889830b453a4fc228b203fc412db1be821a9ec180bd49a9cfa1894b7c763e",
+      "cloud/advisor_admin_001/edit_ua_site_roles.py": "4680187f7bc9a12d0eb62541e3e7e5aa1278233ca24d67bb7f531a6cd40b25ff",
+      "cloud/advisor_admin_001/make_release.py": "f29d2dc597850780b7e00e0a5d4f555c095fc49654b3a24b420829086d30c7b3",
+      "cloud/advisor_admin_001/release_constants.py": "272f470bd3de25c15abd40d8941dd32dc41812ebaa289406c9fb215a453d7390",
+      "cloud/advisor_admin_001/test_deployment.py": "5396b23174663d74c30b98088db97b3f06f96941c069d53b235eb1e2f6b6cb5d",
+      "cloud/advisor_admin_001/test_release.py": "4d9a33ef9145b45d5e0e862462aac9e7875174c7735100176c368d439264726d",
+      "cloud/advisor_admin_001/ua_site_managers.py": "d328e6bc2b86bd638bc20679d9961b445c8e923a641612c552517ac671198e38"
+    }
+  },
+  "updated_at": "2026-12-10T09:48:29Z"
+}

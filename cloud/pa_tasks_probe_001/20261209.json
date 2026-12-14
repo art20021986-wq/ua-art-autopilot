@@ -1,0 +1,73 @@
+{
+  "bot_github": {
+    "enabled": true,
+    "id_ok": true,
+    "state": "Running"
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4248.35576,
+    "next_reset_time": "2026-12-09T11:05:24+00:00"
+  },
+  "github_token_sha8": "cb9958c0",
+  "http": 200,
+  "mode": "probe",
+  "now": "2026-12-09T07:00:27Z",
+  "remote_write_count": 0,
+  "run_id": "48247537359",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "PATASKS-PROBE-20261209",
+  "tasks": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "description": "",
+      "enabled": true,
+      "exists": true,
+      "id": 266084,
+      "mtime": "2026-08-29T09:05:23Z",
+      "script": "/home/Carix/start_safe.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "description": "UA ART site connection watch — read-only — 5 min",
+      "enabled": true,
+      "exists": true,
+      "id": 270984,
+      "mtime": "2026-09-10T10:04:28Z",
+      "script": "/home/Carix/uaart_connection_monitor.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/grouplink3_bootstrap.py --bundle 9760e3f069e0a73dc17735d6564716381cce2255b506ff76604d0bc676f7f2f7 --run 48113064119 --mode backup --plan 7ab15ccb875300e896afc485c96a91bf7259a139edfe0cbd533b5b56510dfa70 --backup ''",
+      "description": "quick lead backup 48113064119",
+      "enabled": true,
+      "exists": true,
+      "id": 287312,
+      "mtime": "2026-12-09T02:11:06Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/grouplink3_bootstrap.py",
+      "state": "Starting"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/usaremove_bootstrap.py --bundle 236980db7a4a0170caa619503fc49f409a887b608b990e88cf18d19f2fe4e8dc --run 48245527683 --mode backup --plan 85c342271d9d35d22ba8c254b1ec4feecdd3e52f4beb2a55fdc817ccde2cd51c --backup ''",
+      "description": "usa remove backup 48245527683",
+      "enabled": true,
+      "exists": true,
+      "id": 287428,
+      "mtime": "2026-12-09T06:44:48Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/usaremove_bootstrap.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/pataskprobe_bootstrap.py --bundle 15bd71e5ed7b24c11cd81d8f89c1c4f6e9cc176139ee66f5bd3bb4269bc1c241 --run 48247537359",
+      "description": "PATASKS probe probe 48247537359",
+      "enabled": true,
+      "exists": true,
+      "id": 287430,
+      "mtime": "2026-12-09T06:58:05Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/pataskprobe_bootstrap.py",
+      "state": "Running"
+    }
+  ]
+}

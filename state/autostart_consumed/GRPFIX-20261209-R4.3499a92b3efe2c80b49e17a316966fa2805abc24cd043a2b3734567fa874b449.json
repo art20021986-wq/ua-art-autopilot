@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-09T09:16:33Z",
+  "created_at": "2026-12-09T09:15:15Z",
+  "expires_at": "2026-12-09T11:10:15Z",
+  "launch_path": "tasks/launch/AUTO-GRPFIX-20261209-R4-20261209T091515Z.json",
+  "launch_sha256": "face46c2af0111e2972e5388a971eb6fbc7d1ee954914a05f5c35df5fa9b8062",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "grpfix-20261209-r4-20261209t091515z",
+  "nonce_reservation_path": "state/autostart_nonces/grpfix-20261209-r4-20261209t091515z.json",
+  "nonce_reservation_sha256": "dd18e697937b8cd5abbab8d39779154f871a1e9fb6a53ef5da98521c08947091",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/GRPFIX-20261209-R4.json",
+  "request_sha256": "3499a92b3efe2c80b49e17a316966fa2805abc24cd043a2b3734567fa874b449",
+  "request_subject_sha256": "",
+  "run_id": "48268871609",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "b2c48aa6527ab6681e59d44dbc3c39e94f86f315",
+  "status": "CONSUMED",
+  "task_id": "GRPFIX-20261209-R4"
+}

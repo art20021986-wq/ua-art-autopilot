@@ -1,0 +1,117 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-REMOVE-INSTALL-20261209.18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a.json",
+  "autostart_ledger_sha256": "a9a758c4c09a9ae5f1f2f100fa3cd99a89c5ed2d3465ddd95819f9bb546ee2c7",
+  "autostart_source_commit": "a070aa057730948e1e89af8704c4c9d8fe1b7853",
+  "created_at": "2026-12-09T06:42:20Z",
+  "critical_gate_evidence_sha256": "2288adf36ced8e8e6b077296683cd06e8d58a02508da237733c18984b4faeff8",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-09T06:46:55Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 48245527683",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "0068f0b1350578a4"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-09T06:53:01+00:00",
+      "class": "OWNER_STOP_CANCELLED_AT_BACKUP",
+      "evidence_path": "state/reconciliations/USA-REMOVE-INSTALL-20261209.48245527683.authenticated-evidence.json",
+      "message": "Owner \u00ab\u0421\u0442\u043e\u043f\u00bb: install run 48245527683 cancelled at execute/critical/backup before transaction open; nothing written to site/CRM; transaction closed ROLLED_BACK; HALT lifted on owner \u00ab\u0414\u0430\u00bb. Install NOT to be repeated without a new owner decision.",
+      "retries_remaining": 0,
+      "retry_allowed": false
+    }
+  ],
+  "heartbeat_at": "2026-12-09T06:43:56Z",
+  "heartbeat_sequence": 6,
+  "identity": {
+    "run_id": "48245527683",
+    "task_id": "USA-REMOVE-INSTALL-20261209",
+    "task_sha256": "18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 188.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 131.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 174.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-48245527683-18d0857d0be9301f",
+  "production_transaction_path": "state/transactions/USA-REMOVE-INSTALL-20261209.18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a.48245527683.json",
+  "production_transaction_status": "PREPARING",
+  "queue_key": "path_scope-f8731d0062125f12-884ef42ac334d21d",
+  "receipt_path": "state/receipts/USA-REMOVE-INSTALL-20261209.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/USA-REMOVE-INSTALL-20261209.json",
+  "request_sha256": "18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a",
+  "resource_locks": [
+    "PATH_SCOPE:f8731d0062125f12"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "8f7a6be477cddbf94ae850c78f4112d83c3a97fb",
+  "storage_preflight": {
+    "age_seconds": 401.978,
+    "allowed": true,
+    "evidence_path": "state/storage/USA-REMOVE-INSTALL-20261209.json",
+    "evidence_sha256": "649ad6fccd21a127d263a90cf6d6fedc7e8fb3b15987718df838c52053b3c1e1",
+    "free_bytes": 15924596224,
+    "heavy": true,
+    "measured_at": "2026-12-09T06:37:12.772643+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 53477746,
+    "status": "PASS",
+    "usage_percent": 54.50115364571428
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FAILED",
+  "trusted_package": {
+    "controller_sha256": "699600a3ee80146b213ee57b2e74fe3385e89d7ae5c51077d496cb2d3b291c0e",
+    "file_sha256": {
+      "cloud/usa_remove_001/candidate_builder.py": "00bb00d17defd4ab07aacde8ac527479fff2a3f68629438147bf5c801c5eab64",
+      "cloud/usa_remove_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/usa_remove_001/deployment_bootstrap.py": "d404a8da7c7974acf86d463fe52e35f37bc6d66513b1c871ee2ddd3b1d0cf338",
+      "cloud/usa_remove_001/deployment_remote.py": "14082ed111970b60fecc98f27443ce0776d5654dd068160b16e4a52d4fd28310",
+      "cloud/usa_remove_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/usa_remove_001/deployment_transport.py": "6808de0c9a812750cf603129d20a0f006c76543107696145354914d7a230cadd",
+      "cloud/usa_remove_001/make_release.py": "712a8ee2b08cfc6065c04cbc38bef03edce1a86f796161a04b434039b7d58017",
+      "cloud/usa_remove_001/release_constants.py": "ce4d5c7d8fa64af76e48000e0e6ebfd4846de2fb112e810c35183f9162466d22",
+      "cloud/usa_remove_001/test_deployment.py": "da7a5e67a3d36f0db9a9f33302f1c216c94c264f800a365a9a4a2f9fa24b6217",
+      "cloud/usa_remove_001/test_release.py": "e68f242ad662ff37d01896eace5e772fb33e235ca4d3675817fcafd06a38a8a4"
+    }
+  },
+  "updated_at": "2026-12-09T06:53:01+00:00"
+}

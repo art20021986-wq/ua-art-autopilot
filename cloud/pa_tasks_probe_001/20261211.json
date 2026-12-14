@@ -1,0 +1,73 @@
+{
+  "bot_github": {
+    "enabled": true,
+    "id_ok": true,
+    "state": "Running"
+  },
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2744.834937,
+    "next_reset_time": "2026-12-11T11:12:19+00:00"
+  },
+  "github_token_sha8": "cb9958c0",
+  "http": 200,
+  "mode": "probe",
+  "now": "2026-12-11T00:24:15Z",
+  "remote_write_count": 0,
+  "run_id": "48680535872",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "PATASKS-PROBE-20261211",
+  "tasks": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "description": "",
+      "enabled": true,
+      "exists": true,
+      "id": 266084,
+      "mtime": "2026-08-29T09:05:23Z",
+      "script": "/home/Carix/start_safe.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "description": "UA ART site connection watch — read-only — 5 min",
+      "enabled": true,
+      "exists": true,
+      "id": 270984,
+      "mtime": "2026-09-10T10:04:28Z",
+      "script": "/home/Carix/uaart_connection_monitor.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 60",
+      "description": "UAART autocreate hourly",
+      "enabled": true,
+      "exists": true,
+      "id": 287615,
+      "mtime": "2026-12-10T12:10:14Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py",
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/advadmin_bootstrap.py --bundle f35c5972f5fa9f435840672fb66624433d15dd1e0878b83d758d8d07adcf704d --run 48547505692 --mode install --plan 6651d8b9cb247433918dd2adbf1b8fe6c4386888385d34013c60f0f1e6c44880 --backup 3bb849761d4185e3de96561d62",
+      "description": "ADVADMIN install 48547505692",
+      "enabled": true,
+      "exists": true,
+      "id": 287625,
+      "mtime": "2026-12-10T13:14:38Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/advadmin_bootstrap.py",
+      "state": "Starting"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/pataskprobe_bootstrap.py --bundle 15bd71e5ed7b24c11cd81d8f89c1c4f6e9cc176139ee66f5bd3bb4269bc1c241 --run 48680535872",
+      "description": "PATASKS probe probe 48680535872",
+      "enabled": true,
+      "exists": true,
+      "id": 287704,
+      "mtime": "2026-12-11T00:22:29Z",
+      "script": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/pataskprobe_bootstrap.py",
+      "state": "Running"
+    }
+  ]
+}

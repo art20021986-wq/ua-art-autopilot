@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_rebind_001/20261208-R3.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "e3d76fa31c105025ed41aeeedaf00ce1f6561eb92e5a40ac6621cb6ddd93f9e1",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES_ONE_TELEGRAM_MESSAGE",
+  "run_id": "48014710671",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GROUPREBIND-20261208-R3",
+  "tests": "PASS",
+  "tests_scope": "ONE_GROUP_REBOUND",
+  "unexpected_changes": 0
+}

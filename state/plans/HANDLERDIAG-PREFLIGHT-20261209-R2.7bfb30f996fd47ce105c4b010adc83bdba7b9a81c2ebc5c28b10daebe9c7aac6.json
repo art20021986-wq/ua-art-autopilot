@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HANDLERDIAG-PREFLIGHT-20261209-R2.7bfb30f996fd47ce105c4b010adc83bdba7b9a81c2ebc5c28b10daebe9c7aac6.json",
+  "autostart_ledger_sha256": "973edb5bd28f81df2a937ceea4729bb80a66e2a9058cef7723fefab7aa02ed34",
+  "autostart_source_commit": "1e78e7f49c79681a31faa3ace3d06a8c520f928b",
+  "created_at": "2026-12-09T15:24:23Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48334236220",
+    "task_id": "HANDLERDIAG-PREFLIGHT-20261209-R2",
+    "task_sha256": "7bfb30f996fd47ce105c4b010adc83bdba7b9a81c2ebc5c28b10daebe9c7aac6"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-820c5bee21278b67-2334a8b131eddb2f",
+  "request_path": "tasks/requests/HANDLERDIAG-PREFLIGHT-20261209-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:820c5bee21278b67"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

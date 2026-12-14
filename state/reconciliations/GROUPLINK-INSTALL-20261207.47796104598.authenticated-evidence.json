@@ -1,0 +1,23 @@
+{
+  "cause": "GROUPLINK-INSTALL-20261207 critical run 47796104598 failed at execute/critical/prepare step 'Wait in strict Production queue and refresh main' with RuntimeError PRODUCTION_QUEUE_CURRENT_RUN_NOT_FOUND (automation/production_queue.py): the strict production queue did not locate current run 47796104598 while refreshing main (queue/infra race at the pre-backup stage). backup, open, controller_production and rollback_execute all SKIPPED; recover SUCCESS. Infrastructure failure before any backup, transaction or write — not a production breakage.",
+  "transaction_before_sha256": "",
+  "error_install": "CRITICAL_PREPARE_FAILED (PRODUCTION_QUEUE_CURRENT_RUN_NOT_FOUND at execute/critical/prepare)",
+  "error_rollback": "",
+  "failed_step": "execute/critical/prepare -> 'Wait in strict Production queue and refresh main' (automation/production_queue.py, RuntimeError PRODUCTION_QUEUE_CURRENT_RUN_NOT_FOUND)",
+  "halt_commit": "fdd3a960a",
+  "owner_approval": "owner «Да» 2026-12-08T04:1xZ coordinator chat, answering «Снять паузу автопилота? (да)»; original task approval owner «Да» 2026-12-07T09:51:31Z event 3b6942c0-9836-4c77-8af6-c1ff4652f70c still in force",
+  "production_transaction_opened": false,
+  "rollback_reserved": false,
+  "rollback_performed": false,
+  "rollback_needed": false,
+  "rollback_validated": false,
+  "recorded_at": "2026-12-08T04:14:00+00:00",
+  "run_id": "47796104598",
+  "site_or_crm_written": false,
+  "transaction_state": "none opened (no state/transactions/GROUPLINK* record; prepare failed before open)",
+  "transaction_closed_to": "",
+  "site_health_after": "https://www.uaart.com.ua/ , /video/index.html, /video/katalog.html, /video/korea.html, /video/ua/UA-0001.html all HTTP 200 (coordinator verified 2026-12-08T04:12Z)",
+  "task_class": "CRITICAL",
+  "task_id": "GROUPLINK-INSTALL-20261207",
+  "open_item": "Re-run GROUPLINK-INSTALL-20261207-R2 on the same owner «Да» 3b6942c0 (group-link bot fix cloud/group_link_fix_001, tests 31/31 PASS). Fresh launch/approval window (old expired 2026-12-07T11:52Z); content unchanged (rule 18)."
+}

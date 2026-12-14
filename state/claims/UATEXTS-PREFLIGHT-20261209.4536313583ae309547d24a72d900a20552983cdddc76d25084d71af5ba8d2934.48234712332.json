@@ -1,0 +1,53 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/UATEXTS-PREFLIGHT-20261209.4536313583ae309547d24a72d900a20552983cdddc76d25084d71af5ba8d2934.json",
+  "autostart_ledger_sha256": "5836f86d2eecd3b007ced3b17367af6d2658288c739e69312ef4d373fa462596",
+  "autostart_source_commit": "c74dbee8d7176338191e5f650b22cc1923ce87d2",
+  "created_at": "2026-12-09T05:18:21Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-09T05:26:44Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 48234712332",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "1fb7da0e9b99594d"
+    },
+    {
+      "action": "MANUAL_RECONCILIATION",
+      "at": "2026-12-09T05:30:02Z",
+      "by": "coordinator",
+      "rule": "cloud/coordinator.md rule 9 (read-only STANDARD stuck claim; site/CRM not written)",
+      "message": "Terminally closed stalled STANDARD read-only preview (always-on slot contention on run 48234712332). production_required=false, critical gate NOT_REQUIRED, no receipt produced, no site/CRM write. Superseded by R2.",
+      "reconciliation": "state/reconciliations/UATEXTS-PREFLIGHT-20261209.48234712332.authenticated-evidence.json"
+    }
+  ],
+  "heartbeat_at": "2026-12-09T05:18:21Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48234712332",
+    "task_id": "UATEXTS-PREFLIGHT-20261209",
+    "task_sha256": "4536313583ae309547d24a72d900a20552983cdddc76d25084d71af5ba8d2934"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-8d177191ad45436c-78e93ba059469857",
+  "receipt_path": "state/receipts/UATEXTS-PREFLIGHT-20261209.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/UATEXTS-PREFLIGHT-20261209.json",
+  "request_sha256": "4536313583ae309547d24a72d900a20552983cdddc76d25084d71af5ba8d2934",
+  "resource_locks": [],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "750e7aea7e21e2e3ca514b33545f7670df125567",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-09T05:26:44Z"
+}

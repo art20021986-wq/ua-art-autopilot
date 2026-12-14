@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-REMOVE-PREFLIGHT-20261211-R2.bda60b00566ee91ab9477612d43563f483793ba8687ec67b2a1df8e62eba57a8.json",
+  "autostart_ledger_sha256": "4d831756202403fd5e778138a4aa7a450f059b596e2b9b67c011eb08a4b25851",
+  "autostart_source_commit": "c57f9866af027e6f6a0d16c6e04e930aba3ec461",
+  "created_at": "2026-12-11T05:40:30Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48722167398",
+    "task_id": "USA-REMOVE-PREFLIGHT-20261211-R2",
+    "task_sha256": "bda60b00566ee91ab9477612d43563f483793ba8687ec67b2a1df8e62eba57a8"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-a38fec8a441d30f2-a82488be73d6324b",
+  "request_path": "tasks/requests/USA-REMOVE-PREFLIGHT-20261211-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:a38fec8a441d30f2"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

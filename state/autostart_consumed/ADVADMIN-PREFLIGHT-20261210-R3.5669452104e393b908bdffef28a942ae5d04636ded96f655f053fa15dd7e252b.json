@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-10T06:37:01Z",
+  "created_at": "2026-12-10T06:35:55Z",
+  "expires_at": "2026-12-10T08:25:55Z",
+  "launch_path": "tasks/launch/AUTO-ADVADMIN-PREFLIGHT-20261210-R3-20261210T063555Z.json",
+  "launch_sha256": "f063effb3d579e87a6a80ade8388d090123b350651ccb2984c36510567bb3153",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "advadmin-preflight-20261210-r3-20261210t063555z",
+  "nonce_reservation_path": "state/autostart_nonces/advadmin-preflight-20261210-r3-20261210t063555z.json",
+  "nonce_reservation_sha256": "914c6488a9edfe8086b6070e4bcd28282db93ca931ea5ed03338a60058b35b11",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/ADVADMIN-PREFLIGHT-20261210-R3.json",
+  "request_sha256": "5669452104e393b908bdffef28a942ae5d04636ded96f655f053fa15dd7e252b",
+  "request_subject_sha256": "",
+  "run_id": "48488661863",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "70c40e8aaaa7098b935075f3762deb9f33174743",
+  "status": "CONSUMED",
+  "task_id": "ADVADMIN-PREFLIGHT-20261210-R3"
+}

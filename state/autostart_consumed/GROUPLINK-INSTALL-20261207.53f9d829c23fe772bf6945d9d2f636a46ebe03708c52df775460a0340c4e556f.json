@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-07T10:03:37Z",
+  "created_at": "2026-12-07T10:02:08Z",
+  "expires_at": "2026-12-07T11:52:08Z",
+  "launch_path": "tasks/launch/AUTO-GROUPLINK-INSTALL-20261207-20261207T100208Z.json",
+  "launch_sha256": "8bc541492120d9606c696cab4731ed43887fb7fbc325c03b1fd4375d2b5b9933",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "grouplink-install-20261207-20261207t100208z",
+  "nonce_reservation_path": "state/autostart_nonces/grouplink-install-20261207-20261207t100208z.json",
+  "nonce_reservation_sha256": "2d05a8cefb67962eccb3e4f0a3151b302dbbd79b399b279bbd80b930bce3c428",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/GROUPLINK-INSTALL-20261207.production.json",
+  "production_approval_sha256": "f47e720e13108d58db17d2a51cce3d7f12ee72f594cd230586664e33be1aaccb",
+  "production_required": true,
+  "request_path": "tasks/requests/GROUPLINK-INSTALL-20261207.json",
+  "request_sha256": "53f9d829c23fe772bf6945d9d2f636a46ebe03708c52df775460a0340c4e556f",
+  "request_subject_sha256": "d62288614fca40a401c169dfffe6d6ff67d1da0d917e20ff91da61498608cb39",
+  "run_id": "47796104598",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "a8a79426436c766ec8675fa6ba16cffa23ca84f9",
+  "status": "CONSUMED",
+  "task_id": "GROUPLINK-INSTALL-20261207"
+}

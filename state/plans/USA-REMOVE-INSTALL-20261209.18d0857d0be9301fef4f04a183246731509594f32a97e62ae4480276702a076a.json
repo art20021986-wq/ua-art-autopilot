@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-REMOVE-INSTALL-20261209.18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a.json",
+  "autostart_ledger_sha256": "a9a758c4c09a9ae5f1f2f100fa3cd99a89c5ed2d3465ddd95819f9bb546ee2c7",
+  "autostart_source_commit": "a070aa057730948e1e89af8704c4c9d8fe1b7853",
+  "created_at": "2026-12-09T06:42:20Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48245527683",
+    "task_id": "USA-REMOVE-INSTALL-20261209",
+    "task_sha256": "18d0857d0be9301fef4f04a183246731509594f32a97e62ae4480276702a076a"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-f8731d0062125f12-884ef42ac334d21d",
+  "request_path": "tasks/requests/USA-REMOVE-INSTALL-20261209.json",
+  "resource_locks": [
+    "PATH_SCOPE:f8731d0062125f12"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

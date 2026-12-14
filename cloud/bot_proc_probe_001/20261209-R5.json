@@ -1,0 +1,1116 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 270.505741,
+    "next_reset_time": "2026-12-10T11:08:18+00:00"
+  },
+  "declared_paths": {
+    "lock_names": [
+      ".start_safe.singleton.lock"
+    ],
+    "log_names": []
+  },
+  "dir_scan": [
+    {
+      "age_seconds": 8883165,
+      "ctime": "2026-08-28T16:56:24Z",
+      "exists": true,
+      "mtime": "2026-08-28T16:56:24Z",
+      "path": "/home/Carix/.crm_db.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8870903,
+      "ctime": "2026-08-28T20:20:46Z",
+      "exists": true,
+      "mtime": "2026-08-28T20:20:46Z",
+      "path": "/home/Carix/.crm_field_spool.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8872735,
+      "ctime": "2026-08-28T19:50:14Z",
+      "exists": true,
+      "mtime": "2026-08-28T19:50:14Z",
+      "path": "/home/Carix/.crm_guard_events.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8877297,
+      "ctime": "2026-08-28T18:34:13Z",
+      "exists": true,
+      "mtime": "2026-08-28T18:34:13Z",
+      "path": "/home/Carix/.crm_media_drain.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8835328,
+      "ctime": "2026-08-29T06:13:41Z",
+      "exists": true,
+      "mtime": "2026-08-29T06:13:41Z",
+      "path": "/home/Carix/.crm_media_receipts.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8879679,
+      "ctime": "2026-08-28T17:54:30Z",
+      "exists": true,
+      "mtime": "2026-08-28T17:54:30Z",
+      "path": "/home/Carix/.crm_media_spool.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 6395210,
+      "ctime": "2026-12-09T12:29:18Z",
+      "exists": true,
+      "mtime": "2026-09-26T12:02:19Z",
+      "path": "/home/Carix/.crm_public_sync_worker.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1066067,
+      "ctime": "2026-11-27T04:21:22Z",
+      "exists": true,
+      "mtime": "2026-11-27T04:21:22Z",
+      "path": "/home/Carix/.japan_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 13508,
+      "ctime": "2026-12-09T08:44:01Z",
+      "exists": true,
+      "mtime": "2026-12-09T08:44:01Z",
+      "path": "/home/Carix/.kadry_diagnostiki.lock",
+      "size": 22
+    },
+    {
+      "age_seconds": 2496114,
+      "ctime": "2026-11-10T15:07:15Z",
+      "exists": true,
+      "mtime": "2026-11-10T15:07:15Z",
+      "path": "/home/Carix/.korea_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 851596,
+      "ctime": "2026-11-29T15:55:53Z",
+      "exists": true,
+      "mtime": "2026-11-29T15:55:53Z",
+      "path": "/home/Carix/.lotte_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8866859,
+      "ctime": "2026-08-28T21:28:10Z",
+      "exists": true,
+      "mtime": "2026-08-28T21:28:10Z",
+      "path": "/home/Carix/.seo_rehab_guard_068.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8826472,
+      "ctime": "2026-08-29T08:41:17Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:17Z",
+      "path": "/home/Carix/.start_safe.singleton.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8882893,
+      "ctime": "2026-08-28T17:00:56Z",
+      "exists": true,
+      "mtime": "2026-08-28T17:00:56Z",
+      "path": "/home/Carix/.task064_diagnostics.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8879025,
+      "ctime": "2026-08-28T18:05:24Z",
+      "exists": true,
+      "mtime": "2026-08-28T18:05:24Z",
+      "path": "/home/Carix/.task066_stage_anchor.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8872980,
+      "ctime": "2026-08-28T19:46:09Z",
+      "exists": true,
+      "mtime": "2026-08-28T19:46:09Z",
+      "path": "/home/Carix/.task067_guard.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8869021,
+      "ctime": "2026-08-28T20:52:08Z",
+      "exists": true,
+      "mtime": "2026-08-28T20:52:08Z",
+      "path": "/home/Carix/.task068_ferry_vin.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8865901,
+      "ctime": "2026-08-28T21:44:08Z",
+      "exists": true,
+      "mtime": "2026-08-28T21:44:08Z",
+      "path": "/home/Carix/.task069_container.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8836435,
+      "ctime": "2026-08-29T05:55:14Z",
+      "exists": true,
+      "mtime": "2026-08-29T05:55:14Z",
+      "path": "/home/Carix/.task074_catalog_unify.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7532815,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task082_catalog_stage_guard.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7532815,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task082_catalog_stage_repair.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8829359,
+      "ctime": "2026-08-29T07:53:11Z",
+      "exists": true,
+      "mtime": "2026-08-29T07:53:11Z",
+      "path": "/home/Carix/.task082_vin4_title.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7532815,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task083_catalog_dedup.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8828625,
+      "ctime": "2026-08-29T08:05:25Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:05:25Z",
+      "path": "/home/Carix/.task083_publish_install.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8330101,
+      "ctime": "2026-09-04T02:34:09Z",
+      "exists": true,
+      "mtime": "2026-09-04T02:34:09Z",
+      "path": "/home/Carix/.task109_container_inline.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8324581,
+      "ctime": "2026-09-04T04:06:08Z",
+      "exists": true,
+      "mtime": "2026-09-04T04:06:08Z",
+      "path": "/home/Carix/.task110_vin_spec.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8319957,
+      "ctime": "2026-09-04T05:23:12Z",
+      "exists": true,
+      "mtime": "2026-09-04T05:23:12Z",
+      "path": "/home/Carix/.task111_vin_spec.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8239381,
+      "ctime": "2026-09-05T03:46:08Z",
+      "exists": true,
+      "mtime": "2026-09-05T03:46:08Z",
+      "path": "/home/Carix/.task115_no_vin_ads.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8826466,
+      "ctime": "2026-08-29T08:41:23Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:23Z",
+      "path": "/home/Carix/.team_bot_start_notice.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8827199,
+      "ctime": "2026-08-29T08:29:10Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:29:10Z",
+      "path": "/home/Carix/.ua_art_production_writer.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8824679,
+      "ctime": "2026-08-29T09:11:10Z",
+      "exists": true,
+      "mtime": "2026-08-29T09:11:10Z",
+      "path": "/home/Carix/.ua_art_publish_transaction.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7790942,
+      "ctime": "2026-09-10T08:20:07Z",
+      "exists": true,
+      "mtime": "2026-09-10T08:20:07Z",
+      "path": "/home/Carix/.ua_spec84_worker.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7790942,
+      "ctime": "2026-09-10T08:20:07Z",
+      "exists": true,
+      "mtime": "2026-09-10T08:20:07Z",
+      "path": "/home/Carix/.ua_spec84_write.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1912471,
+      "ctime": "2026-11-17T09:14:39Z",
+      "exists": true,
+      "mtime": "2026-11-17T09:14:39Z",
+      "path": "/home/Carix/.ua_vin_mvs.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1040866,
+      "ctime": "2026-11-27T11:21:23Z",
+      "exists": true,
+      "mtime": "2026-11-27T11:21:23Z",
+      "path": "/home/Carix/.usa_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 6307339,
+      "ctime": "2026-09-27T12:26:50Z",
+      "exists": true,
+      "mtime": "2026-09-27T12:26:50Z",
+      "path": "/home/Carix/order_install.lock",
+      "size": 0
+    }
+  ],
+  "lock_files": [
+    {
+      "age_seconds": 8826472,
+      "ctime": "2026-08-29T08:41:17Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:17Z",
+      "path": "/home/Carix/.start_safe.singleton.lock",
+      "size": 0
+    }
+  ],
+  "logs": {},
+  "mode": "probe",
+  "now": "2026-12-09T12:29:09Z",
+  "recent_files": [
+    {
+      "mtime": "2026-12-09T08:38:31Z",
+      "name": "ua_lot_alerts_bot.py",
+      "size": 22538
+    },
+    {
+      "mtime": "2026-12-09T08:38:31Z",
+      "name": "ua_lot_alerts_telegram.py",
+      "size": 13563
+    },
+    {
+      "mtime": "2026-12-09T08:43:27Z",
+      "name": "samokontrol_log.txt",
+      "size": 648820
+    },
+    {
+      "mtime": "2026-12-09T08:43:33Z",
+      "name": ".team_bot_start_notice",
+      "size": 10
+    },
+    {
+      "mtime": "2026-12-09T08:44:01Z",
+      "name": ".kadry_diagnostiki.lock",
+      "size": 22
+    },
+    {
+      "mtime": "2026-12-09T08:44:28Z",
+      "name": "ua_lot_alerts_wait.json",
+      "size": 2
+    },
+    {
+      "mtime": "2026-12-09T08:44:28Z",
+      "name": "ua_vin_lots_archive.sqlite3",
+      "size": 3260416
+    },
+    {
+      "mtime": "2026-12-09T11:03:07Z",
+      "name": "lotte_status.json",
+      "size": 106
+    },
+    {
+      "mtime": "2026-12-09T11:14:29Z",
+      "name": "trace_log.txt",
+      "size": 6349725
+    },
+    {
+      "mtime": "2026-12-09T11:14:30Z",
+      "name": ".crm_guard_events.jsonl",
+      "size": 1407551
+    },
+    {
+      "mtime": "2026-12-09T11:14:30Z",
+      "name": "run_all_log.txt",
+      "size": 246360
+    },
+    {
+      "mtime": "2026-12-09T12:14:02Z",
+      "name": "video_sinhron_log.txt",
+      "size": 459359
+    },
+    {
+      "mtime": "2026-12-09T12:27:14Z",
+      "name": "analytics.db",
+      "size": 4182016
+    },
+    {
+      "mtime": "2026-12-09T12:28:04Z",
+      "name": ".video_sinhron.json",
+      "size": 77439
+    },
+    {
+      "mtime": "2026-12-09T12:28:22Z",
+      "name": ".kadry_diagnostiki.json",
+      "size": 698
+    },
+    {
+      "mtime": "2026-12-09T12:28:22Z",
+      "name": "kadry_diagnostiki_log.txt",
+      "size": 15524204
+    },
+    {
+      "mtime": "2026-12-09T12:28:42Z",
+      "name": ".video_universal.json",
+      "size": 1297
+    },
+    {
+      "mtime": "2026-12-09T12:29:18Z",
+      "name": "vin_specs_issue84_queue.db",
+      "size": 581632
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "odna_karta_log.txt",
+      "size": 1439673
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "avtoperedacha_log.txt",
+      "size": 3035937
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "lock4_log.txt",
+      "size": 319401795
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": ".crm_guard_status.json",
+      "size": 744
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "zapusk_log.txt",
+      "size": 710352
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "vitrina_log.txt",
+      "size": 4266285
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "otvet_log.txt",
+      "size": 574144
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "svyaz_log.txt",
+      "size": 270221
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "video_universal_log.txt",
+      "size": 39577009
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "menu_knopka_log.txt",
+      "size": 2495389
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "svezhiy_hesh_log.txt",
+      "size": 4705142
+    },
+    {
+      "mtime": "2026-12-09T12:29:30Z",
+      "name": "bezopasnost_log.txt",
+      "size": 380420
+    },
+    {
+      "mtime": "2032-06-29T16:02:26Z",
+      "name": "..crm_guard_status.json.a13cd8eb2e524d9d9c33cf5d0fac9d05.tmp",
+      "size": 0
+    }
+  ],
+  "remote_write_count": 0,
+  "run_id": "48301194615",
+  "safe_to_stop": true,
+  "start_window": {
+    "bezopasnost_log.txt": {
+      "events": [
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "10064138",
+          "ts": "2026-12-09T09:20:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "aea77367",
+          "ts": "2026-12-09T09:20:11"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "7635b9ed",
+          "ts": "2026-12-09T09:20:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "0c14c316",
+          "ts": "2026-12-09T09:20:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "ab33f02d",
+          "ts": "2026-12-09T09:20:12"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "5bc42763",
+          "ts": "2026-12-09T09:20:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "66f125e3",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "8fecf046",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "d794e61e",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "66f125e3",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "8fecf046",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "d794e61e",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 100,
+          "sha8": "a58b59f6",
+          "ts": "2026-12-09T09:20:14"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 102,
+          "sha8": "4e84ec19",
+          "ts": "2026-12-09T09:20:14"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "5be203e2",
+          "ts": "2026-12-09T09:20:14"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "b31dded6",
+          "ts": "2026-12-09T09:20:15"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "72c7c44f",
+          "ts": "2026-12-09T09:20:15"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "53a6e051",
+          "ts": "2026-12-09T09:20:15"
+        },
+        {
+          "kws": [],
+          "len": 57,
+          "sha8": "b7b02799",
+          "ts": "2026-12-09T09:20:16"
+        },
+        {
+          "kws": [],
+          "len": 44,
+          "sha8": "6f35cd73",
+          "ts": "2026-12-09T09:20:16"
+        },
+        {
+          "kws": [],
+          "len": 42,
+          "sha8": "acdf6eca",
+          "ts": "2026-12-09T09:20:16"
+        }
+      ],
+      "exists": true,
+      "size": 380420,
+      "truncated_tail": false
+    },
+    "menu_knopka_log.txt": {
+      "events": [
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "c3774f6c",
+          "ts": "2026-12-09T09:20:15"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "59d0c7b6",
+          "ts": "2026-12-09T09:20:16"
+        },
+        {
+          "kws": [],
+          "len": 52,
+          "sha8": "33b38132",
+          "ts": "2026-12-09T09:20:16"
+        },
+        {
+          "kws": [],
+          "len": 74,
+          "sha8": "d0695ed9",
+          "ts": "2026-12-09T09:20:17"
+        }
+      ],
+      "exists": true,
+      "size": 2495389,
+      "truncated_tail": false
+    },
+    "otvet_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 574144,
+      "truncated_tail": false
+    },
+    "samokontrol_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 648820,
+      "truncated_tail": false
+    },
+    "svyaz_log.txt": {
+      "events": [
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "daa083a0",
+          "ts": "2026-12-09T09:20:11"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "1b9ba880",
+          "ts": "2026-12-09T09:20:11"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "89f53d1c",
+          "ts": "2026-12-09T09:20:12"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "94cb0665",
+          "ts": "2026-12-09T09:20:12"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "6b07cc0b",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "28575aec",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "6b07cc0b",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "28575aec",
+          "ts": "2026-12-09T09:20:13"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "5e227070",
+          "ts": "2026-12-09T09:20:14"
+        },
+        {
+          "kws": [
+            "error"
+          ],
+          "len": 95,
+          "sha8": "08f563d0",
+          "ts": "2026-12-09T09:20:14"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "5e227070",
+          "ts": "2026-12-09T09:20:14"
+        },
+        {
+          "kws": [],
+          "len": 46,
+          "sha8": "f30f8f18",
+          "ts": "2026-12-09T09:20:16"
+        }
+      ],
+      "exists": true,
+      "size": 270221,
+      "truncated_tail": false
+    },
+    "vitrina_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 4266285,
+      "truncated_tail": false
+    },
+    "zapusk_log.txt": {
+      "events": [],
+      "exists": true,
+      "size": 710352,
+      "truncated_tail": false
+    }
+  },
+  "startup_log": {
+    "run_all_log.txt": {
+      "exists": true,
+      "marker_lines": [
+        "2026-11-12 19:52:10  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-12 20:28:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 03:18:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 03:47:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 04:21:11  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 05:15:55  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 06:19:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 07:00:53  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 07:43:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 08:37:20  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 10:11:33  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 10:53:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 11:31:25  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 12:04:02  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 12:36:45  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 13:09:44  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 13:45:35  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 14:19:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 14:46:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 15:20:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-13 15:31:17  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 02:46:14  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 02:57:35  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 06:16:16  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-14 12:20:33  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 02:36:50  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 03:20:44  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 06:44:37  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 08:29:30  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-15 12:05:53  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 04:36:25  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 05:06:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 05:41:47  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 06:11:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 06:48:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 07:20:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 07:49:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 08:23:17  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 09:04:28  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 11:05:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 13:23:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-17 15:29:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-18 02:48:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 04:01:20  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 04:33:26  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 07:04:49  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 07:36:49  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 08:12:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 11:13:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-19 11:46:19  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-22 11:31:11  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-23 00:33:53  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-24 14:08:59  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 00:07:08  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 00:45:04  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 01:19:12  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 03:04:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 03:56:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 06:26:39  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-25 14:02:29  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 03:50:27  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 05:54:27  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 07:19:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 08:02:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 09:09:39  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-26 14:06:28  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 00:49:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 01:48:28  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 03:32:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 04:26:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 06:09:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 06:40:08  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 07:11:16  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 07:47:06  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 11:24:52  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-27 14:20:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 04:22:48  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 05:24:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 07:23:10  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 07:57:06  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 08:25:17  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 12:31:41  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 14:09:23  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 14:43:54  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 14:59:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 16:06:39  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-28 16:13:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 02:21:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 03:53:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 04:24:51  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 04:52:41  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 06:44:55  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 07:12:34  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 09:38:21  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 10:22:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 11:02:26  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 13:04:22  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 14:20:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 16:00:42  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 17:14:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 17:47:48  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 18:38:32  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 23:04:42  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-29 23:37:09  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 00:22:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 03:58:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 04:30:41  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 04:59:34  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 05:33:21  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 07:39:47  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 08:17:03  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 09:41:58  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 10:12:21  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 10:52:38  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 11:32:18  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 13:03:49  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 13:45:04  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 14:26:29  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 14:58:13  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 15:27:57  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 17:21:48  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-11-30 22:49:23  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 02:39:40  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 04:48:04  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 07:10:47  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 07:47:44  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 13:02:08  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 14:14:43  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 15:28:33  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 18:53:56  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 19:30:29  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 21:24:11  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-01 21:56:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-02 03:59:27  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-02 04:59:40  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 16:16:46  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 18:26:24  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 18:56:03  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-06 19:09:00  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-07 03:40:15  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-07 04:18:31  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-07 06:28:22  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-08 04:57:25  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-08 06:50:00  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 02:20:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 08:43:07  pid 1  СТАРТ процесса · команда: /home/Carix/run_all.py · python 3.10.12",
+        "2026-12-09 10:14:08  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 10:14:08  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 10:14:09  pid 90       File \"<s>\", line 112, in run_bots",
+        "2026-12-09 10:36:09  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 10:36:09  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 10:36:09  pid 90       File \"<s>\", line 112, in run_bots",
+        "2026-12-09 11:01:18  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 11:01:19  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 11:01:19  pid 90       File \"<s>\", line 112, in run_bots",
+        "2026-12-09 11:14:08  pid 90  СТАРТ процесса · команда: /home/Carix/run_all.py --run <id> · python 3.10.12",
+        "2026-12-09 11:14:09  pid 90       File \"<s>\", line 139, in <module>",
+        "2026-12-09 11:14:09  pid 90       File \"<s>\", line 114, in run_bots",
+        "2026-12-09 11:14:09  pid 90         await app.updater.start_polling(drop_pending_updates=False)",
+        "2026-12-09 11:14:09  pid 90       File \"<s>\", line 255, in capture_updater"
+      ],
+      "marker_total": 466,
+      "size": 246360
+    },
+    "svyaz_log.txt": {
+      "exists": true,
+      "marker_lines": [],
+      "marker_total": 0,
+      "size": 270221
+    },
+    "zapusk_log.txt": {
+      "exists": true,
+      "marker_lines": [],
+      "marker_total": 0,
+      "size": 710352
+    }
+  },
+  "status": "PASS",
+  "task_id": "BOTPROC-20261209-R5",
+  "uptime_proc": {
+    "age_seconds": 0,
+    "ctime": "2026-12-09T12:29:10Z",
+    "exists": true,
+    "mtime": "2026-12-09T12:29:10Z",
+    "path": "/proc/uptime",
+    "size": 0
+  },
+  "who_answered_start": {
+    "hits": {
+      "avtoperedacha_log.txt": [
+        "2026-08-14T09:20:15",
+        "2026-08-14T11:20:19",
+        "2026-08-20T09:20:20",
+        "2026-08-20T11:20:25",
+        "2026-08-25T11:20:27",
+        "2026-08-25T11:20:28"
+      ],
+      "bezopasnost_log.txt": [
+        "2026-12-09T09:20:11",
+        "2026-12-09T09:20:12",
+        "2026-12-09T09:20:13"
+      ],
+      "kadry_diagnostiki_log.txt": [
+        "2026-08-18T11:20:18",
+        "2026-08-18T11:20:19",
+        "2026-08-19T11:20:16",
+        "2026-08-19T11:20:17"
+      ],
+      "menu_knopka_log.txt": [
+        "2026-09-27T09:20:13",
+        "2026-10-20T11:20:28",
+        "2026-10-20T11:20:29"
+      ],
+      "publikaciya_log.txt": [
+        "2026-08-25T11:20:20",
+        "2026-08-25T11:20:22",
+        "2026-08-25T11:20:23",
+        "2026-08-25T11:20:25",
+        "2026-08-25T11:20:26"
+      ],
+      "publish_log.txt": [
+        "2026-11-02T09:20:13",
+        "2026-11-02T09:20:16",
+        "2026-11-02T11:20:19",
+        "2026-11-02T11:20:20",
+        "2026-11-02T11:20:25",
+        "2026-11-02T11:20:26",
+        "2026-11-03T11:20:18",
+        "2026-11-03T11:20:19"
+      ],
+      "samokontrol_log.txt": [
+        "2026-09-27T09:20:13",
+        "2026-10-20T11:20:28",
+        "2026-10-20T11:20:29",
+        "2026-10-30T09:20:11",
+        "2026-10-30T09:20:28",
+        "2026-10-30T09:20:29"
+      ],
+      "shchit_log.txt": [
+        "2026-08-25T11:20:26",
+        "2026-08-25T11:20:27"
+      ],
+      "svezhiy_hesh_log.txt": [
+        "2026-08-16T09:20:26",
+        "2026-08-16T09:20:27",
+        "2026-08-16T09:20:28",
+        "2026-08-20T09:20:20",
+        "2026-08-20T11:20:25",
+        "2026-08-23T11:20:23"
+      ],
+      "svyaz_log.txt": [
+        "2026-12-09T09:20:11",
+        "2026-12-09T09:20:12",
+        "2026-12-09T09:20:13"
+      ],
+      "video_sinhron_log.txt": [
+        "2026-08-16T09:20:21",
+        "2026-09-11T11:20:19"
+      ]
+    },
+    "skipped_large": [
+      {
+        "name": "lock4_log.txt",
+        "size": 319401795
+      },
+      {
+        "name": "video_universal_log.txt",
+        "size": 39577009
+      }
+    ]
+  },
+  "window_content": {
+    "bezopasnost_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 09:20:11  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:11  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:11  zashchita zapushchena",
+        "2026-12-09 09:20:12  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:12  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:12  zashchita zapushchena",
+        "2026-12-09 09:20:13  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:13  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:13  zashchita zapushchena",
+        "2026-12-09 09:20:13  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:13  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:13  zashchita zapushchena",
+        "2026-12-09 09:20:14  perehvat otpravki nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:14  perehvat obnovleniy nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:14  zashchita zapushchena",
+        "2026-12-09 09:20:15  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 09:20:15  propusk v CRM vklyuchen",
+        "2026-12-09 09:20:15  zashchita zapushchena",
+        "2026-12-09 09:20:16  zamena adresov v otpravke vklyuchena",
+        "2026-12-09 09:20:16  propusk v CRM vklyuchen",
+        "2026-12-09 09:20:16  zashchita zapushchena"
+      ],
+      "size": 380420
+    },
+    "otvet_log.txt": {
+      "exists": true,
+      "lines": [],
+      "size": 574144
+    },
+    "svyaz_log.txt": {
+      "exists": true,
+      "lines": [
+        "2026-12-09 09:20:11  zashchita cars vklyuchena",
+        "2026-12-09 09:20:11  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:12  zashchita cars vklyuchena",
+        "2026-12-09 09:20:12  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:13  zashchita cars vklyuchena",
+        "2026-12-09 09:20:13  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:13  zashchita cars vklyuchena",
+        "2026-12-09 09:20:13  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:14  zashchita cars vklyuchena",
+        "2026-12-09 09:20:14  telegram.ext nedostupen: ModuleNotFoundError(\"<s>\")",
+        "2026-12-09 09:20:14  zashchita cars vklyuchena",
+        "2026-12-09 09:20:16  zashchita cars vklyuchena"
+      ],
+      "size": 270221
+    }
+  }
+}

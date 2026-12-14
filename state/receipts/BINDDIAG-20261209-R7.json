@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_bind_diag_001/20261209-R7.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "4b457490422947e8b1f9ff1f5600b5e2f3d5c5d7f7c7a37d64781adde316eae7",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48366773496",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BINDDIAG-20261209-R7",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_BIND_DIAG",
+  "unexpected_changes": 0
+}

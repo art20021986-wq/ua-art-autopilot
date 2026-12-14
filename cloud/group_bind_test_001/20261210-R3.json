@@ -1,0 +1,238 @@
+{
+  "configured_workbot_username": "UA_artcompany_LLC_bot",
+  "handlerdiag": {
+    "group_order": [
+      -1000000001,
+      -1000000000,
+      -9052,
+      -9051,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "handlers": {
+      "-1": [
+        {
+          "cb": "client_ui.start_screen",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "client_ui.catalog",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "client_ui.terms_screen",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "client_ui.menu_cb",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.catalog",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.car_screen",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.bron",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.vopros",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.order_start",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.order_answer",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.terms_screen",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.contacts_screen",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.catalog",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.terms_screen",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.contacts_screen",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.order_start",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "client_ui.start_screen",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "client_ui.catalog",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "ua_lot_alerts_bot.ask",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_lot_alerts_bot.like",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_lot_alerts_bot.member",
+          "type": "ChatMemberHandler"
+        },
+        {
+          "cb": "ua_bid_chat.put",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_bid_chat.outcome",
+          "type": "CallbackQueryHandler"
+        }
+      ],
+      "-1000000000": [
+        {
+          "cb": "ua_lot_alerts_bot._handlerdiag_trace",
+          "type": "TypeHandler"
+        }
+      ],
+      "-1000000001": [
+        {
+          "cb": "ua_lead_desk.Desk.callback",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_lead_desk.Desk.cancel",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_lead_desk.Desk.message",
+          "type": "MessageHandler"
+        }
+      ],
+      "-2": [
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.start",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.start",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.start",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.start",
+          "type": "MessageHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.callback",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.webapp",
+          "type": "MessageHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.clear",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.clear",
+          "type": "CallbackQueryHandler"
+        },
+        {
+          "cb": "ua_order.telegram.CustomerAdapter.message",
+          "type": "MessageHandler"
+        }
+      ],
+      "-3": [
+        {
+          "cb": "ua_order.telegram.CRMAdapter.callback",
+          "type": "CallbackQueryHandler"
+        }
+      ],
+      "-4": [
+        {
+          "cb": "ua_lot_alerts_bot.start_link",
+          "type": "CommandHandler"
+        }
+      ],
+      "-9051": [
+        {
+          "cb": "ua_lot_alerts_bot.answered",
+          "type": "MessageHandler"
+        }
+      ],
+      "-9052": [
+        {
+          "cb": "ua_bid_chat.replies",
+          "type": "MessageHandler"
+        }
+      ],
+      "0": [
+        {
+          "cb": "lead_bot.build_application.<locals>._zaglushka",
+          "type": "CommandHandler"
+        },
+        {
+          "cb": "__main__.register_token.<locals>.token",
+          "type": "CommandHandler"
+        }
+      ]
+    },
+    "present": true,
+    "start_link_groups": [
+      -4
+    ],
+    "when": "startup"
+  },
+  "mode": "probe",
+  "now": "2026-12-10T01:37:11Z",
+  "remote_write_count": 0,
+  "resolved_workbot": {
+    "id": 8799904147,
+    "username": "UA_artcompany_LLC_bot"
+  },
+  "restart": {
+    "http": 200,
+    "restarted": true,
+    "status": null
+  },
+  "run_id": "48449288534",
+  "safe_to_stop": true,
+  "startup_after_restart": {
+    "age_seconds": 557,
+    "fresh": false,
+    "when": "startup"
+  },
+  "status": "PASS",
+  "task_id": "BINDTEST-20261210-R3",
+  "work": "on",
+  "work_account": {
+    "id": 9154075564,
+    "is_bot": false,
+    "phone_last4": "7740",
+    "phone_matches_owner_hint": true,
+    "username": null
+  }
+}

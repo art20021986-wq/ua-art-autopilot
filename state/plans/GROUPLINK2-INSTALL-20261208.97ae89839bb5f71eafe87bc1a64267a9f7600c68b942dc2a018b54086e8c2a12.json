@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPLINK2-INSTALL-20261208.97ae89839bb5f71eafe87bc1a64267a9f7600c68b942dc2a018b54086e8c2a12.json",
+  "autostart_ledger_sha256": "6a55570d718c9cbc89ec6b4d92df46a315ade9144065e3eb9ea619c4cfc82b2c",
+  "autostart_source_commit": "f13620c9b92450d8506dcf8415aceb19af75d240",
+  "created_at": "2026-12-08T06:34:42Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48003104884",
+    "task_id": "GROUPLINK2-INSTALL-20261208",
+    "task_sha256": "97ae89839bb5f71eafe87bc1a64267a9f7600c68b942dc2a018b54086e8c2a12"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-07e535cf47b2a4e8-cf498ea2d32e4f30",
+  "request_path": "tasks/requests/GROUPLINK2-INSTALL-20261208.json",
+  "resource_locks": [
+    "PATH_SCOPE:07e535cf47b2a4e8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

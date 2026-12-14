@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete two leftover always-on tasks (coordinator 01.12, PATASKS-PROBE run 46643147153).
+"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 14.12, HOME-JAPAN-SOON install run 48745242561).
 
-The account's always-on list held, besides the CRM bot (266084) and the connection monitor (270984), two tasks left by
-failed autopilot runs, stuck in «Starting»: 285742 (auction cards preview 46237371248) and 286223 (cabfix4 backup
-46610458405). Each is fetched, compared exactly with the pinned description and command markers, deleted only on a
-match, and checked to be gone. Nothing else is touched: no file, site, CRM or other task.
+The account's always-on list holds, besides the CRM bot (266084), the connection monitor (270984) and the live
+autocreate loop (287723), one task left by the failed HOME-JAPAN-SOON install run: 287779 (Home Japan soon install
+48745242561, left by the install transport after its finalize timed out — the install mode does not self-delete its
+own trigger — holding the account's always-on slot and so blocking any new install/probe). Its on-disk transaction was
+already forward-reconciled to FINISHED (state/home_japan_reconcile_history/48745242561). The task is fetched, compared
+exactly with the pinned description and command markers, deleted only on a match, and checked to be gone. Deleting the
+always-on task frees the slot; it does NOT touch the on-disk install journal or the production files. Nothing else is
+touched: no file, site, CRM or other task. Same proven path used on 11.12 to remove 287625 (ADVADMIN 48547505692).
 """
 import hashlib
 import json
@@ -17,10 +21,9 @@ from transport import API, BOT_ID, TransportError
 TASK = re.compile(r'PATAIL-CLEANUP-(20[0-9]{6}(?:-R[0-9])?)')
 PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
-KEEP = (BOT_ID, 270984)
+KEEP = (BOT_ID, 270984, 287723)
 TARGETS = {
-    285742: ('auction cards preview 46237371248', '/acards_bootstrap.py', '--run 46237371248 --mode preview'),
-    286223: ('quick lead backup 46610458405', '/cabfix4_bootstrap.py', '--run 46610458405 --mode backup'),
+    287779: ('Home Japan soon install 48745242561', '/homejapansoon_bootstrap.py', '--run 48745242561 --mode install'),
 }
 
 

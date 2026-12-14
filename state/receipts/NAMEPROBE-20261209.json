@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/name_probe_001/20261209.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "b43bb5960d2a7bdf18a52e06b04ea4cda2a9a9d9933dbf4c7380c985344b568a",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48231359171",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "NAMEPROBE-20261209",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_CRM",
+  "unexpected_changes": 0
+}

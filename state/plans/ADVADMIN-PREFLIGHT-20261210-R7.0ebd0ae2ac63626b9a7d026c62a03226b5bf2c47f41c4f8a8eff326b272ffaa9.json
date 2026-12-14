@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN-PREFLIGHT-20261210-R7.0ebd0ae2ac63626b9a7d026c62a03226b5bf2c47f41c4f8a8eff326b272ffaa9.json",
+  "autostart_ledger_sha256": "a089e6815d86b52674019db88b9427e159f9d37c4f3961dc9091ebf1d259e9c9",
+  "autostart_source_commit": "c358f43311165fa14774909690d4c9cd3a0ce8f7",
+  "created_at": "2026-12-10T12:23:28Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48544650903",
+    "task_id": "ADVADMIN-PREFLIGHT-20261210-R7",
+    "task_sha256": "0ebd0ae2ac63626b9a7d026c62a03226b5bf2c47f41c4f8a8eff326b272ffaa9"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-ffdd428f8a7c244c-299970f5824521f1",
+  "request_path": "tasks/requests/ADVADMIN-PREFLIGHT-20261210-R7.json",
+  "resource_locks": [
+    "PATH_SCOPE:ffdd428f8a7c244c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

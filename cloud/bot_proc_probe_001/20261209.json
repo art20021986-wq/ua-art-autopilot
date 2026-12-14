@@ -1,0 +1,343 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 80.720302,
+    "next_reset_time": "2026-12-10T11:08:18+00:00"
+  },
+  "declared_paths": {
+    "lock_names": [
+      ".start_safe.singleton.lock"
+    ],
+    "log_names": []
+  },
+  "dir_scan": [
+    {
+      "age_seconds": 8879658,
+      "ctime": "2026-08-28T16:56:24Z",
+      "exists": true,
+      "mtime": "2026-08-28T16:56:24Z",
+      "path": "/home/Carix/.crm_db.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8867396,
+      "ctime": "2026-08-28T20:20:46Z",
+      "exists": true,
+      "mtime": "2026-08-28T20:20:46Z",
+      "path": "/home/Carix/.crm_field_spool.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8869228,
+      "ctime": "2026-08-28T19:50:14Z",
+      "exists": true,
+      "mtime": "2026-08-28T19:50:14Z",
+      "path": "/home/Carix/.crm_guard_events.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8873789,
+      "ctime": "2026-08-28T18:34:13Z",
+      "exists": true,
+      "mtime": "2026-08-28T18:34:13Z",
+      "path": "/home/Carix/.crm_media_drain.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8831821,
+      "ctime": "2026-08-29T06:13:41Z",
+      "exists": true,
+      "mtime": "2026-08-29T06:13:41Z",
+      "path": "/home/Carix/.crm_media_receipts.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8876172,
+      "ctime": "2026-08-28T17:54:30Z",
+      "exists": true,
+      "mtime": "2026-08-28T17:54:30Z",
+      "path": "/home/Carix/.crm_media_spool.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 6391703,
+      "ctime": "2026-12-09T11:31:03Z",
+      "exists": true,
+      "mtime": "2026-09-26T12:02:19Z",
+      "path": "/home/Carix/.crm_public_sync_worker.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1062560,
+      "ctime": "2026-11-27T04:21:22Z",
+      "exists": true,
+      "mtime": "2026-11-27T04:21:22Z",
+      "path": "/home/Carix/.japan_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 10001,
+      "ctime": "2026-12-09T08:44:01Z",
+      "exists": true,
+      "mtime": "2026-12-09T08:44:01Z",
+      "path": "/home/Carix/.kadry_diagnostiki.lock",
+      "size": 22
+    },
+    {
+      "age_seconds": 2492607,
+      "ctime": "2026-11-10T15:07:15Z",
+      "exists": true,
+      "mtime": "2026-11-10T15:07:15Z",
+      "path": "/home/Carix/.korea_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 848089,
+      "ctime": "2026-11-29T15:55:53Z",
+      "exists": true,
+      "mtime": "2026-11-29T15:55:53Z",
+      "path": "/home/Carix/.lotte_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8863352,
+      "ctime": "2026-08-28T21:28:10Z",
+      "exists": true,
+      "mtime": "2026-08-28T21:28:10Z",
+      "path": "/home/Carix/.seo_rehab_guard_068.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8822965,
+      "ctime": "2026-08-29T08:41:17Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:17Z",
+      "path": "/home/Carix/.start_safe.singleton.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8879386,
+      "ctime": "2026-08-28T17:00:56Z",
+      "exists": true,
+      "mtime": "2026-08-28T17:00:56Z",
+      "path": "/home/Carix/.task064_diagnostics.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8875518,
+      "ctime": "2026-08-28T18:05:24Z",
+      "exists": true,
+      "mtime": "2026-08-28T18:05:24Z",
+      "path": "/home/Carix/.task066_stage_anchor.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8869473,
+      "ctime": "2026-08-28T19:46:09Z",
+      "exists": true,
+      "mtime": "2026-08-28T19:46:09Z",
+      "path": "/home/Carix/.task067_guard.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8865514,
+      "ctime": "2026-08-28T20:52:08Z",
+      "exists": true,
+      "mtime": "2026-08-28T20:52:08Z",
+      "path": "/home/Carix/.task068_ferry_vin.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8862394,
+      "ctime": "2026-08-28T21:44:08Z",
+      "exists": true,
+      "mtime": "2026-08-28T21:44:08Z",
+      "path": "/home/Carix/.task069_container.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8832928,
+      "ctime": "2026-08-29T05:55:14Z",
+      "exists": true,
+      "mtime": "2026-08-29T05:55:14Z",
+      "path": "/home/Carix/.task074_catalog_unify.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7529308,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task082_catalog_stage_guard.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7529308,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task082_catalog_stage_repair.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8825851,
+      "ctime": "2026-08-29T07:53:11Z",
+      "exists": true,
+      "mtime": "2026-08-29T07:53:11Z",
+      "path": "/home/Carix/.task082_vin4_title.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7529308,
+      "ctime": "2026-09-13T08:02:14Z",
+      "exists": true,
+      "mtime": "2026-09-13T08:02:14Z",
+      "path": "/home/Carix/.task083_catalog_dedup.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8825117,
+      "ctime": "2026-08-29T08:05:25Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:05:25Z",
+      "path": "/home/Carix/.task083_publish_install.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8326593,
+      "ctime": "2026-09-04T02:34:09Z",
+      "exists": true,
+      "mtime": "2026-09-04T02:34:09Z",
+      "path": "/home/Carix/.task109_container_inline.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8321074,
+      "ctime": "2026-09-04T04:06:08Z",
+      "exists": true,
+      "mtime": "2026-09-04T04:06:08Z",
+      "path": "/home/Carix/.task110_vin_spec.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8316450,
+      "ctime": "2026-09-04T05:23:12Z",
+      "exists": true,
+      "mtime": "2026-09-04T05:23:12Z",
+      "path": "/home/Carix/.task111_vin_spec.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8235874,
+      "ctime": "2026-09-05T03:46:08Z",
+      "exists": true,
+      "mtime": "2026-09-05T03:46:08Z",
+      "path": "/home/Carix/.task115_no_vin_ads.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8822959,
+      "ctime": "2026-08-29T08:41:23Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:23Z",
+      "path": "/home/Carix/.team_bot_start_notice.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8823692,
+      "ctime": "2026-08-29T08:29:10Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:29:10Z",
+      "path": "/home/Carix/.ua_art_production_writer.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 8821172,
+      "ctime": "2026-08-29T09:11:10Z",
+      "exists": true,
+      "mtime": "2026-08-29T09:11:10Z",
+      "path": "/home/Carix/.ua_art_publish_transaction.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7787435,
+      "ctime": "2026-09-10T08:20:07Z",
+      "exists": true,
+      "mtime": "2026-09-10T08:20:07Z",
+      "path": "/home/Carix/.ua_spec84_worker.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 7787435,
+      "ctime": "2026-09-10T08:20:07Z",
+      "exists": true,
+      "mtime": "2026-09-10T08:20:07Z",
+      "path": "/home/Carix/.ua_spec84_write.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1908963,
+      "ctime": "2026-11-17T09:14:39Z",
+      "exists": true,
+      "mtime": "2026-11-17T09:14:39Z",
+      "path": "/home/Carix/.ua_vin_mvs.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 1037359,
+      "ctime": "2026-11-27T11:21:23Z",
+      "exists": true,
+      "mtime": "2026-11-27T11:21:23Z",
+      "path": "/home/Carix/.usa_auction_job.lock",
+      "size": 0
+    },
+    {
+      "age_seconds": 6303832,
+      "ctime": "2026-09-27T12:26:50Z",
+      "exists": true,
+      "mtime": "2026-09-27T12:26:50Z",
+      "path": "/home/Carix/order_install.lock",
+      "size": 0
+    }
+  ],
+  "lock_files": [
+    {
+      "age_seconds": 8822965,
+      "ctime": "2026-08-29T08:41:17Z",
+      "exists": true,
+      "mtime": "2026-08-29T08:41:17Z",
+      "path": "/home/Carix/.start_safe.singleton.lock",
+      "size": 0
+    }
+  ],
+  "logs": {},
+  "mode": "probe",
+  "now": "2026-12-09T11:30:42Z",
+  "remote_write_count": 0,
+  "run_id": "48291220358",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTPROC-20261209",
+  "uptime_proc": {
+    "age_seconds": 0,
+    "ctime": "2026-12-09T11:30:42Z",
+    "exists": true,
+    "mtime": "2026-12-09T11:30:42Z",
+    "path": "/proc/uptime",
+    "size": 0
+  }
+}

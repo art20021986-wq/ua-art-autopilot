@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INFO-UK-PREFLIGHT-20261209.0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9.json",
+  "autostart_ledger_sha256": "a68a9735af51791205b67efb928fbec45c64931b1d5c4b66952c766793f89c75",
+  "autostart_source_commit": "c5bf8f27e0193e4c69dc2ae49c1780dd50b6ce15",
+  "created_at": "2026-12-09T05:55:50Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48238623462",
+    "task_id": "INFO-UK-PREFLIGHT-20261209",
+    "task_sha256": "0ce6234f7873e7cfe9211c1fa92891c3c1ee5905b9ff864aacc7714eee9dd8b9"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-18eca4d95a18c3b6-72a41adfd02d0197",
+  "request_path": "tasks/requests/INFO-UK-PREFLIGHT-20261209.json",
+  "resource_locks": [
+    "PATH_SCOPE:18eca4d95a18c3b6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

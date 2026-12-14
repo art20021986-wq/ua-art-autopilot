@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/bot_struct_sched_003/20261209.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "8f7a7f8b7d080311cac956e26d5da9c52290255d5383df23f8b9b6dc463c4e32",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48274693041",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOTSCHED3-20261209",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_STRUCTURE",
+  "unexpected_changes": 0
+}

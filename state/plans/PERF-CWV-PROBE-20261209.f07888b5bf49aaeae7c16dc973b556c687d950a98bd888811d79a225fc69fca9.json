@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/PERF-CWV-PROBE-20261209.f07888b5bf49aaeae7c16dc973b556c687d950a98bd888811d79a225fc69fca9.json",
+  "autostart_ledger_sha256": "a89be164fd4a6ceeaf86483ed3c9c8023bdc1f15707a0364b2595e7e02e6ef50",
+  "autostart_source_commit": "18bdf7bda1073c7c68bc1007df60f9d780293504",
+  "created_at": "2026-12-09T06:21:01Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48240616784",
+    "task_id": "PERF-CWV-PROBE-20261209",
+    "task_sha256": "f07888b5bf49aaeae7c16dc973b556c687d950a98bd888811d79a225fc69fca9"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-3d07c6aff2ae35f6-cdcce04036345e3a",
+  "request_path": "tasks/requests/PERF-CWV-PROBE-20261209.json",
+  "resource_locks": [
+    "PATH_SCOPE:3d07c6aff2ae35f6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

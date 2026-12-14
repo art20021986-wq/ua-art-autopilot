@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GROUPLINK-PREFLIGHT-20261207-R2.58b4ad6f855b36ffd47deb657f6cf7badc7686751e668062b4808b4d0caa8cac.json",
+  "autostart_ledger_sha256": "3d81e3b8968f243a84fda475664df293e5904818568301521fd22ad555a6ce10",
+  "autostart_source_commit": "171f8f74eef60234897b806619a1ffc9ab84f4c1",
+  "created_at": "2026-12-07T09:54:57Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "47794493113",
+    "task_id": "GROUPLINK-PREFLIGHT-20261207-R2",
+    "task_sha256": "58b4ad6f855b36ffd47deb657f6cf7badc7686751e668062b4808b4d0caa8cac"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-62f28a3fbbfda7c3-080cc1f95b581664",
+  "request_path": "tasks/requests/GROUPLINK-PREFLIGHT-20261207-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:62f28a3fbbfda7c3"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

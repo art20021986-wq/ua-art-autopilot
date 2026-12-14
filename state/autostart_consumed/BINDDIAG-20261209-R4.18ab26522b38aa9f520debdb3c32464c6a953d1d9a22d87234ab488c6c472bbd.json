@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-09T12:33:45Z",
+  "created_at": "2026-12-09T12:30:52Z",
+  "expires_at": "2026-12-09T14:25:52Z",
+  "launch_path": "tasks/launch/AUTO-BINDDIAG-20261209-R4-20261209T123052Z.json",
+  "launch_sha256": "f7c53db01150f80344eded216318f357e5c4a3cc0a8db96c9b6d914e0961a4ef",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "binddiag-20261209-r4-20261209t123052z",
+  "nonce_reservation_path": "state/autostart_nonces/binddiag-20261209-r4-20261209t123052z.json",
+  "nonce_reservation_sha256": "78319cabbe10453183c0f7504d149ac07407933ad913781e89f1e274aaeacabf",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/BINDDIAG-20261209-R4.json",
+  "request_sha256": "18ab26522b38aa9f520debdb3c32464c6a953d1d9a22d87234ab488c6c472bbd",
+  "request_subject_sha256": "",
+  "run_id": "48302690904",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "39cb7a6b3284535b55bba946f719991362215dff",
+  "status": "CONSUMED",
+  "task_id": "BINDDIAG-20261209-R4"
+}

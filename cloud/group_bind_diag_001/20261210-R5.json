@@ -1,0 +1,3327 @@
+{
+  "alerts_source": {
+    "bytes": 40309,
+    "has_preclear": true,
+    "link_code": [
+      "def link_code(contact_id, db=None):",
+      "    \"\"\"Одноразовый код привязки группы (для ссылки t.me/<бот>?startgroup=<код>): A-Z a-z 0-9 _ -, 16 знаков.\"\"\"",
+      "    code = secrets.token_urlsafe(12)",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        if not connection.execute('UPDATE contacts SET code = ?, code_until = ? WHERE id = ?',",
+      "                                  (code, _now(datetime.timedelta(days=CODE_DAYS)), int(contact_id))).rowcount:",
+      "            raise AlertError('client')",
+      "    return code",
+      "",
+      ""
+    ],
+    "link_group": [
+      "def link_group(code, chat_id, title, db=None):",
+      "    \"\"\"Привязать группу по коду: клиент или None (код неверный, использован или истёк). Код сгорает.\"\"\"",
+      "    with closing(_connect(db)) as connection, connection:",
+      "        connection.execute('BEGIN IMMEDIATE')",
+      "        row = connection.execute('SELECT * FROM contacts WHERE code = ? AND code_until > ?',",
+      "                                 (str(code), _now())).fetchone()",
+      "        if row is None:",
+      "            return None",
+      "        connection.execute('UPDATE contacts SET chat_id = NULL WHERE chat_id = ?', (int(chat_id),))",
+      "        connection.execute(\"UPDATE contacts SET chat_id = ?, chat_title = ?, code = NULL, code_until = '' WHERE id = ?\",",
+      "                           (int(chat_id), _text(title, 128), row['id']))",
+      "    return contact(row['id'], db)",
+      "",
+      ""
+    ],
+    "present": true,
+    "sha256": "4cb79d049cd40897d6302b3abdba7f6613c9d1b5fc7ebcd87779fc3ad7dfbace"
+  },
+  "bot_id": 8799904147,
+  "bot_identities": {
+    "client_lead_bot": {
+      "bot_id": 8799904147,
+      "present": true,
+      "token_file": "bot_token.txt",
+      "username": "UA_artcompany_LLC_bot",
+      "webhook": {
+        "has_custom_certificate": false,
+        "has_url": false,
+        "ip_address": null,
+        "last_error_date": null,
+        "last_error_message": "",
+        "max_connections": null,
+        "pending_update_count": 0,
+        "url": ""
+      }
+    },
+    "internal_team_bot": {
+      "bot_id": 8715813415,
+      "present": true,
+      "token_file": "team_token.txt",
+      "username": "UA_artcompany_team_bot",
+      "webhook": {
+        "has_custom_certificate": false,
+        "has_url": false,
+        "ip_address": null,
+        "last_error_date": null,
+        "last_error_message": "",
+        "max_connections": null,
+        "pending_update_count": 0,
+        "url": ""
+      }
+    }
+  },
+  "bot_setup": {
+    "lead_bot.py": {
+      "bytes": 101470,
+      "lines": [
+        {
+          "ln": "10. Кнопка \"Купить авто\" теперь тоже собирает телефон, а не только username.",
+          "n": 17
+        },
+        {
+          "ln": "    ApplicationBuilder,",
+          "n": 55
+        },
+        {
+          "ln": "TOKEN_FILE = os.path.join(BASE_DIR, \"bot_token.txt\")",
+          "n": 73
+        },
+        {
+          "ln": "    env_token = os.environ.get(\"BOT_TOKEN\", \"\").strip()",
+          "n": 79
+        },
+        {
+          "ln": "    if os.path.exists(TOKEN_FILE):",
+          "n": 82
+        },
+        {
+          "ln": "        with open(TOKEN_FILE, \"r\", encoding=\"utf-8\") as f:",
+          "n": 83
+        },
+        {
+          "ln": "BOT_TOKEN = read_token()",
+          "n": 88
+        },
+        {
+          "ln": "MANAGER_CHAT_ID = os.environ.get(\"MANAGER_CHAT_ID\", \"397376186\")",
+          "n": 99
+        },
+        {
+          "ln": "# что заведены напрямую в клиентском боте через /addcar.",
+          "n": 316
+        },
+        {
+          "ln": "    \"\"\"Карточка из crm.db в том виде, в каком её ждёт клиентский каталог.",
+          "n": 321
+        },
+        {
+          "ln": "    \"\"\"Каталог = машины, заведённые в клиентском боте, плюс подтверждённые",
+          "n": 366
+        },
+        {
+          "ln": "    во внутреннем боте, здесь их трогать нельзя.\"\"\"",
+          "n": 381
+        },
+        {
+          "ln": "        # Статусы машин из CRM меняются во внутреннем боте",
+          "n": 401
+        },
+        {
+          "ln": "    entry[\"username\"] = user.username",
+          "n": 495
+        },
+        {
+          "ln": "        telegram_handle = f\"@{lead['username']}\" if lead.get(\"username\") else None",
+          "n": 583
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 664
+        },
+        {
+          "ln": "    username_line = f\"@{user.username}\" if user.username else \"(username не указан)\"",
+          "n": 692
+        },
+        {
+          "ln": "        f\"<b>Telegram:</b> {username_line}\\n\"",
+          "n": 695
+        },
+        {
+          "ln": "            await context.bot.send_message(chat_id=uid, text=message, parse_mode=\"HTML\")",
+          "n": 712
+        },
+        {
+          "ln": "        who = f\"@{l['username']}\" if l.get(\"username\") else l.get(\"full_name\", \"клиент\")",
+          "n": 732
+        },
+        {
+          "ln": "                await context.bot.send_message(",
+          "n": 738
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 781
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 808
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 904
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1010
+        },
+        {
+          "ln": "                \"username\": user.username,",
+          "n": 1088
+        },
+        {
+          "ln": "                await context.bot.forward_message(",
+          "n": 1133
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1195
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1215
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1223
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1249
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1261
+        },
+        {
+          "ln": "    await context.bot.send_message(",
+          "n": 1273
+        },
+        {
+          "ln": "                    await context.bot.send_photo(",
+          "n": 1324
+        },
+        {
+          "ln": "                    await context.bot.send_photo(chat_id=chat_id, photo=photo_id)",
+          "n": 1329
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1331
+        },
+        {
+          "ln": "            await context.bot.send_video(chat_id=chat_id, video=video_id)",
+          "n": 1337
+        },
+        {
+          "ln": "            await context.bot.send_photo(chat_id=chat_id, photo=p, caption=\"📋 Техотчёт: фото\")",
+          "n": 1340
+        },
+        {
+          "ln": "            await context.bot.send_video(chat_id=chat_id, video=v, caption=\"📋 Техотчёт: видео\")",
+          "n": 1342
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1346
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1379
+        },
+        {
+          "ln": "        \"username\": user.username,",
+          "n": 1422
+        },
+        {
+          "ln": "        who = f\"@{l['username']}\" if l.get(\"username\") else l.get(\"full_name\", \"?\")",
+          "n": 1480
+        },
+        {
+          "ln": "        fields = [\"id\", \"created_at\", \"type\", \"full_name\", \"username\", \"phone\",",
+          "n": 1491
+        },
+        {
+          "ln": "            await context.bot.send_document(",
+          "n": 1500
+        },
+        {
+          "ln": "        await context.bot.send_message(",
+          "n": 1843
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1937
+        },
+        {
+          "ln": "    await application.bot.set_my_commands([",
+          "n": 1948
+        },
+        {
+          "ln": "            await application.bot.set_my_commands(",
+          "n": 1958
+        },
+        {
+          "ln": "def build_application():",
+          "n": 1981
+        },
+        {
+          "ln": "    поднять клиентский и внутренний ботов в одном процессе.\"\"\"",
+          "n": 1983
+        },
+        {
+          "ln": "    if not BOT_TOKEN:",
+          "n": 1984
+        },
+        {
+          "ln": "            f\"Токен клиентского бота не найден. Создайте {TOKEN_FILE} \"",
+          "n": 1986
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()",
+          "n": 1991
+        },
+        {
+          "ln": "    # v27-pustoy — клиентский бот пуст. Всё, что было собрано выше,",
+          "n": 2170
+        },
+        {
+          "ln": "    # --- витрина UA ART: подключение клиентских экранов ---",
+          "n": 2194
+        },
+        {
+          "ln": "        await application.bot.set_my_commands(klientu, scope=<tok>())",
+          "n": 2277
+        },
+        {
+          "ln": "            await application.bot.set_my_commands(",
+          "n": 2279
+        },
+        {
+          "ln": "    app = build_application()",
+          "n": 2289
+        },
+        {
+          "ln": "    app.run_polling(<tok>=False)",
+          "n": 2293
+        }
+      ],
+      "present": true,
+      "sha256": "c22758cf9381a86bbd4c53c77489240d6565874334bfbf4f6189d0fb061bccff"
+    },
+    "run_all.py": {
+      "bytes": 5823,
+      "lines": [
+        {
+          "ln": "клиентский (lead_bot) и внутренний для сотрудников (team_bot). Этот скрипт",
+          "n": 47
+        },
+        {
+          "ln": "    bot_token.txt   — клиентский бот",
+          "n": 54
+        },
+        {
+          "ln": "    team_token.txt  — внутренний бот",
+          "n": 55
+        },
+        {
+          "ln": "async def run_bots():",
+          "n": 75
+        },
+        {
+          "ln": "        import lead_bot",
+          "n": 91
+        },
+        {
+          "ln": "        client_app = lead_bot.build_application()",
+          "n": 92
+        },
+        {
+          "ln": "            apps.append((\"клиентский\", client_app))",
+          "n": 94
+        },
+        {
+          "ln": "        import team_bot",
+          "n": 100
+        },
+        {
+          "ln": "        team_app = team_bot.build_application()",
+          "n": 101
+        },
+        {
+          "ln": "            apps.append((\"внутренний\", team_app))",
+          "n": 103
+        },
+        {
+          "ln": "        await app.initialize()",
+          "n": 112
+        },
+        {
+          "ln": "        await app.start()",
+          "n": 113
+        },
+        {
+          "ln": "        await app.updater.start_polling(<tok>=False)",
+          "n": 114
+        },
+        {
+          "ln": "                await app.updater.stop()",
+          "n": 129
+        }
+      ],
+      "present": true,
+      "sha256": "cc996b82b00fdfd9c95348193cd1d31b7d0a44bc1601fbb0b85b0c561ccb0fa9"
+    },
+    "start_safe.py": {
+      "bytes": 60667,
+      "lines": [
+        {
+          "ln": "  - не присылает владельцу «Сбой во внутреннем боте» на сетевые таймауты;",
+          "n": 19
+        },
+        {
+          "ln": "    \"\"\"Сетевые таймауты не уходят владельцу как «Сбой во внутреннем боте».\"\"\"",
+          "n": 499
+        },
+        {
+          "ln": "def register_pokaz(app):",
+          "n": 797
+        },
+        {
+          "ln": "        await _send_client_card(context.bot, q.message.chat_id, rows[0])",
+          "n": 837
+        },
+        {
+          "ln": "            await context.bot.get_chat(argument)",
+          "n": 913
+        },
+        {
+          "ln": "def register_token(app):",
+          "n": 1104
+        },
+        {
+          "ln": "    app._ns_token = True",
+          "n": 1114
+        },
+        {
+          "ln": "        \"client\": (\"bot_token.txt\", \"клиентского бота\"),",
+          "n": 1119
+        },
+        {
+          "ln": "                    \"/token client ТОКЕН — клиентский\\n\"",
+          "n": 1166
+        },
+        {
+          "ln": "    team_token = \"\"",
+          "n": 1218
+        },
+        {
+          "ln": "                team_token = fh.read().strip()",
+          "n": 1223
+        },
+        {
+          "ln": "            team_token = \"\"",
+          "n": 1225
+        },
+        {
+          "ln": "    orig = Application.initialize",
+          "n": 1227
+        },
+        {
+          "ln": "            register_token(self)          # смена токена работает в обоих ботах",
+          "n": 1235
+        },
+        {
+          "ln": "            token = getattr(getattr(self, \"bot\", None), \"token\", \"\")",
+          "n": 1236
+        },
+        {
+          "ln": "            if not team_token or token == team_token:",
+          "n": 1237
+        },
+        {
+          "ln": "                register_pokaz(self)",
+          "n": 1238
+        },
+        {
+          "ln": "    Application.initialize = inner",
+          "n": 1244
+        },
+        {
+          "ln": "    \"diagnostika\", \"kod2\", \"team_bot.txt\",",
+          "n": 1255
+        },
+        {
+          "ln": "    \"run_all.py\", \"start_safe.py\", \"team_bot.py\", \"lead_bot.py\", \"db.py\",",
+          "n": 1261
+        },
+        {
+          "ln": "    from telegram.ext import ApplicationBuilder",
+          "n": 1382
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(zhivoy).build()",
+          "n": 1385
+        },
+        {
+          "ln": "    register_token(app)",
+          "n": 1386
+        },
+        {
+          "ln": "                await application.bot.send_message(",
+          "n": 1396
+        },
+        {
+          "ln": "    app.run_polling(<tok>=True)",
+          "n": 1405
+        }
+      ],
+      "present": true,
+      "sha256": "21aded2b576b36c6cea84b431c691b22eb09105ca5ec13bb6fd0910452c2cbeb"
+    },
+    "team_bot.py": {
+      "bytes": 64145,
+      "lines": [
+        {
+          "ln": "UA Art Company — внутренний бот для сотрудников (Этап 1)",
+          "n": 2
+        },
+        {
+          "ln": "ЗАПУСК: через run_all.py вместе с клиентским ботом.",
+          "n": 19
+        },
+        {
+          "ln": "    ApplicationBuilder,",
+          "n": 35
+        },
+        {
+          "ln": "TEAM_TOKEN_FILE = os.path.join(BASE_DIR, \"team_token.txt\")",
+          "n": 52
+        },
+        {
+          "ln": "OWNER_ID = int(os.environ.get(\"OWNER_ID\", \"397376186\"))",
+          "n": 55
+        },
+        {
+          "ln": "# Публиковать карточку авто в клиентском боте сразу или только после",
+          "n": 57
+        },
+        {
+          "ln": "    env = os.environ.get(\"TEAM_BOT_TOKEN\", \"\").strip()",
+          "n": 63
+        },
+        {
+          "ln": "    if os.path.exists(TEAM_TOKEN_FILE):",
+          "n": 66
+        },
+        {
+          "ln": "        with open(TEAM_TOKEN_FILE, \"r\", encoding=\"utf-8\") as f:",
+          "n": 67
+        },
+        {
+          "ln": "        db.ensure_owner(user.id, user.full_name, user.username or \"\")",
+          "n": 79
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 165
+        },
+        {
+          "ln": "        \"Это внутренний бот UA Art Company LLC.\\n\\n\"",
+          "n": 221
+        },
+        {
+          "ln": "    role = db.use_invite(text, user.id, user.full_name, user.username or \"\")",
+          "n": 233
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 244
+        },
+        {
+          "ln": "                f\"{user.full_name} (@{user.username or 'без username'})\\n\"",
+          "n": 247
+        },
+        {
+          "ln": "        tg_file = await context.bot.get_file(fid)",
+          "n": 339
+        },
+        {
+          "ln": "    note = \"\\nОпубликовано в клиентском каталоге.\" if table == \"cars\" else \"\"",
+          "n": 553
+        },
+        {
+          "ln": "                await context.bot.send_message(",
+          "n": 641
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 652
+        },
+        {
+          "ln": "                \"photo\": context.bot.send_photo,",
+          "n": 716
+        },
+        {
+          "ln": "                \"video\": context.bot.send_video,",
+          "n": 717
+        },
+        {
+          "ln": "                \"voice\": context.bot.send_voice,",
+          "n": 718
+        },
+        {
+          "ln": "                \"audio\": context.bot.send_audio,",
+          "n": 719
+        },
+        {
+          "ln": "                \"document\": context.bot.send_document,",
+          "n": 720
+        },
+        {
+          "ln": "                \"video_note\": context.bot.send_video_note,",
+          "n": 721
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 869
+        },
+        {
+          "ln": "        note = \"\\nКарточка опубликована в клиентском каталоге.\" if table == \"cars\" else \"\"",
+          "n": 959
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 979
+        },
+        {
+          "ln": "    bot_username = (await context.bot.get_me()).username",
+          "n": 1100
+        },
+        {
+          "ln": "        f\"«Открой @{bot_username}, нажми Start и отправь код {code}»\\n\\n\"",
+          "n": 1105
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1230
+        },
+        {
+          "ln": "    \"\"\"Раньше ошибка внутреннего бота уходила только в лог, который",
+          "n": 1243
+        },
+        {
+          "ln": "    logging.error(\"Ошибка в team_bot:\", exc_info=context.error)",
+          "n": 1245
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1251
+        },
+        {
+          "ln": "                f\"⚠️ <b>Сбой во внутреннем боте</b>\\n\\n<code>{tb[-1000:]}</code>\",",
+          "n": 1253
+        },
+        {
+          "ln": "    _v184_state = \"/home/Carix/.<tok>\"",
+          "n": 1305
+        },
+        {
+          "ln": "    _v184_lock = \"/home/Carix/.<tok>.lock\"",
+          "n": 1306
+        },
+        {
+          "ln": "            await context.bot.send_message(",
+          "n": 1336
+        },
+        {
+          "ln": "    await application.bot.set_my_commands([",
+          "n": 1356
+        },
+        {
+          "ln": "    logging.info(\"team_bot готов.\")",
+          "n": 1360
+        },
+        {
+          "ln": "def build_application():",
+          "n": 1370
+        },
+        {
+          "ln": "    token = read_team_token()",
+          "n": 1371
+        },
+        {
+          "ln": "            f\"Токен внутреннего бота не найден. Создайте {TEAM_TOKEN_FILE} \"",
+          "n": 1374
+        },
+        {
+          "ln": "    app = ApplicationBuilder().token(token).post_init(post_init).build()",
+          "n": 1379
+        },
+        {
+          "ln": "    app = build_application()",
+          "n": 1453
+        },
+        {
+          "ln": "        app.run_polling(<tok>=False)",
+          "n": 1456
+        }
+      ],
+      "present": true,
+      "sha256": "6c8940cb676fbe462607b9eb97ed9cbd2625ba38c67780984ac53f1141b49742"
+    }
+  },
+  "bot_username": "UA_artcompany_LLC_bot",
+  "botapi_basic": -5464248373,
+  "botapi_super": -1005464248373,
+  "build_ranges": {
+    "lead_bot.py": {
+      "blocks": [
+        {
+          "code": [
+            {
+              "ln": "def build_application():",
+              "n": 1981
+            },
+            {
+              "ln": "    \"\"\"Собирает приложение, но не запускает — нужно, чтобы run_all.py мог",
+              "n": 1982
+            },
+            {
+              "ln": "    поднять клиентский и внутренний ботов в одном процессе.\"\"\"",
+              "n": 1983
+            },
+            {
+              "ln": "    if not BOT_TOKEN:",
+              "n": 1984
+            },
+            {
+              "ln": "        logging.error(",
+              "n": 1985
+            },
+            {
+              "ln": "            f\"Токен клиентского бота не найден. Создайте {TOKEN_FILE} \"",
+              "n": 1986
+            },
+            {
+              "ln": "            f\"и вставьте туда токен от BotFather.\"",
+              "n": 1987
+            },
+            {
+              "ln": "        )",
+              "n": 1988
+            },
+            {
+              "ln": "        return None",
+              "n": 1989
+            },
+            {
+              "ln": "    app = ApplicationBuilder().token(BOT_TOKEN).post_init(post_init).build()",
+              "n": 1991
+            },
+            {
+              "ln": "    # --- Анкета (лид) ---",
+              "n": 1993
+            },
+            {
+              "ln": "    lead_conv = ConversationHandler(",
+              "n": 1994
+            },
+            {
+              "ln": "        entry_points=[",
+              "n": 1995
+            },
+            {
+              "ln": "            CommandHandler(\"start\", start),",
+              "n": 1996
+            },
+            {
+              "ln": "            CallbackQueryHandler(lead_start_from_button, pattern=r\"^lead_start$\"),",
+              "n": 1997
+            },
+            {
+              "ln": "        ],",
+              "n": 1998
+            },
+            {
+              "ln": "        states={",
+              "n": 1999
+            },
+            {
+              "ln": "            CAR_TYPE: [CallbackQueryHandler(car_type_chosen, pattern=r\"^(ready|custom_order)$\")],",
+              "n": 2000
+            },
+            {
+              "ln": "            MODEL: [",
+              "n": 2001
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, model_received),",
+              "n": 2002
+            },
+            {
+              "ln": "                MessageHandler(~filters.TEXT & ~filters.COMMAND, wrong_type_in_survey),",
+              "n": 2003
+            },
+            {
+              "ln": "            ],",
+              "n": 2004
+            },
+            {
+              "ln": "            BUDGET: [",
+              "n": 2005
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, budget_received),",
+              "n": 2006
+            },
+            {
+              "ln": "                MessageHandler(~filters.TEXT & ~filters.COMMAND, wrong_type_in_survey),",
+              "n": 2007
+            },
+            {
+              "ln": "            ],",
+              "n": 2008
+            },
+            {
+              "ln": "            TIMING: [",
+              "n": 2009
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, timing_received),",
+              "n": 2010
+            },
+            {
+              "ln": "                MessageHandler(~filters.TEXT & ~filters.COMMAND, wrong_type_in_survey),",
+              "n": 2011
+            },
+            {
+              "ln": "            ],",
+              "n": 2012
+            },
+            {
+              "ln": "            CONTACT: [",
+              "n": 2013
+            },
+            {
+              "ln": "                MessageHandler(filters.CONTACT, contact_received),",
+              "n": 2014
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, contact_received),",
+              "n": 2015
+            },
+            {
+              "ln": "                MessageHandler(~filters.TEXT & ~filters.CONTACT & ~filters.COMMAND, contact_wrong_type),",
+              "n": 2016
+            },
+            {
+              "ln": "            ],",
+              "n": 2017
+            },
+            {
+              "ln": "        },",
+              "n": 2018
+            },
+            {
+              "ln": "        fallbacks=[",
+              "n": 2019
+            },
+            {
+              "ln": "            CommandHandler(\"cancel\", cancel),",
+              "n": 2020
+            },
+            {
+              "ln": "            CommandHandler(\"start\", start),  # выход из зависшей анкеты",
+              "n": 2021
+            },
+            {
+              "ln": "        ],",
+              "n": 2022
+            },
+            {
+              "ln": "        allow_reentry=True,  # клиент может перезапустить анкету в любой момент",
+              "n": 2023
+            },
+            {
+              "ln": "    )",
+              "n": 2024
+            },
+            {
+              "ln": "    app.add_handler(lead_conv)",
+              "n": 2025
+            },
+            {
+              "ln": "    try:   # UA-ANALIT-V1",
+              "n": 2026
+            },
+            {
+              "ln": "        import analitika_bot; analitika_bot.register(app)",
+              "n": 2027
+            },
+            {
+              "ln": "    except Exception as _e_ana:",
+              "n": 2028
+            },
+            {
+              "ln": "        print('analitika_bot:', _e_ana)",
+              "n": 2029
+            },
+            {
+              "ln": "    # --- Быстрый лид из каталога с запросом телефона ---",
+              "n": 2031
+            },
+            {
+              "ln": "    buy_conv = ConversationHandler(",
+              "n": 2032
+            },
+            {
+              "ln": "        entry_points=[CallbackQueryHandler(quick_lead_from_car, pattern=r\"^buycar:\")],",
+              "n": 2033
+            },
+            {
+              "ln": "        states={",
+              "n": 2034
+            },
+            {
+              "ln": "            BUY_CONTACT: [",
+              "n": 2035
+            },
+            {
+              "ln": "                MessageHandler(filters.CONTACT, buy_contact_received),",
+              "n": 2036
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, buy_contact_received),",
+              "n": 2037
+            },
+            {
+              "ln": "            ],",
+              "n": 2038
+            },
+            {
+              "ln": "        },",
+              "n": 2039
+            },
+            {
+              "ln": "        fallbacks=[",
+              "n": 2040
+            },
+            {
+              "ln": "            CommandHandler(\"cancel\", buy_contact_skip),",
+              "n": 2041
+            },
+            {
+              "ln": "            CommandHandler(\"start\", start),",
+              "n": 2042
+            },
+            {
+              "ln": "        ],",
+              "n": 2043
+            },
+            {
+              "ln": "        allow_reentry=True,",
+              "n": 2044
+            },
+            {
+              "ln": "    )",
+              "n": 2045
+            },
+            {
+              "ln": "    app.add_handler(buy_conv)",
+              "n": 2046
+            },
+            {
+              "ln": "    # --- Команды ---",
+              "n": 2048
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"terms\", terms))",
+              "n": 2049
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(stats_full_cb, pattern=\"^stats_full$\"))",
+              "n": 2050
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(stats_week_cb, pattern=\"^stats_week$\"))",
+              "n": 2051
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"stats\", stats_cmd))",
+              "n": 2052
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"help\", help_cmd))",
+              "n": 2054
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"cars\", cars_list))",
+              "n": 2055
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"mycar\", mycar))",
+              "n": 2056
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"leads\", leads_cmd))",
+              "n": 2057
+            },
+            {
+              "ln": "    # --- Кнопки общего назначения ---",
+              "n": 2059
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(show_cars_cb, pattern=r\"^show_cars$\"))",
+              "n": 2060
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(show_transit_cb, pattern=r\"^show_transit$\"))",
+              "n": 2061
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(show_terms_cb, pattern=r\"^show_terms$\"))",
+              "n": 2062
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(contact_manager_cb, pattern=r\"^contact_manager$\"))",
+              "n": 2063
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(lead_taken_cb, pattern=r\"^lead_taken:\"))",
+              "n": 2064
+            },
+            {
+              "ln": "    # --- Панель администратора ---",
+              "n": 2066
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"admin\", admin_panel))",
+              "n": 2067
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(admin_panel, pattern=r\"^adm_panel$\"))",
+              "n": 2068
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(mycars, pattern=r\"^adm_mycars$\"))",
+              "n": 2069
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(archive_list, pattern=r\"^adm_archive$\"))",
+              "n": 2070
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(sold_cmd, pattern=r\"^adm_sold$\"))",
+              "n": 2071
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(leads_cmd, pattern=r\"^adm_leads$\"))",
+              "n": 2072
+            },
+            {
+              "ln": "    # --- Админские диалоги ---",
+              "n": 2074
+            },
+            {
+              "ln": "    addcar_conv = ConversationHandler(",
+              "n": 2075
+            },
+            {
+              "ln": "        entry_points=[",
+              "n": 2076
+            },
+            {
+              "ln": "            CommandHandler(\"addcar\", addcar_start),",
+              "n": 2077
+            },
+            {
+              "ln": "            CallbackQueryHandler(addcar_start, pattern=r\"^adm_addcar$\"),",
+              "n": 2078
+            },
+            {
+              "ln": "        ],",
+              "n": 2079
+            },
+            {
+              "ln": "        states={",
+              "n": 2080
+            },
+            {
+              "ln": "            AC_PHOTO: [",
+              "n": 2081
+            },
+            {
+              "ln": "                MessageHandler(filters.PHOTO, addcar_photo),",
+              "n": 2082
+            },
+            {
+              "ln": "                CommandHandler(\"done\", addcar_photo_done),",
+              "n": 2083
+            },
+            {
+              "ln": "                CommandHandler(\"skip\", addcar_photo_skip),",
+              "n": 2084
+            },
+            {
+              "ln": "            ],",
+              "n": 2085
+            },
+            {
+              "ln": "            AC_VIDEO: [",
+              "n": 2086
+            },
+            {
+              "ln": "                MessageHandler(filters.VIDEO, addcar_video),",
+              "n": 2087
+            },
+            {
+              "ln": "                CommandHandler(\"done\", addcar_video_done),",
+              "n": 2088
+            },
+            {
+              "ln": "                CommandHandler(\"skip\", addcar_video_skip),",
+              "n": 2089
+            },
+            {
+              "ln": "            ],",
+              "n": 2090
+            },
+            {
+              "ln": "            AC_MODEL: [MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_model)],",
+              "n": 2091
+            },
+            {
+              "ln": "            AC_SPECS: [MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_specs)],",
+              "n": 2092
+            },
+            {
+              "ln": "            AC_PRICE: [MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_price)],",
+              "n": 2093
+            },
+            {
+              "ln": "            AC_VIN: [",
+              "n": 2094
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_vin),",
+              "n": 2095
+            },
+            {
+              "ln": "                CommandHandler(\"skip\", addcar_vin_skip),",
+              "n": 2096
+            },
+            {
+              "ln": "            ],",
+              "n": 2097
+            },
+            {
+              "ln": "            AC_TECH: [",
+              "n": 2098
+            },
+            {
+              "ln": "                MessageHandler(filters.TEXT & ~filters.COMMAND, addcar_tech),",
+              "n": 2099
+            },
+            {
+              "ln": "                CommandHandler(\"skip\", addcar_tech_skip),",
+              "n": 2100
+            },
+            {
+              "ln": "            ],",
+              "n": 2101
+            },
+            {
+              "ln": "        },",
+              "n": 2102
+            },
+            {
+              "ln": "        fallbacks=[CommandHandler(\"cancel\", addcar_cancel)],",
+              "n": 2103
+            },
+            {
+              "ln": "        allow_reentry=True,",
+              "n": 2104
+            },
+            {
+              "ln": "    )",
+              "n": 2105
+            },
+            {
+              "ln": "    app.add_handler(addcar_conv)",
+              "n": 2106
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"mycars\", mycars))",
+              "n": 2108
+            },
+            {
+              "ln": "    editstatus_conv = ConversationHandler(",
+              "n": 2110
+            },
+            {
+              "ln": "        entry_points=[",
+              "n": 2111
+            },
+            {
+              "ln": "            CommandHandler(\"editstatus\", editstatus_start),",
+              "n": 2112
+            },
+            {
+              "ln": "            CallbackQueryHandler(editstatus_start, pattern=r\"^adm_editstatus$\"),",
+              "n": 2113
+            },
+            {
+              "ln": "        ],",
+              "n": 2114
+            },
+            {
+              "ln": "        states={",
+              "n": 2115
+            },
+            {
+              "ln": "            ES_PICK_CAR: [CallbackQueryHandler(editstatus_pick_car, pattern=r\"^es_pick:\")],",
+              "n": 2116
+            },
+            {
+              "ln": "            ES_PICK_STATUS: [CallbackQueryHandler(editstatus_pick_status, pattern=r\"^es_status:\")],",
+              "n": 2117
+            },
+            {
+              "ln": "            ES_CONTAINER: [MessageHandler(filters.TEXT & ~filters.COMMAND, editstatus_container)],",
+              "n": 2118
+            },
+            {
+              "ln": "            ES_SHIP_DATE: [MessageHandler(filters.TEXT & ~filters.COMMAND, editstatus_ship_date)],",
+              "n": 2119
+            },
+            {
+              "ln": "        },",
+              "n": 2120
+            },
+            {
+              "ln": "        fallbacks=[CommandHandler(\"cancel\", editstatus_cancel)],",
+              "n": 2121
+            },
+            {
+              "ln": "        allow_reentry=True,",
+              "n": 2122
+            },
+            {
+              "ln": "    )",
+              "n": 2123
+            },
+            {
+              "ln": "    app.add_handler(editstatus_conv)",
+              "n": 2124
+            },
+            {
+              "ln": "    reserve_conv = ConversationHandler(",
+              "n": 2126
+            },
+            {
+              "ln": "        entry_points=[",
+              "n": 2127
+            },
+            {
+              "ln": "            CommandHandler(\"reserve\", reserve_start),",
+              "n": 2128
+            },
+            {
+              "ln": "            CallbackQueryHandler(reserve_start, pattern=r\"^adm_reserve$\"),",
+              "n": 2129
+            },
+            {
+              "ln": "        ],",
+              "n": 2130
+            },
+            {
+              "ln": "        states={",
+              "n": 2131
+            },
+            {
+              "ln": "            RS_PICK_CAR: [CallbackQueryHandler(reserve_pick_car, pattern=r\"^rs_pick:\")],",
+              "n": 2132
+            },
+            {
+              "ln": "            RS_BUYER_ID: [MessageHandler(filters.TEXT & ~filters.COMMAND, reserve_buyer_id)],",
+              "n": 2133
+            },
+            {
+              "ln": "        },",
+              "n": 2134
+            },
+            {
+              "ln": "        fallbacks=[CommandHandler(\"cancel\", reserve_cancel)],",
+              "n": 2135
+            },
+            {
+              "ln": "        allow_reentry=True,",
+              "n": 2136
+            },
+            {
+              "ln": "    )",
+              "n": 2137
+            },
+            {
+              "ln": "    app.add_handler(reserve_conv)",
+              "n": 2138
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"archive\", archive_list))",
+              "n": 2140
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(mark_issued, pattern=r\"^issue:\"))",
+              "n": 2141
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"sold\", sold_cmd))",
+              "n": 2142
+            },
+            {
+              "ln": "    app.add_handler(CallbackQueryHandler(mark_sold, pattern=r\"^sold:\"))",
+              "n": 2143
+            },
+            {
+              "ln": "    # --- ЛОВУШКА ДЛЯ ВСЕГО ОСТАЛЬНОГО (обязательно последней) ---",
+              "n": 2145
+            },
+            {
+              "ln": "    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, free_text_handler))",
+              "n": 2146
+            },
+            {
+              "ln": "    app.add_handler(MessageHandler(",
+              "n": 2147
+            },
+            {
+              "ln": "        (filters.PHOTO | filters.VIDEO | filters.VOICE | filters.Sticker.ALL",
+              "n": 2148
+            },
+            {
+              "ln": "         | filters.Document.ALL | filters.AUDIO),",
+              "n": 2149
+            },
+            {
+              "ln": "        non_text_handler,",
+              "n": 2150
+            },
+            {
+              "ln": "    ))",
+              "n": 2151
+            },
+            {
+              "ln": "    app.add_error_handler(error_handler)",
+              "n": 2153
+            },
+            {
+              "ln": "    if app.job_queue:",
+              "n": 2155
+            },
+            {
+              "ln": "        app.job_queue.run_repeating(",
+              "n": 2156
+            },
+            {
+              "ln": "            weekly_reminder_job, interval=timedelta(days=7), first=timedelta(days=7)",
+              "n": 2157
+            },
+            {
+              "ln": "        )",
+              "n": 2158
+            },
+            {
+              "ln": "        # Напоминание менеджеру о непринятых заявках — проверка каждые 15 минут",
+              "n": 2159
+            },
+            {
+              "ln": "        app.job_queue.run_repeating(",
+              "n": 2160
+            },
+            {
+              "ln": "            manager_reminder_job, interval=timedelta(minutes=15), first=timedelta(minutes=5)",
+              "n": 2161
+            },
+            {
+              "ln": "        )",
+              "n": 2162
+            },
+            {
+              "ln": "        # Прогрев остывших клиентов — проверка 4 раза в сутки",
+              "n": 2163
+            },
+            {
+              "ln": "        app.job_queue.run_repeating(",
+              "n": 2164
+            },
+            {
+              "ln": "            warmup_job, interval=timedelta(hours=6), first=timedelta(minutes=10)",
+              "n": 2165
+            },
+            {
+              "ln": "        )",
+              "n": 2166
+            },
+            {
+              "ln": "    else:",
+              "n": 2167
+            },
+            {
+              "ln": "        logging.warning(\"job-queue не установлен — напоминания и прогрев отключены.\")",
+              "n": 2168
+            },
+            {
+              "ln": "    # v27-pustoy — клиентский бот пуст. Всё, что было собрано выше,",
+              "n": 2170
+            },
+            {
+              "ln": "    # снимается. Ни витрина, ни старые экраны, ни учёт не подключены.",
+              "n": 2171
+            },
+            {
+              "ln": "    # Здесь подключается новая платформа: одна строка вида",
+              "n": 2172
+            },
+            {
+              "ln": "    #     novaya_platforma.register(app)",
+              "n": 2173
+            },
+            {
+              "ln": "    try:",
+              "n": 2174
+            },
+            {
+              "ln": "        app.handlers.clear()",
+              "n": 2175
+            },
+            {
+              "ln": "        logging.info(\"Клиентский бот очищен: обработчиков нет.\")",
+              "n": 2176
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 2177
+            },
+            {
+              "ln": "        logging.error(\"Не удалось очистить обработчиков: %s\", e)",
+              "n": 2178
+            },
+            {
+              "ln": "    try:",
+              "n": 2180
+            },
+            {
+              "ln": "        from telegram.ext import CommandHandler as _CommandHandler",
+              "n": 2181
+            },
+            {
+              "ln": "        async def _zaglushka(update, context):",
+              "n": 2183
+            },
+            {
+              "ln": "            try:",
+              "n": 2184
+            },
+            {
+              "ln": "                await update.effective_message.reply_text('Здравствуйте! Бот обновляется — напишите нам в WhatsApp: +380 99 222 20 02')",
+              "n": 2185
+            },
+            {
+              "ln": "            except Exception:",
+              "n": 2186
+            },
+            {
+              "ln": "                pass",
+              "n": 2187
+            },
+            {
+              "ln": "        app.add_handler(_CommandHandler(\"start\", _zaglushka))",
+              "n": 2189
+            },
+            {
+              "ln": "        logging.info(\"Заглушка на /start подключена.\")",
+              "n": 2190
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 2191
+            },
+            {
+              "ln": "        logging.error(\"Заглушка не подключена: %s\", e)",
+              "n": 2192
+            },
+            {
+              "ln": "    # --- витрина UA ART: подключение клиентских экранов ---",
+              "n": 2194
+            },
+            {
+              "ln": "    try:",
+              "n": 2195
+            },
+            {
+              "ln": "        import client_ui as _vitrina",
+              "n": 2196
+            },
+            {
+              "ln": "        _vitrina.register(app, owners)",
+              "n": 2197
+            },
+            {
+              "ln": "        print('[vitrina] client_ui подключена')",
+              "n": 2198
+            },
+            {
+              "ln": "    except TypeError:",
+              "n": 2199
+            },
+            {
+              "ln": "        try:",
+              "n": 2200
+            },
+            {
+              "ln": "            _vitrina.register(app)",
+              "n": 2201
+            },
+            {
+              "ln": "            print('[vitrina] client_ui подключена (без chat_id)')",
+              "n": 2202
+            },
+            {
+              "ln": "        except Exception as _e:",
+              "n": 2203
+            },
+            {
+              "ln": "            print('[vitrina] НЕ подключена:', _e)",
+              "n": 2204
+            },
+            {
+              "ln": "    except Exception as _e:",
+              "n": 2205
+            },
+            {
+              "ln": "        print('[vitrina] НЕ подключена:', _e)",
+              "n": 2206
+            },
+            {
+              "ln": "    # <tok>",
+              "n": 2207
+            },
+            {
+              "ln": "    from ua_order.host import register_customer as _register_orders",
+              "n": 2208
+            },
+            {
+              "ln": "    _register_orders(app, owners=owners)",
+              "n": 2209
+            },
+            {
+              "ln": "    # AUTOSEARCH-004: client Telegram groups (link from the manager cabinet, branded group, matching cars)",
+              "n": 2210
+            },
+            {
+              "ln": "    try:",
+              "n": 2211
+            },
+            {
+              "ln": "        import ua_lot_alerts_bot",
+              "n": 2212
+            },
+            {
+              "ln": "        ua_lot_alerts_bot.register(app)",
+              "n": 2213
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 2214
+            },
+            {
+              "ln": "        logging.error('ua_lot_alerts_bot не подключён: %s', e)",
+              "n": 2215
+            },
+            {
+              "ln": "    # LEAD-FOLDERS-001: the lead desk (leads by folder, «Оформить договор»)",
+              "n": 2216
+            },
+            {
+              "ln": "    try:",
+              "n": 2217
+            },
+            {
+              "ln": "        import ua_lead_desk",
+              "n": 2218
+            },
+            {
+              "ln": "        ua_lead_desk.register(app, owners=owners)",
+              "n": 2219
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 2220
+            },
+            {
+              "ln": "        logging.error('ua_lead_desk не подключён: %s', e)",
+              "n": 2221
+            },
+            {
+              "ln": "    return app",
+              "n": 2222
+            },
+            {
+              "ln": "# <tok>",
+              "n": 2226
+            },
+            {
+              "ln": "# СВОДКА ПО ПОСЕЩЕНИЯМ (видит только владелец)",
+              "n": 2227
+            },
+            {
+              "ln": "# <tok>",
+              "n": 2228
+            },
+            {
+              "ln": "async def stats_full_cb(update: Update, context: ContextTypes.DEFAULT_TYPE):",
+              "n": 2229
+            },
+            {
+              "ln": "    query = update.callback_query",
+              "n": 2230
+            },
+            {
+              "ln": "    await query.answer()",
+              "n": 2231
+            },
+            {
+              "ln": "    if not is_admin(query.from_user.id):",
+              "n": 2232
+            },
+            {
+              "ln": "        return",
+              "n": 2233
+            },
+            {
+              "ln": "    await query.message.reply_text(",
+              "n": 2234
+            },
+            {
+              "ln": "        visits.full_text(), parse_mode=\"HTML\",",
+              "n": 2235
+            },
+            {
+              "ln": "        reply_markup=InlineKeyboardMarkup([[",
+              "n": 2236
+            },
+            {
+              "ln": "            InlineKeyboardButton(\"За неделю\", callback_data=\"stats_week\")]]))",
+              "n": 2237
+            },
+            {
+              "ln": "async def stats_week_cb(update: Update, context: ContextTypes.DEFAULT_TYPE):",
+              "n": 2240
+            },
+            {
+              "ln": "    query = update.callback_query",
+              "n": 2241
+            },
+            {
+              "ln": "    await query.answer()",
+              "n": 2242
+            },
+            {
+              "ln": "    if not is_admin(query.from_user.id):",
+              "n": 2243
+            },
+            {
+              "ln": "        return",
+              "n": 2244
+            },
+            {
+              "ln": "    await query.message.reply_text(",
+              "n": 2245
+            },
+            {
+              "ln": "        visits.week_text(), parse_mode=\"HTML\",",
+              "n": 2246
+            },
+            {
+              "ln": "        reply_markup=InlineKeyboardMarkup([[",
+              "n": 2247
+            },
+            {
+              "ln": "            InlineKeyboardButton(\"Сегодня\", callback_data=\"stats_full\")]]))",
+              "n": 2248
+            },
+            {
+              "ln": "async def stats_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):",
+              "n": 2251
+            },
+            {
+              "ln": "    if not is_admin(update.effective_user.id):",
+              "n": 2252
+            },
+            {
+              "ln": "        return",
+              "n": 2253
+            },
+            {
+              "ln": "    await update.message.reply_text(",
+              "n": 2254
+            },
+            {
+              "ln": "        visits.full_text(), parse_mode=\"HTML\",",
+              "n": 2255
+            },
+            {
+              "ln": "        reply_markup=InlineKeyboardMarkup([[",
+              "n": 2256
+            },
+            {
+              "ln": "            InlineKeyboardButton(\"За неделю\", callback_data=\"stats_week\")]]))",
+              "n": 2257
+            },
+            {
+              "ln": "# <tok>",
+              "n": 2261
+            },
+            {
+              "ln": "# МЕНЮ КОМАНД: клиенту — только нужное, владельцу — служебное",
+              "n": 2262
+            },
+            {
+              "ln": "# <tok>",
+              "n": 2263
+            },
+            {
+              "ln": "async def _setup_menu(application):",
+              "n": 2264
+            },
+            {
+              "ln": "    from telegram import BotCommand, BotCommandScopeChat, BotCommandScopeDefault",
+              "n": 2265
+            },
+            {
+              "ln": "    klientu = [",
+              "n": 2266
+            },
+            {
+              "ln": "        BotCommand(\"start\", \"Главное меню\"),",
+              "n": 2267
+            },
+            {
+              "ln": "        BotCommand(\"cars\", \"Авто в наличии и в пути\"),",
+              "n": 2268
+            },
+            {
+              "ln": "        BotCommand(\"terms\", \"Условия и гарантии\"),",
+              "n": 2269
+            },
+            {
+              "ln": "    ]",
+              "n": 2270
+            },
+            {
+              "ln": "    vladelcu = klientu + [",
+              "n": 2271
+            },
+            {
+              "ln": "        BotCommand(\"stats\", \"Статистика бота\"),",
+              "n": 2272
+            },
+            {
+              "ln": "        BotCommand(\"leads\", \"Заявки и выгрузка\"),",
+              "n": 2273
+            },
+            {
+              "ln": "        BotCommand(\"archive\", \"Архив машин\"),",
+              "n": 2274
+            },
+            {
+              "ln": "    ]",
+              "n": 2275
+            },
+            {
+              "ln": "    try:",
+              "n": 2276
+            },
+            {
+              "ln": "        await application.bot.set_my_commands(klientu, scope=BotCommandScopeDefault())",
+              "n": 2277
+            },
+            {
+              "ln": "        for admin_id in owners():",
+              "n": 2278
+            },
+            {
+              "ln": "            await application.bot.set_my_commands(",
+              "n": 2279
+            },
+            {
+              "ln": "                vladelcu, scope=BotCommandScopeChat(chat_id=admin_id))",
+              "n": 2280
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 2281
+            },
+            {
+              "ln": "        print(\"Меню команд не обновилось:\", e)",
+              "n": 2282
+            },
+            {
+              "ln": "def main():",
+              "n": 2285
+            },
+            {
+              "ln": "    logging.basicConfig(",
+              "n": 2286
+            },
+            {
+              "ln": "        format=\"%(asctime)s [%(levelname)s] %(message)s\", level=logging.INFO",
+              "n": 2287
+            },
+            {
+              "ln": "    )",
+              "n": 2288
+            },
+            {
+              "ln": "    app = build_application()",
+              "n": 2289
+            },
+            {
+              "ln": "    if not app:",
+              "n": 2290
+            },
+            {
+              "ln": "        return",
+              "n": 2291
+            },
+            {
+              "ln": "    print(\"Бот запущен.\")",
+              "n": 2292
+            },
+            {
+              "ln": "    app.run_polling(drop_pending_updates=False)",
+              "n": 2293
+            },
+            {
+              "ln": "if __name__ == \"__main__\":",
+              "n": 2296
+            },
+            {
+              "ln": "    main()",
+              "n": 2297
+            }
+          ],
+          "range": [
+            1981,
+            2300
+          ]
+        }
+      ],
+      "line_count": 2297
+    },
+    "run_all.py": {
+      "blocks": [
+        {
+          "code": [
+            {
+              "ln": "\"\"\"",
+              "n": 60
+            },
+            {
+              "ln": "import asyncio",
+              "n": 62
+            },
+            {
+              "ln": "import logging",
+              "n": 63
+            },
+            {
+              "ln": "import traceback",
+              "n": 64
+            },
+            {
+              "ln": "logging.basicConfig(",
+              "n": 66
+            },
+            {
+              "ln": "    format=\"%(asctime)s [%(levelname)s] %(name)s: %(message)s\",",
+              "n": 67
+            },
+            {
+              "ln": "    level=logging.INFO,",
+              "n": 68
+            },
+            {
+              "ln": ")",
+              "n": 69
+            },
+            {
+              "ln": "logging.getLogger(\"httpx\").setLevel(logging.WARNING)",
+              "n": 70
+            },
+            {
+              "ln": "import db",
+              "n": 72
+            },
+            {
+              "ln": "async def run_bots():",
+              "n": 75
+            },
+            {
+              "ln": "    db.init_db()",
+              "n": 76
+            },
+            {
+              "ln": "    _v144_zhurnal(\"база готова, собираем ботов\")",
+              "n": 77
+            },
+            {
+              "ln": "    # UA-V144 · обработчик диагностики живёт внутри этого процесса",
+              "n": 79
+            },
+            {
+              "ln": "    try:",
+              "n": 80
+            },
+            {
+              "ln": "        import kadry_diagnostiki as _kd144",
+              "n": 81
+            },
+            {
+              "ln": "        _v144_zhurnal(\"обработчик диагностики: поднят\" if _kd144.zapustit_iz_run_all()",
+              "n": 82
+            },
+            {
+              "ln": "                      else \"обработчик диагностики: уже работает в другом процессе\")",
+              "n": 83
+            },
+            {
+              "ln": "    except Exception as _e144:",
+              "n": 84
+            },
+            {
+              "ln": "        _v144_zhurnal(\"обработчик диагностики НЕ поднят: %r\" % _e144)",
+              "n": 85
+            },
+            {
+              "ln": "    apps = []",
+              "n": 87
+            },
+            {
+              "ln": "    # --- Клиентский бот ---",
+              "n": 89
+            },
+            {
+              "ln": "    try:",
+              "n": 90
+            },
+            {
+              "ln": "        import lead_bot",
+              "n": 91
+            },
+            {
+              "ln": "        client_app = lead_bot.build_application()",
+              "n": 92
+            },
+            {
+              "ln": "        if client_app:",
+              "n": 93
+            },
+            {
+              "ln": "            apps.append((\"клиентский\", client_app))",
+              "n": 94
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 95
+            },
+            {
+              "ln": "        logging.error(f\"Клиентский бот не собрался: {e}\", exc_info=True)",
+              "n": 96
+            },
+            {
+              "ln": "    # --- Внутренний бот ---",
+              "n": 98
+            },
+            {
+              "ln": "    try:",
+              "n": 99
+            },
+            {
+              "ln": "        import team_bot",
+              "n": 100
+            },
+            {
+              "ln": "        team_app = team_bot.build_application()",
+              "n": 101
+            },
+            {
+              "ln": "        if team_app:",
+              "n": 102
+            },
+            {
+              "ln": "            apps.append((\"внутренний\", team_app))",
+              "n": 103
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 104
+            },
+            {
+              "ln": "        logging.error(f\"Внутренний бот не собрался: {e}\", exc_info=True)",
+              "n": 105
+            },
+            {
+              "ln": "    if not apps:",
+              "n": 107
+            },
+            {
+              "ln": "        logging.error(\"Ни один бот не запустился. Проверьте файлы с токенами.\")",
+              "n": 108
+            },
+            {
+              "ln": "        return",
+              "n": 109
+            },
+            {
+              "ln": "    for name, app in apps:",
+              "n": 111
+            },
+            {
+              "ln": "        await app.initialize()",
+              "n": 112
+            },
+            {
+              "ln": "        await app.start()",
+              "n": 113
+            },
+            {
+              "ln": "        await app.updater.start_polling(drop_pending_updates=False)",
+              "n": 114
+            },
+            {
+              "ln": "        logging.info(f\"Запущен бот: {name}\")",
+              "n": 115
+            },
+            {
+              "ln": "        _v144_zhurnal(\"запущен бот: %s\" % name)",
+              "n": 116
+            },
+            {
+              "ln": "    logging.info(f\"Всего работает ботов: {len(apps)}\")",
+              "n": 118
+            },
+            {
+              "ln": "    _v144_zhurnal(\"всего работает ботов: %d — вход в ожидание\" % len(apps))",
+              "n": 119
+            },
+            {
+              "ln": "    try:",
+              "n": 121
+            },
+            {
+              "ln": "        # Держим процесс живым",
+              "n": 122
+            },
+            {
+              "ln": "        while True:",
+              "n": 123
+            },
+            {
+              "ln": "            await asyncio.sleep(3600)",
+              "n": 124
+            },
+            {
+              "ln": "    finally:",
+              "n": 125
+            },
+            {
+              "ln": "        _v144_zhurnal(\"ВЫХОД из ожидания — боты останавливаются\")",
+              "n": 126
+            },
+            {
+              "ln": "        for name, app in apps:",
+              "n": 127
+            },
+            {
+              "ln": "            try:",
+              "n": 128
+            },
+            {
+              "ln": "                await app.updater.stop()",
+              "n": 129
+            },
+            {
+              "ln": "                await app.stop()",
+              "n": 130
+            },
+            {
+              "ln": "                await app.shutdown()",
+              "n": 131
+            },
+            {
+              "ln": "                logging.info(f\"Остановлен бот: {name}\")",
+              "n": 132
+            },
+            {
+              "ln": "            except Exception as e:",
+              "n": 133
+            },
+            {
+              "ln": "                logging.warning(f\"Ошибка остановки {name}: {e}\")",
+              "n": 134
+            },
+            {
+              "ln": "if __name__ == \"__main__\":",
+              "n": 137
+            },
+            {
+              "ln": "    try:",
+              "n": 138
+            },
+            {
+              "ln": "        asyncio.run(run_bots())",
+              "n": 139
+            },
+            {
+              "ln": "        _v144_zhurnal(\"run_bots вернул управление — процесс закончил работу сам\")",
+              "n": 140
+            }
+          ],
+          "range": [
+            60,
+            140
+          ]
+        }
+      ],
+      "line_count": 149
+    },
+    "start_safe.py": {
+      "blocks": [
+        {
+          "code": [
+            {
+              "ln": "        patch_request_timeouts,",
+              "n": 1340
+            },
+            {
+              "ln": "        patch_bot_methods,",
+              "n": 1341
+            },
+            {
+              "ln": "        patch_error_handlers,",
+              "n": 1342
+            },
+            {
+              "ln": "        patch_register_hook,",
+              "n": 1343
+            },
+            {
+              "ln": "        patch_card_html_budget,",
+              "n": 1344
+            },
+            {
+              "ln": "        patch_download_cache,",
+              "n": 1345
+            },
+            {
+              "ln": "    ):",
+              "n": 1346
+            },
+            {
+              "ln": "        try:",
+              "n": 1347
+            },
+            {
+              "ln": "            func()",
+              "n": 1348
+            },
+            {
+              "ln": "        except Exception as e:",
+              "n": 1349
+            },
+            {
+              "ln": "            ok = False",
+              "n": 1350
+            },
+            {
+              "ln": "            log.warning(\"не удалось применить %s: %r\", func.__name__, e)",
+              "n": 1351
+            },
+            {
+              "ln": "    return ok",
+              "n": 1352
+            },
+            {
+              "ln": "# --- запуск <tok>",
+              "n": 1355
+            },
+            {
+              "ln": "def _zhivoy_token(znachenie):",
+              "n": 1357
+            },
+            {
+              "ln": "    \"\"\"Проверяет токен у Telegram. Ничего не отправляет, только спрашивает.\"\"\"",
+              "n": 1358
+            },
+            {
+              "ln": "    if not znachenie:",
+              "n": 1359
+            },
+            {
+              "ln": "        return False",
+              "n": 1360
+            },
+            {
+              "ln": "    try:",
+              "n": 1361
+            },
+            {
+              "ln": "        import urllib.request",
+              "n": 1362
+            },
+            {
+              "ln": "        import json as _json",
+              "n": 1363
+            },
+            {
+              "ln": "        adres = \"https://api.telegram.org/bot%s/getMe\" % znachenie",
+              "n": 1364
+            },
+            {
+              "ln": "        with urllib.request.urlopen(adres, timeout=20) as otvet:",
+              "n": 1365
+            },
+            {
+              "ln": "            return bool(_json.loads(otvet.read().decode(\"utf-8\")).get(\"ok\"))",
+              "n": 1366
+            },
+            {
+              "ln": "    except Exception as e:",
+              "n": 1367
+            },
+            {
+              "ln": "        log.warning(\"токен не проверился: %r\", e)",
+              "n": 1368
+            },
+            {
+              "ln": "        return None          # непонятно — считаем, что жив",
+              "n": 1369
+            },
+            {
+              "ln": "def _token_iz(imya):",
+              "n": 1372
+            },
+            {
+              "ln": "    try:",
+              "n": 1373
+            },
+            {
+              "ln": "        with open(os.path.join(BASE, imya), \"r\", encoding=\"utf-8\") as fh:",
+              "n": 1374
+            },
+            {
+              "ln": "            return fh.read().strip()",
+              "n": 1375
+            },
+            {
+              "ln": "    except Exception:",
+              "n": 1376
+            },
+            {
+              "ln": "        return \"\"",
+              "n": 1377
+            },
+            {
+              "ln": "def avariynyy_rezhim(zhivoy, slomannyy_fayl):",
+              "n": 1380
+            },
+            {
+              "ln": "    \"\"\"Один токен негоден — поднимаем только рабочего бота ради /token.\"\"\"",
+              "n": 1381
+            },
+            {
+              "ln": "    from telegram.ext import ApplicationBuilder",
+              "n": 1382
+            },
+            {
+              "ln": "    log.warning(\"АВАРИЙНЫЙ РЕЖИМ: %s содержит негодный токен\", slomannyy_fayl)",
+              "n": 1384
+            },
+            {
+              "ln": "    app = ApplicationBuilder().token(zhivoy).build()",
+              "n": 1385
+            },
+            {
+              "ln": "    register_token(app)",
+              "n": 1386
+            },
+            {
+              "ln": "    async def pri_starte(application):",
+              "n": 1388
+            },
+            {
+              "ln": "        try:",
+              "n": 1389
+            },
+            {
+              "ln": "            hozyain = None",
+              "n": 1390
+            },
+            {
+              "ln": "            put = os.path.join(BASE, \"vladelec.txt\")",
+              "n": 1391
+            },
+            {
+              "ln": "            if os.path.exists(put):",
+              "n": 1392
+            },
+            {
+              "ln": "                with open(put, \"r\", encoding=\"utf-8\") as fh:",
+              "n": 1393
+            },
+            {
+              "ln": "                    hozyain = int(fh.read().strip())",
+              "n": 1394
+            },
+            {
+              "ln": "            if hozyain:",
+              "n": 1395
+            },
+            {
+              "ln": "                await application.bot.send_message(",
+              "n": 1396
+            },
+            {
+              "ln": "                    hozyain,",
+              "n": 1397
+            },
+            {
+              "ln": "                    \"Один из ботов не поднялся: в файле %s негодный токен.\\n\\n\"",
+              "n": 1398
+            },
+            {
+              "ln": "                    \"Пришли новый сюда одной командой:\\n/token НОВЫЙ_ТОКЕН\\n\\n\"",
+              "n": 1399
+            },
+            {
+              "ln": "                    \"Я сам пойму, чей он. Потом Tasks → Restart.\" % slomannyy_fayl)",
+              "n": 1400
+            },
+            {
+              "ln": "        except Exception as e:",
+              "n": 1401
+            },
+            {
+              "ln": "            log.warning(\"не предупредил владельца: %r\", e)",
+              "n": 1402
+            },
+            {
+              "ln": "    app.post_init = pri_starte",
+              "n": 1404
+            },
+            {
+              "ln": "    app.run_polling(drop_pending_updates=True)",
+              "n": 1405
+            },
+            {
+              "ln": "def main():",
+              "n": 1408
+            },
+            {
+              "ln": "    # <tok>",
+              "n": 1409
+            },
+            {
+              "ln": "    import fcntl as _v184_fcntl",
+              "n": 1410
+            },
+            {
+              "ln": "    _v184_singleton = open(",
+              "n": 1411
+            },
+            {
+              "ln": "        os.path.join(BASE, \".start_safe.singleton.lock\"), \"a+\", encoding=\"utf-8\")",
+              "n": 1412
+            },
+            {
+              "ln": "    try:",
+              "n": 1413
+            },
+            {
+              "ln": "        _v184_fcntl.flock(",
+              "n": 1414
+            },
+            {
+              "ln": "            _v184_singleton.fileno(), _v184_fcntl.LOCK_EX | _v184_fcntl.LOCK_NB)",
+              "n": 1415
+            },
+            {
+              "ln": "    except BlockingIOError:",
+              "n": 1416
+            },
+            {
+              "ln": "        log.warning(\"start_safe.py уже запущен; второй экземпляр остановлен\")",
+              "n": 1417
+            },
+            {
+              "ln": "        return",
+              "n": 1418
+            },
+            {
+              "ln": "    if not os.path.exists(TARGET):",
+              "n": 1419
+            },
+            {
+              "ln": "        log.error(\"не найден %s — проверь имя файла\", TARGET)",
+              "n": 1420
+            },
+            {
+              "ln": "        raise SystemExit(1)",
+              "n": 1421
+            },
+            {
+              "ln": "    os.chdir(BASE)",
+              "n": 1423
+            },
+            {
+              "ln": "    if BASE not in sys.path:",
+              "n": 1424
+            },
+            {
+              "ln": "        sys.path.insert(0, BASE)",
+              "n": 1425
+            },
+            {
+              "ln": "    novye = pochinit_imena()",
+              "n": 1427
+            },
+            {
+              "ln": "    ubrat_musor()",
+              "n": 1428
+            },
+            {
+              "ln": "    if novye:",
+              "n": 1429
+            },
+            {
+              "ln": "        log.warning(\"обновились файлы: %s — если что-то ведёт себя странно, \"",
+              "n": 1430
+            },
+            {
+              "ln": "                    \"нажми Restart ещё раз\", \", \".join(novye))",
+              "n": 1431
+            },
+            {
+              "ln": "    apply_all()",
+              "n": 1433
+            },
+            {
+              "ln": "    db_clean_split()",
+              "n": 1434
+            },
+            {
+              "ln": "    # проверяем токены до запуска: один битый больше не роняет обоих",
+              "n": 1436
+            },
+            {
+              "ln": "    klient = _token_iz(\"bot_token.txt\")",
+              "n": 1437
+            },
+            {
+              "ln": "    krm = _token_iz(\"team_token.txt\")",
+              "n": 1438
+            },
+            {
+              "ln": "    ok_klient = _zhivoy_token(klient)",
+              "n": 1439
+            },
+            {
+              "ln": "    ok_krm = _zhivoy_token(krm)",
+              "n": 1440
+            },
+            {
+              "ln": "    if ok_krm is False and ok_klient is not False:",
+              "n": 1442
+            },
+            {
+              "ln": "        avariynyy_rezhim(klient, \"team_token.txt\")",
+              "n": 1443
+            },
+            {
+              "ln": "        return",
+              "n": 1444
+            },
+            {
+              "ln": "    if ok_klient is False and ok_krm is not False:",
+              "n": 1445
+            },
+            {
+              "ln": "        avariynyy_rezhim(krm, \"bot_token.txt\")",
+              "n": 1446
+            },
+            {
+              "ln": "        return",
+              "n": 1447
+            },
+            {
+              "ln": "    if ok_klient is False and ok_krm is False:",
+              "n": 1448
+            },
+            {
+              "ln": "        log.error(\"оба токена негодны — впиши их в bot_token.txt и team_token.txt\")",
+              "n": 1449
+            },
+            {
+              "ln": "    log.info(\"защита включена, запускаю run_all.py\")",
+              "n": 1451
+            },
+            {
+              "ln": "    while True:",
+              "n": 1453
+            },
+            {
+              "ln": "        try:",
+              "n": 1454
+            },
+            {
+              "ln": "            runpy.run_path(TARGET, run_name=\"__main__\")",
+              "n": 1455
+            },
+            {
+              "ln": "            log.warning(\"run_all.py завершился сам, перезапуск через 10 c\")",
+              "n": 1456
+            },
+            {
+              "ln": "        except SystemExit:",
+              "n": 1457
+            },
+            {
+              "ln": "            raise",
+              "n": 1458
+            },
+            {
+              "ln": "        except KeyboardInterrupt:",
+              "n": 1459
+            },
+            {
+              "ln": "            raise",
+              "n": 1460
+            },
+            {
+              "ln": "        except Exception as e:",
+              "n": 1461
+            },
+            {
+              "ln": "            tekst = \"%r\" % e",
+              "n": 1462
+            },
+            {
+              "ln": "            if \"InvalidToken\" in tekst or \"Unauthorized\" in tekst:",
+              "n": 1463
+            },
+            {
+              "ln": "                # какой именно токен отвергли — видно в тексте ошибки",
+              "n": 1464
+            },
+            {
+              "ln": "                klient = _token_iz(\"bot_token.txt\")",
+              "n": 1465
+            },
+            {
+              "ln": "                krm = _token_iz(\"team_token.txt\")",
+              "n": 1466
+            },
+            {
+              "ln": "                if klient and klient in tekst and krm and krm not in tekst:",
+              "n": 1467
+            },
+            {
+              "ln": "                    avariynyy_rezhim(krm, \"bot_token.txt\")",
+              "n": 1468
+            },
+            {
+              "ln": "                    return",
+              "n": 1469
+            },
+            {
+              "ln": "                if krm and krm in tekst and klient and klient not in tekst:",
+              "n": 1470
+            },
+            {
+              "ln": "                    avariynyy_rezhim(klient, \"team_token.txt\")",
+              "n": 1471
+            },
+            {
+              "ln": "                    return",
+              "n": 1472
+            },
+            {
+              "ln": "                log.error(\"Оба токена не приняты. Впиши действующие в \"",
+              "n": 1473
+            },
+            {
+              "ln": "                          \"bot_token.txt и team_token.txt через редактор.\")",
+              "n": 1474
+            },
+            {
+              "ln": "                time.sleep(60)",
+              "n": 1475
+            },
+            {
+              "ln": "                continue",
+              "n": 1476
+            },
+            {
+              "ln": "            log.exception(\"run_all.py упал: %r — перезапуск через 10 c\", e)",
+              "n": 1477
+            },
+            {
+              "ln": "        time.sleep(10)",
+              "n": 1478
+            },
+            {
+              "ln": "if __name__ == \"__main__\":",
+              "n": 1481
+            },
+            {
+              "ln": "    main()",
+              "n": 1482
+            }
+          ],
+          "range": [
+            1340,
+            1482
+          ]
+        },
+        {
+          "code": [
+            {
+              "ln": "            \"Перезапускаюсь сам — через полминуты всё поднимется. \"",
+              "n": 1200
+            },
+            {
+              "ln": "            \"Нажимать ничего не нужно.\\n\"",
+              "n": 1201
+            },
+            {
+              "ln": "            \"Прежний токен сохранён рядом как %s.staryy\" % (opisanie, imya))",
+              "n": 1202
+            },
+            {
+              "ln": "        # завершаемся: always-on задача поднимет процесс заново уже с новым токеном",
+              "n": 1204
+            },
+            {
+              "ln": "        try:",
+              "n": 1205
+            },
+            {
+              "ln": "            asyncio.get_event_loop().call_later(2, os._exit, 0)",
+              "n": 1206
+            },
+            {
+              "ln": "        except Exception:",
+              "n": 1207
+            },
+            {
+              "ln": "            os._exit(0)",
+              "n": 1208
+            },
+            {
+              "ln": "    app.add_handler(CommandHandler(\"token\", token))",
+              "n": 1210
+            },
+            {
+              "ln": "    log.info(\"команда /token подключена\")",
+              "n": 1211
+            },
+            {
+              "ln": "def patch_register_hook():",
+              "n": 1214
+            },
+            {
+              "ln": "    \"\"\"Регистрируем /pokaz на том приложении, где токен CRM-бота.\"\"\"",
+              "n": 1215
+            },
+            {
+              "ln": "    from telegram.ext import Application",
+              "n": 1216
+            },
+            {
+              "ln": "    team_token = \"\"",
+              "n": 1218
+            },
+            {
+              "ln": "    path = os.path.join(BASE, \"team_token.txt\")",
+              "n": 1219
+            },
+            {
+              "ln": "    if os.path.exists(path):",
+              "n": 1220
+            },
+            {
+              "ln": "        try:",
+              "n": 1221
+            },
+            {
+              "ln": "            with open(path, \"r\", encoding=\"utf-8\") as fh:",
+              "n": 1222
+            },
+            {
+              "ln": "                team_token = fh.read().strip()",
+              "n": 1223
+            },
+            {
+              "ln": "        except Exception:",
+              "n": 1224
+            },
+            {
+              "ln": "            team_token = \"\"",
+              "n": 1225
+            },
+            {
+              "ln": "    orig = Application.initialize",
+              "n": 1227
+            },
+            {
+              "ln": "    if getattr(orig, \"_ns_wrapped\", False):",
+              "n": 1228
+            },
+            {
+              "ln": "        return",
+              "n": 1229
+            },
+            {
+              "ln": "    @functools.wraps(orig)",
+              "n": 1231
+            },
+            {
+              "ln": "    async def inner(self, *args, **kwargs):",
+              "n": 1232
+            },
+            {
+              "ln": "        result = await orig(self, *args, **kwargs)",
+              "n": 1233
+            },
+            {
+              "ln": "        try:",
+              "n": 1234
+            },
+            {
+              "ln": "            register_token(self)          # смена токена работает в обоих ботах",
+              "n": 1235
+            },
+            {
+              "ln": "            token = getattr(getattr(self, \"bot\", None), \"token\", \"\")",
+              "n": 1236
+            },
+            {
+              "ln": "            if not team_token or token == team_token:",
+              "n": 1237
+            },
+            {
+              "ln": "                register_pokaz(self)",
+              "n": 1238
+            },
+            {
+              "ln": "        except Exception as e:",
+              "n": 1239
+            },
+            {
+              "ln": "            log.warning(\"не удалось подключить /pokaz: %r\", e)",
+              "n": 1240
+            },
+            {
+              "ln": "        return result",
+              "n": 1241
+            },
+            {
+              "ln": "    inner._ns_wrapped = True",
+              "n": 1243
+            },
+            {
+              "ln": "    Application.initialize = inner",
+              "n": 1244
+            },
+            {
+              "ln": "# --- порядок в папке: делается автоматически при каждом старте -------------",
+              "n": 1247
+            },
+            {
+              "ln": "STAROE = os.path.join(BASE, \"staroe\")",
+              "n": 1249
+            },
+            {
+              "ln": "# одноразовые скрипты, которые уже отработали — им место в архиве",
+              "n": 1251
+            },
+            {
+              "ln": "MUSOR = (",
+              "n": 1252
+            },
+            {
+              "ln": "    \"apply_\", \"fix2\", \"fix3\", \"fix4\", \"fixkey\", \"setkey\", \"writekey\",",
+              "n": 1253
+            },
+            {
+              "ln": "    \"setup_key\", \"ustanovka\", \"migrate\", \"arhiv_migraciya\", \"c.py\",",
+              "n": 1254
+            },
+            {
+              "ln": "    \"diagnostika\", \"kod2\", \"team_bot.txt\",",
+              "n": 1255
+            },
+            {
+              "ln": ")",
+              "n": 1256
+            },
+            {
+              "ln": "MUSOR_KONCY = (\".bak_\", \"_backup_\", \".py.bak\", \"crm_backup_\", \"crm.db.bak\")",
+              "n": 1257
+            },
+            {
+              "ln": "# эти не трогаем никогда",
+              "n": 1259
+            },
+            {
+              "ln": "SVYATOE = (",
+              "n": 1260
+            }
+          ],
+          "range": [
+            1200,
+            1260
+          ]
+        }
+      ],
+      "line_count": 1482
+    }
+  },
+  "chat_id_holders": {
+    "holders": [],
+    "targets": {
+      "basic": -5464248373,
+      "super": -1005464248373
+    }
+  },
+  "client_ui_candidate_count": 8,
+  "code_present": true,
+  "code_until": "2026-12-11T19:34:07+00:00",
+  "code_valid": true,
+  "conflict_log_scan": {
+    "spec_catalog_pages.py": [
+      "    Multi-column values and conflicting occurrences are rejected."
+    ]
+  },
+  "contact_chat_id": null,
+  "contact_matches": 1,
+  "facts_work": "on",
+  "getupdates_peek": {
+    "conflict": false,
+    "http": 200,
+    "ok": true,
+    "result_count": 0
+  },
+  "group_facts": [
+    {
+      "exists_in_work_dialogs": false,
+      "id": 5464248373
+    },
+    {
+      "exists_in_work_dialogs": false,
+      "id": 5347153313
+    }
+  ],
+  "group_found": false,
+  "had_group": false,
+  "keep_id": 5464248373,
+  "lead_desk_source": {
+    "bytes": 12545,
+    "lines": [
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 84
+      },
+      {
+        "ln": "            raise ApplicationHandlerStop",
+        "n": 88
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 103
+      },
+      {
+        "ln": "                raise ApplicationHandlerStop",
+        "n": 108
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 122
+      },
+      {
+        "ln": "        from telegram.ext import ApplicationHandlerStop",
+        "n": 126
+      },
+      {
+        "ln": "        raise ApplicationHandlerStop",
+        "n": 153
+      },
+      {
+        "ln": "    def register(self, app, *, group):",
+        "n": 201
+      },
+      {
+        "ln": "        from telegram.ext import CallbackQueryHandler, MessageHandler, filters",
+        "n": 202
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.callback, pattern=r'^ld:'), group=group)",
+        "n": 205
+      },
+      {
+        "ln": "        app.add_handler(CallbackQueryHandler(self.cancel), group=group)",
+        "n": 206
+      },
+      {
+        "ln": "        app.add_handler(MessageHandler((filters.TEXT & ~filters.COMMAND) | filters.Document.ALL | filters.PHOTO,",
+        "n": 207
+      },
+      {
+        "ln": "                                       self.message), group=group)",
+        "n": 208
+      },
+      {
+        "ln": "def register(app, *, owners):",
+        "n": 218
+      },
+      {
+        "ln": "    from ua_order.bindings import first_group",
+        "n": 223
+      },
+      {
+        "ln": "    desk.register(app, group=first_group(app))",
+        "n": 246
+      }
+    ],
+    "present": true,
+    "sha256": "9479a917bd2cfbea7babf3091e0720c5942ceaf8c20f23bd8d6e7ca5f3a399df"
+  },
+  "logs": {},
+  "matches_target": false,
+  "mode": "probe",
+  "now": "2026-12-10T03:36:08Z",
+  "remote_write_count": 0,
+  "request_count": 1,
+  "request_welcomed": [
+    false
+  ],
+  "run_id": "48465060989",
+  "runtime": {
+    "always_on": [
+      {
+        "command": "python3.10 /home/Carix/start_safe.py",
+        "enabled": true,
+        "expiry": null,
+        "id": 266084,
+        "status": null
+      },
+      {
+        "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+        "enabled": true,
+        "expiry": null,
+        "id": 270984,
+        "status": null
+      }
+    ],
+    "console_bot_signal": [],
+    "consoles": [
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47754508,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47754767,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47754812,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47755524,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47762726,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47765386,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47766955,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775137,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775147,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775184,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775448,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775496,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47775901,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47776897,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778085,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778150,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778369,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778559,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47778672,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47788248,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47788320,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47788512,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47789513,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47790056,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47790084,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47790415,
+        "status": null
+      },
+      {
+        "command": "bash",
+        "enabled": null,
+        "expiry": null,
+        "id": 47791983,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47792117,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47792497,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47797665,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47797764,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47797866,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798140,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798200,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798205,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798214,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798219,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798293,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798416,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798513,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798826,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798908,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47798993,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47799082,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47799174,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47799188,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800450,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800667,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800812,
+        "status": null
+      },
+      {
+        "command": "python3.13 -i /bin/pythonanywhere_runner.py",
+        "enabled": null,
+        "expiry": null,
+        "id": 47800927,
+        "status": null
+      }
+    ]
+  },
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BINDDIAG-20261210-R5",
+  "text_candidate_count": 3,
+  "username_matches_workbot": true,
+  "web_bot": {
+    "lines": [
+      {
+        "ln": "BOT = 'UA_artcompany_LLC_bot'",
+        "n": 60
+      },
+      {
+        "ln": "RIGHTS = 'change_info+pin_messages+invite_users'",
+        "n": 62
+      },
+      {
+        "ln": "def group_link(code):",
+        "n": 65
+      },
+      {
+        "ln": "    return 'https://t.me/%s?startgroup=%s&admin=%s' % (BOT, code, RIGHTS)",
+        "n": 66
+      }
+    ],
+    "present": true,
+    "sha256": "0a2da666822618bb15e2128f4214e0bcf1e604df981b334dd8db78dca5904300"
+  },
+  "work": "on"
+}

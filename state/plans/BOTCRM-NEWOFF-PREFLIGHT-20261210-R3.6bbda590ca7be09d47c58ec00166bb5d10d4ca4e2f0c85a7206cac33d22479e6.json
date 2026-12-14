@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOTCRM-NEWOFF-PREFLIGHT-20261210-R3.6bbda590ca7be09d47c58ec00166bb5d10d4ca4e2f0c85a7206cac33d22479e6.json",
+  "autostart_ledger_sha256": "675343a016262a3c4c25bc05185cef5f78925c63a0b5365310412c2598d8f8d3",
+  "autostart_source_commit": "ca19ed34fd123ef8cfa74ddba3e2c8b86b28a111",
+  "created_at": "2026-12-10T06:31:35Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48487738882",
+    "task_id": "BOTCRM-NEWOFF-PREFLIGHT-20261210-R3",
+    "task_sha256": "6bbda590ca7be09d47c58ec00166bb5d10d4ca4e2f0c85a7206cac33d22479e6"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/BOTCRM-NEWOFF-PREFLIGHT-20261210-R3.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

@@ -1,0 +1,35 @@
+{
+  "alwayson": {
+    "alwayson_id": 287723,
+    "installed": true,
+    "loop_seconds": 300,
+    "status": null
+  },
+  "created_count": 0,
+  "creator_sha256": "b5547aceb8b855e73dd7fccd93b8daa8dcf9d292853f1e09956e68cb3a08d85d",
+  "dry_run": false,
+  "eligible_count": 1,
+  "eligible_ids": [
+    2
+  ],
+  "flood_seconds_left": 80836,
+  "flood_wait_active": true,
+  "limit": 2,
+  "linked_count": 1,
+  "maintenance": [
+    {
+      "id": 1,
+      "locked": true,
+      "oleg_added": false
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-11T03:19:10Z",
+  "results": [],
+  "run_id": "48704144078",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "targets_after_backoff": 1,
+  "task_id": "AUTOCREATE-20261211-R4",
+  "work": "on"
+}

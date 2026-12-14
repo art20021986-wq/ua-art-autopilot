@@ -1,0 +1,16 @@
+{
+  "applied_at": "2026-12-14T14:40:38Z",
+  "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "authorized_by": "owner directive in coordinator session 2026-12-14: продолжать уже одобренную работу, снять стоп (правило 31 coordinator.md); контент одобрен владельцем — Картинка 2 (11.12, сессия Главной)",
+  "evidence_path": "state/home_japan_reconcile_history/48745242561/48745242561.live-verify.json",
+  "evidence_sha256": "3216ca1e8f9541b5b05476a46d1f76b0691d973330167a6dbd9e274b4104e907",
+  "from": "ROLLING_BACK",
+  "to": "FINISHED",
+  "live_pages_health": "200 (/, /video/index.html, /video/katalog.html, /video/korea.html, /video/ua/UA-0001.html)",
+  "reason": "Финализация установки упала на REMOTE_PENDING_TRIGGER_287779, откат упал (HTTP 403). Одобренная правка (удаление japan_panel) уже записана и стоит на проде — установка де-факто FINISHED, прод == одобренный план. Разовая авторизованная сверка по образцу 94179c40d; контрактный запрет ROLLING_BACK->FINISHED не меняется. HALT снят в этом же PR (правило 21).",
+  "run_id": "48745242561",
+  "task_id": "HOME-JAPAN-SOON-INSTALL-20261211",
+  "transaction_id": "tx-48745242561-05e19e5449544ea4",
+  "halt_removed": "state/AUTOPILOT_HALT.json",
+  "pa_pending_note": "PA always_on 287779 — отдельно, ADVADMIN, после снятия HALT"
+}

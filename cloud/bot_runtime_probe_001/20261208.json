@@ -1,0 +1,64 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 3856.104622,
+    "next_reset_time": "2026-12-08T11:00:22+00:00"
+  },
+  "first_slash_group": -4,
+  "groups": [
+    -9053,
+    -9052,
+    -9051,
+    -4,
+    -3,
+    -2,
+    -1,
+    0
+  ],
+  "mode": "probe",
+  "now": "2026-12-08T07:45:09Z",
+  "remote_write_count": 0,
+  "run_id": "48012166102",
+  "safe_to_stop": true,
+  "slash_start": [
+    {
+      "callback": "start_link",
+      "group": -4,
+      "kind": "cmd"
+    },
+    {
+      "callback": "clear",
+      "group": -2,
+      "kind": "cmd"
+    },
+    {
+      "callback": "start_screen",
+      "group": -1,
+      "kind": "cmd"
+    },
+    {
+      "callback": "_zaglushka",
+      "group": 0,
+      "kind": "cmd"
+    }
+  ],
+  "start_link_group": -4,
+  "start_link_registered": true,
+  "start_link_wins": true,
+  "status": "PASS",
+  "task_id": "BOTRT-20261208"
+}

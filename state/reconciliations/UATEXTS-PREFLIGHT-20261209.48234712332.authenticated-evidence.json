@@ -1,0 +1,19 @@
+{
+  "task_id": "UATEXTS-PREFLIGHT-20261209",
+  "task_class": "STANDARD",
+  "run_id": "48234712332",
+  "recorded_at": "2026-12-09T05:30:02Z",
+  "cause": "Stalled STANDARD read-only preview: always-on slot contention (two always-on tasks overlapped), execution timed out before storage_preflight/package_compile. Not a package defect (R2 package tests 31/31, classify STANDARD, validate OK).",
+  "error": "CLASSIFY_ROOT_CAUSE class=UNKNOWN: STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 48234712332",
+  "failed_step": "execute / standard / remote preview candidate build (reads only) — stalled before any evidence/receipt write",
+  "remote_mode": "preview (writes only repo evidence cloud/group_ua_texts_001/*, no production) — stalled before completion",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "site_or_crm_written": false,
+  "leftover_temporary_task": "none produced; claim held PATH_SCOPE lock only",
+  "claim_before_sha256": "e9b0408d86ade1623694dae44e6c8b46c6b093269792cfeea5bede18e56e5477",
+  "authorization": "cloud/coordinator.md rule 9: coordinator terminally closes read-only STANDARD stuck claims (preview/probe/report, site & CRM not written) himself; no owner approval required. HALT/CRITICAL/install closures still require owner approval.",
+  "owner_approval": "not required (rule 9, read-only STANDARD)",
+  "retry": "UATEXTS-PREFLIGHT-20261209-R2 (brand-skip)",
+  "precedent": "state/reconciliations/VISITORS-UA-PREFLIGHT-20261126.45767032620.authenticated-evidence.json"
+}

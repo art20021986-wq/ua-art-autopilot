@@ -27,7 +27,8 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 
 TESTS = [P + 'test_deployment.py']
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # The owner's words in this chat, filled in when the owner says «Да» to the install (event uuid; coordinator «можно»).
-APPROVAL = 'PENDING'
+APPROVAL = ('2026-12-07 09:51:31Z in the coordinator chat, event 3b6942c0-9836-4c77-8af6-c1ff4652f70c «Да, первое да, '
+            'второе да, чтобы все было централизовано.» (first: the bot fix; coordinator «можно» 09:51Z)')
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',

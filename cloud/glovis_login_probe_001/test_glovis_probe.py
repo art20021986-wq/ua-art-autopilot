@@ -66,6 +66,9 @@ class AesTests(unittest.TestCase):
 
 class ProbeTests(unittest.TestCase):
     def setUp(self):
+        original = s.DIAGNOSE  # tests are deterministic regardless of the committed flag; opt-in tests set it True
+        s.DIAGNOSE = False
+        self.addCleanup(setattr, s, 'DIAGNOSE', original)
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.logins, self.sites = Path(folder.name) / 'logins.json', Path(folder.name) / 'sites.json'
@@ -179,7 +182,7 @@ class ProbeTests(unittest.TestCase):
         self.assertIn('/api/autoauction/selectAuctScheduleList.do', disc['endpoints'])
         self.assertEqual(disc['schedule']['/api/autoauction/selectAuctScheduleList.do']['lists']['data.list']['count'], 2)
 
-    def test_diagnose_force_reads_the_car_lists_when_enabled(self):
+    def test_diagnose_chains_room_to_event_to_car_list(self):
         s.DIAGNOSE = True
         self.addCleanup(setattr, s, 'DIAGNOSE', False)
         browser = FakeBrowser()
@@ -190,19 +193,45 @@ class ProbeTests(unittest.TestCase):
                 browser.requests += 1
                 return 200, json.dumps({'statusinfo': {'returncd': '000'},
                                         'data': {'auctId': None, 'auctNo': '1159', 'exhibitCount': 0}})
-            if path.startswith('/api/autoauction/selectExhibitCarList.do?auctNo=1159'):
+            if path == '/api/autoauction/selectAuctionHouseList.do':
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': [{'auctId': '1100'}]})
+            if path.startswith('/api/autoauction/selectAuctNoList.do?auctId=1100'):
+                browser.requests += 1
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': [{'auctNo': '1167', 'auctNoYmd': '2026-12-22'}]})
+            if path.startswith('/api/autoauction/selectExhibitCarList.do?auctId=1100&auctNo=1167'):
                 browser.requests += 1
                 return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': {'list': [
-                    {'carNm': 'GRANDEUR', 'year': '2022', 'tel': '010-1234-5678'}] * 4}})
+                    {'carNm': 'K5', 'year': '2020', 'tel': '010-1234-5678'}] * 5}})
             return base(path, body)
 
         browser.fetch = fetch
-        value = self.run_report(browser)
-        diag = value['auction']['diagnose']
-        hit = [p for p in diag['probes'] if p['endpoint'] == 'selectExhibitCarList'
-               and p.get('param') == 'auctNo' and p.get('num') == '1159']
-        self.assertTrue(hit and hit[0]['lists'].get('data.list', {}).get('count') == 4)
-        self.assertNotIn('010-1234-5678', json.dumps(value, ensure_ascii=False))
+        diag = self.run_report(browser)['auction']['diagnose']
+        self.assertEqual(diag['rooms'], ['1100'])
+        self.assertEqual(diag['plan'], [['1100', '1167']])
+        hit = [p for p in diag['probes'] if p.get('cars')]
+        self.assertTrue(hit and hit[0]['cars']['data.list']['count'] == 5)
+        self.assertNotIn('010-1234-5678', json.dumps(diag, ensure_ascii=False))
+
+    def test_deep_finds_member_catalog_list_by_post(self):
+        browser = FakeBrowser()
+
+        def fetch(path, body=None):
+            if path == '/autoAuction/auctionGate':
+                return 200, '<script src="/_next/static/chunks/cat.js"></script>'
+            if path == '/_next/static/chunks/cat.js':
+                return 200, 'x.post("/api/autoauction/selectCatalogList.do")'
+            if path == '/api/autoauction/selectCatalogList.do' and body is not None:
+                return 200, json.dumps({'statusinfo': {'returncd': '000'}, 'data': {'list': [
+                    {'carNm': 'SONATA', 'year': '2021', 'tel': '010-1234-5678'}] * 6}})
+            raise AssertionError(path)
+
+        browser.fetch = fetch
+        deepres = s.deep(browser, {'auctNo': '1160'}, ())
+        self.assertIsNotNone(deepres['found_list'])
+        self.assertEqual(deepres['found_list']['endpoint'], '/api/autoauction/selectCatalogList.do')
+        self.assertEqual(deepres['found_list']['lists']['data.list']['count'], 6)
+        self.assertNotIn('010-1234-5678', json.dumps(deepres, ensure_ascii=False))
 
     def test_second_step_code_stops_before_token_and_is_not_retried(self):
         browser = FakeBrowser(member='0030')

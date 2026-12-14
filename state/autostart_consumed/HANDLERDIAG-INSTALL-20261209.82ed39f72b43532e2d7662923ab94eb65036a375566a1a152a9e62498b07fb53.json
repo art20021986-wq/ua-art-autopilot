@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-09T15:12:53Z",
+  "created_at": "2026-12-09T15:06:06Z",
+  "expires_at": "2026-12-09T16:56:06Z",
+  "launch_path": "tasks/launch/AUTO-HANDLERDIAG-INSTALL-20261209-20261209T150606Z.json",
+  "launch_sha256": "e72f2afaa34c132d3cea698ff0ca2872015e9e6572017001f24a15b145d82302",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "handlerdiag-install-20261209-20261209t150606z",
+  "nonce_reservation_path": "state/autostart_nonces/handlerdiag-install-20261209-20261209t150606z.json",
+  "nonce_reservation_sha256": "1ed3670cd3cef87a8777b7624acdf3128332ff2039d4903739c1606c0d6254bf",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/HANDLERDIAG-INSTALL-20261209.production.json",
+  "production_approval_sha256": "38552f3dab54b713b1b81ea4699aade4421a97e10e6a3f1a7df72fd91db2dcf0",
+  "production_required": true,
+  "request_path": "tasks/requests/HANDLERDIAG-INSTALL-20261209.json",
+  "request_sha256": "82ed39f72b43532e2d7662923ab94eb65036a375566a1a152a9e62498b07fb53",
+  "request_subject_sha256": "5610b259378dfa344bd7ca67f7c1bed2bbdc2c2d86ba1a4a40030304ac7dd4aa",
+  "run_id": "48333186810",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "6d4c01e6428940ae6ff7831e2a5ea13d646be419",
+  "status": "CONSUMED",
+  "task_id": "HANDLERDIAG-INSTALL-20261209"
+}

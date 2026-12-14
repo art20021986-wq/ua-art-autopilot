@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/group_fix_bind_001/20261209.json",
+  "live_source_environment": "production",
+  "probe_status": "FAIL",
+  "production_required": false,
+  "request_sha256": "233a69753c6ecd3dc0b8826f950f92c86cf34cff8416931fcf755b5bac5c85e7",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "48264572018",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GRPFIX-20261209",
+  "tests": "PASS",
+  "tests_scope": "GROUP_FIX_BIND",
+  "unexpected_changes": 0
+}

@@ -1,0 +1,18 @@
+{
+  "bot_restarted": false,
+  "evidence_path": "cloud/group_bind_test_001/20261210-R13.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "c6b0eb422fcf85770f4e07c3292bc90812b3ef17606f870a882cc00b54af9c9b",
+  "rollback_ready": true,
+  "rollback_ready_scope": "ABORT_DELETES_PARTIAL_GROUP",
+  "run_id": "48478072018",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BINDTEST-20261210-R13",
+  "tests": "PASS",
+  "tests_scope": "REAL_GROUP_CREATE_AND_BIND",
+  "unexpected_changes": 0
+}

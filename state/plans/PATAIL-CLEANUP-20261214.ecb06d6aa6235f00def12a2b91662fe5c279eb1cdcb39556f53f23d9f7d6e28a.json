@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/PATAIL-CLEANUP-20261214.ecb06d6aa6235f00def12a2b91662fe5c279eb1cdcb39556f53f23d9f7d6e28a.json",
+  "autostart_ledger_sha256": "4e054e51443d02cc078f0f49855635c596c9ee83e3e0b76c520bf15fd5c8eaa3",
+  "autostart_source_commit": "a747ed6743d18da8f60e3e3306d6d3e3d4ee1af8",
+  "created_at": "2026-12-14T15:26:47Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "49321020656",
+    "task_id": "PATAIL-CLEANUP-20261214",
+    "task_sha256": "ecb06d6aa6235f00def12a2b91662fe5c279eb1cdcb39556f53f23d9f7d6e28a"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-5f94da074fb6dca6-c507644799e1ce68",
+  "request_path": "tasks/requests/PATAIL-CLEANUP-20261214.json",
+  "resource_locks": [
+    "PATH_SCOPE:5f94da074fb6dca6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

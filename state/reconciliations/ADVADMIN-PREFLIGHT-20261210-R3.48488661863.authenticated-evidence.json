@@ -1,0 +1,17 @@
+{
+  "cause": "Package pinned ua_site_roles.py at a hash that no longer matches the live prod file; the remote preview's INPUT_HASH guard refused (intended fail-safe, prod untouched).",
+  "claim_before_sha256": "e85a3c646023667a77cbf84138217be52a0dd8a6858dccb0103338e13241a08b",
+  "error": "REMOTE_PREVIEW:ValueError:INPUT_HASH:ua_site_roles.py -> ExecutionContractError:CONTROLLER_FAILED:1",
+  "failed_step": "execute / standard / execute (Execute STANDARD controller without repository write credential)",
+  "owner_approval": "standing rule coordinator.md p.9 (owner 29.11 16:32:08Z, ios, coordinator chat, event 39fcc463-865d-45a2-84b6-61b268042b96)",
+  "precedent": "state/reconciliations/JAPAN-TERMS-PREFLIGHT-20261130.46463040053.authenticated-evidence.json",
+  "production_required": false,
+  "production_transaction_opened": false,
+  "recorded_at": "2026-12-10T06:44:31+00:00",
+  "remote_mode": "preview (reads only)",
+  "retry": "ADVADMIN-...-R4 (Сотрудники session; re-anchor ua_site_roles.py to live prod hash)",
+  "run_id": "48488661863",
+  "site_or_crm_written": false,
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN-PREFLIGHT-20261210-R3"
+}

@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOTHDUMP-20261209-R5.00121711dfe2673cc1e37544890b6a0adac12b4ca4b582ba599cb18ec17daf76.json",
+  "autostart_ledger_sha256": "b0b7adef8d152f0572e7e2519d31c9da2a3b3ed3c8c10f2fa636d89dfaf4f648",
+  "autostart_source_commit": "3ee13a793c9fc3d1e164a633664ab381731eafac",
+  "created_at": "2026-12-09T12:44:21Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "48304364236",
+    "task_id": "BOTHDUMP-20261209-R5",
+    "task_sha256": "00121711dfe2673cc1e37544890b6a0adac12b4ca4b582ba599cb18ec17daf76"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-5a62330f7cd1c341-b5e4f507c5cef270",
+  "request_path": "tasks/requests/BOTHDUMP-20261209-R5.json",
+  "resource_locks": [
+    "READ_ONLY:5a62330f7cd1c341"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

@@ -1,0 +1,56 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/BOTSRC3-20261208.f7e3a57afb68dd9c6c3fce87871f485c0d8ba950c30f904dbe3a087669fbe8cb.json",
+  "autostart_ledger_sha256": "99c8f405eb85ab810e76495550aa071c7e6ed48452767641e14b8031dabbe5b5",
+  "autostart_source_commit": "835d069a556c587134b3afd6e505a76b798a8f0d",
+  "created_at": "2026-12-08T08:07:54Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-08T08:22:51Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 48016341901",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "d54597eada71a35e"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-08T08:30:00Z",
+      "class": "UNKNOWN",
+      "message": "Transient TransportError (CONTROLLER_FAILED:1, 780s remote-poll deadline) on read-only run_all.py dump; retried as BOTSRC3-20261208-R2. Closing stale claim to release PATH_SCOPE lock.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "c1a714ee617fc202"
+    }
+  ],
+  "heartbeat_at": "2026-12-08T08:07:54Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "48016341901",
+    "task_id": "BOTSRC3-20261208",
+    "task_sha256": "f7e3a57afb68dd9c6c3fce87871f485c0d8ba950c30f904dbe3a087669fbe8cb"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-7559693aae958fee-c05c8631a6d5ef0f",
+  "receipt_path": "state/receipts/BOTSRC3-20261208.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/BOTSRC3-20261208.json",
+  "request_sha256": "f7e3a57afb68dd9c6c3fce87871f485c0d8ba950c30f904dbe3a087669fbe8cb",
+  "resource_locks": [
+    "PATH_SCOPE:7559693aae958fee"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "4a874283172e3ef057aa63306110286238b50aab",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-08T08:30:00Z"
+}
