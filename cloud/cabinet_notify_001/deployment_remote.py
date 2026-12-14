@@ -47,7 +47,7 @@ def read(path):
 
 def atomic(path, value, mode=0o600):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix='.cabnotify-')
+    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix='.cabnotifyb-')
     temporary = Path(name)
     try:
         with os.fdopen(descriptor, 'wb') as handle:

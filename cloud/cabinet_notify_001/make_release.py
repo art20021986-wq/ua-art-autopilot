@@ -111,7 +111,7 @@ def install():
     operations = [{'action': 'delete' if item['after'] is None else 'replace' if item['before'] else 'create',
                    **({'expected_after_sha256': item['after']} if item['after'] else {}),
                    **({'expected_before_sha256': item['before']} if item['before'] else {}),
-                   'path': 'production/cabnotify/' + name} for name, item in sorted(plan['files'].items())]
+                   'path': 'production/cabnotifyb/' + name} for name, item in sorted(plan['files'].items())]
     manifest = {'backup_required': True, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'crm_write': False,
                 'live_verify_required': True, 'operations': operations, 'pending_requests_preserved': True,
                 'protected_paths': PROTECTED, 'rollback_required': True, 'site_write': True, 'task_class': 'CRITICAL',
