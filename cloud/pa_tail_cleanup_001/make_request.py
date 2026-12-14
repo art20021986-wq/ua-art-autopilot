@@ -22,13 +22,13 @@ def request(day):
     task = 'PATAIL-CLEANUP-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Remove one leftover always-on task that blocks the PA always-on limit (coordinator 11.12, PATASKS-PROBE '
-                       'run 48680535872): 287625 (ADVADMIN install 48547505692, stuck in Starting after the install transport '
-                       'timeout and auto-restarting on the old bundle). The controller GETs the task, checks id, description '
-                       'and command against the pinned values, DELETEs only on an exact match, then GETs again for 404. '
-                       'Deleting the always-on task stops the restart loop and does not touch the on-disk install journal or '
-                       'the live files. No other task, no CRM bot (266084), monitor (270984) or autocreate loop (287615), no '
-                       'file, site or CRM change.',
+        'description': 'Remove one leftover always-on task that holds the PA always-on slot (coordinator 14.12): 287779 '
+                       '(Home Japan soon install 48745242561, left by the install transport after its finalize timed out, '
+                       'blocking any new install/probe). Its transaction was already forward-reconciled to FINISHED. The '
+                       'controller GETs the task, checks id, description and command against the pinned values, DELETEs only '
+                       'on an exact match, then GETs again for 404. Deleting the always-on task frees the slot and does not '
+                       'touch the on-disk install journal or the live files. No other task, no CRM bot (266084), monitor '
+                       '(270984) or autocreate loop (287723), no file, site or CRM change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,

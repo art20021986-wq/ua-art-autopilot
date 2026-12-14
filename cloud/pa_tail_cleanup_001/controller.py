@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 11.12, PATASKS-PROBE run 48680535872).
+"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 14.12, HOME-JAPAN-SOON install run 48745242561).
 
-The account's always-on list held, besides the CRM bot (266084), the connection monitor (270984) and the live
-autocreate loop (287615), one task left by the failed ADVADMIN install run: 287625 (ADVADMIN install 48547505692,
-stuck in Starting after the install transport timeout, auto-restarting on the old R7 bundle). It is fetched, compared
+The account's always-on list holds, besides the CRM bot (266084), the connection monitor (270984) and the live
+autocreate loop (287723), one task left by the failed HOME-JAPAN-SOON install run: 287779 (Home Japan soon install
+48745242561, left by the install transport after its finalize timed out — the install mode does not self-delete its
+own trigger — holding the account's always-on slot and so blocking any new install/probe). Its on-disk transaction was
+already forward-reconciled to FINISHED (state/home_japan_reconcile_history/48745242561). The task is fetched, compared
 exactly with the pinned description and command markers, deleted only on a match, and checked to be gone. Deleting the
-always-on task stops the restart loop; it does NOT touch the on-disk install journal or the production files. Nothing
-else is touched: no file, site, CRM or other task.
+always-on task frees the slot; it does NOT touch the on-disk install journal or the production files. Nothing else is
+touched: no file, site, CRM or other task. Same proven path used on 11.12 to remove 287625 (ADVADMIN 48547505692).
 """
 import hashlib
 import json
@@ -19,9 +21,9 @@ from transport import API, BOT_ID, TransportError
 TASK = re.compile(r'PATAIL-CLEANUP-(20[0-9]{6}(?:-R[0-9])?)')
 PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
-KEEP = (BOT_ID, 270984)
+KEEP = (BOT_ID, 270984, 287723)
 TARGETS = {
-    287625: ('ADVADMIN install 48547505692', '/advadmin_bootstrap.py', '--run 48547505692 --mode install'),
+    287779: ('Home Japan soon install 48745242561', '/homejapansoon_bootstrap.py', '--run 48745242561 --mode install'),
 }
 
 
