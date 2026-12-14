@@ -1,0 +1,40 @@
+{
+  "always_on_count": 4,
+  "mine_count": 0,
+  "run_id": "49326367486",
+  "task_id": "ADVADMIN-ALWAYSON-LIST-20261214",
+  "tasks": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "expiry": null,
+      "id": 266084,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-266084.log",
+      "mine": false
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "expiry": null,
+      "id": 270984,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-270984.log",
+      "mine": false
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "expiry": null,
+      "id": 287723,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-287723.log",
+      "mine": false
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/turbopost_bootstrap.py --bundle e29a31da5546e9065dfede7fc2a56cab7e8399a8ada3ce3a7eed077b9c9c777e --run 49322847979",
+      "enabled": true,
+      "expiry": null,
+      "id": 288323,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-288323.log",
+      "mine": false
+    }
+  ]
+}
