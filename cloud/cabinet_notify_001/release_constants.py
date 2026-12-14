@@ -1,0 +1,5 @@
+"""CABINET-NOTIFICATIONS-001 part B: «🔔 Сповіщення» section in the client cabinet (ua-cab-notify-v1), owner 14.12."""
+# One place for the task names: make_release.py writes the requests, the controller accepts only these.
+PREVIEW_TASK = 'CABNOTIFY-PREFLIGHT-20261214'
+INSTALL_TASK = 'CABNOTIFY-INSTALL-20261214'
+PACKAGE = 'cloud/cabinet_notify_001'
