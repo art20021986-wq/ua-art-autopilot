@@ -301,7 +301,8 @@ class LogisticsApp:
         staff = real is not None and real.get('role') == 'manager'
         if method == 'GET':
             if action == 'my':
-                return '200 OK', dict(store.client_view(client['phone']), staff=staff)
+                return '200 OK', dict(store.client_view(client['phone']), staff=staff, name=_full_name(client, True),
+                                      phone=_masked(client['phone']))
             if action == 'board' and staff:
                 return '200 OK', store.staff_view()
             if action == 'stats' and staff:
@@ -362,8 +363,15 @@ def _chunks(path):
             yield chunk
 
 
-def _full_name(client):
-    return ' '.join(str(client.get(k) or '') for k in ('name', 'surname')).strip() or str(client.get('name') or '')
+def _full_name(client, surname_first=False):
+    keys = ('surname', 'name') if surname_first else ('name', 'surname')
+    return ' '.join(str(client.get(k) or '') for k in keys).strip()
+
+
+def _masked(phone):
+    """«+380…055», как на картинке 29; логин-имя без цифр — пусто."""
+    digits = ''.join(ch for ch in str(phone) if ch.isdigit())
+    return '+%s…%s' % (digits[:3], digits[-3:]) if len(digits) >= 9 else ''
 
 
 def mount(application):
