@@ -19,15 +19,23 @@ Telegram-группу, показываются и в кабинете. Пере
   `alerts.record_notification(client['id'], lot)`. Один и тот же момент — тот же лот,
   что ушёл в Telegram. Для группы автопокупки владельца (purchase) — не писать (её нет в кабинете).
 
-### B. Показ в кабинете — файл `video/kabinet.html` (+ `ua_lot_alerts_web.py` для чтения)
-- `ua_lot_alerts_web.py`: в ответ клиентского кабинета (там, где собирается `mirror`/`_cabinet`
-  по телефону клиента → contact_id) добавить `notifications: alerts.notifications(cid)` и
-  `notifications_seen: <ts>`; новый POST `alerts/my_seen` помечает ленту прочитанной.
+### B. Показ в кабинете — файл `video/kabinet.html` (сессия «Личный кабинет»)
+Читает ленту через ДВА клиентских эндпоинта из части A (чтобы НЕ трогать `ua_auction_web.py`):
+- `POST /api/auction/alerts/my_notifications` → `{notifications:[...], seen_at:"ISO|''"}`
+  (клиент опознаётся по вошедшему логину, как `my_add`). Поля карточки см. контракт ниже.
+- `POST /api/auction/alerts/my_seen` → `{notifications:[...], seen_at:"<now>"}` — вызвать, когда
+  клиент открыл графу; счётчик «нові» = элементы с `created_at > seen_at`.
 - `video/kabinet.html`: слой `ua-cab-notify-v1` поверх клиентского блока — сворачиваемая секция
-  `.csx-new` «🔔 Сповіщення» со счётчиком «N нові» (`.badge`), внутри — карточки авто из
-  `notifications`, строятся переиспользованием стиля `.cs-lot` (фото/модель·рік/пробіг/старт $) +
-  строка «страна·аукціон·торги» и кнопка «🔎 Детальніше на сайті» (lot.url). Размещение — над
+  `.csx-new` «🔔 Сповіщення» со счётчиком «N нові» (`.badge`), внутри — карточки авто,
+  строятся переиспользованием стиля `.cs-lot` (фото/модель·рік/пробіг/старт $) + строка
+  «страна·аукціон·торги» и кнопка «🔎 Детальніше на сайті» (`url`). Размещение — над
   «Ваші запити на пошук». Язык uk (+RU/KA через `L()`), как весь кабинет.
+
+### Контракт ленты (поля карточки — те же, что в Telegram, ua_lot_alerts_telegram.caption)
+`key, title, year(int|null), country("korea"|"japan"|"usa"), house(str), day("YYYY-MM-DD"|""),`
+`mileage_km(int), fuel(code|""), transmission("AT"|"CVT"|"MT"|""), start_usd(int|0|null),`
+`photo(url|""), url(str), created_at("ISO UTC")`. country→FLAGS, day→«чт 18.12», fuel→alerts.WORDS,
+start_usd 0/None→«ціна уточнюється», transmission AT/CVT→«АКПП».
 
 ## Стиль (1:1 с кабинетом)
 Фон `#0B1524`/`#0f1c30`/`#13233a`, границы `#2a3b55`, текст `#fff`/`#9fb0c8`, золото `#f2b544`
