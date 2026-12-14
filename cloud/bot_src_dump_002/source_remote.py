@@ -27,7 +27,9 @@ HERE = Path(__file__).resolve().parent
 HOME = Path('/home/Carix')
 
 # The bot-assembly files that register /start handlers; their STRUCTURE (not source) is needed to author Variant B.
-FILES = ('run_all.py', 'ua_order/host.py')
+# The live client app is built by lead_bot.build_application() (which calls ua_lot_alerts_bot.register(app)) and is
+# launched via start_safe.py, so both are included to locate the storefront /start that shadows start_link.
+FILES = ('run_all.py', 'lead_bot.py', 'ua_order/host.py', 'start_safe.py')
 
 TOKEN = re.compile(r'\d{5,}:[A-Za-z0-9_-]{30,}')      # a Telegram bot token
 LONGNUM = re.compile(r'\d{4,}')                        # chat / channel / admin ids, phone numbers
