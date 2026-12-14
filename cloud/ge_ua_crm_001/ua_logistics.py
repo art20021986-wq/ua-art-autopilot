@@ -185,7 +185,7 @@ def queue(db=None):
 
 
 def form_container(order_ids, by, db=None):
-    """«🔓 Сформировать»: первые по очереди принятые машины (1–5) → маршрут № по порядку."""
+    """«🔓 Сформировать»: принятые машины из очереди (1–5) → маршрут № по порядку."""
     ids = [int(i) for i in order_ids]
     if not 0 < len(ids) <= SEATS or len(set(ids)) != len(ids):
         raise Refused('seats')
@@ -193,8 +193,9 @@ def form_container(order_ids, by, db=None):
         waiting = [r['id'] for r in connection.execute(
             'SELECT id FROM orders WHERE accepted_at IS NOT NULL AND container_id IS NULL AND cancelled_at IS NULL '
             'ORDER BY route_no')]
-        if set(ids) != set(waiting[:len(ids)]):
-            raise Refused('queue')  # только первые по очереди (владелец 10.12: «строго по порядку очереди»)
+        if not set(ids) <= set(waiting):
+            raise Refused('queue')  # только принятые и ещё без маршрута; порядок очереди держит экран:
+        # «✕ Убрать» любую машину (нет документов), «➕ Добавить» — следующую по очереди (владелец 10.12)
         cursor = connection.execute('INSERT INTO containers (formed_at, formed_by) VALUES (?, ?)', (now(), str(by)))
         for id_ in ids:
             connection.execute('UPDATE orders SET container_id = ? WHERE id = ?', (cursor.lastrowid, id_))

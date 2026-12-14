@@ -44,9 +44,10 @@ def seed(folder):
 
     cars = [('Toyota Camry 2021', c1, 'kyiv', 'Поти'), ('Honda Accord 2020', c1, 'odesa', 'Рустави'),
             ('Mazda CX-5 2020', c2, 'odesa', 'Батуми'), ('Kia Sportage 2021', c2, 'kyiv', 'Поти')]
+    NAMES = {c1: 'Иван Петренко', c2: 'Андрей Мельник'}
     ids = []
     for n, (car, phone, dest, origin) in enumerate(cars):
-        ids.append(store.create_order(phone, 'x', {'car': car, 'vin': 'JTDBR32E%09d' % (n + 1), 'origin': origin,
+        ids.append(store.create_order(phone, NAMES[phone], {'car': car, 'vin': 'JTDBR32E%09d' % (n + 1), 'origin': origin,
                                                    'dest': dest}, phone))
     store.confirm_payment(ids[0], 'half', m)
     store.confirm_payment(ids[2], 'full', m)

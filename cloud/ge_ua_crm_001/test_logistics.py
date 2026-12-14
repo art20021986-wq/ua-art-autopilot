@@ -88,7 +88,7 @@ class StoreTest(Base):
     def test_container_only_in_queue_order_and_max_seats(self):
         ids = [self.accepted(n) for n in range(7)]
         with self.assertRaises(store.Refused):
-            store.form_container([ids[1]], 'm1')  # не первая по очереди
+            store.form_container([9999], 'm1')  # не из очереди
         with self.assertRaises(store.Refused):
             store.form_container(ids[:6], 'm1')  # больше 5
         number = store.form_container(ids[:5], 'm1')
@@ -266,6 +266,30 @@ class WebTest(Base):
         self.who = 'c2'
         self.call('POST', 'order', {'car': 'Kia K5', 'vin': VIN[3], 'origin': 'Батуми', 'dest': 'odesa'})
         self.assertEqual(self.sent, [])
+
+
+class PagesTest(unittest.TestCase):
+    HERE = Path(__file__).parent
+
+    def test_no_trade_company_on_pages(self):  # владелец 14.12: торговую компанию клиентам не показывать
+        for name in ('logistika.html', 'logistika_work.html'):
+            text = (self.HERE / name).read_text(encoding='utf-8').lower()
+            for word in ('carix', 'carx', 'карикс'):
+                self.assertNotIn(word, text, name)
+
+    def test_pages_use_only_logistics_api(self):
+        for name in ('logistika.html', 'logistika_work.html'):
+            text = (self.HERE / name).read_text(encoding='utf-8')
+            self.assertIn('/api/logistics/', text)
+            self.assertNotIn('http://', text)
+
+    def test_work_page_is_built_from_mockup(self):
+        proto = self.HERE.parent / 'ge_ua_route_001' / 'proto' / 'kabinet_vladelca.html'
+        if not proto.exists():
+            self.skipTest('mockup not in this checkout')
+        import work_page
+        built = work_page.PAGE % (work_page.css(), work_page.EXTRA, work_page.JS)
+        self.assertEqual(built, (self.HERE / 'logistika_work.html').read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':
