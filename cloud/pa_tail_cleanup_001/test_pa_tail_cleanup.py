@@ -35,8 +35,10 @@ class FakeAPI:
 TASKS = [
     {'id': 266084, 'enabled': True, 'state': 'Running', 'command': 'python3.10 /home/Carix/start_safe.py', 'description': ''},
     {'id': 270984, 'command': 'python3.10 -I /home/Carix/uaart_connection_monitor.py', 'description': 'watch'},
-    {'id': 287625, 'description': 'ADVADMIN install 48547505692',
-     'command': "python3.10 /x/advadmin_bootstrap.py --bundle b --run 48547505692 --mode install --plan p --backup ''"},
+    {'id': 287723, 'command': 'python3.10 /x/task_068_ferry_vin/uaart_autocreate.py --loop 300', 'description': ''},
+    {'id': 287779, 'description': 'Home Japan soon install 48745242561',
+     'command': "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/homejapansoon_bootstrap.py "
+                "--bundle b --run 48745242561 --mode install --plan p --backup q"},
 ]
 
 
@@ -55,12 +57,12 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             receipt = c.execute(self.env(Path(temp)), root=Path(temp), api=api)
         self.assertEqual(receipt['status'], 'FINISHED')
-        self.assertEqual(sorted(api.deleted), [287625])
-        self.assertEqual(sorted(api.tasks), [266084, 270984])
+        self.assertEqual(sorted(api.deleted), [287779])
+        self.assertEqual(sorted(api.tasks), [266084, 270984, 287723])
 
     def test_mismatch_kept(self):
         tasks = [dict(t) for t in TASKS]
-        tasks[2]['description'] = 'something else'
+        tasks[3]['description'] = 'something else'
         api = FakeAPI(tasks)
         with tempfile.TemporaryDirectory() as temp, self.assertRaises(c.CleanupError):
             c.execute(self.env(Path(temp)), root=Path(temp), api=api)
