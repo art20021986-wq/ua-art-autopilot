@@ -17,6 +17,9 @@ TEXT = {
     'note': ['Авто, які ми підібрали за вашим запитом. Такі самі повідомлення надходять і у ваш Telegram.',
              'Авто, которые мы подобрали по вашему запросу. Такие же сообщения приходят и в ваш Telegram.',
              'ავტომობილები, რომლებიც თქვენი მოთხოვნით შევარჩიეთ. იგივე შეტყობინებები მოდის თქვენს Telegram-შიც.'],
+    'empty': ['Тут з’являтимуться підібрані авто за вашим запитом.',
+              'Здесь будут появляться подобранные авто по вашему запросу.',
+              'აქ გამოჩნდება თქვენი მოთხოვნით შერჩეული ავტომობილები.'],
     'korea': ['Корея', 'Корея', 'კორეა'], 'japan': ['Японія', 'Япония', 'იაპონია'], 'usa': ['США', 'США', 'აშშ'],
     'bid': ['торги', 'торги', 'ვაჭრობა'], 'km': ['км', 'км', 'კმ'],
     'at': ['АКПП', 'АКПП', 'ავტომატიკა'], 'mt': ['МКПП', 'МКПП', 'მექანიკა'],
@@ -103,16 +106,19 @@ SCRIPT = (
     'el("div","cnf-tags",null,tags(c)),price(c),el("div","cnf-foot",null,[el("span","cnf-time",when(c.created_at)),link])]);'
     'var box=el("div","cnf-card"+(unread?" unread":""),null,[unread?el("span","cnf-dot"):null,photo,inb]);return box;}'
     'function seen(s){return(s&&s.seen_at)||"";}'
-    'function render(){var box=$("cab-notify");if(!box)return;box.textContent="";'
-    'if(!data||!data.notifications||!data.notifications.length)return;var sa=seen(data),'
-    'list=data.notifications,unread=list.filter(function(c){return(c.created_at||"")>sa;}).length;'
+    # data===null → ещё не загрузилось или ошибка (менеджер 403 / без группы 400) → секция спрятана (#cab-notify:empty);
+    # data с пустым списком → клиент есть, авто ещё не присылали → секция с пустым состоянием (контракт части A, п.5).
+    'function render(){var box=$("cab-notify");if(!box)return;box.textContent="";if(!data)return;'
+    'var list=data.notifications||[],sa=seen(data),unread=list.filter(function(c){return(c.created_at||"")>sa;}).length;'
     'var wrap=el("div","cnf"+(open_?" open":""));var left=el("span","cnf-l",t("title"));'
     'if(unread>0)left.appendChild(el("span","cnf-badge",newText(unread)));'
     'var capb=el("button","cnf-cap",null,[left,el("span","cnf-chev","▾")]);capb.type="button";'
     'capb.addEventListener("click",function(){open_=!open_;wrap.classList.toggle("open",open_);maybeSeen(unread);});'
-    'var body=el("div","cnf-body");body.appendChild(el("div","cnf-note",t("note")));'
-    'list.forEach(function(c){body.appendChild(card(c,(c.created_at||"")>sa));});'
-    'wrap.appendChild(capb);wrap.appendChild(body);box.appendChild(wrap);maybeSeen(unread);}'
+    'var body=el("div","cnf-body");'
+    'if(!list.length){body.appendChild(el("p","cnf-note",t("empty")));}'
+    'else{body.appendChild(el("div","cnf-note",t("note")));'
+    'list.forEach(function(c){body.appendChild(card(c,(c.created_at||"")>sa));});}'
+    'wrap.appendChild(capb);wrap.appendChild(body);box.appendChild(wrap);if(list.length)maybeSeen(unread);}'
     'function maybeSeen(unread){if(open_&&unread>0&&!seenCalled){seenCalled=true;post("alerts/my_seen",{}).catch(function(){});}}'
     'function load(){post("alerts/my_notifications",{}).then(function(d){data=d;render();}).catch(function(){});}'
     'function init(){load();if(window.MutationObserver)new MutationObserver(function(){render();})'
