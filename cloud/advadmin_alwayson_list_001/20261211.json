@@ -1,0 +1,40 @@
+{
+  "always_on_count": 4,
+  "mine_count": 0,
+  "run_id": "49312176827",
+  "task_id": "ADVADMIN-ALWAYSON-LIST-20261211",
+  "tasks": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "expiry": null,
+      "id": 266084,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-266084.log",
+      "mine": false
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "expiry": null,
+      "id": 270984,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-270984.log",
+      "mine": false
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "expiry": null,
+      "id": 287723,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-287723.log",
+      "mine": false
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/homejapansoon_bootstrap.py --bundle f4663b3bac8704fe5e2a267b1b5ae17a8a41684db26d7b698c37b2a123d2b09a --run 48745242561 --mode install --plan 94bf8a375bf78f2bfed5bc6a31254174b2d83dede7947b030a33d96647e94850 --backup df39f81fc87aec87ae74a6b114de7ca117eda01410b1e87ae480703ec5fcc648",
+      "enabled": true,
+      "expiry": null,
+      "id": 287779,
+      "logfile": "/user/Carix/files/var/log/alwayson-log-287779.log",
+      "mine": false
+    }
+  ]
+}
