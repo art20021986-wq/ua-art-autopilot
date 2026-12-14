@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-14T17:14:44Z",
+  "created_at": "2026-12-14T17:13:32Z",
+  "expires_at": "2026-12-14T19:03:32Z",
+  "launch_path": "tasks/launch/AUTO-GE-UA-CRM-PREFLIGHT-20261214-R2-20261214T171332Z.json",
+  "launch_sha256": "53bcd1a5bfa884b0023c8e20edd76fdfffbea21180cefdbf555f3b0445acadee",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "ge-ua-crm-preflight-20261214-r2-20261214t171332z",
+  "nonce_reservation_path": "state/autostart_nonces/ge-ua-crm-preflight-20261214-r2-20261214t171332z.json",
+  "nonce_reservation_sha256": "9836478e2ef5ed74e10e06a5fca2714ac761a742bcf8a07716b7f7c64f13446a",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/GE-UA-CRM-PREFLIGHT-20261214-R2.json",
+  "request_sha256": "e4dfd40b02362a063afb619dbfc7d3e4d5603ac8f9a8e48b7816bb8b5b51dabb",
+  "request_subject_sha256": "",
+  "run_id": "49344953991",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "b127481a80d16fa7c712c8acd9d1eda3b8904d1a",
+  "status": "CONSUMED",
+  "task_id": "GE-UA-CRM-PREFLIGHT-20261214-R2"
+}
