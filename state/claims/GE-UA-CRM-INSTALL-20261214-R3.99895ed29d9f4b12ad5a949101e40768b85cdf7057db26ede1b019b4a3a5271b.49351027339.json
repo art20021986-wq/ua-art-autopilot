@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "9d450f08ed1c730597cd923d66252f5cd5b2bce83af7f60f8a6280893fab0c87",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-14T17:51:39Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-14T18:06:14Z",
+  "heartbeat_at": "2026-12-14T18:06:14Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "49351027339",
     "task_id": "GE-UA-CRM-INSTALL-20261214-R3",
@@ -17,7 +18,44 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 846.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 201.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 204.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 211.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -59,10 +97,11 @@
   "production_required": true,
   "production_transaction_id": "tx-49351027339-99895ed29d9f4b12",
   "production_transaction_path": "state/transactions/GE-UA-CRM-INSTALL-20261214-R3.99895ed29d9f4b12ad5a949101e40768b85cdf7057db26ede1b019b4a3a5271b.49351027339.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM-INSTALL-20261214-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "cf9ee9b5fb0254216bb5e9fa7bcce221884cdffc60c9271315df41b616446af7",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GE-UA-CRM-INSTALL-20261214-R3.json",
   "request_sha256": "99895ed29d9f4b12ad5a949101e40768b85cdf7057db26ede1b019b4a3a5271b",
   "resource_locks": [
@@ -85,7 +124,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "f0cb86f04b671bf13fde83b8be26357d044f75be7ae864293d9829f1b5cdf506",
     "file_sha256": {
@@ -105,5 +144,5 @@
       "cloud/ge_ua_crm_001/work_page.py": "1bdacb805488ed1861c575e00497c8c7e718637f117d67229e9d3b58522466b5"
     }
   },
-  "updated_at": "2026-12-14T17:51:39Z"
+  "updated_at": "2026-12-14T18:06:14Z"
 }
