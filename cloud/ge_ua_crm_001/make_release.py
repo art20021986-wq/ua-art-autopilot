@@ -21,10 +21,13 @@ import control_plane as cp  # noqa: E402
 P = 'cloud/ge_ua_crm_001/'
 from release_constants import HEALTH_CHECKS, INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
+# The execution contract accepts only .py modules in dependency_paths (it AST-inspects each).
+# The logistika*.html templates are bundled and integrity-pinned by the transport (deployment_transport.py)
+# via the plan bundle sha256, so they are not declared here.
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
                                 'make_release.py', 'release_constants.py', 'ua_logistics.py', 'ua_logistics_web.py',
-                                'logistika.html', 'logistika_work.html', 'work_page.py')]
+                                'work_page.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py', 'test_logistics.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
