@@ -1,3 +1,7 @@
+SELF-CLIENT-001 — ВЛАДЕЛЕЦ В «👥 Люди → Клиенты» КАК ВСЕ (Картинка 57 «да»), СОБРАН, НЕ УСТАНОВЛЕН (session_012KEXabKPdWuLTeiMJzU7up, 15.12 ~11:40Z):
+- Пакет cloud/self_client_001 (8d09672cd): якорные обратимые правки ua_cab_people.py (clients(own), own_client), ua_lot_alerts_web.py (own = реальный смотрящий), ua_auction_web.py (act_as/current_client: свой номер → свой клиентский логин). 32 теста PASS на живых файлах и на несённых HIDEBLOCKED/SHARE-PREVIEW.
+- Координатор (вариант A): весь блок cabinet/act_as (пункт 3 + «вход 1:1» Картинка 2) теперь мой; опора — ветка claude/cabinet-as-001 от aZuB5 (переделать ua_lot_alerts_web на якоря). Установка — по отмашке координатора после слота США/Канады и «да» владельца в его чате; вход 1:1 не собирать до его команды.
+
 GE-UA-CRM-003 — УСТАНОВЛЕН НА ЖИВОЙ САЙТ ✅ (session_012KEXabKPdWuLTeiMJzU7up, 15.12 08:29Z, R3 run 49493906536):
 - Владелец «да» на Картинки 55/56/57. На сайте: слой «Мій кабінет» v2 синий/золото (kabinet.html 700b3701), «‹ Мой кабинет» на logistika_work.html (1bb2485f); при «👁 Ви дивитеся як» — клиентский вид. Квитанция: production/live_verify PASS, CRM и защищённые файлы без изменений, бот 266084 running.
 - R2 (run 49448210675) упал: PATCH паузы бота → HTTP 403; сайт и бот не тронуты (проба GE-UA-CRM3-PROBE-20261215). Хвост always-on 288431 (триггер CRM-002 R2, зациклен «Starting») удалён PATAIL-CLEANUP-20261215; после этого R3 прошёл.
