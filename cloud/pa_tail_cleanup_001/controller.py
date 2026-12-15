@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 14.12, cancelled TURBO post probe run 49322847979).
+"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 15.12, GE-UA-CRM-002 R2 install run 49434498867).
 
 The account's always-on list holds, besides the CRM bot (266084), the connection monitor (270984) and the live
-autocreate loop (287723), one task left by the cancelled TURBO post run: 288323 (TURBO post probe 49322847979, created
-by the turbo transport before the GitHub run was cancelled by the owner — cancellation interrupts the transport before
-its own DELETE, so the probe is left enabled, holding the account's always-on slot and able to send the post late,
-against the owner's cancel). The task is fetched, compared exactly with the pinned description and command markers,
-deleted only on a match, and checked to be gone. Deleting the always-on task frees the slot and stops the late send; it
-does NOT touch any file or the production site/CRM. Nothing else is touched: no other task. Same proven path used on
-11.12 to remove 287625 and on 14.12 to remove 287779.
+autocreate loop (287723), one task left by the GE-UA-CRM-002 R2 install: 288431 («logistics entry install
+49434498867»). That run failed on an HTTP 502 before the transport's own DELETE, so the trigger stayed enabled and keeps
+restarting («Starting»); read-only probe GE-UA-CRM3-PROBE-20261215 showed it. Its transaction was already reconciled
+(#3730) and its pages are live. The task is fetched, compared exactly with the pinned description and command markers,
+deleted only on a match, and checked to be gone; the three kept tasks must still be listed and the bot running.
+Exactly one target id, never one of the kept ids (checked before any request). No file, site or CRM change.
+Same proven path used on 11.12 (287625) and 14.12 (287779, 288323).
 """
 import hashlib
 import json
@@ -23,7 +23,7 @@ PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = (BOT_ID, 270984, 287723)
 TARGETS = {
-    288323: ('TURBO post probe 49322847979', '/turbopost_bootstrap.py', '--run 49322847979'),
+    288431: ('logistics entry install 49434498867', '/logist2_bootstrap.py', '--run 49434498867 --mode install'),
 }
 
 
@@ -55,10 +55,18 @@ def matches(task, pinned):
     return task.get('description') == description and script in command and args in command
 
 
+def guard():
+    """Exactly one pinned target, never a kept task — refused before any request."""
+    if len(TARGETS) != 1 or set(TARGETS) & set(KEEP) or set(KEEP) != {266084, 270984, 287723}:
+        raise CleanupError('TARGET_GUARD')
+
+
 def clean(api):
+    guard()
     result = {}
     for task_id, pinned in TARGETS.items():
-        assert task_id not in KEEP
+        if task_id in KEEP:
+            raise CleanupError('TARGET_GUARD')
         status, body = api.request('GET', 'always_on/%d/' % task_id, allowed=(200, 404))
         if status == 404:
             result[task_id] = 'already_gone'
@@ -93,7 +101,9 @@ def execute(env, *, root=None, api=None):
     request_sha, run_id = validate_identity(env, root)
     api = api or API(env.get('PYTHONANYWHERE_API_TOKEN', ''))
     result = clean(api)
-    ok = all(result[t] in ('deleted', 'already_gone') for t in TARGETS) and result['bot']['enabled'] is True
+    ok = (all(result[t] in ('deleted', 'already_gone') for t in TARGETS) and result['bot']['enabled'] is True
+          and str(result['bot']['state']).lower() == 'running' and set(KEEP) <= set(result['remaining_ids'])
+          and not set(TARGETS) & set(result['remaining_ids']))
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, 'result': {str(k): v for k, v in result.items()}}))
