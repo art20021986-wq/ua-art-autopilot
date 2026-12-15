@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/PATAIL-CLEANUP-20261215.c6f2ac3917048288e87550478a6ac518eb16119a3415172f2d11a29efce28720.json",
+  "autostart_ledger_sha256": "c3a02ca15513c8394ac2080987223a2bf04cf0168fff15999e10b9dca4333ca2",
+  "autostart_source_commit": "afaf9df30e2a781b36e527ece75c56313975e806",
+  "created_at": "2026-12-15T07:49:03Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-15T07:49:03Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "49491065713",
+    "task_id": "PATAIL-CLEANUP-20261215",
+    "task_sha256": "c6f2ac3917048288e87550478a6ac518eb16119a3415172f2d11a29efce28720"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-5f94da074fb6dca6-c507644799e1ce68",
+  "receipt_path": "state/receipts/PATAIL-CLEANUP-20261215.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/PATAIL-CLEANUP-20261215.json",
+  "request_sha256": "c6f2ac3917048288e87550478a6ac518eb16119a3415172f2d11a29efce28720",
+  "resource_locks": [
+    "PATH_SCOPE:5f94da074fb6dca6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "3dc7c545585078f453f51d8a3bdd703a9fa20dd4",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-15T07:49:03Z"
+}
