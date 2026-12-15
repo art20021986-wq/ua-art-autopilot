@@ -22,14 +22,7 @@ def request(day):
     task = 'PATAIL-CLEANUP-' + day
     value = {
         'ai_requested': False, 'changed_paths': [P + day + '.json'], 'complexity': 1, 'control_plane_version': 'TASK107-R2',
-        'description': 'Remove one leftover always-on task that holds the PA always-on slot (coordinator 14.12): 288323 '
-                       '(TURBO post probe 49322847979, left enabled after the owner cancelled the TURBO GitHub run — '
-                       'cancellation interrupts the transport before its own DELETE — so it holds the slot and could send '
-                       'the post late against the cancel). The controller GETs the task, checks id, description and command '
-                       'against the pinned values, DELETEs only on an exact match, then GETs again for 404. Deleting the '
-                       'always-on task frees the slot and stops the late send; it does not touch any file or the live site. '
-                       'No other task, no CRM bot (266084), monitor (270984) or autocreate loop (287723), no file, site or '
-                       'CRM change.',
+        'description': 'Remove one leftover always-on task (coordinator 15.12): 288431 (logistics entry install 49434498867 — the GE-UA-CRM-002 R2 install trigger, left enabled after that run failed on HTTP 502 before its own DELETE; it keeps restarting in Starting, seen by the read-only probe GE-UA-CRM3-PROBE-20261215). The controller refuses unless exactly one target is pinned and none of the kept tasks is targeted, GETs the task, checks id, description and command against the pinned values, DELETEs only on an exact match, then GETs again for 404 and checks that the CRM bot (266084) is running and the monitor (270984) and autocreate loop (287723) are still listed. No other task, no file, site or CRM change.',
         'execution': {'controller_path': P + 'controller.py', 'controller_sha256': sha(P + 'controller.py'),
                       'dependency_paths': DEPENDENCIES, 'evidence_paths': [P + day + '.json', 'state/receipts/%s.json' % task],
                       'file_sha256': {f: sha(f) for f in DEPENDENCIES + TESTS}, 'production_required': False,
