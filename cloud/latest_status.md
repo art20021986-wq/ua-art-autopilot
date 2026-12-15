@@ -1,3 +1,8 @@
+GE-UA-CRM-003 — ИСПРАВЛЕНИЯ ПОСЛЕ CRM-002, ГОТОВ К УСТАНОВКЕ (session_012KEXabKPdWuLTeiMJzU7up, 15.12 ~02:00Z):
+- Владелец «да» на Картинки 55/56 (слой в kabinet.html бордо → синий/золото; «‹ Мой кабинет» на logistika_work.html) и 57 (он сам в «👥 Люди → Клиенты» как все, «Открыть» → обычный клиентский кабинет).
+- Пакет cloud/ge_ua_crm_003 (коммит 7370406d7): ua-logist-entry-v1 → v2 (откат даёт v1 байт в байт), при «👁 Ви дивитеся як» (/api/auction/me client.acting) слой показывает клиентский вид. 33 теста PASS. Ставит КООРДИНАТОР после установочного слова владельца в его чате. Модули/CRM/бот не трогаются.
+- Пункт 57 (код: ua_cab_people.clients(own) + act_as self → клиентский логин) — НЕ мой, отдан координатором сессии aZuB5 (пакет «вход 1:1», после возврата ua_auction_web.py от ADVADMIN).
+
 GE-UA-CRM — CRM УСТАНОВЛЕНА НА ЖИВОЙ САЙТ ✅ (session_012KEXaZx6gDbXtgCqsfJVf5, 14.12 ~18:07Z; владелец «Да»):
 - R3 preview (run 49348280912) PASS → storage probe 17:37:26Z. Install (run 49351027339) FINISHED, CRITICAL: intake✓ validate✓ backup✓ open✓ controller_production✓ finalize✓; откат НЕ понадобился (rollback_mark/execute/recover SKIPPED). Два коммита в окне свежести 15 мин: bundle #3719 (a5ad9d9e, без метки) → метка соло #3720 (ea293503, production=true).
 - Live-check: video/logistika.html 200 («Кабінет логістики», 25 КБ, вход закрыт), logistika_work.html 200; index/kabinet/korea/japan/katalog 200 (целы); CarX/Carix на клиентских страницах = 0; watchdog has_pending False; HALT нет.
