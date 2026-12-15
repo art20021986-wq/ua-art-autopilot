@@ -1,0 +1,63 @@
+<style id="ua-logist-entry-v2-css">
+main.cab h1.lgx-h1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lgx-btn{flex:none;display:inline-block;background:linear-gradient(#f7c65a,#f2b544);color:#0b1524!important;border:0;border-radius:14px;padding:9px 14px;font:800 14px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;text-decoration:none;letter-spacing:0}
+.lgx-tw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.lgx-tw>div{border-radius:18px;padding:12px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;flex-direction:column;background:#13233a;border:1px solid #2c3d5e;color:#e8edf5}
+.lgx-b{border:2px solid #f2b544!important;position:relative}
+.lgx-tw h4{margin:0 0 6px;font-size:15px;line-height:1.25;color:#fff}.lgx-tw p{margin:0 0 8px;font-size:12.5px;line-height:1.35;flex:1;color:#c9d3e3}.lgx-tw p b{color:#f2b544}
+.lgx-tw a{display:block;text-align:center;border-radius:12px;padding:9px 4px;font:800 13.5px Arial,sans-serif;text-decoration:none;background:#f2b544;color:#0b1524!important}
+.lgx-beta{background:#f2b544;color:#0b1524;font:800 10px Arial,sans-serif;padding:2px 6px;border-radius:6px;letter-spacing:.1em}
+.lgx-new{position:absolute;top:-11px;right:10px;background:#22c55e;color:#04210f;font:800 11px Arial,sans-serif;padding:2px 8px;border-radius:9px}
+.lgx{margin:0 0 16px;border-radius:22px;background:#13233a;color:#e8edf5;padding:16px;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;border:1px solid #f2b544}
+.lgx h3{margin:0 0 2px;font:800 18px -apple-system,Segoe UI,Roboto,Arial,sans-serif;letter-spacing:.06em;color:#f2b544}.lgx .lgx-s{font-size:12px;letter-spacing:.18em;color:#9fb0c8;margin-bottom:12px}
+.lgx-n{background:#0f1c30;border:1px solid #2c3d5e;border-radius:16px;padding:10px 12px;margin-bottom:12px}.lgx-n b.h{font-size:16px;color:#fff}
+.lgx-p{float:right;background:#f2b544;color:#0b1524;border-radius:10px;font:800 12px Arial,sans-serif;padding:3px 8px}
+.lgx-i{border-left:4px solid #f2b544;background:#13233a;border-radius:10px;padding:7px 9px;margin-top:8px;font-size:13.5px;font-weight:600;color:#e8edf5}.lgx-i small{display:block;color:#9fb0c8;font-weight:400;margin-top:3px}
+.lgx-c{border-radius:14px;overflow:hidden;border:1px solid #2c3d5e;background:#0f1c30}.lgx-ch{color:#f2b544;font:800 12.5px Arial,sans-serif;letter-spacing:.08em;padding:8px 10px}
+.lgx-r{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #22324e;font-size:14.5px;font-weight:700;color:#fff}.lgx-r span{flex:1}.lgx-r small{display:block;font-weight:400;color:#9fb0c8;font-size:12.5px}
+.lgx-t{border:1px solid #f2b544;color:#f2b544;border-radius:10px;font:800 12px Arial,sans-serif;padding:3px 8px;font-style:normal;white-space:nowrap}
+.lgx-go{display:block;text-align:center;background:linear-gradient(#f7c65a,#f2b544);border-radius:14px;padding:12px;font:800 16px Arial,sans-serif;margin-top:10px;text-decoration:none;color:#0b1524!important}
+</style>
+<script id="ua-logist-entry-v2-js">(function(){"use strict";
+/* GE-UA-CRM-002: «Мій кабінет» ⇄ кабинет логистики. Клиент — плитка доставки, уведомления и авто (картинка 54);
+   владелец и менеджеры — кнопка «Кабинет владельца ›». Без входа — ничего. */
+var API="/api/logistics/my",PAGE="/video/logistika.html",WORK="/video/logistika_work.html",D=null;
+var T={btn:["Кабінет логістики ›","Кабинет логистики ›","ლოჯისტიკის კაბინეტი ›"],own:["Кабінет власника ›","Кабинет владельца ›","მფლობელის კაბინეტი ›"],
+ s1:["🔎 Автопошук авто","🔎 Автопоиск авто","🔎 ავტოს ძიება"],s1t:["Підберемо під ваш запит будь-який автомобіль з усіх аукціонів.","Подберём под ваш запрос любой автомобиль со всех аукционов.","მოვძებნით ნებისმიერ ავტომობილს ყველა აუქციონიდან."],
+ s1b:["🔎 Знайти авто","🔎 Найти авто","🔎 ავტოს პოვნა"],s2:["Мультимодальна доставка авто з Грузії в Україну","Мультимодальная доставка авто из Грузии в Украину","ავტოს მულტიმოდალური მიწოდება საქართველოდან უკრაინაში"],
+ s2t:["до Одеси · ⏱ ≈ 13–19 днів","до Одессы · ⏱ ≈ 13–19 дней","ოდესამდე · ⏱ ≈ 13–19 დღე"],s2b:["📝 Оформити доставку","📝 Оформить доставку","📝 მიწოდების გაფორმება"],nw:["НОВЕ","НОВОЕ","ახალი"],
+ h:["КАБІНЕТ ЛОГІСТИКИ","КАБИНЕТ ЛОГИСТИКИ","ლოჯისტიკის კაბინეტი"],hs:["ДОСТАВКА З ГРУЗІЇ В УКРАЇНУ","ДОСТАВКА ИЗ ГРУЗИИ В УКРАИНУ","მიწოდება საქართველოდან უკრაინაში"],
+ n:["🔔 Сповіщення","🔔 Уведомления","🔔 შეტყობინებები"],nn:["нових","новых","ახალი"],tg:["також у вашій Telegram-групі","также в вашей Telegram-группе","ასევე თქვენს Telegram-ჯგუფში"],
+ cars:["МОЇ АВТО · ДОСТАВКА","МОИ АВТО · ДОСТАВКА","ჩემი ავტო · მიწოდება"],st:["етап %n з 9","этап %n из 9","ეტაპი %n / 9"],go:["📍 Відстежити маршрут онлайн ›","📍 Отследить маршрут онлайн ›","📍 მარშრუტის თვალყურის დევნება ›"],
+ w_new:["заявка","заявка","განაცხადი"],w_paid:["оплачено","оплачено","გადახდილია"],w_acc:["прийнято","принято","მიღებულია"],w_way:["в дорозі","в пути","გზაშია"],w_ok:["готово","готово","მზადაა"],
+ odesa:["Одеса","Одесса","ოდესა"],kyiv:["Київ","Киев","კიევი"],
+ "Поти":["Поті","Поти","ფოთი"],"Батуми":["Батумі","Батуми","ბათუმი"],"Рустави":["Руставі","Рустави","რუსთავი"],
+ stages:[["Прийняли авто","Завантаження в контейнер, Поті","Поті → Батумі","Пором Батумі → Варна","Варна: вивантаження, завантаження на контейнеровоз","Варна → Одеса","Митниця, Одеса","Вивантаження на спецмайданчику","Розкриття контейнера"],
+  ["Приняли авто","Загрузка в контейнер, Поти","Поти → Батуми","Паром Батуми → Варна","Варна: выгрузка, погрузка на контейнеровоз","Варна → Одесса","Таможня, Одесса","Выгрузка на спецплощадке","Раскрытие контейнера"],
+  ["ავტო მიღებულია","კონტეინერში ჩატვირთვა, ფოთი","ფოთი → ბათუმი","ბორანი ბათუმი → ვარნა","ვარნა: გადმოტვირთვა, კონტეინერმზიდზე","ვარნა → ოდესა","საბაჟო, ოდესა","გადმოტვირთვა სპეცმოედანზე","კონტეინერის გახსნა"]],
+ n_created:["📝 %c — заявку створено","📝 %c — заявка создана","📝 %c — განაცხადი შექმნილია"],n_paid:["💳 Оплату отримано · ваш номер маршруту %r","💳 Оплата получена · ваш номер маршрута %r","💳 გადახდა მიღებულია · მარშრუტი %r"],
+ n_paid2:["💳 %c · %r — 2-гу половину отримано","💳 %c · %r — 2-я половина получена","💳 %c · %r — მე-2 ნახევარი მიღებულია"],n_accepted:["✅ %c · %r — авто прийнято","✅ %c · %r — авто принято","✅ %c · %r — ავტო მიღებულია"],
+ n_stage:["%c · %r — етап %n «%s» пройдено","%c · %r — этап %n «%s» пройден","%c · %r — ეტაპი %n «%s» გავლილია"],n_ready:["✅ %c · %r — авто готове","✅ %c · %r — авто готово","✅ %c · %r — ავტო მზადაა"]};
+var MON=[["січ","лют","бер","кві","тра","чер","лип","сер","вер","жов","лис","гру"],["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],["იან","თებ","მარ","აპრ","მაი","ივნ","ივლ","აგვ","სექ","ოქტ","ნოე","დეკ"]];
+function L(){var l=document.documentElement.lang;return l==="ru"?1:l==="ka"?2:0;}
+function t(k){return T[k]?T[k][L()]:k;}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function when(iso){var d=new Date(iso);return d.getDate()+" "+MON[L()][d.getMonth()]+", "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
+function note(f){var a=f.args||{},k=T["n_"+f.kind]?"n_"+f.kind:"n_stage";return t(k).replace("%c",a.car||"").replace("%r",a.route||"").replace("%n",a.stage||"").replace("%s",a.stage?T.stages[L()][a.stage-1]:"");}
+function word(c){return c.ready_at?t("w_ok"):c.container&&c.container.stage>=2?t("w_way"):c.accepted_at?t("w_acc"):c.route?t("w_paid"):t("w_new");}
+function clear(){Array.prototype.forEach.call(document.querySelectorAll(".lgx-x"),function(e){e.remove();});}
+function draw(){clear();if(!D)return;var h1=document.querySelector("main.cab h1"),me=document.querySelector(".cab-me");if(!h1||!me)return;
+ var b=document.createElement("a");b.className="lgx-btn lgx-x";b.href=D.staff&&!(D.cars||[]).length?WORK:PAGE;b.textContent=D.staff&&!(D.cars||[]).length?t("own"):t("btn");h1.classList.add("lgx-h1");h1.appendChild(b);
+ if(D.staff&&!(D.cars||[]).length)return;
+ var cars=D.cars||[],feed=D.feed||[],fresh=feed.filter(function(x){return!x.seen;}).length,h='<div class="lgx-tw lgx-x"><div class="lgx-a"><h4>'+t("s1")+'</h4><p>'+t("s1t")+'</p><a href="#cab-search" data-lgx="search">'+t("s1b")+'</a></div>'+
+  '<div class="lgx-b"><span class="lgx-new">'+t("nw")+'</span><h4>'+t("s2")+' <span class="lgx-beta">BETA</span></h4><p><b style="font-size:17px">≈ 1 700 $</b><br>'+t("s2t")+'</p><a href="'+PAGE+'#order">'+t("s2b")+'</a></div></div>';
+ if(cars.length||feed.length){h+='<div class="lgx lgx-x"><h3>'+t("h")+'</h3><div class="lgx-s">'+t("hs")+'</div>';
+  if(feed.length)h+='<div class="lgx-n"><b class="h">'+t("n")+'</b>'+(fresh?'<span class="lgx-p">'+fresh+' '+t("nn")+'</span>':'')+feed.slice(0,2).map(function(f){return '<div class="lgx-i">'+esc(note(f))+'<small>'+esc(when(f.at))+' · '+t("tg")+'</small></div>';}).join("")+'</div>';
+  if(cars.length)h+='<div class="lgx-c"><div class="lgx-ch">'+t("cars")+' · '+cars.length+'</div>'+cars.map(function(c){var pc=Math.round(100*c.paid/c.price);
+   return '<div class="lgx-r"><span>'+esc(c.car)+'<small>'+esc((c.route?c.route+" · ":"")+t(c.origin)+" → "+t(c.dest==="kyiv"?"kyiv":"odesa")+(c.stage?" · "+t("st").replace("%n",c.stage):"")+" · "+pc+" %")+'</small></span><i class="lgx-t">'+word(c)+'</i></div>';}).join("")+'</div>';
+  h+='<a class="lgx-go" href="'+PAGE+'">'+t("go")+'</a></div>';}
+ me.insertAdjacentHTML("afterend",h);}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('[data-lgx="search"]');if(!a)return;var s=document.getElementById("cab-search");if(s){e.preventDefault();s.scrollIntoView({behavior:"smooth"});}});
+function get(u){return fetch(u,{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.ok?r.json():null;});}
+function init(){Promise.all([get(API),get("/api/auction/me").catch(function(){return null;})]).then(function(x){var d=x[0];if(!d)return;if(x[1]&&x[1].client&&x[1].client.acting)d.staff=false;D=d;draw();}).catch(function(){});
+ if(window.MutationObserver)new MutationObserver(function(){draw();}).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
