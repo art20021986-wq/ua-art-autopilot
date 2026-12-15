@@ -70,15 +70,13 @@
   "production_required": true,
   "production_transaction_id": "tx-49448210675-4a20f62ccfdb02ff",
   "production_transaction_path": "state/transactions/GE-UA-CRM3-INSTALL-20261215-R2.4a20f62ccfdb02ffa71fa75a029ba1efada38a6b46578b8b71cfa46314226e82.49448210675.json",
-  "production_transaction_status": "ROLLING_BACK",
+  "production_transaction_status": "ROLLED_BACK",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM3-INSTALL-20261215-R2.json",
   "receipt_validation_status": "PENDING",
   "request_path": "tasks/requests/GE-UA-CRM3-INSTALL-20261215-R2.json",
   "request_sha256": "4a20f62ccfdb02ffa71fa75a029ba1efada38a6b46578b8b71cfa46314226e82",
-  "resource_locks": [
-    "CRM_DB"
-  ],
+  "resource_locks": [],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "f5cbd7c71db2f7eb6ade68aa4327632cbeb09afd",
   "storage_preflight": {
@@ -96,7 +94,9 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "ROLLED_BACK",
+  "reconciled_at": "2026-12-15T06:23:40Z",
+  "reconcile_evidence_path": "state/crm3_reconcile_history/49448210675/49448210675.claim-finalize.json",
   "trusted_package": {
     "controller_sha256": "4f52dced035faa8f3b52b8087d59ab0cbd16702ba7556feeaf901ccee57b66c9",
     "file_sha256": {

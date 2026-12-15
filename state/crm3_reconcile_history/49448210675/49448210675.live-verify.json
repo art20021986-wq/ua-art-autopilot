@@ -1,0 +1,23 @@
+{
+  "schema_version": "UA-ART-CRM3-LIVEVERIFY-1",
+  "verified_at": "2026-12-15T06:23:00Z",
+  "verified_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "live_source_environment": "production",
+  "pages_http_200": [
+    "https://www.uaart.com.ua/video/kabinet.html",
+    "/video/logistika.html",
+    "/video/logistika_work.html",
+    "/video/korea.html",
+    "/video/japan.html",
+    "/video/katalog.html",
+    "/video/index.html"
+  ],
+  "live_sha256": {
+    "video/kabinet.html": "34f86705d0b511ab47aae4b7a33fdbdc2fc7605991025d83a66d1537e1a729a1",
+    "video/logistika.html": "14198d94ea764cc2f46c910c3f0e55152ae56bcce32d989d9c023f0fc80f528f",
+    "video/logistika_work.html": "e36f652fa0d106b1f96c2061c8facb6cab7e8648b30f9c0d945be50347df0cfd"
+  },
+  "equals_installed_state": "GE-UA-CRM-002 (plan.after CRM-002: kabinet 34f86705..., logistika 14198d94..., logistika_work e36f652f... — байт-в-байт совпадает)",
+  "crm3_target_absent": "Слой входа на kabinet.html = ua-logist-entry-v1 (старый, CRM-002), НЕ v2 navy/gold; на logistika_work.html нет кнопки «‹ Мій кабінет». Цель CRM-003 (Картинки 55/56) на живом сайте отсутствует.",
+  "meaning": "Установка GE-UA-CRM3-INSTALL-20261215-R2 (run 49448210675) НЕ записала на сайт ничего: все страницы байт-в-байт равны ранее установленному состоянию CRM-002. 403 PythonAnywhere упал на самой записи, файлы не менялись. Страницы целы, все 200."
+}

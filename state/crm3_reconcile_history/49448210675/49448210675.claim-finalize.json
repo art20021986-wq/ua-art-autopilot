@@ -1,0 +1,11 @@
+{
+  "applied_at": "2026-12-15T06:23:40Z",
+  "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "what": "Завершение разбора: claim.task_execution_status BLOCKED_ROOT_CAUSE -> ROLLED_BACK и production_transaction_status ROLLING_BACK -> ROLLED_BACK, чтобы отпустить замок ресурса CRM_DB. Нетерминальный claim держал замок (resource_locks=[CRM_DB]) и заблокировал бы следующую задачу (RESOURCE_BUSY), включая read-only пробу CRM-003.",
+  "authorized_by": "owner «Снимай стоп» в чате координатора 2026-12-15 (закрытие неудачной установки целиком, замок освобождается вместе со снятием стопа — правило 21 + урок CRM-002)",
+  "from": "BLOCKED_ROOT_CAUSE",
+  "to": "ROLLED_BACK",
+  "resource_lock_released": "CRM_DB",
+  "task_id": "GE-UA-CRM3-INSTALL-20261215-R2",
+  "run_id": "49448210675"
+}
