@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "222af5fcf3c09a9e6fae591fd03d07d7bd2b230941d288d91639d5556312c68d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-15T02:57:23Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 49448210675",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "e433ca2cf8a58524"
+    }
+  ],
   "heartbeat_at": "2026-12-15T02:45:42Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -85,7 +96,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "4f52dced035faa8f3b52b8087d59ab0cbd16702ba7556feeaf901ccee57b66c9",
     "file_sha256": {
@@ -102,5 +113,5 @@
       "cloud/ge_ua_crm_003/work_page.py": "ec3159964689805c06ce140a672a6979f8fa7b9affb4bd090da33dfdb573d20d"
     }
   },
-  "updated_at": "2026-12-15T02:50:57Z"
+  "updated_at": "2026-12-15T02:57:23Z"
 }
