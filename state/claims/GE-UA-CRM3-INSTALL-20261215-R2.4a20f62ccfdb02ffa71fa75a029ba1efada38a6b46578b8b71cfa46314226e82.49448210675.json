@@ -1,0 +1,117 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GE-UA-CRM3-INSTALL-20261215-R2.4a20f62ccfdb02ffa71fa75a029ba1efada38a6b46578b8b71cfa46314226e82.json",
+  "autostart_ledger_sha256": "25e518fac37eff1b408cc5ee97795dcad939c99d2bf4c4b7fd792697420b1ff2",
+  "autostart_source_commit": "fa9bb2abd3bbcc600522ae7d90a4fd3716d818b7",
+  "created_at": "2026-12-15T02:39:22Z",
+  "critical_gate_evidence_sha256": "222af5fcf3c09a9e6fae591fd03d07d7bd2b230941d288d91639d5556312c68d",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-15T02:57:23Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 49448210675",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "e433ca2cf8a58524"
+    }
+  ],
+  "heartbeat_at": "2026-12-15T02:45:42Z",
+  "heartbeat_sequence": 7,
+  "identity": {
+    "run_id": "49448210675",
+    "task_id": "GE-UA-CRM3-INSTALL-20261215-R2",
+    "task_sha256": "4a20f62ccfdb02ffa71fa75a029ba1efada38a6b46578b8b71cfa46314226e82"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 40.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 75.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 76.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 73.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-49448210675-4a20f62ccfdb02ff",
+  "production_transaction_path": "state/transactions/GE-UA-CRM3-INSTALL-20261215-R2.4a20f62ccfdb02ffa71fa75a029ba1efada38a6b46578b8b71cfa46314226e82.49448210675.json",
+  "production_transaction_status": "ROLLED_BACK",
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/GE-UA-CRM3-INSTALL-20261215-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GE-UA-CRM3-INSTALL-20261215-R2.json",
+  "request_sha256": "4a20f62ccfdb02ffa71fa75a029ba1efada38a6b46578b8b71cfa46314226e82",
+  "resource_locks": [],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "f5cbd7c71db2f7eb6ade68aa4327632cbeb09afd",
+  "storage_preflight": {
+    "age_seconds": 562.926,
+    "allowed": true,
+    "evidence_path": "state/storage/GE-UA-CRM3-INSTALL-20261215-R2.json",
+    "evidence_sha256": "61f2a7e1c8d8251fc421a3885bd1ee0cd60bd7c9394c0fffc3f4cc724f19572a",
+    "free_bytes": 14914096640,
+    "heavy": true,
+    "measured_at": "2026-12-15T02:31:42.386677+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 57.38829531428571
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "ROLLED_BACK",
+  "reconciled_at": "2026-12-15T06:23:40Z",
+  "reconcile_evidence_path": "state/crm3_reconcile_history/49448210675/49448210675.claim-finalize.json",
+  "trusted_package": {
+    "controller_sha256": "4f52dced035faa8f3b52b8087d59ab0cbd16702ba7556feeaf901ccee57b66c9",
+    "file_sha256": {
+      "cloud/ge_ua_crm_003/candidate_builder.py": "8e77ca17830f784b4313cfc01d7180f84da36be31e694987419e14ca5fae30e3",
+      "cloud/ge_ua_crm_003/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/ge_ua_crm_003/deployment_bootstrap.py": "894f50cf5fe205374e16aacbdc5a010d8f9b032244a0d5572635516eba0dfe86",
+      "cloud/ge_ua_crm_003/deployment_remote.py": "1f636a2c9b10a667d183fe083725fbaa3a0868636cb9ffaa2d92363d49608592",
+      "cloud/ge_ua_crm_003/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/ge_ua_crm_003/deployment_transport.py": "0d2e9c802c645f6b8d8d838abe47c42382c8d61f836c112c947b8e88dd9e0611",
+      "cloud/ge_ua_crm_003/make_release.py": "d0d32543cee6cacdedda50805cdc8a6394f49d63fbb5240f03eb8803ae0cb942",
+      "cloud/ge_ua_crm_003/release_constants.py": "3c0e01af91467568e6230dca98d985e2df988d217d28af166c1d54fefcc2c847",
+      "cloud/ge_ua_crm_003/test_deployment.py": "49ecfe9c9369b85102fa62745e02b27148d07f9c8f288d9f4994277c5c8ab277",
+      "cloud/ge_ua_crm_003/test_release.py": "7649c3d9e0100a9a0072f0eeed5df0356a7e4f432650709200f024ede6e52e46",
+      "cloud/ge_ua_crm_003/work_page.py": "ec3159964689805c06ce140a672a6979f8fa7b9affb4bd090da33dfdb573d20d"
+    }
+  },
+  "updated_at": "2026-12-15T02:57:23Z"
+}

@@ -1,0 +1,17 @@
+{
+  "bot_running": true,
+  "evidence_path": "cloud/ge_ua_crm3_probe_001/20261215.json",
+  "live_source_environment": "production",
+  "production_required": false,
+  "request_sha256": "549f59affad8705ca315f4cf6999ae182513f5ee30c5ce6be2e9cbd09ae20eda",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "49479400637",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GE-UA-CRM3-PROBE-20261215",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

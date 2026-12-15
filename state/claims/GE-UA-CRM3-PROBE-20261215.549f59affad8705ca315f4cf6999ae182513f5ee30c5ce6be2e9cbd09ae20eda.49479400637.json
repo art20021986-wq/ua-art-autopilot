@@ -1,0 +1,54 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GE-UA-CRM3-PROBE-20261215.549f59affad8705ca315f4cf6999ae182513f5ee30c5ce6be2e9cbd09ae20eda.json",
+  "autostart_ledger_sha256": "cff71f04a764bb5f5396cff9aa923532eab1fc2f327a469c4f4d9070e3a37437",
+  "autostart_source_commit": "9f04d4db47d6621bb81267a8034d1d89c41ea8a7",
+  "created_at": "2026-12-15T06:29:48Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-15T06:31:17Z",
+  "heartbeat_at": "2026-12-15T06:31:17Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "49479400637",
+    "task_id": "GE-UA-CRM3-PROBE-20261215",
+    "task_sha256": "549f59affad8705ca315f4cf6999ae182513f5ee30c5ce6be2e9cbd09ae20eda"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/GE-UA-CRM3-PROBE-20261215.json",
+  "receipt_sha256": "d7235e241616c4da734a5aba39559335c8a7d9d83df7c6e30a83ea7dd308321d",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/GE-UA-CRM3-PROBE-20261215.json",
+  "request_sha256": "549f59affad8705ca315f4cf6999ae182513f5ee30c5ce6be2e9cbd09ae20eda",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "534c925cb4d0b1b8ef586cbad43f62ba0e537049",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 90504015872,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 41.597
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "7c0d820f7248c835d0818900bfbcab4049afb1871bcaa7332423d8c2914d3c26",
+    "file_sha256": {
+      "cloud/ge_ua_crm3_probe_001/make_request.py": "c08fd43939069330103ef8ad0816333b939b3ab4fb08e7f03005a2f30464a845",
+      "cloud/ge_ua_crm3_probe_001/test_probe.py": "e2a835a81b7ebc05391c4ea4a18ffa6d412cd889b9b3441ee244007910b6d143"
+    }
+  },
+  "updated_at": "2026-12-15T06:31:17Z"
+}

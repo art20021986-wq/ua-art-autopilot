@@ -1,0 +1,118 @@
+{
+  "probe": {
+    "always_on": {
+      "count": 4,
+      "tasks": [
+        {
+          "deploy_trigger": false,
+          "description": "",
+          "enabled": true,
+          "id": 266084,
+          "state": "Running"
+        },
+        {
+          "deploy_trigger": false,
+          "description": "UA ART site connection watch — read-only — 5 min",
+          "enabled": true,
+          "id": 270984,
+          "state": "Running"
+        },
+        {
+          "deploy_trigger": false,
+          "description": "UAART autocreate hourly",
+          "enabled": true,
+          "id": 287723,
+          "state": "Running"
+        },
+        {
+          "deploy_trigger": true,
+          "description": "logistics entry install 49434498867",
+          "enabled": true,
+          "id": 288431,
+          "state": "Starting"
+        }
+      ]
+    },
+    "bot": {
+      "command_matches": true,
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    "inbox": {
+      "bundles": {
+        "63afc10813f7": {
+          "install_journal": {
+            "mode": "install",
+            "result": {
+              "crm_resume": {
+                "enabled": true,
+                "id": 266084,
+                "state": "running"
+              },
+              "error": "TransportError:HTTP_403",
+              "status": "FAIL"
+            },
+            "stage": "FINISHED"
+          },
+          "receipts": {
+            "backup": {
+              "crm_resume": null,
+              "error": null,
+              "mode": "backup",
+              "restored": null,
+              "run_id": "49448210675",
+              "status": "PASS"
+            },
+            "install": {
+              "crm_resume": {
+                "enabled": true,
+                "id": 266084,
+                "state": "running"
+              },
+              "error": "TransportError:HTTP_403",
+              "mode": "install",
+              "restored": null,
+              "run_id": "49448210675",
+              "status": "FAIL"
+            },
+            "rollback": {
+              "crm_resume": {
+                "enabled": true,
+                "id": 266084,
+                "state": "running"
+              },
+              "error": "TransportError:HTTP_403",
+              "mode": "rollback",
+              "restored": null,
+              "run_id": "49448210675",
+              "status": "FAIL"
+            },
+            "verify": null
+          }
+        }
+      },
+      "logist3_bundles": 1
+    },
+    "pages": {
+      "video/kabinet.html": {
+        "back_to_cabinet": false,
+        "bytes": 196379,
+        "layer_v1": true,
+        "layer_v2": false,
+        "sha256": "34f86705d0b511ab47aae4b7a33fdbdc2fc7605991025d83a66d1537e1a729a1"
+      },
+      "video/logistika_work.html": {
+        "back_to_cabinet": false,
+        "bytes": 79012,
+        "layer_v1": false,
+        "layer_v2": false,
+        "sha256": "e36f652fa0d106b1f96c2061c8facb6cab7e8648b30f9c0d945be50347df0cfd"
+      }
+    },
+    "read_only": true,
+    "wrote_anything": false
+  },
+  "run_id": "49479400637",
+  "task_id": "GE-UA-CRM3-PROBE-20261215"
+}
