@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import controller as c  # noqa: E402
@@ -36,9 +37,9 @@ TASKS = [
     {'id': 266084, 'enabled': True, 'state': 'Running', 'command': 'python3.10 /home/Carix/start_safe.py', 'description': ''},
     {'id': 270984, 'command': 'python3.10 -I /home/Carix/uaart_connection_monitor.py', 'description': 'watch'},
     {'id': 287723, 'command': 'python3.10 /x/task_068_ferry_vin/uaart_autocreate.py --loop 300', 'description': ''},
-    {'id': 288323, 'description': 'TURBO post probe 49322847979',
-     'command': "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/turbopost_bootstrap.py "
-                "--bundle e29a31da --run 49322847979"},
+    {'id': 288431, 'enabled': True, 'state': 'Starting', 'description': 'logistics entry install 49434498867',
+     'command': "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/logist2_bootstrap.py "
+                "--bundle b --run 49434498867 --mode install --plan p --backup q"},
 ]
 
 
@@ -57,7 +58,7 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             receipt = c.execute(self.env(Path(temp)), root=Path(temp), api=api)
         self.assertEqual(receipt['status'], 'FINISHED')
-        self.assertEqual(sorted(api.deleted), [288323])
+        self.assertEqual(sorted(api.deleted), [288431])
         self.assertEqual(sorted(api.tasks), [266084, 270984, 287723])
 
     def test_mismatch_kept(self):
@@ -69,10 +70,31 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(api.deleted, [])
 
     def test_already_gone(self):
-        api = FakeAPI([dict(t) for t in TASKS[:2]])
+        api = FakeAPI([dict(t) for t in TASKS[:3]])
         with tempfile.TemporaryDirectory() as temp:
             self.assertEqual(c.execute(self.env(Path(temp)), root=Path(temp), api=api)['status'], 'FINISHED')
         self.assertEqual(api.deleted, [])
+
+
+    def test_guard_refuses_a_kept_target(self):
+        for bad in ({266084: ('', '', '')}, {288431: ('a', 'b', 'c'), 1: ('a', 'b', 'c')},
+                    {270984: ('', '', '')}, {287723: ('', '', '')}):
+            api = FakeAPI([dict(t) for t in TASKS])
+            with self.subTest(bad=sorted(bad)), patch.dict(c.TARGETS, bad, clear=True), \
+                    tempfile.TemporaryDirectory() as temp, self.assertRaisesRegex(c.CleanupError, 'TARGET_GUARD'):
+                c.execute(self.env(Path(temp)), root=Path(temp), api=api)
+            self.assertEqual(api.deleted, [])
+
+    def test_pinned_target_is_the_crm2_trigger_only(self):
+        self.assertEqual(sorted(c.TARGETS), [288431])
+        self.assertEqual(c.KEEP, (266084, 270984, 287723))
+
+    def test_stopped_bot_is_not_clean(self):
+        tasks = [dict(t) for t in TASKS]
+        tasks[0]['state'] = 'Stopped'
+        api = FakeAPI(tasks)
+        with tempfile.TemporaryDirectory() as temp, self.assertRaises(c.CleanupError):
+            c.execute(self.env(Path(temp)), root=Path(temp), api=api)
 
 
 if __name__ == '__main__':
