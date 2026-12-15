@@ -336,10 +336,10 @@ STUBS = {
 class SmokeTests(unittest.TestCase):
     """The server smoke on copies of the live modules (ua_cab_people, ua_lot_alerts_web, ua_auction_web)."""
 
-    def _populate(self, root, alerts_web='ua_lot_alerts_web.txt'):
+    def _populate(self, root, alerts_web='ua_lot_alerts_web.txt', auction_web='ua_auction_web.txt'):
         fixtures = Path(__file__).resolve().parent/'fixtures'
         for name, fixture in (('ua_cab_people.py', 'ua_cab_people.txt'), ('ua_lot_alerts_web.py', alerts_web),
-                              ('ua_auction_web.py', 'ua_auction_web.txt')):
+                              ('ua_auction_web.py', auction_web)):
             (root/name).write_bytes((fixtures/fixture).read_bytes())
         for name in ('start_safe.py', 'run_all.py', 'team_bot.py', 'lead_bot.py', 'db.py', 'publication_fence.py',
                      'ua_public_freshness.py', 'ua_site_counters.py', 'catalog_design_guard.py', 'cars_schema.py',
@@ -349,11 +349,12 @@ class SmokeTests(unittest.TestCase):
             (root/name).write_text(text)
 
     def test_smoke_passes_and_rollback_gives_the_files_back(self):
-        for alerts_web in ('ua_lot_alerts_web.txt', 'ua_lot_alerts_web_hideblocked.txt'):
+        for alerts_web, auction_web in (('ua_lot_alerts_web.txt', 'ua_auction_web.txt'),
+                                        ('ua_lot_alerts_web_hideblocked.txt', 'ua_auction_web_sharepreview.txt')):
             with self.subTest(alerts_web=alerts_web), tempfile.TemporaryDirectory() as folder, \
                     patch.object(remote, 'ROOT', Path(folder)), patch.object(remote, 'PYTHON', sys.executable):
                 root = Path(folder)
-                self._populate(root, alerts_web)
+                self._populate(root, alerts_web, auction_web)
                 names = ('ua_auction_web.py', 'ua_cab_people.py', 'ua_lot_alerts_web.py')
                 before = {n: (root/n).read_bytes() for n in names}
                 plan = remote.prepare(root/'work')

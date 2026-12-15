@@ -13,15 +13,17 @@ LIVE = {'ua_cab_people.py': 'ua_cab_people.txt', 'ua_lot_alerts_web.py': 'ua_lot
         'ua_auction_web.py': 'ua_auction_web.txt'}
 
 
-def source(alerts_web='ua_lot_alerts_web.txt'):
-    files = dict(LIVE, **{'ua_lot_alerts_web.py': alerts_web})
+def source(alerts_web='ua_lot_alerts_web.txt', auction_web='ua_auction_web.txt'):
+    files = dict(LIVE, **{'ua_lot_alerts_web.py': alerts_web, 'ua_auction_web.py': auction_web})
     return {name: (FIX/fixture).read_bytes() for name, fixture in files.items()}
 
 
 class CandidateTests(unittest.TestCase):
     def test_edits_are_small_reversible_and_compile(self):
-        for variant in ('ua_lot_alerts_web.txt', 'ua_lot_alerts_web_hideblocked.txt'):
-            src = source(variant)
+        # live files, and the two pending releases on the same files (HIDEBLOCKED, SHARE-PREVIEW) installed first
+        for variant in (('ua_lot_alerts_web.txt', 'ua_auction_web.txt'),
+                        ('ua_lot_alerts_web_hideblocked.txt', 'ua_auction_web_sharepreview.txt')):
+            src = source(*variant)
             files = cb.build(src, {})
             self.assertEqual(sorted(files), sorted(cb.TARGETS))
             for name, value in files.items():
