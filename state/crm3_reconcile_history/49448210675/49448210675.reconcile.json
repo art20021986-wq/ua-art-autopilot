@@ -1,0 +1,15 @@
+{
+  "applied_at": "2026-12-15T06:23:30Z",
+  "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "authorized_by": "owner «Снимай стоп» в чате координатора 2026-12-15 (снятие HALT одобрено); закрытие неудачной транзакции — правило 21 coordinator.md (ничего не записано -> ROLLED_BACK); живой сайт проверен кодом (SHA256 всех страниц == состояние CRM-002, цель CRM-003 отсутствует)",
+  "evidence_path": "state/crm3_reconcile_history/49448210675/49448210675.live-verify.json",
+  "evidence_sha256": "824d756db2a235c3ca0bab1b0d7d69231c9326d54b3b0e6938dd3fdb27afab20",
+  "from": "ROLLING_BACK",
+  "to": "ROLLED_BACK",
+  "live_pages_health": "200 (kabinet/logistika/logistika_work/korea/japan/katalog/index)",
+  "reason": "Установка CRM-003 R2 упала на 403 PythonAnywhere на самой записи (REMOTE_INSTALL:TransportError:HTTP_403); откат тоже 403. Запись НЕ легла: живой сайт байт-в-байт равен ранее установленному CRM-002 (kabinet 34f86705, logistika 14198d94, logistika_work e36f652f), цель CRM-003 (слой v2 navy/gold + кнопка «‹ Мій кабінет») отсутствует. Де-факто состояние = откат к состоянию до установки -> ROLLED_BACK. HALT снят в этом же PR (правило 21). Контент не меняется; повтор пойдёт как R3 после read-only пробы.",
+  "run_id": "49448210675",
+  "task_id": "GE-UA-CRM3-INSTALL-20261215-R2",
+  "transaction_id": "tx-49448210675-4a20f62ccfdb02ff",
+  "halt_removed": "state/AUTOPILOT_HALT.json"
+}
