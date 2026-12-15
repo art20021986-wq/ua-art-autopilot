@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "57e0f303383930f258af683d2eda55be5560cf8ed87ff2e3cb46e2effb8a08a1",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-15T01:05:37Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-15T01:08:15Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "49434498867",
     "task_id": "GE-UA-CRM2-INSTALL-20261214-R2",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-49434498867-885ad574da20609e",
   "production_transaction_path": "state/transactions/GE-UA-CRM2-INSTALL-20261214-R2.885ad574da20609e6b15ce1a1ad5133589f58c46c099340e1b3c53fecaaf3d86.49434498867.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM2-INSTALL-20261214-R2.json",
   "receipt_validation_status": "PENDING",
@@ -102,5 +102,5 @@
       "cloud/ge_ua_crm_002/work_page.py": "1b537a784b40ef82de3d0889f6eb191e6bbffb0f7da69305e8241bb6b87dbcc6"
     }
   },
-  "updated_at": "2026-12-15T01:05:37Z"
+  "updated_at": "2026-12-15T01:08:15Z"
 }
