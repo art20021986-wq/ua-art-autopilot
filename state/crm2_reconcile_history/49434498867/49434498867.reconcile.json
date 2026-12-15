@@ -1,0 +1,15 @@
+{
+  "applied_at": "2026-12-15T01:33:39Z",
+  "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "authorized_by": "owner «Ставь» + «Снимай стоп» в чате координатора 2026-12-15 (установка и снятие HALT одобрены); живой сайт в одобренном виде проверен кодом (SHA256 совпал) — правило 31 coordinator.md; контент Картинка 53/54",
+  "evidence_path": "state/crm2_reconcile_history/49434498867/49434498867.live-verify.json",
+  "evidence_sha256": "0a1b32dd990c5942e3ae80c37205c818bce313364f40acaeba2d5337851a6f5b",
+  "from": "ROLLING_BACK",
+  "to": "FINISHED",
+  "live_pages_health": "200 (kabinet/logistika/logistika_work/korea/japan/katalog/index)",
+  "reason": "Контроллер записал все 3 страницы (SHA256==plan.after), verify-after-write упал на HTTP_502 (PythonAnywhere) -> прогон failure; откат упал на HTTP_403. Установка де-факто FINISHED, прод==одобренный план. Разовая авторизованная сверка по образцу a0bf81569/94179c40d; контракт ROLLING_BACK->FINISHED не меняется. HALT снят в этом же PR (правила 21+31).",
+  "run_id": "49434498867",
+  "task_id": "GE-UA-CRM2-INSTALL-20261214-R2",
+  "transaction_id": "tx-49434498867-885ad574da20609e",
+  "halt_removed": "state/AUTOPILOT_HALT.json"
+}
