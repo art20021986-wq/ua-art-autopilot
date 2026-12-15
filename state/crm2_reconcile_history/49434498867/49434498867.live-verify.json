@@ -1,0 +1,23 @@
+{
+  "schema_version": "UA-ART-CRM2-LIVEVERIFY-1",
+  "verified_at": "2026-12-15T01:33:39Z",
+  "verified_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "live_source_environment": "production",
+  "pages_http_200": [
+    "https://www.uaart.com.ua/video/kabinet.html",
+    "/video/logistika.html",
+    "/video/logistika_work.html",
+    "/video/korea.html",
+    "/video/japan.html",
+    "/video/katalog.html",
+    "/video/index.html"
+  ],
+  "sha256_match_plan_after": {
+    "video/kabinet.html": "34f86705d0b511ab47aae4b7a33fdbdc2fc7605991025d83a66d1537e1a729a1",
+    "video/logistika.html": "14198d94ea764cc2f46c910c3f0e55152ae56bcce32d989d9c023f0fc80f528f",
+    "video/logistika_work.html": "e36f652fa0d106b1f96c2061c8facb6cab7e8648b30f9c0d945be50347df0cfd"
+  },
+  "entry_layer_id": "ua-logist-entry-v1",
+  "carx_leak_client_pages": 0,
+  "meaning": "Прод == одобренный план GE-UA-CRM-002 (SHA256 всех 3 страниц совпал байт-в-байт с plan.after; картинка 54; слой входа перед единственным </body>; CarX/Carix 0 на клиентских). Страницы целы, все 200."
+}
