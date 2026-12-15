@@ -1,0 +1,10 @@
+{
+  "applied_at": "2026-12-15T02:23:28Z",
+  "applied_by_session": "session_012KEXaZx6gDbXtgCqsfJVf5",
+  "what": "Завершение forward-reconcile: claim.task_execution_status BLOCKED_ROOT_CAUSE -> FINISHED, чтобы отпустить замок ресурса (CRM_DB). Транзакция уже FINISHED (PR #3730), сайт де-факто установлен (SHA256==plan.after). Нетерминальный claim держал замок и блокировал следующую задачу (RESOURCE_BUSY на превью CRM-003).",
+  "authorized_by": "owner «освободи замок» в чате координатора 2026-12-15 (+ ранее «Снимай стоп» и «Да» на CRM-003)",
+  "from": "BLOCKED_ROOT_CAUSE",
+  "to": "FINISHED",
+  "task_id": "GE-UA-CRM2-INSTALL-20261214-R2",
+  "run_id": "49434498867"
+}
