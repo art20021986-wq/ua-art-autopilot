@@ -1,0 +1,144 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/SELF-CLIENT-INSTALL-20261216.8563095ed913fb12c0144f28322b032824d4d1130444f5f343faea3bbf5a22ef.json",
+  "autostart_ledger_sha256": "3860fb8d4788f3003f85dd97794d9fa8f470dc91aa23038948b2b87034b9b740",
+  "autostart_source_commit": "38c4db433213cbf1e7f59436ad658ed63c08d17f",
+  "created_at": "2026-12-16T08:00:40Z",
+  "critical_gate_evidence_sha256": "c2e22ade43db0b1ded03a0e43412982464510ef25b76abf80c08064a8f1bc2cd",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-16T08:25:28Z",
+  "heartbeat_at": "2026-12-16T08:25:28Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "49748622992",
+    "task_id": "SELF-CLIENT-INSTALL-20261216",
+    "task_sha256": "8563095ed913fb12c0144f28322b032824d4d1130444f5f343faea3bbf5a22ef"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 380.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 250.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 87.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 59.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 163.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 216.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 175.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 165.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-49748622992-8563095ed913fb12",
+  "production_transaction_path": "state/transactions/SELF-CLIENT-INSTALL-20261216.8563095ed913fb12c0144f28322b032824d4d1130444f5f343faea3bbf5a22ef.49748622992.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-55acb3ab02976746-cdf5139b932e84b4",
+  "receipt_path": "state/receipts/SELF-CLIENT-INSTALL-20261216.json",
+  "receipt_sha256": "5abf97597207fb300ec2535b354565ca646359bbadfb5005e5afd732dc9bee63",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/SELF-CLIENT-INSTALL-20261216.json",
+  "request_sha256": "8563095ed913fb12c0144f28322b032824d4d1130444f5f343faea3bbf5a22ef",
+  "resource_locks": [
+    "PATH_SCOPE:55acb3ab02976746"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a099190b4cc3cc5e8cbf11bdfb67b19fe00c008a",
+  "storage_preflight": {
+    "age_seconds": 618.826,
+    "allowed": true,
+    "evidence_path": "state/storage/SELF-CLIENT-INSTALL-20261216.json",
+    "evidence_sha256": "bd24a6e3505a850b9028815be3ae2abdfea0fa6cb121d0bd506467ba62d52a13",
+    "free_bytes": 17126211072,
+    "heavy": true,
+    "measured_at": "2026-12-16T07:51:56.853901+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 51.067968365714286
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "35bc2ffa2b7bcc1affdb645df84d8188daeb8c95b9dc2639f632a829edf7f941",
+    "file_sha256": {
+      "cloud/self_client_001/candidate_builder.py": "70f8e644f0fbad818b8f0b26d055773aed0af16ad61474df3dcfcee931ffa2c2",
+      "cloud/self_client_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/self_client_001/deployment_bootstrap.py": "ef5e642e667acd35127d5f96bb00db8aaf4e2ca726bdd2e9b65491d2ac7978ac",
+      "cloud/self_client_001/deployment_remote.py": "cc4ca85301c0b993ca0393ea8b3916e8286500ab7dae33a59e3ee5b23dbe07c8",
+      "cloud/self_client_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/self_client_001/deployment_transport.py": "280725b07a84a283009e2eab4cfbd66b0224614e5c32e4d9804dbe27af435812",
+      "cloud/self_client_001/make_release.py": "c96647a2a37a97e96321cb1dc53f191b6fe5db2fe000c65829dd2a82f358d8e7",
+      "cloud/self_client_001/release_constants.py": "2222a829596695f8f1893b6e167a70b20d4945ef702122de79f69115c17ce392",
+      "cloud/self_client_001/test_deployment.py": "09d70d260cf9f958ffa74aa6279e912ee2084de38bc304bbbcb661d599e68e0d",
+      "cloud/self_client_001/test_release.py": "9df56ab5054caa933d43e2d611583928b7e91547ec8a91b82b10e322fb74861b"
+    }
+  },
+  "updated_at": "2026-12-16T08:25:28Z"
+}
