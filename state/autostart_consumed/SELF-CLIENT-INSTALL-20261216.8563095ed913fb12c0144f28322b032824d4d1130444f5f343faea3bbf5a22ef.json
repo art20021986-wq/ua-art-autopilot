@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-16T07:59:35Z",
+  "created_at": "2026-12-16T07:55:58Z",
+  "expires_at": "2026-12-16T09:45:58Z",
+  "launch_path": "tasks/launch/AUTO-SELF-CLIENT-INSTALL-20261216-20261216T075558Z.json",
+  "launch_sha256": "e3ddd22d75ae91398a227eed19d64ff2cb5592c04b2d0812b26acf7ed13a4d6e",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "self-client-install-20261216-20261216t075558z",
+  "nonce_reservation_path": "state/autostart_nonces/self-client-install-20261216-20261216t075558z.json",
+  "nonce_reservation_sha256": "ccf9c82b8bb019e0354865ed4aa908c0780f13512e5025a71140b8db67fde28e",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/SELF-CLIENT-INSTALL-20261216.production.json",
+  "production_approval_sha256": "57e51e4b7594e3e599d612a9b8a77a116b7fe0e04216c996e52aa743e49c3c3e",
+  "production_required": true,
+  "request_path": "tasks/requests/SELF-CLIENT-INSTALL-20261216.json",
+  "request_sha256": "8563095ed913fb12c0144f28322b032824d4d1130444f5f343faea3bbf5a22ef",
+  "request_subject_sha256": "c234659ab6ecaa4e1d57ccfc4b334d0b3f6a1af23d44e272895f460b687ea0ef",
+  "run_id": "49748622992",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "38c4db433213cbf1e7f59436ad658ed63c08d17f",
+  "status": "CONSUMED",
+  "task_id": "SELF-CLIENT-INSTALL-20261216"
+}
