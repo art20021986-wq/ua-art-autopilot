@@ -30,7 +30,7 @@ PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py
              'master_card.py', 'publication_fence.py', 'publikaciya.py', 'run_all.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
              'ua_public_freshness.py',
-             'ua_seo_sitemap.py', 'ua_site_counters.py', 'ua_auction_web.py', 'ua_lot_alerts.py']
+             'ua_seo_sitemap.py', 'ua_site_counters.py', 'ua_lot_alerts.py']
 
 
 def sha(path):
