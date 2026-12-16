@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "c2e22ade43db0b1ded03a0e43412982464510ef25b76abf80c08064a8f1bc2cd",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-16T08:02:17Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-16T08:07:38Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "49748622992",
     "task_id": "SELF-CLIENT-INSTALL-20261216",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-49748622992-8563095ed913fb12",
   "production_transaction_path": "state/transactions/SELF-CLIENT-INSTALL-20261216.8563095ed913fb12c0144f28322b032824d4d1130444f5f343faea3bbf5a22ef.49748622992.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-55acb3ab02976746-cdf5139b932e84b4",
   "receipt_path": "state/receipts/SELF-CLIENT-INSTALL-20261216.json",
   "receipt_validation_status": "PENDING",
@@ -101,5 +101,5 @@
       "cloud/self_client_001/test_release.py": "9df56ab5054caa933d43e2d611583928b7e91547ec8a91b82b10e322fb74861b"
     }
   },
-  "updated_at": "2026-12-16T08:02:17Z"
+  "updated_at": "2026-12-16T08:07:38Z"
 }
