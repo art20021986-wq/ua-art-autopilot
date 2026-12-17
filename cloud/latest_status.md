@@ -1,4 +1,7 @@
 ADVISOR-ADMIN-002 — ВХОДЫ-УПРАВЛЯЮЩИЕ ЗИНА (zina) И ОЛЯ (olya) УСТАНОВЛЕНЫ ✅ (сессия «Сотрудники» session_012KEXacB5Loj1Fx3wZxL6Ay, 17.12; владелец прямо в чате: «дай пароли для входа Зины и Оли, без телефонов, полномочия уже утверждены», как Александру):
+
+AUTOCJ-001 / ключ ИИ (сессия 52, 17.12): проба AUTOCJ-PROBE-20261217 PASS — файла /home/Carix/anthropic_api.txt на сервере НЕТ (бот ответит «Ключ ИИ не задан» на японский лист). AutoCJ: /api/* отдаёт 403 от awselb (защита AWS) любому серверу — и curl, и headless Chrome; страницы сайта 200. Обход не делаем; честный путь — разрешение/выгрузка от AutoCJ. Писем AutoCJ в подключённом Gmail нет.
+
 - Пакет cloud/advisor_admin_002. Меняется ОДИН файл ua_site_roles.py — анкерная идемпотентная правка FIXED_ADMINS ('aleksandr',)→('aleksandr','olya','zina'); admins()/site_admins.json НЕ трогались → Александр и остальные роли без изменений. ua_site_managers.py (create_login уже на проде) не менялся, защищён.
 - Preview run 50057245967 PASS (shadow); install run 50059650228 FINISHED (PR #3766 bundle → #3767 solo-marker, окно storage 15 мин, координатор слил в срок). production/live_verify/rollback/backup PASS, SMOKE PASS (zina/olya = login-admins), protected_files/crm unchanged, public_checks 200, бот 266084 running.
 - Пароли zina/olya сгенерированы на сервере, доставлены владельцу в личку бота (ADVADMIN2-CREDSEND run 50065522946, sent=true, 2 сообщения OWNER_ID 397376186); transient-файл стёрт (ADVADMIN2-CREDWIPE run 50066571918, wiped=true). В репо/лог/квитанцию/чат паролей нет. Владелец подтвердил получение.
