@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AMC-CARDS-PREVIEW-20261217-R3.c9229218dbccbe4d58623fa436cea73b9c4d5837b5327231c63c4159f73b43ba.json",
+  "autostart_ledger_sha256": "367111dc0d90cf79e9f77e8ca5c9f60b5f052ea82d7c8e1bb6fae82210019eca",
+  "autostart_source_commit": "6371f3c0698f5ba268e3d9b664d2490ed64aa0ed",
+  "created_at": "2026-12-17T13:42:18Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-17T13:42:18Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50066175755",
+    "task_id": "AMC-CARDS-PREVIEW-20261217-R3",
+    "task_sha256": "c9229218dbccbe4d58623fa436cea73b9c4d5837b5327231c63c4159f73b43ba"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-c1db3c1750171b16-03d6979560519d59",
+  "receipt_path": "state/receipts/AMC-CARDS-PREVIEW-20261217-R3.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/AMC-CARDS-PREVIEW-20261217-R3.json",
+  "request_sha256": "c9229218dbccbe4d58623fa436cea73b9c4d5837b5327231c63c4159f73b43ba",
+  "resource_locks": [
+    "PATH_SCOPE:c1db3c1750171b16"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5db17af2acd9f2e42c4a22624036448086ebd4b3",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-17T13:42:18Z"
+}
