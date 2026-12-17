@@ -194,7 +194,9 @@ def accounts(path=LOGINS):
 # 2026-12-01 ~10:0xZ: R3 logged in (token 'SUCCESS') but the next auction had no id and no car list. An 'ok' mark is the
 # safest case to repeat — the credentials are proven and member 0120 is a direct login — so a repeat read is allowed to
 # find out whether an auction is simply not scheduled yet; captcha/SMS marks are still never repeated.
-FORCE_RETRY = True
+# 2026-12-17 (координатор + правило 29.11): форс-повтор выключен — после отказа аккаунт НЕ повторяем (риск блокировки).
+# Новый аккаунт без метки берётся как обычно (одна попытка); повторяется только серверная ошибка ('error').
+FORCE_RETRY = False
 RETRYABLE = ('ok', 'refused', 'error') if FORCE_RETRY else ('error',)
 
 

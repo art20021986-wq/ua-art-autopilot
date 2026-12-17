@@ -242,14 +242,17 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(self.run_report(again)['status'], 'NO_ACCOUNT_TO_TRY')  # never the same twice
         self.assertEqual(again.log, [])  # and never the Lotte-working account (coordinator 30.11)
 
-    def test_ok_account_is_retried_but_captcha_is_not(self):
-        lotte = {s.digest('31007'): {'lotte': 'ok'}}  # the Lotte account is still never tried
-        self.sites.write_text(json.dumps(dict(lotte, **{s.digest('13579'): {'glovis': 'ok', 'at': 1}})))
-        self.assertEqual(self.run_report(FakeBrowser())['status'], 'PASS')  # a proven login may be read again
-        self.sites.write_text(json.dumps(dict(lotte, **{s.digest('13579'): {'glovis': 'captcha', 'at': 1}})))
-        again = FakeBrowser()
-        self.assertEqual(self.run_report(again)['status'], 'NO_ACCOUNT_TO_TRY')  # an SMS/captcha mark is not
-        self.assertEqual(again.log, [])
+    def test_only_server_error_is_retried_ok_refused_captcha_are_not(self):
+        # 2026-12-17: FORCE_RETRY=False (rule 29.11) — a proven/refused/second-step account is never tried again;
+        # only a prior Glovis SERVER error ('error') is retried. The Lotte-working account is still never tried.
+        lotte = {s.digest('31007'): {'lotte': 'ok'}}
+        for mark in ('ok', 'refused', 'captcha'):
+            self.sites.write_text(json.dumps(dict(lotte, **{s.digest('13579'): {'glovis': mark, 'at': 1}})))
+            again = FakeBrowser()
+            self.assertEqual(self.run_report(again)['status'], 'NO_ACCOUNT_TO_TRY')  # not retried after %s
+            self.assertEqual(again.log, [])
+        self.sites.write_text(json.dumps(dict(lotte, **{s.digest('13579'): {'glovis': 'error', 'at': 1}})))
+        self.assertEqual(self.run_report(FakeBrowser())['status'], 'PASS')  # a server error may be retried once
 
     def test_refusal_is_one_attempt(self):
         browser = FakeBrowser(check='MBR4001')
