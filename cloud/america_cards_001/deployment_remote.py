@@ -3,6 +3,7 @@ import argparse
 import datetime
 from contextlib import closing, contextmanager
 import fcntl
+import importlib.machinery
 import importlib.util
 import json
 import os
@@ -22,7 +23,7 @@ from candidate_builder import (DEPENDENCY_SHA256, PAGES, USA, CANADA, build, is_
                                menu_autoflip_ok)
 
 ROOT = Path('/home/Carix')
-MENU_ROOT = ROOT  # where the live ua_site_menu.py lives (tests point this at the bundled snapshot)
+MENU_MODULE_PATH = ROOT / 'ua_site_menu.py'  # the live site menu (tests point this at the bundled .txt snapshot)
 HERE = Path(__file__).resolve().parent
 # The account's PythonAnywhere disk quota (owner's Files page, 2026-10-20:
 # "8.2 GB of your 35.0 GB quota"); decimal GB is the conservative reading.
@@ -63,10 +64,11 @@ def atomic(path, value, mode=0o600):
 
 
 def load(path, name):
-    spec = importlib.util.spec_from_file_location(name, path)
+    loader = importlib.machinery.SourceFileLoader(name, str(path))
+    spec = importlib.util.spec_from_file_location(name, str(path), loader=loader)
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
-    spec.loader.exec_module(module)
+    loader.exec_module(module)
     return module
 
 
@@ -145,7 +147,7 @@ def smoke(directory):
         'deterministic': usa_page(usa_before) == usa_after and canada_page(usa_before) == canada_after,
         'no_lot_feed': all(s not in canada_after for s in
                            ('/video/korea/ticker.html', 'ua-korea-ticker', 'Лоти найближчих торгів')),
-        'menu_autoflip': menu_autoflip_ok(load(MENU_ROOT / 'ua_site_menu.py', 'live_site_menu')),
+        'menu_autoflip': menu_autoflip_ok(load(MENU_MODULE_PATH, 'live_site_menu')),
     }
     if not all(checks.values()):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(checks)[:400])
