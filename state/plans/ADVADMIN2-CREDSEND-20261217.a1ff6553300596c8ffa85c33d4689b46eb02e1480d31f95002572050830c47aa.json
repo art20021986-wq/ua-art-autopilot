@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/ADVADMIN2-CREDSEND-20261217.a1ff6553300596c8ffa85c33d4689b46eb02e1480d31f95002572050830c47aa.json",
+  "autostart_ledger_sha256": "fe2f3efea5c4d7168d21e7302b7c2efaada7ffedad00632cf1673b50029afba3",
+  "autostart_source_commit": "614f7c152ace26114a29aea43d73d21db7d2ce83",
+  "created_at": "2026-12-17T13:38:27Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50065522946",
+    "task_id": "ADVADMIN2-CREDSEND-20261217",
+    "task_sha256": "a1ff6553300596c8ffa85c33d4689b46eb02e1480d31f95002572050830c47aa"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-5fc8cc30b4cac2ae-952b10c6ce1f6548",
+  "request_path": "tasks/requests/ADVADMIN2-CREDSEND-20261217.json",
+  "resource_locks": [
+    "PATH_SCOPE:5fc8cc30b4cac2ae"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
