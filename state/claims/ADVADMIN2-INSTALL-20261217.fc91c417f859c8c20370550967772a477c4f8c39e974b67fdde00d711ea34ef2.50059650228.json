@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "d639ab8ad5bf6336848e65d5fe7a5bd74532d32fba4a0b3a43ee88d4b575b3a9",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-17T13:15:08Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-17T13:33:02Z",
+  "heartbeat_at": "2026-12-17T13:33:02Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "50059650228",
     "task_id": "ADVADMIN2-INSTALL-20261217",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 732.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 285.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-50059650228-fc91c417f859c8c2",
   "production_transaction_path": "state/transactions/ADVADMIN2-INSTALL-20261217.fc91c417f859c8c20370550967772a477c4f8c39e974b67fdde00d711ea34ef2.50059650228.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-0b3f5e5179c461a8-e8818a2e5b403efa",
   "receipt_path": "state/receipts/ADVADMIN2-INSTALL-20261217.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "4eff29eb0a925747fa45b0e583de0d6a81025e0fa1f10554862ca4dfc69b2d6f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/ADVADMIN2-INSTALL-20261217.json",
   "request_sha256": "fc91c417f859c8c20370550967772a477c4f8c39e974b67fdde00d711ea34ef2",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "d17c046e6d9c0888c5ae2af4ff9086be689f838184dfe7f4b7191598114be032",
     "file_sha256": {
@@ -86,5 +109,5 @@
       "cloud/advisor_admin_002/test_release.py": "5e912c01863d8409c8b8ddf67cd34158860b3158c284e93df26a7e4d0b75beda"
     }
   },
-  "updated_at": "2026-12-17T13:15:08Z"
+  "updated_at": "2026-12-17T13:33:02Z"
 }
