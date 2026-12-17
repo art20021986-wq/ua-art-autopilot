@@ -1,0 +1,18 @@
+{
+  "attack_signs": 0,
+  "evidence_path": "cloud/bot_watch_001/20261217.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "0e413c95c027c52ea1272c42d4d3e88889287d8a16f7e863186791b5ba4ebff7",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "49966053282",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOT-WATCH-20261217",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
