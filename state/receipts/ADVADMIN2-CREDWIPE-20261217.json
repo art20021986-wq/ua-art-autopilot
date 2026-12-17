@@ -1,0 +1,18 @@
+{
+  "credential_path": "/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/advadmin2-4861291dc5a2389802e15edbbad75b86e93ec36cef5a2d3611826063895c4ce7/backups/c0b0991e726b95f2f035a993871e36eff35d679560e091d9f05e194ed8c07598/advisor_credential.json",
+  "evidence_path": "cloud/advadmin2_credwipe_001/20261217.json",
+  "live_source_environment": "production",
+  "production_required": false,
+  "request_sha256": "f099988a12173259a65f245d7fa3987aa9bcd1c130f6f4cad47000bc93176d51",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "50066571918",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN2-CREDWIPE-20261217",
+  "tests": "PASS",
+  "tests_scope": "TRANSIENT_CREDENTIAL_FILE_WIPE",
+  "unexpected_changes": 0,
+  "wiped": true
+}
