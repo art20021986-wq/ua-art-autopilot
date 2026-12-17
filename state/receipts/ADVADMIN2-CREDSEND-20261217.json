@@ -1,0 +1,22 @@
+{
+  "chat": 397376186,
+  "evidence_path": "cloud/advadmin2_credsend_001/20261217.json",
+  "live_source_environment": "production",
+  "logins": [
+    "zina",
+    "olya"
+  ],
+  "production_required": false,
+  "request_sha256": "a1ff6553300596c8ffa85c33d4689b46eb02e1480d31f95002572050830c47aa",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "50065522946",
+  "sent": true,
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "ADVADMIN2-CREDSEND-20261217",
+  "tests": "PASS",
+  "tests_scope": "PRIVATE_TELEGRAM_DELIVERY",
+  "unexpected_changes": 0
+}
