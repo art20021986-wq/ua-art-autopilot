@@ -187,3 +187,32 @@ def build(source, dependencies):
 
 def is_page(name):
     return name.endswith('.html')
+
+
+def menu_autoflip_ok(menu_module):
+    """Prove the site menu marks Canada «● онлайн» → /video/canada.html by itself once video/canada.html exists:
+    run the live ua_site_menu._flags() for every language with the online country pages present, and check Canada is
+    online with the right link while the eight tiles, their order and the other hrefs are unchanged (no broken links)."""
+    import os
+    import tempfile
+    online = ('korea', 'japan', 'usa', 'canada')
+    to_order = ('europe', 'china', 'uae', 'georgia')
+    with tempfile.TemporaryDirectory() as root:
+        for slug in online:
+            open(os.path.join(root, slug + '.html'), 'w').close()
+        for lang in ('uk', 'ru', 'ka'):
+            strip = menu_module._flags(lang, '/video/canada.html', root)
+            if strip.count('<a class="ua-sm-flag') != 8:
+                return False
+            if 'ua-sm-flag ua-sm-on" href="/video/canada.html"' not in strip:
+                return False
+            if any('href="/video/%s.html"' % slug not in strip for slug in online):
+                return False
+            if any('podbor.html?strana=%s' % slug not in strip for slug in to_order):
+                return False
+            # the eight country slugs stay in their fixed order
+            order = [s for s in ('korea', 'japan', 'usa', 'europe', 'china', 'canada', 'uae', 'georgia')
+                     if ('flags/%s.svg' % s) in strip]
+            if order != ['korea', 'japan', 'usa', 'europe', 'china', 'canada', 'uae', 'georgia']:
+                return False
+    return True

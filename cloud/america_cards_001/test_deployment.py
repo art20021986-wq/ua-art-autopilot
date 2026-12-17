@@ -16,6 +16,7 @@ LIVE = (HERE / 'fixtures' / 'usa_live.html').read_bytes()
 
 class SmokeTests(unittest.TestCase):
     def setUp(self):
+        dr.MENU_ROOT = HERE / 'fixtures'  # the bundled ua_site_menu.py snapshot (the server uses the live one)
         self.dir = Path(tempfile.mkdtemp(dir=str(HERE))).resolve()
         out = cb.build({cb.USA: LIVE}, {})
         (self.dir / 'before' / 'video').mkdir(parents=True)
@@ -42,6 +43,15 @@ class SmokeTests(unittest.TestCase):
         (self.dir / 'after' / cb.CANADA).write_text(bad, encoding='utf-8')
         with self.assertRaises(dr.DeploymentError):
             dr.smoke(self.dir)
+
+
+class MenuFlipTests(unittest.TestCase):
+    def test_menu_marks_canada_online_once_page_exists(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('menu_snapshot', str(HERE / 'fixtures' / 'ua_site_menu.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertTrue(cb.menu_autoflip_ok(module))
 
 
 class PackageTests(unittest.TestCase):

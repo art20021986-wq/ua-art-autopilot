@@ -18,9 +18,11 @@ import tempfile
 import time
 
 from deployment_transport import API, canonical, sha
-from candidate_builder import DEPENDENCY_SHA256, PAGES, USA, CANADA, build, is_page, targets, usa_page, canada_page
+from candidate_builder import (DEPENDENCY_SHA256, PAGES, USA, CANADA, build, is_page, targets, usa_page, canada_page,
+                               menu_autoflip_ok)
 
 ROOT = Path('/home/Carix')
+MENU_ROOT = ROOT  # where the live ua_site_menu.py lives (tests point this at the bundled snapshot)
 HERE = Path(__file__).resolve().parent
 # The account's PythonAnywhere disk quota (owner's Files page, 2026-10-20:
 # "8.2 GB of your 35.0 GB quota"); decimal GB is the conservative reading.
@@ -143,6 +145,7 @@ def smoke(directory):
         'deterministic': usa_page(usa_before) == usa_after and canada_page(usa_before) == canada_after,
         'no_lot_feed': all(s not in canada_after for s in
                            ('/video/korea/ticker.html', 'ua-korea-ticker', 'Лоти найближчих торгів')),
+        'menu_autoflip': menu_autoflip_ok(load(MENU_ROOT / 'ua_site_menu.py', 'live_site_menu')),
     }
     if not all(checks.values()):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(checks)[:400])
