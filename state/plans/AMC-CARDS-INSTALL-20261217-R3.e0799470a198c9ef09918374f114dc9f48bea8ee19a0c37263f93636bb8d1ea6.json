@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AMC-CARDS-INSTALL-20261217-R3.e0799470a198c9ef09918374f114dc9f48bea8ee19a0c37263f93636bb8d1ea6.json",
+  "autostart_ledger_sha256": "ff858464b42291ae4d0dafc013ca3c386def4a6bb21e7d72188e8f243e07ae80",
+  "autostart_source_commit": "adf43650e9c129ad1afffadd93cab3a675972c31",
+  "created_at": "2026-12-18T05:50:49Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50235015464",
+    "task_id": "AMC-CARDS-INSTALL-20261217-R3",
+    "task_sha256": "e0799470a198c9ef09918374f114dc9f48bea8ee19a0c37263f93636bb8d1ea6"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-51afee1dfd6f6a4c-e6f8425eec9814f1",
+  "request_path": "tasks/requests/AMC-CARDS-INSTALL-20261217-R3.json",
+  "resource_locks": [
+    "PATH_SCOPE:51afee1dfd6f6a4c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
