@@ -1,0 +1,97 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CANADA-SWITCHER-INSTALL-20261219.d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f.json",
+  "autostart_ledger_sha256": "68468f9bd17b3a7f10ca44994aa8197f5b876df35956ab53c953769545a4beec",
+  "autostart_source_commit": "daae8063ab4cda8203ae526c6bb38e5c156babd0",
+  "created_at": "2026-12-19T06:24:39Z",
+  "critical_gate_evidence_sha256": "32812962bbc8d14f57dde96e8d364882d3e91e0bab4778d4c516ce939e2b57bb",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-19T06:31:00Z",
+  "heartbeat_sequence": 7,
+  "identity": {
+    "run_id": "50453876032",
+    "task_id": "CANADA-SWITCHER-INSTALL-20261219",
+    "task_sha256": "d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 119.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 105.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 44.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-50453876032-d379ea8b1426ee25",
+  "production_transaction_path": "state/transactions/CANADA-SWITCHER-INSTALL-20261219.d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f.50453876032.json",
+  "production_transaction_status": "OPEN",
+  "queue_key": "path_scope-bf60e3264c2aebcf-c24c3042ec40a06e",
+  "receipt_path": "state/receipts/CANADA-SWITCHER-INSTALL-20261219.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CANADA-SWITCHER-INSTALL-20261219.json",
+  "request_sha256": "d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f",
+  "resource_locks": [
+    "PATH_SCOPE:bf60e3264c2aebcf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5a526f246e5e9c4b316c56442ab36034dfeeb931",
+  "storage_preflight": {
+    "age_seconds": 584.131,
+    "allowed": true,
+    "evidence_path": "state/storage/CANADA-SWITCHER-INSTALL-20261219.json",
+    "evidence_sha256": "c18ec70a11ecacc3371f5bb88d0ec22a75f8ca6826d8459e39ffadf7af890e48",
+    "free_bytes": 15741373952,
+    "heavy": true,
+    "measured_at": "2026-12-19T06:16:42.992251+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 55.02464585142857
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "347e44104f252c3c5650b3d52dadd68b32c85864fbb02c5b486064fefc2f7140",
+    "file_sha256": {
+      "cloud/canada_switcher_001/candidate_builder.py": "e143689807c6bc9c83dc7d4b8f6e789c5b3562a9ba45add29e62be9996c672dd",
+      "cloud/canada_switcher_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/canada_switcher_001/deployment_bootstrap.py": "f71886cec04647daefee2143e45b1936f7dfca3f52207d225215c41bd7791fe9",
+      "cloud/canada_switcher_001/deployment_remote.py": "9ba0312505bd254341a1819aa7293f2fd69ea35367196e98d3a02d5d60222c6f",
+      "cloud/canada_switcher_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/canada_switcher_001/deployment_transport.py": "215908a3492fa0670b08d916ce557833197ab6584b690ad80ef22f4d95e6fc07",
+      "cloud/canada_switcher_001/make_release.py": "b50cb7fe0e27c584ee90ab5ef54900b90143b144f91de8022374168ef4a1590d",
+      "cloud/canada_switcher_001/release_constants.py": "49f292da7e5d4369d9691b9709b67acefc4ab9a153a2c63d937cd848ea49e3b6",
+      "cloud/canada_switcher_001/test_deployment.py": "10dd88e531ba3e0e3a66e188e0ecc36453ff95a8f5cb712e5920a753b9fb2232",
+      "cloud/canada_switcher_001/test_release.py": "6134ec3cfb2e7248a2ff9c81d9ccc9f006193a0ec56566dcc16403f255188b64"
+    }
+  },
+  "updated_at": "2026-12-19T06:31:00Z"
+}
