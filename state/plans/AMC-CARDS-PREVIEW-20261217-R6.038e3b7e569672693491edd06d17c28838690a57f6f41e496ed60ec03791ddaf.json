@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AMC-CARDS-PREVIEW-20261217-R6.038e3b7e569672693491edd06d17c28838690a57f6f41e496ed60ec03791ddaf.json",
+  "autostart_ledger_sha256": "09758bef5548eff156944bc3341f642bc3656c206dc9258862884c012491f08b",
+  "autostart_source_commit": "5f59f403b7f50da2f42419786be059c585f1e3de",
+  "created_at": "2026-12-19T04:02:01Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50440625616",
+    "task_id": "AMC-CARDS-PREVIEW-20261217-R6",
+    "task_sha256": "038e3b7e569672693491edd06d17c28838690a57f6f41e496ed60ec03791ddaf"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-c1db3c1750171b16-03d6979560519d59",
+  "request_path": "tasks/requests/AMC-CARDS-PREVIEW-20261217-R6.json",
+  "resource_locks": [
+    "PATH_SCOPE:c1db3c1750171b16"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
