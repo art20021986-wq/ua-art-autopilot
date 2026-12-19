@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "a0ddda86c9888d4901466b6dab637b523cab85d6bfa09d2ad1b3731c78f8e28d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-19T04:16:08Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-19T04:21:44Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50441773323",
     "task_id": "AMC-CARDS-INSTALL-20261217-R4",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50441773323-c2a39dc10e9d284f",
   "production_transaction_path": "state/transactions/AMC-CARDS-INSTALL-20261217-R4.c2a39dc10e9d284f3b166b134924dd214c8f0225f75eb94925f8cb4e59156f51.50441773323.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-51afee1dfd6f6a4c-e6f8425eec9814f1",
   "receipt_path": "state/receipts/AMC-CARDS-INSTALL-20261217-R4.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/america_cards_001/test_release.py": "61d5a44dfb681115c428b563836838993dd4fb483e16d9c8aac41816cd7b2a6d"
     }
   },
-  "updated_at": "2026-12-19T04:16:08Z"
+  "updated_at": "2026-12-19T04:21:44Z"
 }
