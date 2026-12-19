@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CANADA-SWITCHER-INSTALL-20261219.d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f.json",
+  "autostart_ledger_sha256": "68468f9bd17b3a7f10ca44994aa8197f5b876df35956ab53c953769545a4beec",
+  "autostart_source_commit": "daae8063ab4cda8203ae526c6bb38e5c156babd0",
+  "created_at": "2026-12-19T06:24:39Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-19T06:24:39Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50453876032",
+    "task_id": "CANADA-SWITCHER-INSTALL-20261219",
+    "task_sha256": "d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-bf60e3264c2aebcf-c24c3042ec40a06e",
+  "receipt_path": "state/receipts/CANADA-SWITCHER-INSTALL-20261219.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CANADA-SWITCHER-INSTALL-20261219.json",
+  "request_sha256": "d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f",
+  "resource_locks": [
+    "PATH_SCOPE:bf60e3264c2aebcf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5a526f246e5e9c4b316c56442ab36034dfeeb931",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-19T06:24:39Z"
+}
