@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "a0ddda86c9888d4901466b6dab637b523cab85d6bfa09d2ad1b3731c78f8e28d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-19T04:21:44Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-19T04:34:57Z",
+  "heartbeat_at": "2026-12-19T04:34:57Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "50441773323",
     "task_id": "AMC-CARDS-INSTALL-20261217-R4",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 432.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 97.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 62.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-50441773323-c2a39dc10e9d284f",
   "production_transaction_path": "state/transactions/AMC-CARDS-INSTALL-20261217-R4.c2a39dc10e9d284f3b166b134924dd214c8f0225f75eb94925f8cb4e59156f51.50441773323.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-51afee1dfd6f6a4c-e6f8425eec9814f1",
   "receipt_path": "state/receipts/AMC-CARDS-INSTALL-20261217-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "b14b915847ad38b40f1e52e02fa1e80ceb74bd3065151df703fcf6266c915268",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AMC-CARDS-INSTALL-20261217-R4.json",
   "request_sha256": "c2a39dc10e9d284f3b166b134924dd214c8f0225f75eb94925f8cb4e59156f51",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "b08574d7c8bf11de44e10a7739aca8cd49430e67de30628ce569fbe45ff9ab23",
     "file_sha256": {
@@ -93,5 +124,5 @@
       "cloud/america_cards_001/test_release.py": "61d5a44dfb681115c428b563836838993dd4fb483e16d9c8aac41816cd7b2a6d"
     }
   },
-  "updated_at": "2026-12-19T04:21:44Z"
+  "updated_at": "2026-12-19T04:34:57Z"
 }
