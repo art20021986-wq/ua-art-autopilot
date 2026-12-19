@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-RESTORE-PREFLIGHT-20261219.71d40fb25d332c89ef05ce0c1d170388556bfd9dea1b66c0449c696631dad45f.json",
+  "autostart_ledger_sha256": "6f15c78c32534a1a9a8d10d9803208363d4ad3c72578d8aef5fb5cdc679dc1c3",
+  "autostart_source_commit": "51f360dbfe3524d35590c6f37fa9428a73589f62",
+  "created_at": "2026-12-19T06:51:21Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50456338205",
+    "task_id": "USA-RESTORE-PREFLIGHT-20261219",
+    "task_sha256": "71d40fb25d332c89ef05ce0c1d170388556bfd9dea1b66c0449c696631dad45f"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-10cf185721294175-ccd939242c47d999",
+  "request_path": "tasks/requests/USA-RESTORE-PREFLIGHT-20261219.json",
+  "resource_locks": [
+    "PATH_SCOPE:10cf185721294175"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
