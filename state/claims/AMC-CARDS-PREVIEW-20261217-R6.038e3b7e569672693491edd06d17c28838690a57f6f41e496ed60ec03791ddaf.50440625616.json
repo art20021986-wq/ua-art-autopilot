@@ -7,21 +7,23 @@
   "created_at": "2026-12-19T04:02:01Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-19T04:02:01Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-19T04:07:57Z",
+  "heartbeat_at": "2026-12-19T04:07:57Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "50440625616",
     "task_id": "AMC-CARDS-PREVIEW-20261217-R6",
     "task_sha256": "038e3b7e569672693491edd06d17c28838690a57f6f41e496ed60ec03791ddaf"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-c1db3c1750171b16-03d6979560519d59",
   "receipt_path": "state/receipts/AMC-CARDS-PREVIEW-20261217-R6.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "a094a9174a588c22e35acbf75e399988956cbe507e257ed1c46734306ed993e9",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/AMC-CARDS-PREVIEW-20261217-R6.json",
   "request_sha256": "038e3b7e569672693491edd06d17c28838690a57f6f41e496ed60ec03791ddaf",
   "resource_locks": [
@@ -29,8 +31,32 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "32007bfe4da128948721c567f322f83703e94717",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89529876480,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.226
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-19T04:02:01Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "b08574d7c8bf11de44e10a7739aca8cd49430e67de30628ce569fbe45ff9ab23",
+    "file_sha256": {
+      "cloud/america_cards_001/candidate_builder.py": "335b72f5aa6e5bc3de23cad74d6a718ec931f5b50c7b17742c8466b1c76625f4",
+      "cloud/america_cards_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/america_cards_001/deployment_bootstrap.py": "9d54fc5b50e7439f25dd5f3a321731c9ba591d3f46256716c1c275c871e4570f",
+      "cloud/america_cards_001/deployment_remote.py": "3b207e05b23069366f1686b89bb483122a2bd52ae9c1950ba59c98d4348ce1c4",
+      "cloud/america_cards_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/america_cards_001/deployment_transport.py": "3ca447a86b6ec5d9fc36ec0157ac9cdb483c68730223bb8b280b3cd4b19ddad0",
+      "cloud/america_cards_001/make_release.py": "7bb602430b1866e4e7481c95329d4cb9ccc12017635aa8efe09185debe42f600",
+      "cloud/america_cards_001/release_constants.py": "6f0ef9c9b53c523d83e97f16e3ce5627d8ad1ebfe03db87c19ae9946e28a052c",
+      "cloud/america_cards_001/test_deployment.py": "4eaf193480be831deb6d03345e327715e249cffa4cbfd444309d50b04cdcb31d",
+      "cloud/america_cards_001/test_release.py": "61d5a44dfb681115c428b563836838993dd4fb483e16d9c8aac41816cd7b2a6d"
+    }
+  },
+  "updated_at": "2026-12-19T04:07:57Z"
 }
