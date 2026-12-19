@@ -28,6 +28,8 @@ TR = {
              'Compressed Natural Gas': ['Газ', 'Газ']},
     'drive': {'All Wheel Drive': ['Повний привід', 'Полный привод'], 'Front Wheel Drive': ['Передній привід', 'Передний привод'],
               'Rear Wheel Drive': ['Задній привід', 'Задний привод'], 'Four Wheel Drive': ['Повний привід (4WD)', 'Полный привод (4WD)']},
+    'airbags': {'Intact': ['Цілі', 'Целые'], 'Deployed': ['Спрацювали', 'Сработали'], 'Missing': ['Відсутні', 'Отсутствуют']},
+    'keys': {'Present': ['Є', 'Есть'], 'Yes': ['Є', 'Есть'], 'Absent': ['Нема', 'Нет'], 'No': ['Нема', 'Нет']},
     'damage': {'Normal Wear & Tear': ['Звичайний знос', 'Обычный износ'], 'Front End': ['Перед', 'Перёд'],
                'Rear End': ['Зад', 'Зад'], 'Side': ['Бік', 'Бок'], 'All Over': ['Весь кузов', 'Весь кузов'],
                'Minor Dent/Scratches': ["Дрібні вм'ятини/подряпини", 'Мелкие вмятины/царапины'],
@@ -49,6 +51,10 @@ LABELS = {
     'f_damage': ['Пошкодження', 'Повреждение', 'დაზიანება'], 'f_runs': ['Заводиться', 'Заводится', 'ეშვება'],
     'runs_only': ['Тільки що заводяться', 'Только заводятся', 'მხოლოდ ეშვება'],
     'sort_cond': ['Спочатку цілісніші', 'Сначала целее', 'ჯერ უკეთესი'],
+    'ab': ['Подушки', 'Подушки', 'ბალიშები'], 'keys': ['Ключі', 'Ключи', 'გასაღები'],
+    'secondary': ['Додаткове пошкодження', 'Доп. повреждение', 'დამატებითი დაზიანება'],
+    'loss': ['Тип втрати', 'Тип убытка', 'დანაკარგის ტიპი'], 'title': ['Документ', 'Документ', 'დოკუმენტი'],
+    'odo': ['Одометр', 'Одометр', 'ოდომეტრი'],
 }
 
 # Primary-damage severity for the «condition» sort (lower = closer to intact); unknown damage sits in the middle.
@@ -74,6 +80,7 @@ STYLE = (
     '.kl-tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;white-space:nowrap}'
     '.kl-tag.dmg{background:#3a2a13;color:#f2b544}.kl-tag.run{background:#13321f;color:#6ee7a0}'
     '.kl-tag.norun{background:#3a1515;color:#f08a8a}'
+    '.kl-tag.ab-ok{background:#13321f;color:#6ee7a0}.kl-tag.ab-no{background:#3a1515;color:#f08a8a}'
     '.kl-usd{color:#4ade80;font-weight:800;font-size:18px}.kl-tbd{color:#f2b544;font-weight:700}'
     '.kl-more{margin:16px auto 0;display:block;border:0;cursor:pointer}'
     '.kl-dialog{position:relative;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
@@ -106,6 +113,8 @@ SECTION = (
     + _t('Усі', 'Все', 'ყველა', 'option', '')
     + _t('Тільки що заводяться', 'Только заводятся', 'მხოლოდ ეშვება', 'option', ' value="1"')
     + '</select></label>'
+    '<label id="kl-ab-l" hidden>' + _t('Подушки', 'Подушки', 'ბალიშები') + '<select id="kl-ab"></select></label>'
+    '<label id="kl-key-l" hidden>' + _t('Ключі', 'Ключи', 'გასაღები') + '<select id="kl-key"></select></label>'
     '<label>' + _t('Сортування', 'Сортировка', 'დალაგება') + '<select id="kl-sort">'
     + _t('Спочатку цілісніші', 'Сначала целее', 'ჯერ უკეთესი', 'option', ' value="cond"')
     + _t('Спочатку дешевші', 'Сначала дешевле', 'ჯერ იაფი', 'option', ' value="usd"')
@@ -151,12 +160,15 @@ SCRIPT = (
     'function tags(l){return \'<div class="kl-tags">\''
     '+(l.damage?\'<span class="kl-tag dmg">\'+esc(trv("damage",l.damage))+"</span>":"")'
     '+(l.runs?\'<span class="kl-tag run">\'+t("runs_yes")+"</span>":\'<span class="kl-tag norun">\'+t("runs_no")+"</span>")'
+    '+(l.airbags?\'<span class="kl-tag \'+(l.airbags==="Intact"?"ab-ok":"ab-no")+\'">\'+t("ab")+": "+esc(trv("airbags",l.airbags))+"</span>":"")'
     '+"</div>";}'
     'function price(l){var p=pval(l);return p?\'<span class="kl-usd">$\'+n(p)+"</span>":\'<span class="kl-tbd">\'+t("tbd")+"</span>";}'
     'function filter(){var m=$("kl-maker").value,md=$("kl-model").value,y=+$("kl-year").value||0,'
-    'km=+$("kl-km").value||0,usd=+$("kl-usd").value||0,s=$("kl-sort").value,dm=$("kl-dmg").value,rn=$("kl-run").value;'
+    'km=+$("kl-km").value||0,usd=+$("kl-usd").value||0,s=$("kl-sort").value,dm=$("kl-dmg").value,rn=$("kl-run").value,'
+    'ab=$("kl-ab").value,ky=$("kl-key").value;'
     'list=lots.filter(function(l){var p=pval(l);return (!m||l.maker===m)&&(!md||l.model===md)&&(l.year||0)>=y'
-    '&&(!km||l.mileage_km<=km)&&(!usd||!p||p<=usd)&&(!dm||l.damage===dm)&&(!rn||l.runs);});'
+    '&&(!km||l.mileage_km<=km)&&(!usd||!p||p<=usd)&&(!dm||l.damage===dm)&&(!rn||l.runs)'
+    '&&(!ab||l.airbags===ab)&&(!ky||l.keys===ky);});'
     'list.sort(function(a,b){return s==="year"?(b.year||0)-(a.year||0):s==="km"?(a.mileage_km||0)-(b.mileage_km||0):'
     's==="usd"?(pval(a)||1e12)-(pval(b)||1e12):rank(a)-rank(b);});'
     '$("kl-n").textContent=n(list.length);$("kl-grid").innerHTML="";shown=0;more();}'
@@ -174,7 +186,9 @@ SCRIPT = (
     '+price(l)'
     '+\'<dl class="kl-specs">\'+row("mileage",n(l.mileage_km)+" км")+row("engine",l.engine)'
     '+row("gear",trv("gear",l.transmission))+row("fuel",trv("fuel",l.fuel))+row("drive",trv("drive",l.drive))'
-    '+row("damage",trv("damage",l.damage))'
+    '+row("damage",trv("damage",l.damage))+row("secondary",trv("damage",l.secondary_damage))'
+    '+row("ab",trv("airbags",l.airbags))+row("keys",trv("keys",l.keys))'
+    '+row("loss",l.loss_type)+row("title",l.title_type)+row("odo",l.odometer_status)'
     '+row("house",l.auction)+row("start",when(l.auction_start))+"</dl>"'
     '+\'<a class="kr-btn" href="#lots" data-quick-lead-auction="usa" data-quick-lead-lot="\'+esc(l.id)'
     '+\'" data-quick-lead-lot-title="\'+esc(l.title+" "+(l.year||""))+\'" data-quick-lead-title="— \'+esc(l.title+" "+(l.year||""))'
@@ -183,12 +197,16 @@ SCRIPT = (
     'if(c){open(c.getAttribute("data-kl-lot"));return;}'
     'if(e.target.closest&&(e.target.closest("[data-kl-close]")||e.target.closest("[data-quick-lead-lot]")))'
     '$("kl-card").close();});'
-    '["kl-year","kl-km","kl-usd","kl-sort","kl-model","kl-dmg","kl-run"].forEach(function(i){$(i).addEventListener("change",filter);});'
+    '["kl-year","kl-km","kl-usd","kl-sort","kl-model","kl-dmg","kl-run","kl-ab","kl-key"].forEach(function(i){$(i).addEventListener("change",filter);});'
     '$("kl-maker").addEventListener("change",function(){models();filter();});'
     '$("kl-more").addEventListener("click",more);'
     'fetch("' + DATA + '",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{lots:[]};})'
     '.then(function(d){lots=(d&&d.lots)||[];opt($("kl-maker"),uniq(lots.map(function(l){return l.maker;})));'
-    'opt2($("kl-dmg"),uniq(lots.map(function(l){return l.damage;})),function(v){return trv("damage",v);});models();'
+    'opt2($("kl-dmg"),uniq(lots.map(function(l){return l.damage;})),function(v){return trv("damage",v);});'
+    'opt2($("kl-ab"),uniq(lots.map(function(l){return l.airbags;})),function(v){return trv("airbags",v);});'
+    'opt2($("kl-key"),uniq(lots.map(function(l){return l.keys;})),function(v){return trv("keys",v);});'
+    'if($("kl-ab").options.length>1)$("kl-ab-l").hidden=false;'
+    'if($("kl-key").options.length>1)$("kl-key-l").hidden=false;models();'
     'filter();hash();}).catch(function(){});'
     'function hash(){var m=/^#lot-([\\w-]+)$/.exec(location.hash);if(m&&lots.length){'
     'var a=$("lots");if(a)a.scrollIntoView();open(m[1]);}}'
