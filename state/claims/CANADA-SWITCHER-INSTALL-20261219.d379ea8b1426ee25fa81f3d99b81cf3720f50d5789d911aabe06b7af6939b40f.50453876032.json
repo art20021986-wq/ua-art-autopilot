@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "32812962bbc8d14f57dde96e8d364882d3e91e0bab4778d4c516ce939e2b57bb",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-19T06:31:00Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-19T06:45:13Z",
+  "heartbeat_at": "2026-12-19T06:45:13Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "50453876032",
     "task_id": "CANADA-SWITCHER-INSTALL-20261219",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 404.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 49.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 43.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-50453876032-d379ea8b1426ee25",
   "production_transaction_path": "state/transactions/CANADA-SWITCHER-INSTALL-20261219.d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f.50453876032.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-bf60e3264c2aebcf-c24c3042ec40a06e",
   "receipt_path": "state/receipts/CANADA-SWITCHER-INSTALL-20261219.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "dc1fd302013e1c2dc6779d98fe2266d0049c4024e6e4c45340fcfe8f7173d4af",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CANADA-SWITCHER-INSTALL-20261219.json",
   "request_sha256": "d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "347e44104f252c3c5650b3d52dadd68b32c85864fbb02c5b486064fefc2f7140",
     "file_sha256": {
@@ -93,5 +124,5 @@
       "cloud/canada_switcher_001/test_release.py": "6134ec3cfb2e7248a2ff9c81d9ccc9f006193a0ec56566dcc16403f255188b64"
     }
   },
-  "updated_at": "2026-12-19T06:31:00Z"
+  "updated_at": "2026-12-19T06:45:14Z"
 }
