@@ -19,6 +19,37 @@ def _t(uk, ru, ka, tag='span', attrs=''):
     return '<%s%s data-uk="%s" data-ru="%s" data-ka="%s">%s</%s>' % (tag, attrs, uk, ru, ka, uk, tag)
 
 
+# Plain-language meaning of the REAL auction condition codes → [uk, ru]. Explains actual IAAI fields; nothing invented.
+EX = {
+    'damage': {
+        'Normal Wear & Tear': ['Звичайний знос — суттєвих пошкоджень немає, стан відповідає віку.',
+                               'Обычный износ — существенных повреждений нет, состояние по возрасту.'],
+        'Front End': ['Передній удар — пошкоджена передня частина (капот, бампер, можливо радіатор/рама). Потрібен огляд.',
+                      'Передний удар — повреждена передняя часть (капот, бампер, возможно радиатор/рама). Нужен осмотр.'],
+        'Rear End': ['Задній удар — пошкоджена задня частина (бампер, кришка багажника, ліхтарі).',
+                     'Задний удар — повреждена задняя часть (бампер, крышка багажника, фонари).'],
+        'Side': ['Бічний удар — пошкоджено бік кузова або двері.', 'Боковой удар — повреждён бок кузова или двери.'],
+        'All Over': ['Пошкодження по всьому кузову — множинні удари.', 'Повреждения по всему кузову — множественные удары.'],
+        'Hail': ['Град — вм’ятини від граду на кузові; механіка зазвичай ціла.',
+                 'Град — вмятины от града на кузове; механика обычно цела.'],
+        'Vandalism': ['Вандалізм — навмисні пошкодження кузова чи салону.', 'Вандализм — умышленные повреждения кузова или салона.'],
+        'Undercarriage': ['Днище — пошкоджена нижня частина (підвіска, елементи рами знизу).',
+                          'Днище — повреждена нижняя часть (подвеска, элементы рамы снизу).'],
+        'Mechanical': ['Механічні — проблема з двигуном або КПП.', 'Механические — проблема с двигателем или КПП.'],
+        'Rollover': ['Перекид — авто переверталося; можливі пошкодження даху та стійок.',
+                     'Опрокидывание — авто переворачивалось; возможны повреждения крыши и стоек.'],
+        'Minor Dent/Scratches': ['Дрібні вм’ятини та подряпини — косметика.', 'Мелкие вмятины и царапины — косметика.'],
+        'Water/Flood': ['Вода/потоп — авто було у воді; є ризик для електрики.', 'Вода/потоп — авто было в воде; риск для электрики.'],
+        'Burn': ['Пожежа — сліди вогню.', 'Пожар — следы огня.'],
+    },
+    'run': [['Не заводиться або статичний лот — стан двигуна невідомий.', 'Не заводится или статичный лот — состояние двигателя неизвестно.'],
+            ['Заводиться і їде на момент огляду аукціону.', 'Заводится и едет на момент осмотра аукциона.']],
+    'airbags': {'Intact': ['Подушки безпеки цілі — не спрацьовували.', 'Подушки безопасности целы — не срабатывали.'],
+                'Deployed': ['Подушки спрацювали — авто було в ДТП, потрібна заміна.', 'Подушки сработали — авто было в ДТП, нужна замена.']},
+    'title': {'SALVAGE': ['Салвідж — відновний документ (після страхового випадку).', 'Салвидж — восстановительный документ (после страхового случая).'],
+              'CLEAR': ['Чистий документ — без відмітки про тотал.', 'Чистый документ — без отметки о тотале.']},
+}
+
 # IAAI values → [uk, ru]; a value not here is shown as it comes (never hidden).
 TR = {
     'gear': {'Automatic Transmission': ['Автоматична', 'Автоматическая'], 'Automatic': ['Автоматична', 'Автоматическая'],
@@ -81,6 +112,13 @@ STYLE = (
     '.kl-tag.dmg{background:#3a2a13;color:#f2b544}.kl-tag.run{background:#13321f;color:#6ee7a0}'
     '.kl-tag.norun{background:#3a1515;color:#f08a8a}'
     '.kl-tag.ab-ok{background:#13321f;color:#6ee7a0}.kl-tag.ab-no{background:#3a1515;color:#f08a8a}'
+    '.kl-ex{display:inline-flex;align-items:center;gap:5px;margin:8px 12px 0;padding:7px 12px;border-radius:10px;'
+    'border:1px solid #2f6df0;background:#13294d;color:#9cc0ff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}'
+    '.kl-ex:hover{background:#17336a}.kl-ex b{font-size:15px}'
+    '.kl-exbox{margin:8px 12px 0;padding:11px 13px;border-radius:12px;background:#0e1b2e;border:1px solid #23344f;'
+    'color:#d7e0ec;font-size:13px;line-height:1.5}'
+    '.kl-expl{margin:8px 12px 0;padding:10px 12px;border-radius:12px;background:#0e1b2e;border:1px solid #23344f;'
+    'color:#c9d3e0;font-size:13px;line-height:1.5}'
     '.kl-usd{color:#4ade80;font-weight:800;font-size:18px}.kl-tbd{color:#f2b544;font-weight:700}'
     '.kl-more{margin:16px auto 0;display:block;border:0;cursor:pointer}'
     '.kl-dialog{position:relative;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
@@ -132,10 +170,17 @@ SECTION = (
 SCRIPT = (
     '<script>(function(){"use strict";'
     'var L=' + json.dumps(LABELS, ensure_ascii=False) + ',TR=' + json.dumps(TR, ensure_ascii=False)
-    + ',RANK=' + json.dumps(DAMAGE_RANK, ensure_ascii=False) + ',PAGE=24,lots=[],shown=0,list=[];'
+    + ',RANK=' + json.dumps(DAMAGE_RANK, ensure_ascii=False) + ',EX=' + json.dumps(EX, ensure_ascii=False)
+    + ',PAGE=24,lots=[],shown=0,list=[];'
+    'var MODE=(window.UA_USL_EXPLAIN==="text")?"text":"click";'
     'function $(i){return document.getElementById(i);}'
+    'function lx(){var l=document.documentElement.lang;return l==="ru"?1:0;}'
     'function trv(f,v){if(!v)return v;var d=TR[f]&&TR[f][v];return d?(document.documentElement.lang==="ru"?d[1]:d[0]):v;}'
     'function rank(l){var r=RANK[l.damage];return r==null?5:r;}'
+    'function expl(l){var p=[];if(l.damage&&EX.damage[l.damage])p.push(EX.damage[l.damage][lx()]);'
+    'p.push(EX.run[l.runs?1:0][lx()]);if(l.airbags&&EX.airbags[l.airbags])p.push(EX.airbags[l.airbags][lx()]);'
+    'if(l.title_type){var tt=/salvage/i.test(l.title_type)?"SALVAGE":/clear/i.test(l.title_type)?"CLEAR":0;'
+    'if(tt&&EX.title[tt])p.push(EX.title[tt][lx()]);}return p.join(" · ");}'
     'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'
     '"\\"":"&quot;"}[c];});}'
     'function t(k){var v=L[k];return \'<span data-uk="\'+esc(v[0])+\'" data-ru="\'+esc(v[1])+\'" data-ka="\'+esc(v[2])'
@@ -153,10 +198,12 @@ SCRIPT = (
     'function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;}).sort();}'
     'function models(){var m=$("kl-maker").value;opt($("kl-model"),uniq(lots.filter(function(l){'
     'return !m||l.maker===m;}).map(function(l){return l.model;})));}'
-    'function card(l){return \'<button class="kl-item" type="button" data-kl-lot="\'+esc(l.id)+\'">\''
+    'function card(l){return \'<div class="kl-cell"><button class="kl-item" type="button" data-kl-lot="\'+esc(l.id)+\'">\''
     '+(l.photos&&l.photos[0]?\'<img loading="lazy" decoding="async" alt="" src="\'+esc(l.photos[0])+\'">\':"")'
     '+(l.auction_start?\'<span class="kl-when">\'+when(l.auction_start)+"</span>":"")'
-    '+"<b>"+esc(l.title)+" "+(l.year||"")+"</b><span>"+n(l.mileage_km)+" "+t("km")+"</span>"+price(l)+tags(l)+"</button>";}'
+    '+"<b>"+esc(l.title)+" "+(l.year||"")+"</b><span>"+n(l.mileage_km)+" "+t("km")+"</span>"+price(l)+tags(l)+"</button>"+explc(l)+"</div>";}'
+    'function explc(l){var e=esc(expl(l));return MODE==="text"?\'<div class="kl-expl">\'+e+"</div>":'
+    '\'<button class="kl-ex" type="button" data-kl-ex><b data-uk="Оцінка" data-ru="Оценка" data-ka="\\u10e8\\u10d4\\u10e4\\u10d0\\u10e1\\u10d4\\u10d1\\u10d0">Оцінка</b> \\u24d8</button>\'+\'<div class="kl-exbox" hidden>\'+e+"</div>";}'
     'function tags(l){return \'<div class="kl-tags">\''
     '+(l.damage?\'<span class="kl-tag dmg">\'+esc(trv("damage",l.damage))+"</span>":"")'
     '+(l.runs?\'<span class="kl-tag run">\'+t("runs_yes")+"</span>":\'<span class="kl-tag norun">\'+t("runs_no")+"</span>")'
@@ -193,7 +240,10 @@ SCRIPT = (
     '+\'<a class="kr-btn" href="#lots" data-quick-lead-auction="usa" data-quick-lead-lot="\'+esc(l.id)'
     '+\'" data-quick-lead-lot-title="\'+esc(l.title+" "+(l.year||""))+\'" data-quick-lead-title="— \'+esc(l.title+" "+(l.year||""))'
     '+\'">\'+t("contact")+"</a></div>";$("kl-card").showModal();gallery(l);}'
-    'document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("[data-kl-lot]");'
+    'document.addEventListener("click",function(e){'
+    'var x=e.target.closest&&e.target.closest("[data-kl-ex]");'
+    'if(x){var b=x.nextElementSibling;if(b&&b.className.indexOf("kl-exbox")>-1){b.hidden=!b.hidden;}e.stopPropagation();e.preventDefault();return;}'
+    'var c=e.target.closest&&e.target.closest("[data-kl-lot]");'
     'if(c){open(c.getAttribute("data-kl-lot"));return;}'
     'if(e.target.closest&&(e.target.closest("[data-kl-close]")||e.target.closest("[data-quick-lead-lot]")))'
     '$("kl-card").close();});'
