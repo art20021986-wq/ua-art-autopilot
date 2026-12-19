@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-19T07:01:23Z",
+  "created_at": "2026-12-19T06:58:03Z",
+  "expires_at": "2026-12-19T08:48:03Z",
+  "launch_path": "tasks/launch/AUTO-USA-RESTORE-INSTALL-20261219-20261219T065803Z.json",
+  "launch_sha256": "00e2acb1f2e74b9ad1ecc441176f5b6721751a6e165e9ca797fb8ca592d6ed30",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "usa-restore-install-20261219-20261219t065803z",
+  "nonce_reservation_path": "state/autostart_nonces/usa-restore-install-20261219-20261219t065803z.json",
+  "nonce_reservation_sha256": "e55a1eca1004fd3dc2fa2c805e79168e65fc1b6fd58adf6896c094fd85fdb1e8",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/USA-RESTORE-INSTALL-20261219.production.json",
+  "production_approval_sha256": "9c744d1cf4ba33af46b4f40a92a2503367bc7726d29b2997c4a8f0b78d280cca",
+  "production_required": true,
+  "request_path": "tasks/requests/USA-RESTORE-INSTALL-20261219.json",
+  "request_sha256": "efe7df3d58557722ef0439a138c22ccf06517514db3d7c3bc4accd3c355414cf",
+  "request_subject_sha256": "4af5f489873482b0cf5361ee3b4427488d7647183e0c939f449a8268193c346b",
+  "run_id": "50457310118",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "8be19928a33161e0fb61520a293d93389d255088",
+  "status": "CONSUMED",
+  "task_id": "USA-RESTORE-INSTALL-20261219"
+}
