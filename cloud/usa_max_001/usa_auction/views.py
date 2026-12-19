@@ -47,6 +47,11 @@ def lot_view(lot, photos):
         'auction_start': lot.get('auction_start', ''), 'auction': 'IAAI',
         'start_usd': lot.get('buy_now_usd') or 0, 'value_usd': lot.get('actual_cash_value_usd') or 0,
         'photos': [PHOTO_URL + name for name in photos[:LIST_PHOTOS]],
+        # USA-MAX: the condition fields (IAAI's words; '' when the lot page did not say)
+        'secondary_damage': pages.once(lot.get('secondary_damage', '')), 'airbags': pages.once(lot.get('airbags', '')),
+        'keys': pages.once(lot.get('keys', '')), 'loss_type': pages.once(lot.get('loss_type', '')),
+        'start_code': pages.once(lot.get('start_code', '')), 'odometer_status': lot.get('odometer_status', ''),
+        'title_type': lot.get('title_type', ''),
     }
 
 

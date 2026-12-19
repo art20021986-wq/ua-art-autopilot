@@ -1,6 +1,6 @@
-"""Bounded USA-MAX release (owner 2026-12-19: as many USA lots as IAAI's open pages give gently): only
-usa_auction/selection.py and job.py change; no page, task, korea_auction, CRM or bot change; the USA outputs stay;
-preserve live data and pending requests."""
+"""Bounded USA-MAX release (owner 2026-12-19: as many USA lots as IAAI's open pages give gently, with the condition
+fields of the USA card): only usa_auction/fetch.py, job.py, pages.py, selection.py and views.py change; no page, task,
+korea_auction, CRM or bot change; the USA outputs stay; preserve live data and pending requests."""
 import argparse
 import datetime
 from contextlib import closing, contextmanager
@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 # "8.2 GB of your 35.0 GB quota"); decimal GB is the conservative reading.
 QUOTA_BYTES = 35 * 10**9
 # The USA job's outputs (video/usa/lots.json, feed.json, gallery/, lots/, usa_auction_data/) are valid data of the
-# installed collector: neither the install nor a rollback removes them. A rollback restores the two previous files only.
+# installed collector: neither the install nor a rollback removes them. A rollback restores the five previous files only.
 USA_LOCK = '.usa_auction_job.lock'
 
 
@@ -97,7 +97,7 @@ def prepare(directory):
         if name.endswith('.py'):
             compile(value, name, 'exec')
     # As USA-RESTORE-INSTALL-20261219 protected them (all there today), with every installed collector file this
-    # release does not replace (__init__, fetch, pages, views, usa_ticker_job.py).
+    # release does not replace (__init__.py, usa_ticker_job.py).
     protected_names = set(DEPENDENCY_SHA256) | {
         'start_safe.py','run_all.py','team_bot.py','lead_bot.py','db.py',
         'publication_fence.py','ua_public_freshness.py',
@@ -120,19 +120,22 @@ def prepare(directory):
     plan = {'schema_version':'USA-MAX-INSTALL-1','files':files,
             'usa_job':{'command':USA_JOB_COMMAND,'interval':'hourly'},
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'usa_auction/selection.py and job.py only (the wider model and damage lists, from 2013, up to 10 '
-                         'of a model and 500 lots; 240 gentle requests a run, 4 s apart, IAAI refusing stops the run; '
-                         'every model address of the sitemap); the USA hourly task runs within minutes; no page, task, '
-                         'korea_auction, bot or CRM change; the USA outputs stay',
+            'site_scope':'usa_auction/fetch.py, job.py, pages.py, selection.py and views.py only (the wider model and '
+                         'damage lists, from 2013, up to 10 of a model and 500 lots; 240 gentle requests a run, 4 s '
+                         'apart, IAAI refusing (403/429/challenge, Imperva «Pardon Our Interruption») stops the run; '
+                         'every model address of the sitemap; the condition fields of the USA card in lots.json); the '
+                         'USA hourly task runs within minutes; no page, task, korea_auction, bot or CRM change; the USA '
+                         'outputs stay',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
 
 
 def smoke(directory):
-    """The new collector imports on the server's Python with the installed __init__.py, fetch.py, pages.py and
-    views.py (each checked against USA-RESTORE's hash), reads a listing written as IAAI's live one, keeps its published
-    lots when IAAI refuses and follows the USA-MAX rules; no network is used."""
+    """The new collector (fetch, job, pages, selection, views from the plan) imports on the server's Python with the
+    installed __init__.py (checked against USA-RESTORE's hash), reads a listing written as IAAI's live one, keeps its
+    published lots when IAAI refuses, stops on Imperva's refusal page, writes the condition fields and follows the
+    USA-MAX rules; no network is used."""
     after = directory/'after'
     for name in read_names(directory):
         compile(read(after/name), name, 'exec')
@@ -177,6 +180,10 @@ LISTING = ('<html><body>' + listing_block('41000001', 2021, 'Minor Dent/Scratche
 LOT_PAGE = ('<div>Primary Damage: Minor Dent/Scratches Start Code: Run &amp; Drive Odometer: 48,000 mi (Actual) '
             'Auction Date and Time: Wed Dec 23, 9:30am (CST) Actual Cash Value: $24,900 USD</div>'
             '<script>var u="https://vis.iaai.com/dimensions?imageKeys=41000001~SID~B1~S0~I1";</script>')
+CONDITION_PAGE = ('<div>Loss Type: Collision Primary Damage: Front End Secondary Damage: Left Side '
+                  'Title/Sale Doc: SALVAGE (Ohio) Start Code: Run &amp; Drive Key: Present '
+                  'Odometer: 61,384 mi (Not Actual) Airbags: Intact Auction Date and Time: Wed Dec 23, 9:30am (CST)</div>')
+PARDON = b'<html><head><title>Pardon Our Interruption</title></head><body>...</body></html>'
 # IAAI's make-and-model sitemap as live 19.12: addresses with spaces, a model of the wider list, one not popular
 MAKE_MODEL = ('<urlset><url><loc>https://www.iaai.com/Vehiclelisting/TOYOTA/RAV4/</loc></url>'
               '<url><loc>https://www.iaai.com/Vehiclelisting/TESLA/MODEL 3/</loc></url>'
@@ -186,7 +193,7 @@ MAKE_MODEL = ('<urlset><url><loc>https://www.iaai.com/Vehiclelisting/TOYOTA/RAV4
 
 def usa_checks(folder):
     """USA-MAX on the server's Python, from fixtures only (an answering client, then one IAAI «refuses»)."""
-    from usa_auction import fetch, job, pages, selection
+    from usa_auction import fetch, job, pages, selection, views
 
     class Fixture:
         def __init__(self, refuse=False):
@@ -233,6 +240,31 @@ def usa_checks(folder):
         page = _get
 
     base = dict(lot, auction_start='')
+
+    class Answer:  # one HTTP answer: Imperva's «Pardon Our Interruption» page (live 19.12 on a lot page)
+        headers = {'Content-Type': 'text/html'}
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *error):
+            return False
+
+        def read(self, limit):
+            return PARDON
+    opener = fetch.urllib.request.urlopen
+    fetch.urllib.request.urlopen = lambda request, timeout=60: Answer()
+    try:
+        fetch.Client(2, sleep=lambda seconds: None).page('https://www.iaai.com/VehicleDetail/1~US')
+        pardon = ''
+    except fetch.Closed as closed:
+        pardon = str(closed)
+    finally:
+        fetch.urllib.request.urlopen = opener
+    condition = views.lot_view(dict(pages.lot(CONDITION_PAGE, now), id='41000009', make='TOYOTA', model='RAV4',
+                                    year=2020), ['41000009-a.jpg'])
+    known = {'41000001': {'runs': True, 'auction_start': '2026-12-23T15:30Z'}}  # read before the condition fields
+    job.read_lots(Fixture(), [{'id': '41000001'}], known, now)
     many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(720)]
     return {'usa_imports': callable(getattr(pages, 'titled', None)) and callable(job.run),
             'usa_listing_titles': [(l['id'], l['damage'], l['odometer_mi'], l['runs']) for l in lots]
@@ -272,6 +304,15 @@ def usa_checks(folder):
             'usa_gentle': fetch.UA == 'UAArtAutopilot/1.0 (+https://uaart.com.ua)' and fetch.PAUSE == 4
                           and (job.REQUESTS, job.PHOTO_RESERVE, job.LISTINGS_PER_RUN, job.LISTING_HOURS)
                           == (240, 80, 15, 24),
+            'usa_imperva_refusal': pardon == 'CHALLENGE',
+            'usa_condition': {k: condition.get(k) for k in ('loss_type', 'secondary_damage', 'title_type', 'start_code',
+                                                            'keys', 'odometer_status', 'airbags')}
+                             == {'loss_type': 'Collision', 'secondary_damage': 'Left Side', 'title_type': 'SALVAGE (Ohio)',
+                                 'start_code': 'Run & Drive', 'keys': 'Present', 'odometer_status': 'Not Actual',
+                                 'airbags': 'Intact'}
+                             and (shown[0].get('start_code'), shown[0].get('odometer_status'))
+                             == ('Run & Drive', 'Actual')
+                             and known['41000001'].get('start_code') == 'Run & Drive',
             'usa_paths': (str(job.OUT), str(job.DATA), str(job.LOCK))
                          == ('/home/Carix/video/usa', '/home/Carix/usa_auction_data', '/home/Carix/'+USA_LOCK)}
 

@@ -11,6 +11,7 @@ import sqlite3
 import tempfile
 import unittest
 import urllib.error
+import urllib.request
 from unittest.mock import patch
 from types import SimpleNamespace
 import zipfile
@@ -125,22 +126,24 @@ class ServerTests(unittest.TestCase):
              patch.object(remote, 'no_bot_processes'):
             return remote.lifecycle(mode, '123', self.manifest['plan_sha256'], 'a'*64)
 
-    def test_preview_plans_only_selection_and_job_and_changes_nothing(self):
-        self.assertEqual(sorted(self.plan['files']), ['usa_auction/job.py', 'usa_auction/selection.py'])
+    def test_preview_plans_only_the_five_modules_and_changes_nothing(self):
+        self.assertEqual(sorted(self.plan['files']), ['usa_auction/fetch.py', 'usa_auction/job.py', 'usa_auction/pages.py', 'usa_auction/selection.py', 'usa_auction/views.py'])
         for name, item in self.plan['files'].items():
             self.assertEqual(item['before'], cb.INSTALLED_SHA256[name])
             self.assertEqual(item['after'], sha((HERE/name).read_bytes()))
             self.assertEqual((item['mode'], item['page']), (0o644, False))
-        for name in ('usa_auction/__init__.py', 'usa_auction/fetch.py', 'usa_auction/pages.py', 'usa_auction/views.py',
-                     'usa_ticker_job.py', 'db.py', 'stranica.py'):
+        for name in ('usa_auction/__init__.py', 'usa_ticker_job.py', 'db.py', 'stranica.py'):
             self.assertIn(name, self.plan['protected'])
+        self.assertFalse(set(self.plan['files']) & set(self.plan['protected']))
         self.assertFalse(any(n.startswith(('korea_auction', 'japan_auction')) for n in self.plan['protected']))
         self.assertEqual(self.plan['usa_job'], {'command': USA_JOB_COMMAND, 'interval': 'hourly'})
         value = remote.smoke(self.work)
-        self.assertEqual(sorted(value), ['usa_choose', 'usa_fixture_run', 'usa_gentle', 'usa_imports',
-                                         'usa_listing_not_answering_waits', 'usa_listing_titles', 'usa_offline_run',
-                                         'usa_paths', 'usa_popular', 'usa_refusal_keeps_lots', 'usa_rule',
-                                         'usa_sitemap_spaces', 'usa_spread', 'usa_unreadable_stops'])
+        self.assertEqual(sorted(value), ['usa_choose', 'usa_condition', 'usa_fixture_run', 'usa_gentle',
+                                         'usa_imperva_refusal', 'usa_imports', 'usa_listing_not_answering_waits',
+                                         'usa_listing_titles', 'usa_offline_run', 'usa_paths', 'usa_popular',
+                                         'usa_refusal_keeps_lots', 'usa_rule', 'usa_sitemap_spaces', 'usa_spread',
+                                         'usa_unreadable_stops'])
+        self.assertEqual(urllib.request.urlopen.__module__, 'urllib.request')  # the smoke put urlopen back
         self.assertTrue(all(v is True for v in value.values()), value)
         self.assertEqual(self.snapshot(), self.tree)
         self.assertEqual(list(self.root.rglob('__pycache__')), [])
@@ -151,7 +154,7 @@ class ServerTests(unittest.TestCase):
             remote.atomic(self.work/'after'/'usa_auction'/(name+'.py'), installed()['usa_auction/%s.py' % name])
         with self.assertRaisesRegex(remote.DeploymentError, 'SMOKE_RESULT'):
             remote.smoke(self.work)
-        (self.root/'usa_auction/fetch.py').write_bytes(b'# edited')
+        (self.root/'usa_auction/__init__.py').write_bytes(b'# edited')
         with self.assertRaisesRegex(remote.DeploymentError, 'SMOKE_SOURCE_CHANGED'):
             remote.smoke(self.work)
 
@@ -166,7 +169,7 @@ class ServerTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             remote.prepare(self.package/'w-missing')
 
-    def test_install_replaces_two_files_moves_the_task_and_rollback_restores_them_only(self):
+    def test_install_replaces_five_files_moves_the_task_and_rollback_restores_them_only(self):
         result = self.lifecycle('install')
         self.assertTrue(result['installed'], result)
         for name in cb.USA_MODULES:
@@ -176,7 +179,7 @@ class ServerTests(unittest.TestCase):
                                                  'run_soon': {'id': 1639972, 'minute': 40, 'previous_minute': 16}}})
         self.assertEqual(self.tasks, [dict(USA_TASK, minute=40)])    # the same task, only its minute moved
         changed = {n for n, v in self.snapshot().items() if self.tree.get(n) != v}
-        self.assertEqual(changed, {'usa_auction/job.py', 'usa_auction/selection.py'})
+        self.assertEqual(changed, set(['usa_auction/fetch.py', 'usa_auction/job.py', 'usa_auction/pages.py', 'usa_auction/selection.py', 'usa_auction/views.py']))
         self.assertEqual(remote.crm_rows(), [{'id': 1, 'vin': 'VIN-PRESERVED'}])
         self.assertEqual(self.events, [False, True])
         # the new collector's first runs write more lots; a rollback keeps them (the old collector trims them itself)
@@ -287,7 +290,7 @@ class ServerTests(unittest.TestCase):
 
     def test_rollback_refuses_a_changed_protected_file(self):
         self.lifecycle('install')
-        (self.root/'usa_auction/pages.py').write_bytes(b'legitimate edit')
+        (self.root/'usa_auction/__init__.py').write_bytes(b'legitimate edit')
         with self.assertRaisesRegex(remote.DeploymentError, 'PROTECTED_CHANGED'):
             remote.restore(self.work, self.plan)
         self.assertEqual((self.root/'usa_auction/job.py').read_bytes(), (HERE/'usa_auction/job.py').read_bytes())

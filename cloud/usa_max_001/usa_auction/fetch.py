@@ -35,7 +35,9 @@ class Client:
             raise
         if len(body) > limit:
             raise ValueError('TOO_LARGE')
-        if b'_Incapsula_Resource' in body[:100000] or b'captcha' in body[:100000].lower():
+        head = body[:100000]
+        # USA-MAX: Imperva's «Pardon Our Interruption» page (seen 19.12) is a refusal too: the run stops at once
+        if b'_Incapsula_Resource' in head or b'captcha' in head.lower() or b'Pardon Our Interruption' in head:
             raise Closed('CHALLENGE')
         return kind, body
 

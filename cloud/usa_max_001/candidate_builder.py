@@ -1,13 +1,15 @@
 """Build the USA-MAX candidate (owner 2026-12-19: «покажи максимальное количество»): usa_auction/selection.py (the
-wider model and damage lists, from 2013, 10 of a model, up to 500 lots) and job.py (240 gentle requests a run, every
-model address of IAAI's sitemap, a listing that does not answer waits its turn). Everything else stays exactly as
-USA-RESTORE-INSTALL-20261219 left it; the build refuses a server where any collector file differs.
-Zipped flat as uauc_<module>.py.
+wider model and damage lists, from 2013, 10 of a model, up to 500 lots), job.py (240 gentle requests a run, every
+model address of IAAI's sitemap, a listing that does not answer waits its turn, a lot page read before the condition
+fields read once more), fetch.py (Imperva's «Pardon Our Interruption» page stops the run like any refusal), pages.py
+and views.py (the condition fields of the USA card: start code, airbags, keys, loss type, odometer status, secondary
+damage, title). __init__.py and usa_ticker_job.py stay exactly as USA-RESTORE-INSTALL-20261219 left them; the build
+refuses a server where any collector file differs. Zipped flat as uauc_<module>.py.
 """
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-USA_MODULES = ('job', 'selection')  # __init__, fetch, pages and views stay as installed
+USA_MODULES = ('fetch', 'job', 'pages', 'selection', 'views')  # __init__.py and usa_ticker_job.py stay as installed
 # state/receipts/USA-RESTORE-INSTALL-20261219.json code_sha256 (run 50457310118): the collector as installed today.
 INSTALLED_SHA256 = {
     'usa_auction/__init__.py': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
@@ -23,7 +25,7 @@ DEPENDENCY_SHA256 = {}
 
 
 def build(source, dependencies, here=HERE, sha=None):
-    """{server path: bytes} of the two replaced modules; refuses unless every installed collector file is as
+    """{server path: bytes} of the five replaced modules; refuses unless every installed collector file is as
     USA-RESTORE-INSTALL-20261219 left it."""
     if sha is not None and {name: sha(source[name]) for name in INSTALLED_SHA256} != INSTALLED_SHA256:
         raise ValueError('USA_INSTALLED_COLLECTOR_UNEXPECTED')
