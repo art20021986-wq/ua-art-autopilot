@@ -19,6 +19,23 @@ def _t(uk, ru, ka, tag='span', attrs=''):
     return '<%s%s data-uk="%s" data-ru="%s" data-ka="%s">%s</%s>' % (tag, attrs, uk, ru, ka, uk, tag)
 
 
+# IAAI values → [uk, ru]; a value not here is shown as it comes (never hidden).
+TR = {
+    'gear': {'Automatic Transmission': ['Автоматична', 'Автоматическая'], 'Automatic': ['Автоматична', 'Автоматическая'],
+             'Manual Transmission': ['Механічна', 'Механическая'], 'Manual': ['Механічна', 'Механическая']},
+    'fuel': {'Gasoline': ['Бензин', 'Бензин'], 'Diesel': ['Дизель', 'Дизель'], 'Hybrid': ['Гібрид', 'Гибрид'],
+             'Electric': ['Електро', 'Электро'], 'Flexible Fuel': ['Флекс-паливо', 'Флекс-топливо'],
+             'Compressed Natural Gas': ['Газ', 'Газ']},
+    'drive': {'All Wheel Drive': ['Повний привід', 'Полный привод'], 'Front Wheel Drive': ['Передній привід', 'Передний привод'],
+              'Rear Wheel Drive': ['Задній привід', 'Задний привод'], 'Four Wheel Drive': ['Повний привід (4WD)', 'Полный привод (4WD)']},
+    'damage': {'Normal Wear & Tear': ['Звичайний знос', 'Обычный износ'], 'Front End': ['Перед', 'Перёд'],
+               'Rear End': ['Зад', 'Зад'], 'Side': ['Бік', 'Бок'], 'All Over': ['Весь кузов', 'Весь кузов'],
+               'Minor Dent/Scratches': ["Дрібні вм'ятини/подряпини", 'Мелкие вмятины/царапины'],
+               'Water/Flood': ['Вода', 'Вода'], 'Undercarriage': ['Днище', 'Днище'], 'Mechanical': ['Механічні', 'Механические'],
+               'Rollover': ['Перекид', 'Опрокидывание'], 'Hail': ['Град', 'Град'], 'Burn': ['Пожежа', 'Пожар'],
+               'Vandalism': ['Вандалізм', 'Вандализм'], 'Stripped': ['Розукомплектований', 'Разукомплектован']},
+}
+
 LABELS = {
     'km': ['км', 'км', 'კმ'], 'mileage': ['Пробіг', 'Пробег', 'გარბენი'],
     'engine': ['Двигун', 'Двигатель', 'ძრავი'], 'gear': ['КПП', 'КПП', 'გადაცემათა კოლოფი'],
@@ -87,8 +104,10 @@ SECTION = (
 
 SCRIPT = (
     '<script>(function(){"use strict";'
-    'var L=' + json.dumps(LABELS, ensure_ascii=False) + ',PAGE=24,lots=[],shown=0,list=[];'
+    'var L=' + json.dumps(LABELS, ensure_ascii=False) + ',TR=' + json.dumps(TR, ensure_ascii=False)
+    + ',PAGE=24,lots=[],shown=0,list=[];'
     'function $(i){return document.getElementById(i);}'
+    'function trv(f,v){if(!v)return v;var d=TR[f]&&TR[f][v];return d?(document.documentElement.lang==="ru"?d[1]:d[0]):v;}'
     'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'
     '"\\"":"&quot;"}[c];});}'
     'function t(k){var v=L[k];return \'<span data-uk="\'+esc(v[0])+\'" data-ru="\'+esc(v[1])+\'" data-ka="\'+esc(v[2])'
@@ -129,7 +148,8 @@ SCRIPT = (
     '+esc(p)+\'">\';}).join("")+\'</div><div class="kl-body"><h3>\'+esc(l.title)+" "+(l.year||"")+"</h3>"'
     '+price(l)'
     '+\'<dl class="kl-specs">\'+row("mileage",n(l.mileage_km)+" км")+row("engine",l.engine)'
-    '+row("gear",l.transmission)+row("fuel",l.fuel)+row("drive",l.drive)+row("damage",l.damage)'
+    '+row("gear",trv("gear",l.transmission))+row("fuel",trv("fuel",l.fuel))+row("drive",trv("drive",l.drive))'
+    '+row("damage",trv("damage",l.damage))'
     '+row("house",l.auction)+row("start",when(l.auction_start))+"</dl>"'
     '+\'<a class="kr-btn" href="#lots" data-quick-lead-auction="usa" data-quick-lead-lot="\'+esc(l.id)'
     '+\'" data-quick-lead-lot-title="\'+esc(l.title+" "+(l.year||""))+\'" data-quick-lead-title="— \'+esc(l.title+" "+(l.year||""))'
