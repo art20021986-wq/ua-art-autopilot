@@ -398,5 +398,19 @@ class JobTests(unittest.TestCase):
         self.assertEqual(fetch.UA.split('/')[0], 'UAArtAutopilot')
 
 
+
+class FeedSizeTests(unittest.TestCase):
+    def test_feed_keeps_thirty(self):
+        import tempfile
+        from pathlib import Path
+        lots = [{'id': str(41000000 + n), 'make': 'TOYOTA', 'model': 'CAMRY', 'year': 2020, 'damage': 'Front End',
+                 'runs': True, 'auction_start': '2026-12-2%dT15:00Z' % (n % 9), 'photos': []} for n in range(45)]
+        copies = {l['id']: ['%s-a.jpg' % l['id']] for l in lots}
+        with tempfile.TemporaryDirectory() as d:
+            shown = job.publish(lots, copies, job.datetime(2026, 12, 19, tzinfo=job.timezone.utc), Path(d))
+            feed = json.loads((Path(d) / 'feed.json').read_text())
+        self.assertEqual(shown, 45)
+        self.assertEqual(len(feed['items']), job.FEED_SIZE)
+
 if __name__ == '__main__':
     unittest.main()

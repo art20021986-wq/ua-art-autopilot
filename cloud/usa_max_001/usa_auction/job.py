@@ -27,6 +27,7 @@ SITEMAP = 'https://www.iaai.com/Xj9rDOVMEi0hc38S/sitemap_index.xml'  # named in 
 REQUESTS = 240  # USA-MAX: one request every 4 s (fetch.PAUSE), ~16 min an hour; IAAI refusing stops the run
 LISTINGS_PER_RUN = 15  # USA-MAX: ~500 model listings (IAAI sitemap 19.12), each read again about every 1.5 days
 PHOTO_RESERVE = 80  # USA-MAX: was 20; USA-LOTS-FIX-003: requests kept for photo copies in every run
+FEED_SIZE = 30  # USA-MAX: the home ticker's USA cards, as before
 LISTING_HOURS = 24  # USA-MAX: was 12
 MODELS_DAYS = 7
 MODELS_RULE = 'USA-MAX'  # USA-MAX: the models found under an older POPULAR list are looked up again at once
@@ -192,7 +193,8 @@ def publish(lots, copies, now, folder):
     for old in gallery.glob('*.json'):
         if old.stem not in shown:
             old.unlink()
-    write(folder / 'feed.json', dump(views.feed(value['lots'], stamp(now))))
+    # USA-MAX: the home ticker shows every feed item, so it keeps the former 30 (soonest auctions); lots.json has all
+    write(folder / 'feed.json', dump(views.feed(value['lots'][:FEED_SIZE], stamp(now))))
     return len(value['lots'])
 
 
