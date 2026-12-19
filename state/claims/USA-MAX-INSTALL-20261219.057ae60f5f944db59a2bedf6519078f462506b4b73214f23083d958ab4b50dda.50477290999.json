@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "9242bafd3aaea752e2ff8ef524063d8ad66a4cca0eea2864f9dae82997bb0eb2",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "STOP_AFTER_VERIFIED_ROLLBACK",
+      "at": "2026-12-19T11:05:29Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 50477290999",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "769caaf527ca01ad"
+    }
+  ],
   "heartbeat_at": "2026-12-19T10:48:54Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -51,7 +62,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50477290999-057ae60f5f944db5",
   "production_transaction_path": "state/transactions/USA-MAX-INSTALL-20261219.057ae60f5f944db59a2bedf6519078f462506b4b73214f23083d958ab4b50dda.50477290999.json",
-  "production_transaction_status": "ROLLING_BACK",
+  "production_transaction_status": "ROLLED_BACK",
   "queue_key": "path_scope-41a2776c859ffd75-12e8284a3c550578",
   "receipt_path": "state/receipts/USA-MAX-INSTALL-20261219.json",
   "receipt_validation_status": "PENDING",
@@ -77,7 +88,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "ROLLED_BACK",
   "trusted_package": {
     "controller_sha256": "964c19e2b3e2e774734f1e7ee7842d29eb828c2fad14cf780b3196efde6bc42d",
     "file_sha256": {
@@ -100,5 +111,5 @@
       "cloud/usa_max_001/usa_auction/views.py": "f904f912f241ce46246855b4634acb3b5cf0fd0392965c27662f345815013768"
     }
   },
-  "updated_at": "2026-12-19T10:55:17Z"
+  "updated_at": "2026-12-19T11:05:29Z"
 }
