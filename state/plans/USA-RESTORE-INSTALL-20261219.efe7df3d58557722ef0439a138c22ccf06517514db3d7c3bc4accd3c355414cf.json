@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-RESTORE-INSTALL-20261219.efe7df3d58557722ef0439a138c22ccf06517514db3d7c3bc4accd3c355414cf.json",
+  "autostart_ledger_sha256": "00c53287969fbaefd17da32ece775fb6828024c8947f234903387bc36ca87d03",
+  "autostart_source_commit": "8be19928a33161e0fb61520a293d93389d255088",
+  "created_at": "2026-12-19T07:02:37Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50457310118",
+    "task_id": "USA-RESTORE-INSTALL-20261219",
+    "task_sha256": "efe7df3d58557722ef0439a138c22ccf06517514db3d7c3bc4accd3c355414cf"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-3386d2ca2bcd93f9-b466557f6868cf7f",
+  "request_path": "tasks/requests/USA-RESTORE-INSTALL-20261219.json",
+  "resource_locks": [
+    "PATH_SCOPE:3386d2ca2bcd93f9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
