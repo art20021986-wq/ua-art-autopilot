@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CANADA-SWITCHER-PREVIEW-20261219.5dfc9e007bcf65626c6d8bf4361359bc18fa080d266eca3ac5e83f7d3a0681db.json",
+  "autostart_ledger_sha256": "3e121beb3800977698db4b8e3e773072f6245912203a2b8a6590e21f8d07817a",
+  "autostart_source_commit": "2f448683f51e12413d4f0e5bfd7ad16b54fedcc5",
+  "created_at": "2026-12-19T06:11:46Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-19T06:11:46Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50452656505",
+    "task_id": "CANADA-SWITCHER-PREVIEW-20261219",
+    "task_sha256": "5dfc9e007bcf65626c6d8bf4361359bc18fa080d266eca3ac5e83f7d3a0681db"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-da364b02c02b7e49-3d888eee7b89ed42",
+  "receipt_path": "state/receipts/CANADA-SWITCHER-PREVIEW-20261219.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CANADA-SWITCHER-PREVIEW-20261219.json",
+  "request_sha256": "5dfc9e007bcf65626c6d8bf4361359bc18fa080d266eca3ac5e83f7d3a0681db",
+  "resource_locks": [
+    "PATH_SCOPE:da364b02c02b7e49"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "65c649077835152ab847b78a68553809ef5f71e6",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-19T06:11:46Z"
+}
