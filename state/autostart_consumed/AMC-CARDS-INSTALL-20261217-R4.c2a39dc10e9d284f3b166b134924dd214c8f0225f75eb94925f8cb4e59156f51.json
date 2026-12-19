@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-19T04:12:30Z",
+  "created_at": "2026-12-19T04:09:04Z",
+  "expires_at": "2026-12-19T05:59:04Z",
+  "launch_path": "tasks/launch/AUTO-AMC-CARDS-INSTALL-20261217-R4-20261219T040904Z.json",
+  "launch_sha256": "bbb34f9376a4b6f1fd7dfde5abdd70fd34f6aafba2250143a4ed0f8f69aca702",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "amc-cards-install-20261217-r4-20261219t040904z",
+  "nonce_reservation_path": "state/autostart_nonces/amc-cards-install-20261217-r4-20261219t040904z.json",
+  "nonce_reservation_sha256": "13fe63039cc3b4146411d0ddb50642d7526f0167960fd668fc222ecd13e6099b",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/AMC-CARDS-INSTALL-20261217-R4.production.json",
+  "production_approval_sha256": "dd8e2da87dfe7c159ef138e1e00e5611673e9c5aab34b4d4b5dcbf7d3b5b753f",
+  "production_required": true,
+  "request_path": "tasks/requests/AMC-CARDS-INSTALL-20261217-R4.json",
+  "request_sha256": "c2a39dc10e9d284f3b166b134924dd214c8f0225f75eb94925f8cb4e59156f51",
+  "request_subject_sha256": "f0d0f4c6d7491fe9fa09c79d63efdc8378da0c33bc68319401c35aaa4cce8b43",
+  "run_id": "50441773323",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "7538c3e6977884ccca11fbab74ab43aad9a28c3f",
+  "status": "CONSUMED",
+  "task_id": "AMC-CARDS-INSTALL-20261217-R4"
+}
