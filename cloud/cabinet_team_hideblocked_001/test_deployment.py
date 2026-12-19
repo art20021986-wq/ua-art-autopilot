@@ -1,4 +1,4 @@
-"""CABINET-TEAM-HIDEBLOCKED-001 candidate build: single full replacement of ua_lot_alerts_web.py (pinned to live)."""
+"""CABINET-TEAM-HIDEBLOCKED-001 candidate build: single anchored edit of ua_lot_alerts_web.py (_team skips blocked)."""
 import difflib
 import hashlib
 import sys
@@ -10,10 +10,9 @@ sys.path.insert(0, str(HERE))
 
 import candidate_builder as cb  # noqa: E402
 import deployment_transport as dt  # noqa: E402
+import edit_team  # noqa: E402
 
-BASE = ROOT / 'cloud' / 'cabinet_search2_001' / 'ua_lot_alerts_web.py'  # confirmed live (CABSEARCHV2-INSTALL-20261211)
-LIVE_SHA = '6e99433a3553fef981ecd61673c68af1612350673e88e850a0a3a3ab5aa047e8'   # before (prod)
-AFTER_SHA = '3dbb3c9445c8c4d6cac5bd38a238517313df2c044424fd3e4c18763d14efd6f5'   # after (candidate)
+BASE = ROOT / 'cloud' / 'cabinet_search2_001' / 'ua_lot_alerts_web.py'  # a known source that carries the _team anchor
 
 
 class _StubAPI(dt.API):
@@ -59,31 +58,25 @@ def test_orphan_degrades_when_listing_fails():
     _StubAPI(dt.TransportError('NETWORK_URLError')).assert_no_orphan('9999')  # no raise
 
 
-def test_pins_and_source_files():
+def test_source_files_and_no_pin():
     assert cb.SOURCE_FILES == ('ua_lot_alerts_web.py',)
-    assert set(cb.LIVE_SHA256) == {'ua_lot_alerts_web.py'}          # only the full-replacement file is pinned
-    assert cb.LIVE_SHA256['ua_lot_alerts_web.py'] == LIVE_SHA
-    assert hashlib.sha256(BASE.read_bytes()).hexdigest() == LIVE_SHA  # the pin matches the confirmed live file
+    assert cb.FULL_FILES == ()                                     # anchored edit, not a full replacement
+    assert cb.LIVE_SHA256 == {}                                    # version-agnostic: no sha pinned
+    assert set(cb.EDIT_MODULES) == {'ua_lot_alerts_web.py'}
+    assert cb.EDIT_MODULES['ua_lot_alerts_web.py'] is edit_team
 
 
-def test_package_file_is_the_edited_after():
-    pkg = (HERE / 'ua_lot_alerts_web.py').read_bytes()
-    assert hashlib.sha256(pkg).hexdigest() == AFTER_SHA
-    assert pkg != BASE.read_bytes()
-    assert LIVE_SHA != AFTER_SHA
-
-
-def test_build_full_replacement():
+def test_build_applies_anchored_edit():
     candidate = cb.build({'ua_lot_alerts_web.py': BASE.read_bytes()}, {})
     assert set(candidate) == {'ua_lot_alerts_web.py'}
-    assert candidate['ua_lot_alerts_web.py'] == (HERE / 'ua_lot_alerts_web.py').read_bytes()
-    assert hashlib.sha256(candidate['ua_lot_alerts_web.py']).hexdigest() == AFTER_SHA
+    assert candidate['ua_lot_alerts_web.py'] == edit_team.build(BASE.read_bytes())
+    assert candidate['ua_lot_alerts_web.py'] != BASE.read_bytes()
     compile(candidate['ua_lot_alerts_web.py'], 'ua_lot_alerts_web.py', 'exec')
 
 
 def test_candidate_adds_exactly_the_blocked_skip():
     base = BASE.read_text(encoding='utf-8').splitlines(keepends=True)
-    cand = (HERE / 'ua_lot_alerts_web.py').read_text(encoding='utf-8').splitlines(keepends=True)
+    cand = edit_team.build(BASE.read_bytes()).decode('utf-8').splitlines(keepends=True)
     diff = list(difflib.ndiff(base, cand))
     added = [line[2:] for line in diff if line.startswith('+ ')]
     removed = [line[2:] for line in diff if line.startswith('- ')]
@@ -93,12 +86,24 @@ def test_candidate_adds_exactly_the_blocked_skip():
     assert any(a.strip() == 'continue' for a in added)
 
 
-def test_input_hash_guard():
+def test_edit_target_guard_and_idempotent():
+    once = edit_team.build(BASE.read_bytes())
+    assert edit_team.build(once) == once                           # idempotent
     try:
-        cb.build({'ua_lot_alerts_web.py': BASE.read_bytes() + b'\n# drift\n'}, {})
-        assert False, 'INPUT_HASH must fire on drifted source'
+        edit_team.build(b'def _team(p, e):\n    return []\n')
     except ValueError as error:
-        assert str(error) == 'INPUT_HASH:ua_lot_alerts_web.py'
+        assert 'EDIT_TARGET' in str(error)
+    else:
+        raise AssertionError('expected EDIT_TARGET when the anchor is absent')
+
+
+def test_edit_is_version_agnostic():
+    # No sha pin: the edit applies to any live version that still carries the anchor (even one with extra lines),
+    # so a later unrelated change to the file does not break this install the way a pinned full replacement would.
+    drifted = BASE.read_bytes() + b'\n# unrelated later edit\n'
+    candidate = cb.build({'ua_lot_alerts_web.py': drifted}, {})
+    assert "if m.get('blocked')" in candidate['ua_lot_alerts_web.py'].decode('utf-8')
+    assert candidate['ua_lot_alerts_web.py'].endswith(b'\n# unrelated later edit\n')  # the rest is preserved
 
 
 def _run_all():

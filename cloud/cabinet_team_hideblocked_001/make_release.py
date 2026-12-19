@@ -23,7 +23,7 @@ from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
                                 'deployment_remote.py', 'deployment_rollback.py', 'deployment_transport.py',
-                                'make_release.py', 'release_constants.py', 'ua_lot_alerts_web.py')]
+                                'make_release.py', 'release_constants.py', 'edit_team.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 PROTECTED = ['.crm_publish_requests', 'crm.db', 'cars_schema.py', 'cars_ui.py', 'catalog_design_guard.py', 'db.py',
@@ -73,11 +73,11 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of CABINET-TEAM-HIDEBLOCKED-001: reads the installed ua_lot_alerts_web.py (exact '
-                            'version pinned), builds the candidate and imports it with the web app\'s interpreter in /tmp '
-                            'only — proves the «Команда» roster (_team) skips a blocked (removed) manager while the active '
-                            'one stays. Records hashes and account storage. No application source, CRM, HTML, media or bot '
-                            'state changes.',
+             'description': 'Preview of CABINET-TEAM-HIDEBLOCKED-001: reads the installed ua_lot_alerts_web.py, applies the '
+                            'anchored edit (edit_team), builds the candidate and imports it with the web app\'s interpreter '
+                            'in /tmp only — proves the «Команда» roster (_team) skips a blocked (removed) manager while the '
+                            'active one stays. Records hashes and account storage. No application source, CRM, HTML, media '
+                            'or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview Команда hide removed'}

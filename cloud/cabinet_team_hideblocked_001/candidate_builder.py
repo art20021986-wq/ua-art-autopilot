@@ -1,21 +1,21 @@
 """Build the CABINET-TEAM-HIDEBLOCKED-001 candidate.
 
-One file changes: ua_lot_alerts_web.py — ПОЛНАЯ замена живого файла на тот же файл с одной правкой в _team: убранные
-(заблокированные) менеджеры не попадают в список «Команда» (их данные и журнал в базе сохраняются). Больше ничего.
-Живой хэш файла пинится (LIVE_SHA256) — если прод отличается, prepare() упадёт INPUT_HASH и ничего не запишет.
+Меняется ОДИН файл: ua_lot_alerts_web.py — хирургическая правка по якорю (edit_team), ИДЕМПОТЕНТНАЯ: в списке
+«Команда» (_team) пропускаем убранных (заблокированных) менеджеров; их данные и журнал в базе сохраняются. Остальной
+файл не трогаем. Полный хэш НЕ пинится (правка по якорю + идемпотентность + EDIT_TARGET-страховка): применяется к любой
+живой версии файла, где есть якорь; если якоря нет — prepare() падает EDIT_TARGET и ничего не пишет.
 """
 import hashlib
 from pathlib import Path
 
+import edit_team
+
 HERE = Path(__file__).resolve().parent
-FULL_FILES = ('ua_lot_alerts_web.py',)
-EDIT_MODULES = {}
-SOURCE_FILES = FULL_FILES + tuple(EDIT_MODULES)  # все файлы, читаемые с прод-сервера
-# Пинится только полная замена: её живой хэш известен и подтверждён (CABSEARCHV2-INSTALL-20261211, прод = 6e99433a…).
-LIVE_SHA256 = {
-    'ua_lot_alerts_web.py': '6e99433a3553fef981ecd61673c68af1612350673e88e850a0a3a3ab5aa047e8',
-}
-DEPENDENCY_SHA256 = {}  # интеграцию проверяет smoke на живом коде
+FULL_FILES = ()
+EDIT_MODULES = {edit_team.NAME: edit_team}
+SOURCE_FILES = FULL_FILES + tuple(EDIT_MODULES)  # файлы, читаемые с прод-сервера: ('ua_lot_alerts_web.py',)
+LIVE_SHA256 = {}          # полный хэш не пинится: правка по якорю + идемпотентность + EDIT_TARGET-страховка
+DEPENDENCY_SHA256 = {}    # интеграцию проверяет smoke на живом коде
 
 
 def build(source, dependencies):
