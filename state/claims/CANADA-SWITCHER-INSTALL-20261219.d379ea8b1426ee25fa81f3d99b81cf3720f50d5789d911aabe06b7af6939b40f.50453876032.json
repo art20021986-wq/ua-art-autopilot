@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "32812962bbc8d14f57dde96e8d364882d3e91e0bab4778d4c516ce939e2b57bb",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-19T06:26:29Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-19T06:31:00Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50453876032",
     "task_id": "CANADA-SWITCHER-INSTALL-20261219",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50453876032-d379ea8b1426ee25",
   "production_transaction_path": "state/transactions/CANADA-SWITCHER-INSTALL-20261219.d379ea8b1426ee25fa81f3d99b81cf3720f50d5789d911aabe06b7af6939b40f.50453876032.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-bf60e3264c2aebcf-c24c3042ec40a06e",
   "receipt_path": "state/receipts/CANADA-SWITCHER-INSTALL-20261219.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/canada_switcher_001/test_release.py": "6134ec3cfb2e7248a2ff9c81d9ccc9f006193a0ec56566dcc16403f255188b64"
     }
   },
-  "updated_at": "2026-12-19T06:26:29Z"
+  "updated_at": "2026-12-19T06:31:00Z"
 }
