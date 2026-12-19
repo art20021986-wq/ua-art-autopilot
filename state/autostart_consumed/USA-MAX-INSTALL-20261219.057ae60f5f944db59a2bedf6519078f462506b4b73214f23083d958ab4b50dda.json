@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-19T10:40:50Z",
+  "created_at": "2026-12-19T10:36:24Z",
+  "expires_at": "2026-12-19T12:26:24Z",
+  "launch_path": "tasks/launch/AUTO-USA-MAX-INSTALL-20261219-20261219T103624Z.json",
+  "launch_sha256": "25c2336d7e65ec325b9360876934de0fcf7270940d941b67c44cca2ae31f0564",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "usa-max-install-20261219-20261219t103624z",
+  "nonce_reservation_path": "state/autostart_nonces/usa-max-install-20261219-20261219t103624z.json",
+  "nonce_reservation_sha256": "d073b6aab0b67ef6b89cd19c82567c8ba30014da19371c6962376c5d4e27d812",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/USA-MAX-INSTALL-20261219.production.json",
+  "production_approval_sha256": "ef39b8f7cb690cbb1ff934c6dfc69c69b9d6db24c6932de93753be3fb09918bd",
+  "production_required": true,
+  "request_path": "tasks/requests/USA-MAX-INSTALL-20261219.json",
+  "request_sha256": "057ae60f5f944db59a2bedf6519078f462506b4b73214f23083d958ab4b50dda",
+  "request_subject_sha256": "89293fc735349d9a9d8ccc63f94974491fca01797779e4f41dc79345b5ff81d5",
+  "run_id": "50477290999",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "2a26061bea15fe6e73b8091c4aa1979ade7b7142",
+  "status": "CONSUMED",
+  "task_id": "USA-MAX-INSTALL-20261219"
+}
