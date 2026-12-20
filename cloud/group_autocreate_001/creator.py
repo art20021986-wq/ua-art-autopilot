@@ -394,6 +394,95 @@ async def run(alerts=None, work=None, text=None, dry_run=True, limit=MAX_PER_RUN
     return report
 
 
+async def _member_ids(client_tg, entity):
+    """Member user-ids of a group OR supergroup (works for both Chat and Channel)."""
+    ids = set()
+    async for p in client_tg.iter_participants(entity, limit=500):
+        ids.add(p.id)
+    return ids
+
+
+def _botapi_chat_id(entity):
+    """Bot API chat_id for a group entity: -id for a basic group, -100<id> for a supergroup/channel."""
+    if type(entity).__name__ == 'Channel':
+        return int('-100' + str(entity.id))
+    return -int(entity.id)
+
+
+async def adopt_run(alerts=None, work=None, text=None):
+    """Bind EXISTING groups, NEVER create. For each eligible (unbound) client, if the work account is now a member of a
+    group that also holds the client and the bot, bind THAT group directly (link_group) + lock read-only + welcome. Used
+    for the live test / for client-made groups: the owner adds the work account to his existing group → this adopts and
+    binds it with his people intact, no new group. Safe: acts only where such a group is found; otherwise skips."""
+    if alerts is None:
+        alerts, work, text = _modules()
+    targets = eligible(alerts)
+    report = {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'mode': 'adopt',
+              'eligible_count': len(targets), 'eligible_ids': [c['id'] for c in targets]}
+    session = work._load().get('session')
+    if not session:
+        return {**report, 'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
+    from telethon import functions
+    from telethon.tl import types
+    client_tg = work._client(session)
+    await client_tg.connect()
+    results = []
+    try:
+        bot = await client_tg.get_entity(work.BOT)
+        groups = []
+        async for dialog in client_tg.iter_dialogs(limit=400):
+            try:
+                if getattr(dialog, 'is_group', False) or type(dialog.entity).__name__ == 'Channel':
+                    groups.append(dialog.entity)
+            except Exception:
+                continue
+        for client in targets:
+            out = {'id': client['id']}
+            if alerts.contact(client['id']).get('chat_id'):
+                out['skipped'] = 'ALREADY_BOUND'
+                results.append(out)
+                continue
+            user = await _resolve(client_tg, functions, types, client, out)
+            if user is None:
+                out['skipped'] = 'NOT_ON_TELEGRAM'
+                results.append(out)
+                continue
+            found = None
+            for entity in groups:
+                try:
+                    ids = await _member_ids(client_tg, entity)
+                except Exception:
+                    continue
+                if user.id in ids and bot.id in ids:
+                    found = entity
+                    break
+            if found is None:
+                out['skipped'] = 'NO_EXISTING_GROUP'
+            else:
+                out['group_id'] = int(found.id)
+                botapi = _botapi_chat_id(found)
+                await lock_group(client_tg, functions, types, found, out)
+                code = alerts.link_code(client['id'])
+                alerts.link_group(code, botapi, title_for(client))
+                fresh = alerts.contact(client['id'])
+                out['bound'] = (fresh.get('chat_id') == botapi)
+                out['request_count'] = len(alerts.requests(contact_id=client['id']))
+                if out['bound'] and text is not None:
+                    send_welcome(alerts, text, fresh, out)
+            try:
+                await client_tg(functions.contacts.DeleteContactsRequest(id=[user]))
+            except Exception:
+                pass
+            results.append(out)
+            await asyncio.sleep(PAUSE)
+    finally:
+        await client_tg.disconnect()
+    report['results'] = results
+    report['bound_count'] = sum(1 for r in results if r.get('bound'))
+    report['status'] = 'PASS'
+    return report
+
+
 async def diagnose(alerts=None, work=None, text=None):
     """Read-only, PII-safe per-linked-client state: title suffix correctness, request/welcome state, and (where the work
     account is a member) group membership. No writes. Lets us see exactly why welcome/title/Oleg differ, without leaking
@@ -507,7 +596,7 @@ def _loop(seconds):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('dryrun', 'real', 'diag'), default='real')
+    parser.add_argument('--mode', choices=('dryrun', 'real', 'diag', 'adopt'), default='real')
     parser.add_argument('--run', default='')          # set by the autopilot one-shot probe (writes a receipt)
     parser.add_argument('--limit', type=int, default=MAX_PER_RUN)
     parser.add_argument('--loop', type=int, default=0)   # >0: run forever every N sec (always-on). No CPU cap.
@@ -519,6 +608,8 @@ def main():
     try:
         if args.mode == 'diag':
             report = asyncio.run(asyncio.wait_for(diagnose(), 230))
+        elif args.mode == 'adopt':
+            report = asyncio.run(asyncio.wait_for(adopt_run(), 230))
         else:
             report = asyncio.run(asyncio.wait_for(run(dry_run=(args.mode == 'dryrun'), limit=max(1, args.limit)), 230))
     except Exception as error:

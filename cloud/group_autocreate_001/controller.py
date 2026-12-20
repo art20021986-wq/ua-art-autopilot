@@ -24,7 +24,7 @@ PACKAGE = 'cloud/group_autocreate_001'
 ROOT = Path(__file__).resolve().parents[2]
 SECRET = re.compile(r'-----BEGIN|private_key"|\d{5,}:[A-Za-z0-9_-]{30,}|'
                     r'(?:password|passwd|passphrase|pwd|secret|api_key|token)\s*[:=]\s*\S')
-MODES = ('dryrun', 'run', 'install', 'diag', 'off')
+MODES = ('dryrun', 'run', 'install', 'diag', 'off', 'adopt')
 
 
 class ProbeError(RuntimeError):
@@ -97,9 +97,9 @@ def execute(env, *, root=None, api=None):
             report['permanent_task_id'] = install_permanent(api)
         report.update(run_oneshot(api, 'real', run_id))         # one immediate pass so results are visible now
     else:
-        creator_mode = {'dryrun': 'dryrun', 'diag': 'diag', 'run': 'real'}[mode]
+        creator_mode = {'dryrun': 'dryrun', 'diag': 'diag', 'run': 'real', 'adopt': 'adopt'}[mode]
         report.update(run_oneshot(api, creator_mode, run_id))
-    writes = mode in ('run', 'install')
+    writes = mode in ('run', 'install', 'adopt')
     task = env['UAART_TASK_ID']
     evidence = '%s/%s.json' % (PACKAGE, TASK.fullmatch(task).group(1))
     write(root, evidence, dump({'task_id': task, 'run_id': run_id, **report}))
@@ -108,7 +108,7 @@ def execute(env, *, root=None, api=None):
                'tests_scope': 'AUTO_GROUP_CREATE_' + mode.upper(),
                'unexpected_changes': 0, 'rollback_ready': True,
                'rollback_ready_scope': 'UNINSTALL_AUTO_TASK' if mode == 'install' else 'NO_WRITES' if not writes
-               else 'PARTIAL_GROUP_DELETED_ON_FAIL',
+               else 'BIND_EXISTING_NO_CREATE' if mode == 'adopt' else 'PARTIAL_GROUP_DELETED_ON_FAIL',
                'production_required': False, 'request_sha256': request_sha, 'run_id': run_id,
                'evidence_path': evidence, 'probe_status': report.get('status'), 'bot_restarted': False}
     write(root, env['UAART_RECEIPT_PATH'], dump(receipt))
