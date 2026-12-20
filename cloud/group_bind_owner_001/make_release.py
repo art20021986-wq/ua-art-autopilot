@@ -32,7 +32,9 @@ TESTS = [P + n for n in ('test_bind.py', 'test_deployment.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # GOVERNANCE: 'PENDING' until the coordinator (who holds the verified live owner «да» for «подключить его группу +
 # автоматическая связка» and «слот чист») records the basis here at slot time. While 'PENDING', install() refuses.
-APPROVAL = 'PENDING'
+APPROVAL = ('Владелец Артём Бровинский: живое "да" в чате координатора на подключение его группы и автоматическую '
+            'связку (уведомления по его авто); цель подтверждена координатором по preview (contact_id=2, phone_sha256 '
+            'его собственного номера бизнеса, group chat_id=-5576043874, scope 1/1); координатор: слот чист.')
 # The symbolic scope path of the single data operation (a noop at the file level: the remote performs the alerts.db
 # bind imperatively). It must not end in .db/.sqlite and must not name a vehicle-CRM scope.
 BIND_OP_PATH = 'production/grpbindowner/owner_group_bind'
