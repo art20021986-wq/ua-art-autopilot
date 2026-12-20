@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-LOTLIST-INSTALL-20261219.147f86ca121aca1188f506a16450b867736acf86f759d742e0590074cf30c3ea.json",
+  "autostart_ledger_sha256": "2fea1ea8e8261ec29bff4095a43c271ea0a496e9b826acd14a72f727373c4353",
+  "autostart_source_commit": "d2710787d217b00cf6c3b77a63093fb7513f5ba9",
+  "created_at": "2026-12-20T14:27:31Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-20T14:27:31Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50637099937",
+    "task_id": "USA-LOTLIST-INSTALL-20261219",
+    "task_sha256": "147f86ca121aca1188f506a16450b867736acf86f759d742e0590074cf30c3ea"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-61ec8d788c8fc6c8-b7d41f8781267fd3",
+  "receipt_path": "state/receipts/USA-LOTLIST-INSTALL-20261219.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/USA-LOTLIST-INSTALL-20261219.json",
+  "request_sha256": "147f86ca121aca1188f506a16450b867736acf86f759d742e0590074cf30c3ea",
+  "resource_locks": [
+    "PATH_SCOPE:61ec8d788c8fc6c8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5baa65e708129f1380b2a23f4627b4cc98244f75",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-20T14:27:31Z"
+}
