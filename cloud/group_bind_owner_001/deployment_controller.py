@@ -159,6 +159,7 @@ def run(operation=None):
                'protected_files_unchanged': True, 'crm_unchanged': True, 'pages_unchanged': True,
                'alerts_write': True, 'site_write': False, 'bound_contact_id': int(plan['contact_id']),
                'botapi_chat_id': verified.get('botapi_chat_id'),
+               'lock_applied': bool(value.get('lock_applied')), 'welcome_sent': bool(value.get('welcome_sent')),
                'public_checks': public, 'restart': value['crm_resume'],
                'acceptance_scope': 'ALERTS_DB_BIND_BOT_RESUME_AND_PUBLIC_HEALTH',
                'data_preservation_scope': value['preservation_scope']}

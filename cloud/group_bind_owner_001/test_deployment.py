@@ -90,17 +90,22 @@ class LifecycleTests(unittest.TestCase):
         async def fake(alerts, work, text, target, db=None):
             if out.get('bound'):
                 bind_logic.db_bind(alerts, self.owner, self.CHAT, self.plan['title'])
-            return out
+            return {'lock_applied': False, 'welcome_sent': False, **out}
         return patch.object(remote.bind_logic, 'live_bind', fake)
 
     def live_chat(self):
         return self.alerts.contact(self.owner)['chat_id']
 
     def test_install_binds_then_rollback_reverts(self):
-        with self.set_bind({'bound': True, 'contact_id': self.owner, 'botapi_chat_id': self.CHAT}):
+        with self.set_bind({'bound': True, 'contact_id': self.owner, 'botapi_chat_id': self.CHAT,
+                            'lock_applied': True, 'welcome_sent': True}):
             result = remote.lifecycle('install', '123', self.manifest['plan_sha256'], 'a' * 64)
         self.assertTrue(result['installed'])
         self.assertTrue(result['crm_resume']['enabled'])
+        # best-effort post-steps are always reported (variant (a))
+        self.assertIn('lock_applied', result)
+        self.assertIn('welcome_sent', result)
+        self.assertTrue(result['lock_applied'] and result['welcome_sent'])
         self.assertEqual(self.live_chat(), self.CHAT)
         self.assertEqual(self.events, [False, True])
         self.events.clear()
