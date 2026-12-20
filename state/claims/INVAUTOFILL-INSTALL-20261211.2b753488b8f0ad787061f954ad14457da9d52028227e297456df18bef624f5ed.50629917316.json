@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "0f5bd91c9531809847358a77622c522903ca6e91d6737f24b945c4c1bf9f1b55",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-20T13:20:25Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-20T13:26:48Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50629917316",
     "task_id": "INVAUTOFILL-INSTALL-20261211",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50629917316-2b753488b8f0ad78",
   "production_transaction_path": "state/transactions/INVAUTOFILL-INSTALL-20261211.2b753488b8f0ad787061f954ad14457da9d52028227e297456df18bef624f5ed.50629917316.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-5f90ac9249d8d03b-cfacb13631979f18",
   "receipt_path": "state/receipts/INVAUTOFILL-INSTALL-20261211.json",
   "receipt_validation_status": "PENDING",
@@ -96,5 +96,5 @@
       "cloud/invite_autofill_001/test_deployment.py": "474931078dada7602724e36c9d0386319575be247d93bd75dbd7d17684b94076"
     }
   },
-  "updated_at": "2026-12-20T13:20:25Z"
+  "updated_at": "2026-12-20T13:26:48Z"
 }
