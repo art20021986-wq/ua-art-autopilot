@@ -29,7 +29,8 @@ DEPENDENCIES = [P + n for n in ('cabinet_manager.py', 'candidate_builder.py', 'd
 TESTS = [P + 'test_deployment.py']
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # The owner's words in this chat, filled in when the owner says «Да» to the install (event uuid; coordinator «можно»).
-APPROVAL = 'PENDING'
+APPROVAL = ('owner direct «Да» in session chat (session_012KEXaanzmz3vvpa3MrGLnY): content on 2026-12-11 03:58Z and '
+            'release on 2026-12-20 (rule 28, direct owner input); coordinator «слот чист» 2026-12-20 ~11:58Z')
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
