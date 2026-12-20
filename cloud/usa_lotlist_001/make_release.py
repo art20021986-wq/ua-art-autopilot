@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Write the USA-TITLE preview request, then (after the preview) the install request set (run from the repo root).
+"""Write the USA-LOTLIST preview request, then (after the preview) the install request set (run from the repo root).
 
-Usage: python3 cloud/usa_lotlist_001/make_release.py preview   # PR, merge, then: launch preview
+Usage: python3 cloud/usa_lotlist_001/make_release.py preview   # prep, merge, then: launch preview
        python3 cloud/usa_lotlist_001/make_release.py launch TASK_ID
        python3 cloud/usa_lotlist_001/make_release.py install   # after the owner's «да» on the install
-Owner 2026-12-11 (this session's chat, «Да»): remove «Copart · IAAI» from the USA page.
+Owner (this session's chat, «Да»): publish the standard lot list on video/usa.html (view approved, Картинка 14).
 """
 import datetime
 import hashlib
@@ -71,10 +71,10 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of CANADA-SWITCHER (owner: «Добавь Канаду в переключатель Корея/Японія/США»): builds the candidate — video/korea.html and video/japan.html each get the «Канада» pill added to the ua-cty country switcher after the США pill (one <a> per page). Smoke-tests it on the server (four pills in order korea·japan·usa·canada, the after-page equals the deterministic single-pill insertion and is longer by exactly the pill) and measures storage. Switcher pill only — no lots, no terms, no module or CRM change.',
+             'description': 'Preview of USA-LOTLIST (owner approved the view, Картинка 14): builds the candidate — video/usa.html gets the standard Korea/Japan-style lot list added after the AMC auction-source cards, fed by /video/usa/lots.json, with a free condition read (damage zone + airbags/keys/run/title/odometer chips) and filters and sorting. Smoke-tests it on the server (kl-grid and kl-card present, single id="lots" anchor, AMC cards and country switcher kept, deterministic and reversible) and measures storage. One page changes — no CRM change.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
-             'title': 'Preview Canada switcher pill: korea.html + japan.html'}
+             'title': 'Preview USA lot list on usa.html'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -127,13 +127,13 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner: «Добавь Канаду в переключатель Корея/Японія/США». video/korea.html and video/japan.html each gain the «Канада» pill in the ua-cty country switcher, inserted after the США pill (one <a> per page). Switcher pill only — no lots, no terms, no other page, module or CRM change. Existing backup, bot pause (waits for stopped), auction job and writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'Owner approved the view (Картинка 14): video/usa.html gains the standard Korea/Japan-style lot list (kl-* cards + lot card with photo gallery, specs and manager contact) after the AMC auction-source cards, fed by /video/usa/lots.json, with a free condition read (damage zone + airbags/keys/run/title/odometer chips) and filters and sorting. One page changes — AMC cards and the country switcher are kept, single id="lots" anchor, reversible; no other page, module or CRM change. Existing backup, bot pause (waits for stopped), auction job and writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
                'storage_probe': {'evidence_path': storage_path, 'evidence_sha256': sha(storage_path)},
                'storage_required_bytes': 33554432, 'task_id': task,
-               'title': 'Install Canada switcher pill: korea.html + japan.html'}
+               'title': 'Install USA lot list on usa.html'}
     _, marker = launch_values(task, now)
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),
