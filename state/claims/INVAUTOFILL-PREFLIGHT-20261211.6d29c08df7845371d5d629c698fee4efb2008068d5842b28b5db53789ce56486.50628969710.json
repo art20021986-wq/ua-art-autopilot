@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVAUTOFILL-PREFLIGHT-20261211.6d29c08df7845371d5d629c698fee4efb2008068d5842b28b5db53789ce56486.json",
+  "autostart_ledger_sha256": "bfc789f7f5e009f5f14561e99bf44113dc1c743973d47baf487c71debdd485dd",
+  "autostart_source_commit": "a8bb0a5d773e618edac4fac67655bcbb6ec0d8ad",
+  "created_at": "2026-12-20T13:08:31Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-20T13:08:31Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50628969710",
+    "task_id": "INVAUTOFILL-PREFLIGHT-20261211",
+    "task_sha256": "6d29c08df7845371d5d629c698fee4efb2008068d5842b28b5db53789ce56486"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-05922dd910a1403c-a359694dbc4ce527",
+  "receipt_path": "state/receipts/INVAUTOFILL-PREFLIGHT-20261211.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/INVAUTOFILL-PREFLIGHT-20261211.json",
+  "request_sha256": "6d29c08df7845371d5d629c698fee4efb2008068d5842b28b5db53789ce56486",
+  "resource_locks": [
+    "PATH_SCOPE:05922dd910a1403c"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5e32728fb0e9210674202ec374c54f39589a0d5e",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-20T13:08:31Z"
+}
