@@ -18,7 +18,7 @@ from unittest.mock import patch
 import bind_logic
 import deployment_controller as controller
 import deployment_remote as remote
-from deployment_transport import API, BOT_ID, BOT_COMMAND, TransportError, canonical, sha
+from deployment_transport import API, BOT_ID, BOT_COMMAND, INBOX, TransportError, canonical, sha
 from release_constants import PHONE_SHA256, PREVIEW_TASK, INSTALL_TASK
 
 ALERTS_SRC = Path(__file__).resolve().parents[1] / 'autosearch_004' / 'ua_lot_alerts.py'
@@ -210,6 +210,31 @@ class TransportTests(unittest.TestCase):
         import deployment_transport
         source = inspect.getsource(deployment_transport.API.set_bot)
         self.assertIn('time.monotonic() + 480', source)
+
+    def test_upload_retries_transient_network_timeout(self):
+        """A transient PA-API timeout on the upload POST is retried (idempotent, read-back verified) — the R2 preview
+        fell on exactly this, uploading the package zip."""
+        import deployment_transport
+        api = API('test-token')
+        payload = b'package-bytes'
+        calls = {'n': 0}
+
+        def flaky(method, endpoint, data=None, content_type=None, allowed=(200,)):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise TransportError('NETWORK_TimeoutError')
+            return 200, b''
+        with patch.object(api, 'request', side_effect=flaky), \
+             patch.object(api, 'file', return_value=payload), \
+             patch.object(deployment_transport.time, 'sleep'):
+            api.upload(INBOX + '/pkg.zip', payload)
+        self.assertEqual(calls['n'], 2)
+
+    def test_trigger_creation_is_not_retried(self):
+        """run() must NOT retry trigger creation (a retried POST could spawn duplicate always-on tasks)."""
+        import inspect
+        import deployment_transport
+        self.assertNotIn('for attempt', inspect.getsource(deployment_transport.API.run))
 
 
 class PublicVerificationTests(unittest.TestCase):

@@ -109,10 +109,19 @@ class API:
         content = ('--' + boundary + '\r\nContent-Disposition: form-data; name="content"; filename="'
                    + PurePosixPath(path).name + '"\r\nContent-Type: application/octet-stream\r\n\r\n').encode() \
             + payload + ('\r\n--' + boundary + '--\r\n').encode()
-        self.request('POST', 'files/path' + urllib.parse.quote(path, safe='/'), content,
-                     'multipart/form-data; boundary=' + boundary, (200, 201))
-        if self.file(path) != payload:
-            raise TransportError('UPLOAD_READBACK')
+        # A file upload is idempotent (same path, overwrite, verified by read-back), so a transient PA-API network
+        # timeout on the POST is retried with backoff — unlike trigger creation (run()), which must never be retried.
+        for attempt in range(3):
+            try:
+                self.request('POST', 'files/path' + urllib.parse.quote(path, safe='/'), content,
+                             'multipart/form-data; boundary=' + boundary, (200, 201))
+                if self.file(path) != payload:
+                    raise TransportError('UPLOAD_READBACK')
+                return
+            except TransportError as error:
+                if not str(error).startswith(('NETWORK_', 'UPLOAD_READBACK')) or attempt == 2:
+                    raise
+                time.sleep(2 ** attempt)
 
     def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
