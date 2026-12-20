@@ -471,20 +471,38 @@ def _write_log(report):
     os.replace(tmp, LOG)
 
 
+WAKE_FLAG = HOME / 'uaart_autocreate_wake'   # add_client touches this (empty file) → worker scans at once (immediacy)
+POLL = 15                                     # how often to check the wake flag (cheap: a stat, no Telegram)
+
+
 def _loop(seconds):
-    """Always-on mode: scan + create every `seconds` so a newly registered client gets a group within ~a minute.
-    Resilient — one failing cycle is logged and the loop continues; never sets a CPU cap (it runs for days)."""
+    """Always-on mode. A new registration gets its group almost at once: the web layer's add_client touches WAKE_FLAG,
+    and this loop checks that flag every POLL seconds and scans immediately when it is set; otherwise it scans on a
+    `seconds` heartbeat. The frequent check is just a file stat — Telegram work (a full scan/create) runs only on a wake
+    or the heartbeat, so the gentle, flood-safe cadence is kept. Resilient; never sets a CPU cap (it runs for days)."""
+    last = 0.0
     while True:
         try:
-            report = asyncio.run(asyncio.wait_for(run(dry_run=False, limit=MAX_PER_RUN), 230))
-        except Exception as error:
-            report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
-        try:
-            _write_log({**report, 'mode': 'loop',
-                        'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+            woke = WAKE_FLAG.exists()
         except Exception:
-            pass
-        time.sleep(max(20, seconds))
+            woke = False
+        if woke or (time.time() - last) >= max(20, seconds):
+            if woke:
+                try:
+                    WAKE_FLAG.unlink()
+                except Exception:
+                    pass
+            try:
+                report = asyncio.run(asyncio.wait_for(run(dry_run=False, limit=MAX_PER_RUN), 230))
+            except Exception as error:
+                report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
+            try:
+                _write_log({**report, 'mode': 'loop', 'woke': bool(woke),
+                            'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+            except Exception:
+                pass
+            last = time.time()
+        time.sleep(POLL)
 
 
 def main():
