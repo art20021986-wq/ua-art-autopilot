@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/INVAUTOFILL-INSTALL-20261211.2b753488b8f0ad787061f954ad14457da9d52028227e297456df18bef624f5ed.json",
+  "autostart_ledger_sha256": "017f8b4b3216c9887b639a361f0593b26bfef1e8b3f2a0080b60b137dbaedda4",
+  "autostart_source_commit": "5ba8309d32a1f77e3eb7ec87dae0814f70ee6b6c",
+  "created_at": "2026-12-20T13:18:20Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50629917316",
+    "task_id": "INVAUTOFILL-INSTALL-20261211",
+    "task_sha256": "2b753488b8f0ad787061f954ad14457da9d52028227e297456df18bef624f5ed"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-5f90ac9249d8d03b-cfacb13631979f18",
+  "request_path": "tasks/requests/INVAUTOFILL-INSTALL-20261211.json",
+  "resource_locks": [
+    "PATH_SCOPE:5f90ac9249d8d03b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
