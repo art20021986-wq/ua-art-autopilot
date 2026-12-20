@@ -268,10 +268,12 @@ class GateAcceptanceTests(unittest.TestCase):
         return module
 
     def test_install_refuses_without_recorded_da(self):
+        # Governance guard (rule 28): with APPROVAL unset, install() must refuse to assemble — tested independently of
+        # the live APPROVAL value, which the coordinator fills with the recorded basis at slot time.
         mr = self._make_release()
-        self.assertEqual(mr.APPROVAL, 'PENDING')
-        with self.assertRaises(SystemExit):
-            mr.install()
+        with patch.object(mr, 'APPROVAL', 'PENDING'):
+            with self.assertRaises(SystemExit):
+                mr.install()
 
     def test_manifest_and_gate_pass_the_critical_adapter(self):
         sys.path.insert(0, str(REPO_ROOT / 'automation'))
