@@ -213,13 +213,24 @@ async def create_one(client_tg, functions, types, bot, client, alerts, text=None
     except Exception as error:
         out['members_error'] = type(error).__name__
         out['client_in_group'] = False
+    invite = None
     if not out['client_in_group']:
+        # The client's privacy blocks a direct add (Telegram won't let anyone add them). Don't give up: keep the group
+        # and make a one-tap invite link the client can use to join — the most automatic path Telegram allows here.
         try:
-            await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
-        except Exception:
-            pass
-        out['skipped'] = 'CLIENT_PRIVACY_BLOCKS_ADD'
-        return out, False
+            res = await client_tg(functions.messages.ExportChatInviteRequest(peer=new_chat))
+            invite = getattr(res, 'link', None)
+        except Exception as error:
+            out['invite_error'] = type(error).__name__
+        if not invite:
+            # cannot even create an invite link -> nothing usable; clean up and skip (retried later / button path)
+            try:
+                await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
+            except Exception:
+                pass
+            out['skipped'] = 'CLIENT_PRIVACY_BLOCKS_ADD'
+            return out, False
+        out['invite_fallback'] = True
     # best-effort: add the manager (Oleg); his privacy may block it — that never fails the client's group
     try:
         oleg = await client_tg.get_entity(MANAGER_USERNAME)
@@ -235,8 +246,16 @@ async def create_one(client_tg, functions, types, bot, client, alerts, text=None
     alerts.link_group(code, botapi, title)
     fresh = alerts.contact(client['id'])
     out['bound'] = (fresh.get('chat_id') == botapi)
-    # send the approved welcome (greeting + request echo) immediately, not gated by quiet hours
-    if out['bound'] and text is not None:
+    # store the invite link so the client can be given a one-tap join (invite-fallback case)
+    if out['bound'] and invite:
+        try:
+            alerts.set_group(client['id'], invite_link=invite)
+            out['invite_stored'] = True
+        except Exception as error:
+            out['invite_store_error'] = type(error).__name__
+    # send the approved welcome (greeting + request echo) immediately, not gated by quiet hours — only when the client is
+    # actually in the group (in the invite-fallback case they join later and see it then)
+    if out['bound'] and out.get('client_in_group') and text is not None:
         send_welcome(alerts, text, fresh, out)
     # tidy: drop the temporary imported contact (the client stays in the group regardless)
     try:
