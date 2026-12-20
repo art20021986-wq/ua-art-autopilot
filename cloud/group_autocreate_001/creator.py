@@ -504,6 +504,18 @@ def _token_flags():
         out[name] = info
     team = out.get('team_token.txt', {})
     out['team_token_missing_or_empty'] = not (team.get('exists') and team.get('nonempty'))
+    # Root check (owner 20.12, group-fix hypothesis): is team_token.txt the SAME token as bot_token.txt? If so the
+    # storefront patch (if not team_token or token == team_token) binds to the client bot. Boolean ONLY — never the
+    # values or their hashes.
+    try:
+        import hashlib
+        tp, bp = HOME / 'team_token.txt', HOME / 'bot_token.txt'
+        if tp.is_file() and bp.is_file():
+            th = hashlib.sha256(tp.read_text(encoding='utf-8', errors='replace').strip().encode()).hexdigest()
+            bh = hashlib.sha256(bp.read_text(encoding='utf-8', errors='replace').strip().encode()).hexdigest()
+            out['tokens_identical'] = (th == bh)
+    except Exception as error:
+        out['tokens_identical_error'] = type(error).__name__
     return out
 
 
