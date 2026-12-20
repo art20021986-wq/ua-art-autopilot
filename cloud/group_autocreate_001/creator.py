@@ -483,6 +483,30 @@ async def adopt_run(alerts=None, work=None, text=None):
     return report
 
 
+def _token_flags():
+    """PII/secret-safe flags for the bot token files (for the root diagnosis: empty team_token -> storefront leaks onto
+    the client bot). Reports ONLY exists/nonempty/looks_like_token/bytes — NEVER the token value or its hash."""
+    pat = re.compile(r'^\d{5,}:[A-Za-z0-9_-]{30,}$')
+    out = {}
+    for name in ('team_token.txt', 'bot_token.txt'):
+        info = {'exists': False, 'nonempty': False, 'looks_like_token': False, 'bytes': 0}
+        try:
+            path = HOME / name
+            if path.is_file():
+                info['exists'] = True
+                raw = path.read_text(encoding='utf-8', errors='replace')[:4096]
+                info['bytes'] = len(raw.encode())
+                first = (raw.strip().splitlines() or [''])[0].strip()
+                info['nonempty'] = bool(first)
+                info['looks_like_token'] = bool(pat.match(first))
+        except Exception as error:
+            info['error'] = type(error).__name__
+        out[name] = info
+    team = out.get('team_token.txt', {})
+    out['team_token_missing_or_empty'] = not (team.get('exists') and team.get('nonempty'))
+    return out
+
+
 async def diagnose(alerts=None, work=None, text=None):
     """Read-only, PII-safe per-linked-client state: title suffix correctness, request/welcome state, and (where the work
     account is a member) group membership. No writes. Lets us see exactly why welcome/title/Oleg differ, without leaking
@@ -502,7 +526,8 @@ async def diagnose(alerts=None, work=None, text=None):
     out = {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'linked_count': len(linked), 'eligible_count': len(eligible(alerts)),
            'eligible_ids': [c['id'] for c in eligible(alerts)],
-           'quiet_now': bool(text.quiet()) if hasattr(text, 'quiet') else None, 'clients': rows, 'status': 'PASS'}
+           'quiet_now': bool(text.quiet()) if hasattr(text, 'quiet') else None, 'clients': rows,
+           'token_files': _token_flags(), 'status': 'PASS'}
     # tail of the always-on loop's own log (PII-safe: ids / counts / skip-reasons only), to see what it did each cycle
     try:
         history = json.loads(LOG.read_text(encoding='utf-8')) if LOG.exists() else []
