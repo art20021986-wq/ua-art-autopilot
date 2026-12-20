@@ -37,13 +37,28 @@ CRM, карточки, бот — без изменений. `crm_write=false`, 
   не изменён — на сервер уходит собранная строка `car = "Марка Модель Год"`.
 - Три языка RU/UA/KA сохранены.
 
-## Проверка
+## Проверка (всё оффлайн, без сети/сервера)
 
-`python3 -m unittest test_logistics_vin -v` — 14 тестов (decode_vin на фейковом vPIC, без сети/БД; форма: новые
-поля, удаление старого, три языка, валидация). Форма также проверена в браузере (Playwright) на всех сценариях.
+- `python3 -m unittest test_logistics_vin -v` — 14 тестов: decode_vin на фейковом vPIC (марка из WMI, фолбэк на
+  vPIC Make, грязный ErrorCode≠0 → модель/год пусто, сетевой сбой → офлайн-марка, неверный VIN → Refused) и форма
+  (новые поля, удаление старого f_car, три языка, валидация, опции).
+- `python3 -m unittest test_deployment` — лайфцикл машинерии (как в ge_ua_crm_001): install/rollback на реальных
+  временных файлах + CRM-БД, прерванная установка, дрейф, сохранность protected/CRM/pending, storage-probe,
+  транспорт, public_verify (logistika.html обязан содержать `vin_decode`), и SmokeTests: prepare+smoke на копиях
+  live-файлов (оба заменяются, web отдаёт 401 без входа и маршрутизирует vin_decode, decode даёт brand/model/year,
+  откат возвращает байт-в-байт).
+- Вместе: `python3 -m unittest test_deployment test_logistics_vin` → Ran 42 tests, OK.
+- Форма дополнительно проверена в браузере (Playwright) на всех сценариях.
 
-## Деплой
+## Деплой (делает координатор, прод под слотом)
 
-Превью/установку делает координатор (прод на EMERGENCY_HALT). Машинерию install (controller/remote/transport/
-bootstrap/backup/rollback + make_release/plan) собрать по образцу `cloud/ge_ua_crm_001` (он ставил тот же набор
-.py + .html) — согласовать с координатором, кто её собирает, чтобы не расходиться с текущим control_plane.
+Полный install-пакет собран по образцу ge_ua_crm_001 (тот же набор .py + .html):
+`candidate_builder.py` (2 файла, замена), `deployment_{controller,remote,transport,bootstrap,backup,rollback}.py`,
+`make_release.py`, `release_constants.py`. Задачи: `GE-UA-CRM4-PREFLIGHT-20261220` / `GE-UA-CRM4-INSTALL-20261220`.
+
+Порядок (из корня репозитория):
+1. `python3 cloud/ge_ua_crm_004/make_release.py preview` → PR с заявкой → слить → `make_release.py launch GE-UA-CRM4-PREFLIGHT-20261220` → превью (shadow, сайт не трогает) строит кандидата и гоняет smoke на сервере; оно же записывает `deployment_plan.json` и `deployment_preview.json`.
+2. После PASS и в пределах окна свежести storage-probe (15 мин): `python3 cloud/ge_ua_crm_004/make_release.py install` → PR с набором install (bundle отдельным коммитом от соло-метки) → слить → установка (backup → pause bot → replace 2 файлов → verify → reload → public_verify → resume).
+
+Базовое допущение (подтвердит smoke на превью): на сервере импортируются `vin_brand` и `ua_vin_decode`. Если нет —
+форма деградирует в ручной ввод, сайт цел.
