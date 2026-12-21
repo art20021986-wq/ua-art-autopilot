@@ -1,0 +1,296 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    }
+  ],
+  "bot_processes": [],
+  "bot_running": false,
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4295.859745,
+    "next_reset_time": "2026-12-21T11:38:18+00:00"
+  },
+  "delivery_build": {
+    "build_ok": true,
+    "job__ua-lot-alerts-004": true,
+    "job__ua-lot-alerts-fresh-001": true,
+    "job_queue_is_none": false,
+    "scheduled_job_names": [
+      "crm-guard-heartbeat-client",
+      "manager_reminder_job",
+      "ua-bid-plan-001",
+      "ua-bid-remind-001",
+      "ua-lead-desk-reminders",
+      "ua-lot-alerts-004",
+      "ua-lot-alerts-fresh-001",
+      "ua_handler_diag",
+      "ua_order_outbox",
+      "ua_visitors_daily",
+      "warmup_job",
+      "weekly_reminder_job"
+    ]
+  },
+  "groups": {
+    "groups": [
+      {
+        "chat_id": -5109741631,
+        "posted_total": 0,
+        "requests": 1
+      }
+    ],
+    "linked_groups": 1,
+    "status": "ok"
+  },
+  "log_scan": {
+    "files": [
+      {
+        "bytes": 78617,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "avto_log.txt",
+        "tail_scanned": 78617
+      },
+      {
+        "bytes": 19572,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "avtomat_log.txt",
+        "tail_scanned": 19572
+      },
+      {
+        "bytes": 3461624,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "avtoperedacha_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 219581,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "bezopasnost_log.txt",
+        "tail_scanned": 219581
+      },
+      {
+        "bytes": 185579,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "cikl_log.txt",
+        "tail_scanned": 185579
+      },
+      {
+        "bytes": 2319513,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "dizayn_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 16764209,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "kadry_diagnostiki_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 604,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "kartochka_log.txt",
+        "tail_scanned": 604
+      },
+      {
+        "bytes": 634,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "knopka_log.txt",
+        "tail_scanned": 634
+      },
+      {
+        "bytes": 321916540,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "lock4_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 172377,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "media_log.txt",
+        "tail_scanned": 172377
+      },
+      {
+        "bytes": 3233143,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "menu_knopka_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 1882983,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "odna_karta_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 425,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "opisanie_log.txt",
+        "tail_scanned": 425
+      },
+      {
+        "bytes": 763136,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "otvet_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 655864,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "publikaciya_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 4594938,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "publish_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 264078,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "run_all_log.txt",
+        "tail_scanned": 264078
+      },
+      {
+        "bytes": 651594,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "samokontrol_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 64,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "sborka_diag_log.txt",
+        "tail_scanned": 64
+      },
+      {
+        "bytes": 128,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "shablon_log.txt",
+        "tail_scanned": 128
+      },
+      {
+        "bytes": 349771,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "shchit_log.txt",
+        "tail_scanned": 349771
+      },
+      {
+        "bytes": 1315,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "stranica_log.txt",
+        "tail_scanned": 1315
+      },
+      {
+        "bytes": 5950290,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "svezhiy_hesh_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 226989,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "svyaz_log.txt",
+        "tail_scanned": 226989
+      },
+      {
+        "bytes": 244,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "teh_log.txt",
+        "tail_scanned": 244
+      },
+      {
+        "bytes": 6354632,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "trace_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 348482,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "video_edino_log.txt",
+        "tail_scanned": 348482
+      },
+      {
+        "bytes": 480481,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "video_sinhron_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 46328350,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "video_universal_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 5702517,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "vitrina_log.txt",
+        "tail_scanned": 409600
+      },
+      {
+        "bytes": 909262,
+        "count_no_job_queue": 0,
+        "count_not_connected": 0,
+        "file": "zapusk_log.txt",
+        "tail_scanned": 409600
+      }
+    ],
+    "status": "scanned"
+  },
+  "mode": "probe",
+  "now": "2026-12-21T10:17:34Z",
+  "ptb": {
+    "apscheduler_present": true,
+    "apscheduler_version": "3.11.3",
+    "jobqueue_importable": true,
+    "telegram_version": "22.8"
+  },
+  "remote_write_count": 0,
+  "run_id": "50777377538",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "DELIVPROBE-20261221"
+}
