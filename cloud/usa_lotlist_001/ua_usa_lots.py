@@ -214,8 +214,13 @@ SCRIPT = (
     'if(l.odometer_status){var oa=/^actual/i.test(l.odometer_status);'
     'c+=\'<span class="kl-chip \'+(oa?"ok":"warn")+\'">\'+t("odo_c")+": "+lab(oa?L.od_ok:L.od_no)+"</span>";}'
     'return c;}'
-    'function assess(l){var has=l.damage||l.airbags||l.keys||l.title_type||l.odometer_status||l.runs===true||l.runs===false;'
-    'if(!has)return "";var h=\'<div class="kl-assess">\';'
+    # Show the condition read only when the feed carries REAL condition data: any R2 field, or a located
+    # collision damage (primary/secondary). A bare placeholder damage (e.g. uniform «Normal Wear») with no R2
+    # is NOT trusted — the block stays hidden so the card never claims «ціле/green» for a car we cannot assess.
+    'function assess(l){'
+    'var r2=l.airbags||l.keys||l.title_type||l.secondary_damage||l.odometer_status||l.loss_type;'
+    'var loc=(DZ[l.damage]&&DZ[l.damage].length)||(DZ[l.secondary_damage]&&DZ[l.secondary_damage].length);'
+    'if(!r2&&!loc)return "";var h=\'<div class="kl-assess">\';'
     'if(l.damage){var sv=sev(l),vt=sv==="heavy"?L.v_heavy:sv==="medium"?L.v_medium:L.v_light;'
     'h+=\'<div class="kl-verdict \'+sv+\'">\'+lab(vt)+"</div>";'
     'h+=\'<div class="kl-diagram">\'+diagram(l)+"</div>";'
