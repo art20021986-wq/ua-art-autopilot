@@ -1,10 +1,10 @@
 """USA lot list on video/usa.html — the standard Korea/Japan-style cards (kl-* grid + one lot dialog with the photo
 gallery, specs and the manager-contact lead), fed by /video/usa/lots.json (IAAI, written by the server job).
 
-Each card also shows a FREE condition read built only from the auction's own fields: a top-view body diagram whose zone
-is highlighted from the primary/secondary damage (front/rear/side…), a severity verdict, and chips for airbags, keys,
-run&drive, title and odometer. Nothing is invented — per-panel detail is not in the free feed, so the card stays at
-zone level and the note points the buyer to the manager for a closer look.
+Each card shows the auction's own fields as plain translated text rows (owner-approved simple view, «Картинка 1»):
+damage, secondary damage, airbags, keys, run&drive, title. No diagram, no colours, no verdict, no conclusions —
+nothing is invented. A note under the list says the damage label is IAAI's insurer classification, not an inspection,
+and points the buyer to the photos and the manager.
 
 apply(html): insert the lot list after the AMC auction-source cards inside the #lots section; re-apply replaces an
 older version in place. remove(html) takes it back. Prices: start_usd, else value_usd; 0 → «Ціна — на торгах» (never $0).
@@ -32,10 +32,14 @@ TR = {
              'Electric': ['Електро', 'Электро'], 'Flexible Fuel': ['Флекс-паливо', 'Флекс-топливо'],
              'Compressed Natural Gas': ['Газ', 'Газ']},
     'drive': {'All Wheel Drive': ['Повний привід', 'Полный привод'], 'Front Wheel Drive': ['Передній привід', 'Передний привод'],
-              'Rear Wheel Drive': ['Задній привід', 'Задний привод'], 'Four Wheel Drive': ['Повний привід (4WD)', 'Полный привод (4WD)']},
+              'Rear Wheel Drive': ['Задній привід', 'Задний привод'], 'Four Wheel Drive': ['Повний привід (4WD)', 'Полный привод (4WD)'],
+              '4X4 Drive': ['Повний привід (4WD)', 'Полный привод (4WD)'], '4X2 Drive': ['Задній/передній привід', 'Задний/передний привод']},
     'airbags': {'Intact': ['Цілі', 'Целые'], 'Deployed': ['Спрацювали', 'Сработали'], 'Missing': ['Відсутні', 'Отсутствуют']},
     'keys': {'Present': ['Є', 'Есть'], 'Yes': ['Є', 'Есть'], 'Absent': ['Нема', 'Нет'], 'No': ['Нема', 'Нет'],
              'Missing': ['Нема', 'Нет']},
+    'title_type': {'Salvage': ['Салвідж', 'Салвидж'], 'Rebuildable': ['Відновлюваний', 'Восстановительный'],
+                   'Clear': ['Чистий', 'Чистый'], 'Original': ['Оригінал', 'Оригинал'],
+                   'Scrap': ['Брухт', 'Лом'], 'BillOfSale': ['Договір купівлі-продажу', 'Договор купли-продажи']},
     'damage': {'Normal Wear & Tear': ['Звичайний знос', 'Обычный износ'], 'Front End': ['Перед', 'Перёд'],
                'Rear End': ['Зад', 'Зад'], 'Rear': ['Зад', 'Зад'], 'Side': ['Бік', 'Бок'],
                'Left Side': ['Лівий бік', 'Левый бок'], 'Right Side': ['Правий бік', 'Правый бок'],
@@ -59,18 +63,15 @@ LABELS = {
     'contact': ['Зв\'язатися з менеджером', 'Связаться с менеджером', 'მენეჯერთან დაკავშირება'],
     'all': ['Усі', 'Все', 'ყველა'],
     'tbd': ['Ціна — на торгах', 'Цена — на торгах', 'ფასი — ვაჭრობაზე'],
-    'runs_yes': ['Заводиться', 'Заводится', 'ეშვება'], 'runs_no': ['Не заводиться', 'Не заводится', 'არ ეშვება'],
-    'sort_cond': ['Спочатку цілісніші', 'Сначала целее', 'ჯერ უკეთესი'],
+    'runs_v_yes': ['так', 'да', 'კი'], 'runs_v_no': ['ні', 'нет', 'არა'],
+    'f_damage': ['Пошкодження', 'Повреждение', 'დაზიანება'],
+    'f_runs': ['На ходу', 'На ходу', 'მოძრავი'],
+    'f_secondary': ['Друге пошкодження', 'Второе повреждение', 'მეორე დაზიანება'],
+    'f_bid': ['торги', 'торги', 'ვაჭრობა'],
     'ab': ['Подушки', 'Подушки', 'ბალიშები'], 'keys': ['Ключі', 'Ключи', 'გასაღები'],
     'secondary': ['Додаткове пошкодження', 'Доп. повреждение', 'დამატებითი დაზიანება'],
     'loss': ['Тип втрати', 'Тип убытка', 'დანაკარგის ტიპი'], 'title': ['Документ', 'Документ', 'დოკუმენტი'],
-    'odo': ['Одометр', 'Одометр', 'ოდომეტრი'], 'odo_c': ['Пробіг', 'Пробег', 'გარბენი'],
-    'hit': ['Удар', 'Удар', 'დარტყმა'],
-    'v_light': ['Ціле авто', 'Целое авто', 'მთლიანი ავტომობილი'],
-    'v_medium': ['Є пошкодження', 'Есть повреждения', 'დაზიანებულია'],
-    'v_heavy': ['Значні пошкодження', 'Значительные повреждения', 'დიდი დაზიანება'],
-    't_salvage': ['Салвідж', 'Салвидж', 'სალვიჯი'], 't_clear': ['Чистий', 'Чистый', 'სუფთა'],
-    't_rebuild': ['Відновлюваний', 'Восстановительный', 'აღსადგენი'], 't_original': ['Оригінал', 'Оригинал', 'ორიგინალი'],
+    'odo': ['Одометр', 'Одометр', 'ოდომეტრი'],
     'od_ok': ['Реальний', 'Реальный', 'რეალური'], 'od_no': ['Невідомий', 'Неизвестный', 'უცნობი'],
 }
 
@@ -80,19 +81,6 @@ DAMAGE_RANK = {'Normal Wear & Tear': 0, 'Minor Dent/Scratches': 1, 'Hail': 2, 'V
                'Front End': 4, 'Rear End': 4, 'Rear': 4, 'Left Front': 4, 'Right Front': 4,
                'Left Rear': 4, 'Right Rear': 4, 'Suspension': 5, 'Engine Damage': 5, 'Mechanical': 5,
                'Front & Rear': 6, 'Undercarriage': 6, 'All Over': 7, 'Rollover': 8}
-
-# Top-view body panels [x,y,w,h,rx] in a 160×290 viewBox, grouped into zones; damage maps to zones (never per panel).
-RECT = {'front_bumper': [30, 12, 100, 16, 8], 'fender_fl': [16, 32, 42, 46, 10], 'hood': [62, 32, 36, 46, 8],
-        'fender_fr': [102, 32, 42, 46, 10], 'door_fl': [16, 86, 40, 50, 8], 'roof': [60, 84, 40, 72, 12],
-        'door_fr': [104, 86, 40, 50, 8], 'door_rl': [16, 140, 40, 50, 8], 'door_rr': [104, 140, 40, 50, 8],
-        'fender_rl': [16, 194, 42, 46, 10], 'trunk': [62, 198, 36, 42, 8], 'fender_rr': [102, 194, 42, 46, 10],
-        'rear_bumper': [30, 244, 100, 16, 8]}
-ZONE = {'front': ['front_bumper', 'hood', 'fender_fl', 'fender_fr'],
-        'rear': ['rear_bumper', 'trunk', 'fender_rl', 'fender_rr'],
-        'left': ['door_fl', 'door_rl'], 'right': ['door_fr', 'door_rr'], 'roof': ['roof']}
-DMGZONE = {'Front End': ['front'], 'Rear End': ['rear'], 'Side': ['left', 'right'],
-           'All Over': ['front', 'rear', 'left', 'right', 'roof'], 'Rollover': ['roof', 'left', 'right'],
-           'Undercarriage': []}
 
 STYLE = (
     '<style id="ua-usa-lots-v1">'
@@ -112,16 +100,11 @@ STYLE = (
     '.kl-item>b,.kl-item>span{padding:0 12px}.kl-item>b{font-size:17px}.kl-item>span{opacity:.85;font-size:14px}'
     '.kl-when{color:#f2b544;font-size:13px!important;opacity:1!important}'
     '.kl-usd{color:#4ade80;font-weight:800;font-size:18px}.kl-tbd{color:#f2b544;font-weight:700}'
-    '.kl-assess{display:flex;flex-direction:column;gap:8px;padding:6px 12px 12px;margin-top:auto}'
-    '.kl-verdict{font-weight:800;font-size:13px;text-align:center;padding:7px;border-radius:9px}'
-    '.kl-verdict.light{background:#13321f;color:#6ee7a0}.kl-verdict.medium{background:#3a2f12;color:#f2c15c}'
-    '.kl-verdict.heavy{background:#3a1515;color:#f08a8a}'
-    '.kl-diagram{display:flex;justify-content:center}.kl-car{width:118px;height:auto;display:block}'
-    '.kl-dmgline{font-size:13px;text-align:center;color:#c4d0e0}.kl-dmgline b{color:#fff}'
-    '.kl-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}'
-    '.kl-chip{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}'
-    '.kl-chip.ok{background:#13321f;color:#6ee7a0}.kl-chip.warn{background:#3a2f12;color:#f2c15c}'
-    '.kl-chip.na{background:#1c2636;color:#8aa0bd}.kl-chip.dmg{background:#3a1515;color:#f08a8a}'
+    '.kl-km{opacity:1!important;color:#9fb0c6;font-size:13px!important}'
+    '.kl-meta{opacity:1!important;display:block;margin-top:3px}'
+    '.kl-bid{color:#9fb0c6;font-size:13px;font-weight:400}'
+    '.kl-facts{display:flex;flex-direction:column;gap:5px;padding:8px 12px 12px}'
+    '.kl-fact{font-size:13.5px;color:#dbe3ee;line-height:1.4}.kl-fact>span{color:#9fb0c6}'
     '.kl-note{margin:14px 0 0;opacity:.7;font-size:13px;text-align:center;line-height:1.5}'
     '.kl-more{margin:16px auto 0;display:block;border:0;cursor:pointer}'
     '.kl-dialog{position:relative;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
@@ -141,6 +124,10 @@ SECTION = (
     + _t('Ціни — стартові в США. Ваша ціна під ключ — у менеджера.',
          'Цены — стартовые в США. Ваша цена под ключ — у менеджера.',
          'ფასები — საწყისი აშშ-ში. თქვენი ფასი გასაღებით — მენეჯერთან.', 'p')
+    + _t('Показуємо лише авто на ходу. Утоплені, згорілі та авто не на ходу не показуємо.',
+         'Показываем только автомобили на ходу. Утопленные, сгоревшие и не на ходу не показываем.',
+         'ვაჩვენებთ მხოლოდ მოძრავ ავტომობილებს. დატბორილ, დამწვარ და გაუმართავ ავტომობილებს არ ვაჩვენებთ.',
+         'p', ' class="kl-info"')
     + '<div class="kl-filters">'
     '<label>' + _t('Марка', 'Марка', 'მარკა') + '<select id="kl-maker"></select></label>'
     '<label>' + _t('Модель', 'Модель', 'მოდელი') + '<select id="kl-model"></select></label>'
@@ -179,8 +166,7 @@ SECTION = (
 SCRIPT = (
     '<script>(function(){"use strict";'
     'var L=' + json.dumps(LABELS, ensure_ascii=False) + ',TR=' + json.dumps(TR, ensure_ascii=False)
-    + ',RANK=' + json.dumps(DAMAGE_RANK, ensure_ascii=False) + ',RECT=' + json.dumps(RECT, ensure_ascii=False)
-    + ',ZONE=' + json.dumps(ZONE, ensure_ascii=False) + ',DZ=' + json.dumps(DMGZONE, ensure_ascii=False)
+    + ',RANK=' + json.dumps(DAMAGE_RANK, ensure_ascii=False)
     + ',PAGE=24,lots=[],shown=0,list=[];'
     'function $(i){return document.getElementById(i);}'
     'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'
@@ -191,22 +177,15 @@ SCRIPT = (
     'function tv(f,v){var d=TR[f]&&TR[f][v];return d?span(d[0],d[1],d[0]):esc(v);}'
     'function trv(f,v){if(!v)return v;var d=TR[f]&&TR[f][v];return d?(document.documentElement.lang==="ru"?d[1]:d[0]):v;}'
     'function rank(l){var r=RANK[l.damage];return r==null?5:r;}'
-    # Map an IAAI damage label to body zones by keyword (handles «Left Side», «Left Front», «Front & Rear»…).
-    'function zones(d){if(!d)return [];var s=String(d).toLowerCase();'
-    'if(/all over/.test(s))return ["front","rear","left","right","roof"];'
-    'if(/rollover/.test(s))return ["roof","left","right"];var z=[];'
-    'if(/front/.test(s))z.push("front");if(/rear/.test(s))z.push("rear");'
-    'if(/side/.test(s)){if(/left/.test(s)&&/right/.test(s)){z.push("left","right");}'
-    'else if(/left/.test(s)){z.push("left");}else if(/right/.test(s)){z.push("right");}else{z.push("left","right");}}return z;}'
     # Normalize IAAI values that arrive with a scraped tail: airbags «Intact Vehicle Description…» → «Intact»; start «Run & Drive: …» → «Run & Drive».
     'function abv(v){return v?String(v).split(" ")[0]:"";}'
     'function scv(v){return v?String(v).split(":")[0].trim():"";}'
-    'function ttl(v){if(!v)return v;var ru=document.documentElement.lang==="ru";'
-    'if(/salvage/i.test(v))return ru?"Салвидж":"Салвідж";if(/rebuild/i.test(v))return ru?"Восстановительный":"Відновлюваний";'
-    'if(/clear|clean/i.test(v))return ru?"Чистый":"Чистий";if(/original/i.test(v))return ru?"Оригинал":"Оригінал";return v;}'
+    'function runw(l){var sc=scv(l.start_code);if(!has(sc))return "";var ru=document.documentElement.lang==="ru";'
+    'return /run|start/i.test(sc)?(ru?"да":"так"):(ru?"нет":"ні");}'
+    'function ttl(v){var k=ttype(v);if(!k)return v;var d=TR.title_type[k];'
+    'return d?(document.documentElement.lang==="ru"?d[1]:d[0]):k;}'
     'function odos(v){if(!v)return v;var ru=document.documentElement.lang==="ru";'
     'return /^actual/i.test(v)?(ru?"Реальный":"Реальний"):(ru?"Неизвестный":"Невідомий");}'
-    'function sev(l){if(!l.damage)return "";var r=RANK[l.damage];if(r==null)return "medium";return r<=2?"light":r<=4?"medium":"heavy";}'
     'function n(x){return Number(x||0).toLocaleString("uk-UA");}'
     'function pval(l){return l.start_usd||l.value_usd||0;}'
     'function when(s){try{return new Date(s).toLocaleString(document.documentElement.lang||"uk",'
@@ -220,51 +199,32 @@ SCRIPT = (
     'function uniq(a){return a.filter(function(v,i){return v&&a.indexOf(v)===i;}).sort();}'
     'function models(){var m=$("kl-maker").value;opt($("kl-model"),uniq(lots.filter(function(l){'
     'return !m||l.maker===m;}).map(function(l){return l.model;})));}'
-    'function diagram(l){var hot={};[l.damage,l.secondary_damage].forEach(function(d){zones(d).forEach(function(z){hot[z]=1;});});'
-    'var col={};Object.keys(ZONE).forEach(function(z){ZONE[z].forEach(function(p){col[p]=hot[z]?"#c23b3b":"#1f8f46";});});'
-    'var s=\'<svg viewBox="0 0 160 290" class="kl-car" xmlns="http://www.w3.org/2000/svg">\''
-    '+\'<rect x="8" y="6" width="144" height="272" rx="30" fill="#0b1626" stroke="#35507f" stroke-width="2"/>\';'
-    'Object.keys(RECT).forEach(function(k){var r=RECT[k];s+=\'<rect x="\'+r[0]+\'" y="\'+r[1]+\'" width="\'+r[2]+\'" height="\'+r[3]'
-    '+\'" rx="\'+r[4]+\'" fill="\'+col[k]+\'" stroke="#0b1626" stroke-width="2"/>\';});'
-    'return s+\'<rect x="58" y="80" width="44" height="2" fill="#0b1626"/><rect x="58" y="158" width="44" height="2" fill="#0b1626"/></svg>\';}'
-    'function chips(l){var c="";'
-    'var ab=abv(l.airbags);'
-    'if(ab)c+=\'<span class="kl-chip \'+(/intact/i.test(ab)?"ok":"dmg")+\'">\'+t("ab")+": "+tv("airbags",ab)+"</span>";'
-    'if(l.keys&&!/n\\/?a/i.test(l.keys))c+=\'<span class="kl-chip \'+(/present|yes/i.test(l.keys)?"ok":"dmg")+\'">\'+t("keys")+": "+tv("keys",l.keys)+"</span>";'
-    'var sc=scv(l.start_code);'
-    'if(sc)c+=\'<span class="kl-chip \'+(/run|start/i.test(sc)?"ok":"warn")+\'">\'+(/run|start/i.test(sc)?t("runs_yes"):t("runs_no"))+"</span>";'
-    'if(l.title_type){var tt=l.title_type,bad=/salvage|rebuild/i.test(tt),good=/clear|clean|original/i.test(tt);'
-    'var tval=/salvage/i.test(tt)?lab(L.t_salvage):/rebuild/i.test(tt)?lab(L.t_rebuild):/clear|clean/i.test(tt)?lab(L.t_clear):/original/i.test(tt)?lab(L.t_original):esc(tt);'
-    'c+=\'<span class="kl-chip \'+(bad?"warn":good?"ok":"na")+\'">\'+t("title")+": "+tval+"</span>";}'
-    'if(l.odometer_status){var oa=/^actual/i.test(l.odometer_status);'
-    'c+=\'<span class="kl-chip \'+(oa?"ok":"warn")+\'">\'+t("odo_c")+": "+lab(oa?L.od_ok:L.od_no)+"</span>";}'
-    'return c;}'
-    # Show the condition read only when the feed carries REAL condition data: any R2 field, or a located
-    # collision damage (primary/secondary). A bare placeholder damage (e.g. uniform «Normal Wear») with no R2
-    # is NOT trusted — the block stays hidden so the card never claims «ціле/green» for a car we cannot assess.
-    # IAAI "Primary Damage" is an insurer label, not an inspection, and can disagree with the photos, so a
-    # verdict/green body is shown ONLY when the label names a zone (Front/Rear/Side/All Over/Rollover). Any other
-    # damage (Normal Wear, Hail, Mechanical…) is shown as a neutral IAAI-text chip — never «ціле/green».
-    'function assess(l){'
-    'var r2=l.airbags||l.keys||l.title_type||l.secondary_damage||l.odometer_status||scv(l.start_code);'
-    'var loc=zones(l.damage).length||zones(l.secondary_damage).length;'
-    'if(!r2&&!loc)return "";var h=\'<div class="kl-assess">\';'
-    # A located collision is never «ціле/green»: severity is at least medium, from the worst of primary/secondary rank.
-    'if(loc){var rr=Math.max(rank(l),RANK[l.secondary_damage]==null?0:RANK[l.secondary_damage]);'
-    'var sv=rr>=5?"heavy":"medium",vt=sv==="heavy"?L.v_heavy:L.v_medium;'
-    'h+=\'<div class="kl-verdict \'+sv+\'">\'+lab(vt)+"</div>";'
-    'h+=\'<div class="kl-diagram">\'+diagram(l)+"</div>";'
-    'h+=\'<div class="kl-dmgline">\'+t("hit")+": <b>"+tv("damage",l.damage)'
-    '+(l.secondary_damage?" + "+tv("damage",l.secondary_damage):"")+"</b></div>";}'
-    'var dc=(!loc&&l.damage)?\'<span class="kl-chip na">\'+t("damage")+": "+tv("damage",l.damage)+"</span>":"";'
-    'var ch=dc+chips(l);if(ch)h+=\'<div class="kl-chips">\'+ch+"</div>";return h+"</div>";}'
+    # Simple view (owner-approved, Картинка 1): plain IAAI text rows, no diagram / verdict / colour / conclusions.
+    'function ttype(v){if(!v)return "";if(/salvage|907a/i.test(v))return "Salvage";'
+    'if(/rebuild|rebuilt|restored/i.test(v))return "Rebuildable";if(/destruction|scrap/i.test(v))return "Scrap";'
+    'if(/bill of sale/i.test(v))return "BillOfSale";if(/clear|clean|regular/i.test(v))return "Clear";'
+    'if(/original/i.test(v))return "Original";'
+    'return String(v).split(/ \\(|Title\\/Sale|Sale Doc/i)[0].trim();}'
+    'function has(v){return v&&!/^(none|n\\/?a|unknown)$/i.test(String(v).trim());}'
+    'function fr(lbl,val){return val?\'<div class="kl-fact"><span>\'+lbl+\': </span>\'+val+"</div>":"";}'
+    'function facts(l){var h="";'
+    'if(has(l.damage))h+=fr(t("f_damage"),tv("damage",l.damage));'
+    'if(has(l.secondary_damage))h+=fr(t("f_secondary"),tv("damage",l.secondary_damage));'
+    'var ab=abv(l.airbags);if(has(ab))h+=fr(t("ab"),tv("airbags",ab));'
+    'if(has(l.keys))h+=fr(t("keys"),tv("keys",l.keys));'
+    'var sc=scv(l.start_code);if(has(sc))h+=fr(t("f_runs"),/run|start/i.test(sc)?t("runs_v_yes"):t("runs_v_no"));'
+    'var tt=ttype(l.title_type);if(has(tt))h+=fr(t("title"),tv("title_type",tt));'
+    'return h?\'<div class="kl-facts">\'+h+"</div>":"";}'
     'function price(l){var p=pval(l);return p?\'<span class="kl-usd">$\'+n(p)+"</span>":\'<span class="kl-tbd">\'+t("tbd")+"</span>";}'
+    'function meta(l){return \'<span class="kl-meta">\'+price(l)+(l.auction_start?\' <span class="kl-bid">· \'+t("f_bid")+" "+when(l.auction_start)+"</span>":"")+"</span>";}'
+    'function odoline(l){var o=l.odometer_status?(/^actual/i.test(l.odometer_status)?lab(L.od_ok):lab(L.od_no)):"";'
+    'return \'<span class="kl-km">\'+n(l.mileage_km)+" "+t("km")+(o?" · "+o:"")+"</span>";}'
     'function card(l){return \'<div class="kl-cell" role="button" tabindex="0" data-kl-lot="\'+esc(l.id)+\'">\''
     '+\'<div class="kl-item">\''
-    '+(l.photos&&l.photos[0]?\'<img loading="lazy" decoding="async" alt="" src="\'+esc(l.photos[0])+\'">\':"")'
+    '+(l.photos&&l.photos[0]?\'<img loading="lazy" decoding="async" alt="" onerror="this.style.display=\\\'none\\\'" src="\'+esc(l.photos[0])+\'">\':"")'
     '+(l.auction_start?\'<span class="kl-when">\'+when(l.auction_start)+"</span>":"")'
-    '+"<b>"+esc(l.title)+" "+(l.year||"")+"</b><span>"+n(l.mileage_km)+" "+t("km")+"</span>"+price(l)'
-    '+"</div>"+assess(l)+"</div>";}'
+    '+"<b>"+esc(l.title)+" "+(l.year||"")+"</b>"+odoline(l)+meta(l)'
+    '+"</div>"+facts(l)+"</div>";}'
     'function filter(){var m=$("kl-maker").value,md=$("kl-model").value,y=+$("kl-year").value||0,'
     'km=+$("kl-km").value||0,usd=+$("kl-usd").value||0,s=$("kl-sort").value,dm=$("kl-dmg").value,rn=$("kl-run").value,'
     'ab=$("kl-ab").value,ky=$("kl-key").value;'
@@ -281,16 +241,16 @@ SCRIPT = (
     'return r.ok?r.json():null;}).then(function(g){var box=document.querySelector("#kl-card-body .kl-photos");'
     'if(!g||!g.photos||!box||!$("kl-card").open)return;'
     'box.insertAdjacentHTML("beforeend",g.photos.slice(box.children.length).map(function(p){'
-    'return \'<img alt="" src="\'+esc(p)+\'">\';}).join(""));}).catch(function(){});}'
+    'return \'<img alt="" onerror="this.style.display=\\\'none\\\'" src="\'+esc(p)+\'">\';}).join(""));}).catch(function(){});}'
     'function open(id){var l=lots.filter(function(x){return String(x.id)===String(id);})[0];if(!l)return;'
-    '$("kl-card-body").innerHTML=\'<div class="kl-photos">\'+(l.photos||[]).map(function(p){return \'<img alt="" src="\''
+    '$("kl-card-body").innerHTML=\'<div class="kl-photos">\'+(l.photos||[]).map(function(p){return \'<img alt="" onerror="this.style.display=\\\'none\\\'" src="\''
     '+esc(p)+\'">\';}).join("")+\'</div><div class="kl-body"><h3>\'+esc(l.title)+" "+(l.year||"")+"</h3>"'
     '+price(l)'
     '+\'<dl class="kl-specs">\'+row("mileage",n(l.mileage_km)+" км")+row("engine",l.engine)'
     '+row("gear",trv("gear",l.transmission))+row("fuel",trv("fuel",l.fuel))+row("drive",trv("drive",l.drive))'
-    '+row("damage",trv("damage",l.damage))+row("secondary",trv("damage",l.secondary_damage))'
-    '+row("ab",trv("airbags",abv(l.airbags)))+row("keys",trv("keys",l.keys))+row("f_runs",scv(l.start_code))'
-    '+row("loss",l.loss_type)+row("title",ttl(l.title_type))+row("odo",odos(l.odometer_status))'
+    '+row("damage",has(l.damage)?trv("damage",l.damage):"")+row("secondary",has(l.secondary_damage)?trv("damage",l.secondary_damage):"")'
+    '+row("ab",has(abv(l.airbags))?trv("airbags",abv(l.airbags)):"")+row("keys",has(l.keys)?trv("keys",l.keys):"")+row("f_runs",runw(l))'
+    '+row("loss",l.loss_type)+row("title",has(l.title_type)?ttl(l.title_type):"")+row("odo",odos(l.odometer_status))'
     '+row("house",l.auction)+row("start",when(l.auction_start))+"</dl>"'
     '+\'<a class="kr-btn" href="#lots" data-quick-lead-auction="usa" data-quick-lead-lot="\'+esc(l.id)'
     '+\'" data-quick-lead-lot-title="\'+esc(l.title+" "+(l.year||""))+\'" data-quick-lead-title="— \'+esc(l.title+" "+(l.year||""))'

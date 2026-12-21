@@ -4,7 +4,7 @@
 Usage: python3 cloud/usa_lotlist_001/make_release.py preview   # prep, merge, then: launch preview
        python3 cloud/usa_lotlist_001/make_release.py launch TASK_ID
        python3 cloud/usa_lotlist_001/make_release.py install   # after the owner's «да» on the install
-Owner (this session's chat, «Да»): publish the standard lot list on video/usa.html (view approved, Картинка 14).
+Owner (chat, «Да»): publish the standard lot list on video/usa.html with the simple plain-text condition view.
 """
 import datetime
 import hashlib
@@ -71,7 +71,7 @@ def preview():
     task = PREVIEW_TASK
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
-             'description': 'Preview of USA-LOTLIST (owner approved the view, Картинка 14): builds the candidate — video/usa.html gets the standard Korea/Japan-style lot list added after the AMC auction-source cards, fed by /video/usa/lots.json, with a free condition read (damage zone + airbags/keys/run/title/odometer chips) and filters and sorting. Smoke-tests it on the server (kl-grid and kl-card present, single id="lots" anchor, AMC cards and country switcher kept, deterministic and reversible) and measures storage. One page changes — no CRM change.',
+             'description': 'Preview of USA-LOTLIST (owner approved the simple plain-text view): builds the candidate — video/usa.html gets the standard Korea/Japan-style lot list added after the AMC auction-source cards, fed by /video/usa/lots.json, showing each lot\'s own auction fields as plain translated text rows (damage, airbags, keys, run, title, odometer) with filters and sorting; no diagram, no verdict, no colours. Smoke-tests it on the server (kl-grid and kl-card present, single id="lots" anchor, AMC cards and country switcher kept, deterministic and reversible) and measures storage. One page changes — no CRM change.',
              'execution': execution(task, False), 'production_required': False, 'read_only': True,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview USA lot list on usa.html'}
@@ -127,7 +127,7 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner approved the view (Картинка 14): video/usa.html gains the standard Korea/Japan-style lot list (kl-* cards + lot card with photo gallery, specs and manager contact) after the AMC auction-source cards, fed by /video/usa/lots.json, with a free condition read (damage zone + airbags/keys/run/title/odometer chips) and filters and sorting. One page changes — AMC cards and the country switcher are kept, single id="lots" anchor, reversible; no other page, module or CRM change. Existing backup, bot pause (waits for stopped), auction job and writer locks, data-preservation, rollback and public health checks are kept.',
+               'description': 'Owner approved the simple plain-text view: video/usa.html gains the standard Korea/Japan-style lot list (kl-* cards + lot card with photo gallery, specs and manager contact) after the AMC auction-source cards, fed by /video/usa/lots.json, showing each lot\'s own auction fields as plain translated text rows (damage, airbags, keys, run, title, odometer) with filters and sorting; no diagram, no verdict, no colours. One page changes — AMC cards and the country switcher are kept, single id="lots" anchor, reversible; no other page, module or CRM change. Existing backup, bot pause (waits for stopped), auction job and writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': list(HEALTH_CHECKS),
                'production_required': True, 'read_only': False, 'requested_min_class': 'CRITICAL',
