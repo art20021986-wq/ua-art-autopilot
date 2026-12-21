@@ -497,6 +497,9 @@ def main():
             value['safe_to_stop'] = True
         except Exception as error:
             value['error'] = type(error).__name__+':'+str(error)[:180]
+            dump = getattr(error, 'livedump', None)
+            if dump:  # untruncated live-source diagnostic (name -> zlib+base64); carried past the 180-char error
+                value['livedump'] = dump
             if args.mode in ('preview', 'backup', 'verify'):
                 value['safe_to_stop'] = True
             else:

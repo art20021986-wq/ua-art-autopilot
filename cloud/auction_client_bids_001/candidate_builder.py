@@ -59,18 +59,20 @@ def patch_web(text):
 
 def build(source, dependencies):
     # Fail closed on any baseline drift, and name every mismatch with the live sha so a preview pins it exactly.
-    # When a live module is not the pinned one, also carry its exact bytes out through the preview error channel
-    # (zlib+base64) so the untracked live baseline can be captured and the edit rebased onto it — the shadow preview
-    # is the only reader of the live source. Never writes anything; the dump only rides the diagnostic error string.
-    mismatches, dumps = [], []
+    # When a live module is not the pinned one, also carry its exact bytes out on the exception as `.livedump`
+    # (name -> zlib+base64) so the untracked live baseline can be captured and the edit rebased onto it — the shadow
+    # preview is the only reader of the live source. This rides deployment_remote's value['livedump'] (an untruncated
+    # field), never the 180-char value['error']; it writes nothing and does not relax the fail-closed drift check.
+    mismatches, dump = [], {}
     for name, digest in SOURCE_SHA256.items():
         live = hashlib.sha256(source[name]).hexdigest()
         if live != digest:
             mismatches.append('%s pinned=%s live=%s' % (name, digest, live))
-            blob = base64.b64encode(zlib.compress(source[name], 9)).decode('ascii')
-            dumps.append('LIVEDUMP %s %s %s ENDDUMP' % (name, live, blob))
+            dump[name] = base64.b64encode(zlib.compress(source[name], 9)).decode('ascii')
     if mismatches:
-        raise ValueError('INPUT_HASH: ' + ' ; '.join(mismatches) + ' | ' + ' '.join(dumps))
+        error = ValueError('INPUT_HASH: ' + ' ; '.join(mismatches))
+        error.livedump = dump
+        raise error
     candidate = {name: (HERE / name).read_bytes() for name in MODULES}
     candidate[WEB] = patch_web(source[WEB].decode('utf-8')).encode('utf-8')
     return candidate
