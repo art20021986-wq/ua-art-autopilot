@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABNOTIFYB-PREFLIGHT-20261221-R3.da879cbad9ef4d3c1e385513606ebc88a425de1cb8404ed8d639a4e1d0622ad1.json",
+  "autostart_ledger_sha256": "b0248189eb22349787c27cc68219c60ee613af433dbd823940e3c11a6bb27d24",
+  "autostart_source_commit": "daa26023215609be4cd46a6c041846c2b2c48f4b",
+  "created_at": "2026-12-21T14:36:14Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50823296718",
+    "task_id": "CABNOTIFYB-PREFLIGHT-20261221-R3",
+    "task_sha256": "da879cbad9ef4d3c1e385513606ebc88a425de1cb8404ed8d639a4e1d0622ad1"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-8fef801adff0d9f8-2c01ccde296b9bf2",
+  "request_path": "tasks/requests/CABNOTIFYB-PREFLIGHT-20261221-R3.json",
+  "resource_locks": [
+    "PATH_SCOPE:8fef801adff0d9f8"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
