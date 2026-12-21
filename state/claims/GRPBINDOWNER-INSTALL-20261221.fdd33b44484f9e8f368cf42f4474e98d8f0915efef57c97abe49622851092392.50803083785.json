@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "e17395ec2d7966b4dcac1f4c79bc60427999381723c740ef01a13c4d7d2ec526",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T12:52:58Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-21T13:07:28Z",
+  "heartbeat_at": "2026-12-21T13:07:28Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "50803083785",
     "task_id": "GRPBINDOWNER-INSTALL-20261221",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 480.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 240.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 232.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-50803083785-fdd33b44484f9e8f",
   "production_transaction_path": "state/transactions/GRPBINDOWNER-INSTALL-20261221.fdd33b44484f9e8f368cf42f4474e98d8f0915efef57c97abe49622851092392.50803083785.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-8ecde862f7807fd6-dbd2b89136f81e30",
   "receipt_path": "state/receipts/GRPBINDOWNER-INSTALL-20261221.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "a4c30413ff321010556540ba6be81841b22c7768da735d567b1e885f4873a166",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GRPBINDOWNER-INSTALL-20261221.json",
   "request_sha256": "fdd33b44484f9e8f368cf42f4474e98d8f0915efef57c97abe49622851092392",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "f48a4a6dd592d010c488856e4a48706f24eb7c0d32e66fc871434ec87f41fa45",
     "file_sha256": {
@@ -94,5 +125,5 @@
       "cloud/group_bind_owner_001/test_deployment.py": "153648082497aa3f9972afdeeb8255568bf42f663363dcad5245945dbc4a453a"
     }
   },
-  "updated_at": "2026-12-21T12:52:58Z"
+  "updated_at": "2026-12-21T13:07:28Z"
 }
