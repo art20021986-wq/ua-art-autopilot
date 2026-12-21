@@ -43,6 +43,18 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cb.usa_page('<html><body>no amc anchor</body></html>')
 
+    def test_update_over_already_installed_page(self):
+        # The live page already carries an OLDER block (a previous install). Building again must replace it in
+        # place, stay a single block, and be reversible to the SAME base — not raise USL_NOT_REVERSIBLE.
+        old = self.out.replace('Лоти найближчих торгів', 'Лоти (стара версія)')
+        self.assertIn(ua_usa_lots.MARK, old)
+        self.assertNotEqual(old, self.out)
+        rebuilt = cb.build({cb.USA: old.encode('utf-8')}, {})[cb.USA].decode('utf-8')
+        self.assertEqual(rebuilt, self.out)
+        self.assertEqual(rebuilt.count('id="lots"'), 1)
+        self.assertEqual(ua_usa_lots.remove(rebuilt), ua_usa_lots.remove(old))
+        self.assertEqual(ua_usa_lots.remove(rebuilt), self.before)
+
 
 if __name__ == '__main__':
     unittest.main()
