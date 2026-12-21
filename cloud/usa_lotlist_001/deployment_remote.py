@@ -137,7 +137,7 @@ def smoke(directory):
         'single_lots_anchor': a.count('id="lots"') == 1,
         'amc_kept': 'Copart США' in a and 'Manheim' in a and '<nav class="ua-cty"' in a,
         'deterministic': usa_page(b) == a,
-        'reversible': ua_usa_lots.remove(a) == b,
+        'reversible': ua_usa_lots.remove(a) == ua_usa_lots.remove(b),
     }
     if not all(checks.values()):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(checks, ensure_ascii=False)[:400])

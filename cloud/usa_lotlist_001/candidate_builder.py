@@ -24,7 +24,10 @@ def usa_page(html):
     if ('id="kl-grid"' not in out or 'id="kl-card"' not in out or ua_usa_lots.DATA not in out
             or out.count('id="lots"') != 1):
         raise ValueError('USL_RESULT')
-    if ua_usa_lots.remove(out) != html:
+    # Reversible = the block is the ONLY change: stripping it from the candidate yields the same base page as
+    # stripping any already-installed block from the source. (On an update the live page already carries a block,
+    # so compare against remove(html), not html, which also covers the fresh case where remove(html) == html.)
+    if ua_usa_lots.remove(out) != ua_usa_lots.remove(html):
         raise ValueError('USL_NOT_REVERSIBLE')
     return out
 
