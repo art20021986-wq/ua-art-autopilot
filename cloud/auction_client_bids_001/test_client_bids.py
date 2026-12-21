@@ -12,10 +12,24 @@ import unittest
 import candidate_builder as builder
 import ua_auction_bids as bids
 import ua_auction_clients as store
-import ua_auction_clients_view as view
 
 HERE = Path(__file__).resolve().parent
 FIXTURE_WEB = HERE / 'fixtures' / 'ua_auction_web_live.txt'
+FIXTURE_VIEW = HERE / 'fixtures' / 'ua_auction_clients_view_live.txt'
+
+
+def _load_patched_view():
+    """Import the client-view module exactly as it ships: the live fixture with patch_view() applied, from a temp
+    file (importlib, not exec — the contract forbids exec/eval). Tests then call the real shipped functions."""
+    import importlib.util
+    tmp = tempfile.TemporaryDirectory()
+    path = Path(tmp.name) / 'patched_view.py'
+    path.write_text(builder.patch_view(FIXTURE_VIEW.read_text(encoding='utf-8')), encoding='utf-8')
+    spec = importlib.util.spec_from_file_location('patched_view', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.__dict__['_tmp_keep'] = tmp  # keep the temp dir alive for the module's lifetime
+    return module
 
 
 def _make_client(db, phone='+380991112233', **extra):
@@ -148,8 +162,14 @@ class BidsCheckTests(unittest.TestCase):
 
 
 class ViewTests(unittest.TestCase):
+    """The shipped client-view = the live module with patch_view() applied; the bids UI must be present and working,
+    and the live content (e.g. the «Оптовые клиенты» drift) must be left intact — never reverted."""
     BASE = {'surname': 'Петров', 'name': 'Иван', 'phone': '+380991112233', 'email': 'i@e.com', 'city': 'Киев',
             'deposit_usd': 0, 'blocked': 0, 'created_by': 7}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.view = _load_patched_view()
 
     def _client(self, **extra):
         data = dict(self.BASE, bids_blocked=0, bid_limit=0)
@@ -160,27 +180,60 @@ class ViewTests(unittest.TestCase):
         return [data for row in screen['buttons'] for _, data in row]
 
     def test_card_shows_bids_allowed(self):
-        screen = view.card(self._client())
+        screen = self.view.card(self._client())
         self.assertIn('Ставки: ✅ разрешены', screen['text'])
         self.assertIn('Лимит ставок в день: 30 (по умолчанию)', screen['text'])
         self.assertIn('ac:bidsoff:+380991112233', self._buttons(screen))
         self.assertIn('ac:blim:+380991112233', self._buttons(screen))
 
     def test_card_shows_bids_blocked(self):
-        screen = view.card(self._client(bids_blocked=1, bid_limit=5))
+        screen = self.view.card(self._client(bids_blocked=1, bid_limit=5))
         self.assertIn('Ставки: 🚫 запрещены', screen['text'])
         self.assertIn('Лимит ставок в день: 5', screen['text'])
         self.assertIn('ac:bidson:+380991112233', self._buttons(screen))
 
+    def test_card_keeps_existing_client_buttons(self):
+        """The patch adds the bids controls without dropping the live card's own buttons."""
+        data = self._buttons(self.view.card(self._client()))
+        self.assertIn('ac:pw:+380991112233', data)
+        self.assertIn('ac:dep:+380991112233', data)
+        self.assertIn('ac:bid:+380991112233', data)
+
     def test_bid_limit_prompt(self):
-        prompt = view.bid_limit_prompt(self._client(bid_limit=5))
+        prompt = self.view.bid_limit_prompt(self._client(bid_limit=5))
         self.assertIn('Личный лимит ставок', prompt['text'])
         self.assertIn('0 до 1000', prompt['text'])
 
     def test_error_messages_present(self):
-        self.assertIn('bids_blocked', view.BID_ERRORS)
-        self.assertIn('client_limit', view.BID_ERRORS)
-        self.assertIn('bid_limit', view.FIELD_ERRORS)
+        self.assertIn('bids_blocked', self.view.BID_ERRORS)
+        self.assertIn('client_limit', self.view.BID_ERRORS)
+        self.assertIn('bid_limit', self.view.FIELD_ERRORS)
+
+
+class ViewPatchTests(unittest.TestCase):
+    """patch_view() edits the live module in place: idempotent, fail-loud on a missing anchor, and non-destructive."""
+
+    def setUp(self):
+        self.source = FIXTURE_VIEW.read_text(encoding='utf-8')
+
+    def test_patch_is_idempotent(self):
+        once = builder.patch_view(self.source)
+        self.assertEqual(builder.patch_view(once), once)
+        self.assertEqual(once.count('def bid_limit_prompt('), 1)
+
+    def test_patch_compiles(self):
+        compile(builder.patch_view(self.source), 'ua_auction_clients_view.py', 'exec')
+
+    def test_patch_keeps_live_drift(self):
+        """The live module renamed the section to «Оптовые клиенты» and dropped the create wizard; the patch keeps both."""
+        patched = builder.patch_view(self.source)
+        self.assertIn('Оптовые клиенты', patched)
+        self.assertNotIn('def ask(step)', patched)
+
+    def test_patch_requires_every_anchor(self):
+        for _, anchor, _ in builder.VIEW_EDITS:
+            with self.assertRaises(ValueError):
+                builder.patch_view(self.source.replace(anchor, '', 1))
 
 
 class WebGuardTests(unittest.TestCase):
@@ -247,29 +300,34 @@ class WebGuardTests(unittest.TestCase):
 
 
 class CandidateBuildTests(unittest.TestCase):
-    """build() against the exact pinned baselines in the repo -> the shipped modules + the patched web."""
+    """build(): the 3 pinned modules shipped whole, ua_auction_web and the live client-view patched by anchors."""
 
     def _baselines(self):
         root = HERE.parent.parent
         paths = {
             'ua_auction_clients.py': root / 'cloud/invite_phone_001/ua_auction_clients.py',
-            'ua_auction_clients_view.py': root / 'cloud/auction_no_deposit_001/ua_auction_clients_view.py',
             'ua_auction_clients_bot.py': root / 'cloud/auction_no_deposit_001/ua_auction_clients_bot.py',
             'ua_auction_bids.py': root / 'cloud/auction_manager_bids_001/ua_auction_bids.py',
         }
         source = {name: path.read_bytes() for name, path in paths.items()}
         source['ua_auction_web.py'] = FIXTURE_WEB.read_bytes()
+        source['ua_auction_clients_view.py'] = FIXTURE_VIEW.read_bytes()  # the live (drifted) module, patched in place
         return source
 
-    def test_build_produces_shipped_modules_and_patched_web(self):
+    def test_build_produces_pinned_and_patched_modules(self):
         candidate = builder.build(self._baselines(), {})
         self.assertEqual(set(candidate), set(builder.SOURCE_FILES))
-        for name in builder.MODULES:  # the shipped (edited) bytes, verbatim
+        for name in builder.PINNED:  # shipped whole from the package, verbatim
             self.assertEqual(candidate[name], (HERE / name).read_bytes())
         self.assertIn(b"'error': 'bids_blocked'", candidate['ua_auction_web.py'])
         compile(candidate['ua_auction_web.py'], 'ua_auction_web.py', 'exec')
+        view = candidate['ua_auction_clients_view.py']  # live client-view with the bids UI added, drift kept
+        self.assertIn(b'def bid_limit_prompt(', view)
+        self.assertIn('ac:blim:'.encode(), view)
+        self.assertIn('Оптовые клиенты'.encode(), view)
+        compile(view, 'ua_auction_clients_view.py', 'exec')
 
-    def test_build_refuses_drifted_source(self):
+    def test_build_refuses_drifted_pinned_source(self):
         source = self._baselines()
         source['ua_auction_bids.py'] += b'\n# drift\n'
         with self.assertRaises(ValueError) as caught:
