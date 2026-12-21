@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GRPBINDOWNER-INSTALL-20261221.fdd33b44484f9e8f368cf42f4474e98d8f0915efef57c97abe49622851092392.json",
+  "autostart_ledger_sha256": "40f63b7d8dc301e2c0c69c9f7dcd24701acdada2963db5f84a348294db418654",
+  "autostart_source_commit": "9c6607349357643c9bb25b18daed2a5e46dadf1e",
+  "created_at": "2026-12-21T12:45:29Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-21T12:45:29Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50803083785",
+    "task_id": "GRPBINDOWNER-INSTALL-20261221",
+    "task_sha256": "fdd33b44484f9e8f368cf42f4474e98d8f0915efef57c97abe49622851092392"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-8ecde862f7807fd6-dbd2b89136f81e30",
+  "receipt_path": "state/receipts/GRPBINDOWNER-INSTALL-20261221.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GRPBINDOWNER-INSTALL-20261221.json",
+  "request_sha256": "fdd33b44484f9e8f368cf42f4474e98d8f0915efef57c97abe49622851092392",
+  "resource_locks": [
+    "PATH_SCOPE:8ecde862f7807fd6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "3857ac6bc3700022f6c300992f982938176e9f4f",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-21T12:45:29Z"
+}
