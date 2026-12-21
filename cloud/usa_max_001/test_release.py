@@ -123,7 +123,7 @@ class CandidateTests(unittest.TestCase):
 
     def test_release_constants(self):
         self.assertEqual((release_constants.PREVIEW_TASK, release_constants.INSTALL_TASK, release_constants.PACKAGE),
-                         ('USA-MAX-PREFLIGHT-20261219-R2', 'USA-MAX-INSTALL-20261219-R2', 'cloud/usa_max_001'))
+                         ('USA-MAX-PREFLIGHT-20261219-R3', 'USA-MAX-INSTALL-20261219-R3', 'cloud/usa_max_001'))
 
 
 if __name__ == '__main__':
