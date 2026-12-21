@@ -7,21 +7,23 @@
   "created_at": "2026-12-21T13:31:35Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T13:31:35Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-21T13:38:37Z",
+  "heartbeat_at": "2026-12-21T13:38:37Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "50811298535",
     "task_id": "DELIVPROBE-20261221-R4",
     "task_sha256": "92c4fc1cb9b958e3213806e071c8a4ace380d3a71d84f6b4f0fc9bc6f46d4187"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-cf65c62dffbc604b-b629bae41c8d89c2",
   "receipt_path": "state/receipts/DELIVPROBE-20261221-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "71bebbaeaaf225979065cf6d48fe2c070ffa17dbc63f64c69c89c32660db5f99",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/DELIVPROBE-20261221-R4.json",
   "request_sha256": "92c4fc1cb9b958e3213806e071c8a4ace380d3a71d84f6b4f0fc9bc6f46d4187",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "0c6a35c52d46b06d7ac466b6580ac72e59f2d66f",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89484120064,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.255
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-21T13:31:35Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "b878fc8062b7f41289a6a6356aa581ee4b48e320f4a088bfd31d959340b3c89b",
+    "file_sha256": {
+      "cloud/delivery_jobqueue_probe_001/bootstrap.py": "48af71087ad849ea97d7bd349cb8795cce95ce42b2c905f1620ad56f0e82495b",
+      "cloud/delivery_jobqueue_probe_001/make_request.py": "18d83b57c0f3ef30ba81c5b1e7f71b7d87549861e7ad1bc6d97f47aabc7b5eff",
+      "cloud/delivery_jobqueue_probe_001/source_remote.py": "a90f57787dbe5310c0482a0c41151dea1c73f5c60ebab1435d73818821c62826",
+      "cloud/delivery_jobqueue_probe_001/test_delivery_probe.py": "578093070ec2034c2562780736161d156ab06871fa77677f7cf0db1922c12d48",
+      "cloud/delivery_jobqueue_probe_001/transport.py": "db99ad5443834b5af93142431b0435df6a5a856d42a6d8eef4c0b19c9247ed0b"
+    }
+  },
+  "updated_at": "2026-12-21T13:38:37Z"
 }
