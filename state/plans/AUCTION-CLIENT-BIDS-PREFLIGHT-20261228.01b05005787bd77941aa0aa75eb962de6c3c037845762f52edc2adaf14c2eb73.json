@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-CLIENT-BIDS-PREFLIGHT-20261228.01b05005787bd77941aa0aa75eb962de6c3c037845762f52edc2adaf14c2eb73.json",
+  "autostart_ledger_sha256": "2aece59de0f242cc13d458005aaa37b12f85999e1dce9dc14bcdc3065680d1d6",
+  "autostart_source_commit": "451f455ed4d41782d0bbd95a4851a37404e8c3e5",
+  "created_at": "2026-12-21T18:15:51Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50866528627",
+    "task_id": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261228",
+    "task_sha256": "01b05005787bd77941aa0aa75eb962de6c3c037845762f52edc2adaf14c2eb73"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-4b1a64f3d13c64f9-76b1ced26d5bf188",
+  "request_path": "tasks/requests/AUCTION-CLIENT-BIDS-PREFLIGHT-20261228.json",
+  "resource_locks": [
+    "PATH_SCOPE:4b1a64f3d13c64f9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
