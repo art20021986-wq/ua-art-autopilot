@@ -344,6 +344,79 @@ async def _job(context):
         log.warning('автопоиск: проверка не прошла: %s', error)
 
 
+# UA-HANDLERDIAG (временная read-only диагностика: почему групповой /start не доходит до start_link; поведение бота
+# не меняет — ничего не глотает, пропускает дальше). Пишет живую раскладку app.handlers и, на групповой /start, порядок
+# хендлеров, чьи check_update истинны на РЕАЛЬНОМ апдейте. PII-safe: только типы/callback-имена/группы, без текста.
+_HANDLERDIAG_PATH = '/home/Carix/ua_handler_diag.json'
+
+
+def _handlerdiag_snapshot(app):
+    out = {}
+    for group in sorted(app.handlers):
+        out[str(group)] = []
+        for handler in app.handlers[group]:
+            cb = getattr(handler, 'callback', None)
+            out[str(group)].append({'type': type(handler).__name__,
+                                     'cb': (getattr(cb, '__module__', '?') + '.' + getattr(cb, '__qualname__', '?'))
+                                     if cb else None})
+    return out
+
+
+def _handlerdiag_write(payload):
+    import json as _json
+    try:
+        with open(_HANDLERDIAG_PATH, 'w', encoding='utf-8') as handle:
+            _json.dump(payload, handle, ensure_ascii=False)
+    except Exception as error:
+        log.warning('handlerdiag: %s', error)
+
+
+async def _handlerdiag_startup(context):
+    _handlerdiag_write({'when': 'startup', 'handlers': _handlerdiag_snapshot(context.application)})
+
+
+async def _handlerdiag_trace(update, context):
+    try:
+        message = getattr(update, 'effective_message', None)
+        chat = getattr(update, 'effective_chat', None)
+        words = (getattr(message, 'text', '') or '') if message else ''
+        if not words.startswith('/start') or chat is None or getattr(chat, 'type', '') == 'private':
+            return
+        app = context.application
+        order = []
+        for group in sorted(app.handlers):
+            for handler in app.handlers[group]:
+                try:
+                    matched = bool(handler.check_update(update))
+                except Exception as error:
+                    matched = 'ERR:' + type(error).__name__
+                if matched:
+                    cb = getattr(handler, 'callback', None)
+                    order.append({'group': group, 'type': type(handler).__name__,
+                                  'cb': (getattr(cb, '__module__', '?') + '.' + getattr(cb, '__qualname__', '?'))
+                                  if cb else None})
+        _handlerdiag_write({'when': 'trace', 'chat_type': getattr(chat, 'type', None),
+                            'has_command_entity': any(type(e).__name__ == 'MessageEntityBotCommand'
+                                                      for e in (getattr(message, 'entities', None) or [])),
+                            'arg_count': max(0, len(words.split()) - 1),
+                            'matching_in_order': order, 'handlers': _handlerdiag_snapshot(app)})
+    except Exception as error:
+        log.warning('handlerdiag trace: %s', error)
+
+
+def _handlerdiag_register(app):
+    # Fixed ultra-low group so the trace observes every update FIRST, then returns (no ApplicationHandlerStop) so normal
+    # routing is unchanged. Fully defensive: the diagnostic must NEVER break registration, so any failure is swallowed.
+    try:
+        from telegram.ext import TypeHandler
+        if getattr(app, '_ua_handlerdiag', False):
+            return
+        app._ua_handlerdiag = True
+        app.add_handler(TypeHandler(object, _handlerdiag_trace), group=-1000000000)
+    except Exception as error:
+        log.warning('handlerdiag register: %s', error)
+
+
 def register(app):
     from telegram.ext import CallbackQueryHandler, ChatMemberHandler, CommandHandler, MessageHandler, filters
     # GROUP-LINK-FIX-002 (08.12): «/start@бот <код>» в группе — строго раньше витрины. Витрина и заказы цепляются через
@@ -359,6 +432,7 @@ def register(app):
     app.add_handler(MessageHandler(filters.ChatType.GROUPS & ~filters.COMMAND & ~filters.StatusUpdate.ALL, answered),
                     group=ANSWERS)
     bids.register(app)
+    _handlerdiag_register(app)
     if app.job_queue is None:
         log.warning('автопоиск: нет job_queue — авто в группы не отправляются')
         return
@@ -366,3 +440,8 @@ def register(app):
         app.job_queue.run_repeating(_job, interval=INTERVAL, first=60, name=JOB)
     if not app.job_queue.get_jobs_by_name(FRESH_JOB):
         app.job_queue.run_repeating(_fresh_job, interval=FRESH, first=45, name=FRESH_JOB)
+    try:
+        if not app.job_queue.get_jobs_by_name('ua_handler_diag'):
+            app.job_queue.run_once(_handlerdiag_startup, when=8, name='ua_handler_diag')
+    except Exception as error:
+        log.warning('handlerdiag job: %s', error)
