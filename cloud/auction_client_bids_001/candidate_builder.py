@@ -56,9 +56,12 @@ def patch_web(text):
 
 
 def build(source, dependencies):
-    for name, digest in SOURCE_SHA256.items():
-        if hashlib.sha256(source[name]).hexdigest() != digest:
-            raise ValueError('INPUT_HASH:' + name)
+    # Fail closed on any baseline drift, and name every mismatch with the live sha so a preview pins it exactly.
+    mismatches = ['%s pinned=%s live=%s' % (name, digest, hashlib.sha256(source[name]).hexdigest())
+                  for name, digest in SOURCE_SHA256.items()
+                  if hashlib.sha256(source[name]).hexdigest() != digest]
+    if mismatches:
+        raise ValueError('INPUT_HASH: ' + ' ; '.join(mismatches))
     candidate = {name: (HERE / name).read_bytes() for name in MODULES}
     candidate[WEB] = patch_web(source[WEB].decode('utf-8')).encode('utf-8')
     return candidate
