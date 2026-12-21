@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/delivery_jobqueue_probe_001/20261221.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "70a6139bad0dbf4d9ffa009331daea6ace11c60f77e42585a1e88e9f6d7cc0ef",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "50777377538",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "DELIVPROBE-20261221",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_RUNTIME",
+  "unexpected_changes": 0
+}
