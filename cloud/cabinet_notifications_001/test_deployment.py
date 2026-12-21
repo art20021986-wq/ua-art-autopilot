@@ -322,7 +322,7 @@ def installed_sources():
             .replace("'people': cab.clients(),",
                      "'people': cab.clients(own=(user.get('acting_by') or user)['phone']),  # SELF-CLIENT-001\n"
                      "                         ", 1).encode('utf-8'),
-        'ua_lot_alerts_bot.py': (cloud/'group_ua_texts_001'/'ua_lot_alerts_bot.py').read_bytes(),
+        'ua_lot_alerts_bot.py': (cloud/'group_handler_diag_001'/'ua_lot_alerts_bot.py').read_bytes(),
     }
     return source, {}
 
