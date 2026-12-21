@@ -132,6 +132,8 @@ def run(operation=None):
     bundle = upload_package(api)
     if task == PREVIEW_TASK:
         value = api.run('preview', run_id, bundle)
+        for name, blob in sorted((value.get('livedump') or {}).items()):
+            print('LIVEDUMP %s %s ENDDUMP' % (name, blob))  # drift diagnostic: full live source to the CI log
         accepted(value, 'preview', run_id)
         save(PACKAGE+'/deployment_plan.json', value['plan'])
         save(PACKAGE+'/deployment_preview.json', value)
