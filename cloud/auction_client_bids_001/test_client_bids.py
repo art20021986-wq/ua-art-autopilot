@@ -208,13 +208,20 @@ class WebGuardTests(unittest.TestCase):
         compile(builder.patch_web(self.source), 'ua_auction_web.py', 'exec')
 
     def _bid_app(self, record):
-        """Execute the patched web module and return AuctionApp.bid bound to fakes, plus a fake self."""
-        namespace = {}
-        exec(compile(builder.patch_web(self.source), 'ua_auction_web.py', 'exec'), namespace)
-        namespace['current_client'] = lambda environ, key: {'phone': '+380991112233', 'role': 'client'}
-        namespace['store'] = types.SimpleNamespace(get=lambda phone: record)
+        """Import the patched web module from a temp file (importlib, not exec — the contract forbids exec/eval)
+        and return AuctionApp.bid, a fake self, and the module (with current_client/store stubbed)."""
+        import importlib.util
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = Path(tmp.name) / 'patched_web.py'
+        path.write_text(builder.patch_web(self.source), encoding='utf-8')
+        spec = importlib.util.spec_from_file_location('patched_web_%d' % id(record or path), path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.current_client = lambda environ, key: {'phone': '+380991112233', 'role': 'client'}
+        module.store = types.SimpleNamespace(get=lambda phone: record)
         fake_self = types.SimpleNamespace(limits={'bid': types.SimpleNamespace(allow=lambda key: True)})
-        return namespace['AuctionApp'].bid, fake_self, namespace
+        return module.AuctionApp.bid, fake_self, module
 
     def test_blocked_client_gets_403(self):
         bid, fake_self, _ = self._bid_app({'phone': '+380991112233', 'bids_blocked': 1})
@@ -230,8 +237,10 @@ class WebGuardTests(unittest.TestCase):
 
     def test_allowed_client_passes_guard(self):
         """An allowed client is NOT stopped by the guard: it reaches the next step (request parsing)."""
-        bid, fake_self, namespace = self._bid_app({'phone': '+380991112233', 'bids_blocked': 0})
-        namespace['_bid_request'] = lambda environ: (_ for _ in ()).throw(ValueError('stop here'))
+        bid, fake_self, module = self._bid_app({'phone': '+380991112233', 'bids_blocked': 0})
+        def _raise(environ):
+            raise ValueError('stop here')
+        module._bid_request = _raise
         status, body, _ = bid(fake_self, {}, b'key')
         self.assertFalse(status.startswith('403'))
         self.assertNotEqual(body.get('error'), 'bids_blocked')
