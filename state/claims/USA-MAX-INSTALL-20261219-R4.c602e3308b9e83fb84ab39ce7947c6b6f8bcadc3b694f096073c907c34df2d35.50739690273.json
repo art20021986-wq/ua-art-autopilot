@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "6e2dd7bb31b9a647a2446ca0bda18940e9a60bf6be16ea18e2bddbc737296916",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T06:06:32Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-21T06:11:59Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50739690273",
     "task_id": "USA-MAX-INSTALL-20261219-R4",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50739690273-c602e3308b9e83fb",
   "production_transaction_path": "state/transactions/USA-MAX-INSTALL-20261219-R4.c602e3308b9e83fb84ab39ce7947c6b6f8bcadc3b694f096073c907c34df2d35.50739690273.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-41a2776c859ffd75-12e8284a3c550578",
   "receipt_path": "state/receipts/USA-MAX-INSTALL-20261219-R4.json",
   "receipt_validation_status": "PENDING",
@@ -100,5 +100,5 @@
       "cloud/usa_max_001/usa_auction/views.py": "7a685ec6e379178de7fcbc92fb1415f6c66cbef29a2faecc21a3bc2ddc467ce4"
     }
   },
-  "updated_at": "2026-12-21T06:06:32Z"
+  "updated_at": "2026-12-21T06:11:59Z"
 }
