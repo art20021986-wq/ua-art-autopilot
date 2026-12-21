@@ -7,21 +7,23 @@
   "created_at": "2026-12-21T14:36:14Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T14:36:14Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-21T14:43:57Z",
+  "heartbeat_at": "2026-12-21T14:43:57Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "50823296718",
     "task_id": "CABNOTIFYB-PREFLIGHT-20261221-R3",
     "task_sha256": "da879cbad9ef4d3c1e385513606ebc88a425de1cb8404ed8d639a4e1d0622ad1"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-8fef801adff0d9f8-2c01ccde296b9bf2",
   "receipt_path": "state/receipts/CABNOTIFYB-PREFLIGHT-20261221-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "1fa29b9fb9ad013ce5d26b5e2eabd2f43b98cc203ed60d5c071c6b90a7827113",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CABNOTIFYB-PREFLIGHT-20261221-R3.json",
   "request_sha256": "da879cbad9ef4d3c1e385513606ebc88a425de1cb8404ed8d639a4e1d0622ad1",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "1adcb265b520fd58c4e2c896165d8d8df6972362",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89488994304,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.252
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-21T14:36:14Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "1363584a6d02608e813412d5f3f1812ec73f17aa3fdd75bab685bd5c1a675928",
+    "file_sha256": {
+      "cloud/cabinet_notify_001/cabinet_notify.py": "52166539e314baf3f799550866812fea537331a50759aa78acdfe984d110297a",
+      "cloud/cabinet_notify_001/candidate_builder.py": "80f7f222832c10286c89edfec85a41b7c635e434947d13e2ab75e48e5dae8904",
+      "cloud/cabinet_notify_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_notify_001/deployment_bootstrap.py": "936c5de0542afb57008d7e7e5f857cc4af9169325179b456651eac1c935710a8",
+      "cloud/cabinet_notify_001/deployment_remote.py": "567e14b8b2477452be526fa7c0240ecabdba61896bc46475637236ea8cdf9740",
+      "cloud/cabinet_notify_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_notify_001/deployment_transport.py": "239d716d31c3670594db837ac66248f9d7769466dff444160fdcfc84fbbda1fc",
+      "cloud/cabinet_notify_001/make_release.py": "e633a159c1b405747152d8ee3cd2ca7df0a31e1de6f23c4e8430867311521dac",
+      "cloud/cabinet_notify_001/release_constants.py": "8ccaeb08f30ec3039c5c6017c1435a592c2cd04e268f5bd3145d4c308bb15722",
+      "cloud/cabinet_notify_001/test_deployment.py": "025e545839e91bf39e2a4cfdb757bc4285e0d76fd4c2841efd46503194d52e45",
+      "cloud/cabinet_notify_001/test_notify.py": "3eb74219b89803b012b18fa89eaffe892cc11143f940411681ebb485a3bae5b4"
+    }
+  },
+  "updated_at": "2026-12-21T14:43:57Z"
 }
