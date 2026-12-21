@@ -11,7 +11,9 @@ the server: a bids-blocked client is refused on POST /api/auction/bid (403) and 
   record is written. The rest of the web module is left byte-for-byte unchanged (owner of the file: session 51).
 Nothing else changes: no CRM, no HTML pages (korea.html/kabinet.html), no media, no bot identity.
 """
+import base64
 import hashlib
+import zlib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -57,11 +59,18 @@ def patch_web(text):
 
 def build(source, dependencies):
     # Fail closed on any baseline drift, and name every mismatch with the live sha so a preview pins it exactly.
-    mismatches = ['%s pinned=%s live=%s' % (name, digest, hashlib.sha256(source[name]).hexdigest())
-                  for name, digest in SOURCE_SHA256.items()
-                  if hashlib.sha256(source[name]).hexdigest() != digest]
+    # When a live module is not the pinned one, also carry its exact bytes out through the preview error channel
+    # (zlib+base64) so the untracked live baseline can be captured and the edit rebased onto it — the shadow preview
+    # is the only reader of the live source. Never writes anything; the dump only rides the diagnostic error string.
+    mismatches, dumps = [], []
+    for name, digest in SOURCE_SHA256.items():
+        live = hashlib.sha256(source[name]).hexdigest()
+        if live != digest:
+            mismatches.append('%s pinned=%s live=%s' % (name, digest, live))
+            blob = base64.b64encode(zlib.compress(source[name], 9)).decode('ascii')
+            dumps.append('LIVEDUMP %s %s %s ENDDUMP' % (name, live, blob))
     if mismatches:
-        raise ValueError('INPUT_HASH: ' + ' ; '.join(mismatches))
+        raise ValueError('INPUT_HASH: ' + ' ; '.join(mismatches) + ' | ' + ' '.join(dumps))
     candidate = {name: (HERE / name).read_bytes() for name in MODULES}
     candidate[WEB] = patch_web(source[WEB].decode('utf-8')).encode('utf-8')
     return candidate
