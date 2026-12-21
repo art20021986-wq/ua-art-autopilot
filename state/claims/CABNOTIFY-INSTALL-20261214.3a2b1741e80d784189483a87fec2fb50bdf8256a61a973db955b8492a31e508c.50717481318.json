@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABNOTIFY-INSTALL-20261214.3a2b1741e80d784189483a87fec2fb50bdf8256a61a973db955b8492a31e508c.json",
+  "autostart_ledger_sha256": "fea5cac86d102db625bfd369bd471c6120eba789459e7d2e770a8d01d2f7dd1c",
+  "autostart_source_commit": "be809a59dd90554999bf05b78ff176fed932bc2b",
+  "created_at": "2026-12-21T02:57:26Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-21T02:57:26Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50717481318",
+    "task_id": "CABNOTIFY-INSTALL-20261214",
+    "task_sha256": "3a2b1741e80d784189483a87fec2fb50bdf8256a61a973db955b8492a31e508c"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-b8cf12e3f544fad9-70fc41dc3abce422",
+  "receipt_path": "state/receipts/CABNOTIFY-INSTALL-20261214.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CABNOTIFY-INSTALL-20261214.json",
+  "request_sha256": "3a2b1741e80d784189483a87fec2fb50bdf8256a61a973db955b8492a31e508c",
+  "resource_locks": [
+    "PATH_SCOPE:b8cf12e3f544fad9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "7ecd0b82d83d7e67b40ebc4d827a853aa63d8e07",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-21T02:57:26Z"
+}
