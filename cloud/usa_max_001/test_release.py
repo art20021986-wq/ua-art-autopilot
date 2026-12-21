@@ -16,7 +16,7 @@ import deployment_transport  # noqa: E402
 import release_constants  # noqa: E402
 
 RESTORED = HERE.parent / 'usa_lots_restore_001'  # the package USA-RESTORE-INSTALL-20261219 installed
-FIXED = {'usa_auction/job.py', 'usa_auction/selection.py'}
+FIXED = {'usa_auction/%s.py' % n for n in ('fetch', 'job', 'pages', 'selection', 'views')}
 USA_LAUNCHER = (b'"""Hourly PythonAnywhere task: the USA lots of IAAI\'s open pages (usa_auction.job)."""\n'
                 b'import sys\n\nfrom usa_auction import job\n\nsys.exit(job.main())\n')
 
@@ -47,11 +47,12 @@ class CandidateTests(unittest.TestCase):
 
     def test_zip_carries_only_the_replaced_modules_flat(self):
         names = self.bundle().namelist()
-        self.assertEqual(sorted(n for n in names if n.startswith('uauc_')), ['uauc_job.py', 'uauc_selection.py'])
+        self.assertEqual(sorted(n for n in names if n.startswith('uauc_')),
+                         ['uauc_fetch.py', 'uauc_job.py', 'uauc_pages.py', 'uauc_selection.py', 'uauc_views.py'])
         self.assertFalse(any(n.startswith('kauc_') or 'test_usa_auction' in n for n in names))
         self.assertTrue(all('/' not in name for name in names))
 
-    def test_candidate_is_the_two_new_files(self):
+    def test_candidate_is_the_five_new_files(self):
         archive = self.bundle()
         with tempfile.TemporaryDirectory() as folder:
             for name in archive.namelist():
@@ -122,7 +123,7 @@ class CandidateTests(unittest.TestCase):
 
     def test_release_constants(self):
         self.assertEqual((release_constants.PREVIEW_TASK, release_constants.INSTALL_TASK, release_constants.PACKAGE),
-                         ('USA-MAX-PREFLIGHT-20261219', 'USA-MAX-INSTALL-20261219', 'cloud/usa_max_001'))
+                         ('USA-MAX-PREFLIGHT-20261219-R2', 'USA-MAX-INSTALL-20261219-R2', 'cloud/usa_max_001'))
 
 
 if __name__ == '__main__':

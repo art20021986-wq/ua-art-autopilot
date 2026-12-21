@@ -142,8 +142,8 @@ def read_lots(client, chosen, known, now, budget=None, enough=None):
             break
         if budget is not None and client.requests >= budget:
             break
-        if lot['id'] in known:
-            continue
+        if lot['id'] in known and 'start_code' in known[lot['id']]:
+            continue  # USA-MAX: a page read before the condition fields is read once more
         try:
             entry = pages.lot(client.page('https://www.iaai.com/VehicleDetail/%s~US' % lot['id']), now)
             photo_list = entry.pop('photo_list', '')

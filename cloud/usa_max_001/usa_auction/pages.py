@@ -12,7 +12,8 @@ LABELS = ('Primary Damage', 'Secondary Damage', 'Odometer', 'Start Code', 'Key',
           'Engine', 'Fuel Type', 'Cylinders', 'Drive Line Type', 'Transmission', 'Vehicle Location', 'Selling Branch',
           'Auction Date and Time', 'Actual Cash Value', 'Buy Now Price', 'Restraint System', 'Airbags', 'Vehicle',
           'Body Style', 'Series', 'Exterior/Interior', 'Lane/Run #', 'Aisle/Stall')
-LABEL = re.compile(r'(%s)\s*:' % '|'.join(re.escape(label) for label in sorted(LABELS, key=len, reverse=True)))
+# USA-MAX: a label starts a word («Key:», never the end of «Hotkey:» or «Monkey:»)
+LABEL = re.compile(r'(?<![A-Za-z])(%s)\s*:' % '|'.join(re.escape(label) for label in sorted(LABELS, key=len, reverse=True)))
 LOT = re.compile(r'(?i)/VehicleDetail/(\d{6,9})~US')
 YEAR = re.compile(r'\b(19[89]\d|20[0-4]\d)\b')
 MONEY = re.compile(r'\$\s*([\d,]+)')
@@ -93,7 +94,16 @@ def common(values):
             'odometer_mi': number(MILES, values.get('Odometer')), 'runs': 'run & drive' in start.lower(),
             'title_type': values.get('Title/Sale Doc', '')[:60], 'fuel': values.get('Fuel Type', '')[:20],
             'engine': values.get('Engine', '')[:40], 'drive': values.get('Drive Line Type', '')[:30],
-            'transmission': values.get('Transmission', '')[:30]}
+            'transmission': values.get('Transmission', '')[:30],
+            # USA-MAX (owner 2026-12-19: the condition on the USA card): IAAI's own words, empty when the page has none
+            'start_code': start[:30], 'airbags': values.get('Airbags', '')[:30], 'keys': values.get('Key', '')[:20],
+            'loss_type': values.get('Loss Type', '')[:30], 'odometer_status': odometer_status(values.get('Odometer', ''))}
+
+
+def odometer_status(value):
+    """«61,384 mi (Actual)» -> «Actual»; Not Actual / Exempt / Exceeds Mechanical Limits as IAAI writes them."""
+    m = re.search(r'(?i)\b(not actual|actual|exempt|exceeds mechanical limits?|tmu)\b', value or '')
+    return ('TMU' if m.group(1).lower() == 'tmu' else m.group(1).title()) if m else ''
 
 
 def listing(page, make, model):

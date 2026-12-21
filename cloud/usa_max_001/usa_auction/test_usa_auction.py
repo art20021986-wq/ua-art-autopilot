@@ -113,13 +113,13 @@ class SelectionTests(unittest.TestCase):
             self.assertFalse(selection.popular(make, model), (make, model))
 
     def test_choose_per_model(self):
-        """USA-MAX: at most PER_MODEL (10, was 3) of one model; up to SIZE (500, was 30) in all."""
-        self.assertEqual((selection.PER_MODEL, selection.SIZE, selection.MIN_YEAR), (10, 500, 2013))
+        """USA-MAX: at most PER_MODEL (10, was 3) of one model; up to SIZE (1000, was 500) in all."""
+        self.assertEqual((selection.PER_MODEL, selection.SIZE, selection.MIN_YEAR), (10, 1000, 2013))
         base = pages.listing(LISTING, 'TOYOTA', 'RAV4')[0]
         lots = [dict(base, id='%02d' % n, auction_start='2026-12-0%dT10:00Z' % (n % 9 + 1)) for n in range(14)]
         self.assertEqual(len(selection.choose(lots)), 10)
-        many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(720)]  # 60 models of 12
-        self.assertEqual(len(selection.choose(many, rule=bool)), 500)
+        many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(1440)]  # 120 models of 12
+        self.assertEqual(len(selection.choose(many, rule=bool)), 1000)
         self.assertEqual(len(selection.choose(many[:120], rule=bool)), 100)  # 10 models: 10 of each
 
 
@@ -162,7 +162,7 @@ class FixSixTests(unittest.TestCase):
     def test_spread_one_day_soonest_first(self):
         shown = selection.spread(self.lots({'01': 40}), 30)
         self.assertEqual([l['id'] for l in shown], ['01%02d' % n for n in range(30)])
-        self.assertEqual(len(selection.spread(self.lots({'01': 99}) * 6)), 500)
+        self.assertEqual(len(selection.spread(self.lots({'01': 99}) * 12)), 1000)
         self.assertEqual(selection.spread([]), [])
 
 
@@ -411,6 +411,58 @@ class FeedSizeTests(unittest.TestCase):
             feed = json.loads((Path(d) / 'feed.json').read_text())
         self.assertEqual(shown, 45)
         self.assertEqual(len(feed['items']), job.FEED_SIZE)
+
+
+class ConditionTests(unittest.TestCase):
+    """USA-MAX: the condition fields and Imperva's refusal page."""
+    PAGE = ('<div>Loss Type: Collision Primary Damage: Front End Secondary Damage: Left Side Title/Sale Doc: SALVAGE (Ohio) '
+            'Start Code: Run &amp; Drive Key: Present Odometer: 61,384 mi (Not Actual) Airbags: Intact '
+            'Fuel Type: Gasoline Auction Date and Time: Wed Dec 2, 9:30am (CST) Actual Cash Value: $9,900 USD</div>')
+
+    def test_lot_page_condition(self):
+        lot = pages.lot(self.PAGE, NOW)
+        self.assertEqual((lot['loss_type'], lot['damage'], lot['secondary_damage'], lot['keys'], lot['airbags'],
+                          lot['start_code'], lot['odometer_status'], lot['title_type'], lot['runs']),
+                         ('Collision', 'Front End', 'Left Side', 'Present', 'Intact', 'Run & Drive', 'Not Actual',
+                          'SALVAGE (Ohio)', True))
+
+    def test_condition_in_lots_json(self):
+        lot = dict(pages.lot(self.PAGE, NOW), id='41000009', make='TOYOTA', model='RAV4', year=2020)
+        view = views.lot_view(lot, ['41000009-a.jpg'])
+        for key in ('secondary_damage', 'airbags', 'keys', 'loss_type', 'start_code', 'odometer_status', 'title_type'):
+            self.assertIn(key, view)
+        self.assertEqual((view['airbags'], view['keys']), ('Intact', 'Present'))
+
+    def test_key_label_starts_a_word_and_odometer_words(self):
+        lot = pages.lot('<div>Hotkey: F1 Primary Damage: Hail Key: Missing Odometer: 1 mi (TMU)</div>', NOW)
+        self.assertEqual((lot['keys'], lot['damage'], lot['odometer_status']), ('Missing', 'Hail', 'TMU'))
+        self.assertEqual([pages.odometer_status(v) for v in ('48,000 mi (Actual)', '9 mi (Exempt)',
+                                                            '2 mi (Exceeds Mechanical Limits)', '5 mi', '')],
+                         ['Actual', 'Exempt', 'Exceeds Mechanical Limits', '', ''])
+
+    def test_missing_condition_is_empty(self):
+        lot = pages.lot(LOT, NOW)
+        self.assertEqual((lot['airbags'], lot['keys'], lot['loss_type'], lot['odometer_status']), ('', '', '', 'Actual'))
+
+    def test_page_read_before_fields_is_read_again(self):
+        client = unittest.mock.Mock(requests=0)
+        client.page.return_value = self.PAGE
+        client.json.return_value = PHOTOS
+        known = {'41000001': {'runs': True, 'auction_start': '2026-12-02T15:30Z'}}
+        job.read_lots(client, [{'id': '41000001'}], known, NOW)
+        self.assertEqual(known['41000001']['start_code'], 'Run & Drive')
+        client.page.reset_mock()
+        job.read_lots(client, [{'id': '41000001'}], known, NOW)
+        client.page.assert_not_called()
+
+    def test_imperva_page_stops_the_run(self):
+        answer = unittest.mock.MagicMock()
+        answer.__enter__.return_value.headers.get.return_value = 'text/html'
+        answer.__enter__.return_value.read.return_value = b'<html><title>Pardon Our Interruption</title></html>'
+        with unittest.mock.patch.object(fetch.urllib.request, 'urlopen', return_value=answer):
+            with self.assertRaises(fetch.Closed) as stop:
+                fetch.Client(5, sleep=lambda s: None).page('https://www.iaai.com/VehicleDetail/1~US')
+        self.assertEqual(str(stop.exception), 'CHALLENGE')
 
 if __name__ == '__main__':
     unittest.main()
