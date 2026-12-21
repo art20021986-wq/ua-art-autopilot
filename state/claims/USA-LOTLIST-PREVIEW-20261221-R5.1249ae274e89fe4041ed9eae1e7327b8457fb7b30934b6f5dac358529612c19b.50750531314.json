@@ -1,0 +1,63 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-LOTLIST-PREVIEW-20261221-R5.1249ae274e89fe4041ed9eae1e7327b8457fb7b30934b6f5dac358529612c19b.json",
+  "autostart_ledger_sha256": "5a7d432c02f398f3b2afd52cc8bb9cbaedacd9d13646cdcbe2c1def417a71f24",
+  "autostart_source_commit": "d613532307f9a928fcf2d37213323000bc132950",
+  "created_at": "2026-12-21T07:24:17Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-21T07:30:29Z",
+  "heartbeat_at": "2026-12-21T07:30:29Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "50750531314",
+    "task_id": "USA-LOTLIST-PREVIEW-20261221-R5",
+    "task_sha256": "1249ae274e89fe4041ed9eae1e7327b8457fb7b30934b6f5dac358529612c19b"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-812bc8b75eefbbe5-424aba5641d32bf1",
+  "receipt_path": "state/receipts/USA-LOTLIST-PREVIEW-20261221-R5.json",
+  "receipt_sha256": "42e120a0c368c1c99369444c9089de07a0d079a3854ddd1eb6a1be2b2665f88e",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/USA-LOTLIST-PREVIEW-20261221-R5.json",
+  "request_sha256": "1249ae274e89fe4041ed9eae1e7327b8457fb7b30934b6f5dac358529612c19b",
+  "resource_locks": [
+    "READ_ONLY:812bc8b75eefbbe5"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "833f79753dec8e0cf838121375bf0aca42b2c0f6",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89491247104,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.251
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "221853f2bb4fa1768088c57f69f6582b571363f3c3c4e0a7be19b7ee4059bc9e",
+    "file_sha256": {
+      "cloud/usa_lotlist_001/candidate_builder.py": "97ab504d7e52ce60de207f3136dc57929c8d670ed58c758caf2cf629639b19a1",
+      "cloud/usa_lotlist_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/usa_lotlist_001/deployment_bootstrap.py": "eca049cea7194dd7681cf33b87b7f4a9b2ce818dfa6b16dd0b47bfc1c9591547",
+      "cloud/usa_lotlist_001/deployment_remote.py": "54a6747b26eeda53ff874c2369667bbd8f6a3df9555f5aa818cd42fafe419d3d",
+      "cloud/usa_lotlist_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/usa_lotlist_001/deployment_transport.py": "8cdeb34cffea27eb5b1b171ddb0561a382f5dadcf5eef65efd156ccbc113e562",
+      "cloud/usa_lotlist_001/make_release.py": "7aeca2f4fa51bb6525ccdc02f0b90829e3644c14b51c2921bc31ccf0897822de",
+      "cloud/usa_lotlist_001/release_constants.py": "6edda596085e21cd822dc7d9a3086a97c165fd402afc202613b1b8d8e3dec2d3",
+      "cloud/usa_lotlist_001/test_deployment.py": "e99928d93b58b2d82388457f957c70af6091904f9bb84387480328df8ef17b5b",
+      "cloud/usa_lotlist_001/test_release.py": "ab723342132274bcef32ff6f780a2ead06d5c5603929925eb2222ea5be53a852",
+      "cloud/usa_lotlist_001/ua_usa_lots.py": "1feb7148fac5c9ef4deb3067c3244584e88886cc4b5590d1bc13e091d7aa0d4b"
+    }
+  },
+  "updated_at": "2026-12-21T07:30:29Z"
+}

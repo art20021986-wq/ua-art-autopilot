@@ -1,0 +1,129 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABNOTIFYB-INSTALL-20261221.05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a.json",
+  "autostart_ledger_sha256": "1c233767ce741e46553c268039015876bc5db61be5cf23ed422cea10f1eef717",
+  "autostart_source_commit": "59b7a8933d4696eae7e41a0c1a61a23726fb580a",
+  "created_at": "2026-12-21T14:47:49Z",
+  "critical_gate_evidence_sha256": "adb454146ef51f86e4d8ccdc4f86b0d3430e44148c2191b4af1c420c5fcb153a",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-21T15:13:05Z",
+  "heartbeat_at": "2026-12-21T15:13:05Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "50825611728",
+    "task_id": "CABNOTIFYB-INSTALL-20261221",
+    "task_sha256": "05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 379.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 24.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 34.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 270.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 235.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 261.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-50825611728-05f3d02cd6759093",
+  "production_transaction_path": "state/transactions/CABNOTIFYB-INSTALL-20261221.05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a.50825611728.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-b4b94996a0810e41-179cdb292bdc0927",
+  "receipt_path": "state/receipts/CABNOTIFYB-INSTALL-20261221.json",
+  "receipt_sha256": "f0e91bba4e9ab36919deeb6cbfa819e744125c4bf45d6ed0680ebd77cb073288",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CABNOTIFYB-INSTALL-20261221.json",
+  "request_sha256": "05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a",
+  "resource_locks": [
+    "PATH_SCOPE:b4b94996a0810e41"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5cdfc61e217ef1815a6b0b0f14ebbd8b52618355",
+  "storage_preflight": {
+    "age_seconds": 555.829,
+    "allowed": true,
+    "evidence_path": "state/storage/CABNOTIFYB-INSTALL-20261221.json",
+    "evidence_sha256": "c43b6c7ef424f7adbc22327030d3e0faefbf48dbe7f8cbb744a18ee4fef1e88c",
+    "free_bytes": 14666874368,
+    "heavy": true,
+    "measured_at": "2026-12-21T14:41:00.199318+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 58.09464466285714
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "1363584a6d02608e813412d5f3f1812ec73f17aa3fdd75bab685bd5c1a675928",
+    "file_sha256": {
+      "cloud/cabinet_notify_001/cabinet_notify.py": "52166539e314baf3f799550866812fea537331a50759aa78acdfe984d110297a",
+      "cloud/cabinet_notify_001/candidate_builder.py": "80f7f222832c10286c89edfec85a41b7c635e434947d13e2ab75e48e5dae8904",
+      "cloud/cabinet_notify_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_notify_001/deployment_bootstrap.py": "936c5de0542afb57008d7e7e5f857cc4af9169325179b456651eac1c935710a8",
+      "cloud/cabinet_notify_001/deployment_remote.py": "567e14b8b2477452be526fa7c0240ecabdba61896bc46475637236ea8cdf9740",
+      "cloud/cabinet_notify_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_notify_001/deployment_transport.py": "239d716d31c3670594db837ac66248f9d7769466dff444160fdcfc84fbbda1fc",
+      "cloud/cabinet_notify_001/make_release.py": "e633a159c1b405747152d8ee3cd2ca7df0a31e1de6f23c4e8430867311521dac",
+      "cloud/cabinet_notify_001/release_constants.py": "8ccaeb08f30ec3039c5c6017c1435a592c2cd04e268f5bd3145d4c308bb15722",
+      "cloud/cabinet_notify_001/test_deployment.py": "025e545839e91bf39e2a4cfdb757bc4285e0d76fd4c2841efd46503194d52e45",
+      "cloud/cabinet_notify_001/test_notify.py": "3eb74219b89803b012b18fa89eaffe892cc11143f940411681ebb485a3bae5b4"
+    }
+  },
+  "updated_at": "2026-12-21T15:13:05Z"
+}

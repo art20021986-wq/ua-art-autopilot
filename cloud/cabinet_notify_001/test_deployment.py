@@ -343,7 +343,7 @@ class NotifyLayerTests(unittest.TestCase):
         self.assertEqual(page.count('<div id="cab-notify"></div><div id="cab-search"></div>'), 1)
         self.assertEqual(page.count('id="ua-cab-notify-v1-js"'), 1)
         for mark in ('id="ua-cab-mirror-v4-js"', 'id="ua-cab-search-v2-js"', 'id="ua-cab-join-v4-js"',
-                     'id="ua-manager-v12-js"', 'id="ua-cab-ref-v1-js"'):
+                     'id="ua-manager-v13-js"', 'id="ua-cab-ref-v1-js"'):
             self.assertEqual(page.count(mark), 1, mark)
         # adding only a style + a script + one anchor div: nothing else of the page changes
         self.assertEqual(len(page.replace(cabinet_notify.SCRIPT, '').replace(cabinet_notify.STYLE, '')

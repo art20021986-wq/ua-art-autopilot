@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GSC-REPORT-20261221.8679cd27a671549f9d2633f639f3c5a8ebb6c47f599826f2a108e4d9f04ba288.json",
+  "autostart_ledger_sha256": "3ee7b7261ae602b2c896644c102f263a2c6435fbebd98d8e788664ea0665efb1",
+  "autostart_source_commit": "969b5f287e26364543b5d0bfa0a3ea72cf81c9a9",
+  "created_at": "2026-12-21T08:03:34Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50756065259",
+    "task_id": "GSC-REPORT-20261221",
+    "task_sha256": "8679cd27a671549f9d2633f639f3c5a8ebb6c47f599826f2a108e4d9f04ba288"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-d9ce891d7afeb2d6-1b6981d0b5bc1f3c",
+  "request_path": "tasks/requests/GSC-REPORT-20261221.json",
+  "resource_locks": [
+    "PATH_SCOPE:d9ce891d7afeb2d6"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

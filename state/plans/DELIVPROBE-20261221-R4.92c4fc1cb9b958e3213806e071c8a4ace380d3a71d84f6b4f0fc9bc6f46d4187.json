@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/DELIVPROBE-20261221-R4.92c4fc1cb9b958e3213806e071c8a4ace380d3a71d84f6b4f0fc9bc6f46d4187.json",
+  "autostart_ledger_sha256": "ad711c84b011d25f03a6dc03fff7f158d8f93e5be60feb50842912ed31f58c6e",
+  "autostart_source_commit": "163d560fe0709c1dec1138cdb405be8e535c7c39",
+  "created_at": "2026-12-21T13:31:35Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50811298535",
+    "task_id": "DELIVPROBE-20261221-R4",
+    "task_sha256": "92c4fc1cb9b958e3213806e071c8a4ace380d3a71d84f6b4f0fc9bc6f46d4187"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-cf65c62dffbc604b-b629bae41c8d89c2",
+  "request_path": "tasks/requests/DELIVPROBE-20261221-R4.json",
+  "resource_locks": [
+    "READ_ONLY:cf65c62dffbc604b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

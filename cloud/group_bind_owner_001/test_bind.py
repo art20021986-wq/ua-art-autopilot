@@ -87,5 +87,61 @@ class ResolveAndBindTests(unittest.TestCase):
         self.assertTrue(bind_logic.bound_ok(self.alerts, self.owner, chat, db=self.db))
 
 
+class WelcomeTests(unittest.TestCase):
+    """send_welcome: tied to reqs[0], never double-greets, welcome_sent always present (variant (a))."""
+
+    class FakeAlerts:
+        def __init__(self, reqs):
+            self._reqs = reqs
+            self.marked = []
+
+        def requests(self, contact_id=None, db=None):
+            return list(self._reqs)
+
+        def mark_welcomed(self, rid, db=None):
+            self.marked.append(rid)
+
+        def is_purchase(self, client):
+            return False
+
+    class FakeText:
+        def welcome(self, name, rule, first, purchase, greeted):
+            return 'привіт ' + str(name)
+
+    def _run(self, reqs):
+        from unittest.mock import patch
+        import urllib.request
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        (Path(tmp.name) / 'bot_token.txt').write_text('123:ABC', encoding='utf-8')
+        alerts = self.FakeAlerts(reqs)
+        out = {}
+        client = {'id': 7, 'name': 'Артем Боровинський', 'chat_id': -100500}
+
+        class Resp:
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self): return b'{"ok": true}'
+        with patch.object(bind_logic, 'HOME', Path(tmp.name)), \
+             patch.object(urllib.request, 'urlopen', return_value=Resp()):
+            bind_logic.send_welcome(alerts, self.FakeText(), client, out)
+        return out, alerts
+
+    def test_welcomes_first_request_once(self):
+        out, alerts = self._run([{'id': 11, 'criteria': {}, 'welcomed': 0},
+                                 {'id': 12, 'criteria': {}, 'welcomed': 0}])
+        self.assertTrue(out['welcome_sent'])
+        self.assertEqual(alerts.marked, [11])  # reqs[0], not the later one
+
+    def test_skips_when_first_already_welcomed(self):
+        out, alerts = self._run([{'id': 11, 'criteria': {}, 'welcomed': 1}])
+        self.assertFalse(out['welcome_sent'])
+        self.assertEqual(alerts.marked, [])
+
+    def test_welcome_sent_always_present_even_with_no_requests(self):
+        out, alerts = self._run([])
+        self.assertFalse(out['welcome_sent'])
+
+
 if __name__ == '__main__':
     unittest.main()

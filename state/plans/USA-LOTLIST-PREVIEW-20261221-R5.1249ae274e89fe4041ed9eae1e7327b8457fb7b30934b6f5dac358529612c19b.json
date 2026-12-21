@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-LOTLIST-PREVIEW-20261221-R5.1249ae274e89fe4041ed9eae1e7327b8457fb7b30934b6f5dac358529612c19b.json",
+  "autostart_ledger_sha256": "5a7d432c02f398f3b2afd52cc8bb9cbaedacd9d13646cdcbe2c1def417a71f24",
+  "autostart_source_commit": "d613532307f9a928fcf2d37213323000bc132950",
+  "created_at": "2026-12-21T07:24:17Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50750531314",
+    "task_id": "USA-LOTLIST-PREVIEW-20261221-R5",
+    "task_sha256": "1249ae274e89fe4041ed9eae1e7327b8457fb7b30934b6f5dac358529612c19b"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-812bc8b75eefbbe5-424aba5641d32bf1",
+  "request_path": "tasks/requests/USA-LOTLIST-PREVIEW-20261221-R5.json",
+  "resource_locks": [
+    "READ_ONLY:812bc8b75eefbbe5"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

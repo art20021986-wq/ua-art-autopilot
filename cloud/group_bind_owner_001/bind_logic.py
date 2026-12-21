@@ -78,13 +78,15 @@ def _greet_name(client):
 
 
 def send_welcome(alerts, text, client, out):
-    """Send the approved welcome (greeting + request echo) once via the client bot's Bot API, then mark the request
-    welcomed so the bot's own job will not re-send. Bot API is an outgoing REST call — it works while the always-on bot
-    process is paused."""
+    """Send the approved «group just connected» welcome (greeting + request echo) once via the client bot's Bot API,
+    then mark that request welcomed so the bot's own job will not re-send. Bot API is an outgoing REST call — it works
+    while the always-on bot process is paused. Tied to the client's FIRST request (reqs[0], as the live deliver job
+    does); first=True is the connect greeting, so if that first request is already welcomed we send nothing (never
+    double-greet). welcome_sent is always set (best-effort post-step; coordinator rule, variant (a))."""
+    out['welcome_sent'] = False
     reqs = alerts.requests(contact_id=client['id'])
-    req = next((r for r in reqs if not r.get('welcomed')), None)
-    if req is None:
-        out['welcome_sent'] = False
+    req = reqs[0] if reqs else None
+    if req is None or req.get('welcomed'):
         return
     try:
         import urllib.request as _u
@@ -155,8 +157,9 @@ async def lock_group(client_tg, functions, types, entity, out):
             send_games=True, send_inline=True, embed_links=True, send_polls=True, change_info=True,
             invite_users=True, pin_messages=True)
         await client_tg(functions.messages.EditChatDefaultBannedRightsRequest(peer=entity, banned_rights=banned))
-        out['locked'] = True
+        out['lock_applied'] = True
     except Exception as error:
+        out['lock_applied'] = False
         out['lock_error'] = type(error).__name__
 
 
@@ -207,8 +210,10 @@ async def live_bind(alerts, work, text, target_sha, db=None):
     """Perform the real bind on the live alerts.db. STRICT scope: EXACTLY ONE contact by hash and EXACTLY ONE candidate
     group, else {'scope': ...} and NOTHING written. Order is chosen so no Telegram side effect happens until the
     reversible DB bind has verified: resolve → db_bind → verify → lock read-only → welcome. Returns a PII-safe report;
-    the caller (remote.lifecycle) restores the db copy + unlink on any failure."""
-    out = {'bound': False}
+    the caller (remote.lifecycle) restores the db copy + unlink on any failure. lock_applied and welcome_sent are
+    ALWAYS present (coordinator rule, variant (a)): they start False and become True only when each best-effort post-step
+    actually succeeds, so the receipt always says whether a runtime re-delivery / re-lock is still needed."""
+    out = {'bound': False, 'lock_applied': False, 'welcome_sent': False}
     matches = resolve_contacts(alerts, target_sha, db=db)
     out['contact_matches'] = len(matches)
     if len(matches) != 1:

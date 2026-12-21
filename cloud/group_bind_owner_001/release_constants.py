@@ -5,8 +5,8 @@ existing Telegram group to ONE CRM contact (the owner's own test record «Бор
 alerts.db, done the production way: backup → bot pause + writer-exclusion → bind → verify → bot resume, with a full
 rollback (restore the alerts.db copy + unlink the group). No site/page or crm.db (vehicle) change.
 """
-PREVIEW_TASK = 'GRPBINDOWNER-PREFLIGHT-20261220-R2'
-INSTALL_TASK = 'GRPBINDOWNER-INSTALL-20261220'
+PREVIEW_TASK = 'GRPBINDOWNER-PREFLIGHT-20261221-R2'
+INSTALL_TASK = 'GRPBINDOWNER-INSTALL-20261221'
 PACKAGE = 'cloud/group_bind_owner_001'
 
 # The ONE contact to bind: sha256 of the normalised phone (ua_auction_clients.phone == '+380992222002').
