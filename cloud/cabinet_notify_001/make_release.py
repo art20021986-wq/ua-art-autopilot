@@ -76,7 +76,7 @@ def preview():
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
              'description': 'Preview of CABINET-NOTIFICATIONS-001 part B: reads the live video/kabinet.html (exact version), '
                             'builds the new page and checks it (ua-cab-notify-v1 added once above #cab-search; join-v4, '
-                            'mirror-v4, search-v2, manager-v12, ref-v1 kept; «Сповіщення» feed wiring present); measures '
+                            'mirror-v4, search-v2, manager-v13, ref-v1 kept; «Сповіщення» feed wiring present); measures '
                             'storage. No application source, CRM, HTML, media or bot state changes.',
              'execution': execution(task, False), 'production_required': False, 'read_only': False,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
@@ -142,7 +142,7 @@ def install():
                               'notifications the bot sends to his Telegram group (photo, model·year, country·auction·bid '
                               'day, mileage/fuel/gearbox, start price, link), reading the two client feed endpoints from '
                               'part A. Replaced video/kabinet.html only (ua-cab-notify-v1 on top; join-v4, mirror-v4, '
-                              'search-v2, manager-v12, ref-v1 kept). The bot is paused and resumed; the web app is reloaded. '
+                              'search-v2, manager-v13, ref-v1 kept). The bot is paused and resumed; the web app is reloaded. '
                               'No code, CRM or client record change. Existing backup, bot pause, writer locks, '
                               'data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
