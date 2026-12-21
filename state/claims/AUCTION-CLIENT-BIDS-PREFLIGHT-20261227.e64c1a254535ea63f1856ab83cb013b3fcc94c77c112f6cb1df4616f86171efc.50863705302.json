@@ -1,47 +1,56 @@
 {
-  "ai_response_status": "NOT_REQUESTED",
-  "automatic_mode_enabled": true,
-  "autostart_ledger_path": "state/autostart_consumed/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.e64c1a254535ea63f1856ab83cb013b3fcc94c77c112f6cb1df4616f86171efc.json",
-  "autostart_ledger_sha256": "d52ba79a8fb028ebe8d89357f8d5c68133f1d4721c69e086d4eabe2348450333",
-  "autostart_source_commit": "5157fb71930a6737204ec3540a2e63a65d6727bd",
-  "created_at": "2026-12-21T18:01:01Z",
-  "critical_gate_status": "NOT_REQUIRED",
-  "execution_mode": "AUTOMATIC",
-  "failure_history": [
-    {
-      "action": "CLASSIFY_ROOT_CAUSE",
-      "at": "2026-12-21T18:06:05Z",
-      "class": "UNKNOWN",
-      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 50863705302",
-      "retries_remaining": 3,
-      "retry_allowed": false,
-      "signature": "4a237b7ec706935d"
-    }
-  ],
-  "heartbeat_at": "2026-12-21T18:01:01Z",
-  "heartbeat_sequence": 0,
-  "identity": {
-    "run_id": "50863705302",
-    "task_id": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261227",
-    "task_sha256": "e64c1a254535ea63f1856ab83cb013b3fcc94c77c112f6cb1df4616f86171efc"
-  },
-  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
-  "post_health_status": "NOT_REQUIRED",
-  "pre_health_status": "NOT_REQUIRED",
-  "production_required": false,
-  "queue_key": "path_scope-4b1a64f3d13c64f9-76b1ced26d5bf188",
-  "receipt_path": "state/receipts/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.json",
-  "receipt_validation_status": "PENDING",
-  "request_path": "tasks/requests/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.json",
-  "request_sha256": "e64c1a254535ea63f1856ab83cb013b3fcc94c77c112f6cb1df4616f86171efc",
-  "resource_locks": [
-    "PATH_SCOPE:4b1a64f3d13c64f9"
-  ],
-  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
-  "source_commit": "e2d75e553aa43d9738cabbfa2cd80b41eeb6a7b8",
-  "storage_preflight_status": "PENDING",
-  "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-21T18:06:05Z"
+    "ai_response_status": "NOT_REQUESTED",
+    "automatic_mode_enabled": true,
+    "autostart_ledger_path": "state/autostart_consumed/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.e64c1a254535ea63f1856ab83cb013b3fcc94c77c112f6cb1df4616f86171efc.json",
+    "autostart_ledger_sha256": "d52ba79a8fb028ebe8d89357f8d5c68133f1d4721c69e086d4eabe2348450333",
+    "autostart_source_commit": "5157fb71930a6737204ec3540a2e63a65d6727bd",
+    "created_at": "2026-12-21T18:01:01Z",
+    "critical_gate_status": "NOT_REQUIRED",
+    "execution_mode": "AUTOMATIC",
+    "failure_history": [
+        {
+            "action": "CLASSIFY_ROOT_CAUSE",
+            "at": "2026-12-21T18:06:05Z",
+            "class": "UNKNOWN",
+            "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 50863705302",
+            "retries_remaining": 3,
+            "retry_allowed": false,
+            "signature": "4a237b7ec706935d"
+        },
+        {
+            "action": "MANUAL_RECONCILIATION",
+            "at": "2026-12-21T18:07:00Z",
+            "class": "NON_TRANSIENT_BASELINE_DRIFT",
+            "message": "Coordinator reconciliation (coordinator.md p.9): read-only preview reached remote build, fail-closed on INPUT_HASH:ua_auction_clients_bot.py (live b85f62a2 vs pin 363d) \u2014 bot ALSO drifted off-commit, caught loudly by the pin as designed; nothing written to site/CRM. Live bot LIVEDUMP captured in run log (decoded byte-exact to b85f62a2, 14483 b). Released to FAILED for the next build. Evidence: state/reconciliations/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.50863705302.authenticated-evidence.json",
+            "retries_remaining": 0,
+            "retry_allowed": false,
+            "signature": "coordinator-manual-recon-20261221-e"
+        }
+    ],
+    "heartbeat_at": "2026-12-21T18:01:01Z",
+    "heartbeat_sequence": 0,
+    "identity": {
+        "run_id": "50863705302",
+        "task_id": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261227",
+        "task_sha256": "e64c1a254535ea63f1856ab83cb013b3fcc94c77c112f6cb1df4616f86171efc"
+    },
+    "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+    "package_compile_status": "PENDING",
+    "post_health_status": "NOT_REQUIRED",
+    "pre_health_status": "NOT_REQUIRED",
+    "production_required": false,
+    "queue_key": "path_scope-4b1a64f3d13c64f9-76b1ced26d5bf188",
+    "receipt_path": "state/receipts/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.json",
+    "receipt_validation_status": "PENDING",
+    "request_path": "tasks/requests/AUCTION-CLIENT-BIDS-PREFLIGHT-20261227.json",
+    "request_sha256": "e64c1a254535ea63f1856ab83cb013b3fcc94c77c112f6cb1df4616f86171efc",
+    "resource_locks": [
+        "PATH_SCOPE:4b1a64f3d13c64f9"
+    ],
+    "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+    "source_commit": "e2d75e553aa43d9738cabbfa2cd80b41eeb6a7b8",
+    "storage_preflight_status": "PENDING",
+    "task_class": "STANDARD",
+    "task_execution_status": "FAILED",
+    "updated_at": "2026-12-21T18:07:00Z"
 }
