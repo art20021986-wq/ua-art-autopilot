@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABNOTIFYB-INSTALL-20261221.05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a.json",
+  "autostart_ledger_sha256": "1c233767ce741e46553c268039015876bc5db61be5cf23ed422cea10f1eef717",
+  "autostart_source_commit": "59b7a8933d4696eae7e41a0c1a61a23726fb580a",
+  "created_at": "2026-12-21T14:47:49Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50825611728",
+    "task_id": "CABNOTIFYB-INSTALL-20261221",
+    "task_sha256": "05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-b4b94996a0810e41-179cdb292bdc0927",
+  "request_path": "tasks/requests/CABNOTIFYB-INSTALL-20261221.json",
+  "resource_locks": [
+    "PATH_SCOPE:b4b94996a0810e41"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

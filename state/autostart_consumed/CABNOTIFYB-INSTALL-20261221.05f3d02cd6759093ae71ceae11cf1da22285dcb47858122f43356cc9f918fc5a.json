@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-21T14:46:30Z",
+  "created_at": "2026-12-21T14:44:28Z",
+  "expires_at": "2026-12-21T16:34:28Z",
+  "launch_path": "tasks/launch/AUTO-CABNOTIFYB-INSTALL-20261221-20261221T144428Z.json",
+  "launch_sha256": "b52e1aaf60410640f919d2487237a70de19fee06b228f946ba5fa0918671edbd",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "cabnotifyb-install-20261221-20261221t144428z",
+  "nonce_reservation_path": "state/autostart_nonces/cabnotifyb-install-20261221-20261221t144428z.json",
+  "nonce_reservation_sha256": "c1e21501e27460be2fa24d63eb5f9e286e56cdb6a6899f8acf83ded6f8d1f743",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CABNOTIFYB-INSTALL-20261221.production.json",
+  "production_approval_sha256": "ad4fd128f23ac9cde24d5d843868ed3c55e8cc12579ba55209cb1a5139776bbe",
+  "production_required": true,
+  "request_path": "tasks/requests/CABNOTIFYB-INSTALL-20261221.json",
+  "request_sha256": "05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a",
+  "request_subject_sha256": "37f5ba263b0a7209b66c8640cb7aff7fa5127c61323aa7ba4aebe1df56535272",
+  "run_id": "50825611728",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "59b7a8933d4696eae7e41a0c1a61a23726fb580a",
+  "status": "CONSUMED",
+  "task_id": "CABNOTIFYB-INSTALL-20261221"
+}
