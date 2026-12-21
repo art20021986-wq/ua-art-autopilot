@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "2c001cdd93a67c932b081841e9423c305fc3f8c96f3ffd1a61f0e6495f759c45",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T04:36:53Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-21T04:41:23Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50728770082",
     "task_id": "USA-LOTLIST-INSTALL-20261221-R4",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50728770082-9fda928762bc1dc2",
   "production_transaction_path": "state/transactions/USA-LOTLIST-INSTALL-20261221-R4.9fda928762bc1dc2eb513a85afcfbc0f0646e0e865be9c2f36bad55719f407b0.50728770082.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-61ec8d788c8fc6c8-b7d41f8781267fd3",
   "receipt_path": "state/receipts/USA-LOTLIST-INSTALL-20261221-R4.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/usa_lotlist_001/ua_usa_lots.py": "b47a9a7b753e46d96ba638772994880071521d741b3b107edce8699703d6b6a9"
     }
   },
-  "updated_at": "2026-12-21T04:36:53Z"
+  "updated_at": "2026-12-21T04:41:23Z"
 }
