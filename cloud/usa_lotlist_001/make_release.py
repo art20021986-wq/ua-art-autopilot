@@ -72,7 +72,7 @@ def preview():
     value = {'ai_requested': False, 'changed_paths': [P + 'deployment_plan.json', P + 'deployment_preview.json'],
              'complexity': 2, 'control_plane_version': 'TASK107-R2',
              'description': 'Preview of USA-LOTLIST (owner approved the view, Картинка 14): builds the candidate — video/usa.html gets the standard Korea/Japan-style lot list added after the AMC auction-source cards, fed by /video/usa/lots.json, with a free condition read (damage zone + airbags/keys/run/title/odometer chips) and filters and sorting. Smoke-tests it on the server (kl-grid and kl-card present, single id="lots" anchor, AMC cards and country switcher kept, deterministic and reversible) and measures storage. One page changes — no CRM change.',
-             'execution': execution(task, False), 'production_required': False, 'read_only': False,
+             'execution': execution(task, False), 'production_required': False, 'read_only': True,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview USA lot list on usa.html'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
