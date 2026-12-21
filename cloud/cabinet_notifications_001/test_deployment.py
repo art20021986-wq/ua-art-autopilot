@@ -318,7 +318,10 @@ def installed_sources():
     cloud = Path(controller.HERE).parent
     source = {
         'ua_lot_alerts.py': (cloud/'cabinet_search2_001'/'ua_lot_alerts.py').read_bytes(),
-        'ua_lot_alerts_web.py': (cloud/'cabinet_search2_001'/'ua_lot_alerts_web.py').read_bytes(),
+        'ua_lot_alerts_web.py': (cloud/'cabinet_search2_001'/'ua_lot_alerts_web.py').read_text()
+            .replace("'people': cab.clients(),",
+                     "'people': cab.clients(own=(user.get('acting_by') or user)['phone']),  # SELF-CLIENT-001\n"
+                     "                         ", 1).encode('utf-8'),
         'ua_lot_alerts_bot.py': (cloud/'group_ua_texts_001'/'ua_lot_alerts_bot.py').read_bytes(),
     }
     return source, {}

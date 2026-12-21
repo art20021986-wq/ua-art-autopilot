@@ -22,7 +22,7 @@ REPLACED = ('ua_lot_alerts.py', 'ua_lot_alerts_bot.py', 'ua_lot_alerts_web.py')
 NEW = ()
 SOURCE_SHA256 = {
     'ua_lot_alerts.py': '468b34af371fb97ac7bb4f2b2c3dd716a5fbc9891c58b81414b074b0dd29b871',
-    'ua_lot_alerts_web.py': '6e99433a3553fef981ecd61673c68af1612350673e88e850a0a3a3ab5aa047e8',
+    'ua_lot_alerts_web.py': '131070d3631b96bbee4f4086e89ec32fa20944c47b709d951cd0021748684595',  # CABINET-SEARCH-V2 + SELF-CLIENT-001 (live 16.12)
     'ua_lot_alerts_bot.py': '48d49d2abdb4fe60f5dd34e87ce174597b811a86d77dd700f0e5198f3ab6a672',
 }
 DEPENDENCY_SHA256 = {}
