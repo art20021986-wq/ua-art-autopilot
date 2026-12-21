@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/USA-MAX-PREFLIGHT-20261219-R4.d3a56c558a7b68c6a7bfe3fe6e3812d4952b7f80ee1ba5a93a69ba122dbc0f1e.json",
+  "autostart_ledger_sha256": "84698cebb0e0a2ac6561889b4022b72208218ad4b5cf4d187b745ca85ffea7f1",
+  "autostart_source_commit": "0a2b4631264c92000a9423a193c2f75d0504cdff",
+  "created_at": "2026-12-21T05:54:44Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "50738500300",
+    "task_id": "USA-MAX-PREFLIGHT-20261219-R4",
+    "task_sha256": "d3a56c558a7b68c6a7bfe3fe6e3812d4952b7f80ee1ba5a93a69ba122dbc0f1e"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-d3ba46ec8eb7f10f-95daa8052c683f8a",
+  "request_path": "tasks/requests/USA-MAX-PREFLIGHT-20261219-R4.json",
+  "resource_locks": [
+    "PATH_SCOPE:d3ba46ec8eb7f10f"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
