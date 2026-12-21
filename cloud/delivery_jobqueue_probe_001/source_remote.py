@@ -38,6 +38,12 @@ WARN_NO_JQ = 'нет job_queue — авто в группы не отправл�
 WARN_NOT_CONNECTED = 'ua_lot_alerts_bot не подключён'
 LOG_GLOBS = ('*.log', '*.log.*', 'logs/*.log', '*.out', '*_log.txt', 'log/*.log')
 CODE_FILES = ('ua_lot_alerts_bot.py', 'run_all.py', 'start_safe.py', 'lead_bot.py')
+ALWAYSON_LOG = HOME / 'files/var/log/alwayson-log-266084.log'  # the live client-bot (266084) stdout/stderr log
+OWNER_CONTACT_ID = 2  # CRM row id of the owner's contact (an id, not PII) — audited even if his group is not linked
+ALWAYSON_MARKERS = {
+    'autopoisk': 'автопоиск:', 'scheduler_started': 'Scheduler started', 'application_started': 'Application started',
+    'no_job_queue': WARN_NO_JQ, 'not_connected': WARN_NOT_CONNECTED, 'check_fail': 'проверка не прошла',
+    'sent': 'отправлено сообщений', 'bound': 'группа подключена к клиенту'}
 AUTO = 'автопоиск:'
 AUTO_MARKERS = {'sent': 'отправлено сообщений', 'check_fail': 'проверка не прошла',
                 'fresh_fail': 'новые поиски не отправлены', 'bound': 'группа подключена к клиенту',
@@ -184,6 +190,38 @@ def _log_scan():
     return {'status': 'scanned', 'files': results, 'autopoisk_tail': tails[-16:]}
 
 
+def _alwayson_log():
+    """Read the live bot's always-on logfile (shared home FS): marker counts + last matching line per marker (redacted).
+
+    'Scheduler started' / 'Application started' timestamps = the live bot's last (re)start → H-STALE verdict vs code mtime.
+    'автопоиск:' presence/recency = whether the delivery job has been firing. Only redacted framework/autopoisk lines are
+    emitted (no arbitrary log content), so no tokens / phones / names leak.
+    """
+    path = ALWAYSON_LOG
+    try:
+        if path.is_symlink() or not path.is_file():
+            return {'status': 'not_found', 'path': path.name}
+        size = path.stat().st_size
+        with open(path, 'rb') as handle:
+            if size > 1200 * 1024:
+                handle.seek(size - 1200 * 1024)
+            data = handle.read(1200 * 1024 + 1)
+        text = data.decode('utf-8', 'replace')
+        lines = text.splitlines()
+        out = {'status': 'read', 'file': path.name, 'bytes': size, 'tail_scanned': len(data),
+               'mtime': stamp(path.stat().st_mtime), 'markers': {}}
+        for key, needle in ALWAYSON_MARKERS.items():
+            hits = [ln for ln in lines if needle in ln]
+            info = {'count': len(hits)}
+            if hits:
+                info['last'] = _redact(hits[-1])
+            out['markers'][key] = info
+        out['last_line'] = _redact(lines[-1]) if lines else None
+        return out
+    except Exception as error:
+        return {'status': 'error', 'path': path.name, 'error': type(error).__name__}
+
+
 def _code_state():
     """mtime + sha256 + bytes of the live launcher/bot code files (H-STALE: process older than newest mtime is stale)."""
     out = {}
@@ -213,8 +251,17 @@ def _match_audit():
         except Exception:
             bids = None
         lots = sources.lots()
-        out = []
+        targets = {}
         for client in alerts.linked():
+            targets[client['id']] = client
+        try:
+            owner = alerts.contact(OWNER_CONTACT_ID)      # the owner's contact, audited even if his group is not linked
+            if owner:
+                targets.setdefault(owner['id'], owner)
+        except Exception:
+            pass
+        out = []
+        for _cid, client in sorted(targets.items()):
             purchase = alerts.is_purchase(client)
             rows = []
             for index, request in enumerate(alerts.requests(contact_id=client['id'])):
@@ -227,9 +274,11 @@ def _match_audit():
                                  'found': len(found), 'unposted': len(unposted)})
                 except Exception as error:
                     rows.append({'request_index': index, 'error': type(error).__name__})
-            out.append({'chat_id': client.get('chat_id'), 'is_purchase': purchase, 'requests': rows})
-        out.sort(key=lambda row: str(row.get('chat_id')))
-        return {'status': 'ok', 'published_lots': len(lots), 'linked_groups': len(out), 'groups': out}
+            out.append({'contact_id': _cid, 'chat_id': client.get('chat_id'),
+                        'has_group': client.get('chat_id') is not None, 'is_purchase': purchase, 'requests': rows})
+        out.sort(key=lambda row: row.get('contact_id'))
+        linked = sum(1 for row in out if row['has_group'])
+        return {'status': 'ok', 'published_lots': len(lots), 'linked_groups': linked, 'audited': len(out), 'groups': out}
     except Exception as error:
         return {'status': 'error', 'error': type(error).__name__ + ':' + str(error)[:120]}
 
@@ -244,9 +293,10 @@ def report(build=None):
     value['bot_processes'] = procs
     value['bot_running'] = any(any(name in p['cmdline'] for name in LAUNCHERS) for p in procs)
     value['bot_processes_note'] = 'PA always-on tasks are isolated containers; this /proc view cannot see the live bot'
-    value['log_scan'] = _log_scan()                     # (5) (a)
+    value['log_scan'] = _log_scan()                     # (5) home-dir logs (bot runtime log is the always-on logfile)
+    value['alwayson_log'] = _alwayson_log()             # (a) live bot log: job activity + last restart (H-STALE)
     value['code_state'] = _code_state()                 # (b)
-    value['match_audit'] = _match_audit()               # (c) (6)
+    value['match_audit'] = _match_audit()               # (c) (6) linked groups + owner contact
     return value
 
 

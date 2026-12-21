@@ -35,7 +35,9 @@ class FakeApp:
 class ReportTests(unittest.TestCase):
     def setUp(self):
         self._saved = {name: getattr(remote, name) for name in
-                       ('_ptb_extra', '_bot_processes', '_log_scan', '_code_state', '_match_audit')}
+                       ('_ptb_extra', '_bot_processes', '_log_scan', '_alwayson_log', '_code_state', '_match_audit')}
+        remote._alwayson_log = lambda: {'status': 'read', 'file': 'alwayson-log-266084.log',
+                                        'markers': {'scheduler_started': {'count': 1, 'last': '2026-12-21T03:08:00Z ...'}}}
         remote._ptb_extra = lambda: {'telegram_version': '22.8', 'jobqueue_importable': True, 'apscheduler_present': True}
         remote._bot_processes = lambda pid: []
         remote._log_scan = lambda: {'status': 'scanned', 'autopoisk_tail': [],
@@ -95,6 +97,33 @@ class HelperTests(unittest.TestCase):
         self.assertNotIn('+380992222002', red)
         self.assertNotIn('a@b.com', red)
         self.assertNotIn('992222002', red)
+
+    def test_alwayson_log_markers_and_redaction(self):
+        original = remote.ALWAYSON_LOG
+        try:
+            with tempfile.TemporaryDirectory() as home:
+                log = Path(home) / 'alwayson-log-266084.log'
+                log.write_text('2026-12-21 03:08:01 Scheduler started\n'
+                               '2026-12-21 03:08:02 Application started\n'
+                               '2026-12-21 05:00:00 автопоиск: группа подключена к клиенту 7 +380992222002\n',
+                               encoding='utf-8')
+                remote.ALWAYSON_LOG = log
+                out = remote._alwayson_log()
+            self.assertEqual(out['status'], 'read')
+            self.assertEqual(out['markers']['scheduler_started']['count'], 1)
+            self.assertIn('03:08:01', out['markers']['scheduler_started']['last'])
+            self.assertEqual(out['markers']['bound']['count'], 1)
+            self.assertNotIn('+380992222002', json.dumps(out, ensure_ascii=False))  # phone redacted
+        finally:
+            remote.ALWAYSON_LOG = original
+
+    def test_alwayson_log_not_found(self):
+        original = remote.ALWAYSON_LOG
+        try:
+            remote.ALWAYSON_LOG = Path('/no/such/alwayson.log')
+            self.assertEqual(remote._alwayson_log()['status'], 'not_found')
+        finally:
+            remote.ALWAYSON_LOG = original
 
     def test_log_not_located_when_no_files(self):
         original = remote.HOME
