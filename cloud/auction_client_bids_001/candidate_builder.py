@@ -5,10 +5,11 @@ limit, managed in the CRM bot next to «⛔ Заблокировать»/«💵 
 the server: a bids-blocked client is refused on POST /api/auction/bid (403) and in «🔨 Ставка за клиента».
 - ua_auction_clients.py: columns bids_blocked, bid_limit (additive migration); set_bids_blocked / set_bid_limit.
 - ua_auction_bids.py: check() refuses a bids-blocked client ('bids_blocked') and a per-client day limit ('client_limit').
-- ua_auction_clients_bot.py: callback handlers for «🚫 Запретить ставки» ⇄ «✅ Разрешить ставки» and «📊 Лимит ставок».
-- ua_auction_clients_view.py: read live and patched by anchors (card status «Ставки: …» + «Лимит …», the buttons,
-  BID_ERRORS/FIELD_ERRORS texts and a bid_limit_prompt). NOT pinned: the installed version drifts and is edited in place
-  so the package only ADDS the bids UI and never reverts the live module (CLAUDE.md «карточки не меняются неожиданно»).
+- ua_auction_clients_view.py / ua_auction_clients_bot.py: read live and patched by anchors — the card status «Ставки: …» +
+  «Лимит …», the «🚫 Запретить ставки» ⇄ «✅ Разрешить ставки» / «📊 Лимит ставок» buttons and their callback handlers,
+  a per-client limit on «🔨 Ставка за клиента», BID_ERRORS/FIELD_ERRORS texts and a bid_limit_prompt. NOT pinned: these
+  installed versions drift off-commit, so they are edited in place and the package only ADDS the bids UI and never reverts
+  the live module (CLAUDE.md «карточки не меняются неожиданно»).
 - ua_auction_web.py: one anchored, idempotent insert in AuctionApp.bid() — a bids-blocked client gets 403 before any
   record is written. The rest of the web module is left byte-for-byte unchanged (owner of the file: session 51).
 Nothing else changes: no CRM, no HTML pages (korea.html/kabinet.html), no media, no bot identity.
@@ -21,15 +22,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WEB = 'ua_auction_web.py'
 VIEW = 'ua_auction_clients_view.py'
+BOT = 'ua_auction_clients_bot.py'
 # Installed versions this package was written against; any other live version stops the build (INPUT_HASH).
-# clients -> invite_phone_001, bot -> auction_no_deposit_001, bids -> auction_manager_bids_001 (current live).
+# clients -> invite_phone_001, bids -> auction_manager_bids_001 (current live).
 SOURCE_SHA256 = {
     'ua_auction_clients.py': 'efbe9b1148e22b9b9f89b33f2c616f1b78cc66be44cb45af69a28bc224f8e034',
-    'ua_auction_clients_bot.py': '363d603e61856bce6729b862562f75463b1d6abd1511ea80b6564c3d7fcb14ce',
     'ua_auction_bids.py': 'e8a612675ff8609daf93dcda750afbf4bc6375e95ddb8a815e3a380fdf3c280f',
 }
 PINNED = tuple(SOURCE_SHA256)  # shipped whole from this package, only when the live sha matches the pin
-PATCHED = (WEB, VIEW)          # read live and edited in place by anchors (their exact bytes drift and are not pinned)
+PATCHED = (WEB, VIEW, BOT)     # read live and edited in place by anchors (their exact bytes drift and are not pinned)
 SOURCE_FILES = PINNED + PATCHED
 MODULES = PINNED  # kept for callers/tests that list the pinned, shipped modules
 DEPENDENCY_SHA256 = {}
@@ -119,6 +120,66 @@ def patch_view(text):
     return text.rstrip('\n') + '\n' + VIEW_FUNC
 
 
+# The live CRM bot (b85f62a2…) edited in place: the manager-side refusal in _bidder, the two callback branches that
+# toggle «ставки» and open the limit prompt, and the limit answer in _answer. Same stable-anchor contract as the view.
+BOT_EDITS = (
+    ('BIDDER',
+     "    if client['blocked']:\n"
+     "        raise bids.BidError('blocked')\n"
+     "    return client\n",
+     "    if client['blocked']:\n"
+     "        raise bids.BidError('blocked')\n"
+     "    if client.get('bids_blocked'):  # AUCTION-CLIENT-BIDS-001: ставки клиенту запрещены — и за него тоже\n"
+     "        raise bids.BidError('bids_blocked')\n"
+     "    return client\n"),
+    ('CALLBACK',
+     "            context.user_data[WAIT] = {'deposit_for': client['phone']}\n"
+     "            await _show(query.message, view.deposit_prompt(client))\n"
+     "    except store.ClientError as error:\n",
+     "            context.user_data[WAIT] = {'deposit_for': client['phone']}\n"
+     "            await _show(query.message, view.deposit_prompt(client))\n"
+     "        elif action in ('bidsoff', 'bidson'):  # AUCTION-CLIENT-BIDS-001: запретить/разрешить ставки клиенту\n"
+     "            context.user_data.pop(WAIT, None)\n"
+     "            await asyncio.to_thread(store.set_bids_blocked, arg, action == 'bidsoff')\n"
+     "            screen = await asyncio.to_thread(_client_screen, arg, viewer)\n"
+     "            screen['text'] = ('🚫 Ставки запрещены.\\n\\n' if action == 'bidsoff' else '✅ Ставки разрешены.\\n\\n') + screen['text']\n"
+     "            await _show(query.message, screen, query)\n"
+     "        elif action == 'blim':  # «📊 Лимит ставок»: задать личный дневной лимит клиенту\n"
+     "            client = await asyncio.to_thread(store.get, arg)\n"
+     "            if client is None:\n"
+     "                raise store.ClientError('not_found')\n"
+     "            context.user_data[WAIT] = {'bidlimit_for': client['phone']}\n"
+     "            await _show(query.message, view.bid_limit_prompt(client))\n"
+     "    except store.ClientError as error:\n"),
+    ('ANSWER',
+     "        screen['text'] = '💵 Депозит обновлён.\\n\\n' + screen['text']\n"
+     "        await _show(message, screen)\n"
+     "        return\n",
+     "        screen['text'] = '💵 Депозит обновлён.\\n\\n' + screen['text']\n"
+     "        await _show(message, screen)\n"
+     "        return\n"
+     "    if 'bidlimit_for' in draft:  # AUCTION-CLIENT-BIDS-001: личный дневной лимит ставок\n"
+     "        context.user_data.pop(WAIT, None)\n"
+     "        client = await asyncio.to_thread(store.set_bid_limit, draft['bidlimit_for'], text)\n"
+     "        screen = await asyncio.to_thread(_client_screen, client['phone'], update.effective_user.id)\n"
+     "        screen['text'] = '📊 Лимит ставок обновлён.\\n\\n' + screen['text']\n"
+     "        await _show(message, screen)\n"
+     "        return\n"),
+)
+
+
+def patch_bot(text):
+    """Add the bids callbacks to the live CRM bot in place; idempotent; raise BOT_<TAG> if an anchor is gone."""
+    if 'AUCTION-CLIENT-BIDS-001' in text:
+        return text  # already patched (idempotent re-run)
+    for tag, anchor, replacement in BOT_EDITS:
+        count = text.count(anchor)
+        if count != 1:
+            raise ValueError('BOT_%s%s' % (tag, '_AMBIGUOUS' if count else ''))
+        text = text.replace(anchor, replacement)
+    return text
+
+
 def build(source, dependencies):
     # Fail closed on any pinned-baseline drift, and name every mismatch with the live sha so a preview pins it exactly.
     # When a pinned module is not the pinned one, also carry its exact bytes out on the exception as `.livedump`
@@ -138,4 +199,5 @@ def build(source, dependencies):
     candidate = {name: (HERE / name).read_bytes() for name in PINNED}
     candidate[WEB] = patch_web(source[WEB].decode('utf-8')).encode('utf-8')
     candidate[VIEW] = patch_view(source[VIEW].decode('utf-8')).encode('utf-8')
+    candidate[BOT] = patch_bot(source[BOT].decode('utf-8')).encode('utf-8')
     return candidate
