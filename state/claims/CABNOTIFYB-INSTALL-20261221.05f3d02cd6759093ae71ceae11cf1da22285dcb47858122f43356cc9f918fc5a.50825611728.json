@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "adb454146ef51f86e4d8ccdc4f86b0d3430e44148c2191b4af1c420c5fcb153a",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T14:50:18Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-21T14:56:07Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50825611728",
     "task_id": "CABNOTIFYB-INSTALL-20261221",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50825611728-05f3d02cd6759093",
   "production_transaction_path": "state/transactions/CABNOTIFYB-INSTALL-20261221.05f3d02cd6759093ae71ceae11cf1da22285dcb47858122f43356cc9f918fc5a.50825611728.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-b4b94996a0810e41-179cdb292bdc0927",
   "receipt_path": "state/receipts/CABNOTIFYB-INSTALL-20261221.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/cabinet_notify_001/test_notify.py": "3eb74219b89803b012b18fa89eaffe892cc11143f940411681ebb485a3bae5b4"
     }
   },
-  "updated_at": "2026-12-21T14:50:18Z"
+  "updated_at": "2026-12-21T14:56:07Z"
 }
