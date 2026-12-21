@@ -87,7 +87,7 @@ def preview():
                             'Telegram card, duplicates are ignored, «seen» clears the unread count, and a login without a '
                             'linked group gets «no_group»; measures storage. No application source, CRM, HTML, media or bot '
                             'state changes.',
-             'execution': execution(task, False), 'production_required': False, 'read_only': False,
+             'execution': execution(task, False), 'production_required': False, 'read_only': True,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview cabinet car-notifications feed'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
