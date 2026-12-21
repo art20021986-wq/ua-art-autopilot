@@ -27,7 +27,7 @@ DEPENDENCIES = [P + n for n in ('cabinet_notify.py', 'candidate_builder.py', 'de
 TESTS = [P + n for n in ('test_deployment.py', 'test_notify.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # The owner's words in this chat, filled in when the owner says «Да» to the install (event uuid; coordinator «можно»).
-APPROVAL = 'PENDING'
+APPROVAL = '2026-12-21 coordinator chat, owner live «Да» to installing the «Сповіщення» section in the client cabinet (session_012KEXaZx6gDbXtgCqsfJVf5)'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'master_card.py',
              'publication_fence.py', 'publikaciya.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'stranica.py', 'team_bot.py', 'ua_additional_spec.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
