@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-20T14:26:06Z",
+  "created_at": "2026-12-20T14:21:57Z",
+  "expires_at": "2026-12-20T16:11:57Z",
+  "launch_path": "tasks/launch/AUTO-USA-LOTLIST-INSTALL-20261219-20261220T142157Z.json",
+  "launch_sha256": "57a6c13665e2ca56979d52080d35df749a6b28781f5734ba81a9bec65533b981",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "usa-lotlist-install-20261219-20261220t142157z",
+  "nonce_reservation_path": "state/autostart_nonces/usa-lotlist-install-20261219-20261220t142157z.json",
+  "nonce_reservation_sha256": "abefa368c9d9e4ac033691e47967be3468c9a9f3578226fc19ceed619cccb89c",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/USA-LOTLIST-INSTALL-20261219.production.json",
+  "production_approval_sha256": "06b13f550f87fd9dcaa3cd8d8c6ad427e838055eaced65c7bb064b4c41800fdc",
+  "production_required": true,
+  "request_path": "tasks/requests/USA-LOTLIST-INSTALL-20261219.json",
+  "request_sha256": "147f86ca121aca1188f506a16450b867736acf86f759d742e0590074cf30c3ea",
+  "request_subject_sha256": "d4ba1908975b32ff7126ba55a5f4f24fd0445340f295a82f5b7229b9f6b1fe45",
+  "run_id": "50637099937",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d2710787d217b00cf6c3b77a63093fb7513f5ba9",
+  "status": "CONSUMED",
+  "task_id": "USA-LOTLIST-INSTALL-20261219"
+}

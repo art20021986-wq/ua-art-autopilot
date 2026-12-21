@@ -1,0 +1,47 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GRPBINDOWNER-PREFLIGHT-20261220-R2.f2b05fad8bebf5368b11dbdf64a03561f1661cb07b895b3128f4fc024614e11a.json",
+  "autostart_ledger_sha256": "31c2d3c479861da26a9cf82dabc32284454f81239abc15bced74f81eb2f6a624",
+  "autostart_source_commit": "d893cb80709661c606b33ffcedf4597b7299d2e1",
+  "created_at": "2026-12-20T08:12:51Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-20T08:14:58Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 50600206535",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "f8f11ed6b527f7b4"
+    }
+  ],
+  "heartbeat_at": "2026-12-20T08:12:51Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50600206535",
+    "task_id": "GRPBINDOWNER-PREFLIGHT-20261220-R2",
+    "task_sha256": "f2b05fad8bebf5368b11dbdf64a03561f1661cb07b895b3128f4fc024614e11a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-dc8f88d04e1c0efd-6112b4bd62fcb6cc",
+  "receipt_path": "state/receipts/GRPBINDOWNER-PREFLIGHT-20261220-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GRPBINDOWNER-PREFLIGHT-20261220-R2.json",
+  "request_sha256": "f2b05fad8bebf5368b11dbdf64a03561f1661cb07b895b3128f4fc024614e11a",
+  "resource_locks": [
+    "PATH_SCOPE:dc8f88d04e1c0efd"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "fac9fc19a419060d719d3fed5b46dde68c827fba",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "updated_at": "2026-12-20T08:14:58Z"
+}

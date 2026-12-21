@@ -45,6 +45,14 @@ class FakeAlerts:
                 return dict(c)
         return None
 
+    def set_group(self, contact_id, title=None, invite_link=None):
+        c = self._contacts.get(contact_id)
+        if c is not None:
+            if title is not None:
+                c['chat_title'] = title
+            if invite_link is not None:
+                c['invite_link'] = invite_link
+
 
 def _ns(**kw):
     return pytypes.SimpleNamespace(**kw)
@@ -56,7 +64,8 @@ def _functions():
                    EditChatAdminRequest=lambda **kw: {'op': 'admin', **kw},
                    GetFullChatRequest=lambda chat_id: {'op': 'full', 'chat_id': chat_id},
                    AddChatUserRequest=lambda **kw: {'op': 'add', **kw},
-                   EditChatDefaultBannedRightsRequest=lambda **kw: {'op': 'lock', **kw})
+                   EditChatDefaultBannedRightsRequest=lambda **kw: {'op': 'lock', **kw},
+                   ExportChatInviteRequest=lambda **kw: {'op': 'invite', **kw})
     contacts = _ns(ImportContactsRequest=lambda items: {'op': 'import', 'items': items},
                    DeleteContactsRequest=lambda **kw: {'op': 'delcontacts', **kw})
     return _ns(messages=messages, contacts=contacts)
@@ -69,11 +78,12 @@ def _types():
 class FakeTg:
     """Minimal Telethon client fake. scenario flags drive the outcomes."""
 
-    def __init__(self, bot_id=8799904147, user_id=555, on_telegram=True, add_blocked=False, oleg_blocked=True):
+    def __init__(self, bot_id=8799904147, user_id=555, on_telegram=True, add_blocked=False, oleg_blocked=True,
+                 invite_ok=True):
         self.bot_id, self.me_id = bot_id, 7740
         self.user = _ns(id=user_id) if on_telegram else None
         self.oleg = _ns(id=204)
-        self.add_blocked, self.oleg_blocked = add_blocked, oleg_blocked
+        self.add_blocked, self.oleg_blocked, self.invite_ok = add_blocked, oleg_blocked, invite_ok
         self._next = 9000
         self.groups = {}        # chat_id -> set(member ids)
         self.deleted = []
@@ -116,6 +126,10 @@ class FakeTg:
             self.deleted.append(req['chat_id'])
             self.groups.pop(req['chat_id'], None)
             return _ns()
+        if op == 'invite':
+            if not self.invite_ok:
+                raise RuntimeError('INVITE_FAILED')
+            return _ns(link='https://t.me/+fakeinvite')
         if op in ('admin', 'delcontacts', 'lock'):
             return _ns()
         raise AssertionError('unexpected op %r' % op)
@@ -176,8 +190,21 @@ class TestCreateOne(unittest.TestCase):
         self.assertTrue(ok)
         self.assertTrue(out['manager_added'])
 
-    def test_client_privacy_blocks_add_skips_and_deletes_partial_group(self):
+    def test_client_privacy_blocks_add_uses_invite_fallback(self):
+        # client can't be added directly -> keep the group, bind it, store a one-tap invite link (not deleted)
         alerts, tg, out, ok = self._run(add_blocked=True)
+        self.assertTrue(ok)
+        self.assertTrue(out['bound'])
+        self.assertFalse(out.get('client_in_group'))
+        self.assertTrue(out['invite_fallback'])
+        self.assertTrue(out['invite_stored'])
+        self.assertEqual(alerts.contact(1)['invite_link'], 'https://t.me/+fakeinvite')
+        self.assertEqual(alerts.contact(1)['chat_id'], -out['group_id'])
+        self.assertEqual(tg.deleted, [])                     # group kept, not deleted
+
+    def test_privacy_blocks_add_and_no_invite_skips_and_deletes(self):
+        # neither direct add nor an invite link works -> clean up, skip (falls back to button path later)
+        alerts, tg, out, ok = self._run(add_blocked=True, invite_ok=False)
         self.assertFalse(ok)
         self.assertEqual(out['skipped'], 'CLIENT_PRIVACY_BLOCKS_ADD')
         self.assertIsNone(alerts.contact(1)['chat_id'])     # not bound

@@ -22,6 +22,10 @@ DESCRIPTIONS = {
            'manager Oleg, and binds via alerts.link_group. Any client not on Telegram / blocked by privacy is skipped '
            'and leaves no partial group. The live bot job then delivers the approved greeting + request echo + cars. '
            'At most 5 per run. PII-safe.',
+    'adopt': 'Bind EXISTING groups only, never create: for each eligible (unbound) client, if the work account is a '
+             'member of a group that also holds the client and the bot, bind THAT group (link_group) + lock read-only + '
+             'welcome. Used when the owner adds the work account to his existing group. Writes alerts.db bind + lock. '
+             'PII-safe (ids/booleans/counts).',
     'off': 'Emergency stop: remove the always-on auto-creator loop and any hourly fallback scheduled task. No upload, '
            'no Telegram calls, no group creation — just stops the running process. Reversible by re-installing.',
     'diag': 'Read-only diagnostics: upload the creator and run it once in diag mode — reports, per bound client '
@@ -39,7 +43,7 @@ def sha(path):
 
 
 def request(day, mode):
-    assert mode in ('dryrun', 'run', 'install', 'diag', 'off'), mode
+    assert mode in ('dryrun', 'run', 'install', 'diag', 'off', 'adopt'), mode
     task = 'AUTOCREATE-' + day
     value = {
         'ai_requested': False, 'autocreate_mode': mode, 'changed_paths': [P + day + '.json'], 'complexity': 1,

@@ -1,0 +1,65 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CABNOTIFY-PREFLIGHT-20261214-R6.8ae3ef585c6687f9a9b1eba04bb54402faf5056ac21eca45b074a6e3359a8a2f.json",
+  "autostart_ledger_sha256": "5997a5822e1b88a506af9ef122073ae370e7f2c254fc9d6cddb22f5cab73526c",
+  "autostart_source_commit": "2b73b9d691445b88ecad9756e491c6e09120ff27",
+  "created_at": "2026-12-21T02:45:17Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-21T02:52:36Z",
+  "heartbeat_at": "2026-12-21T02:52:36Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "50716060677",
+    "task_id": "CABNOTIFY-PREFLIGHT-20261214-R6",
+    "task_sha256": "8ae3ef585c6687f9a9b1eba04bb54402faf5056ac21eca45b074a6e3359a8a2f"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-ea874216a0c52c90-92e5fcf95687bd53",
+  "receipt_path": "state/receipts/CABNOTIFY-PREFLIGHT-20261214-R6.json",
+  "receipt_sha256": "53d8e6d2cf0e12f9ffcc2c7410cd10540484bf1cc9f34b2b77259699a604157f",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CABNOTIFY-PREFLIGHT-20261214-R6.json",
+  "request_sha256": "8ae3ef585c6687f9a9b1eba04bb54402faf5056ac21eca45b074a6e3359a8a2f",
+  "resource_locks": [
+    "READ_ONLY:ea874216a0c52c90"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "d2306e9877eec39ce69a263b89c37249e9efe60a",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89487405056,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.253
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "9a032ca74b7b6aee9ccf4572ff54496d5a50005919855118990ade216e18f8c3",
+    "file_sha256": {
+      "cloud/cabinet_notifications_001/candidate_builder.py": "db2e695ccc054deb2c14e06e57c0dc0723b1a3f881df06c76a61c5a91247fe6f",
+      "cloud/cabinet_notifications_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cabinet_notifications_001/deployment_bootstrap.py": "7a63b680e1b9d7176b8f8365dc166eecffb44aa94085ff883ea8cc400714d3cf",
+      "cloud/cabinet_notifications_001/deployment_remote.py": "fd6ab4fd50374571aec89a97bed7cdc1faaabc287e17358f84522fc4e3411418",
+      "cloud/cabinet_notifications_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cabinet_notifications_001/deployment_transport.py": "e3a81bff95e20bb6eb579148dbd72ae8e3bda709ffed5dd6ce56d7143df5c631",
+      "cloud/cabinet_notifications_001/make_release.py": "933132e862ff3eb704e5cbbd9869997449f09698dbb5171b3f487769a6af5417",
+      "cloud/cabinet_notifications_001/release_constants.py": "c9c7877aef9843359b91e166351aa92de1232e8187bde44eeb99337c1f69435a",
+      "cloud/cabinet_notifications_001/test_deployment.py": "87f046cf819ad6c17bb06e85ee65aa6e8e31ef48dc426505c6f2fbf3086be74d",
+      "cloud/cabinet_notifications_001/test_notifications.py": "74306d902f0ea85bcc2e5a3f50bbbf56e9bf054426e5638c3b7e776277d1d88a",
+      "cloud/cabinet_notifications_001/ua_lot_alerts.py": "cba70aadce4403421fdae6399562afda5f3c14d624f153bc42c864a2efc653a2",
+      "cloud/cabinet_notifications_001/ua_lot_alerts_bot.py": "adea8411a339ef978eda467f4207a3ee450aabdaa0222b7c3730cb730e486c4e",
+      "cloud/cabinet_notifications_001/ua_lot_alerts_web.py": "5fde4029bfd2892456acc33c9b92e18766abbd04753dc6a83a913cc1d1df7d58"
+    }
+  },
+  "updated_at": "2026-12-21T02:52:36Z"
+}

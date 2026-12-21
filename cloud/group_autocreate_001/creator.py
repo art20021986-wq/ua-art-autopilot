@@ -213,13 +213,24 @@ async def create_one(client_tg, functions, types, bot, client, alerts, text=None
     except Exception as error:
         out['members_error'] = type(error).__name__
         out['client_in_group'] = False
+    invite = None
     if not out['client_in_group']:
+        # The client's privacy blocks a direct add (Telegram won't let anyone add them). Don't give up: keep the group
+        # and make a one-tap invite link the client can use to join — the most automatic path Telegram allows here.
         try:
-            await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
-        except Exception:
-            pass
-        out['skipped'] = 'CLIENT_PRIVACY_BLOCKS_ADD'
-        return out, False
+            res = await client_tg(functions.messages.ExportChatInviteRequest(peer=new_chat))
+            invite = getattr(res, 'link', None)
+        except Exception as error:
+            out['invite_error'] = type(error).__name__
+        if not invite:
+            # cannot even create an invite link -> nothing usable; clean up and skip (retried later / button path)
+            try:
+                await client_tg(functions.messages.DeleteChatRequest(chat_id=new_chat.id))
+            except Exception:
+                pass
+            out['skipped'] = 'CLIENT_PRIVACY_BLOCKS_ADD'
+            return out, False
+        out['invite_fallback'] = True
     # best-effort: add the manager (Oleg); his privacy may block it — that never fails the client's group
     try:
         oleg = await client_tg.get_entity(MANAGER_USERNAME)
@@ -235,8 +246,16 @@ async def create_one(client_tg, functions, types, bot, client, alerts, text=None
     alerts.link_group(code, botapi, title)
     fresh = alerts.contact(client['id'])
     out['bound'] = (fresh.get('chat_id') == botapi)
-    # send the approved welcome (greeting + request echo) immediately, not gated by quiet hours
-    if out['bound'] and text is not None:
+    # store the invite link so the client can be given a one-tap join (invite-fallback case)
+    if out['bound'] and invite:
+        try:
+            alerts.set_group(client['id'], invite_link=invite)
+            out['invite_stored'] = True
+        except Exception as error:
+            out['invite_store_error'] = type(error).__name__
+    # send the approved welcome (greeting + request echo) immediately, not gated by quiet hours — only when the client is
+    # actually in the group (in the invite-fallback case they join later and see it then)
+    if out['bound'] and out.get('client_in_group') and text is not None:
         send_welcome(alerts, text, fresh, out)
     # tidy: drop the temporary imported contact (the client stays in the group regardless)
     try:
@@ -375,6 +394,131 @@ async def run(alerts=None, work=None, text=None, dry_run=True, limit=MAX_PER_RUN
     return report
 
 
+async def _member_ids(client_tg, entity):
+    """Member user-ids of a group OR supergroup (works for both Chat and Channel)."""
+    ids = set()
+    async for p in client_tg.iter_participants(entity, limit=500):
+        ids.add(p.id)
+    return ids
+
+
+def _botapi_chat_id(entity):
+    """Bot API chat_id for a group entity: -id for a basic group, -100<id> for a supergroup/channel."""
+    if type(entity).__name__ == 'Channel':
+        return int('-100' + str(entity.id))
+    return -int(entity.id)
+
+
+async def adopt_run(alerts=None, work=None, text=None):
+    """Bind EXISTING groups, NEVER create. For each eligible (unbound) client, if the work account is now a member of a
+    group that also holds the client and the bot, bind THAT group directly (link_group) + lock read-only + welcome. Used
+    for the live test / for client-made groups: the owner adds the work account to his existing group → this adopts and
+    binds it with his people intact, no new group. Safe: acts only where such a group is found; otherwise skips."""
+    if alerts is None:
+        alerts, work, text = _modules()
+    targets = eligible(alerts)
+    report = {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'mode': 'adopt',
+              'eligible_count': len(targets), 'eligible_ids': [c['id'] for c in targets]}
+    session = work._load().get('session')
+    if not session:
+        return {**report, 'work': 'off', 'status': 'FAIL', 'error': 'WORK_TG_OFF'}
+    from telethon import functions
+    from telethon.tl import types
+    client_tg = work._client(session)
+    await client_tg.connect()
+    results = []
+    try:
+        bot = await client_tg.get_entity(work.BOT)
+        groups = []
+        async for dialog in client_tg.iter_dialogs(limit=400):
+            try:
+                if getattr(dialog, 'is_group', False) or type(dialog.entity).__name__ == 'Channel':
+                    groups.append(dialog.entity)
+            except Exception:
+                continue
+        for client in targets:
+            out = {'id': client['id']}
+            if alerts.contact(client['id']).get('chat_id'):
+                out['skipped'] = 'ALREADY_BOUND'
+                results.append(out)
+                continue
+            user = await _resolve(client_tg, functions, types, client, out)
+            if user is None:
+                out['skipped'] = 'NOT_ON_TELEGRAM'
+                results.append(out)
+                continue
+            found = None
+            for entity in groups:
+                try:
+                    ids = await _member_ids(client_tg, entity)
+                except Exception:
+                    continue
+                if user.id in ids and bot.id in ids:
+                    found = entity
+                    break
+            if found is None:
+                out['skipped'] = 'NO_EXISTING_GROUP'
+            else:
+                out['group_id'] = int(found.id)
+                botapi = _botapi_chat_id(found)
+                await lock_group(client_tg, functions, types, found, out)
+                code = alerts.link_code(client['id'])
+                alerts.link_group(code, botapi, title_for(client))
+                fresh = alerts.contact(client['id'])
+                out['bound'] = (fresh.get('chat_id') == botapi)
+                out['request_count'] = len(alerts.requests(contact_id=client['id']))
+                if out['bound'] and text is not None:
+                    send_welcome(alerts, text, fresh, out)
+            try:
+                await client_tg(functions.contacts.DeleteContactsRequest(id=[user]))
+            except Exception:
+                pass
+            results.append(out)
+            await asyncio.sleep(PAUSE)
+    finally:
+        await client_tg.disconnect()
+    report['results'] = results
+    report['bound_count'] = sum(1 for r in results if r.get('bound'))
+    report['status'] = 'PASS'
+    return report
+
+
+def _token_flags():
+    """PII/secret-safe flags for the bot token files (for the root diagnosis: empty team_token -> storefront leaks onto
+    the client bot). Reports ONLY exists/nonempty/looks_like_token/bytes — NEVER the token value or its hash."""
+    pat = re.compile(r'^\d{5,}:[A-Za-z0-9_-]{30,}$')
+    out = {}
+    for name in ('team_token.txt', 'bot_token.txt'):
+        info = {'exists': False, 'nonempty': False, 'looks_like_token': False, 'bytes': 0}
+        try:
+            path = HOME / name
+            if path.is_file():
+                info['exists'] = True
+                raw = path.read_text(encoding='utf-8', errors='replace')[:4096]
+                info['bytes'] = len(raw.encode())
+                first = (raw.strip().splitlines() or [''])[0].strip()
+                info['nonempty'] = bool(first)
+                info['looks_like_token'] = bool(pat.match(first))
+        except Exception as error:
+            info['error'] = type(error).__name__
+        out[name] = info
+    team = out.get('team_token.txt', {})
+    out['team_token_missing_or_empty'] = not (team.get('exists') and team.get('nonempty'))
+    # Root check (owner 20.12, group-fix hypothesis): is team_token.txt the SAME token as bot_token.txt? If so the
+    # storefront patch (if not team_token or token == team_token) binds to the client bot. Boolean ONLY — never the
+    # values or their hashes.
+    try:
+        import hashlib
+        tp, bp = HOME / 'team_token.txt', HOME / 'bot_token.txt'
+        if tp.is_file() and bp.is_file():
+            th = hashlib.sha256(tp.read_text(encoding='utf-8', errors='replace').strip().encode()).hexdigest()
+            bh = hashlib.sha256(bp.read_text(encoding='utf-8', errors='replace').strip().encode()).hexdigest()
+            out['tokens_identical'] = (th == bh)
+    except Exception as error:
+        out['tokens_identical_error'] = type(error).__name__
+    return out
+
+
 async def diagnose(alerts=None, work=None, text=None):
     """Read-only, PII-safe per-linked-client state: title suffix correctness, request/welcome state, and (where the work
     account is a member) group membership. No writes. Lets us see exactly why welcome/title/Oleg differ, without leaking
@@ -394,7 +538,8 @@ async def diagnose(alerts=None, work=None, text=None):
     out = {'now': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
            'linked_count': len(linked), 'eligible_count': len(eligible(alerts)),
            'eligible_ids': [c['id'] for c in eligible(alerts)],
-           'quiet_now': bool(text.quiet()) if hasattr(text, 'quiet') else None, 'clients': rows, 'status': 'PASS'}
+           'quiet_now': bool(text.quiet()) if hasattr(text, 'quiet') else None, 'clients': rows,
+           'token_files': _token_flags(), 'status': 'PASS'}
     # tail of the always-on loop's own log (PII-safe: ids / counts / skip-reasons only), to see what it did each cycle
     try:
         history = json.loads(LOG.read_text(encoding='utf-8')) if LOG.exists() else []
@@ -452,25 +597,43 @@ def _write_log(report):
     os.replace(tmp, LOG)
 
 
+WAKE_FLAG = HOME / 'uaart_autocreate_wake'   # add_client touches this (empty file) → worker scans at once (immediacy)
+POLL = 15                                     # how often to check the wake flag (cheap: a stat, no Telegram)
+
+
 def _loop(seconds):
-    """Always-on mode: scan + create every `seconds` so a newly registered client gets a group within ~a minute.
-    Resilient — one failing cycle is logged and the loop continues; never sets a CPU cap (it runs for days)."""
+    """Always-on mode. A new registration gets its group almost at once: the web layer's add_client touches WAKE_FLAG,
+    and this loop checks that flag every POLL seconds and scans immediately when it is set; otherwise it scans on a
+    `seconds` heartbeat. The frequent check is just a file stat — Telegram work (a full scan/create) runs only on a wake
+    or the heartbeat, so the gentle, flood-safe cadence is kept. Resilient; never sets a CPU cap (it runs for days)."""
+    last = 0.0
     while True:
         try:
-            report = asyncio.run(asyncio.wait_for(run(dry_run=False, limit=MAX_PER_RUN), 230))
-        except Exception as error:
-            report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
-        try:
-            _write_log({**report, 'mode': 'loop',
-                        'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+            woke = WAKE_FLAG.exists()
         except Exception:
-            pass
-        time.sleep(max(20, seconds))
+            woke = False
+        if woke or (time.time() - last) >= max(20, seconds):
+            if woke:
+                try:
+                    WAKE_FLAG.unlink()
+                except Exception:
+                    pass
+            try:
+                report = asyncio.run(asyncio.wait_for(run(dry_run=False, limit=MAX_PER_RUN), 230))
+            except Exception as error:
+                report = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
+            try:
+                _write_log({**report, 'mode': 'loop', 'woke': bool(woke),
+                            'at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')})
+            except Exception:
+                pass
+            last = time.time()
+        time.sleep(POLL)
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', choices=('dryrun', 'real', 'diag'), default='real')
+    parser.add_argument('--mode', choices=('dryrun', 'real', 'diag', 'adopt'), default='real')
     parser.add_argument('--run', default='')          # set by the autopilot one-shot probe (writes a receipt)
     parser.add_argument('--limit', type=int, default=MAX_PER_RUN)
     parser.add_argument('--loop', type=int, default=0)   # >0: run forever every N sec (always-on). No CPU cap.
@@ -482,6 +645,8 @@ def main():
     try:
         if args.mode == 'diag':
             report = asyncio.run(asyncio.wait_for(diagnose(), 230))
+        elif args.mode == 'adopt':
+            report = asyncio.run(asyncio.wait_for(adopt_run(), 230))
         else:
             report = asyncio.run(asyncio.wait_for(run(dry_run=(args.mode == 'dryrun'), limit=max(1, args.limit)), 230))
     except Exception as error:

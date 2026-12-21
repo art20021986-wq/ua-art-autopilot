@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-20T13:16:58Z",
+  "created_at": "2026-12-20T13:14:34Z",
+  "expires_at": "2026-12-20T15:04:34Z",
+  "launch_path": "tasks/launch/AUTO-INVAUTOFILL-INSTALL-20261211-20261220T131434Z.json",
+  "launch_sha256": "f6a14a92cfa268529f384a7b047f4b40ecf8e8ff8f782fbc0e9d5dba8944034e",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "invautofill-install-20261211-20261220t131434z",
+  "nonce_reservation_path": "state/autostart_nonces/invautofill-install-20261211-20261220t131434z.json",
+  "nonce_reservation_sha256": "9875b4ac31940a32d7b2ca83ce7075160814b492745fd2e47cd6c6f2a6394d12",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/INVAUTOFILL-INSTALL-20261211.production.json",
+  "production_approval_sha256": "0b084856a8840d71ab3b28a55cab42d906cc5c843fffab738e64d4fde77876e3",
+  "production_required": true,
+  "request_path": "tasks/requests/INVAUTOFILL-INSTALL-20261211.json",
+  "request_sha256": "2b753488b8f0ad787061f954ad14457da9d52028227e297456df18bef624f5ed",
+  "request_subject_sha256": "9370eb7068f7586dc3cbbdda4b502ac2dd258f2435a0fb511936e451238115ec",
+  "run_id": "50629917316",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "5ba8309d32a1f77e3eb7ec87dae0814f70ee6b6c",
+  "status": "CONSUMED",
+  "task_id": "INVAUTOFILL-INSTALL-20261211"
+}
