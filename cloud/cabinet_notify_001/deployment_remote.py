@@ -128,10 +128,10 @@ def prepare(directory):
 
 def smoke(directory):
     """The new page: notify-v1 added once above #cab-search; the other layers (join-v4, mirror-v4, search-v2,
-    manager-v12, ref-v1) kept, and the «Сповіщення» feed wiring present."""
+    manager-v13, ref-v1) kept, and the «Сповіщення» feed wiring present."""
     page = (directory/'after'/'video'/'kabinet.html').read_text(encoding='utf-8')
     marks = ('id="ua-cab-notify-v1-js"', 'id="ua-cab-notify-v1"', '<div id="cab-notify"></div><div id="cab-search"></div>',
-             'id="ua-manager-v12-js"', 'id="ua-cab-mirror-v4-js"', 'id="ua-cab-search-v2-js"', 'id="ua-cab-join-v4-js"',
+             'id="ua-manager-v13-js"', 'id="ua-cab-mirror-v4-js"', 'id="ua-cab-search-v2-js"', 'id="ua-cab-join-v4-js"',
              'id="ua-cab-ref-v1-js"', 'window.uaCabShow=', '<header class="site-header ua-cab-head">')
     value = {'marks': all(page.count(mark) == 1 for mark in marks),
              'notify_texts': all(x in page for x in ('alerts/my_notifications', 'alerts/my_seen', '🔔 Сповіщення',
