@@ -113,13 +113,13 @@ class SelectionTests(unittest.TestCase):
             self.assertFalse(selection.popular(make, model), (make, model))
 
     def test_choose_per_model(self):
-        """USA-MAX: at most PER_MODEL (10, was 3) of one model; up to SIZE (500, was 30) in all."""
-        self.assertEqual((selection.PER_MODEL, selection.SIZE, selection.MIN_YEAR), (10, 500, 2013))
+        """USA-MAX: at most PER_MODEL (10, was 3) of one model; up to SIZE (1000, was 500) in all."""
+        self.assertEqual((selection.PER_MODEL, selection.SIZE, selection.MIN_YEAR), (10, 1000, 2013))
         base = pages.listing(LISTING, 'TOYOTA', 'RAV4')[0]
         lots = [dict(base, id='%02d' % n, auction_start='2026-12-0%dT10:00Z' % (n % 9 + 1)) for n in range(14)]
         self.assertEqual(len(selection.choose(lots)), 10)
-        many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(720)]  # 60 models of 12
-        self.assertEqual(len(selection.choose(many, rule=bool)), 500)
+        many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(1440)]  # 120 models of 12
+        self.assertEqual(len(selection.choose(many, rule=bool)), 1000)
         self.assertEqual(len(selection.choose(many[:120], rule=bool)), 100)  # 10 models: 10 of each
 
 
@@ -162,7 +162,7 @@ class FixSixTests(unittest.TestCase):
     def test_spread_one_day_soonest_first(self):
         shown = selection.spread(self.lots({'01': 40}), 30)
         self.assertEqual([l['id'] for l in shown], ['01%02d' % n for n in range(30)])
-        self.assertEqual(len(selection.spread(self.lots({'01': 99}) * 6)), 500)
+        self.assertEqual(len(selection.spread(self.lots({'01': 99}) * 12)), 1000)
         self.assertEqual(selection.spread([]), [])
 
 

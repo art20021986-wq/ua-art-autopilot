@@ -51,7 +51,7 @@ MINIMAL_DAMAGE = ('minor dent', 'scratch', 'normal wear', 'hail', 'front', 'rear
                   'vandal', 'theft')
 NEVER = re.compile(r'(?i)water|flood|fire|burn|biohazard|rollover|undercarriage|frame|all over|stripped|junk|parts only')
 MIN_YEAR = 2013  # USA-MAX
-SIZE = 500  # USA-MAX (owner 2026-12-19 lifted his «as many as Japan» of 2026-11-27): as many as read gently
+SIZE = 1000  # USA-MAX R2 (owner 2026-12-21 via display session: show all, ~1000 at auction; was 500). Owner 2026-12-19 lifted his «as many as Japan» of 2026-11-27): as many as read gently
 PER_MODEL = 10  # USA-MAX: was 3
 
 

@@ -265,7 +265,7 @@ def usa_checks(folder):
                                     year=2020), ['41000009-a.jpg'])
     known = {'41000001': {'runs': True, 'auction_start': '2026-12-23T15:30Z'}}  # read before the condition fields
     job.read_lots(Fixture(), [{'id': '41000001'}], known, now)
-    many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(720)]
+    many = [dict(base, id='%03d' % n, model='M%d' % (n // 12)) for n in range(1440)]
     return {'usa_imports': callable(getattr(pages, 'titled', None)) and callable(job.run),
             'usa_listing_titles': [(l['id'], l['damage'], l['odometer_mi'], l['runs']) for l in lots]
                                   == [('41000001', 'Minor Dent/Scratches', 48000, True),
@@ -280,8 +280,8 @@ def usa_checks(folder):
                         and not selection.keep(dict(lot, damage='Left Side', secondary_damage='Undercarriage'))
                         and not selection.keep(dict(lot, damage='Water/Flood'))
                         and not selection.keep(dict(lot, damage='Front End', runs=False)),
-            'usa_choose': (selection.SIZE, selection.PER_MODEL, selection.MIN_YEAR) == (500, 10, 2013)
-                          and len(selection.choose(many, rule=bool)) == 500
+            'usa_choose': (selection.SIZE, selection.PER_MODEL, selection.MIN_YEAR) == (1000, 10, 2013)
+                          and len(selection.choose(many, rule=bool)) == 1000
                           and len(selection.choose(many[:120], rule=bool)) == 100,
             'usa_sitemap_spaces': sorted(data['models'].items()) == [
                 ('tesla|model 3', 'https://www.iaai.com/Vehiclelisting/TESLA/MODEL%203/'),
