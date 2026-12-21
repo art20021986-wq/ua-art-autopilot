@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/DELIVPROBE-20261221-R2.3bbd50d5f3073f50f423db4f03f734db9e649e0ed99682e64f6d89d51e4364a5.json",
+  "autostart_ledger_sha256": "0cb5070417aa44cba2850853a0366c5ae93e6d87fe253396a2bea2e003e40fbc",
+  "autostart_source_commit": "31aa8fb813b34509806ce88de91038b4e6cf1f44",
+  "created_at": "2026-12-21T10:30:24Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-21T10:30:24Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50780250141",
+    "task_id": "DELIVPROBE-20261221-R2",
+    "task_sha256": "3bbd50d5f3073f50f423db4f03f734db9e649e0ed99682e64f6d89d51e4364a5"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-72b0bf8ecddf2fc9-0e795abc96a2127c",
+  "receipt_path": "state/receipts/DELIVPROBE-20261221-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/DELIVPROBE-20261221-R2.json",
+  "request_sha256": "3bbd50d5f3073f50f423db4f03f734db9e649e0ed99682e64f6d89d51e4364a5",
+  "resource_locks": [
+    "READ_ONLY:72b0bf8ecddf2fc9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "28362201631f7dd9650da3e7d807749440a12edc",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-21T10:30:24Z"
+}
