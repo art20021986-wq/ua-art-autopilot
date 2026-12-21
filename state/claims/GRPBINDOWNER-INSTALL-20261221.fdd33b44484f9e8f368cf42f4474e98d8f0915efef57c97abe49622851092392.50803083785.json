@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "e17395ec2d7966b4dcac1f4c79bc60427999381723c740ef01a13c4d7d2ec526",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T12:47:21Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-21T12:52:58Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50803083785",
     "task_id": "GRPBINDOWNER-INSTALL-20261221",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50803083785-fdd33b44484f9e8f",
   "production_transaction_path": "state/transactions/GRPBINDOWNER-INSTALL-20261221.fdd33b44484f9e8f368cf42f4474e98d8f0915efef57c97abe49622851092392.50803083785.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-8ecde862f7807fd6-dbd2b89136f81e30",
   "receipt_path": "state/receipts/GRPBINDOWNER-INSTALL-20261221.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/group_bind_owner_001/test_deployment.py": "153648082497aa3f9972afdeeb8255568bf42f663363dcad5245945dbc4a453a"
     }
   },
-  "updated_at": "2026-12-21T12:47:21Z"
+  "updated_at": "2026-12-21T12:52:58Z"
 }
