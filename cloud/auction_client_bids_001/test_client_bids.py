@@ -16,6 +16,7 @@ import ua_auction_clients as store
 HERE = Path(__file__).resolve().parent
 FIXTURE_WEB = HERE / 'fixtures' / 'ua_auction_web_live.txt'
 FIXTURE_VIEW = HERE / 'fixtures' / 'ua_auction_clients_view_live.txt'
+FIXTURE_BOT = HERE / 'fixtures' / 'ua_auction_clients_bot_live.txt'
 
 
 def _load_patched_view():
@@ -236,6 +237,32 @@ class ViewPatchTests(unittest.TestCase):
                 builder.patch_view(self.source.replace(anchor, '', 1))
 
 
+class BotPatchTests(unittest.TestCase):
+    """patch_bot() edits the live CRM bot in place: idempotent, fail-loud on a missing anchor, non-destructive."""
+
+    def setUp(self):
+        self.source = FIXTURE_BOT.read_text(encoding='utf-8')
+
+    def test_patch_is_idempotent(self):
+        once = builder.patch_bot(self.source)
+        self.assertEqual(builder.patch_bot(once), once)
+        self.assertEqual(once.count("action == 'blim'"), 1)
+
+    def test_patch_adds_the_bids_callbacks(self):
+        patched = builder.patch_bot(self.source)
+        for token in ("action in ('bidsoff', 'bidson')", "action == 'blim'",
+                      "store.set_bids_blocked", "store.set_bid_limit", "BidError('bids_blocked')"):
+            self.assertIn(token, patched)
+
+    def test_patch_compiles(self):
+        compile(builder.patch_bot(self.source), 'ua_auction_clients_bot.py', 'exec')
+
+    def test_patch_requires_every_anchor(self):
+        for _, anchor, _ in builder.BOT_EDITS:
+            with self.assertRaises(ValueError):
+                builder.patch_bot(self.source.replace(anchor, '', 1))
+
+
 class WebGuardTests(unittest.TestCase):
     """The anchored, idempotent insert into AuctionApp.bid(): built offline from the fixture web module."""
 
@@ -306,12 +333,12 @@ class CandidateBuildTests(unittest.TestCase):
         root = HERE.parent.parent
         paths = {
             'ua_auction_clients.py': root / 'cloud/invite_phone_001/ua_auction_clients.py',
-            'ua_auction_clients_bot.py': root / 'cloud/auction_no_deposit_001/ua_auction_clients_bot.py',
             'ua_auction_bids.py': root / 'cloud/auction_manager_bids_001/ua_auction_bids.py',
         }
         source = {name: path.read_bytes() for name, path in paths.items()}
         source['ua_auction_web.py'] = FIXTURE_WEB.read_bytes()
-        source['ua_auction_clients_view.py'] = FIXTURE_VIEW.read_bytes()  # the live (drifted) module, patched in place
+        source['ua_auction_clients_view.py'] = FIXTURE_VIEW.read_bytes()  # the live (drifted) view, patched in place
+        source['ua_auction_clients_bot.py'] = FIXTURE_BOT.read_bytes()    # the live (drifted) bot, patched in place
         return source
 
     def test_build_produces_pinned_and_patched_modules(self):
@@ -326,6 +353,10 @@ class CandidateBuildTests(unittest.TestCase):
         self.assertIn('ac:blim:'.encode(), view)
         self.assertIn('Оптовые клиенты'.encode(), view)
         compile(view, 'ua_auction_clients_view.py', 'exec')
+        bot = candidate['ua_auction_clients_bot.py']  # live CRM bot with the bids callbacks added, drift kept
+        self.assertIn("store.set_bid_limit".encode(), bot)
+        self.assertIn("action == 'blim'".encode(), bot)
+        compile(bot, 'ua_auction_clients_bot.py', 'exec')
 
     def test_build_refuses_drifted_pinned_source(self):
         source = self._baselines()

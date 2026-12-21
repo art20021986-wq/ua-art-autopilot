@@ -9,6 +9,10 @@ Owner 2026-11-12: «🔨 Ставка за клиента» in the client card (
 the manager opens the lot and places the bid themselves on the auction, then «✅ Поставил» records it with the
 manager — nothing is sent to the auction from the server, variant А) and «👔 По менеджерам» on the home screen.
 The draft is taken before recording, so a second tap records nothing.
+AUTOSEARCH-003 (owner 2026-11-17): the «🔔 Автопоиск» block and button on the home screen and its screen ('ac:alerts': the
+site managers' requests), the client's viewed lots in the card; «🧑‍💼 Менеджеры сайта · N» on the home screen (module
+ua_site_managers_bot, callbacks 'sm:'). The client card is as before AUTOSEARCH-002 (no manager rights): site managers
+are their own logins and work only on the site. Texts in ua_lot_alerts_view, records in ua_lot_alerts.
 """
 import asyncio
 import re
@@ -18,6 +22,10 @@ import ua_auction_clients as store
 import ua_auction_clients_view as view
 import ua_auction_stats as stats
 import ua_crm_orders as orders
+import ua_lot_alerts as alerts
+import ua_lot_alerts_view as alerts_view
+import ua_site_managers as site_managers
+import ua_site_managers_view as site_managers_view
 
 WAIT = 'auction_client'
 BACK = view.HOME[1]  # «Назад» from the client list: the «🔨 Клиенты аукциона» screen
@@ -65,11 +73,24 @@ def _names(people):
     return {c['phone']: '%s %s' % (c['surname'], c['name']) for c in people}
 
 
-def _client_screen(phone):
+def _client_screen(phone, viewer=None):
     client = store.get(phone)
     if client is None:
         raise store.ClientError('not_found')
-    return view.card(client, stats.of_client(phone), _staff())
+    card = view.card(client, stats.of_client(phone), _staff())
+    return alerts_view.with_card(card, alerts.views(phone))  # AUTOSEARCH-003: the client's viewed lots under the card
+
+
+def _home_screen(viewer=None):
+    """«🔨 Клиенты аукциона» with «🔔 Автопоиск» and «🧑‍💼 Менеджеры сайта» (AUTOSEARCH-003)."""
+    screen = alerts_view.with_home(view.home(stats.summary()), alerts.summary())
+    return site_managers_view.with_home(screen, len(site_managers.all_managers()))
+
+
+def _alerts_screen(viewer=None):
+    contacts = {c['id']: c['name'] for c in alerts.contacts()}
+    names = {m['phone']: '%s %s' % (m['surname'], m['name']) for m in site_managers.all_managers()}
+    return alerts_view.screen(alerts.summary(), contacts, names, alerts.posted_counts())
 
 
 def _day_screen(day):
@@ -91,14 +112,12 @@ def _manager_screen(arg):
 
 
 def _bidder(phone):
-    """The client a manager may bid for, or ClientError / BidError('blocked' | 'bids_blocked')."""
+    """The client a manager may bid for, or ClientError / BidError('blocked')."""
     client = store.get(phone)
     if client is None:
         raise store.ClientError('not_found')
     if client['blocked']:
         raise bids.BidError('blocked')
-    if client.get('bids_blocked'):  # AUCTION-CLIENT-BIDS-001: ставки клиенту запрещены — и за него тоже
-        raise bids.BidError('bids_blocked')
     return client
 
 
@@ -117,34 +136,26 @@ async def callback(update, context):
     parts = query.data.split(':', 2)
     action, arg = parts[1], (parts[2] if len(parts) > 2 else '')
     draft = context.user_data.get(WAIT)
+    viewer = update.effective_user.id
     try:
         if action == 'home':
             context.user_data.pop(WAIT, None)
-            await _show(query.message, view.home(await asyncio.to_thread(stats.summary)), query)
+            await _show(query.message, await asyncio.to_thread(_home_screen, viewer), query)
+        elif action == 'alerts':
+            context.user_data.pop(WAIT, None)
+            await _show(query.message, await asyncio.to_thread(_alerts_screen, viewer), query)
         elif action == 'days':
             context.user_data.pop(WAIT, None)
             await _show(query.message, view.days_view(await asyncio.to_thread(stats.days)), query)
         elif action == 'day':
             context.user_data.pop(WAIT, None)
             await _show(query.message, await asyncio.to_thread(_day_screen, arg), query)
-        elif action == 'new':
-            context.user_data[WAIT] = {'step': 0, 'values': {}}
-            await _show(query.message, view.ask(0))
-        elif action == 'city' and draft and view.STEPS[draft.get('step', 0)][0] == 'city':
-            await _answer(update, context, arg)
-        elif action == 'ok' and draft and draft.get('ready'):
-            context.user_data.pop(WAIT, None)
-            v = draft['values']
-            client, password = await asyncio.to_thread(
-                store.create, v['surname'], v['name'], v['phone'], v['email'], v['city'],
-                update.effective_user.id)
-            await _created(query.message, *view.created(client, password))
         elif action in ('cancel', 'list'):
             context.user_data.pop(WAIT, None)
             await _show(query.message, view.list_view(await asyncio.to_thread(store.all_clients), BACK), query)
         elif action == 'c':
             context.user_data.pop(WAIT, None)
-            await _show(query.message, await asyncio.to_thread(_client_screen, arg), query)
+            await _show(query.message, await asyncio.to_thread(_client_screen, arg, viewer), query)
         elif action == 'pw':
             context.user_data.pop(WAIT, None)
             password = await asyncio.to_thread(store.reset_password, arg)
@@ -152,21 +163,9 @@ async def callback(update, context):
         elif action in ('block', 'unblock'):
             context.user_data.pop(WAIT, None)
             await asyncio.to_thread(store.set_blocked, arg, action == 'block')
-            screen = await asyncio.to_thread(_client_screen, arg)
+            screen = await asyncio.to_thread(_client_screen, arg, viewer)
             screen['text'] = ('⛔ Доступ закрыт.\n\n' if action == 'block' else '✅ Доступ открыт.\n\n') + screen['text']
             await _show(query.message, screen, query)
-        elif action in ('bidsoff', 'bidson'):  # AUCTION-CLIENT-BIDS-001: запретить/разрешить ставки клиенту
-            context.user_data.pop(WAIT, None)
-            await asyncio.to_thread(store.set_bids_blocked, arg, action == 'bidsoff')
-            screen = await asyncio.to_thread(_client_screen, arg)
-            screen['text'] = ('🚫 Ставки запрещены.\n\n' if action == 'bidsoff' else '✅ Ставки разрешены.\n\n') + screen['text']
-            await _show(query.message, screen, query)
-        elif action == 'blim':  # «📊 Лимит ставок»: задать личный дневной лимит клиенту
-            client = await asyncio.to_thread(store.get, arg)
-            if client is None:
-                raise store.ClientError('not_found')
-            context.user_data[WAIT] = {'bidlimit_for': client['phone']}
-            await _show(query.message, view.bid_limit_prompt(client))
         elif action == 'mgrs':
             context.user_data.pop(WAIT, None)
             await _show(query.message, await asyncio.to_thread(_managers_screen), query)
@@ -189,7 +188,7 @@ async def callback(update, context):
             except BadRequest:
                 pass
             await asyncio.to_thread(_record, draft['bid_for'], draft['bid'], update.effective_user.id)
-            screen = await asyncio.to_thread(_client_screen, draft['bid_for'])
+            screen = await asyncio.to_thread(_client_screen, draft['bid_for'], viewer)
             screen['text'] = view.BID_RECORDED + screen['text']
             await _show(query.message, screen)
         elif action == 'dep':
@@ -217,32 +216,10 @@ async def _answer(update, context, text):
     if 'deposit_for' in draft:
         context.user_data.pop(WAIT, None)
         client = await asyncio.to_thread(store.set_deposit, draft['deposit_for'], text)
-        screen = await asyncio.to_thread(_client_screen, client['phone'])
+        screen = await asyncio.to_thread(_client_screen, client['phone'], update.effective_user.id)
         screen['text'] = '💵 Депозит обновлён.\n\n' + screen['text']
         await _show(message, screen)
         return
-    if 'bidlimit_for' in draft:  # AUCTION-CLIENT-BIDS-001: личный дневной лимит ставок
-        context.user_data.pop(WAIT, None)
-        client = await asyncio.to_thread(store.set_bid_limit, draft['bidlimit_for'], text)
-        screen = await asyncio.to_thread(_client_screen, client['phone'])
-        screen['text'] = '📊 Лимит ставок обновлён.\n\n' + screen['text']
-        await _show(message, screen)
-        return
-    field = view.STEPS[draft['step']][0]
-    draft['values'][field] = text.strip()
-    draft['step'] += 1
-    if draft['step'] < len(view.STEPS):
-        await _show(message, view.ask(draft['step']))
-        return
-    v = draft['values']
-    try:
-        v['phone'] = store.phone(v['phone'])
-    except store.ClientError as error:
-        context.user_data.pop(WAIT, None)
-        await message.reply_text(view.FIELD_ERRORS.get(str(error), str(error)) + '\nНажмите «➕ Создать клиента» ещё раз.')
-        return
-    draft['ready'] = True
-    await _show(message, view.confirm(v))
 
 
 async def _bid_answer(context, draft, message, text):
@@ -294,6 +271,12 @@ def register(app):
     from telegram.ext import CallbackQueryHandler, MessageHandler, filters
     group = min(app.handlers, default=0) - 1  # an unused group before the bot's own handlers
     app.add_handler(CallbackQueryHandler(callback, pattern=r'^ac:'), group=group)
+    try:  # AUTOSEARCH-003: «🧑‍💼 Менеджеры сайта» ('sm:'), in the group before this one
+        import ua_site_managers_bot
+        ua_site_managers_bot.register(app, group - 1)
+    except Exception as exc:
+        import logging
+        logging.getLogger(__name__).warning('ua_site_managers_bot не подключён: %s', exc)
     try:  # the staff hear about every bid and answer requests (module ua_auction_bids_bot); before the catch-all below
         import ua_auction_bids_bot
         ua_auction_bids_bot.register(app, group)
