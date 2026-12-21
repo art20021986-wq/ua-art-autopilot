@@ -197,7 +197,8 @@ def _state(user, extra=None):
     if roles.is_admin(user['phone']):  # AUTOSEARCH-008: только владельцу и управляющему
         value['admin'] = {'team': _team(people, every), 'issued': roles.journal(), 'invites': invites.pending(),
                           'staff': cab.staff(hide={user['phone'], (user.get('acting_by') or user)['phone']}),
-                          'people': cab.clients(), 'act_as': cab.journal()}
+                          'people': cab.clients(own=(user.get('acting_by') or user)['phone']),  # SELF-CLIENT-001
+                          'act_as': cab.journal()}
     value.update(extra or {})
     return value
 
