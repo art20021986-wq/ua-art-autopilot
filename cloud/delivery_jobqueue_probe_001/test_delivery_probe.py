@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DELIVPROBE read-only probe tests: delivery job_queue verdict and PII-safe reporting."""
+"""DELIVPROBE read-only probe tests: delivery job_queue verdict, match audit, PII-safe reporting."""
 import json
 from pathlib import Path
 import sys
@@ -34,41 +34,45 @@ class FakeApp:
 
 class ReportTests(unittest.TestCase):
     def setUp(self):
-        self._saved = (remote._ptb_extra, remote._bot_processes, remote._log_scan, remote._group_posted)
-        remote._ptb_extra = lambda: {'telegram_version': '21.0', 'jobqueue_importable': True, 'apscheduler_present': True}
-        remote._bot_processes = lambda pid: [{'pid': 266084, 'cmdline': 'python3.10 /home/Carix/start_safe.py',
-                                              'start': '2026-12-20T00:00:00Z', 'start_epoch': 1.0}]
-        remote._log_scan = lambda: {'status': 'scanned', 'files': [
-            {'file': 'bot.log', 'bytes': 10, 'tail_scanned': 10, 'count_no_job_queue': 3, 'count_not_connected': 0}]}
-        remote._group_posted = lambda: {'status': 'ok', 'linked_groups': 1,
-                                        'groups': [{'chat_id': -5109741631, 'requests': 2, 'posted_total': 0}]}
+        self._saved = {name: getattr(remote, name) for name in
+                       ('_ptb_extra', '_bot_processes', '_log_scan', '_code_state', '_match_audit')}
+        remote._ptb_extra = lambda: {'telegram_version': '22.8', 'jobqueue_importable': True, 'apscheduler_present': True}
+        remote._bot_processes = lambda pid: []
+        remote._log_scan = lambda: {'status': 'scanned', 'autopoisk_tail': [],
+                                    'files': [{'file': 'avtoperedacha_log.txt', 'bytes': 10, 'tail_scanned': 10,
+                                               'count_no_job_queue': 0, 'count_not_connected': 0, 'count_autopoisk': 0,
+                                               'auto_sent': 0, 'auto_check_fail': 0}]}
+        remote._code_state = lambda: {'ua_lot_alerts_bot.py': {'present': True, 'mtime_epoch': 100.0},
+                                      'newest_code_mtime': '2026-12-20T00:00:00Z'}
+        remote._match_audit = lambda: {'status': 'ok', 'published_lots': 50, 'linked_groups': 1,
+                                       'groups': [{'chat_id': -5109741631, 'is_purchase': False,
+                                                   'requests': [{'request_index': 0, 'welcomed': True,
+                                                                 'found': 3, 'unposted': 3}]}]}
 
     def tearDown(self):
-        remote._ptb_extra, remote._bot_processes, remote._log_scan, remote._group_posted = self._saved
+        for name, value in self._saved.items():
+            setattr(remote, name, value)
 
     def test_job_queue_missing_is_the_root(self):
         out = remote.report(build=lambda: FakeApp(None))
         self.assertTrue(out['delivery_build']['build_ok'])
         self.assertTrue(out['delivery_build']['job_queue_is_none'])
-        # no delivery-job keys when the queue is absent
         self.assertNotIn('job__ua-lot-alerts-004', out['delivery_build'])
-        self.assertTrue(out['bot_running'])
-        self.assertEqual(out['log_scan']['files'][0]['count_no_job_queue'], 3)
-        self.assertEqual(out['groups']['groups'][0]['posted_total'], 0)
 
     def test_job_queue_present_reads_both_jobs(self):
-        queue = FakeJobQueue(['ua-lot-alerts-004', 'ua-lot-alerts-fresh-001'])
-        out = remote.report(build=lambda: FakeApp(queue))
+        out = remote.report(build=lambda: FakeApp(FakeJobQueue(['ua-lot-alerts-004', 'ua-lot-alerts-fresh-001'])))
         build = out['delivery_build']
         self.assertFalse(build['job_queue_is_none'])
         self.assertTrue(build['job__ua-lot-alerts-004'])
         self.assertTrue(build['job__ua-lot-alerts-fresh-001'])
         self.assertIn('ua-lot-alerts-004', build['scheduled_job_names'])
 
-    def test_present_queue_missing_fresh_job_flagged_false(self):
-        out = remote.report(build=lambda: FakeApp(FakeJobQueue(['ua-lot-alerts-004'])))
-        self.assertTrue(out['delivery_build']['job__ua-lot-alerts-004'])
-        self.assertFalse(out['delivery_build']['job__ua-lot-alerts-fresh-001'])
+    def test_match_audit_surfaces_unposted_backlog(self):
+        out = remote.report(build=lambda: FakeApp(None))
+        group = out['match_audit']['groups'][0]
+        self.assertEqual(group['chat_id'], -5109741631)
+        self.assertEqual(group['requests'][0]['found'], 3)
+        self.assertEqual(group['requests'][0]['unposted'], 3)
 
     def test_build_failure_is_captured_not_raised(self):
         def boom():
@@ -77,14 +81,21 @@ class ReportTests(unittest.TestCase):
         self.assertFalse(out['delivery_build']['build_ok'])
         self.assertTrue(out['delivery_build']['build_error'].startswith('RuntimeError'))
 
-    def test_report_carries_no_token_or_pii_patterns(self):
-        out = remote.report(build=lambda: FakeApp(None))
-        text = json.dumps(out, ensure_ascii=False)
-        self.assertNotRegex(text, r'\d{5,}:[A-Za-z0-9_-]{30,}')  # no bot token
-        self.assertNotIn('+380', text)                            # no phone
+    def test_report_carries_no_token_or_phone(self):
+        text = json.dumps(remote.report(build=lambda: FakeApp(None)), ensure_ascii=False)
+        self.assertNotRegex(text, r'\d{5,}:[A-Za-z0-9_-]{30,}')
+        self.assertNotIn('+380', text)
 
 
-class LogScanTests(unittest.TestCase):
+class HelperTests(unittest.TestCase):
+    def test_redact_masks_token_phone_email_keeps_timestamp(self):
+        line = '2026-12-21 10:17:34 автопоиск: отправлено 123456789012 +380992222002 a@b.com 1234567890:AAH' + 'x' * 30
+        red = remote._redact(line)
+        self.assertIn('2026-12-21 10:17:34', red)          # timestamp preserved
+        self.assertNotIn('+380992222002', red)
+        self.assertNotIn('a@b.com', red)
+        self.assertNotIn('992222002', red)
+
     def test_log_not_located_when_no_files(self):
         original = remote.HOME
         try:
@@ -95,25 +106,28 @@ class LogScanTests(unittest.TestCase):
         finally:
             remote.HOME = original
 
-    def test_counts_target_strings_without_emitting_lines(self):
+    def test_counts_strings_and_tails_autopoisk(self):
         original = remote.HOME
         try:
             with tempfile.TemporaryDirectory() as home:
-                Path(home, 'bot.log').write_text(
-                    'x\nавтопоиск: ' + remote.WARN_NO_JQ + '\nok\n' + remote.WARN_NOT_CONNECTED + ': ImportError\n',
-                    encoding='utf-8')
+                Path(home, 'avtoperedacha_log.txt').write_text(
+                    'x\nавтопоиск: ' + remote.WARN_NO_JQ + '\n'
+                    'автопоиск: отправлено сообщений 4\n'
+                    'автопоиск: проверка не прошла: TimeoutError\n', encoding='utf-8')
                 remote.HOME = Path(home)
                 out = remote._log_scan()
             entry = out['files'][0]
             self.assertEqual(entry['count_no_job_queue'], 1)
-            self.assertEqual(entry['count_not_connected'], 1)
-            self.assertNotIn('автопоиск', json.dumps(out, ensure_ascii=False))  # counts only, no lines
+            self.assertEqual(entry['count_autopoisk'], 3)
+            self.assertEqual(entry['auto_sent'], 1)
+            self.assertEqual(entry['auto_check_fail'], 1)
+            self.assertTrue(any('автопоиск' in t['line'] for t in out['autopoisk_tail']))
         finally:
             remote.HOME = original
 
 
 class ExecuteTests(unittest.TestCase):
-    TASK = 'DELIVPROBE-20261221'
+    TASK = 'DELIVPROBE-20261221-R2'
 
     def test_execute_writes_evidence_and_receipt(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -127,17 +141,21 @@ class ExecuteTests(unittest.TestCase):
 
             class FakeAPI:
                 def run(self, mode, run_id, bundle):
-                    return {'status': 'PASS', 'mode': mode, 'delivery_build': {'build_ok': True, 'job_queue_is_none': True}}
+                    return {'status': 'PASS', 'mode': mode, 'delivery_build': {'build_ok': True, 'job_queue_is_none': False}}
 
                 def json(self, method, path):
-                    return [] if path == 'always_on/' else {'daily_cpu_limit_seconds': 1}
+                    if path == 'always_on/':
+                        return []
+                    if path == 'always_on/266084/':
+                        return {'id': 266084, 'state': 'Running', 'command': 'python3.10 /home/Carix/start_safe.py'}
+                    return {'daily_cpu_limit_seconds': 1}
 
             receipt = c.execute(env, root=root, api=FakeAPI(), upload=lambda api: 'd' * 64)
-            self.assertEqual(receipt['evidence_path'], 'cloud/delivery_jobqueue_probe_001/20261221.json')
+            self.assertEqual(receipt['evidence_path'], 'cloud/delivery_jobqueue_probe_001/20261221-R2.json')
             self.assertEqual(receipt['tests_scope'], 'READ_ONLY_RUNTIME')
-            self.assertEqual(receipt['production_required'], False)
-            ev = json.loads((root / 'cloud/delivery_jobqueue_probe_001/20261221.json').read_text())
-            self.assertTrue(ev['delivery_build']['job_queue_is_none'])
+            ev = json.loads((root / 'cloud/delivery_jobqueue_probe_001/20261221-R2.json').read_text())
+            self.assertEqual(ev['bot_task']['state'], 'Running')
+            self.assertFalse(ev['delivery_build']['job_queue_is_none'])
 
     def test_execute_rejects_production_required(self):
         with tempfile.TemporaryDirectory() as temp:

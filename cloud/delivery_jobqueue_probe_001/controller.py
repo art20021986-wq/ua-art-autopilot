@@ -81,6 +81,12 @@ def execute(env, *, root=None, api=None, upload=upload_package):
     report = api.run('probe', run_id, upload(api))
     report['always_on'] = always_on(api)
     try:
+        detail = api.json('GET', 'always_on/266084/')
+        report['bot_task'] = {k: (TOKENISH.sub('<token>', str(v))[:200] if k == 'command' else v)
+                              for k, v in detail.items()} if isinstance(detail, dict) else {'raw': 'unexpected'}
+    except Exception as error:
+        report['bot_task'] = {'error': type(error).__name__}
+    try:
         report['cpu'] = api.json('GET', 'cpu/')
     except Exception as error:
         report['cpu'] = {'error': type(error).__name__}

@@ -1,20 +1,21 @@
 """DELIVPROBE read-only probe: why do auto-search cars reach NOBODY?
 
-Root hypothesis (from source of the live client bot): ua_lot_alerts_bot.register(app) only schedules the two delivery
-jobs (ua-lot-alerts-004 every 600s, ua-lot-alerts-fresh-001 every 60s) when app.job_queue is not None; otherwise it logs
-'нет job_queue — авто в группы не отправляются' and returns, so NO client ever receives cars. These are in-process PTB
-JobQueue jobs, not PythonAnywhere scheduled tasks, so they cannot be read from the PA task list — only by reproducing the
-build. This probe, in a bounded TEMPORARY task (removed after its receipt), reproduces the live assembly with
-lead_bot.build_application() in THIS temp process and reports, read-only:
-  (1) app.job_queue is None?
-  (2) are ua-lot-alerts-004 / ua-lot-alerts-fresh-001 scheduled on that app's job_queue?
-  (3) telegram version + whether telegram.ext.JobQueue and apscheduler import (the [job-queue] extra);
-  (4) is the LIVE bot process (start_safe.py / run_all.py) alive, and when did it start;
-  (5) counts of the two warning strings in any /home/Carix log file (no log line is emitted — counts only);
-  (6) per linked group: chat_id, number of requests, total cars posted (posted_counts) — counts only.
-It NEVER touches, restarts or connects the live bot: it only constructs a fresh Application object and reads attributes.
-Nothing is sent or written. remote_write_count is always 0. Only versions / booleans / counts / ids / exception-type
-names are reported — no tokens, no names, no phones, no chat content, no source.
+The first run (20261221) DISPROVED the job_queue hypothesis: a fresh lead_bot.build_application() on PA has a job_queue
+and both delivery jobs; PTB has the [job-queue] extra; neither warning string appears in any log. This extended run keeps
+those checks and adds, still strictly read-only, the three reads that separate the two surviving hypotheses:
+  H-STALE  the live long-running bot process runs OLD code / a different assembly, so the jobs are not really firing;
+  H-NOMATCH the jobs fire but find no matching lots to post.
+Added reads:
+  (a) count and tail the bot's own 'автопоиск:' log lines (activity, 'отправлено сообщений', 'проверка не прошла',
+      'новые поиски не отправлены', 'группа подключена к клиенту') — recent activity means the live job IS firing;
+  (b) mtime + sha256 of ua_lot_alerts_bot.py / run_all.py / start_safe.py / lead_bot.py (H-STALE: a process older than
+      the newest of these is stale) — the live task's start/expiry is read by the controller from the PA API;
+  (c) a match audit: for every linked group and request, how many published lots match now (found) and how many are not
+      yet posted (unposted) — unposted>0 with 0 delivered points away from H-NOMATCH.
+It NEVER touches, restarts or connects the live bot: it only constructs a fresh Application object and reads attributes
+and CRM/lots read-only. Nothing is sent or written. remote_write_count is always 0. Only versions / booleans / counts /
+ids / mtimes / sha256 / exception-type names, and redacted 'автопоиск:' log lines (which by code carry no name or phone),
+are reported — no tokens, no phones, no names, no chat content, no source.
 """
 import argparse
 import datetime
@@ -36,6 +37,12 @@ DELIVERY_JOBS = ('ua-lot-alerts-004', 'ua-lot-alerts-fresh-001')
 WARN_NO_JQ = 'нет job_queue — авто в группы не отправляются'
 WARN_NOT_CONNECTED = 'ua_lot_alerts_bot не подключён'
 LOG_GLOBS = ('*.log', '*.log.*', 'logs/*.log', '*.out', '*_log.txt', 'log/*.log')
+CODE_FILES = ('ua_lot_alerts_bot.py', 'run_all.py', 'start_safe.py', 'lead_bot.py')
+AUTO = 'автопоиск:'
+AUTO_MARKERS = {'sent': 'отправлено сообщений', 'check_fail': 'проверка не прошла',
+                'fresh_fail': 'новые поиски не отправлены', 'bound': 'группа подключена к клиенту',
+                'no_job_queue': WARN_NO_JQ, 'photo': 'фото лота'}
+_REDACT = (TOKEN, re.compile(r'\+?\d{9,}'), re.compile(r'[\w.+-]+@[\w-]+\.[\w.-]+'))
 
 
 def stamp(seconds):
@@ -44,8 +51,14 @@ def stamp(seconds):
     return datetime.datetime.fromtimestamp(seconds, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def _redact(line):
+    text = line
+    for pattern in _REDACT:
+        text = pattern.sub('<x>', text)
+    return text.strip()[:220]
+
+
 def _proc_start_epoch(pid):
-    """Absolute start time (epoch seconds) of a process, from /proc/<pid>/stat field 22 and /proc/stat btime."""
     try:
         clk = os.sysconf('SC_CLK_TCK')
         with open('/proc/%s/stat' % pid) as handle:
@@ -65,7 +78,6 @@ def _proc_start_epoch(pid):
 
 
 def _bot_processes(own_pid):
-    """Every live process that is the bot launcher (start_safe.py / run_all.py), not this probe."""
     out = []
     for pid_dir in glob.glob('/proc/[0-9]*'):
         pid = pid_dir.rsplit('/', 1)[-1]
@@ -108,7 +120,6 @@ def _ptb_extra():
 
 
 def _delivery_build(build):
-    """Reproduce the live assembly and read whether delivery jobs are scheduled — no start, no connect."""
     info = {}
     try:
         if build is None:
@@ -135,16 +146,15 @@ def _delivery_build(build):
 
 
 def _log_scan():
-    """Count the two warning strings in home log files. Emits counts only — never a log line (PII-safe)."""
-    seen = set()
-    files = []
+    """Count warning + 'автопоиск:' activity in home log files, and tail recent 'автопоиск:' lines (redacted)."""
+    seen, files = set(), []
     for pattern in LOG_GLOBS:
         for path in glob.glob(str(HOME / pattern)):
             if path not in seen:
                 seen.add(path)
                 files.append(path)
     files = sorted(files)[:60]
-    results = []
+    results, tails = [], []
     for path in files:
         try:
             handle_path = Path(path)
@@ -152,35 +162,74 @@ def _log_scan():
                 continue
             size = handle_path.stat().st_size
             with open(path, 'rb') as handle:
-                if size > 400 * 1024:
-                    handle.seek(size - 400 * 1024)
-                data = handle.read(400 * 1024 + 1)
+                if size > 800 * 1024:
+                    handle.seek(size - 800 * 1024)
+                data = handle.read(800 * 1024 + 1)
             text = data.decode('utf-8', 'replace')
-            results.append({'file': handle_path.name, 'bytes': size, 'tail_scanned': len(data),
-                            'count_no_job_queue': text.count(WARN_NO_JQ),
-                            'count_not_connected': text.count(WARN_NOT_CONNECTED)})
+            entry = {'file': handle_path.name, 'bytes': size, 'tail_scanned': len(data),
+                     'count_no_job_queue': text.count(WARN_NO_JQ),
+                     'count_not_connected': text.count(WARN_NOT_CONNECTED),
+                     'count_autopoisk': text.count(AUTO)}
+            for key, needle in AUTO_MARKERS.items():
+                entry['auto_' + key] = text.count(needle)
+            results.append(entry)
+            if AUTO in text:
+                auto_lines = [ln for ln in text.splitlines() if AUTO in ln]
+                for ln in auto_lines[-3:]:
+                    tails.append({'file': handle_path.name, 'line': _redact(ln)})
         except Exception as error:
             results.append({'file': Path(path).name, 'error': type(error).__name__})
     if not results:
         return {'status': 'log_not_located', 'searched': list(LOG_GLOBS)}
-    return {'status': 'scanned', 'files': results}
+    return {'status': 'scanned', 'files': results, 'autopoisk_tail': tails[-16:]}
 
 
-def _group_posted():
-    """Per linked group: chat_id (an id, not PII), request count, total cars posted. Read-only CRM query."""
+def _code_state():
+    """mtime + sha256 + bytes of the live launcher/bot code files (H-STALE: process older than newest mtime is stale)."""
+    out = {}
+    for name in CODE_FILES:
+        path = HOME / name
+        try:
+            if not path.is_file():
+                out[name] = {'present': False}
+                continue
+            raw = path.read_bytes()
+            out[name] = {'present': True, 'mtime': stamp(path.stat().st_mtime), 'mtime_epoch': path.stat().st_mtime,
+                         'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
+        except Exception as error:
+            out[name] = {'present': True, 'error': type(error).__name__}
+    mtimes = [v['mtime_epoch'] for v in out.values() if isinstance(v, dict) and v.get('mtime_epoch')]
+    out['newest_code_mtime'] = stamp(max(mtimes)) if mtimes else None
+    return out
+
+
+def _match_audit():
+    """Per linked group/request: matching published lots (found) and not-yet-posted (unposted). Counts only."""
     try:
         import ua_lot_alerts as alerts
-        counts = alerts.posted_counts()
-        groups = []
-        for contact in alerts.linked():
-            try:
-                rids = [r['id'] for r in alerts.requests(contact_id=contact['id'])]
-                groups.append({'chat_id': contact.get('chat_id'), 'requests': len(rids),
-                               'posted_total': sum(int(counts.get(rid, 0)) for rid in rids)})
-            except Exception as error:
-                groups.append({'chat_id': contact.get('chat_id'), 'error': type(error).__name__})
-        groups.sort(key=lambda row: str(row.get('chat_id')))
-        return {'status': 'ok', 'linked_groups': len(groups), 'groups': groups}
+        import ua_lot_sources as sources
+        try:
+            import ua_bid_chat as bids
+        except Exception:
+            bids = None
+        lots = sources.lots()
+        out = []
+        for client in alerts.linked():
+            purchase = alerts.is_purchase(client)
+            rows = []
+            for index, request in enumerate(alerts.requests(contact_id=client['id'])):
+                rule = request['criteria']
+                try:
+                    found = [lot for lot in lots if alerts.matches(rule, lot)
+                             and (not purchase or (bids is not None and bids.eligible(rule, lot)))]
+                    unposted = alerts.unposted(request['id'], [lot['key'] for lot in found])
+                    rows.append({'request_index': index, 'welcomed': bool(request.get('welcomed')),
+                                 'found': len(found), 'unposted': len(unposted)})
+                except Exception as error:
+                    rows.append({'request_index': index, 'error': type(error).__name__})
+            out.append({'chat_id': client.get('chat_id'), 'is_purchase': purchase, 'requests': rows})
+        out.sort(key=lambda row: str(row.get('chat_id')))
+        return {'status': 'ok', 'published_lots': len(lots), 'linked_groups': len(out), 'groups': out}
     except Exception as error:
         return {'status': 'error', 'error': type(error).__name__ + ':' + str(error)[:120]}
 
@@ -191,11 +240,13 @@ def report(build=None):
     value = {'status': 'PASS', 'now': stamp(time.time())}
     value['ptb'] = _ptb_extra()                         # (3)
     value['delivery_build'] = _delivery_build(build)    # (1) (2)
-    procs = _bot_processes(os.getpid())                 # (4)
+    procs = _bot_processes(os.getpid())                 # (4) inconclusive here (PA always-on containers are isolated)
     value['bot_processes'] = procs
     value['bot_running'] = any(any(name in p['cmdline'] for name in LAUNCHERS) for p in procs)
-    value['log_scan'] = _log_scan()                     # (5)
-    value['groups'] = _group_posted()                   # (6)
+    value['bot_processes_note'] = 'PA always-on tasks are isolated containers; this /proc view cannot see the live bot'
+    value['log_scan'] = _log_scan()                     # (5) (a)
+    value['code_state'] = _code_state()                 # (b)
+    value['match_audit'] = _match_audit()               # (c) (6)
     return value
 
 
@@ -205,7 +256,7 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9]+', args.run):
         raise SystemExit('RUN_ID')
-    resource.setrlimit(resource.RLIMIT_CPU, (90, 100))
+    resource.setrlimit(resource.RLIMIT_CPU, (120, 140))
     work = HERE / 'runs' / args.run
     work.mkdir(parents=True, exist_ok=True, mode=0o700)
     receipt = work / 'receipt-probe.json'
