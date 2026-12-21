@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "6e2dd7bb31b9a647a2446ca0bda18940e9a60bf6be16ea18e2bddbc737296916",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-21T06:11:59Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-21T06:25:30Z",
+  "heartbeat_at": "2026-12-21T06:25:30Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "50739690273",
     "task_id": "USA-MAX-INSTALL-20261219-R4",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 368.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 104.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 54.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-50739690273-c602e3308b9e83fb",
   "production_transaction_path": "state/transactions/USA-MAX-INSTALL-20261219-R4.c602e3308b9e83fb84ab39ce7947c6b6f8bcadc3b694f096073c907c34df2d35.50739690273.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-41a2776c859ffd75-12e8284a3c550578",
   "receipt_path": "state/receipts/USA-MAX-INSTALL-20261219-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "71e4a12c88a36cfd2e75a2beb35246a998aa68c1feb24c9c42ae0793dc4f3a43",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/USA-MAX-INSTALL-20261219-R4.json",
   "request_sha256": "c602e3308b9e83fb84ab39ce7947c6b6f8bcadc3b694f096073c907c34df2d35",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "964c19e2b3e2e774734f1e7ee7842d29eb828c2fad14cf780b3196efde6bc42d",
     "file_sha256": {
@@ -100,5 +131,5 @@
       "cloud/usa_max_001/usa_auction/views.py": "7a685ec6e379178de7fcbc92fb1415f6c66cbef29a2faecc21a3bc2ddc467ce4"
     }
   },
-  "updated_at": "2026-12-21T06:11:59Z"
+  "updated_at": "2026-12-21T06:25:30Z"
 }
