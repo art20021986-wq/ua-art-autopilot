@@ -16,6 +16,7 @@
 Исключены все адреса из прежних рассылок (container_outreach_002, carriers_outreach_003, carriers_list_002, logistics_ge_ua_001, carriers_ge_ua_20261127) и все 53 письма «Отправленных» Outlook на 21.12, вместе с их компаниями (Terminal Operator/Bon Marin, Navistar/GMS, MET, Trident, Unimasters/Wilhelmsen, Discordia, NTZ, CHS).
 Личные адреса сотрудников не брали.
 
-## Отправка (после «да» владельца)
+## Отправка — ИДЁТ (владелец «да» 21.12 ~06:55Z, всем 91)
+Старт 21.12 06:56Z: первые 5 отправлены вручную. Дальше — задача по расписанию trig_011zRpgmA9DZB4iegbzZx2A4 в этой сессии (будни 10:07–13:07 по Софии, 5 за запуск = 20/день), инструмент send_tool.py (next/subject/body/mark/stats).
 Outlook uaart.llc@outlook.com, по одному получателю, без копий, ≤5 в час и ≤20 в день; status в queue.csv: sent:<время> / failed:bounce / refused.
 Ответы — владельцу целиком, самим не отвечать без «да».
