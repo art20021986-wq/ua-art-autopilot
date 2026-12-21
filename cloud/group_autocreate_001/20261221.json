@@ -1,0 +1,108 @@
+{
+  "clients": [
+    {
+      "bot_in": true,
+      "chat_id": -5109741631,
+      "id": 1,
+      "is_purchase": false,
+      "member_count": 3,
+      "oleg_in": false,
+      "request_count": 1,
+      "title_ok": false,
+      "title_old": false,
+      "unwelcomed": 0,
+      "work_in_group": true
+    }
+  ],
+  "creator_sha256": "2bf60052b64f60d1d2bf72e7107789c99d06f8af63e735504fd8d8c07c6adc07",
+  "eligible_count": 1,
+  "eligible_ids": [
+    2
+  ],
+  "linked_count": 1,
+  "loop_log_tail": [
+    {
+      "at": "2026-12-19T03:25:12Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-19T03:30:17Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-19T03:35:23Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-19T03:40:28Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-19T03:45:34Z",
+      "created_count": 0,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "loop",
+      "results": [],
+      "status": "PASS",
+      "work": "on"
+    },
+    {
+      "at": "2026-12-20T06:04:11Z",
+      "created_count": null,
+      "eligible_count": 1,
+      "error": null,
+      "mode": "diag",
+      "results": null,
+      "status": "PASS",
+      "work": null
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-21T09:52:12Z",
+  "quiet_now": false,
+  "run_id": "50773116549",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "AUTOCREATE-20261221",
+  "token_files": {
+    "bot_token.txt": {
+      "bytes": 47,
+      "exists": true,
+      "looks_like_token": true,
+      "nonempty": true
+    },
+    "team_token.txt": {
+      "bytes": 47,
+      "exists": true,
+      "looks_like_token": true,
+      "nonempty": true
+    },
+    "team_token_missing_or_empty": false,
+    "tokens_identical": false
+  }
+}
