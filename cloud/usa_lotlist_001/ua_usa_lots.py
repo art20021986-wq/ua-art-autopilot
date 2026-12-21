@@ -155,11 +155,12 @@ SECTION = (
     '<div class="kl-grid" id="kl-grid"></div>'
     '<button class="kr-btn kl-more" id="kl-more" type="button" hidden>'
     + _t('Показати ще', 'Показать ещё', 'მეტის ჩვენება') + '</button>'
-    + _t('Оцінка — за даними аукціону IAAI. Місце удару загальне (перёд / зад / бік). '
-         'Детальна оцінка кожної деталі — за запитом у менеджера.',
-         'Оценка — по данным аукциона IAAI. Место удара общее (перёд / зад / бок). '
-         'Детальная оценка каждой детали — по запросу у менеджера.',
-         'შეფასება — IAAI აუქციონის მონაცემებით. დარტყმის ადგილი ზოგადია.', 'p', ' class="kl-note"')
+    + _t('Пошкодження — за класифікацією аукціону IAAI (страхова), не огляд: може відрізнятися від фото. '
+         'Орієнтуйтеся на фото; детальну оцінку дасть менеджер.',
+         'Повреждение — по классификации аукциона IAAI (страховая), не осмотр: может отличаться от фото. '
+         'Ориентируйтесь на фото; детальную оценку даст менеджер.',
+         'დაზიანება — IAAI-ის კლასიფიკაციით, არა დათვალიერება: შეიძლება განსხვავდებოდეს ფოტოსგან.',
+         'p', ' class="kl-note"')
     + '<dialog class="kl-dialog" id="kl-card"><button class="kl-close" type="button" data-kl-close aria-label="×">×</button>'
     '<div id="kl-card-body"></div></dialog>'
     '</section>')
@@ -217,17 +218,20 @@ SCRIPT = (
     # Show the condition read only when the feed carries REAL condition data: any R2 field, or a located
     # collision damage (primary/secondary). A bare placeholder damage (e.g. uniform «Normal Wear») with no R2
     # is NOT trusted — the block stays hidden so the card never claims «ціле/green» for a car we cannot assess.
+    # IAAI "Primary Damage" is an insurer label, not an inspection, and can disagree with the photos, so a
+    # verdict/green body is shown ONLY when the label names a zone (Front/Rear/Side/All Over/Rollover). Any other
+    # damage (Normal Wear, Hail, Mechanical…) is shown as a neutral IAAI-text chip — never «ціле/green».
     'function assess(l){'
     'var r2=l.airbags||l.keys||l.title_type||l.secondary_damage||l.odometer_status||l.loss_type;'
     'var loc=(DZ[l.damage]&&DZ[l.damage].length)||(DZ[l.secondary_damage]&&DZ[l.secondary_damage].length);'
     'if(!r2&&!loc)return "";var h=\'<div class="kl-assess">\';'
-    'if(l.damage){var sv=sev(l),vt=sv==="heavy"?L.v_heavy:sv==="medium"?L.v_medium:L.v_light;'
+    'if(loc){var sv=sev(l),vt=sv==="heavy"?L.v_heavy:L.v_medium;'
     'h+=\'<div class="kl-verdict \'+sv+\'">\'+lab(vt)+"</div>";'
     'h+=\'<div class="kl-diagram">\'+diagram(l)+"</div>";'
-    'var loc=(DZ[l.damage]&&DZ[l.damage].length)||(DZ[l.secondary_damage]&&DZ[l.secondary_damage].length);'
-    'h+=\'<div class="kl-dmgline">\'+(loc?t("hit"):t("damage"))+": <b>"+tv("damage",l.damage)'
+    'h+=\'<div class="kl-dmgline">\'+t("hit")+": <b>"+tv("damage",l.damage)'
     '+(l.secondary_damage?" + "+tv("damage",l.secondary_damage):"")+"</b></div>";}'
-    'var ch=chips(l);if(ch)h+=\'<div class="kl-chips">\'+ch+"</div>";return h+"</div>";}'
+    'var dc=(!loc&&l.damage)?\'<span class="kl-chip na">\'+t("damage")+": "+tv("damage",l.damage)+"</span>":"";'
+    'var ch=dc+chips(l);if(ch)h+=\'<div class="kl-chips">\'+ch+"</div>";return h+"</div>";}'
     'function price(l){var p=pval(l);return p?\'<span class="kl-usd">$\'+n(p)+"</span>":\'<span class="kl-tbd">\'+t("tbd")+"</span>";}'
     'function card(l){return \'<div class="kl-cell" role="button" tabindex="0" data-kl-lot="\'+esc(l.id)+\'">\''
     '+\'<div class="kl-item">\''
