@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "3bc93ac0a18ea4b04550e7635de14489ca693f62ff5c3e27e73a96cd7d45f3d3",
   "autostart_source_commit": "887f078b6ebdcfdc60760d35803c995c841539c6",
   "created_at": "2026-12-22T05:11:53Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "b7445fec7c79ffaba0d3afa78c2ee811cc1d44d65d3ab0a9bd52d44a64a91723",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-22T05:11:53Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-22T05:14:00Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "50978326163",
     "task_id": "CTY-RIBBON-INSTALL-20261222",
     "task_sha256": "a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 67.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 50.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 109.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-50978326163-a5b624347a1068dc",
+  "production_transaction_path": "state/transactions/CTY-RIBBON-INSTALL-20261222.a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5.50978326163.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-a015935cfda6c3ea-9d8acc988f8aeb0c",
   "receipt_path": "state/receipts/CTY-RIBBON-INSTALL-20261222.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,36 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "22d54cbb1f0c40e25fa46019823ae63b04c185d9",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 807.393,
+    "allowed": true,
+    "evidence_path": "state/storage/CTY-RIBBON-INSTALL-20261222.json",
+    "evidence_sha256": "f16bbff3998f5695d988aec1d36fc5cc962b7a4e4b52b8579fca91df9b1ea2d7",
+    "free_bytes": 15249759744,
+    "heavy": true,
+    "measured_at": "2026-12-22T05:00:29.962092+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 56.42925787428572
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-22T05:11:53Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "431a8490a5fb4ac39225708e526a75b6f43b407c76b1d9ac98fc61efd9179ee5",
+    "file_sha256": {
+      "cloud/cty_ribbon_001/candidate_builder.py": "a290c1741868a1262d460f459ed18bd8c60a166fc15afc93ee799e13a25022f6",
+      "cloud/cty_ribbon_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/cty_ribbon_001/deployment_bootstrap.py": "f71886cec04647daefee2143e45b1936f7dfca3f52207d225215c41bd7791fe9",
+      "cloud/cty_ribbon_001/deployment_remote.py": "a07a20f331ebb756ecc5d565c196f538209ab0d11ce9598ad9f3b3458c253308",
+      "cloud/cty_ribbon_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/cty_ribbon_001/deployment_transport.py": "215908a3492fa0670b08d916ce557833197ab6584b690ad80ef22f4d95e6fc07",
+      "cloud/cty_ribbon_001/make_release.py": "fe590a04e95226ebd1c6d0e1ef3cfcac4ba91ad7ffd54e053e0e7038b78411a5",
+      "cloud/cty_ribbon_001/release_constants.py": "dc544158001515ca020b790a728f2862021aa55ab1a464e334f16aa0ee10edb1",
+      "cloud/cty_ribbon_001/test_deployment.py": "0718ec851a0cb9dd8469632e7da6e4d5d98cc7e37cb53bfddc228dd0c17312f3",
+      "cloud/cty_ribbon_001/test_release.py": "6f90b164f875477618ab7a07f445009c5307e6d5c644000a5ecdefb43077bd94"
+    }
+  },
+  "updated_at": "2026-12-22T05:14:00Z"
 }
