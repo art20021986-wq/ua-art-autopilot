@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "cc2443c9812c0e16890390f0ade76661b1a9702411ae07eca72745420e94c862",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-22T04:36:42Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-22T04:51:22Z",
+  "heartbeat_at": "2026-12-22T04:51:22Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "50971876574",
     "task_id": "USA-LOTLIST-INSTALL-20261221-R6",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 426.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/usa.html",
+        "http_status": 200,
+        "latency_ms": 29.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/usa.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 43.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-50971876574-c47e1cb477b16588",
   "production_transaction_path": "state/transactions/USA-LOTLIST-INSTALL-20261221-R6.c47e1cb477b1658878a989bfce6b14958f493efaee54fd45feb2d2c430b851e3.50971876574.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-61ec8d788c8fc6c8-b7d41f8781267fd3",
   "receipt_path": "state/receipts/USA-LOTLIST-INSTALL-20261221-R6.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "6bead04b8f580b488e52776189a6ccad262e28d8e3b292cd3f0cbfc13990a0ff",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/USA-LOTLIST-INSTALL-20261221-R6.json",
   "request_sha256": "c47e1cb477b1658878a989bfce6b14958f493efaee54fd45feb2d2c430b851e3",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "221853f2bb4fa1768088c57f69f6582b571363f3c3c4e0a7be19b7ee4059bc9e",
     "file_sha256": {
@@ -94,5 +125,5 @@
       "cloud/usa_lotlist_001/ua_usa_lots.py": "ffaccdfca72dac950d9e093809a9517493b31d9232b68d666ef9461514da8e4e"
     }
   },
-  "updated_at": "2026-12-22T04:36:42Z"
+  "updated_at": "2026-12-22T04:51:22Z"
 }
