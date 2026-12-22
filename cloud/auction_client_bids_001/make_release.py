@@ -98,7 +98,7 @@ def launch(task, now=None, production=False):
                  json.dumps(value, indent=2, sort_keys=True) + '\n'), value
 
 
-def install():
+def install(owner_quote):
     task = INSTALL_TASK
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     plan = json.load(open(P + 'deployment_plan.json'))
@@ -157,7 +157,7 @@ def install():
     approval = {'approved_at': stamp(now), 'authorization_id': 'prod-auth-' + marker['nonce'],
                 'authorized_environment': 'production', 'expires_at': marker['expires_at'], 'gate_a_sha256': sha(gate_path),
                 'launch_nonce': marker['nonce'], 'manifest_sha256': manifest_sha, 'mode_epoch': marker['mode_epoch'],
-                'owner': OWNER, 'owner_authorized': True, 'production_allowed': True,
+                'owner': OWNER, 'owner_authorized': True, 'owner_quote': owner_quote, 'production_allowed': True,
                 'request_path': 'tasks/requests/%s.json' % task,
                 'request_subject_sha256': autostart_intake.request_authorization_sha256(request),
                 'schema_version': 'UA-ART-PRODUCTION-AUTHORIZATION-1', 'task_id': task}
@@ -182,4 +182,4 @@ if __name__ == '__main__':
     elif action == 'launch':
         print(launch(sys.argv[2])[0])
     else:
-        print(install())
+        print(install(sys.argv[2]))
