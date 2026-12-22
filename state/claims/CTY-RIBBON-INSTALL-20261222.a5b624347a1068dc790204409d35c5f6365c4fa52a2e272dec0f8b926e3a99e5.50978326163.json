@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CTY-RIBBON-INSTALL-20261222.a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5.json",
+  "autostart_ledger_sha256": "3bc93ac0a18ea4b04550e7635de14489ca693f62ff5c3e27e73a96cd7d45f3d3",
+  "autostart_source_commit": "887f078b6ebdcfdc60760d35803c995c841539c6",
+  "created_at": "2026-12-22T05:11:53Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-22T05:11:53Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "50978326163",
+    "task_id": "CTY-RIBBON-INSTALL-20261222",
+    "task_sha256": "a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-a015935cfda6c3ea-9d8acc988f8aeb0c",
+  "receipt_path": "state/receipts/CTY-RIBBON-INSTALL-20261222.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CTY-RIBBON-INSTALL-20261222.json",
+  "request_sha256": "a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5",
+  "resource_locks": [
+    "PATH_SCOPE:a015935cfda6c3ea"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "22d54cbb1f0c40e25fa46019823ae63b04c185d9",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-22T05:11:53Z"
+}
