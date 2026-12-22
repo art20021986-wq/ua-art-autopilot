@@ -29,9 +29,9 @@ OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Live data the install must not touch, besides the source files pinned in the plan.
 LIVE_DATA = ['.crm_publish_requests']  # crm.db is the approved write target
 # Owner's words in chat, filled in when the owner says «да».
-APPROVAL = ('owner in chat 2026-12-09 to «Дата прибытия у UA-0009, UA-0010, UA-0012: старую дату убрать, на карточке '
-            '«Автомобиль в Грузии · Дата отправления в Украину уточняется»; описания: удалить устаревшие предложения»: '
-            '«Да, все 3 машины в Грузии. Да, еще уточняются… если они устаревшие, удаляю»')
+APPROVAL = ('owner in chat 2026-12-09 05:36Z (event 55f068e3-1708-4abd-997e-7fa6cd95167e): «Да, все 3 машины в Грузии. '
+            'Да, еще уточняются 2. Ну, конечно, если они устаревшие, удаляю»; confirmed again in the coordinator chat '
+            '2026-12-22 (event: COORDINATOR_EVENT)')
 
 
 def sha(path):

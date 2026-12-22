@@ -26,6 +26,8 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'info_uk.py', 'deploymen
                                 'make_release.py', 'release_constants.py')]
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
+# The owner's «да» (quoted, with its event), filled in from the coordinator's get_event before the install.
+APPROVAL = ''
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
              'publication_fence.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'team_bot.py', 'ua_google_sitemap.py', 'ua_indexnow.py',
@@ -95,6 +97,8 @@ def launch(task, now=None, production=False):
 
 
 def install():
+    if not APPROVAL:
+        raise SystemExit('OWNER_APPROVAL_MISSING')
     task = INSTALL_TASK
     now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
     plan = json.load(open(P + 'deployment_plan.json'))
@@ -131,11 +135,10 @@ def install():
                             'gate_b_authorized': True, 'manifest_path': manifest_path, 'manifest_sha256': manifest_sha,
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
-               'description': 'Owner 2026-12-09 (audit: terms page marked uk, text Russian; owner: make it so indexing for Kyiv '
-                              'grows): video/info.html gets the Ukrainian text visitors already see in the browser, from '
+               'description': 'Owner approved (%s): video/info.html gets the Ukrainian text visitors already see in the browser, from '
                               'the site dictionary; the RU/GE buttons show the same texts as now. Only this file changes. No '
                               'CRM data change. Existing backup, bot pause, writer locks, data-preservation, rollback and '
-                              'public health checks are kept.',
+                              'public health checks are kept.' % APPROVAL,
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/index.html', 'https://www.uaart.com.ua/video/info.html',
                                  'https://www.uaart.com.ua/video/podbor.html'],
