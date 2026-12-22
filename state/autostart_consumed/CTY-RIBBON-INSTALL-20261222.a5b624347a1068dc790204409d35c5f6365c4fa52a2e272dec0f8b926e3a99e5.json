@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-22T05:10:34Z",
+  "created_at": "2026-12-22T05:05:03Z",
+  "expires_at": "2026-12-22T06:55:03Z",
+  "launch_path": "tasks/launch/AUTO-CTY-RIBBON-INSTALL-20261222-20261222T050503Z.json",
+  "launch_sha256": "1bdb9b0080f54226e5ad9abfc6699a7bcc98bbce9b67a89df64ec74fabdc12c7",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "cty-ribbon-install-20261222-20261222t050503z",
+  "nonce_reservation_path": "state/autostart_nonces/cty-ribbon-install-20261222-20261222t050503z.json",
+  "nonce_reservation_sha256": "89fa5dc7095da9906a33ea9408854028b747a24a4e29799d2c23f2d3a079d764",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CTY-RIBBON-INSTALL-20261222.production.json",
+  "production_approval_sha256": "dc66306a60c25a59ab32b57b96176a94e75968d4be20e382875a1937a1f98eff",
+  "production_required": true,
+  "request_path": "tasks/requests/CTY-RIBBON-INSTALL-20261222.json",
+  "request_sha256": "a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5",
+  "request_subject_sha256": "6e60a7e0a124cee8119ab07207b636c27f21c961cdb4cdebf8350d9b37f6f39d",
+  "run_id": "50978326163",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "887f078b6ebdcfdc60760d35803c995c841539c6",
+  "status": "CONSUMED",
+  "task_id": "CTY-RIBBON-INSTALL-20261222"
+}
