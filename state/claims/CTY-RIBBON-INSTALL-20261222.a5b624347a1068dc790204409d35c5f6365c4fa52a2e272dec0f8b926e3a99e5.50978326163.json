@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "b7445fec7c79ffaba0d3afa78c2ee811cc1d44d65d3ab0a9bd52d44a64a91723",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-22T05:14:00Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-22T05:19:20Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "50978326163",
     "task_id": "CTY-RIBBON-INSTALL-20261222",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-50978326163-a5b624347a1068dc",
   "production_transaction_path": "state/transactions/CTY-RIBBON-INSTALL-20261222.a5b624347a1068dc790204409d35c5f6365c4fa52a2e272dec0f8b926e3a99e5.50978326163.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-a015935cfda6c3ea-9d8acc988f8aeb0c",
   "receipt_path": "state/receipts/CTY-RIBBON-INSTALL-20261222.json",
   "receipt_validation_status": "PENDING",
@@ -93,5 +93,5 @@
       "cloud/cty_ribbon_001/test_release.py": "6f90b164f875477618ab7a07f445009c5307e6d5c644000a5ecdefb43077bd94"
     }
   },
-  "updated_at": "2026-12-22T05:14:00Z"
+  "updated_at": "2026-12-22T05:19:20Z"
 }
