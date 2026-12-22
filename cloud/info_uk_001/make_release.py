@@ -27,7 +27,8 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'info_uk.py', 'deploymen
 TESTS = [P + n for n in ('test_deployment.py', 'test_release.py')]
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # The owner's «да» (quoted, with its event), filled in from the coordinator's get_event before the install.
-APPROVAL = ''
+APPROVAL = ('owner in the coordinator chat 2026-12-22 14:59Z (event 675a4473-efc2-8d2d-bc65-2c5dcb8553d2, point 2 = '
+            'Картинка 1, terms page code in Ukrainian): «2.да»')
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
              'publication_fence.py', 'run_all.py', 'site_ge_inject.py',
              'start_safe.py', 'team_bot.py', 'ua_google_sitemap.py', 'ua_indexnow.py',

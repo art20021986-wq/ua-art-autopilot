@@ -31,7 +31,7 @@ LIVE_DATA = ['.crm_publish_requests']  # crm.db is the approved write target
 # Owner's words in chat, filled in when the owner says «да».
 APPROVAL = ('owner in chat 2026-12-09 05:36Z (event 55f068e3-1708-4abd-997e-7fa6cd95167e): «Да, все 3 машины в Грузии. '
             'Да, еще уточняются 2. Ну, конечно, если они устаревшие, удаляю»; confirmed again in the coordinator chat '
-            '2026-12-22 (event: COORDINATOR_EVENT)')
+            '2026-12-22 14:59Z (coordinator session event 675a4473-efc2-8d2d-bc65-2c5dcb8553d2, point 4): «4. Да»')
 
 
 def sha(path):
