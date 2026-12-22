@@ -1,0 +1,64 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/AUCTION-CLIENT-BIDS-PREFLIGHT-20261228.01b05005787bd77941aa0aa75eb962de6c3c037845762f52edc2adaf14c2eb73.json",
+  "autostart_ledger_sha256": "2aece59de0f242cc13d458005aaa37b12f85999e1dce9dc14bcdc3065680d1d6",
+  "autostart_source_commit": "451f455ed4d41782d0bbd95a4851a37404e8c3e5",
+  "created_at": "2026-12-21T18:15:51Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-21T18:22:41Z",
+  "heartbeat_at": "2026-12-21T18:22:41Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "50866528627",
+    "task_id": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261228",
+    "task_sha256": "01b05005787bd77941aa0aa75eb962de6c3c037845762f52edc2adaf14c2eb73"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-4b1a64f3d13c64f9-76b1ced26d5bf188",
+  "receipt_path": "state/receipts/AUCTION-CLIENT-BIDS-PREFLIGHT-20261228.json",
+  "receipt_sha256": "07b7cbd6de6829e274c62dea975ce6bbc71ec43af5a8471f89d95b3ef68d84dd",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/AUCTION-CLIENT-BIDS-PREFLIGHT-20261228.json",
+  "request_sha256": "01b05005787bd77941aa0aa75eb962de6c3c037845762f52edc2adaf14c2eb73",
+  "resource_locks": [
+    "PATH_SCOPE:4b1a64f3d13c64f9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "d79b9ca783fa452e45a0e0f3b807943a6f790e4a",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89485541376,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.254
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "3f92cf3397fd700c44a00b27d02203642171cb1a875d4ab170b8605910039b74",
+    "file_sha256": {
+      "cloud/auction_client_bids_001/candidate_builder.py": "4b05d3508db5e4e0e9eaf0b100b60b8dafdb278e2e8914739067a78f4d4e94a9",
+      "cloud/auction_client_bids_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/auction_client_bids_001/deployment_bootstrap.py": "aeac6e02192a003b93d7ff4c942b03aeae476d2ee175c0844aef9b31f78c8f09",
+      "cloud/auction_client_bids_001/deployment_remote.py": "61255cac5394089577acae9e4bd690b4a093bcf9cf2186c24b9b778dcef278c4",
+      "cloud/auction_client_bids_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/auction_client_bids_001/deployment_transport.py": "b8bb77dad54a6bb3264ea02c38e44a5310f3ab19d4ad559429d8626b1c02c379",
+      "cloud/auction_client_bids_001/make_release.py": "d42ecfe7b0e4ccb47c0b24faf707074b8cd9e6ba4cd7775be701db0b2de8ebeb",
+      "cloud/auction_client_bids_001/release_constants.py": "1be4ad7ae2e66845611e27816db9b708c5b39435d8a1c927ae97e7da20df5d56",
+      "cloud/auction_client_bids_001/test_client_bids.py": "c4b3f4339c9041ac4feea9c263ac7ca128581af57b395fda2c3be54e4ee0e3e3",
+      "cloud/auction_client_bids_001/test_deployment.py": "de0b153ec5037799201087b81e9a2369bd1a56bdd560fa73c2ee6504b45f582c",
+      "cloud/auction_client_bids_001/ua_auction_bids.py": "dc3d4d24cae7e516e945033938eeabb1824661e76c0d4b4fcece4c730572e0f0",
+      "cloud/auction_client_bids_001/ua_auction_clients.py": "583ed59d5dd92a1fd0b4711b7fe5e00c855a73fee544ab24da242e9e0247fcf5"
+    }
+  },
+  "updated_at": "2026-12-21T18:22:41Z"
+}
