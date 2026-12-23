@@ -1,0 +1,18 @@
+{
+    "cause": "STANDARD shadow preview reached the remote candidate build; INPUT_HASH reported the sole drift ua_auction_clients_view.py (live cf786632 vs pinned f3f1f04f). The LIVEDUMP exfil (zlib+base64 of the live module appended to the error string) did NOT arrive: deployment_remote.py:499 truncates the error to str(error)[:180], cutting off the '| LIVEDUMP ... ENDDUMP' tail. Diagnostic, not a live-work failure; nothing written to site/CRM.",
+    "claim_before_sha256": "cb4a1a197bb65e5482325c6085335acdf909c4e8f3e510ffaf13b2dd102e2e17",
+    "error": "REMOTE_PREVIEW:ValueError:INPUT_HASH:ua_auction_clients_view.py pinned=f3f1f04f live=cf786632 (LIVEDUMP truncated at 180 chars by deployment_remote:499)",
+    "failed_step": "execute / standard / execute (remote preview candidate build, LIVEDUMP diagnostic; dump truncated)",
+    "fix": "Package owner to carry the live module bytes out of the remote via a non-truncated channel (e.g. a dedicated value field returned in the preview JSON, not value['error'] which is capped at 180 chars), then re-pin to live and convert view.py to anchored idempotent insert.",
+    "owner_approval": "standing rule coordinator.md p.9 (coordinator may release a stuck STANDARD read-only preview claim that wrote nothing to site/CRM)",
+    "precedent": "state/reconciliations/AUCTION-CLIENT-BIDS-PREFLIGHT-20261223.50852259941.authenticated-evidence.json",
+    "production_required": false,
+    "production_transaction_opened": false,
+    "recorded_at": "2026-12-21T17:31:00Z",
+    "remote_mode": "preview (reads live module only; writes only throwaway copies)",
+    "retry": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261226 (coordinator-driven; non-truncated live-source channel)",
+    "run_id": "50856499399",
+    "site_or_crm_written": false,
+    "task_class": "STANDARD",
+    "task_id": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261225"
+}

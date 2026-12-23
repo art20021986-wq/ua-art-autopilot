@@ -1,0 +1,18 @@
+{
+    "cause": "Leftover STANDARD read-only shadow preview (production_required=false) stuck in BLOCKED_ROOT_CAUSE from a feature that is already installed and verified live (cabinet \u00ab\u0421\u043f\u043e\u0432\u0456\u0449\u0435\u043d\u043d\u044f\u00bb part A (\u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430 \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430 \u043d\u0430 \u0436\u0438\u0432\u043e\u043c \u0441\u0430\u0439\u0442\u0435 \u0440\u0430\u043d\u0435\u0435 21.12)). Known-background cleanup; not a live-work failure.",
+    "claim_before_sha256": "7e3d898a4d151052025aa4b4ec35b07a7fec325cec9fcad4ba5cf98329381fc0",
+    "error": "STANDARD isolated preview failed/rejected Production (shadow); see run 50697521226",
+    "failed_step": "execute (shadow preview of a since-completed feature)",
+    "fix": "None needed; feature already live. Claim released so its PATH_SCOPE/READ_ONLY lock stops blocking new previews.",
+    "owner_approval": "standing rule coordinator.md p.9 (coordinator may release a stuck STANDARD read-only preview claim that wrote nothing to site/CRM)",
+    "precedent": "state/reconciliations/AUCTION-CLIENT-BIDS-PREFLIGHT-20261221.50847611383.authenticated-evidence.json",
+    "production_required": false,
+    "production_transaction_opened": false,
+    "recorded_at": "2026-12-21T17:36:30Z",
+    "remote_mode": "preview (read-only)",
+    "retry": "none (feature already installed)",
+    "run_id": "50697521226",
+    "site_or_crm_written": false,
+    "task_class": "STANDARD",
+    "task_id": "CABNOTIFY-PREFLIGHT-20261214-R3"
+}

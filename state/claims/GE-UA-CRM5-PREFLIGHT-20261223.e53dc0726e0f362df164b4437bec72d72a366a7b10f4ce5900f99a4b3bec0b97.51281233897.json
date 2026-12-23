@@ -1,0 +1,47 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GE-UA-CRM5-PREFLIGHT-20261223.e53dc0726e0f362df164b4437bec72d72a366a7b10f4ce5900f99a4b3bec0b97.json",
+  "autostart_ledger_sha256": "19172695ad1dc8385020a3c717e9050b7e57b7bb9b28d215dadabe3ac12f85f5",
+  "autostart_source_commit": "02e3acad8bb2eda068232870e459adc2d3139d9b",
+  "created_at": "2026-12-23T08:00:59Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-23T08:08:10Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 51281233897",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "86dc8f68adad0da0"
+    }
+  ],
+  "heartbeat_at": "2026-12-23T08:00:59Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51281233897",
+    "task_id": "GE-UA-CRM5-PREFLIGHT-20261223",
+    "task_sha256": "e53dc0726e0f362df164b4437bec72d72a366a7b10f4ce5900f99a4b3bec0b97"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/GE-UA-CRM5-PREFLIGHT-20261223.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/GE-UA-CRM5-PREFLIGHT-20261223.json",
+  "request_sha256": "e53dc0726e0f362df164b4437bec72d72a366a7b10f4ce5900f99a4b3bec0b97",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "98a40de6c9ff9e5978dcc0f69016f61ed64bc1bd",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "updated_at": "2026-12-23T08:08:10Z"
+}

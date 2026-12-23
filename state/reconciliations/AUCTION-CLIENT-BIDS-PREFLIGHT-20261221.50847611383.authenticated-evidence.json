@@ -1,0 +1,18 @@
+{
+    "cause": "STANDARD shadow preview (production_required=false) failed because the live PythonAnywhere module ua_auction_clients_view.py had drifted from the package's pinned baseline (pin f3f1f04f..., taken from auction_no_deposit_001 copy); the INPUT_HASH guard rejected the stale baseline during the remote candidate build. Non-transient baseline drift, not a live-work failure.",
+    "claim_before_sha256": "353a7098569692a5ae2704eca451ae51da61e56ac2fe2275673138e0c4b54b8a",
+    "error": "REMOTE_PREVIEW:ValueError:INPUT_HASH:ua_auction_clients_view.py; ExecutionContractError CONTROLLER_FAILED:1",
+    "failed_step": "execute / standard / execute (remote preview candidate build)",
+    "fix": "Diagnostic rebuild: candidate_builder.build() upgraded to list ALL drifted modules at once (name pinned=.. live=..); retry preview AUCTION-CLIENT-BIDS-PREFLIGHT-20261222 launched to collect live sha, then package owner re-pins onto live and ships -20261223.",
+    "owner_approval": "standing rule coordinator.md p.9 (coordinator may release a stuck STANDARD read-only preview claim that wrote nothing to site/CRM)",
+    "precedent": "state/reconciliations/CABNOTIFYB-PREFLIGHT-20261214.50815158319.authenticated-evidence.json",
+    "production_required": false,
+    "production_transaction_opened": false,
+    "recorded_at": "2026-12-21T16:55:00Z",
+    "remote_mode": "preview (reads live modules only; writes only throwaway copies)",
+    "retry": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261222 (coordinator-driven diagnostic preview; install gated on owner live yes)",
+    "run_id": "50847611383",
+    "site_or_crm_written": false,
+    "task_class": "STANDARD",
+    "task_id": "AUCTION-CLIENT-BIDS-PREFLIGHT-20261221"
+}
