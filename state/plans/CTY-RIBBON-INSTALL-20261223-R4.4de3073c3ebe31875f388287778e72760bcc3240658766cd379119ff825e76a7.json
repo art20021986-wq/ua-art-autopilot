@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CTY-RIBBON-INSTALL-20261223-R4.4de3073c3ebe31875f388287778e72760bcc3240658766cd379119ff825e76a7.json",
+  "autostart_ledger_sha256": "671792b916e3b13bf0836669328e0b07ec2925d660484128701e2e370ccb20a0",
+  "autostart_source_commit": "dd8a887835da41c426589cccc0e6429ebaee052a",
+  "created_at": "2026-12-23T02:41:45Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51229954754",
+    "task_id": "CTY-RIBBON-INSTALL-20261223-R4",
+    "task_sha256": "4de3073c3ebe31875f388287778e72760bcc3240658766cd379119ff825e76a7"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-a015935cfda6c3ea-9d8acc988f8aeb0c",
+  "request_path": "tasks/requests/CTY-RIBBON-INSTALL-20261223-R4.json",
+  "resource_locks": [
+    "PATH_SCOPE:a015935cfda6c3ea"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
