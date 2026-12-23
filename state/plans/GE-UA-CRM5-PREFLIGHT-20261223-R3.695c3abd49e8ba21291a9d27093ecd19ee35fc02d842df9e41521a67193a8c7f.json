@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/GE-UA-CRM5-PREFLIGHT-20261223-R3.695c3abd49e8ba21291a9d27093ecd19ee35fc02d842df9e41521a67193a8c7f.json",
+  "autostart_ledger_sha256": "c48da76b93fa8e5fe67ee721e79309dfe8e92a73cb9404b67fa57fa4d84e7f85",
+  "autostart_source_commit": "9ca25e7b798de603cda65f535e0cdb38baa21ab6",
+  "created_at": "2026-12-23T10:26:32Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51308674717",
+    "task_id": "GE-UA-CRM5-PREFLIGHT-20261223-R3",
+    "task_sha256": "695c3abd49e8ba21291a9d27093ecd19ee35fc02d842df9e41521a67193a8c7f"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/GE-UA-CRM5-PREFLIGHT-20261223-R3.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
