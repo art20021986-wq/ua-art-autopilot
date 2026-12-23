@@ -25,11 +25,13 @@ BID_LIMIT_MAX = 1000  # a per-client daily cap on bids; 0 = no own cap (only the
 SCHEMA = '''CREATE TABLE IF NOT EXISTS clients (
     phone TEXT PRIMARY KEY, surname TEXT NOT NULL, name TEXT NOT NULL, email TEXT NOT NULL, city TEXT NOT NULL,
     deposit_usd INTEGER NOT NULL, salt BLOB NOT NULL, password_hash BLOB NOT NULL, blocked INTEGER NOT NULL DEFAULT 0,
-    bids_blocked INTEGER NOT NULL DEFAULT 0, bid_limit INTEGER NOT NULL DEFAULT 0,
+    bids_blocked INTEGER NOT NULL DEFAULT 1, bid_limit INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL, created_by INTEGER NOT NULL, updated_at TEXT NOT NULL)'''
 # Columns added after the first clients.db (AUCTION-CLIENT-BIDS-001, owner 2026-12-19): «может ставить / не может»
-# (bids_blocked, separate from the full block) and a per-client day limit on bids (bid_limit). Additive, default off.
-ADDED = (('bids_blocked', 'INTEGER NOT NULL DEFAULT 0'), ('bid_limit', 'INTEGER NOT NULL DEFAULT 0'))
+# (bids_blocked, separate from the full block) and a per-client day limit on bids (bid_limit). Additive.
+# Owner rule (2026-12-23): bids are CLOSED for every client by default (bids_blocked DEFAULT 1); the owner opens
+# them per client through the Telegram card («✅ Разрешить ставки»). Existing clients migrate to closed as well.
+ADDED = (('bids_blocked', 'INTEGER NOT NULL DEFAULT 1'), ('bid_limit', 'INTEGER NOT NULL DEFAULT 0'))
 PUBLIC = ('phone', 'surname', 'name', 'email', 'city', 'deposit_usd', 'blocked', 'bids_blocked', 'bid_limit',
           'created_at', 'created_by')
 

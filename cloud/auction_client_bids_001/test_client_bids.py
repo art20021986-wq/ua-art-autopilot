@@ -49,11 +49,12 @@ class ClientsStoreTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.db = Path(self.tmp.name) / 'clients.db'
 
-    def test_public_has_new_fields_default_off(self):
+    def test_public_has_new_fields_bids_closed_by_default(self):
+        """Owner rule (2026-12-23): a new client has bids CLOSED by default (bids_blocked=1); no own limit."""
         client, _ = _make_client(self.db)
         self.assertIn('bids_blocked', client)
         self.assertIn('bid_limit', client)
-        self.assertEqual(client['bids_blocked'], 0)
+        self.assertEqual(client['bids_blocked'], 1)
         self.assertEqual(client['bid_limit'], 0)
 
     def test_set_bids_blocked_toggles(self):
@@ -94,7 +95,7 @@ class ClientsStoreTests(unittest.TestCase):
                 "INSERT INTO clients VALUES ('+380991112233','P','I','i@e.com','Киев',1000,x'00',x'00',0,"
                 "'2026-01-01T00:00:00+00:00',7,'2026-01-01T00:00:00+00:00')")
         client = store.get('+380991112233', db=old)  # _connect migrates here
-        self.assertEqual(client['bids_blocked'], 0)
+        self.assertEqual(client['bids_blocked'], 1)  # Variant A: existing clients migrate to bids-closed
         self.assertEqual(client['bid_limit'], 0)
         with sqlite3.connect(old) as probe:
             columns = {row[1] for row in probe.execute('PRAGMA table_info(clients)')}
