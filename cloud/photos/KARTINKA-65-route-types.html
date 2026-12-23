@@ -1,0 +1,173 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{background:#efe7df;color:#1f0610;padding:26px 30px 30px;width:1500px}
+.kn{text-align:center;font-weight:900;letter-spacing:.14em;color:#5e1230;font-size:22px;margin:2px 0 4px}
+.kn small{display:block;font-size:13px;font-weight:700;color:#7a4a00;letter-spacing:.04em;margin-top:4px}
+.sub{text-align:center;font-size:13.5px;color:#4a2a34;margin:6px 0 18px;line-height:1.5}
+.wrap{display:flex;gap:20px;align-items:flex-start;justify-content:center}
+.col{display:flex;flex-direction:column}
+.cap{font-size:12.5px;color:#5e1230;letter-spacing:.06em;text-transform:uppercase;font-weight:800;margin:0 0 9px 6px}
+.cap b{color:#1f0610}
+/* ── phone frames ── */
+.ph{width:420px;background:#0B1524;border:1px solid #2a3b55;border-radius:28px;padding:15px 15px 18px;color:#e8edf5}
+.cxp{width:420px;background:#f7f2ec;border:1px solid #c9b3ba;border-radius:28px;padding:16px 15px 18px;color:#1f0610;position:relative}
+.cxp:before{content:"";position:absolute;inset:6px;border:1px solid #e2d3d8;border-radius:23px;pointer-events:none}
+/* top bars */
+.top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #1c2f4a}
+.ua{width:40px;height:40px;border-radius:10px;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.brand{font-weight:900;letter-spacing:.12em;color:#f2c867;font-size:12.5px}.brand small{display:block;font-size:8px;color:#9fb0c8;letter-spacing:.15em;margin-top:2px}
+.role{margin-left:auto;border:1px solid #2a3b55;border-radius:10px;padding:5px 9px;font-size:11px;color:#9fb0c8}.role b{color:#f2c867}
+.cxt{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2d3d8}
+.wm{width:40px;height:40px;border-radius:10px;background:#5e1230;color:#f7f2ec;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:17px}
+.cbrand{font-family:Georgia,serif;font-weight:700;letter-spacing:.16em;font-size:14px;color:#5e1230}.cbrand small{display:block;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:8px;letter-spacing:.32em;color:#4a2a34;margin-top:3px}
+.crole{margin-left:auto;font-size:11px;color:#4a2a34;border:1px solid #c9b3ba;border-radius:10px;padding:5px 9px}.crole b{color:#5e1230}
+h1{font-size:21px;font-weight:850;margin:13px 0 3px}
+.ch1{font-family:Georgia,serif;font-size:21px;font-weight:700;margin:13px 0 3px;color:#1f0610}
+.lead{font-size:12px;color:#9fb0c8;line-height:1.5;margin-bottom:4px}
+.clead{font-size:12px;color:#4a2a34;line-height:1.5;margin-bottom:4px}
+/* step label */
+.stp{display:flex;align-items:center;gap:8px;margin:15px 0 8px}
+.stp b{width:26px;height:26px;border-radius:50%;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.stp span{font-size:13.5px;font-weight:800;letter-spacing:.02em;color:#e8edf5}
+/* type tiles (manager) */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:2px solid #2a3b55;background:#13233a;border-radius:16px;padding:13px 11px 12px;text-align:center}
+.tile.on{border-color:#f2b544;background:linear-gradient(180deg,rgba(242,181,68,.18),#13233a 75%);box-shadow:0 0 0 1px #f2b544}
+.tile .ic{font-size:30px;line-height:1}
+.tile h5{font-size:14px;font-weight:850;margin:7px 0 3px;color:#fff}
+.tile p{font-size:11px;color:#c7d3e4;line-height:1.4}
+.tile .mk{display:inline-block;margin-top:7px;font-size:10px;font-weight:900;letter-spacing:.05em;color:#06240f;background:#4ade80;border-radius:7px;padding:3px 8px}
+.tile.off{opacity:.9}
+.tile.off .mk{color:#9fb0c8;background:transparent;border:1px solid #2a3b55}
+/* port selects */
+.fl{font-size:11px;color:#f2c867;letter-spacing:.08em;text-transform:uppercase;font-weight:800;margin:12px 0 5px}
+.sel{display:flex;align-items:center;justify-content:space-between;background:#0f1d31;border:1px solid #2a3b55;border-radius:12px;padding:12px 13px;font-size:14px;color:#fff;font-weight:700}
+.sel .av{color:#f2c867;font-size:13px}
+.opt{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap}
+.opt span{border:1px solid #2a3b55;border-radius:9px;padding:6px 11px;font-size:12px;color:#c7d3e4}
+.opt span.on{border-color:#f2b544;color:#f2c867;background:rgba(242,181,68,.12);font-weight:800}
+.arrow{text-align:center;color:#4ade80;font-size:15px;font-weight:800;margin:8px 0 2px}
+/* resulting chain (manager) */
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:rgba(255,255,255,.04);border:1px solid #2a3b55;border-radius:12px;padding:11px 12px;margin-top:14px}
+.chain .c{font-size:12px;color:#e8edf5;font-weight:700}
+.chain i{font-style:normal;color:#f2c867;font-weight:900}
+.btn{text-align:center;background:linear-gradient(#f2c867,#f2b544);color:#0B1524;font-weight:850;border-radius:12px;padding:12px;font-size:14.5px;margin-top:14px}
+.hintb{font-size:11.5px;color:#fcd34d;background:rgba(242,181,68,.08);border-left:3px solid #f2b544;border-radius:6px;padding:8px 10px;margin-top:11px;line-height:1.5}
+/* container variant inset */
+.alt{border:1px dashed #2a3b55;border-radius:14px;padding:11px 12px;margin-top:14px}
+.alt .ah{font-size:12px;font-weight:800;color:#6ab3f3;margin-bottom:9px}
+/* client cabinet */
+.who{font-size:12.5px;color:#4a2a34;background:#fff;border:1px solid #d9c3ca;border-radius:14px;padding:11px 12px;margin-top:11px}.who b{font-size:14.5px;color:#1f0610}
+.card{margin-top:12px;border:1px solid #d9c3ca;border-radius:16px;padding:13px;background:#fff}
+.chip{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.07em;color:#fff;background:#5e1230;border-radius:7px;padding:4px 10px}
+.card h3{font-family:Georgia,serif;font-size:18px;margin:9px 0 3px;color:#1f0610}
+.card .rt{font-size:13.5px;font-weight:800;color:#5e1230;margin:4px 0 2px}
+.kk{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#5e1230;font-weight:800;margin:10px 0 7px}
+.stg{list-style:none;font-size:12.5px;line-height:1.95;color:#2a0d18}
+.stg li{padding-left:22px;position:relative}
+.stg li:before{content:"•";position:absolute;left:4px;color:#8a5a68;font-size:16px;top:-1px}
+.stg li.done:before{content:"✓";color:#15803d;font-weight:900;font-size:12px;left:3px}
+.stg li.now{font-weight:800;color:#5e1230}.stg li.now:before{content:"➤";color:#5e1230;font-size:11px;left:4px}
+.pr2{display:flex;justify-content:space-between;font-size:12.5px;margin-top:11px;padding-top:9px;border-top:1px solid #e2d3d8}.pr2 b{font-size:14px;color:#5e1230}
+/* questions panel */
+.qp{width:360px;background:#fff;border:2px solid #b91c1c;border-radius:18px;padding:15px 15px 16px}
+.qp h4{font-size:15px;font-weight:900;color:#b91c1c;margin-bottom:4px}
+.qp .note{font-size:11.5px;color:#6b5a60;margin-bottom:11px;line-height:1.45}
+.q{font-size:12.5px;color:#2a0d18;line-height:1.5;padding:10px 0;border-top:1px solid #f0e6e9}
+.q b{color:#b91c1c}
+.q:first-of-type{border-top:0}
+.foot{text-align:center;font-weight:900;letter-spacing:.14em;color:#5e1230;font-size:22px;margin-top:22px}
+</style></head>
+<body>
+<div class="kn">Картинка 65<small>Логистика · менеджер выбирает клиенту ТИП маршрута — черновик на утверждение</small></div>
+<div class="sub">Только два типа: <b>КОНТЕЙНЕРОВОЗ</b> и <b>РОРО (паром)</b>. «Автовоза» нет. Менеджер выбирает тип → порт отправления и порт прибытия. Клиент видит готовый маршрут в своём кабинете.</div>
+
+<div class="wrap">
+
+  <!-- MANAGER PHONE -->
+  <div class="col">
+    <div class="cap">Рабочая страница менеджера · <b>logistika_work.html</b></div>
+    <div class="ph">
+      <div class="top">
+        <div class="ua">GE</div>
+        <div class="brand">GE→UA ЛОГИСТИКА<small>КАБИНЕТ МЕНЕДЖЕРА</small></div>
+        <div class="role">роль: <b>менеджер</b></div>
+      </div>
+      <h1>Маршрут для клиента</h1>
+      <div class="lead">Клиент: <b style="color:#fff">Иван П. · Toyota Camry</b> · заявка № 014</div>
+
+      <div class="stp"><b>1</b><span>Тип перевозки</span></div>
+      <div class="pair">
+        <div class="tile off"><div class="ic">🚢</div><h5>Контейнеровоз</h5><p>морской контейнер<br>порт → порт</p><span class="mk">выбрать</span></div>
+        <div class="tile on"><div class="ic">⛴</div><h5>РОРО (паром)</h5><p>паром из Грузии<br>в Европу</p><span class="mk">✓ выбрано</span></div>
+      </div>
+
+      <div class="stp"><b>2</b><span>Порты маршрута · РОРО</span></div>
+      <div class="fl">Порт отправления · Грузия</div>
+      <div class="sel">Поти <span class="av">▾</span></div>
+      <div class="opt"><span class="on">Поти</span><span>Батуми</span></div>
+      <div class="arrow">⛴ ↓</div>
+      <div class="fl">Порт прибытия · Европа</div>
+      <div class="sel">Констанца <span class="av">▾</span></div>
+      <div class="opt"><span class="on">Констанца</span><span>Варна</span></div>
+
+      <div class="chain"><span class="c">Маршрут:</span><span class="c">⛴ РОРО</span><i>·</i><span class="c">Поти</span><i>→</i><span class="c">Констанца</span></div>
+      <div class="btn">Сохранить маршрут клиенту</div>
+      <div class="hintb">Для <b>Контейнеровоза</b> — те же два поля: порт отправления и порт прибытия (см. ниже).</div>
+
+      <div class="alt">
+        <div class="ah">🚢 Если выбран КОНТЕЙНЕРОВОЗ — так же два порта:</div>
+        <div class="fl" style="color:#6ab3f3">Порт отправления</div>
+        <div class="sel">Порт отправления <span class="av" style="color:#6ab3f3">▾</span></div>
+        <div class="arrow" style="color:#6ab3f3">🚢 ↓</div>
+        <div class="fl" style="color:#6ab3f3">Порт прибытия</div>
+        <div class="sel">Порт прибытия <span class="av" style="color:#6ab3f3">▾</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT PHONE -->
+  <div class="col">
+    <div class="cap">Кабинет клиента · <b>logistika.html</b></div>
+    <div class="cxp">
+      <div class="cxt">
+        <div class="wm">C</div>
+        <div class="cbrand">CARIX<small>КАБІНЕТ ЛОГІСТИКИ</small></div>
+        <div class="crole">мова: <b>UA</b></div>
+      </div>
+      <div class="ch1">Ваш маршрут</div>
+      <div class="who">Доставка: <b>Toyota Camry</b> · заявка № 014</div>
+
+      <div class="card">
+        <span class="chip">⛴ РОРО · ПАРОМ</span>
+        <h3>Поті → Констанца</h3>
+        <div class="rt">Тип: поромна перевезення (РОРО)</div>
+        <div class="kk">Етапи маршруту</div>
+        <ul class="stg">
+          <li class="done">Авто прийнято · Грузія</li>
+          <li class="done">Порт Поті · завантаження</li>
+          <li class="now">Паром Поті → Констанца</li>
+          <li>Констанца · вивантаження</li>
+          <li>Доставка по маршруту клієнта</li>
+        </ul>
+        <div class="pr2"><span>Статус</span><b>у дорозі</b></div>
+      </div>
+      <div class="clead" style="margin-top:12px">Клієнт бачить тип і порти так, як менеджер обрав. Текст кабінету — українською, як зараз.</div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS PANEL -->
+  <div class="qp">
+    <h4>Уточнить у владельца</h4>
+    <div class="note">Эти места надиктованы голосом и неясны — я не додумываю, показываю базовый вариант. Поправьте по пунктам:</div>
+    <div class="q"><b>1.</b> «До 2 паромов» — что это значит? Бывает маршрут с <b>двумя паромами</b> (пересадка), например Поти→Варна→Констанца? Нужно ли поле для второго парома?</div>
+    <div class="q"><b>2.</b> «Правки для клиента» — что именно клиент <b>видит/может менять</b> в маршруте, или это только просмотр?</div>
+    <div class="q"><b>3.</b> Контейнеровоз — какие порты в списках «откуда» и «куда»? (Поти/Батуми → Одесса/Констанца/Варна?)</div>
+    <div class="q"><b>4.</b> РОРО: прибытие только Констанца и Варна, отправление только Поти и Батуми — верно?</div>
+    <div class="q"><b>5.</b> Этапы маршрута для разных типов — одинаковые или свои у каждого?</div>
+  </div>
+
+</div>
+<div class="foot">Картинка 65</div>
+</body></html>
