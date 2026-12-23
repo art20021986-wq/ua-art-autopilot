@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "ca71ef5f079f6304"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-23T16:50:06Z",
+      "class": "UNKNOWN",
+      "message": "R3 preview run 51308674717 failed on PA HTTP_403 (always_on slot limit, since cleared); terminal-close stale claim holding CRM_DB lock so R4 can proceed",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "517468a611c3ecee"
     }
   ],
   "heartbeat_at": "2026-12-23T10:26:32Z",
@@ -42,6 +51,6 @@
   "source_commit": "04c107b2d3d58d847c44ef71a63f403e1dd4174d",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-23T10:28:06Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-23T16:50:06Z"
 }
