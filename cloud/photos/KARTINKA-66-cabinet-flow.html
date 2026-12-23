@@ -1,141 +1,135 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,"Segoe UI",Arial,sans-serif}
-body{background:#efe7df;color:#1f0610;padding:26px 30px 30px;width:1560px}
+body{background:#efe7df;color:#1f0610;padding:26px 30px 30px;width:1760px}
 .kn{text-align:center;font-weight:900;letter-spacing:.14em;color:#5e1230;font-size:22px;margin:2px 0 4px}
 .kn small{display:block;font-size:13px;font-weight:700;color:#7a4a00;letter-spacing:.03em;margin-top:4px}
-.sub{text-align:center;font-size:13.5px;color:#4a2a34;margin:6px 0 20px;line-height:1.5}
-.wrap{display:flex;gap:26px;align-items:flex-start;justify-content:center}
-.colh{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;margin:0 0 11px 4px}
-.colh.bad{color:#9a4d2e}.colh.good{color:#15803d}
-/* phone (client cabinet theme) */
-.ph{background:#f7f2ec;border:1px solid #c9b3ba;border-radius:26px;padding:15px 14px 16px;color:#1f0610;position:relative}
+.sub{text-align:center;font-size:13.5px;color:#4a2a34;margin:6px auto 20px;line-height:1.55;max-width:1360px}
+.wrap{display:flex;gap:22px;align-items:flex-start;justify-content:center}
+.colh{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:800;margin:0 0 10px 4px;color:#5e1230}
+.colh.good{color:#15803d}
+.ph{background:#f7f2ec;border:1px solid #c9b3ba;border-radius:26px;padding:15px 14px 16px;color:#1f0610;position:relative;width:360px}
 .ph:before{content:"";position:absolute;inset:6px;border:1px solid #e2d3d8;border-radius:21px;pointer-events:none}
-.sm{width:300px}
-.big{width:420px}
 .top{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #e2d3d8}
 .wm{width:34px;height:34px;border-radius:9px;background:#5e1230;color:#f7f2ec;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:15px}
 .brand{font-family:Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:12px;color:#5e1230}
 .brand small{display:block;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:7px;letter-spacing:.26em;color:#4a2a34;margin-top:2px}
 .lang{margin-left:auto;font-size:10px;color:#4a2a34;border:1px solid #c9b3ba;border-radius:8px;padding:3px 7px}.lang b{color:#5e1230}
-.step{font-size:11px;font-weight:800;color:#9a4d2e;background:#f4 e8e2;margin:10px 0 2px}
 .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.03em;border-radius:7px;padding:4px 9px;margin:11px 0 2px}
-.badge.b{background:#f4e3d8;color:#9a4d2e;border:1px solid #e3c3ad}
 .badge.g{background:#e3f2e7;color:#15803d;border:1px solid #bfe3c8}
-h1{font-family:Georgia,serif;font-size:20px;font-weight:700;margin:11px 0 3px}
-h1.sm2{font-size:15px}
-.hi{font-family:Georgia,serif;font-size:17px;font-weight:700;margin:10px 0 2px}
+.badge.v{background:#f4e8ec;color:#5e1230;border:1px solid #e0c3cd}
+.bk{font-size:11.5px;color:#5e1230;font-weight:800;margin:4px 0 2px;position:relative}
+.bk .tag{position:absolute;right:0;top:-1px;font-size:9px;font-weight:800;color:#15803d;background:#e3f2e7;border:1px solid #bfe3c8;border-radius:6px;padding:1px 6px}
+h1{font-family:Georgia,serif;font-size:19px;font-weight:700;margin:9px 0 3px}
 .muted{font-size:11px;color:#6b5a60;margin-bottom:6px}
-/* cabinet pieces */
-.note{background:#fff;border:1px solid #d9c3ca;border-radius:12px;padding:8px 10px;font-size:11px;color:#4a2a34;margin-top:8px}
-.carcard{background:#fff;border:1px solid #d9c3ca;border-radius:12px;padding:9px 10px;margin-top:8px;font-size:11.5px}
-.carcard b{color:#1f0610}
-.chip{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:#5e1230;border-radius:6px;padding:3px 7px}
-.btnP{text-align:center;font-weight:800;font-size:13.5px;border-radius:11px;padding:11px;color:#fff;background:linear-gradient(180deg,#8a1f47,#5e1230);margin-top:10px}
-.btnP.hl{box-shadow:0 0 0 3px rgba(242,181,68,.55);position:relative}
-.btnP.hl:after{content:"нажать, чтобы открыть форму";position:absolute;right:-6px;top:-20px;font-size:9.5px;color:#9a4d2e;font-weight:700;background:#fff;border:1px solid #e3c3ad;border-radius:6px;padding:2px 6px;white-space:nowrap}
-.btnO{text-align:center;font-weight:800;font-size:12.5px;border-radius:10px;padding:9px;color:#5e1230;background:#fff;border:1.5px solid #5e1230;margin-top:8px}
-/* form fields */
-.bk{font-size:11px;color:#5e1230;font-weight:700;margin-bottom:6px}
-.lab{font-size:11px;color:#5e1230;font-weight:700;margin:10px 0 4px}
-.inp{background:#fff;border:1px solid #c9b3ba;border-radius:10px;padding:10px 11px;font-size:12.5px;color:#1f0610}
+.lab{font-size:11px;color:#5e1230;font-weight:700;margin:9px 0 4px}
+.auto{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.05em;color:#15803d;background:#e3f2e7;border:1px solid #bfe3c8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.inp{background:#fff;border:1px solid #c9b3ba;border-radius:10px;padding:9px 11px;font-size:12px;color:#1f0610}
 .inp.ph2{color:#9a8088}
-.inp.pick{display:flex;align-items:center;justify-content:space-between}
-.inp.pick .av{color:#5e1230;font-weight:800}
-.auto{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.06em;color:#15803d;background:#e3f2e7;border:1px solid #bfe3c8;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.inp.pick{display:flex;align-items:center;justify-content:space-between}.inp.pick .av{color:#5e1230;font-weight:800}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{border:1px solid #c9b3ba;border-radius:9px;padding:6px 11px;font-size:11.5px;color:#4a2a34}
 .chips span.on{border-color:#5e1230;color:#5e1230;background:#f4e8ec;font-weight:800}
 .pricen{font-size:10.5px;color:#4a2a34;background:#faf3ef;border:1px solid #ecd9cf;border-radius:8px;padding:7px 9px;margin-top:10px;line-height:1.4}
-.arrowcol{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:center;color:#9a4d2e}
-.arrowcol .a{font-size:30px;line-height:1}
-.arrowcol small{font-size:10px;font-weight:700;margin-top:3px}
-.vs{align-self:center;font-weight:900;color:#9a4d2e;font-size:16px;padding:0 2px}
-/* questions */
+.btnP{text-align:center;font-weight:800;font-size:13.5px;border-radius:11px;padding:11px;color:#fff;background:linear-gradient(180deg,#8a1f47,#5e1230);margin-top:11px}
+.btnO{text-align:center;font-weight:800;font-size:12.5px;border-radius:10px;padding:9px;color:#5e1230;background:#fff;border:1.5px solid #5e1230;margin-top:9px}
+.cap{font-size:10px;color:#9a4d2e;font-weight:700;margin:5px 2px 0;text-align:center}
+.empty{background:#fff;border:1px dashed #cbb0b8;border-radius:14px;padding:20px 14px;text-align:center;margin-top:12px}
+.empty .ic{font-size:26px}
+.empty .t{font-weight:800;font-size:13.5px;color:#5e1230;margin-top:7px}
+.empty .s{font-size:11px;color:#6b5a60;margin-top:5px;line-height:1.45}
+.carcard{background:#fff;border:1px solid #d9c3ca;border-radius:12px;padding:9px 11px;margin-top:11px;font-size:12px}
+.carcard b{color:#1f0610}.carcard .rt{font-size:10.5px;color:#9a4d2e;font-weight:700;margin-top:2px}
+.steps{margin-top:14px;padding:2px 2px 2px 4px}
+.stp{display:flex;gap:13px;align-items:flex-start;position:relative;min-height:84px}
+.stp:last-child{min-height:34px}
+.stp .dot{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;z-index:1}
+.stp.done .dot{background:#15803d;color:#fff}
+.stp.act .dot{background:#5e1230;color:#fff;box-shadow:0 0 0 5px rgba(94,18,48,.16)}
+.stp.wait .dot{background:#fff;border:2px solid #c9b3ba;color:#b49aa2}
+.stp .line{position:absolute;left:14px;top:30px;height:54px;width:2px;z-index:0;background:#d9c3ca}
+.stp.done .line{background:#15803d}
+.stp .txt{padding-top:3px}
+.stp .txt .t{font-weight:800;font-size:14px;color:#1f0610}
+.stp.wait .txt .t{color:#9a8088}
+.stp .txt .s{font-size:11.5px;color:#6b5a60;margin-top:3px}
+.stp.act .txt .s{color:#5e1230;font-weight:700}
 .qp{width:330px;background:#fff;border:2px solid #b91c1c;border-radius:18px;padding:15px 15px 16px}
 .qp h4{font-size:15px;font-weight:900;color:#b91c1c;margin-bottom:4px}
 .qp .n{font-size:11px;color:#6b5a60;margin-bottom:11px;line-height:1.45}
 .q{font-size:12px;color:#2a0d18;line-height:1.5;padding:10px 0;border-top:1px solid #f0e6e9}
 .q:first-of-type{border-top:0}.q b{color:#b91c1c}
+.ok{font-size:11.5px;color:#15803d;background:#e9f5ec;border:1px solid #bfe3c8;border-radius:9px;padding:8px 10px;margin-top:12px;line-height:1.45}
 .foot{text-align:center;font-weight:900;letter-spacing:.14em;color:#5e1230;font-size:22px;margin-top:22px}
 </style></head>
 <body>
-<div class="kn">Картинка 66<small>Логистика · клиент открывает «Оформить заявку» сразу — черновик на утверждение</small></div>
-<div class="sub">Сейчас при входе в «Мультимодальную доставку» клиент видит промежуточный экран «Мой кабинет» и только по кнопке попадает на форму.<br>Предлагаю: форма «Оформить заявку» открывается сразу, а свои доставки — по ссылке сверху. Меньше лишних шагов.</div>
+<div class="kn">Картинка 66<small>Логистика · клиент: форма одразу + отслеживание всегда на виду — доработка на утверждение</small></div>
+<div class="sub">Форма «Оформити заявку» открывается сразу при входе. Вход «Мої доставки» (отслеживание) виден всегда — даже когда доставок нет (это важно: клиент видит, что отследить можно).<br>Пока заявок нет — вверху сообщение «Заявки на перевезення авто ще немає». Когда заявка есть — маршрут показан как 3 крупных этапа с большими промежутками (логическое продвижение до завершения).</div>
 
 <div class="wrap">
 
-  <!-- CURRENT: 2 steps -->
   <div>
-    <div class="colh bad">Сейчас · 2 шага</div>
-    <div style="display:flex;gap:14px;align-items:flex-start">
-      <div class="ph sm">
-        <div class="top"><div class="wm">C</div><div class="brand">CARIX<small>КАБІНЕТ ЛОГІСТИКИ</small></div><div class="lang">UA</div></div>
-        <div class="badge b">ШАГ 1 · промежуточный экран</div>
-        <div class="hi">Мій кабінет</div>
-        <div class="muted">Доставка з Грузії в Україну</div>
-        <div class="note">🔔 Сповіщень поки немає</div>
-        <div class="carcard"><span class="chip">немає авто</span><br><br>Поки немає авто в доставці. Оформіть доставку — менеджер зв'яжеться.</div>
-        <div class="btnP hl">📝 Оформити доставку</div>
-        <div class="btnO">📍 Відстежити маршрут</div>
-      </div>
-      <div class="arrowcol"><div class="a">→</div><small>1 лишний<br>тап</small></div>
-      <div class="ph sm">
-        <div class="top"><div class="wm">C</div><div class="brand">CARIX<small>КАБІНЕТ ЛОГІСТИКИ</small></div><div class="lang">UA</div></div>
-        <div class="badge b">ШАГ 2 · только теперь форма</div>
-        <div class="bk">‹ Мої авто</div>
-        <h1 class="sm2">Оформити доставку</h1>
-        <div class="lab">Авто: марка, модель, рік</div>
-        <div class="inp ph2">Напр. Toyota Camry 2019</div>
-        <div class="lab">VIN (17 знаків)</div>
-        <div class="inp ph2">—</div>
-        <div class="lab">Звідки забрати</div>
-        <div class="chips"><span class="on">Поті</span><span>Батумі</span><span>Руставі</span></div>
-        <div class="btnP" style="margin-top:12px">📝 Надіслати заявку</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="vs">→</div>
-
-  <!-- PROPOSED: 1 step -->
-  <div>
-    <div class="colh good">Предлагаю · 1 шаг — форма сразу</div>
-    <div class="ph big">
+    <div class="colh good">1 · Форма одразу при вході</div>
+    <div class="ph">
       <div class="top"><div class="wm">C</div><div class="brand">CARIX<small>КАБІНЕТ ЛОГІСТИКИ</small></div><div class="lang">мова: <b>UA</b></div></div>
-      <div class="badge g">ОТКРЫВАЕТСЯ СРАЗУ ПРИ ВХОДЕ</div>
-      <div class="bk">‹ Мої доставки (2)</div>
+      <div class="badge g">ВІДКРИВАЄТЬСЯ ОДРАЗУ</div>
+      <div class="bk">‹ Мої доставки<span class="tag">завжди на виду</span></div>
       <h1>Оформити заявку</h1>
       <div class="muted">Заповніть дані — менеджер зв'яжеться з вами</div>
-
       <div class="lab">Авто<span class="auto">автопідказка</span></div>
-      <div class="row3">
-        <div class="inp pick">Марка <span class="av">▾</span></div>
-        <div class="inp pick">Модель <span class="av">▾</span></div>
-        <div class="inp pick">Рік <span class="av">▾</span></div>
-      </div>
-      <div class="lab">VIN (17 знаків)</div>
-      <div class="inp ph2">Напр. JT1BF…</div>
-      <div class="lab">Звідки забрати</div>
-      <div class="chips"><span class="on">Поті</span><span>Батумі</span><span>Руставі</span></div>
-      <div class="lab">Куди доставити</div>
-      <div class="chips"><span class="on">Одеса</span><span>Київ</span></div>
-      <div class="lab">Коментар (необов'язково)</div>
-      <div class="inp ph2">…</div>
-      <div class="pricen">Вартість до Одеси · з брокером: 1 700 $ (50/50 — 850 $). Термін ≈ 13–19 днів.</div>
+      <div class="row3"><div class="inp pick">Марка <span class="av">▾</span></div><div class="inp pick">Модель <span class="av">▾</span></div><div class="inp pick">Рік <span class="av">▾</span></div></div>
+      <div class="lab">VIN (17 знаків)</div><div class="inp ph2">Напр. JT1BF…</div>
+      <div class="lab">Звідки забрати</div><div class="chips"><span class="on">Поті</span><span>Батумі</span><span>Руставі</span></div>
+      <div class="lab">Куди доставити</div><div class="chips"><span class="on">Одеса</span><span>Київ</span></div>
+      <div class="lab">Коментар (необов'язково)</div><div class="inp ph2">…</div>
+      <div class="pricen">Вартість до Одеси · з брокером: 1 700 $ (50/50 — 850 $). ≈ 13–19 днів.</div>
       <div class="btnP">📝 Оформити заявку</div>
+    </div>
+    <div class="cap">вход «Мої доставки» — всегда сверху</div>
+  </div>
+
+  <div>
+    <div class="colh">2 · Відстеження — ще порожньо</div>
+    <div class="ph">
+      <div class="top"><div class="wm">C</div><div class="brand">CARIX<small>КАБІНЕТ ЛОГІСТИКИ</small></div><div class="lang">UA</div></div>
+      <div class="badge v">📍 МОЇ ДОСТАВКИ · ВІДСТЕЖЕННЯ</div>
+      <div class="bk">‹ До заявки</div>
+      <h1>Мої доставки</h1>
+      <div class="empty">
+        <div class="ic">📍</div>
+        <div class="t">Заявки на перевезення авто ще немає</div>
+        <div class="s">Щойно оформите заявку — тут з'явиться маршрут і статуси доставки. Відстежувати можна завжди.</div>
+      </div>
+      <div class="btnO">📝 Оформити заявку</div>
+      <div class="cap">раздел виден всегда — клиент понимает, что отследить можно</div>
     </div>
   </div>
 
-  <!-- QUESTIONS -->
+  <div>
+    <div class="colh">3 · Відстеження — є заявка · 3 етапи</div>
+    <div class="ph">
+      <div class="top"><div class="wm">C</div><div class="brand">CARIX<small>КАБІНЕТ ЛОГІСТИКИ</small></div><div class="lang">UA</div></div>
+      <div class="badge v">📍 МОЇ ДОСТАВКИ · ВІДСТЕЖЕННЯ</div>
+      <div class="bk">‹ До заявки</div>
+      <h1>Мої доставки</h1>
+      <div class="carcard"><b>Toyota Camry · 2019</b><div class="rt">Маршрут № 1042 · Поті → Одеса</div></div>
+      <div class="steps">
+        <div class="stp done"><div class="line"></div><div class="dot">✓</div><div class="txt"><div class="t">Авто прийнято</div><div class="s">Прийняли авто в Грузії · 18.12</div></div></div>
+        <div class="stp act"><div class="line"></div><div class="dot">●</div><div class="txt"><div class="t">В дорозі</div><div class="s">Грузія → Україна · зараз у дорозі</div></div></div>
+        <div class="stp wait"><div class="dot">○</div><div class="txt"><div class="t">Готово до видачі</div><div class="s">Повідомимо, коли авто прибуде</div></div></div>
+      </div>
+      <div class="cap">3 крупных этапа, большие промежутки — логическое продвижение</div>
+    </div>
+  </div>
+
   <div class="qp">
     <h4>Уточнить у владельца</h4>
-    <div class="n">Базовый вариант показал; неясное не додумываю — поправьте по пунктам:</div>
-    <div class="q"><b>1.</b> Переименовать и заголовок, и кнопку в <b>«Оформить заявку»</b>? Сейчас заголовок «Оформить доставку», кнопка «Отправить заявку».</div>
-    <div class="q"><b>2.</b> Если у клиента УЖЕ есть активные доставки — всё равно сразу открывать форму (а доставки — по ссылке «Мои доставки»), или если доставки есть, показывать сначала их?</div>
-    <div class="q"><b>3.</b> Ссылку на существующие доставки/отслеживание наверху назвать <b>«Мои доставки»</b> или оставить «Мои авто»?</div>
-    <div class="q"><b>4.</b> Автоподсказка марка/модель/год — это отдельная задача №1 (уже одобрена); здесь показана как встроенная в форму. Ок?</div>
+    <div class="n">Крупное учёл; остались мелочи — ответьте, глядя на вид:</div>
+    <div class="q"><b>1.</b> Заголовок и кнопку формы назвать <b>«Оформить заявку»</b> (и там, и там)? Сейчас заголовок «Оформить доставку», кнопка «Отправить заявку».</div>
+    <div class="q"><b>2.</b> Верхний вход в отслеживание назвать <b>«Мої доставки»</b> или оставить «Мої авто»?</div>
+    <div class="q"><b>3.</b> 3 этапа: <b>Авто прийнято → В дорозі → Готово до видачі</b> — так, или другие названия?</div>
+    <div class="ok">✓ Учтено: форма сразу · «Мої доставки» всегда видны · пустое состояние с текстом «Заявки … ще немає» · 3 широких этапа · автоподсказка (задача №1).</div>
   </div>
 
 </div>
