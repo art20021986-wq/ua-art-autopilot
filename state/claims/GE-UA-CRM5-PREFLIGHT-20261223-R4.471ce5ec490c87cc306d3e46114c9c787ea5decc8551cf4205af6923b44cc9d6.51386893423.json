@@ -7,21 +7,23 @@
   "created_at": "2026-12-23T16:54:53Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-23T16:54:53Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-23T17:03:39Z",
+  "heartbeat_at": "2026-12-23T17:03:39Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "51386893423",
     "task_id": "GE-UA-CRM5-PREFLIGHT-20261223-R4",
     "task_sha256": "471ce5ec490c87cc306d3e46114c9c787ea5decc8551cf4205af6923b44cc9d6"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM5-PREFLIGHT-20261223-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "5429b7d34c1e43141c3d944616ee8fe18304bd4e2f0eb4a30d179112308c1fe1",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GE-UA-CRM5-PREFLIGHT-20261223-R4.json",
   "request_sha256": "471ce5ec490c87cc306d3e46114c9c787ea5decc8551cf4205af6923b44cc9d6",
   "resource_locks": [
@@ -29,8 +31,32 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "3c5550b9e9e685984271397114b0e6a2285e4784",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89468104704,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.265
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-23T16:54:53Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "469f246021117fcda1eda1384bb7767cae0b19c6644a89ed187e646428b8b0fb",
+    "file_sha256": {
+      "cloud/ge_ua_crm_005/candidate_builder.py": "a525e14d08cf22651a560d4a790f899139cf472718ba91314611f23a1b0422e0",
+      "cloud/ge_ua_crm_005/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/ge_ua_crm_005/deployment_bootstrap.py": "713875b2a5554e45af5d1e7156e122bd1ea008cbf5e65c65eeb92ed4a51ab3fb",
+      "cloud/ge_ua_crm_005/deployment_remote.py": "2c59dd8c455e2f2d33675da23f8b3ea228451446b3664ec01a48dd87b4ee9fce",
+      "cloud/ge_ua_crm_005/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/ge_ua_crm_005/deployment_transport.py": "220fe961e2102ea320b12eda6aceccb953ac393c5d1fcf6f82fe52a48722c05a",
+      "cloud/ge_ua_crm_005/make_release.py": "318dfe59ef5a587b9f90531dd3946ac1288daadf9fc5c0432d44aaf58824e89c",
+      "cloud/ge_ua_crm_005/release_constants.py": "27577d59ea442bdbfa094edac5f53bb957448631fa79e1d65cbf4d8c9c0189e0",
+      "cloud/ge_ua_crm_005/test_deployment.py": "b9e3df45d9362d8131e32a3de178d7a3ccc26e9b06d14c17868d56a44ba430dd",
+      "cloud/ge_ua_crm_005/test_logistics_form.py": "bbde41e056a8547fd30a9b789c45299f9679f3245fa1b2ff3750727ee28b8001"
+    }
+  },
+  "updated_at": "2026-12-23T17:03:39Z"
 }
