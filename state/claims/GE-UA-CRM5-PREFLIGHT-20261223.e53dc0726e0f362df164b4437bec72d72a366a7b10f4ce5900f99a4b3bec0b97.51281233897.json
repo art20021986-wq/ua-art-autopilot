@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "86dc8f68adad0da0"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-23T10:19:49Z",
+      "class": "TRANSIENT",
+      "message": "R1 preview run 51281233897 died on PA NETWORK_TimeoutError ~2026-12-23T08:08Z; terminal-close stale claim holding CRM_DB lock so a fresh preview can proceed",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "69b30c360da618c2"
     }
   ],
   "heartbeat_at": "2026-12-23T08:00:59Z",
@@ -42,6 +51,6 @@
   "source_commit": "98a40de6c9ff9e5978dcc0f69016f61ed64bc1bd",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2026-12-23T08:08:10Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-23T10:19:49Z"
 }
