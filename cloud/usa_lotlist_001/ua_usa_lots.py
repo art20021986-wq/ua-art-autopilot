@@ -107,7 +107,7 @@ STYLE = (
     '.kl-fact{font-size:13.5px;color:#dbe3ee;line-height:1.4}.kl-fact>span{color:#9fb0c6}'
     '.kl-note{margin:14px 0 0;opacity:.7;font-size:13px;text-align:center;line-height:1.5}'
     '.kl-more{margin:16px auto 0;display:block;border:0;cursor:pointer}'
-    '.kl-dialog{position:relative;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
+    '.kl-dialog{position:fixed;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
     'background:#0B1524;color:#fff}.kl-dialog::backdrop{background:rgba(0,0,0,.7)}'
     '.kl-photos{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}'
     '.kl-photos img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}'
