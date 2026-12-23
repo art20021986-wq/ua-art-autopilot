@@ -17,7 +17,6 @@ END = '<!--/UA-USA-LOTS-V1-->'
 AFTER = ('<span data-uk="Огляд ринку США · оптовий аукціон" data-ru="Обзор рынка США · оптовый аукцион" '
          'data-ka="აშშ-ის ბაზრის მიმოხილვა · საბითუმო აუქციონი">Огляд ринку США · оптовий аукціон</span></div></div></section>')
 DATA = '/video/usa/lots.json'
-GALLERY = '/video/usa/gallery/'
 
 
 def _t(uk, ru, ka, tag='span', attrs=''):
@@ -107,7 +106,7 @@ STYLE = (
     '.kl-fact{font-size:13.5px;color:#dbe3ee;line-height:1.4}.kl-fact>span{color:#9fb0c6}'
     '.kl-note{margin:14px 0 0;opacity:.7;font-size:13px;text-align:center;line-height:1.5}'
     '.kl-more{margin:16px auto 0;display:block;border:0;cursor:pointer}'
-    '.kl-dialog{position:relative;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
+    '.kl-dialog{position:fixed;width:min(760px,96vw);max-height:92vh;padding:0;border:0;border-radius:18px;'
     'background:#0B1524;color:#fff}.kl-dialog::backdrop{background:rgba(0,0,0,.7)}'
     '.kl-photos{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory}'
     '.kl-photos img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}'
@@ -237,11 +236,6 @@ SCRIPT = (
     'function more(){$("kl-grid").insertAdjacentHTML("beforeend",list.slice(shown,shown+PAGE).map(card).join(""));'
     'shown+=PAGE;$("kl-more").hidden=shown>=list.length;}'
     'function row(k,v){return v?"<dt>"+t(k)+"</dt><dd>"+esc(v)+"</dd>":"";}'
-    'function gallery(l){fetch("' + GALLERY + '"+encodeURIComponent(l.id)+".json").then(function(r){'
-    'return r.ok?r.json():null;}).then(function(g){var box=document.querySelector("#kl-card-body .kl-photos");'
-    'if(!g||!g.photos||!box||!$("kl-card").open)return;'
-    'box.insertAdjacentHTML("beforeend",g.photos.slice(box.children.length).map(function(p){'
-    'return \'<img alt="" onerror="this.style.display=\\\'none\\\'" src="\'+esc(p)+\'">\';}).join(""));}).catch(function(){});}'
     'function open(id){var l=lots.filter(function(x){return String(x.id)===String(id);})[0];if(!l)return;'
     '$("kl-card-body").innerHTML=\'<div class="kl-photos">\'+(l.photos||[]).map(function(p){return \'<img alt="" onerror="this.style.display=\\\'none\\\'" src="\''
     '+esc(p)+\'">\';}).join("")+\'</div><div class="kl-body"><h3>\'+esc(l.title)+" "+(l.year||"")+"</h3>"'
@@ -254,7 +248,7 @@ SCRIPT = (
     '+row("house",l.auction)+row("start",when(l.auction_start))+"</dl>"'
     '+\'<a class="kr-btn" href="#lots" data-quick-lead-auction="usa" data-quick-lead-lot="\'+esc(l.id)'
     '+\'" data-quick-lead-lot-title="\'+esc(l.title+" "+(l.year||""))+\'" data-quick-lead-title="— \'+esc(l.title+" "+(l.year||""))'
-    '+\'">\'+t("contact")+"</a></div>";$("kl-card").showModal();gallery(l);}'
+    '+\'">\'+t("contact")+"</a></div>";$("kl-card").showModal();}'
     'document.addEventListener("click",function(e){'
     'var c=e.target.closest&&e.target.closest("[data-kl-lot]");'
     'if(c){open(c.getAttribute("data-kl-lot"));return;}'
