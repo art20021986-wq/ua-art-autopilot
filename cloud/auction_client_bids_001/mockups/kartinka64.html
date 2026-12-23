@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Картинка 64</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #eef1f5; color: #1b2733; padding: 28px 24px; width: 1040px; }
+  .tag { text-align: center; font-size: 20px; font-weight: 700; color: #35506b; letter-spacing: .5px; margin: 6px 0 18px; }
+  h1 { font-size: 23px; text-align: center; margin-bottom: 4px; }
+  .sub { text-align: center; color: #5a6b7b; font-size: 15px; margin-bottom: 22px; }
+  .cols { display: flex; gap: 22px; align-items: flex-start; }
+  .col { flex: 1; }
+  .col h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; padding: 7px 12px; border-radius: 8px; text-align: center; }
+  .now h2 { background: #fdeaea; color: #a23030; }
+  .new h2 { background: #e7f6ec; color: #1f7a42; }
+  .phone { background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(30,50,70,.10); padding: 16px 16px 18px; margin-bottom: 14px; border: 1px solid #e2e8f0; }
+  .lot { font-size: 13px; color: #6b7a89; margin-bottom: 10px; }
+  .lot b { color: #1b2733; }
+  .field { font-size: 13px; color: #44586a; margin-bottom: 4px; }
+  .input { border: 1.5px solid #ccd6e0; border-radius: 9px; padding: 9px 11px; font-size: 15px; color: #1b2733; background: #fafcff; display: flex; justify-content: space-between; }
+  .input .cur { color: #8595a4; }
+  .btn { margin-top: 10px; background: #2f6fed; color: #fff; text-align: center; padding: 10px; border-radius: 9px; font-size: 15px; font-weight: 600; }
+  .msg { margin-top: 11px; border-radius: 9px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; display: flex; gap: 8px; }
+  .msg .ic { flex: 0 0 auto; font-size: 15px; }
+  .bad { background: #fdeaea; color: #9c2a2a; }
+  .warn { background: #fff4e3; color: #8a5a12; }
+  .info { background: #eaf1fb; color: #2b4e86; }
+  .case { font-size: 12px; color: #7b8a98; margin: 0 2px 5px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+</style>
+</head>
+<body>
+  <div class="tag">Картинка 64</div>
+  <h1>Понятные сообщения при ставке</h1>
+  <div class="sub">Вместо одного общего «Не удалось» — конкретная причина в каждом случае. Текст и код не меняются, меняется только сообщение клиенту.</div>
+
+  <div class="cols">
+    <div class="col now">
+      <h2>Сейчас</h2>
+      <div class="phone">
+        <div class="lot">Лот <b>Renault SM7 2014</b> · старт ₩1 200 000</div>
+        <div class="field">Ваша ставка</div>
+        <div class="input"><span>250 000</span><span class="cur">₩</span></div>
+        <div class="btn">Разместить ставку</div>
+        <div class="msg bad"><span class="ic">⚠️</span><span>Не удалось. Попробуйте ещё раз или напишите менеджеру.</span></div>
+      </div>
+      <div class="sub" style="font-size:13px; text-align:left; margin:0 4px;">Клиент не понимает, что именно не так, и пишет менеджеру по любому поводу.</div>
+    </div>
+
+    <div class="col new">
+      <h2>Предлагаю</h2>
+
+      <div class="case">Ставка ниже минимума</div>
+      <div class="phone">
+        <div class="lot">Лот <b>Renault SM7 2014</b> · старт ₩1 200 000</div>
+        <div class="field">Ваша ставка</div>
+        <div class="input"><span>250 000</span><span class="cur">₩</span></div>
+        <div class="btn">Разместить ставку</div>
+        <div class="msg bad"><span class="ic">⚠️</span><span>Ставка ниже минимума. Минимум для этого лота — <b>₩1 250 000</b> (старт + 50 000 ₩).</span></div>
+      </div>
+
+      <div class="case">Ставки клиенту пока закрыты</div>
+      <div class="phone">
+        <div class="lot">Лот <b>Hyundai Grandeur 2016</b> · старт ₩2 000 000</div>
+        <div class="field">Ваша ставка</div>
+        <div class="input"><span>2 100 000</span><span class="cur">₩</span></div>
+        <div class="btn">Разместить ставку</div>
+        <div class="msg warn"><span class="ic">🔒</span><span>Ставки для вас пока закрыты. Напишите менеджеру — он откроет вам ставки.</span></div>
+      </div>
+
+      <div class="case">Шаг ставки</div>
+      <div class="phone">
+        <div class="lot">Лот <b>Kia K5 2015</b> · старт ₩1 500 000</div>
+        <div class="field">Ваша ставка</div>
+        <div class="input"><span>1 555 000</span><span class="cur">₩</span></div>
+        <div class="btn">Разместить ставку</div>
+        <div class="msg info"><span class="ic">ℹ️</span><span>Ставка должна быть кратна <b>10 000 ₩</b>. Ближайшая — ₩1 560 000.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tag" style="margin:20px 0 4px;">Картинка 64</div>
+</body>
+</html>
