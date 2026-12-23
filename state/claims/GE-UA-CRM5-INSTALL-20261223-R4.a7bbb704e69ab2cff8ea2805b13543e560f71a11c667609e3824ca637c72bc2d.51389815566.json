@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "bdb32d40d4f6e6e416c3694b04adc63ac47befb288751a14ce1c5f85d68e96c0",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-23T17:24:10Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 51389815566",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "c4a0063e0c899bbe"
+    }
+  ],
   "heartbeat_at": "2026-12-23T17:13:50Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -85,7 +96,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "469f246021117fcda1eda1384bb7767cae0b19c6644a89ed187e646428b8b0fb",
     "file_sha256": {
@@ -101,5 +112,5 @@
       "cloud/ge_ua_crm_005/test_logistics_form.py": "bbde41e056a8547fd30a9b789c45299f9679f3245fa1b2ff3750727ee28b8001"
     }
   },
-  "updated_at": "2026-12-23T17:18:16Z"
+  "updated_at": "2026-12-23T17:24:10Z"
 }
