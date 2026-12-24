@@ -131,12 +131,13 @@ def smoke(directory):
         'marker_added': MARKER not in before and MARKER in after,
         'additive_reversible': inverse(after) == before,
         'home_intact': 'S.home=function' in after,
+        'hero_added': 'crmhero' not in before and '.crmhero{' in after and '\U0001F451 Управление CRM / логистики' in after,
         'screens_added': all(('S.'+k+'=function') not in before and ('S.'+k+'=function') in after for k in SCREEN_KEYS),
         'screens_intact': all(m in after for m in ('S.todo=function', 'S.s6=function', 'S.arch=function', 'S.stat=function')),
         'api_intact': after.count('/api/logistics/') == before.count('/api/logistics/') and before.count('/api/logistics/') > 0,
         'delta_bounded': 0 < len(after) - len(before) < 60000,
     }
-    required = ('single_target', 'marker_added', 'additive_reversible', 'home_intact', 'screens_added',
+    required = ('single_target', 'marker_added', 'additive_reversible', 'home_intact', 'hero_added', 'screens_added',
                 'screens_intact', 'api_intact', 'delta_bounded')
     if names != [TARGET] or not all(value[k] for k in required):
         raise DeploymentError('SMOKE_RESULT:' + json.dumps(value, ensure_ascii=False)[:400])

@@ -38,6 +38,19 @@ TILES = (
     "'</div>'+"
 )
 
+# Вход «👑 Управление CRM / логистики» (ранее срез C1): баннер в начале главной + стиль.
+HERO_CSS = ('.crmhero{display:block;width:100%;text-align:left;'
+            'background:linear-gradient(100deg,#7a1f3d,#5e1230);color:#fff;border:0;'
+            'border-radius:16px;padding:15px;margin:12px 0 4px;cursor:pointer}'
+            '.crmhero .t{font-size:16px;font-weight:800}'
+            '.crmhero .d{font-size:12px;opacity:.9;margin-top:4px}')
+HERO_CSS_ANCHOR = '</style>'
+HERO = ('\'<div class="crmhero" data-go="arch">'
+        '<div class="t">\U0001F451 Управление CRM / логистики</div>'
+        '<div class="d">UA ART \u00b7 общая база \u00b7 все заявки, доставки и клиенты</div>'
+        '</div>\'+')
+HERO_HOME_ANCHOR = '\'<div class="sum">'
+
 
 def targets(root):
     return TARGETS
@@ -48,22 +61,29 @@ def is_page(name):
 
 
 def transform(html):
-    if MARKER in html:
+    if MARKER in html or 'crmhero' in html:
         raise ValueError('CRMFULL_ALREADY_APPLIED')
     if html.count(SCREENS_ANCHOR) != 1:
         raise ValueError('CRMFULL_SCREENS_ANCHOR:%d' % html.count(SCREENS_ANCHOR))
     if html.count(TILES_ANCHOR) != 1:
         raise ValueError('CRMFULL_TILES_ANCHOR:%d' % html.count(TILES_ANCHOR))
+    if html.count(HERO_CSS_ANCHOR) != 1:
+        raise ValueError('CRMFULL_HERO_CSS_ANCHOR:%d' % html.count(HERO_CSS_ANCHOR))
+    if html.count(HERO_HOME_ANCHOR) != 1:
+        raise ValueError('CRMFULL_HERO_HOME_ANCHOR:%d' % html.count(HERO_HOME_ANCHOR))
     for key in SCREEN_KEYS:
         if ('S.' + key + '=function') in html:
             raise ValueError('CRMFULL_SCREEN_EXISTS:' + key)
     html = html.replace(SCREENS_ANCHOR, SCREENS_ANCHOR + SCREENS, 1)
+    html = html.replace(HERO_CSS_ANCHOR, HERO_CSS + HERO_CSS_ANCHOR, 1)
+    html = html.replace(HERO_HOME_ANCHOR, HERO + HERO_HOME_ANCHOR, 1)
     html = html.replace(TILES_ANCHOR, TILES + TILES_ANCHOR, 1)
     return html
 
 
 def inverse(html):
-    return html.replace(SCREENS, '', 1).replace(TILES, '', 1)
+    return (html.replace(HERO_CSS, '', 1).replace(HERO, '', 1)
+                .replace(SCREENS, '', 1).replace(TILES, '', 1))
 
 
 def build(source, dependencies):
