@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "fdb1e16d305a5b521049ac794ddef9e50ed76fabb2018b9394eca21ba194b6a3",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T14:00:21Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-24T14:04:51Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51599205779",
     "task_id": "NOTIFSPLIT-INSTALL-20261224",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51599205779-2ced8c82516a3685",
   "production_transaction_path": "state/transactions/NOTIFSPLIT-INSTALL-20261224.2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497.51599205779.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-bdeae2a084556cbf-c288aa11c3e969dd",
   "receipt_path": "state/receipts/NOTIFSPLIT-INSTALL-20261224.json",
   "receipt_validation_status": "PENDING",
@@ -96,5 +96,5 @@
       "cloud/notif_split_001/test_notif_logic.py": "bf443977c23be2e6c6f1776a08ac5e97a926135899e26648c3695e4c91f18213"
     }
   },
-  "updated_at": "2026-12-24T14:00:21Z"
+  "updated_at": "2026-12-24T14:04:51Z"
 }
