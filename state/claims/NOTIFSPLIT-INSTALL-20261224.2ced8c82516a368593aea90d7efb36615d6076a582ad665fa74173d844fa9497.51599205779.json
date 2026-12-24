@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "2a2f1fac3280290ad8950dc382da59d10598c44c4c0596e5e7b75faf0a445402",
   "autostart_source_commit": "1b2b77b698072a851c75f39108c682a18abc6601",
   "created_at": "2026-12-24T13:58:25Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "fdb1e16d305a5b521049ac794ddef9e50ed76fabb2018b9394eca21ba194b6a3",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T13:58:25Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-24T14:00:21Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "51599205779",
     "task_id": "NOTIFSPLIT-INSTALL-20261224",
     "task_sha256": "2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 170.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 189.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 179.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-51599205779-2ced8c82516a3685",
+  "production_transaction_path": "state/transactions/NOTIFSPLIT-INSTALL-20261224.2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497.51599205779.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-bdeae2a084556cbf-c288aa11c3e969dd",
   "receipt_path": "state/receipts/NOTIFSPLIT-INSTALL-20261224.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,39 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "4d136db911e87513aa5eac8c139e3d48d7183882",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 556.86,
+    "allowed": true,
+    "evidence_path": "state/storage/NOTIFSPLIT-INSTALL-20261224.json",
+    "evidence_sha256": "e827dfe6a36cb2a0a35683b60232824d4512b578f5c9aa3a92e54d495f7553f5",
+    "free_bytes": 12789276160,
+    "heavy": true,
+    "measured_at": "2026-12-24T13:51:02.183298+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 63.45921097142857
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-24T13:58:25Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "1e411066bd27de68390818f1a199fa59593e72c67ffb0af46ae9c3bd4c1afd1e",
+    "file_sha256": {
+      "cloud/notif_split_001/candidate_builder.py": "155d5bbe32cb2e61c5fd4d2acb0a479dbf73f4de84ec8559823dfb5ce5ee7950",
+      "cloud/notif_split_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/notif_split_001/deployment_bootstrap.py": "cb3ad1f1a8c80885c192f50dbd6402ba07fc259a2a247b64681c2f32ad4fe797",
+      "cloud/notif_split_001/deployment_controller.py": "1e411066bd27de68390818f1a199fa59593e72c67ffb0af46ae9c3bd4c1afd1e",
+      "cloud/notif_split_001/deployment_remote.py": "95022b6b02121566431049cc55e89369fd876fd5133a3d62ed60a5aeeca60803",
+      "cloud/notif_split_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/notif_split_001/deployment_transport.py": "ad92c61337c000e1457c2567e1c1e7d1218d8364388d51d2e79df3ce9d254a4e",
+      "cloud/notif_split_001/make_release.py": "9c7ef595c5654411f434786fd79b178ef0ea0b9e59b04b4d9e984c272c39d010",
+      "cloud/notif_split_001/notif_logic.py": "c1df50a97c86f6d2a64a0738a7f1545259cf952b21dfd4aca76b6513b79e0b0f",
+      "cloud/notif_split_001/release_constants.py": "da90b240eb6ecfed4ff5f070e79e31597a5240bf53465627ec134703b1d88b74",
+      "cloud/notif_split_001/test_candidate.py": "4e17357a860a1535907dbc2ae44657f0c71fe9b0c20f934ea72ca5da7386f434",
+      "cloud/notif_split_001/test_deployment.py": "c6c428f5b82fda2653e326880e602be5dceef4725b0c3d2aba6c354d57ffdd01",
+      "cloud/notif_split_001/test_notif_logic.py": "bf443977c23be2e6c6f1776a08ac5e97a926135899e26648c3695e4c91f18213"
+    }
+  },
+  "updated_at": "2026-12-24T14:00:21Z"
 }
