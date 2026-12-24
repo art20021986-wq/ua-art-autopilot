@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-LOGISTAFF-PREFLIGHT-20261224.5b61911588bf73cc1176698713745f7b75454aeb46742e5bb9e2d2550f5aa2f1.json",
+  "autostart_ledger_sha256": "66af7ebc157fa5d9fee9080b868fbbb4352b59b15e6059e2797740a51dd01316",
+  "autostart_source_commit": "9e9f410aba4b4182de80848daa3f05d9daa83ba6",
+  "created_at": "2026-12-24T18:54:08Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51647419320",
+    "task_id": "CRM-LOGISTAFF-PREFLIGHT-20261224",
+    "task_sha256": "5b61911588bf73cc1176698713745f7b75454aeb46742e5bb9e2d2550f5aa2f1"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-e0adc62a9dadbb86-bf2e7646fe1c79de",
+  "request_path": "tasks/requests/CRM-LOGISTAFF-PREFLIGHT-20261224.json",
+  "resource_locks": [
+    "READ_ONLY:e0adc62a9dadbb86"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}

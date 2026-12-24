@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-LOGISTAFF-PREFLIGHT-20261224.5b61911588bf73cc1176698713745f7b75454aeb46742e5bb9e2d2550f5aa2f1.json",
+  "autostart_ledger_sha256": "66af7ebc157fa5d9fee9080b868fbbb4352b59b15e6059e2797740a51dd01316",
+  "autostart_source_commit": "9e9f410aba4b4182de80848daa3f05d9daa83ba6",
+  "created_at": "2026-12-24T18:54:08Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-24T18:54:08Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51647419320",
+    "task_id": "CRM-LOGISTAFF-PREFLIGHT-20261224",
+    "task_sha256": "5b61911588bf73cc1176698713745f7b75454aeb46742e5bb9e2d2550f5aa2f1"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-e0adc62a9dadbb86-bf2e7646fe1c79de",
+  "receipt_path": "state/receipts/CRM-LOGISTAFF-PREFLIGHT-20261224.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-LOGISTAFF-PREFLIGHT-20261224.json",
+  "request_sha256": "5b61911588bf73cc1176698713745f7b75454aeb46742e5bb9e2d2550f5aa2f1",
+  "resource_locks": [
+    "READ_ONLY:e0adc62a9dadbb86"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "4e5969ff4075cfdddc37e2359211252f2f2809e8",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-24T18:54:08Z"
+}
