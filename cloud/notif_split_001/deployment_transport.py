@@ -150,7 +150,7 @@ class API:
         self.request('DELETE', '%s/%d/' % (endpoint, trigger_id), allowed=(200, 202, 204, 404))
 
     def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
-        if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
+        if mode not in {'preview', 'backup', 'install', 'verify', 'rollback', 'testnotify'} or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
         for value in (bundle_sha, plan_sha, backup_sha):
             if value and not re.fullmatch(r'[0-9a-f]{64}', value):
@@ -176,7 +176,7 @@ class API:
             time.sleep(4)
         # Preserve remote ownership only for an always-on write that may still be mid-flight (deleting it would kill
         # the process). A scheduled trigger is always removed; a read-only phase too.
-        if kind == 'schedule' or mode in ('preview', 'backup', 'verify'):
+        if kind == 'schedule' or mode in ('preview', 'backup', 'verify', 'testnotify'):
             self.despawn(kind, trigger_id)
         raise TransportError('REMOTE_PENDING_TRIGGER_' + kind + '_' + str(trigger_id))
 

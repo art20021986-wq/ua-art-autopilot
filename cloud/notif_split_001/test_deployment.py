@@ -226,6 +226,27 @@ def test_make_release_preview_targets_tmp_not_real_tasks():
         assert list(recorded) == [out]
 
 
+def test_make_release_testnotify_request_shape():
+    with make_release_in_repo() as mr:
+        recorded = {}
+
+        def _record(path, data, mode='x'):
+            recorded[path] = data
+            return path
+        mr.write = _record
+        out = mr.testnotify()
+        assert out == 'tasks/requests/%s.json' % mr.TESTNOTIFY_TASK
+        value = json.loads(recorded[out])
+        assert value['task_id'] == mr.TESTNOTIFY_TASK
+        assert value['production_required'] is False          # STANDARD: no backup / pause / production write
+        assert value['requested_min_class'] == 'STANDARD'
+        assert value['read_only'] is True                     # non-conflicting READ_ONLY resource lock
+        assert value['changed_paths'] == ['cloud/notif_split_001/deployment_testnotify.json']
+        assert value['execution']['controller_path'] == 'cloud/notif_split_001/deployment_controller.py'
+        assert 'backup_controller_path' not in value['execution']   # not a critical task
+        assert list(recorded) == [out]                        # routed every write through make_release.write
+
+
 def test_release_constants_bind_the_target_module():
     from release_constants import TARGET_MODULE, PHONE_SHA256
     assert TARGET_MODULE == candidate_builder.TARGET == 'ua_logistics_web.py'

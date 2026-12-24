@@ -14,6 +14,9 @@ Done the production way: backup (alerts.db + the one module) -> bot pause + writ
 """
 PREVIEW_TASK = 'NOTIFSPLIT-PREFLIGHT-20261224-3'
 INSTALL_TASK = 'NOTIFSPLIT-INSTALL-20261224'
+# One-off STANDARD task (no backup/pause/write): send ONE test "order created" logistics notification through the
+# LIVE patched module, to PROVE the owner's logistics notifications now land in the NEW group. Writes nothing.
+TESTNOTIFY_TASK = 'NOTIFSPLIT-TESTNOTIFY-20261224'
 PACKAGE = 'cloud/notif_split_001'
 
 # The ONE contact: sha256 of the normalised phone (same hash group_bind_owner_001 used for the owner's record).

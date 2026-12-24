@@ -24,7 +24,7 @@ import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
 P = 'cloud/notif_split_001/'
-from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
+from release_constants import INSTALL_TASK, PREVIEW_TASK, TESTNOTIFY_TASK  # noqa: E402
 
 # The execution contract accepts only .py modules in dependency_paths (it AST-inspects each).
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py', 'deployment_bootstrap.py',
@@ -93,6 +93,30 @@ def preview():
              'execution': execution(task, False), 'production_required': False, 'read_only': True,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview owner logistics-notification split'}
+    return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
+
+
+def testnotify():
+    """STANDARD, one-off: send ONE test logistics notification through the LIVE patched module to prove the owner's
+    logistics notifications now land in the NEW group. production_required False (same PA-reach path as preview);
+    read_only True so the claim takes a non-conflicting READ_ONLY resource lock (no PATH_SCOPE collision with any
+    other notif_split claim). The remote performs ONE real bot send and writes nothing else."""
+    task = TESTNOTIFY_TASK
+    ex = execution(task, False)
+    ex['evidence_paths'] = [P + 'deployment_testnotify.json', 'state/receipts/%s.json' % task]
+    value = {'ai_requested': False, 'changed_paths': [P + 'deployment_testnotify.json'],
+             'complexity': 2, 'control_plane_version': 'TASK107-R2',
+             'description': 'Send ONE test "order created" logistics notification through the LIVE patched '
+                            'ua_logistics_web module, to PROVE the owner\'s logistics notifications now land in the '
+                            'NEW Telegram group «Личный кабинет логистика». Confirms the live module carries the '
+                            '_chat patch; resolves EXACTLY ONE owner contact by phone hash; calls '
+                            'ua_logistics_web.telegram(phone, text) -> _chat(phone) = the new group (the real bot '
+                            'send). Writes NOTHING to the live alerts.db, module, site, CRM, page, media or bot '
+                            'state (pages / crm.db / protected modules proven byte-identical before and after); '
+                            'touches no order. Auto-search is untouched.',
+             'execution': ex, 'production_required': False, 'read_only': True,
+             'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
+             'title': 'Send a test owner logistics notification to the new group'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))
 
 
@@ -203,6 +227,8 @@ if __name__ == '__main__':
     action = sys.argv[1]
     if action == 'preview':
         print(preview())
+    elif action == 'testnotify':
+        print(testnotify())
     elif action == 'launch':
         print(launch(sys.argv[2])[0])
     else:

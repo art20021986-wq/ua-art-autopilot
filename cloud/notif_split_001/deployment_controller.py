@@ -15,7 +15,7 @@ import urllib.request
 from deployment_transport import API, HERE, TransportError, canonical, sha, upload_package
 
 ROOT = HERE.parents[1]
-from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
+from release_constants import PREVIEW_TASK, INSTALL_TASK, TESTNOTIFY_TASK, PACKAGE
 # Public health half: the pages do not change (the _chat patch is backend routing); each still serves live, canonical
 # and non-empty. logistika.html is the owner/client logistics cabinet whose notifications this task reroutes.
 EXPECTED = {'/': '', '/video/index.html': '', '/video/katalog.html': '', '/video/korea.html': '',
@@ -29,7 +29,7 @@ def context():
     environment = os.environ
     task = environment['UAART_TASK_ID']
     run_id = environment['UAART_RUN_ID']
-    if task not in (PREVIEW_TASK, INSTALL_TASK) or not re.fullmatch(r'[0-9]+', run_id):
+    if task not in (PREVIEW_TASK, INSTALL_TASK, TESTNOTIFY_TASK) or not re.fullmatch(r'[0-9]+', run_id):
         raise RuntimeError('TASK_IDENTITY')
     request_path = (ROOT / environment['UAART_REQUEST_PATH']).resolve()
     if not request_path.is_relative_to(ROOT) or sha(request_path.read_bytes()) != environment['UAART_REQUEST_SHA256']:
@@ -103,6 +103,22 @@ def run(operation=None):
                    'production_required': False, 'production_touched': False,
                    'rollback_ready': True, 'full_acceptance': False,
                    'plan_sha256': value['plan_sha256'], 'bundle_sha256': bundle}
+        save(env['UAART_RECEIPT_PATH'], receipt)
+        print(json.dumps(receipt, sort_keys=True))
+        return 0
+    if task == TESTNOTIFY_TASK:
+        value = api.run('testnotify', run_id, bundle)
+        accepted(value, 'testnotify', run_id)
+        if value.get('test_sent') is not True:
+            raise RuntimeError('TEST_NOTIFICATION_NOT_SENT')
+        save(PACKAGE + '/deployment_testnotify.json', value)
+        receipt = {'task_id': task, 'task_class': 'STANDARD', 'run_id': run_id,
+                   'request_sha256': env['UAART_REQUEST_SHA256'], 'status': 'FINISHED',
+                   'target_environment': 'production', 'tests': 'PASS', 'unexpected_changes': 0,
+                   'production_required': False, 'production_touched': False,
+                   'test_notification_sent': True, 'bound_contact_id': value.get('contact_id'),
+                   'routed_chat_id_masked': value.get('routed_chat_id_masked'),
+                   'rollback_ready': True, 'full_acceptance': False, 'bundle_sha256': bundle}
         save(env['UAART_RECEIPT_PATH'], receipt)
         print(json.dumps(receipt, sort_keys=True))
         return 0

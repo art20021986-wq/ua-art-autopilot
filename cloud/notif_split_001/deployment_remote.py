@@ -471,10 +471,42 @@ def installed(run_id, expected_plan, backup_sha):
     return manifest, result
 
 
+def testnotify(run_id):
+    """Send ONE test "order created" logistics notification through the LIVE patched module, to PROVE the owner's
+    logistics notifications now land in the NEW group. Confirms the live module carries the patch, resolves EXACTLY
+    ONE owner contact (by phone hash), and calls ua_logistics_web.telegram(phone, text) -> _chat(phone) = the new
+    group (the real bot send path). Writes NOTHING to alerts.db / the module / pages / crm.db (proven byte-identical
+    before and after), touches no order and no bot state. PII-safe: returns the masked routed chat_id only."""
+    pages_before, crm_before, protected_before = pages_snapshot(), crm_sha(), protected_snapshot()
+    if b"(contact.get('logistics_group') or contact.get('chat_id'))" not in live_module_bytes():
+        raise DeploymentError('LIVE_MODULE_NOT_PATCHED')
+    alerts, _work = host_modules()
+    matches = notif_logic.resolve_contacts(alerts, PHONE_SHA256)
+    if len(matches) != 1:
+        raise DeploymentError('SCOPE_CONTACT_NOT_EXACTLY_ONE:' + str(len(matches)))
+    client = matches[0]
+    import ua_logistics_web as logistics
+    routed = logistics._chat(client['phone'])
+    if routed is None:
+        raise DeploymentError('NO_CHAT_FOR_OWNER')
+    text = ('\U0001F9EA Тест (перевірка нової групи «Особистий кабінет логістика»)\n\n'
+            'Вітаємо! Вашу заявку на мультимодальну доставку авто з Грузії в Україну створено.\n'
+            '\U0001F697 ТЕСТ-авто \u00b7 VIN \u2026000000\n\U0001F4CD Поті \u2192 Одеса\n'
+            'Це перевірочне повідомлення: воно має прийти саме в цю (нову) групу. '
+            'Автопідбір залишається у старій групі. Відповідати не потрібно.')
+    sent = bool(logistics.telegram(client['phone'], text))
+    no_collateral_change(pages_before, crm_before, protected_before)
+    if not sent:
+        raise DeploymentError('TELEGRAM_SEND_FAILED')
+    return {'test_sent': True, 'contact_id': int(client['id']),
+            'routed_chat_id_masked': notif_logic.mask_chat_id(routed)}
+
+
 def main():
     cpu_start = time.process_time()
     parser = argparse.ArgumentParser()
-    parser.add_argument('--mode', required=True, choices=('preview', 'backup', 'install', 'verify', 'rollback'))
+    parser.add_argument('--mode', required=True,
+                        choices=('preview', 'backup', 'install', 'verify', 'rollback', 'testnotify'))
     parser.add_argument('--run', required=True)
     parser.add_argument('--plan', default='')
     parser.add_argument('--backup', default='')
@@ -498,6 +530,8 @@ def main():
                 checked = smoke(work / 'preview')
                 value.update(status='PASS', plan=plan, plan_sha256=sha(canonical(plan)), smoke=checked)
                 value['storage_probe'] = storage_probe()
+            elif args.mode == 'testnotify':
+                value.update(testnotify(args.run), status='PASS')
             elif args.mode == 'backup':
                 value.update(backup(args.run, args.plan), status='PASS')
             elif args.mode in ('install', 'rollback'):
@@ -512,7 +546,7 @@ def main():
             value['safe_to_stop'] = True
         except Exception as error:
             value['error'] = type(error).__name__ + ':' + str(error)[:900]
-            if args.mode in ('preview', 'backup', 'verify'):
+            if args.mode in ('preview', 'backup', 'verify', 'testnotify'):
                 value['safe_to_stop'] = True
             else:
                 journal = HERE / 'backups' / args.backup / ('journal-' + args.mode + '.json')
