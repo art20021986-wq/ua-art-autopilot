@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-24T15:49:11Z",
+  "created_at": "2026-12-24T15:46:49Z",
+  "expires_at": "2026-12-24T17:36:49Z",
+  "launch_path": "tasks/launch/AUTO-CRM-CABFULL-INSTALL-001-20261224T154649Z.json",
+  "launch_sha256": "e7223a4fc5e4b14181365b6b21bf05eabbc35717ad8d075e06538e625e04ed99",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-cabfull-install-001-20261224t154649z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-cabfull-install-001-20261224t154649z.json",
+  "nonce_reservation_sha256": "4bf7f20a924ebb9ea46631252df798992bb405fd279572599590181d52fca952",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-CABFULL-INSTALL-001.production.json",
+  "production_approval_sha256": "cd25d935427f8ceec0765192aba6112c2a48a022c436a91540f31b44c197361e",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-CABFULL-INSTALL-001.json",
+  "request_sha256": "635e856b0a81cb28f3296ff1cf2459f437636b8e03aea6c3659410e3c9112e22",
+  "request_subject_sha256": "f29765e6bd468b3246d1ec8954734e7013a3a3f0b2f0f1c9ccde02fe02387b62",
+  "run_id": "51618068232",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "c3f2e3375e52a742c2884518ec5c26549549e7ea",
+  "status": "CONSUMED",
+  "task_id": "CRM-CABFULL-INSTALL-001"
+}
