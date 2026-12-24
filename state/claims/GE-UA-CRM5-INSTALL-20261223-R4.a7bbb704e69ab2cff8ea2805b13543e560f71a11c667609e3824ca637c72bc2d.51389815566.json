@@ -17,6 +17,15 @@
       "retries_remaining": 1,
       "retry_allowed": false,
       "signature": "c4a0063e0c899bbe"
+    },
+    {
+      "action": "STOP_AFTER_VERIFIED_ROLLBACK",
+      "at": "2026-12-24T03:32:33Z",
+      "class": "UNKNOWN",
+      "message": "Install controller returned HTTP 403 at PythonAnywhere remote task creation (POST always_on/) before any application write; remote bootstrap (deployment_remote.py) never executed; no site or CRM change; backup present; rollback not needed. Owner-approved aborted-attempt reconciliation.",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "d1a8b533be8145ea"
     }
   ],
   "heartbeat_at": "2026-12-23T17:13:50Z",
@@ -70,7 +79,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51389815566-a7bbb704e69ab2cf",
   "production_transaction_path": "state/transactions/GE-UA-CRM5-INSTALL-20261223-R4.a7bbb704e69ab2cff8ea2805b13543e560f71a11c667609e3824ca637c72bc2d.51389815566.json",
-  "production_transaction_status": "ROLLING_BACK",
+  "production_transaction_status": "ROLLED_BACK",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM5-INSTALL-20261223-R4.json",
   "receipt_validation_status": "PENDING",
@@ -96,7 +105,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "task_execution_status": "ROLLED_BACK",
   "trusted_package": {
     "controller_sha256": "469f246021117fcda1eda1384bb7767cae0b19c6644a89ed187e646428b8b0fb",
     "file_sha256": {
@@ -112,5 +121,5 @@
       "cloud/ge_ua_crm_005/test_logistics_form.py": "bbde41e056a8547fd30a9b789c45299f9679f3245fa1b2ff3750727ee28b8001"
     }
   },
-  "updated_at": "2026-12-23T17:24:10Z"
+  "updated_at": "2026-12-24T03:32:33Z"
 }
