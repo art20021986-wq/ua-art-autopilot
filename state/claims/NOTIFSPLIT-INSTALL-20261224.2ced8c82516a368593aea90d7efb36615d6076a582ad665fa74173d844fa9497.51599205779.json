@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/NOTIFSPLIT-INSTALL-20261224.2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497.json",
+  "autostart_ledger_sha256": "2a2f1fac3280290ad8950dc382da59d10598c44c4c0596e5e7b75faf0a445402",
+  "autostart_source_commit": "1b2b77b698072a851c75f39108c682a18abc6601",
+  "created_at": "2026-12-24T13:58:25Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-24T13:58:25Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51599205779",
+    "task_id": "NOTIFSPLIT-INSTALL-20261224",
+    "task_sha256": "2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-bdeae2a084556cbf-c288aa11c3e969dd",
+  "receipt_path": "state/receipts/NOTIFSPLIT-INSTALL-20261224.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/NOTIFSPLIT-INSTALL-20261224.json",
+  "request_sha256": "2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497",
+  "resource_locks": [
+    "PATH_SCOPE:bdeae2a084556cbf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "4d136db911e87513aa5eac8c139e3d48d7183882",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-24T13:58:25Z"
+}
