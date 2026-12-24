@@ -192,9 +192,9 @@ def test_write_split_rejects_missing_contact():
 
 def test_make_release_install_is_gated_by_owner_approval():
     with make_release_in_repo() as mr:
-        assert mr.APPROVAL == 'PENDING'
         recorded = []
         mr.write = lambda *a, **k: recorded.append(a[0])
+        mr.APPROVAL = 'PENDING'   # force the pre-approval state so the gate is tested whatever basis is committed
         with raises(SystemExit):
             mr.install()          # no recorded «Да» basis -> refuse, write nothing
         assert recorded == []

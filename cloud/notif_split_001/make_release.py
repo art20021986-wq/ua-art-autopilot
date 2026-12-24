@@ -34,7 +34,7 @@ TESTS = [P + n for n in ('test_candidate.py', 'test_deployment.py', 'test_notif_
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # GOVERNANCE: 'PENDING' until the coordinator (who holds the verified live owner «да» and «слот чист») records the
 # basis here at slot time. While 'PENDING', install() refuses.
-APPROVAL = 'PENDING'
+APPROVAL = 'owner live «Да» 2026-12-24 in the coordinator chat (session_012KEXaZx6gDbXtgCqsfJVf5), after the second read-only preview PASS resolved the new group; slot clean: HALT off, no open transactions, no running runs'
 # Symbolic scope paths (noop/replace at control-plane level; the remote performs the real write imperatively).
 MODULE_OP_PATH = 'production/notifsplit/ua_logistics_web.py'
 SPLIT_OP_PATH = 'production/notifsplit/owner_logistics_group_set'
