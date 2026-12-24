@@ -153,12 +153,12 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 <section id="order" class="scr">
   <div class="top"><button class="back" onclick="back()">‹ Назад</button><h2>Заявка · заказ</h2></div>
   <div class="sect">
-    <h3>Авто и клиент</h3>
+    <h3>Авто и клиент <span class="chip gold" style="vertical-align:middle">заявка создана клиентом</span></h3>
     <div class="fld"><label>Клиент</label><div class="v">Иван П. · +380 •• ••• ••</div></div>
     <div class="fld"><label>Марка, модель, год</label><div class="v">Hyundai Sonata · 2018</div></div>
     <div class="fld"><label>VIN</label><div class="v">KMHL •••••• F1234</div></div>
-    <div class="acts"><button class="btn">🖊 Редактировать</button><button class="btn go">✅ Утвердить</button></div>
-    <div class="note">Редактировать можно всё от А до Я: марка, модель, VIN, маршрут, порты, откуда→куда. До оплаты и в момент оплаты. Каждое изменение уходит клиенту в Telegram и в его кабинет.</div>
+    <div class="acts"><button class="btn">🖊 Редактировать</button></div>
+    <div class="note">Заявку создаёт клиент — отдельно утверждать не нужно. После подтверждённой оплаты 50% заявка формируется на отправку. Редактировать можно всё от А до Я (марка, модель, VIN, маршрут, порты, откуда→куда) до оплаты и в момент оплаты; каждое изменение уходит клиенту в Telegram и в его кабинет.</div>
   </div>
   <div class="sect">
     <h3>🧭 Маршрут <span style="font-weight:400;font-size:12px;color:var(--mut)">(менять можно в любой момент)</span></h3>
@@ -179,7 +179,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
       <div class="payrow"><span>Отмечено: <b>клиент оплатил 50% · 850 $</b></span><span class="chip gold">ждёт подтверждения</span></div>
       <div class="acts"><button class="btn go">🔔 Подтвердить оплату</button></div>
       <div class="payrow" style="margin-top:12px"><span>2-я половина · 100% · 850 $</span><span class="chip" style="background:#f4efe6;color:#8a7a66;border:1px solid #e7ddcb">ещё не оплачено</span></div>
-      <div class="note">Подтвердить оплату можете только вы (владелец). После подтверждения клиенту приходит уведомление о зачислении средств, и заказ идёт дальше. Номер маршрута ставится автоматически по порядку оплат.</div>
+      <div class="note">Подтвердить оплату можете только вы (владелец). После подтверждения клиенту приходит уведомление о зачислении средств, и заявка формируется на отправку. Номер маршрута ставится автоматически по порядку оплат.</div>
     </div>
     <div id="pay_mgr" style="display:none">
       <div class="payrow"><span>1-я половина · 50% · 850 $</span><span class="chip gold">ждёт подтверждения</span></div>
@@ -295,9 +295,13 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="sect">
     <h3>Hyundai Sonata 2018</h3>
     <div class="s" style="font-size:12.5px;color:var(--mut)">Маршрут № UA-0001 · Ro-Ro · Поти → Констанца → Одесса</div>
-    <div class="payrow" style="margin-top:12px"><span>💳 Оплата 50%: вы отметили «оплатил»</span><span class="chip gold">ждёт подтверждения</span></div>
-    <div class="acts"><button class="btn go">✅ Я оплатил (2-я половина)</button></div>
-    <div class="note">После подтверждения владельцем вам придёт уведомление о зачислении средств — сюда и в Telegram.</div>
+  </div>
+  <div class="sect">
+    <h3>💳 Оплата</h3>
+    <div class="payrow"><span>1-я половина · 50% · 850 $</span><span class="chip gold">деньги получены, ожидаем зачисления</span></div>
+    <div class="payrow" style="margin-top:12px"><span>2-я половина · 50% · 850 $</span><span class="chip" style="background:#f4efe6;color:#8a7a66;border:1px solid #e7ddcb">ещё не оплачено</span></div>
+    <div class="acts"><button class="btn go">💳 Я оплатил 2-ю половину</button></div>
+    <div class="note">Статус появляется после подтверждения оплаты: сначала «деньги получены, ожидаем зачисления», затем «деньги зачислены — оплачено». Уведомление приходит сюда и в Telegram.</div>
   </div>
   <div class="sect">
     <h3>📍 Где моё авто</h3>
