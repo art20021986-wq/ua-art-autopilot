@@ -5,20 +5,61 @@
   "autostart_ledger_sha256": "6198ee1caacee21624dc092ae2fc55ceb0c1f0ace0035358a05d9e9135adadc3",
   "autostart_source_commit": "c3f2e3375e52a742c2884518ec5c26549549e7ea",
   "created_at": "2026-12-24T15:50:35Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "ae3025795e3654af5f7657c28072ef32a3214c8ccb4608034f20d3832adf74d0",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T15:50:35Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-24T15:52:47Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "51618068232",
     "task_id": "CRM-CABFULL-INSTALL-001",
     "task_sha256": "635e856b0a81cb28f3296ff1cf2459f437636b8e03aea6c3659410e3c9112e22"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 340.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 288.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 268.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 284.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-51618068232-635e856b0a81cb28",
+  "production_transaction_path": "state/transactions/CRM-CABFULL-INSTALL-001.635e856b0a81cb28f3296ff1cf2459f437636b8e03aea6c3659410e3c9112e22.51618068232.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-CABFULL-INSTALL-001.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +70,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "5998dbfd2198af7c5e0fe8076934a7bf3fa99c2f",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 534.862,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-CABFULL-INSTALL-001.json",
+    "evidence_sha256": "af868c7ec693cd3bb1eb7d2c9363f94fc2f0276b17e8243f64a7ebbb0cd30ed5",
+    "free_bytes": 12932619776,
+    "heavy": true,
+    "measured_at": "2026-12-24T15:43:48.742550+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 63.049657782857146
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-24T15:50:35Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "f0cb86f04b671bf13fde83b8be26357d044f75be7ae864293d9829f1b5cdf506",
+    "file_sha256": {
+      "cloud/crm_cabinet_full_001/candidate_builder.py": "05268c42befdbc428aef98759c0cbfa96ab37c43933b08019897d500ee30e948",
+      "cloud/crm_cabinet_full_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_cabinet_full_001/deployment_bootstrap.py": "713875b2a5554e45af5d1e7156e122bd1ea008cbf5e65c65eeb92ed4a51ab3fb",
+      "cloud/crm_cabinet_full_001/deployment_remote.py": "96950564926b4fc1206ed8764172263ba27b6f21870b82537f24f7a4b26ebbd7",
+      "cloud/crm_cabinet_full_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_cabinet_full_001/deployment_transport.py": "220fe961e2102ea320b12eda6aceccb953ac393c5d1fcf6f82fe52a48722c05a",
+      "cloud/crm_cabinet_full_001/make_release.py": "2794c2d21a8bb1e60b82fa5c5872282ea2a703be767e65f11aadcb0c1cc2abe4",
+      "cloud/crm_cabinet_full_001/release_constants.py": "e8f9b8133782be6051b94f1b9f617d8369dc79246f3e73cd4a3ad2df1360833f",
+      "cloud/crm_cabinet_full_001/test_candidate.py": "a71a5f1c2bb99dcc24769a6927c4fd7115368b54bd7b3a281b26a6810e6320ce"
+    }
+  },
+  "updated_at": "2026-12-24T15:52:47Z"
 }
