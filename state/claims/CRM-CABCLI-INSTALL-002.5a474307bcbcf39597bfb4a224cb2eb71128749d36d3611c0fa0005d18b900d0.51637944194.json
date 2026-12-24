@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "ad4a2f398e641222b3de9789a25253ddf0ac0d25ce23354d613fbb687460553a",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T17:55:19Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-24T18:00:26Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51637944194",
     "task_id": "CRM-CABCLI-INSTALL-002",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51637944194-5a474307bcbcf395",
   "production_transaction_path": "state/transactions/CRM-CABCLI-INSTALL-002.5a474307bcbcf39597bfb4a224cb2eb71128749d36d3611c0fa0005d18b900d0.51637944194.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-CABCLI-INSTALL-002.json",
   "receipt_validation_status": "PENDING",
@@ -100,5 +100,5 @@
       "cloud/crm_cabinet_clients_live_001/test_candidate.py": "f2c05e7a341c238ce7b6557064746d828aecf2694f0074b0031e466845f6f72f"
     }
   },
-  "updated_at": "2026-12-24T17:55:19Z"
+  "updated_at": "2026-12-24T18:00:26Z"
 }
