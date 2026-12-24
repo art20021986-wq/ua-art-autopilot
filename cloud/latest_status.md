@@ -1470,3 +1470,12 @@ kabinet.html: ua-manager-v13 есть, v12 нет, три токена по од
 - Прогон -2 (51624548910): ОТПРАВКА УСПЕШНА — test_notification_sent=true, routed=-…8538, contact=2, production_touched=false, unexpected_changes=0, HALT нет.
 - Прогон помечен failure ТОЛЬКО на persist: receipt имел target_environment='production' при non-prod (RECEIPT_NONPROD_ENVIRONMENT_INVALID). Отправка Telegram не транзакционна — сообщение доставлено.
 - Фикс: controller receipt target_environment='test' (commit на main). Повтор -3 НЕ запускал, чтобы не слать дубль; запущу только если владелец скажет, что не увидел тест.
+
+
+## CRM-CABCLI (экран «Клиенты») — инцидент и восстановление, 24.12 18:12Z
+- Воркер (сессия логистики) вёл CRM-кабинет автономно: CABFULL (кабинет управляющего) — FINISHED ранее; затем CABCLI (экран «Клиенты»).
+- CABCLI-INSTALL-001 (run 51626692458) УПАЛ на reload_webapp: NETWORK_TimeoutError (PA не ответил за 40с, транзиент). Откат ЧИСТЫЙ (ROLLED_BACK, restored True, crm_unchanged True, live_verify PASS), поднят HALT. Сайт сверен — цел.
+- Фикс воркера (a619b2a05): reload_webapp идемпотентный ретрай транзиентных NETWORK_* с бэкоффом 1/2/4/8с. Пакет -> -002.
+- HALT снят воркером (f1a69c60e, owner-approved — владелец подтвердил в сессии логистики). Координатор не трогал (протокол «первый со словом чистит»).
+- CABCLI-INSTALL-002 (run 51637944194, 39e0eb0c) FINISHED. Живой экран «Клиенты»: logistika_work.html 200, clients-live-v1 ×1, демо убраны, список из board; crmfull-v1 ×1 цел. HALT нет, транзакций нет.
+- Владелец ушёл спать, просил логистику вести за главного — она ведёт кабинет автономно. Координатор: дежурная проверка стола + ждёт утренний ответ владельца по testnotify (видел ли тест в новой группе).
