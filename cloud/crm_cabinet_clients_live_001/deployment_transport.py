@@ -86,8 +86,23 @@ class API:
         raise TransportError('BOT_STATE_TIMEOUT')
 
     def reload_webapp(self):
-        """The web app imports ua_order/host.py; a reload makes it mount the installed logistics cabinet."""
-        self.request('POST', 'webapps/www.uaart.com.ua/reload/', b'', allowed=(200,))
+        """The web app imports ua_order/host.py; a reload makes it mount the installed logistics cabinet.
+
+        A reload is idempotent (reloading twice is harmless), so a transient PythonAnywhere
+        network timeout on the POST is retried with backoff instead of failing the install.
+        Only NETWORK_* errors are retried; HTTP errors from PA surface immediately.
+        """
+        last = None
+        for attempt in range(4):
+            try:
+                self.request('POST', 'webapps/www.uaart.com.ua/reload/', b'', allowed=(200,))
+                return
+            except TransportError as error:
+                if not str(error).startswith('NETWORK_'):
+                    raise
+                last = error
+                time.sleep(min(8, 2 ** attempt))
+        raise last
 
     def file(self, path, missing=False):
         if not str(path).startswith(INBOX+'/') or '..' in PurePosixPath(path).parts:
