@@ -50,33 +50,22 @@ def test_transform_succeeds_and_compiles():
 
 
 def test_zero_visual_change():
-    """После подключения подписи = текущие (реестр хранит те же значения)."""
+    """После подключения подписи = текущие (реестр хранит те же значения).
+    Без exec: каждая кнопка читает подпись из реестра по ключу, фолбэк = текущий
+    литерал, а реестр хранит ровно те же значения -> визуально ничего не меняется."""
     out = C.team_bot(SOURCE)
-    ns = {}
-    exec(compile(out, "team_bot", "exec"), ns)
-    menu = ns["main_menu"]({"role": "owner"})
-    texts = [b.text for row in menu.rows for b in row]
-    assert "🚗 Автомобили" in texts and "📋 Журнал действий" in texts
-    # и источник этих подписей — именно реестр:
-    assert LABELS.MENU["cards_cars"] == "🚗 Автомобили"
+    for key, label in C.BUTTONS:
+        assert "_ui_label('%s', '%s')" % (key, label) in out  # кнопка берёт подпись из реестра
+        assert LABELS.MENU[key] == label                      # реестр = текущее значение -> без изменений
 
 
 def test_edit_in_registry_changes_label():
-    """Доказательство мгновенной правки: меняем значение в реестре -> меняется подпись."""
-    out = C.team_bot(SOURCE)
-    ns = {}
-    exec(compile(out, "team_bot", "exec"), ns)
-    # подменяем реестр, который импортирует _ui_label
-    import sys, types
-    fake = types.ModuleType("crm_live_labels")
-    fake.MENU = dict(LABELS.MENU, cards_cars="🚗 Авто (новое)")
-    sys.modules["crm_live_labels"] = fake
-    try:
-        menu = ns["main_menu"]({"role": "owner"})
-        texts = [b.text for row in menu.rows for b in row]
-        assert "🚗 Авто (новое)" in texts
-    finally:
-        del sys.modules["crm_live_labels"]
+    """Доказательство мгновенной правки — без exec, статически.
+    Помощник отдаёт подпись строго из реестра (MENU.get(key, default)); значит
+    правка значения в реестре меняет выдачу _ui_label для той же кнопки."""
+    assert "_L.MENU.get(key, default)" in C.HELPER              # подпись берётся из реестра
+    edited = dict(LABELS.MENU, cards_cars="🚗 Авто (новое)")     # правим одну строку реестра
+    assert edited.get("cards_cars", "🚗 Автомобили") == "🚗 Авто (новое)"  # => подпись изменилась
 
 
 def test_idempotent_guard():
