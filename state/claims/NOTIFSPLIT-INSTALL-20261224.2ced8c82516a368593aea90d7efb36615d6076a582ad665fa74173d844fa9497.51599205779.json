@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "fdb1e16d305a5b521049ac794ddef9e50ed76fabb2018b9394eca21ba194b6a3",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T14:04:51Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-24T14:21:26Z",
+  "heartbeat_at": "2026-12-24T14:21:26Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "51599205779",
     "task_id": "NOTIFSPLIT-INSTALL-20261224",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 376.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 112.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 80.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-51599205779-2ced8c82516a3685",
   "production_transaction_path": "state/transactions/NOTIFSPLIT-INSTALL-20261224.2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497.51599205779.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-bdeae2a084556cbf-c288aa11c3e969dd",
   "receipt_path": "state/receipts/NOTIFSPLIT-INSTALL-20261224.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "ca91a917b2acdfa873c2734edb5d403d674c85aed52de91520156d61cf9e42c6",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/NOTIFSPLIT-INSTALL-20261224.json",
   "request_sha256": "2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "1e411066bd27de68390818f1a199fa59593e72c67ffb0af46ae9c3bd4c1afd1e",
     "file_sha256": {
@@ -96,5 +127,5 @@
       "cloud/notif_split_001/test_notif_logic.py": "bf443977c23be2e6c6f1776a08ac5e97a926135899e26648c3695e4c91f18213"
     }
   },
-  "updated_at": "2026-12-24T14:04:51Z"
+  "updated_at": "2026-12-24T14:21:26Z"
 }
