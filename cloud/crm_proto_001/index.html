@@ -130,6 +130,12 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <button class="hero" onclick="go('home_owner')"><div class="t">👑 Управление CRM / логистики</div><div class="d">Вход в общую систему CRM — всё то же, что видит владелец</div></button>
   <div class="secttl">Моя статистика</div>
   <div class="mini"><div><b>5</b><small>моих клиентов</small></div><div><b>6</b><small>запросов</small></div><div><b>2</b><small>авто в пути</small></div></div>
+  <div class="sect">
+    <h3>🔔 Нужно заполнить — ваша работа</h3>
+    <button class="payq" onclick="go('order')"><div><b>📷 Этап «Поти → Батуми» — добавить фото/видео</b><div class="tm">Hyundai Sonata · Иван П. · ваш клиент</div></div><span class="chip gold">заполнить ›</span></button>
+    <button class="payq" onclick="go('order')"><div><b>📄 Таможня, Одесса — прикрепить документы</b><div class="tm">Toyota Camry · Олег М. · ваш клиент</div></div><span class="chip gold">заполнить ›</span></button>
+    <div class="note">Фото всего маршрута, отчёты и документы по каждому этапу заполняет управляющий, чей это клиент — это ваша прямая работа, по каждому этапу приходит уведомление. Управляющие могут заполнять друг за друга: зайти к клиенту коллеги и выполнить работу за него.</div>
+  </div>
   <div class="secttl">Мои клиенты</div>
   <button class="item" onclick="go('order')"><b>Иван П.</b><div class="s">Hyundai Sonata 2018 · в пути · этап 3 · оплачено 50%</div></button>
   <button class="item" onclick="go('order')"><b>Олег М.</b><div class="s">Toyota Camry 2021 · заявка · оплачено 100%</div></button>
@@ -172,6 +178,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
     <div class="fld"><label>Клиент</label><div class="v">Иван П. · +380 •• ••• ••</div></div>
     <div class="fld"><label>Марка, модель, год</label><div class="v">Hyundai Sonata · 2018</div></div>
     <div class="fld"><label>VIN</label><div class="v">KMHL •••••• F1234</div></div>
+    <div class="fld"><label>Ответственный управляющий</label><div class="v">Олег · чей это клиент</div></div>
     <div class="note">Авто (марка/модель/VIN) создаёт, редактирует и удаляет только сам клиент в своём кабинете — пока заявка не оплачена и не в пути. Управляющий авто не редактирует. После оплаты заявке присваивается номер и формируется отправка; как авто пошло в путь — клиент уже ничего не меняет. Маршрут, этапы, фото/видео и документы ведёт управляющий — ниже.</div>
   </div>
   <div class="sect">
@@ -209,12 +216,12 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="sect">
     <h3>📍 Где машина — этапы 1–9</h3>
     <div class="gps"><span>📡 GPS — авто в пути: Поти → Батуми<div class="tm" style="font-size:11px;color:var(--mut)">обновлено 5 мин назад · 41.64, 41.63</div></span><span class="mapbtn">🗺 На карте ›</span></div>
-    <div class="note" style="margin-top:0;margin-bottom:12px">Любой этап можно открыть и отредактировать в любое время — фото, видео и документы на каждом этапе. Видео — в любом разрешении и ориентации (вертикально/горизонтально), как сняли. Клиент видит их у себя и в Telegram.</div>
+    <div class="note" style="margin-top:0;margin-bottom:12px">Любой этап можно открыть и отредактировать в любое время — фото, видео и документы на каждом этапе; видео в любом разрешении и ориентации, как сняли. Заполняет управляющий, чей это клиент (могут заполнять друг за друга); ему приходит напоминание в кабинет заполнить данные этапа. На каждом этапе управляющий ОБЯЗАТЕЛЬНО уведомляет клиента — пока в свободной форме, позже автоматически по GPS. Клиент видит всё у себя и в Telegram.</div>
     <div class="step done"><div class="dot">✓</div><div class="st">Приняли авто<i>Грузия · 📷 3 фото + видео</i><span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
     <div class="step done"><div class="dot">✓</div><div class="st">Загрузка в контейнер, Поти<i>📷 2 фото</i><span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
     <div class="step now"><div class="dot">3</div><div class="st">Поти → Батуми<i>сейчас здесь · 📡 GPS</i>
       <div class="photos"><div class="ph">📷</div><div class="ph">🎬</div><div class="ph add">➕<span>Фото/видео</span></div></div>
-      <div class="acts"><button class="btn">📄 Документы</button><button class="btn go">✅ Этап 3 выполнен</button></div></div>
+      <div class="acts"><button class="btn">📄 Документы</button><button class="btn">🔔 Уведомить клиента</button><button class="btn go">✅ Этап 3 выполнен</button></div></div>
     <div class="step"><div class="dot">4</div><div class="st">Паром Батуми → Варна<span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
     <div class="step"><div class="dot">5</div><div class="st">Варна: выгрузка, погрузка на контейнеровоз<span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
     <div class="step"><div class="dot">6</div><div class="st">Варна → Одесса<span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
