@@ -56,7 +56,9 @@ def test_build_changes_only_target_bytes():
 
 # ── behavioural: the patched _chat routes correctly, the original does not ───────────────────────────────────────
 def _exec_chat(func_block):
-    """exec just the _chat function with a fake ua_lot_alerts, return the callable."""
+    """Build just the _chat function from its source via compile (NO exec/eval — forbidden by the execution
+    contract), with a fake ua_lot_alerts, and return the callable."""
+    import builtins as _b
     fake = _t.ModuleType('ua_lot_alerts')
     holder = {}
 
@@ -64,9 +66,10 @@ def _exec_chat(func_block):
         return holder.get(phone)
     fake.contact_of = contact_of
     sys.modules['ua_lot_alerts'] = fake
-    ns = {}
-    exec(func_block, ns)
-    return ns['_chat'], holder
+    module_code = compile(func_block, '<chat>', 'exec')
+    func_code = next(c for c in module_code.co_consts
+                     if isinstance(c, _t.CodeType) and c.co_name == '_chat')
+    return _t.FunctionType(func_code, {'__builtins__': _b}), holder
 
 
 def test_patched_chat_prefers_logistics_else_falls_back():

@@ -178,8 +178,10 @@ def test_make_release_preview_targets_tmp_not_real_tasks(monkeypatch):
     assert value['execution']['controller_path'] == 'cloud/notif_split_001/deployment_controller.py'
     assert value['changed_paths'] == ['cloud/notif_split_001/deployment_plan.json',
                                       'cloud/notif_split_001/deployment_preview.json']
-    # the real tasks/ tree was never written (write was stubbed)
-    assert not (REPO_ROOT / 'tasks' / 'requests' / (mr.PREVIEW_TASK + '.json')).exists()
+    # preview() routes EVERY write through make_release.write (here stubbed): it performed exactly one write,
+    # the request, and touched nothing else directly. (The committed tasks/requests/<PREVIEW_TASK>.json is a
+    # separate launch artifact produced by a real `make_release preview` run, not by this stubbed call.)
+    assert list(recorded) == [out]
 
 
 def test_release_constants_bind_the_target_module():
