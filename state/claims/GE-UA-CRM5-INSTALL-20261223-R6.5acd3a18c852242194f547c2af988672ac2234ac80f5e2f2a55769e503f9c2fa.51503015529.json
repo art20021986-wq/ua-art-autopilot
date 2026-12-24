@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "44353db4c22bc83bcb9ca8300f6f37ac841cda86ef3a657db7af8d8da7919dea",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T03:50:40Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-24T03:56:02Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51503015529",
     "task_id": "GE-UA-CRM5-INSTALL-20261223-R6",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51503015529-5acd3a18c8522421",
   "production_transaction_path": "state/transactions/GE-UA-CRM5-INSTALL-20261223-R6.5acd3a18c852242194f547c2af988672ac2234ac80f5e2f2a55769e503f9c2fa.51503015529.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM5-INSTALL-20261223-R6.json",
   "receipt_validation_status": "PENDING",
@@ -101,5 +101,5 @@
       "cloud/ge_ua_crm_005/test_logistics_form.py": "bbde41e056a8547fd30a9b789c45299f9679f3245fa1b2ff3750727ee28b8001"
     }
   },
-  "updated_at": "2026-12-24T03:50:40Z"
+  "updated_at": "2026-12-24T03:56:02Z"
 }
