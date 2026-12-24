@@ -53,6 +53,10 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 .note{font-size:11.5px;color:var(--mut);line-height:1.4;border-left:3px solid var(--gold);padding-left:9px;margin-top:10px;}
 .cross{font-size:11.5px;color:var(--burg);line-height:1.4;border-left:3px solid var(--burg);padding-left:9px;margin-top:10px;}
 .payrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;}
+.payq{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fbf2e0;border:1.5px solid #e3cd98;border-radius:12px;padding:12px;cursor:pointer;margin-bottom:8px;}
+.payq b{font-size:14px;}.payq .tm{font-size:11px;color:var(--mut);margin-top:2px;}
+.gps{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#eaf2fb;border:1px solid #c7ddf3;border-radius:11px;padding:11px 12px;font-size:13px;margin-bottom:12px;}
+.gps .mapbtn{color:#1558b0;font-weight:700;white-space:nowrap;}
 .doc{display:flex;justify-content:space-between;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:8px;}.doc .dl{color:var(--burg);font-weight:700;}
 .stat,.mini{display:grid;gap:10px;}.stat{grid-template-columns:1fr 1fr;}.mini{grid-template-columns:1fr 1fr 1fr;margin-bottom:12px;}
 .stat div,.mini div{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center;}
@@ -71,9 +75,9 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 <section id="choose" class="scr on">
   <h2 style="font-size:20px;margin:6px 2px 4px">Кабинеты — прототип</h2>
   <div class="hint" style="text-align:left;padding:0 2px 14px">Открой любой кабинет. Везде есть кнопка «Назад». Данные примерные.</div>
-  <button class="choosebtn" onclick="go('home_owner')"><div class="t">👑 Кабинет CRM</div><div class="d">Главная система управления: заявки, доставки, клиенты, команда</div></button>
-  <button class="choosebtn" onclick="go('home_mgr')"><div class="t">🧑‍💼 Управляющий (Олег) — его кабинет</div><div class="d">Единый вид: вход в CRM + только свои клиенты и своя статистика</div></button>
-  <button class="choosebtn" onclick="go('home_client')"><div class="t">🙍 Клиент — личный кабинет</div><div class="d">Единый для всех: авто, доставки, уведомления, оформить заявку</div></button>
+  <button class="choosebtn" onclick="role='owner';go('home_owner')"><div class="t">👑 Кабинет CRM</div><div class="d">Главная система управления: заявки, доставки, клиенты, команда</div></button>
+  <button class="choosebtn" onclick="role='mgr';go('home_mgr')"><div class="t">🧑‍💼 Управляющий (Олег) — его кабинет</div><div class="d">Единый вид: вход в CRM + только свои клиенты и своя статистика</div></button>
+  <button class="choosebtn" onclick="role='client';go('home_client')"><div class="t">🙍 Клиент — личный кабинет</div><div class="d">Единый для всех: авто, доставки, уведомления, оформить заявку</div></button>
 </section>
 
 <!-- OWNER CRM HOME -->
@@ -82,9 +86,14 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="login">🔐 Отдельный вход управляющего по логину · заходят все управляющие</div>
   <button class="hero" onclick="go('deliveries')"><div class="t">👑 Управление CRM / логистики</div><div class="d">UA ART COMPANY · общая база клиентов · все заявки, доставки и клиенты</div></button>
   <div class="sect">
+    <h3>💳 Оплаты на подтверждение <span style="font-weight:400;font-size:12px;color:var(--mut)">(видит и подтверждает только владелец)</span></h3>
+    <button class="payq" onclick="go('order')"><div><b>Иван П. · оплатил 50% · 850 $</b><div class="tm">Hyundai Sonata 2018 · заявил управляющий Олег · сегодня</div></div><span class="chip gold">Подтвердить ›</span></button>
+    <button class="payq" onclick="go('order')"><div><b>Олег М. · оплатил 50% · 1000 $</b><div class="tm">Toyota Camry 2021 · заявил управляющий Олег · вчера</div></div><span class="chip gold">Подтвердить ›</span></button>
+    <div class="note">Управляющие заявляют о получении денег. Видите эту очередь и подтверждаете оплату только вы. После подтверждения клиенту уходит уведомление о зачислении средств.</div>
+  </div>
+  <div class="sect">
     <h3>🔔 Уведомления</h3>
     <div class="nt"><div class="ic">📝</div><div>Новая заявка · Hyundai Sonata 2018 · Иван П.<div class="tm">сегодня</div></div></div>
-    <div class="nt"><div class="ic">💳</div><div>Клиент отметил оплату 50% · ждёт подтверждения<div class="tm">сегодня</div></div></div>
     <div class="nt"><div class="ic">✅</div><div>Готово к выдаче · Toyota Camry<div class="tm">вчера</div></div></div>
     <button class="btn" style="margin-top:10px" onclick="go('notif')">Все уведомления ›</button>
   </div>
@@ -121,7 +130,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="top"><button class="back" onclick="back()">‹ Назад</button><h2>Уведомления</h2></div>
   <div class="sect">
     <div class="nt"><div class="ic">📝</div><div>Новая заявка · Hyundai Sonata 2018 · Иван П.<div class="tm">сегодня 12:07</div></div></div>
-    <div class="nt"><div class="ic">💳</div><div>Клиент отметил оплату 50% · ждёт вашего подтверждения<div class="tm">сегодня 11:40</div></div></div>
+    <button class="payq" onclick="go('order')"><div><b>💳 Оплата 50% · 850 $ — ждёт вашего подтверждения</b><div class="tm">Иван П. · заявил управляющий Олег · сегодня 11:40</div></div><span class="chip gold">Подтвердить ›</span></button>
     <div class="nt"><div class="ic">💳</div><div>Оплата 50% подтверждена · маршрут № UA-0001<div class="tm">вчера</div></div></div>
     <div class="nt"><div class="ic">🚗</div><div>Авто принято · Грузия · 📷 3 фото<div class="tm">вчера</div></div></div>
     <div class="nt"><div class="ic">📦</div><div>Контейнер № 3 сформирован<div class="tm">вчера</div></div></div>
@@ -166,13 +175,23 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   </div>
   <div class="sect">
     <h3>💳 Оплата клиента</h3>
-    <div class="payrow"><span>Отмечено: <b>клиент оплатил 50% · 850 $</b></span><span class="chip gold">ждёт подтверждения</span></div>
-    <div class="acts"><button class="btn go">🔔 Подтвердить оплату — только владелец</button></div>
-    <div class="payrow" style="margin-top:12px"><span>2-я половина · 100% · 850 $</span><span class="chip" style="background:#f4efe6;color:#8a7a66;border:1px solid #e7ddcb">ещё не оплачено</span></div>
-    <div class="note">Управляющий может отметить, что клиент оплатил. Подтвердить оплату может только владелец (на данный период). После подтверждения клиенту приходит уведомление о зачислении средств в личный кабинет, и заказ идёт дальше. Номер маршрута ставится автоматически по порядку оплат.</div>
+    <div id="pay_owner">
+      <div class="payrow"><span>Отмечено: <b>клиент оплатил 50% · 850 $</b></span><span class="chip gold">ждёт подтверждения</span></div>
+      <div class="acts"><button class="btn go">🔔 Подтвердить оплату</button></div>
+      <div class="payrow" style="margin-top:12px"><span>2-я половина · 100% · 850 $</span><span class="chip" style="background:#f4efe6;color:#8a7a66;border:1px solid #e7ddcb">ещё не оплачено</span></div>
+      <div class="note">Подтвердить оплату можете только вы (владелец). После подтверждения клиенту приходит уведомление о зачислении средств, и заказ идёт дальше. Номер маршрута ставится автоматически по порядку оплат.</div>
+    </div>
+    <div id="pay_mgr" style="display:none">
+      <div class="payrow"><span>1-я половина · 50% · 850 $</span><span class="chip gold">ждёт подтверждения владельца</span></div>
+      <div class="acts"><button class="btn go">✅ Отметить: клиент оплатил</button></div>
+      <div class="acts"><button class="btn" disabled style="opacity:.45;cursor:not-allowed">🔒 Подтвердить может только владелец</button></div>
+      <div class="payrow" style="margin-top:12px"><span>2-я половина · 100% · 850 $</span><span class="chip" style="background:#f4efe6;color:#8a7a66;border:1px solid #e7ddcb">ещё не оплачено</span></div>
+      <div class="note">Вы заявляете, что клиент передал деньги. Подтверждает оплату только владелец — кнопка подтверждения вам недоступна.</div>
+    </div>
   </div>
   <div class="sect">
     <h3>📍 Где машина — этапы 1–9</h3>
+    <div class="gps"><span>📡 GPS — авто в пути: Поти → Батуми<div class="tm" style="font-size:11px;color:var(--mut)">обновлено 5 мин назад · 41.64, 41.63</div></span><span class="mapbtn">🗺 На карте ›</span></div>
     <div class="note" style="margin-top:0;margin-bottom:12px">Любой этап можно открыть и отредактировать в любое время — фото, видео и документы на каждом этапе. Клиент видит их у себя и в Telegram.</div>
     <div class="step done"><div class="dot">✓</div><div class="st">Приняли авто<i>Грузия · 📷 3 фото + видео</i><span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
     <div class="step done"><div class="dot">✓</div><div class="st">Загрузка в контейнер, Поти<i>📷 2 фото</i><span class="edln">✏️ Редактировать · 📷 Фото/видео · 📄 Документы</span></div></div>
@@ -282,6 +301,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   </div>
   <div class="sect">
     <h3>📍 Где моё авто</h3>
+    <div class="gps"><span>📡 GPS — авто в пути: Поти → Батуми<div class="tm" style="font-size:11px;color:var(--mut)">обновлено 5 мин назад</div></span><span class="mapbtn">🗺 На карте ›</span></div>
     <div class="step done"><div class="dot">✓</div><div class="st">Приняли авто<i>Грузия · 📷 3 фото</i></div></div>
     <div class="step done"><div class="dot">✓</div><div class="st">Загрузка в контейнер, Поти<i>📷 2 фото</i></div></div>
     <div class="step now"><div class="dot">3</div><div class="st">Поти → Батуми<i>сейчас здесь</i>
@@ -317,8 +337,10 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 <div class="hint">Кликабельный прототип — тыкай по кнопкам, «Назад» вверху. Данные примерные. Скажи, что добавить или поправить.</div>
 
 <script>
-var cur="choose", stack=[];
-function go(id){stack.push(cur);document.getElementById(cur).classList.remove('on');cur=id;document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+var cur="choose", stack=[], role="owner";
+function go(id){stack.push(cur);document.getElementById(cur).classList.remove('on');cur=id;document.getElementById(id).classList.add('on');
+  if(id==='order'){document.getElementById('pay_owner').style.display=(role==='mgr')?'none':'block';document.getElementById('pay_mgr').style.display=(role==='mgr')?'block':'none';}
+  window.scrollTo(0,0);}
 function back(){if(!stack.length){return;}var p=stack.pop();document.getElementById(cur).classList.remove('on');cur=p;document.getElementById(p).classList.add('on');window.scrollTo(0,0);}
 function setpill(el){var ps=el.parentNode.querySelectorAll('.pill');ps.forEach(function(p){p.classList.remove('on');});el.classList.add('on');}
 </script>
