@@ -5,20 +5,61 @@
   "autostart_ledger_sha256": "2b4254ae09753ca666997607413616821616511331a3490cd021ab73e756750f",
   "autostart_source_commit": "04fc54c80bbaa9ffa82713dd52e55eb408befbbc",
   "created_at": "2026-12-24T03:47:59Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "44353db4c22bc83bcb9ca8300f6f37ac841cda86ef3a657db7af8d8da7919dea",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T03:47:59Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-24T03:50:40Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "51503015529",
     "task_id": "GE-UA-CRM5-INSTALL-20261223-R6",
     "task_sha256": "5acd3a18c852242194f547c2af988672ac2234ac80f5e2f2a55769e503f9c2fa"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 288.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 266.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 274.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 264.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-51503015529-5acd3a18c8522421",
+  "production_transaction_path": "state/transactions/GE-UA-CRM5-INSTALL-20261223-R6.5acd3a18c852242194f547c2af988672ac2234ac80f5e2f2a55769e503f9c2fa.51503015529.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/GE-UA-CRM5-INSTALL-20261223-R6.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +70,36 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "897dc5250320340327f657dbbfe50526184d128b",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 582.484,
+    "allowed": true,
+    "evidence_path": "state/storage/GE-UA-CRM5-INSTALL-20261223-R6.json",
+    "evidence_sha256": "971b6887214bc2bb73689cae0f559ac173f88d5de0a3b63537b92fc2c8ecfff5",
+    "free_bytes": 14164454912,
+    "heavy": true,
+    "measured_at": "2026-12-24T03:40:55.125458+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 59.530128822857144
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-24T03:47:59Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "469f246021117fcda1eda1384bb7767cae0b19c6644a89ed187e646428b8b0fb",
+    "file_sha256": {
+      "cloud/ge_ua_crm_005/candidate_builder.py": "a525e14d08cf22651a560d4a790f899139cf472718ba91314611f23a1b0422e0",
+      "cloud/ge_ua_crm_005/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/ge_ua_crm_005/deployment_bootstrap.py": "713875b2a5554e45af5d1e7156e122bd1ea008cbf5e65c65eeb92ed4a51ab3fb",
+      "cloud/ge_ua_crm_005/deployment_remote.py": "2c59dd8c455e2f2d33675da23f8b3ea228451446b3664ec01a48dd87b4ee9fce",
+      "cloud/ge_ua_crm_005/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/ge_ua_crm_005/deployment_transport.py": "366c7156fff73381eb61a58529162335da209824f6b42f0683b6145e860ac59c",
+      "cloud/ge_ua_crm_005/make_release.py": "318dfe59ef5a587b9f90531dd3946ac1288daadf9fc5c0432d44aaf58824e89c",
+      "cloud/ge_ua_crm_005/release_constants.py": "808f0e931c303037bf1621ff4a048378cbafaacf9f3c2bb72c240acf87b9fea7",
+      "cloud/ge_ua_crm_005/test_deployment.py": "b9e3df45d9362d8131e32a3de178d7a3ccc26e9b06d14c17868d56a44ba430dd",
+      "cloud/ge_ua_crm_005/test_logistics_form.py": "bbde41e056a8547fd30a9b789c45299f9679f3245fa1b2ff3750727ee28b8001"
+    }
+  },
+  "updated_at": "2026-12-24T03:50:40Z"
 }
