@@ -101,12 +101,6 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="login">🔐 Отдельный вход управляющего по логину · заходят все управляющие</div>
   <button class="hero" onclick="go('deliveries')"><div class="t">👑 Управление CRM / логистики</div><div class="d">UA ART COMPANY · общая база клиентов · все заявки, доставки и клиенты</div></button>
   <div class="sect">
-    <h3>💳 Оплаты на подтверждение <span style="font-weight:400;font-size:12px;color:var(--mut)">(подтверждает только владелец)</span></h3>
-    <button class="payq" onclick="go('order')"><div><b>Иван П. · внёс 850 $ из 1700 $ · 50%</b><div class="tm">Hyundai Sonata 2018 · заявил управляющий Олег · сегодня</div></div><span class="chip gold">Подтвердить ›</span></button>
-    <button class="payq" onclick="go('order')"><div><b>Олег М. · внёс 1700 $ из 1700 $ · 100%</b><div class="tm">Toyota Camry 2021 · заявил управляющий Олег · вчера</div></div><span class="chip gold">Подтвердить ›</span></button>
-    <div class="note">Управляющие заявляют о получении денег и видят эту очередь, но подтвердить оплату может только владелец. После подтверждения клиенту уходит уведомление о зачислении средств.</div>
-  </div>
-  <div class="sect">
     <h3>🔔 Уведомления</h3>
     <div class="nt"><div class="ic">📝</div><div>Новая заявка · Hyundai Sonata 2018 · Иван П.<div class="tm">сегодня</div></div></div>
     <div class="nt"><div class="ic">✅</div><div>Готово к выдаче · Toyota Camry<div class="tm">вчера</div></div></div>
@@ -137,8 +131,8 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
     <div class="note">Фото всего маршрута, отчёты и документы по каждому этапу заполняет управляющий, чей это клиент — это ваша прямая работа, по каждому этапу приходит уведомление. Управляющие могут заполнять друг за друга: зайти к клиенту коллеги и выполнить работу за него.</div>
   </div>
   <div class="secttl">Мои клиенты</div>
-  <button class="item" onclick="go('order')"><b>Иван П.</b><div class="s">Hyundai Sonata 2018 · в пути · этап 3 · оплачено 50%</div></button>
-  <button class="item" onclick="go('order')"><b>Олег М.</b><div class="s">Toyota Camry 2021 · заявка · оплачено 100%</div></button>
+  <button class="item" onclick="go('order')"><b>Иван П.</b><div class="s">Hyundai Sonata 2018 · в пути · этап 3</div></button>
+  <button class="item" onclick="go('order')"><b>Олег М.</b><div class="s">Toyota Camry 2021 · новая заявка</div></button>
   <div class="grid">
     <button class="cell" onclick="go('clients')"><div class="ic">👥</div><div class="t">Мои клиенты</div><div class="d">Поиск, карточка</div></button>
     <button class="cell" onclick="go('newclient')"><div class="ic">➕</div><div class="t">Новый клиент</div><div class="d">Добавить и пригласить</div></button>
@@ -151,8 +145,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="top"><button class="back" onclick="back()">‹ Назад</button><h2>Уведомления</h2></div>
   <div class="sect">
     <div class="nt"><div class="ic">📝</div><div>Новая заявка · Hyundai Sonata 2018 · Иван П.<div class="tm">сегодня 12:07</div></div></div>
-    <button class="payq" onclick="go('order')"><div><b>💳 Оплата 850 $ из 1700 $ · 50% — ждёт вашего подтверждения</b><div class="tm">Иван П. · заявил управляющий Олег · сегодня 11:40</div></div><span class="chip gold">Подтвердить ›</span></button>
-    <div class="nt"><div class="ic">💳</div><div>Оплата подтверждена · 850 $ · маршрут № UA-0001<div class="tm">вчера</div></div></div>
+    <div class="nt"><div class="ic">📷</div><div>Нужно заполнить фото этапа «Поти → Батуми» · Иван П.<div class="tm">сегодня 11:40</div></div></div>
     <div class="nt"><div class="ic">🚗</div><div>Авто принято · Грузия · 📷 3 фото<div class="tm">вчера</div></div></div>
     <div class="nt"><div class="ic">📦</div><div>Контейнер № 3 сформирован<div class="tm">вчера</div></div></div>
     <div class="nt"><div class="ic">✅</div><div>Готово к выдаче · Toyota Camry<div class="tm">2 дня назад</div></div></div>
@@ -165,7 +158,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 <section id="deliveries" class="scr">
   <div class="top"><button class="back" onclick="back()">‹ Назад</button><h2>Доставки и заявки</h2></div>
   <button class="item" onclick="go('order')"><b>Hyundai Sonata 2018</b><div class="s">Клиент: Иван П. · VIN …F1234 · Поти → Одесса</div><span class="chip gold">Ro-Ro · в пути · этап 3</span></button>
-  <button class="item" onclick="go('order')"><b>Toyota Camry 2021</b><div class="s">Клиент: Олег М. · VIN …MU8842 · Поти → Киев</div><span class="chip green">оплачено 100% · заявка</span></button>
+  <button class="item" onclick="go('order')"><b>Toyota Camry 2021</b><div class="s">Клиент: Олег М. · VIN …MU8842 · Поти → Киев</div><span class="chip green">новая заявка</span></button>
   <button class="item" onclick="go('order')"><b>Kia K5 2020</b><div class="s">Клиент: Анна С. · VIN …K50077 · Батуми → Одесса</div><span class="chip gold">Контейнеровоз · новая заявка</span></button>
   <div class="cross">Заявку здесь не создают — создаёт только клиент в своём «Моём кабинете». Кнопки «Оформить доставку» тут нет.</div>
 </section>
@@ -179,7 +172,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
     <div class="fld"><label>Марка, модель, год</label><div class="v">Hyundai Sonata · 2018</div></div>
     <div class="fld"><label>VIN</label><div class="v">KMHL •••••• F1234</div></div>
     <div class="fld"><label>Ответственный управляющий</label><div class="v">Олег · чей это клиент</div></div>
-    <div class="note">Авто (марка/модель/VIN) создаёт, редактирует и удаляет только сам клиент в своём кабинете — пока заявка не оплачена и не в пути. Управляющий авто не редактирует. После оплаты заявке присваивается номер и формируется отправка; как авто пошло в путь — клиент уже ничего не меняет. Маршрут, этапы, фото/видео и документы ведёт управляющий — ниже.</div>
+    <div class="note">Авто (марка/модель/VIN) создаёт, редактирует и удаляет только сам клиент в своём кабинете — пока заявка не в пути. Управляющий авто не редактирует. Как авто пошло в путь — клиент уже ничего не меняет. Маршрут, этапы, фото/видео и документы ведёт управляющий — ниже.</div>
   </div>
   <div class="sect">
     <h3>🧭 Маршрут <span style="font-weight:400;font-size:12px;color:var(--mut)">(менять можно в любой момент)</span></h3>
@@ -193,25 +186,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
     <div class="pills"><div class="pill on" onclick="setpill(this)">Одесса</div><div class="pill" onclick="setpill(this)">Киев</div></div>
     <div class="route" style="margin-top:12px">Маршрут: <b>Ro-Ro · Поти → Констанца → Одесса</b></div>
     <div class="acts"><button class="btn">✏️ Редактировать маршрут</button><button class="btn gold">🧭 Сохранить маршрут</button></div>
-    <div class="note">Управляющий меняет маршрут в любой момент — до оплаты и во время. Каждое изменение уходит клиенту в Telegram и в его кабинет.</div>
-  </div>
-  <div class="sect">
-    <h3>💳 Оплата клиента</h3>
-    <div id="pay_owner">
-      <div class="payrow"><span>Стоимость доставки</span><b>1700 $</b></div>
-      <div class="bar"><i style="width:50%"></i></div>
-      <div class="payrow"><span>Оплачено: <b>850 $ · 50%</b> · осталось 850 $</span><span class="chip gold">ждёт подтверждения</span></div>
-      <div class="acts"><button class="btn go">🔔 Подтвердить оплату</button></div>
-      <div class="note">Клиент платит в любой момент любой суммой (до отправки или после). Процент оплаты считается автоматически. Подтвердить оплату можете только вы (владелец) — после подтверждения клиенту приходит уведомление о зачислении средств. Номер маршрута ставится автоматически по порядку оплат.</div>
-    </div>
-    <div id="pay_mgr" style="display:none">
-      <div class="payrow"><span>Стоимость доставки</span><b>1700 $</b></div>
-      <div class="bar"><i style="width:50%"></i></div>
-      <div class="payrow"><span>Оплачено: <b>850 $ · 50%</b> · осталось 850 $</span><span class="chip gold">ждёт подтверждения</span></div>
-      <div class="acts"><button class="btn go">✅ Указать оплату клиента</button></div>
-      <div class="acts"><button class="btn" disabled style="opacity:.45;cursor:not-allowed">🔒 Подтвердить может только владелец</button></div>
-      <div class="note">Вы указываете, сколько клиент оплатил (в любой момент, любой суммой) — процент считается автоматически. Подтверждает оплату только владелец, кнопка подтверждения вам недоступна.</div>
-    </div>
+    <div class="note">Управляющий меняет маршрут в любой момент. Каждое изменение уходит клиенту в Telegram и в его кабинет.</div>
   </div>
   <div class="sect">
     <h3>📍 Где машина — этапы 1–9</h3>
@@ -242,9 +217,9 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 <section id="clients" class="scr">
   <div class="top"><button class="back" onclick="back()">‹ Назад</button><h2>Клиенты</h2></div>
   <div class="fld"><div class="v">🔎 Поиск клиента</div></div>
-  <button class="item" onclick="go('order')"><b>Иван П.</b><div class="s">🚗 1 авто · Поти → Одесса · в пути · оплачено 50%</div></button>
-  <button class="item" onclick="go('order')"><b>Олег М.</b><div class="s">🚗 1 авто · заявка · оплачено 100%</div></button>
-  <button class="item" onclick="go('order')"><b>Анна С.</b><div class="s">🚗 1 авто · новая заявка · оплачено 0%</div></button>
+  <button class="item" onclick="go('order')"><b>Иван П.</b><div class="s">🚗 1 авто · Поти → Одесса · в пути · этап 3</div></button>
+  <button class="item" onclick="go('order')"><b>Олег М.</b><div class="s">🚗 1 авто · новая заявка</div></button>
+  <button class="item" onclick="go('order')"><b>Анна С.</b><div class="s">🚗 1 авто · новая заявка</div></button>
   <div class="note">Общую базу видят и ведут все управляющие. «Открыть →» = зайти от лица клиента (видеть как он).</div>
 </section>
 
@@ -287,7 +262,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   <div class="top"><button class="back" onclick="back()">‹ Назад</button><h2>Рекомендации</h2></div>
   <div class="sect">
     <h3>🎁 Реферальная программа</h3>
-    <div class="note" style="border-left-color:var(--burg);color:var(--ink);font-size:13px">Рекомендуйте нас друзьям и знакомым. За каждое <b>авто под заказ</b>, которое закажет и оплатит приглашённый вами человек, вы получаете <b>100 $ за одну машину</b>. Поделитесь своей ссылкой — начисление идёт автоматически по каждому заказанному авто.</div>
+    <div class="note" style="border-left-color:var(--burg);color:var(--ink);font-size:13px">Рекомендуйте нас друзьям и знакомым. За каждое <b>авто под заказ</b>, которое закажет приглашённый вами человек, вы получаете <b>100 $ за одну машину</b>. Поделитесь своей ссылкой — начисление идёт автоматически по каждому заказанному авто.</div>
     <div class="acts"><button class="btn gold">🔗 Моя реферальная ссылка</button></div>
   </div>
   <div class="stat"><div><b>3</b><small>приглашено</small></div><div><b>2</b><small>зарегистрировались</small></div><div><b>1</b><small>заказали авто</small></div><div><b>100 $</b><small>к выплате</small></div></div>
@@ -335,18 +310,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   </div>
   <div class="sect">
     <div class="acts"><button class="btn" disabled style="opacity:.45;cursor:not-allowed">✏️ Редактировать заявку</button><button class="btn" disabled style="opacity:.45;cursor:not-allowed">🗑 Удалить заявку</button></div>
-    <div class="note">Редактировать и удалять заявку можно, только пока она не оплачена и не в пути. Эта уже оплачена и авто в пути (№ UA-0001) — изменить или удалить нельзя.</div>
-  </div>
-  <div class="sect">
-    <h3>💳 Оплата</h3>
-    <div class="payrow"><span>Стоимость доставки</span><b>1700 $</b></div>
-    <div class="bar"><i style="width:50%"></i></div>
-    <div class="payrow"><span>Оплачено: <b>850 $ · 50%</b></span><span class="chip gold">деньги получены, ожидаем зачисления</span></div>
-    <div class="payrow" style="margin-top:8px"><span>Осталось</span><b>850 $</b></div>
-    <div class="secttl" style="margin:14px 0 7px">Отчёт по оплатам</div>
-    <div class="doc"><span>12.12.2026 · 500 $</span><span style="color:var(--green);font-weight:700">✅ зачислено</span></div>
-    <div class="doc"><span>18.12.2026 · 350 $</span><span style="color:#946a12;font-weight:700">ожидаем зачисления</span></div>
-    <div class="note">Оплату вносит (указывает) управляющий — вы здесь только видите статус и отчёт. Платить можно в любой момент любой суммой; процент считается автоматически. После подтверждения появляется статус: «деньги получены, ожидаем зачисления» → «зачислено — оплачено». Уведомление приходит сюда и в Telegram.</div>
+    <div class="note">Редактировать и удалять заявку можно, только пока авто не в пути. Как авто пошло в путь (№ UA-0001) — изменить или удалить нельзя.</div>
   </div>
   <div class="sect">
     <h3>📍 Где моё авто — этапы</h3>
@@ -377,7 +341,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
     <label style="display:block;font-size:12px;font-weight:700;color:var(--mut);margin:12px 0 6px;">Куда доставить</label>
     <div class="pills"><div class="pill on" onclick="setpill(this)">Одесса</div><div class="pill" onclick="setpill(this)">Киев</div></div>
     <div class="fld" style="margin-top:12px"><label>Комментарий</label><div class="v">&nbsp;</div></div>
-    <div class="note">До Одессы ≈ 1700 $ · 13–19 дней. До Киева — по согласованию. Оплатить можно в любой момент любой суммой.</div>
+    <div class="note">До Одессы ≈ 1700 $ · 13–19 дней. До Киева — по согласованию.</div>
     <div class="acts"><button class="btn go">📝 Надіслати заявку</button></div>
   </div>
 </section>
@@ -386,9 +350,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 
 <script>
 var cur="choose", stack=[], role="owner";
-function go(id){stack.push(cur);document.getElementById(cur).classList.remove('on');cur=id;document.getElementById(id).classList.add('on');
-  if(id==='order'){document.getElementById('pay_owner').style.display=(role==='mgr')?'none':'block';document.getElementById('pay_mgr').style.display=(role==='mgr')?'block':'none';}
-  window.scrollTo(0,0);}
+function go(id){stack.push(cur);document.getElementById(cur).classList.remove('on');cur=id;document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
 function back(){if(!stack.length){return;}var p=stack.pop();document.getElementById(cur).classList.remove('on');cur=p;document.getElementById(p).classList.add('on');window.scrollTo(0,0);}
 function setpill(el){var ps=el.parentNode.querySelectorAll('.pill');ps.forEach(function(p){p.classList.remove('on');});el.classList.add('on');}
 </script>
