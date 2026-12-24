@@ -90,7 +90,7 @@ def preview():
                             'read-only Telegram probe (non-fatal if the work session is off) reports the work-account '
                             'identity and, if it is already in the new group, the masked new chat_id; measure storage. '
                             'Writes NOTHING to the live alerts.db, module, site, CRM, page, media or bot state.',
-             'execution': execution(task, False), 'production_required': False, 'read_only': False,
+             'execution': execution(task, False), 'production_required': False, 'read_only': True,
              'requested_min_class': 'STANDARD', 'storage_required_bytes': 33554432, 'task_id': task,
              'title': 'Preview owner logistics-notification split'}
     return write('tasks/requests/%s.json' % task, json.dumps(value, sort_keys=True, separators=(',', ':')))

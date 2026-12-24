@@ -214,7 +214,9 @@ def test_make_release_preview_targets_tmp_not_real_tasks():
         assert value['task_id'] == mr.PREVIEW_TASK
         assert value['production_required'] is False
         assert value['requested_min_class'] == 'STANDARD'
-        assert value['read_only'] is False
+        # read_only True so the claim takes a non-conflicting READ_ONLY resource lock (control_plane.resource_locks),
+        # not a PATH_SCOPE lock on cloud/notif_split_001 that would collide with any other notif_split claim.
+        assert value['read_only'] is True
         assert value['execution']['controller_path'] == 'cloud/notif_split_001/deployment_controller.py'
         assert value['changed_paths'] == ['cloud/notif_split_001/deployment_plan.json',
                                           'cloud/notif_split_001/deployment_preview.json']
