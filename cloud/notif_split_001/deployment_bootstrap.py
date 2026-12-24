@@ -16,7 +16,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--bundle', required=True)
     parser.add_argument('--run', required=True)
-    parser.add_argument('--mode', choices=('preview', 'backup', 'install', 'verify', 'rollback'), required=True)
+    parser.add_argument('--mode', choices=('preview', 'backup', 'install', 'verify', 'rollback', 'testnotify'),
+                        required=True)
     parser.add_argument('--plan', default='')
     parser.add_argument('--backup', default='')
     args = parser.parse_args()
