@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-24T13:57:01Z",
+  "created_at": "2026-12-24T13:54:52Z",
+  "expires_at": "2026-12-24T15:44:52Z",
+  "launch_path": "tasks/launch/AUTO-NOTIFSPLIT-INSTALL-20261224-20261224T135452Z.json",
+  "launch_sha256": "a58c51ac64ff893728d807181af5764835b9e45bc40474e022e936606dbaffae",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "notifsplit-install-20261224-20261224t135452z",
+  "nonce_reservation_path": "state/autostart_nonces/notifsplit-install-20261224-20261224t135452z.json",
+  "nonce_reservation_sha256": "7757f09a45c00508b2af91d5e0ca1666f42df53921750a20658cd478914744fd",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/NOTIFSPLIT-INSTALL-20261224.production.json",
+  "production_approval_sha256": "8e24b91941ded3183b1f0c3c1922e6de1c641aa59f69216608c0e61a884b228b",
+  "production_required": true,
+  "request_path": "tasks/requests/NOTIFSPLIT-INSTALL-20261224.json",
+  "request_sha256": "2ced8c82516a368593aea90d7efb36615d6076a582ad665fa74173d844fa9497",
+  "request_subject_sha256": "b03965df14c7cb20cb4b518b6ceac1b8f6e4ca936a7be9e83af6a623646423e1",
+  "run_id": "51599205779",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "1b2b77b698072a851c75f39108c682a18abc6601",
+  "status": "CONSUMED",
+  "task_id": "NOTIFSPLIT-INSTALL-20261224"
+}
