@@ -87,3 +87,17 @@ def test_original_chat_ignores_logistics():
     chat_old, holder = _exec_chat(C._OLD_CHAT)
     holder['+1'] = {'chat_id': -111, 'logistics_group': -222}
     assert chat_old('+1') == -111        # proves the patch is what changes routing
+
+
+if __name__ == "__main__":
+    _tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    _failed = []
+    for _fn in _tests:
+        try:
+            _fn()
+            print("ok   " + _fn.__name__)
+        except Exception as _e:  # noqa: BLE001
+            _failed.append(_fn.__name__)
+            print("FAIL " + _fn.__name__ + ": " + repr(_e))
+    print("%d passed, %d failed" % (len(_tests) - len(_failed), len(_failed)))
+    sys.exit(1 if _failed else 0)

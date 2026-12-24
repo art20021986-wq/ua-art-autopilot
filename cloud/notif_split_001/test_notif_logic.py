@@ -125,3 +125,17 @@ def test_pick_new_group_scope_when_only_existing():
 def test_mask_chat_id():
     assert L.mask_chat_id(-100500600700) == '-…0700'
     assert L.mask_chat_id(None) is None
+
+
+if __name__ == "__main__":
+    _tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    _failed = []
+    for _fn in _tests:
+        try:
+            _fn()
+            print("ok   " + _fn.__name__)
+        except Exception as _e:  # noqa: BLE001
+            _failed.append(_fn.__name__)
+            print("FAIL " + _fn.__name__ + ": " + repr(_e))
+    print("%d passed, %d failed" % (len(_tests) - len(_failed), len(_failed)))
+    sys.exit(1 if _failed else 0)
