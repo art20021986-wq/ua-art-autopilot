@@ -114,7 +114,7 @@ def run(operation=None):
         save(PACKAGE + '/deployment_testnotify.json', value)
         receipt = {'task_id': task, 'task_class': 'STANDARD', 'run_id': run_id,
                    'request_sha256': env['UAART_REQUEST_SHA256'], 'status': 'FINISHED',
-                   'target_environment': 'production', 'tests': 'PASS', 'unexpected_changes': 0,
+                   'target_environment': 'test', 'tests': 'PASS', 'unexpected_changes': 0,
                    'production_required': False, 'production_touched': False,
                    'test_notification_sent': True, 'bound_contact_id': value.get('contact_id'),
                    'routed_chat_id_masked': value.get('routed_chat_id_masked'),
