@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-CABFULL-PREFLIGHT-001.9c97b03359861fb60c0174588e27c9536d107c39463f2f3b1391367dd90671a9.json",
+  "autostart_ledger_sha256": "ee4bba17c40eb33608bee1980b035a696647274aa2a765ca35ec651a1a2f37b0",
+  "autostart_source_commit": "3ccf72f2d1707a767782b9e53252c21f4e284708",
+  "created_at": "2026-12-24T15:41:00Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51616540110",
+    "task_id": "CRM-CABFULL-PREFLIGHT-001",
+    "task_sha256": "9c97b03359861fb60c0174588e27c9536d107c39463f2f3b1391367dd90671a9"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/CRM-CABFULL-PREFLIGHT-001.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
