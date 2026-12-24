@@ -12,7 +12,7 @@ ua_lot_alerts_bot.py are NOT edited. Reversible (logistics_group -> NULL restore
 Done the production way: backup (alerts.db + the one module) -> bot pause + writer-exclusion -> apply -> verify
 -> webapp reload -> bot resume, with a full rollback.
 """
-PREVIEW_TASK = 'NOTIFSPLIT-PREFLIGHT-20261224'
+PREVIEW_TASK = 'NOTIFSPLIT-PREFLIGHT-20261224-2'
 INSTALL_TASK = 'NOTIFSPLIT-INSTALL-20261224'
 PACKAGE = 'cloud/notif_split_001'
 
