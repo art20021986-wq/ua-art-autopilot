@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51607738963-6c3213ee95a1c1d3",
   "production_transaction_path": "state/transactions/CRM-CRMVIEW-INSTALL-001.6c3213ee95a1c1d399c57684caef33381e95ad9b642bb481a65dfa668eba1542.51607738963.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "ROLLING_BACK",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-CRMVIEW-INSTALL-001.json",
   "receipt_validation_status": "PENDING",
@@ -100,5 +100,5 @@
       "cloud/crm_cabinet_crmview_001/test_candidate.py": "62d8045451f62a6f06ad93cc22323c7ccf447a0a0368a60feb26866c3c8413bd"
     }
   },
-  "updated_at": "2026-12-24T14:56:19Z"
+  "updated_at": "2026-12-24T15:01:50Z"
 }
