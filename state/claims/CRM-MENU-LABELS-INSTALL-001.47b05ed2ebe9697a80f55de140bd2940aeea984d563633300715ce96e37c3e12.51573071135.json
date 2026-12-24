@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "2ba9886faf4fb66fa610d3863ab4a099170cb8839bd3601d1ace91d6a2a4552d",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T11:18:41Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-24T11:24:31Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51573071135",
     "task_id": "CRM-MENU-LABELS-INSTALL-001",
@@ -43,7 +43,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51573071135-47b05ed2ebe9697a",
   "production_transaction_path": "state/transactions/CRM-MENU-LABELS-INSTALL-001.47b05ed2ebe9697a80f55de140bd2940aeea984d563633300715ce96e37c3e12.51573071135.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-MENU-LABELS-INSTALL-001.json",
   "receipt_validation_status": "PENDING",
@@ -87,5 +87,5 @@
       "cloud/crm_menu_labels_001/test_deployment.py": "6ee46b9e2156547880b44a5de85809ce7f37143a93c6213e2271c832e7321910"
     }
   },
-  "updated_at": "2026-12-24T11:18:41Z"
+  "updated_at": "2026-12-24T11:24:31Z"
 }
