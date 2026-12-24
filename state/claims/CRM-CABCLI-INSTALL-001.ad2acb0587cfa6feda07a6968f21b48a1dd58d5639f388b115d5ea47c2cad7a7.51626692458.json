@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51626692458-ad2acb0587cfa6fe",
   "production_transaction_path": "state/transactions/CRM-CABCLI-INSTALL-001.ad2acb0587cfa6feda07a6968f21b48a1dd58d5639f388b115d5ea47c2cad7a7.51626692458.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "ROLLING_BACK",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-CABCLI-INSTALL-001.json",
   "receipt_validation_status": "PENDING",
@@ -100,5 +100,5 @@
       "cloud/crm_cabinet_clients_live_001/test_candidate.py": "f2c05e7a341c238ce7b6557064746d828aecf2694f0074b0031e466845f6f72f"
     }
   },
-  "updated_at": "2026-12-24T16:47:02Z"
+  "updated_at": "2026-12-24T16:53:43Z"
 }
