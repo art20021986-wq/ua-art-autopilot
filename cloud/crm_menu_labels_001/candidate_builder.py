@@ -20,6 +20,14 @@ def build(source, dependencies):
             raise ValueError('INPUT_MISSING:' + name)
         if digest is not None and hashlib.sha256(value).hexdigest() != digest:
             raise ValueError('INPUT_HASH:' + name)
-    result = {'team_bot.py': candidate.team_bot(source['team_bot.py'].decode('utf-8')).encode('utf-8')}
+    live = source['team_bot.py'].decode('utf-8')
+    # Сверка «без визуальных изменений»: значение каждой подписи в живом исходнике
+    # должно совпадать с реестром. Иначе — STOP (ничего не пишется), с точным ключом.
+    import crm_live_labels as registry
+    live_labels = candidate.extract_labels(live)
+    for key, value in live_labels.items():
+        if registry.MENU.get(key) != value:
+            raise ValueError('LABEL_MISMATCH:%s:live=%r:registry=%r' % (key, value, registry.MENU.get(key)))
+    result = {'team_bot.py': candidate.team_bot(live).encode('utf-8')}
     result.update({name: (HERE / name).read_bytes() for name in NEW_MODULES})
     return result

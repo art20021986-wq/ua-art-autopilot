@@ -41,12 +41,33 @@ def main_menu(staff) -> InlineKeyboardMarkup:
 '''
 
 
+# Тот же исходник, но кнопки в ДВОЙНЫХ кавычках (живой team_bot.py может быть таким).
+DQ_SOURCE = SOURCE.replace("'", '"')
+
+
 def test_transform_succeeds_and_compiles():
     out = C.team_bot(SOURCE)
     ast.parse(out)  # синтаксис валиден
     assert "_ui_label('cards_cars', '🚗 Автомобили')" in out
     assert out.count("_ui_label('") == 8  # 8 кнопок переведены на реестр
     assert out.count("def _ui_label(") == 1  # помощник вставлен один раз
+
+
+def test_quote_style_tolerant():
+    """Устойчивость к стилю кавычек: двойные кавычки в живом исходнике — тоже ок,
+    литерал подписи сохраняется как есть (фолбэк байт-в-байт)."""
+    out = C.team_bot(DQ_SOURCE)
+    ast.parse(out)
+    assert out.count("_ui_label('") == 8
+    assert '_ui_label(\'cards_cars\', "🚗 Автомобили")' in out  # двойные кавычки подписи сохранены
+    assert C.extract_labels(DQ_SOURCE) == dict(C.BUTTONS)       # значения те же
+
+
+def test_extract_labels_matches_registry():
+    """Основа «без изменений»: значения подписей из исходника == реестр."""
+    assert C.extract_labels(SOURCE) == dict(C.BUTTONS)
+    for key, label in C.BUTTONS:
+        assert LABELS.MENU[key] == label
 
 
 def test_zero_visual_change():
@@ -79,7 +100,8 @@ def test_idempotent_guard():
 
 
 def test_drift_guard():
-    broken = SOURCE.replace("🔎 Поиск", "🔎 Поиск авто")  # дрейф подписи
+    # Кнопка search_start исчезла (callback_data переименован) -> 0 совпадений -> стоп.
+    broken = SOURCE.replace("callback_data='search_start'", "callback_data='search_elsewhere'")
     try:
         C.team_bot(broken)
     except C.CandidateError as e:
