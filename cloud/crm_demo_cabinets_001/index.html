@@ -104,7 +104,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
 <body><div id="app">
 
 <div class="pbar"><span class="lb">Демо-кабинеты · данные примерные</span>
-  <div class="sw"><button id="pb_owner" onclick="perspective('owner')">👑 Владелец</button><button id="pb_client" onclick="perspective('client')">🙍 Клиент</button></div>
+  <div class="sw"><button id="pb_owner" onclick="perspective('owner')">📋 CRM</button><button id="pb_cab" onclick="perspective('cab')">👤 Кабинет</button><button id="pb_client" onclick="perspective('client')">🙍 Клиент</button></div>
 </div>
 <div class="imp" id="impbar"><span id="impname">👁 Вы вошли как …</span><button onclick="exitImp()">Выйти в кабинет CRM</button></div>
 
@@ -379,7 +379,7 @@ td{padding:9px 4px;border-bottom:1px solid #efe7d7;}td.n{text-align:center;color
   </div>
 </section>
 
-<div class="hint" style="font-size:11px;color:var(--mut);padding:10px 14px 24px;text-align:center;line-height:1.5">Кликабельный демо · тыкайте по кнопкам, «Назад» вверху. Из кабинета владельца: «Команда» → зайти от лица сотрудника. Сверху — переключение Владелец / Клиент. Данные примерные.</div>
+<div class="hint" style="font-size:11px;color:var(--mut);padding:10px 14px 24px;text-align:center;line-height:1.5">Кликабельный демо · тыкайте по кнопкам, «Назад» вверху. Из кабинета владельца: «Команда» → зайти от лица сотрудника. Сверху — переключение CRM / Кабинет / Клиент. Данные примерные.</div>
 
 <script>
 var cur="home_owner", stack=[], view="owner", asStaff=null;
@@ -401,10 +401,13 @@ function go(id){stack.push(cur);
 function back(){if(!stack.length){return;}show(stack.pop());}
 function setpill(el){var ps=el.parentNode.querySelectorAll('.pill');ps.forEach(function(p){p.classList.remove('on');});el.classList.add('on');}
 function perspective(v){
-  view=v;asStaff=null;stack=[];
+  stack=[];
   document.getElementById('impbar').classList.remove('on');
   document.getElementById('pb_owner').classList.toggle('on',v==='owner');
+  document.getElementById('pb_cab').classList.toggle('on',v==='cab');
   document.getElementById('pb_client').classList.toggle('on',v==='client');
+  if(v==='cab'){view='mgr';asStaff=STAFF[0];renderMgr(STAFF[0]);show('home_mgr');return;}
+  view=v;asStaff=null;
   show(v==='client'?'home_client':'home_owner');
 }
 function renderTeam(){
@@ -419,12 +422,16 @@ function enterAs(id){
   asStaff=s;view='mgr';
   document.getElementById('impname').textContent='👁 Вы вошли как '+s.name;
   document.getElementById('impbar').classList.add('on');
+  ['pb_owner','pb_cab','pb_client'].forEach(function(i){document.getElementById(i).classList.remove('on');});
   renderMgr(s);
   stack.push('team');show('home_mgr');
 }
 function exitImp(){
   asStaff=null;view='owner';stack=[];
   document.getElementById('impbar').classList.remove('on');
+  document.getElementById('pb_owner').classList.add('on');
+  document.getElementById('pb_cab').classList.remove('on');
+  document.getElementById('pb_client').classList.remove('on');
   show('home_owner');
 }
 function renderMgr(s){
