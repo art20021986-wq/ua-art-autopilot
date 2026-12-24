@@ -1454,3 +1454,11 @@ cloud/invite_autofill_001: меняется ТОЛЬКО video/kabinet.html (ua-
 Пакет пересобран под текущий прод (live kabinet.html 700b3701 → 8f1da44b). Живо проверено на www.uaart.com.ua/video/
 kabinet.html: ua-manager-v13 есть, v12 нет, три токена по одному разу. PR #3645 (ветка claude/new-client-phone-name).
 Дальше: ничего не требуется.
+
+
+## Проверка разводки (testnotify) — 24.12 16:31Z
+- Владелец попросил прислать тест «заявку создано» в новую группу. Сделан одноразовый STANDARD-таск testnotify:
+  на PA через ЖИВОЙ модуль ua_logistics_web.telegram(owner, text) -> _chat = новая группа. Ничего не пишет.
+- Прогон -2 (51624548910): ОТПРАВКА УСПЕШНА — test_notification_sent=true, routed=-…8538, contact=2, production_touched=false, unexpected_changes=0, HALT нет.
+- Прогон помечен failure ТОЛЬКО на persist: receipt имел target_environment='production' при non-prod (RECEIPT_NONPROD_ENVIRONMENT_INVALID). Отправка Telegram не транзакционна — сообщение доставлено.
+- Фикс: controller receipt target_environment='test' (commit на main). Повтор -3 НЕ запускал, чтобы не слать дубль; запущу только если владелец скажет, что не увидел тест.
