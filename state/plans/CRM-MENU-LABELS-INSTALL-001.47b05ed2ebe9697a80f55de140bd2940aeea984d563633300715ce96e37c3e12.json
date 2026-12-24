@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-MENU-LABELS-INSTALL-001.47b05ed2ebe9697a80f55de140bd2940aeea984d563633300715ce96e37c3e12.json",
+  "autostart_ledger_sha256": "65ae5d1211143960cf65226f5abd85bb397f1d317f115d6211658decd10d9d3d",
+  "autostart_source_commit": "a13179b39467d6b34e3096215c94e219425579bb",
+  "created_at": "2026-12-24T11:16:08Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51573071135",
+    "task_id": "CRM-MENU-LABELS-INSTALL-001",
+    "task_sha256": "47b05ed2ebe9697a80f55de140bd2940aeea984d563633300715ce96e37c3e12"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/CRM-MENU-LABELS-INSTALL-001.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
