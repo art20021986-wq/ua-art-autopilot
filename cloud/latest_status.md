@@ -1,3 +1,7 @@
+✅ КООРДИНАТОР 24.12 ~12:58Z — #10 ВТОРОЙ PREVIEW PASS: НОВАЯ ГРУППА РЕЗОЛВНУТА. Жду ФИНАЛЬНОЕ «да» владельца на INSTALL.
+- Владелец добавил рабочий аккаунт в группу → run 51588265253, задача NOTIFSPLIT-PREFLIGHT-20261224-2, status PASS. probe: new_group_found=True, resolved=True, new_chat_id_masked «-…8538», group_matches=2, already_bound_autosearch=True (однозначно отделена от автоподбора); contact_matches=1, module_patchable=True, dry_split_ok=True. Ничего не записано.
+- ДАЛЕЕ: показал владельцу финал, жду его «да» → INSTALL (NOTIFSPLIT-INSTALL-20261224, production_required=True, read_only=False — реальный write-lock + бэкап ДВУХ целей + пауза бота + verify + reload + resume + полный откат). ВЕСЬ пайплайн отлажен (exec-контракт, pytest-free тесты, single-file маркер, READ_ONLY-лок для preview).
+
 ✅ КООРДИНАТОР 24.12 ~12:25Z — #10 PREVIEW (READ-ONLY) PASS НА БОЕВОМ. Остался ОДИН шаг владельца: добавить рабочий аккаунт в новую группу.
 - PREVIEW PASS: run 51582930512, задача NOTIFSPLIT-PREFLIGHT-20261224, plan 7f48d89e, status PASS, safe_to_stop, НИЧЕГО не записано (production_touched=False, crm_write=False). deployment_preview.json на main (ceb0fc891 FINISHED).
 - ПОДТВЕРЖДЕНО preflight: модуль ua_logistics_web.py — before_sha 716a3673, after_sha 6fba5b81, module_patchable=True (якорь найден, патчится 1-в-1); контакт 2 разрешён по phone_sha256 48a6f208, contact_matches=1, dry_split_ok=True (ADD COLUMN+set на копии прошли, автоподбор сохраняется); 17 защищённых файлов зафиксированы; storage 12.8 ГБ свободно; сайт 200.
