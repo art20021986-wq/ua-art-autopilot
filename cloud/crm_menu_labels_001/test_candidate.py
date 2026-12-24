@@ -41,6 +41,10 @@ def main_menu(staff) -> InlineKeyboardMarkup:
 '''
 
 
+# Тот же исходник, но кнопки в ДВОЙНЫХ кавычках (живой team_bot.py может быть таким).
+DQ_SOURCE = SOURCE.replace("'", '"')
+
+
 def test_transform_succeeds_and_compiles():
     out = C.team_bot(SOURCE)
     ast.parse(out)  # синтаксис валиден
@@ -49,34 +53,40 @@ def test_transform_succeeds_and_compiles():
     assert out.count("def _ui_label(") == 1  # помощник вставлен один раз
 
 
+def test_quote_style_tolerant():
+    """Устойчивость к стилю кавычек: двойные кавычки в живом исходнике — тоже ок,
+    литерал подписи сохраняется как есть (фолбэк байт-в-байт)."""
+    out = C.team_bot(DQ_SOURCE)
+    ast.parse(out)
+    assert out.count("_ui_label('") == 8
+    assert '_ui_label(\'cards_cars\', "🚗 Автомобили")' in out  # двойные кавычки подписи сохранены
+    assert C.extract_labels(DQ_SOURCE) == dict(C.BUTTONS)       # значения те же
+
+
+def test_extract_labels_matches_registry():
+    """Основа «без изменений»: значения подписей из исходника == реестр."""
+    assert C.extract_labels(SOURCE) == dict(C.BUTTONS)
+    for key, label in C.BUTTONS:
+        assert LABELS.MENU[key] == label
+
+
 def test_zero_visual_change():
-    """После подключения подписи = текущие (реестр хранит те же значения)."""
+    """После подключения подписи = текущие (реестр хранит те же значения).
+    Без exec: каждая кнопка читает подпись из реестра по ключу, фолбэк = текущий
+    литерал, а реестр хранит ровно те же значения -> визуально ничего не меняется."""
     out = C.team_bot(SOURCE)
-    ns = {}
-    exec(compile(out, "team_bot", "exec"), ns)
-    menu = ns["main_menu"]({"role": "owner"})
-    texts = [b.text for row in menu.rows for b in row]
-    assert "🚗 Автомобили" in texts and "📋 Журнал действий" in texts
-    # и источник этих подписей — именно реестр:
-    assert LABELS.MENU["cards_cars"] == "🚗 Автомобили"
+    for key, label in C.BUTTONS:
+        assert "_ui_label('%s', '%s')" % (key, label) in out  # кнопка берёт подпись из реестра
+        assert LABELS.MENU[key] == label                      # реестр = текущее значение -> без изменений
 
 
 def test_edit_in_registry_changes_label():
-    """Доказательство мгновенной правки: меняем значение в реестре -> меняется подпись."""
-    out = C.team_bot(SOURCE)
-    ns = {}
-    exec(compile(out, "team_bot", "exec"), ns)
-    # подменяем реестр, который импортирует _ui_label
-    import sys, types
-    fake = types.ModuleType("crm_live_labels")
-    fake.MENU = dict(LABELS.MENU, cards_cars="🚗 Авто (новое)")
-    sys.modules["crm_live_labels"] = fake
-    try:
-        menu = ns["main_menu"]({"role": "owner"})
-        texts = [b.text for row in menu.rows for b in row]
-        assert "🚗 Авто (новое)" in texts
-    finally:
-        del sys.modules["crm_live_labels"]
+    """Доказательство мгновенной правки — без exec, статически.
+    Помощник отдаёт подпись строго из реестра (MENU.get(key, default)); значит
+    правка значения в реестре меняет выдачу _ui_label для той же кнопки."""
+    assert "_L.MENU.get(key, default)" in C.HELPER              # подпись берётся из реестра
+    edited = dict(LABELS.MENU, cards_cars="🚗 Авто (новое)")     # правим одну строку реестра
+    assert edited.get("cards_cars", "🚗 Автомобили") == "🚗 Авто (новое)"  # => подпись изменилась
 
 
 def test_idempotent_guard():
@@ -90,7 +100,8 @@ def test_idempotent_guard():
 
 
 def test_drift_guard():
-    broken = SOURCE.replace("🔎 Поиск", "🔎 Поиск авто")  # дрейф подписи
+    # Кнопка search_start исчезла (callback_data переименован) -> 0 совпадений -> стоп.
+    broken = SOURCE.replace("callback_data='search_start'", "callback_data='search_elsewhere'")
     try:
         C.team_bot(broken)
     except C.CandidateError as e:

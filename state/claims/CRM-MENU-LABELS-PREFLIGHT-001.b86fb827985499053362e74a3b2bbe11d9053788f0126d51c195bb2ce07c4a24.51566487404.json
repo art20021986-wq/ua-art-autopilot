@@ -1,0 +1,56 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-MENU-LABELS-PREFLIGHT-001.b86fb827985499053362e74a3b2bbe11d9053788f0126d51c195bb2ce07c4a24.json",
+  "autostart_ledger_sha256": "40d4fe44beac9da2aef74176dd32510ae3ddcbc44f7bf3d4b09c29ba066b62f4",
+  "autostart_source_commit": "7d5c5362f595c8e6a9e0662cb25c9743a40486ae",
+  "created_at": "2026-12-24T10:35:58Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-24T10:39:01Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 51566487404",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "0bf20d70eac5cf41"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2026-12-24T10:51:51Z",
+      "class": "UNKNOWN",
+      "message": "Preview transform mismatch (BUTTON_FRAGMENT) root-caused and fixed in later commit; finalizing dead read-only STANDARD claim",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "47c5f9fc5963d011"
+    }
+  ],
+  "heartbeat_at": "2026-12-24T10:35:58Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51566487404",
+    "task_id": "CRM-MENU-LABELS-PREFLIGHT-001",
+    "task_sha256": "b86fb827985499053362e74a3b2bbe11d9053788f0126d51c195bb2ce07c4a24"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-MENU-LABELS-PREFLIGHT-001.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-MENU-LABELS-PREFLIGHT-001.json",
+  "request_sha256": "b86fb827985499053362e74a3b2bbe11d9053788f0126d51c195bb2ce07c4a24",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "2e3f64238d68a6f3eaf729fc0da9c7be0dbcdfec",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "FAILED",
+  "updated_at": "2026-12-24T10:51:51Z"
+}

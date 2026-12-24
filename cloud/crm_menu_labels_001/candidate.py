@@ -4,12 +4,17 @@
 (main_menu) начинают читаться из реестра crm_live_labels.MENU по callback_data,
 с фолбэком на текущий текст. Поведение и порядок кнопок не меняются.
 
-Паттерн — как в cloud/crm_menu_002/candidate.py: ищем точный фрагмент,
-проверяем, что встречается ровно один раз, заменяем один раз. Любой дрейф
-исходника останавливает план (фрагмент не найден -> ошибка -> деплой не идёт).
+Якорь правки — СТАБИЛЬНЫЙ ASCII `callback_data='<ключ>'`, а не точный текст
+подписи: так правка устойчива к стилю кавычек и пробелам в живом исходнике
+(подпись может быть в одинарных или двойных кавычках). Для каждой кнопки
+литерал подписи ищется прямо перед её callback_data и переносится внутрь
+_ui_label как фолбэк — БАЙТ-В-БАЙТ сохраняется текущий текст.
 
-Фолбэк гарантирует: даже если реестр недоступен, подпись остаётся прежней.
+Любой дрейф (кнопка не найдена ровно один раз, или уже подключено) — ошибка,
+план не идёт. Фолбэк гарантирует прежнюю подпись, даже если реестр недоступен.
 """
+import ast
+import re
 
 ANCHOR = 'def main_menu(staff) -> InlineKeyboardMarkup:'
 
@@ -24,27 +29,46 @@ HELPER = (
     "\n\n"
 )
 
-# (callback_data, точная текущая подпись) — только статичные кнопки меню.
+# (callback_data, ожидаемое ЗНАЧЕНИЕ подписи) — только статичные кнопки меню.
+# Значения сверяются с реестром на preflight (LABEL_MISMATCH при расхождении),
+# так что визуально ничего не меняется.
 BUTTONS = [
-    ("cards_cars",   "🚗 Автомобили"),
-    ("cards_clients","👤 Клиенты"),
-    ("search_start", "🔎 Поиск"),
-    ("stats",        "📊 Сводка"),
-    ("staff_list",   "👥 Сотрудники"),
-    ("audit_list",   "📋 Журнал действий"),
-    ("ai_resume",    "▶️ Включить ИИ"),
-    ("ai_stop",      "🛑 Остановить ИИ"),
+    ("cards_cars",    "🚗 Автомобили"),
+    ("cards_clients", "👤 Клиенты"),
+    ("search_start",  "🔎 Поиск"),
+    ("stats",         "📊 Сводка"),
+    ("staff_list",    "👥 Сотрудники"),
+    ("audit_list",    "📋 Журнал действий"),
+    ("ai_resume",     "▶️ Включить ИИ"),
+    ("ai_stop",       "🛑 Остановить ИИ"),
 ]
+KEYS = [key for key, _ in BUTTONS]
 
 
 class CandidateError(RuntimeError):
     pass
 
 
-def _pair(key, label):
-    old = "InlineKeyboardButton('%s', callback_data='%s')" % (label, key)
-    new = "InlineKeyboardButton(_ui_label('%s', '%s'), callback_data='%s')" % (key, label, key)
-    return old, new
+def _button_re(key):
+    """InlineKeyboardButton('<подпись>', callback_data='<key>') — терпимо к кавычкам/пробелам.
+    Группа label — строковый литерал подписи (в тех же кавычках, что в исходнике)."""
+    return re.compile(
+        r"InlineKeyboardButton\(\s*"
+        r"(?P<label>'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\")"
+        r"\s*,\s*callback_data\s*=\s*(?P<q>['\"])" + re.escape(key) + r"(?P=q)\s*\)"
+    )
+
+
+def _one_match(source, key):
+    found = list(_button_re(key).finditer(source))
+    if len(found) != 1:
+        raise CandidateError('BUTTON_FRAGMENT:%s(%d)' % (key, len(found)))
+    return found[0]
+
+
+def extract_labels(source):
+    """{callback_data: ЗНАЧЕНИЕ подписи} из живого исходника (для сверки с реестром)."""
+    return {key: ast.literal_eval(_one_match(source, key).group('label')) for key in KEYS}
 
 
 def team_bot(source):
@@ -53,15 +77,17 @@ def team_bot(source):
         raise CandidateError('TEAM_BOT_ANCHOR')
     if '_ui_label(' in source:
         raise CandidateError('ALREADY_WIRED')
-    # Каждая кнопка-литерал должна встречаться ровно один раз.
-    for key, label in BUTTONS:
-        old, _new = _pair(key, label)
-        if source.count(old) != 1:
-            raise CandidateError('BUTTON_FRAGMENT:' + key)
-    # Вставляем помощник прямо перед main_menu.
+    # Каждая кнопка-меню должна встречаться ровно один раз (валидируем до правки).
+    for key in KEYS:
+        _one_match(source, key)
+    # Вставляем помощник прямо перед main_menu (на текст кнопок не влияет).
     result = source.replace(ANCHOR, HELPER + ANCHOR, 1)
-    # Переводим подписи на чтение из реестра.
-    for key, label in BUTTONS:
-        old, new = _pair(key, label)
-        result = result.replace(old, new, 1)
+    # Переводим подпись каждой кнопки на чтение из реестра, сохраняя текущий литерал как фолбэк.
+    for key in KEYS:
+        def repl(m):
+            return ("InlineKeyboardButton(_ui_label('%s', %s), callback_data=%s%s%s)"
+                    % (key, m.group('label'), m.group('q'), key, m.group('q')))
+        result, n = _button_re(key).subn(repl, result, count=1)
+        if n != 1:
+            raise CandidateError('REWRITE_FAILED:' + key)
     return result

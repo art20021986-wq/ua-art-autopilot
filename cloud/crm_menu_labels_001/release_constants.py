@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Константы релиза: подключение подписей главного меню к реестру (срез 1 «тексты и кнопки»)."""
 
-PREVIEW_TASK = 'CRM-MENU-LABELS-PREFLIGHT-001'
+PREVIEW_TASK = 'CRM-MENU-LABELS-PREFLIGHT-002'
 INSTALL_TASK = 'CRM-MENU-LABELS-INSTALL-001'
 PACKAGE = 'cloud/crm_menu_labels_001'
 
