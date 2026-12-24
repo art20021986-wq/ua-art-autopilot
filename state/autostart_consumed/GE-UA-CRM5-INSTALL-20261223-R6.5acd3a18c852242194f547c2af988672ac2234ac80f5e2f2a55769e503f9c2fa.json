@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-24T03:46:33Z",
+  "created_at": "2026-12-24T03:43:56Z",
+  "expires_at": "2026-12-24T05:33:56Z",
+  "launch_path": "tasks/launch/AUTO-GE-UA-CRM5-INSTALL-20261223-R6-20261224T034356Z.json",
+  "launch_sha256": "d3609550b0b3b3c2c93c3da54db37021e0dc0907251ecec109906b360e5b4288",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "ge-ua-crm5-install-20261223-r6-20261224t034356z",
+  "nonce_reservation_path": "state/autostart_nonces/ge-ua-crm5-install-20261223-r6-20261224t034356z.json",
+  "nonce_reservation_sha256": "51a4d1ce2be15fe436549133231c5040070c522b11d7a97a4692d9f67003d276",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/GE-UA-CRM5-INSTALL-20261223-R6.production.json",
+  "production_approval_sha256": "573e962da07772041de91f2c4145dad5ef9ad745dac6071286711e67a46807dd",
+  "production_required": true,
+  "request_path": "tasks/requests/GE-UA-CRM5-INSTALL-20261223-R6.json",
+  "request_sha256": "5acd3a18c852242194f547c2af988672ac2234ac80f5e2f2a55769e503f9c2fa",
+  "request_subject_sha256": "3aa777fef0c17784807900c7249d063d03d415b57d4882f49b1adfab52f5e8db",
+  "run_id": "51503015529",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "04fc54c80bbaa9ffa82713dd52e55eb408befbbc",
+  "status": "CONSUMED",
+  "task_id": "GE-UA-CRM5-INSTALL-20261223-R6"
+}
