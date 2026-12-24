@@ -109,6 +109,40 @@ class API:
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 
+    def spawn(self, command, description):
+        """Create the remote task that runs the bootstrap once.
+
+        Prefer a temporary always-on task.  When always-on creation is
+        unavailable because the account's always-on quota is full (PythonAnywhere
+        answers 400/403/409), fall back to a one-shot scheduled task so the
+        release never stalls on the quota.  Returns (kind, trigger_id); kind is
+        'always_on' or 'schedule' so cleanup targets the right endpoint.
+        A genuine auth/permission failure still surfaces: the scheduled fallback
+        would be refused the same way and raises HTTP_<status>."""
+        fields = urllib.parse.urlencode({'command': command, 'description': description,
+                                         'enabled': 'true'}).encode()
+        status, body = self.request('POST', 'always_on/', fields,
+                   'application/x-www-form-urlencoded', (200, 201, 202, 400, 403, 404, 409))
+        if status in (200, 201, 202):
+            trigger_id = (json.loads(body or b'{}')).get('id')
+            if type(trigger_id) is not int or trigger_id == BOT_ID:
+                raise TransportError('TRIGGER_IDENTITY')
+            return 'always_on', trigger_id
+        run_at = time.gmtime(time.time()+120)
+        scheduled = urllib.parse.urlencode({'command': command, 'description': description,
+                   'enabled': 'true', 'interval': 'daily',
+                   'hour': run_at.tm_hour, 'minute': run_at.tm_min}).encode()
+        _, body = self.request('POST', 'schedule/', scheduled,
+                   'application/x-www-form-urlencoded', (200, 201, 202))
+        trigger_id = (json.loads(body or b'{}')).get('id')
+        if type(trigger_id) is not int:
+            raise TransportError('TRIGGER_IDENTITY')
+        return 'schedule', trigger_id
+
+    def despawn(self, kind, trigger_id):
+        endpoint = 'always_on' if kind == 'always_on' else 'schedule'
+        self.request('DELETE', '%s/%d/' % (endpoint, trigger_id), allowed=(200, 202, 204, 404))
+
     def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
@@ -121,25 +155,25 @@ class API:
             return json.loads(prior)
         args = ['python3.10', INBOX+'/logist_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
-        trigger = self.json('POST', 'always_on/', {'command': shlex.join(args),
-                   'description': 'logistics '+mode+' '+run_id, 'enabled': 'true'}, (200, 201, 202))
-        trigger_id = trigger.get('id')
-        if type(trigger_id) is not int or trigger_id == BOT_ID:
-            raise TransportError('TRIGGER_IDENTITY')
-        deadline = time.monotonic()+780
+        kind, trigger_id = self.spawn(shlex.join(args), 'logistics '+mode+' '+run_id)
+        # A scheduled fallback starts ~2 min later, so allow extra headroom.
+        deadline = time.monotonic()+(900 if kind == 'schedule' else 780)
         while time.monotonic() < deadline:
             raw = self.file(receipt, missing=True)
             if raw:
                 value = json.loads(raw)
                 if value.get('run_id') != run_id or value.get('mode') != mode or value.get('safe_to_stop') is not True:
                     raise TransportError('REMOTE_RECEIPT_BINDING')
-                self.request('DELETE', 'always_on/%d/' % trigger_id, allowed=(200, 202, 204, 404))
+                self.despawn(kind, trigger_id)
                 return value
             time.sleep(4)
-        # The remote lifecycle retains ownership if the network disappears.
-        if mode in ('preview', 'backup', 'verify'):
-            self.request('DELETE', 'always_on/%d/' % trigger_id, allowed=(200, 202, 204, 404))
-        raise TransportError('REMOTE_PENDING_TRIGGER_'+str(trigger_id))
+        # Preserve remote ownership only for an always-on write that may still be
+        # mid-flight (deleting it would kill the process).  A scheduled trigger is
+        # always removed: a running invocation still finishes, and the daily
+        # schedule must never re-fire the release.
+        if kind == 'schedule' or mode in ('preview', 'backup', 'verify'):
+            self.despawn(kind, trigger_id)
+        raise TransportError('REMOTE_PENDING_TRIGGER_'+kind+'_'+str(trigger_id))
 
 
 def upload_package(api):
