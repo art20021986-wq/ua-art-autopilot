@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "ad4a2f398e641222b3de9789a25253ddf0ac0d25ce23354d613fbb687460553a",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-24T18:00:26Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-24T18:11:53Z",
+  "heartbeat_at": "2026-12-24T18:11:53Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "51637944194",
     "task_id": "CRM-CABCLI-INSTALL-002",
@@ -17,7 +18,44 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 826.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 167.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 187.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/japan.html",
+        "http_status": 200,
+        "latency_ms": 163.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/japan.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -59,10 +97,11 @@
   "production_required": true,
   "production_transaction_id": "tx-51637944194-5a474307bcbcf395",
   "production_transaction_path": "state/transactions/CRM-CABCLI-INSTALL-002.5a474307bcbcf39597bfb4a224cb2eb71128749d36d3611c0fa0005d18b900d0.51637944194.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-CABCLI-INSTALL-002.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "e548cfe0528da5bb9a5174e621f367fd010f3a68bc4a8d256896c11a60859f1a",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-CABCLI-INSTALL-002.json",
   "request_sha256": "5a474307bcbcf39597bfb4a224cb2eb71128749d36d3611c0fa0005d18b900d0",
   "resource_locks": [
@@ -85,7 +124,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "f0cb86f04b671bf13fde83b8be26357d044f75be7ae864293d9829f1b5cdf506",
     "file_sha256": {
@@ -100,5 +139,5 @@
       "cloud/crm_cabinet_clients_live_001/test_candidate.py": "f2c05e7a341c238ce7b6557064746d828aecf2694f0074b0031e466845f6f72f"
     }
   },
-  "updated_at": "2026-12-24T18:00:26Z"
+  "updated_at": "2026-12-24T18:11:53Z"
 }
