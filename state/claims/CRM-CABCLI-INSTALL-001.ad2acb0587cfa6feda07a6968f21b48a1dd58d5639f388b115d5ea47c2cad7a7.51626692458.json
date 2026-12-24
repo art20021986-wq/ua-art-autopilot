@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-CABCLI-INSTALL-001.ad2acb0587cfa6feda07a6968f21b48a1dd58d5639f388b115d5ea47c2cad7a7.json",
+  "autostart_ledger_sha256": "addc86008e42d76e143215455f48c4864fd49400c3187da762b6d5d06ce5805e",
+  "autostart_source_commit": "f4da263df0fcca545acbad2125b0a462c97c837f",
+  "created_at": "2026-12-24T16:42:21Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-24T16:42:21Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51626692458",
+    "task_id": "CRM-CABCLI-INSTALL-001",
+    "task_sha256": "ad2acb0587cfa6feda07a6968f21b48a1dd58d5639f388b115d5ea47c2cad7a7"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-CABCLI-INSTALL-001.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-CABCLI-INSTALL-001.json",
+  "request_sha256": "ad2acb0587cfa6feda07a6968f21b48a1dd58d5639f388b115d5ea47c2cad7a7",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "ef8fcef5d753066e468c227265cd7184101779e1",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-24T16:42:21Z"
+}
