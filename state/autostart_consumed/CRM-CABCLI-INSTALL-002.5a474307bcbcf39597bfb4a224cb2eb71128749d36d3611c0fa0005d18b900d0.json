@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-24T17:51:47Z",
+  "created_at": "2026-12-24T17:49:40Z",
+  "expires_at": "2026-12-24T19:39:40Z",
+  "launch_path": "tasks/launch/AUTO-CRM-CABCLI-INSTALL-002-20261224T174940Z.json",
+  "launch_sha256": "04c8233308f625f10bc90ad866fd1dabd3d2f0cc8a34526744768ade221b55a4",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-cabcli-install-002-20261224t174940z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-cabcli-install-002-20261224t174940z.json",
+  "nonce_reservation_sha256": "7c3792a495a321d1f1702adf5a49d8e5fa1d23e4cbcdc7589c41999f10467389",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-CABCLI-INSTALL-002.production.json",
+  "production_approval_sha256": "5dba3a94def591de49c3a25fb7a0ab2cbfe8ecb107ef975aab1f69ecd200c0a0",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-CABCLI-INSTALL-002.json",
+  "request_sha256": "5a474307bcbcf39597bfb4a224cb2eb71128749d36d3611c0fa0005d18b900d0",
+  "request_subject_sha256": "4d116c8eb3d2e7776abbb070cfed814b1e2335b6172f1e952ad06b1bdc0c86ae",
+  "run_id": "51637944194",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "28062b77a2e2bc10fe15c5dac3369cc8b35f77e2",
+  "status": "CONSUMED",
+  "task_id": "CRM-CABCLI-INSTALL-002"
+}
