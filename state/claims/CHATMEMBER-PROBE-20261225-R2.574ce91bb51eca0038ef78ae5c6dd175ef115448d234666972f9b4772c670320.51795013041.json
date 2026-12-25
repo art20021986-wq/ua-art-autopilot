@@ -7,21 +7,23 @@
   "created_at": "2026-12-25T13:57:33Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T13:57:33Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-25T14:05:15Z",
+  "heartbeat_at": "2026-12-25T14:05:15Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "51795013041",
     "task_id": "CHATMEMBER-PROBE-20261225-R2",
     "task_sha256": "574ce91bb51eca0038ef78ae5c6dd175ef115448d234666972f9b4772c670320"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-b8954d1c43fe7e26-fe8ab8b9e20dcda1",
   "receipt_path": "state/receipts/CHATMEMBER-PROBE-20261225-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "472718de803aac1c673c5d3a300273267d3c90a86adc89b2e7f0c5f4f80e18bd",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CHATMEMBER-PROBE-20261225-R2.json",
   "request_sha256": "574ce91bb51eca0038ef78ae5c6dd175ef115448d234666972f9b4772c670320",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "e85e968ba1f5fa5696a86cf2aab6aa73706e2d9b",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89457606656,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.272
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-25T13:57:33Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "a4afbba933f438319bd55a0a74856aa77bb631b3181f66106b7152bcbe0c1b04",
+    "file_sha256": {
+      "cloud/chatmember_probe_001/bootstrap.py": "7418ee0d608b46ba0500c65ff695291690fc79bc9b7cc141bed587652e27bb64",
+      "cloud/chatmember_probe_001/make_request.py": "e8a79b3883a7d0efc94ecc172e20af6270e7cdab5db4248413752ab7d31c9650",
+      "cloud/chatmember_probe_001/source_remote.py": "51f485130c53e3ffe42b719609ca314d7914db4b821eed1cf83750c43f52e91d",
+      "cloud/chatmember_probe_001/test_chatmember_probe.py": "5deb462a3f9fe6816ce77efafa8eb0b610ed65bfd6403d3f1277c36f7bff5cd1",
+      "cloud/chatmember_probe_001/transport.py": "96b393231a14f57268df03ec798107dec9c04bbfd938b18a3cb9e0d086297c48"
+    }
+  },
+  "updated_at": "2026-12-25T14:05:15Z"
 }

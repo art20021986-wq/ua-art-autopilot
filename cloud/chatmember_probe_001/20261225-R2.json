@@ -1,0 +1,39 @@
+{
+  "bot_username": "UA_artcompany_LLC_bot",
+  "contacts": [
+    {
+      "chat_id": {
+        "bot_status": "administrator",
+        "can_post": true,
+        "exists": true,
+        "tail": "1631",
+        "type": "group"
+      },
+      "contact": 1
+    },
+    {
+      "chat_id": {
+        "bot_status": "administrator",
+        "can_post": true,
+        "exists": true,
+        "tail": "3874",
+        "type": "group"
+      },
+      "contact": 2,
+      "logistics_group": {
+        "bot_status": "administrator",
+        "can_post": true,
+        "exists": true,
+        "tail": "8538",
+        "type": "group"
+      }
+    }
+  ],
+  "mode": "probe",
+  "now": "2026-12-25T14:03:19Z",
+  "remote_write_count": 0,
+  "run_id": "51795013041",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "CHATMEMBER-PROBE-20261225-R2"
+}
