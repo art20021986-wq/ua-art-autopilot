@@ -10,7 +10,7 @@ module) -> bot pause + writer-exclusion -> apply -> verify -> webapp reload -> b
 WHO gets the cabinet is NOT decided here: it is exactly whoever the owner already put in site_admins.json via the CRM
 bot (one phone = one line). This package only changes the ENTRY POINT (ordinary login now honours that list too).
 """
-PREVIEW_TASK = 'CRM-LOGISTAFF-PREFLIGHT-20261224'
+PREVIEW_TASK = 'CRM-LOGISTAFF-PREFLIGHT-20261225'
 INSTALL_TASK = 'CRM-LOGISTAFF-INSTALL-20261224'
 PACKAGE = 'cloud/crm_logistics_staff_001'
 
