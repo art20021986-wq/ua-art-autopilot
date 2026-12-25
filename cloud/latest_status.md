@@ -1533,3 +1533,12 @@ kabinet.html: ua-manager-v13 есть, v12 нет, три токена по од
 
 ИТОГ: цепочка замкнута — обычный вход владельца → staff (LOGISTAFF is_admin) → kabinet.html показывает «Кабінет власника ›» → logistika_work.html (CRM). Осталось только подтверждение владельца, что он это видит (обновить страницу).
 Дальше: если владелец скажет «не вижу» — жёсткий reload (кэш), затем перепроверить цепочку. Развитие кабинета (экраны newcli/team/ref на живые данные) — только по запросу владельца.
+
+
+## Владелец всё ещё «по старому» после KBSTAFF — ДИАГНОСТИКА: код исправен, причина в сессии (25.12 ~03:40Z)
+Владелец: «Все по старому». Разобрал фронт+бэкенд сам:
+- kabinet.html init(): Promise.all([get(/api/logistics/my), get(/api/auction/me)]); если my→401/!d — кнопка НЕ рисуется; иначе кнопка строго по `D.staff` (патч kbstaff-v1 жив, проверен). `/api/auction/me` ставит `client.acting` ТОЛЬКО при активном «зайти від лиця» (acting_by) — обычному владельцу staff не глушит.
+- Гипотеза формат-мисматча (is_admin строгое сравнение client['phone'] vs admins()) — собрал read-only probe-пакет **cloud/crm_staff_norm_001** (нормализация по последним 9 цифрам) и прогнал его PREVIEW (read-only, run завершён success). owner_probe на боевом: client_resolved=true, client_phone_format=+12d, admins_formats=[+12d] (СОВПАДАЮТ), **is_admin_exact=TRUE**, is_admin_norm=true, owner_in_admins=true, module_before_sha=b9829c42 (LOGISTAFF жив), marker_count=2, chat_intact.
+- ВЫВОД: бэкенд УЖЕ отдаёт staff:true для владельца; формат-мисматча нет. **crm_staff_norm_001 НЕ УСТАНАВЛИВАЛ** (не нужен; пакет остаётся в репо только как диагностика). Код/LOGISTAFF/KBSTAFF исправны.
+- ПРИЧИНА «по старому» — клиентская сессия: не залогинен/сессия истекла (my→401→кнопка не рисуется), либо активен «зайти від лиця», либо страница реально не перезагрузилась (bfcache/мобайл). Лечится чистым перелогином владельца (дал точный шаг). Координатору отчитался; деконфликт по задаче снят.
+- Артефакты preview: run 51706005842→нет; staffnorm preview run (owner_probe) — см. cloud/crm_staff_norm_001/deployment_preview.json. KBSTAFF install FINISHED ранее (kabinet.html sha=71587f98).
