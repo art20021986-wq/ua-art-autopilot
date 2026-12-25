@@ -8,6 +8,17 @@
   "critical_gate_evidence_sha256": "d0fb60930daaaab6e789b4ad78b54d90bdf9b39f7b1aae068818bd2176582e39",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-25T08:10:54Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 51749445041",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "1faa99a324b5e795"
+    }
+  ],
   "heartbeat_at": "2026-12-25T07:51:24Z",
   "heartbeat_sequence": 7,
   "identity": {
@@ -85,7 +96,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
   "trusted_package": {
     "controller_sha256": "280cc2f7e591fab1ebfd480efdc3a7d44ad90a402f82af98cb52d088a724a49f",
     "file_sha256": {
@@ -100,5 +111,5 @@
       "cloud/crm_newstyle_client_001/test_candidate.py": "64f5d76cbdd743b94add077cbc5aa663283b54ffa0b8362eaa803a0ad55110e7"
     }
   },
-  "updated_at": "2026-12-25T08:06:30Z"
+  "updated_at": "2026-12-25T08:10:54Z"
 }
