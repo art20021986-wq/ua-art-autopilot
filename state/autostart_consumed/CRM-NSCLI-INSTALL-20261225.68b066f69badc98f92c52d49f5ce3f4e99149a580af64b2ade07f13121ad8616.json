@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-25T07:44:33Z",
+  "created_at": "2026-12-25T07:42:18Z",
+  "expires_at": "2026-12-25T09:32:18Z",
+  "launch_path": "tasks/launch/AUTO-CRM-NSCLI-INSTALL-20261225-20261225T074218Z.json",
+  "launch_sha256": "a75327d2d3bb67c4991462d2d614cefdbbb9e0164156be8457b74a6c1c5b005f",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-nscli-install-20261225-20261225t074218z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-nscli-install-20261225-20261225t074218z.json",
+  "nonce_reservation_sha256": "d760257d91ea53f3b1288dcb61f3b916d8b8ad88721d941ee381fe242f512a94",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-NSCLI-INSTALL-20261225.production.json",
+  "production_approval_sha256": "91915a8e54a5527cd061d78809105d19b31198b1a9195ae2ebc15151028b3b47",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-NSCLI-INSTALL-20261225.json",
+  "request_sha256": "68b066f69badc98f92c52d49f5ce3f4e99149a580af64b2ade07f13121ad8616",
+  "request_subject_sha256": "396a007d5e5d9ba61361fb0fc16aa68fb507c6786a15d68795d49a4e329b5172",
+  "run_id": "51749445041",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "2b0e98e61cc309f389b78d3182a9071daf30f4e9",
+  "status": "CONSUMED",
+  "task_id": "CRM-NSCLI-INSTALL-20261225"
+}
