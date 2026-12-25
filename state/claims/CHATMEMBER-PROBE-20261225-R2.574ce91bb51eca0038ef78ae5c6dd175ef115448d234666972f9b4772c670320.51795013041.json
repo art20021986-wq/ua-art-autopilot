@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CHATMEMBER-PROBE-20261225-R2.574ce91bb51eca0038ef78ae5c6dd175ef115448d234666972f9b4772c670320.json",
+  "autostart_ledger_sha256": "aa3a38d822a50121d7f78e42da49483b6027861a97cf5316740dc48652ea4dc2",
+  "autostart_source_commit": "29d763c1a8d79ed772d4ec6c7fb8c111158ace36",
+  "created_at": "2026-12-25T13:57:33Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-25T13:57:33Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51795013041",
+    "task_id": "CHATMEMBER-PROBE-20261225-R2",
+    "task_sha256": "574ce91bb51eca0038ef78ae5c6dd175ef115448d234666972f9b4772c670320"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-b8954d1c43fe7e26-fe8ab8b9e20dcda1",
+  "receipt_path": "state/receipts/CHATMEMBER-PROBE-20261225-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CHATMEMBER-PROBE-20261225-R2.json",
+  "request_sha256": "574ce91bb51eca0038ef78ae5c6dd175ef115448d234666972f9b4772c670320",
+  "resource_locks": [
+    "PATH_SCOPE:b8954d1c43fe7e26"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "e85e968ba1f5fa5696a86cf2aab6aa73706e2d9b",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-25T13:57:33Z"
+}
