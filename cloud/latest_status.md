@@ -1560,3 +1560,14 @@ kabinet.html: ua-manager-v13 есть, v12 нет, три токена по од
 - PREVIEW (read-only, двухпушевый протокол: набор без маркера → push; маркер ОДИН → push). run 51747662103 FINISHED success. Receipt CRM-NSCLI-PREFLIGHT-20261225: tests PASS, target_environment=shadow, unexpected_changes=0, rollback_ready=true, production_touched=false, package_compile PASS, storage PASS. Трансформ чисто лёг на живую kabinet.html.
 - Статус: 🟡 в очереди координатора на CRITICAL install (строго по одной установке). Основание install: владелец велел выкатить + разрешил боевой push (предохранитель auto-mode). После install — независимая живая проверка координатором, скриншот, отчёт.
 - Дальше (по очереди): управляющий/владелец CRM (logistika_work.html) и общий кабинет — тем же приёмом (один override-блок), старый стиль убрать везде.
+
+
+## 🔴 ИНЦИДЕНТ: install кабинета клиента FAILED → EMERGENCY_HALT (25.12 ~08:11Z)
+Install CRM-NSCLI-INSTALL-20261225 (кабинет клиента в новом стиле), run 51749445041:
+- backup PASS (71587f98 сохранён); apply-триггер PythonAnywhere ПРИМЕНИЛ файл; НО controller_production упал через 14м: `deployment_transport.TransportError: REMOTE_PENDING_TRIGGER_290058` (удалённый триггер завис в PENDING, не отчитался в окно) → CONTROLLER_FAILED:1.
+- rollback_execute упал: `REMOTE_ROLLBACK:TransportError:HTTP_403` → откат НЕ выполнен.
+- Поднят state/AUTOPILOT_HALT.json = EMERGENCY_HALT (08:10:55). Транзакция застряла status=ROLLING_BACK (exp 09:32Z). Вся очередь production заморожена.
+- БОЕВОЙ (стабилен): kabinet.html sha=81007d09 = КОРРЕКТНЫЙ патч (ua-newstyle-client ×1, kbstaff-v1 ×3 целы, только <style>). Рендер живого: новый стиль, страница работает (экран входа, body bg=#f3eee4). Контент применён ВЕРНО; «сбой» — только таймаут отчёта триггера + 403 на откате (инфра PythonAnywhere), не патч/здоровье.
+- КОРЕНЬ: PythonAnywhere API сегодня нестабилен (403 + зависающие триггеры); watchdog падает весь день (05:46/00:06/20:07 все failure) → сам не чинит.
+- Защиту НЕ трогаю. Снятие HALT требует авторизации владельца («сними остановку») + careful recovery по прецеденту cloud/halt_recovery_20261028 (защиту не отключать, halt архивировать в state/halt_history). Координатору отчитался (🔴 ИНЦИДЕНТ). Владельцу — вопрос в своём чате с фото+push: снять HALT и оставить уже применённый корректный патч vs докатить откат к 71587f98.
+- ДАЛЬШЕ по готовности PythonAnywhere: либо reconcile транзакции как success (патч уже верно на боевом), либо чистый откат + повторный install. Не пушить новые install, пока HALT активен.
