@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/logistics_db_probe_001/20261225.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "a22ebac3bb8052a4537f41504972614a88a968745efc54a196486f2ee4c24506",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "51769572583",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LOGISTDB-20261225",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_RUNTIME",
+  "unexpected_changes": 0
+}
