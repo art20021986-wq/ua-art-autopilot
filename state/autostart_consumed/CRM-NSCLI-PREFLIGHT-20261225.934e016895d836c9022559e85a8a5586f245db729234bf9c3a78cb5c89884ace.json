@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-25T07:31:00Z",
+  "created_at": "2026-12-25T07:29:22Z",
+  "expires_at": "2026-12-25T09:19:22Z",
+  "launch_path": "tasks/launch/AUTO-CRM-NSCLI-PREFLIGHT-20261225-20261225T072922Z.json",
+  "launch_sha256": "8acf4b0e0fa13c1f8849d92c92d9d516c37858718816fc7e28ddc87be45375ab",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-nscli-preflight-20261225-20261225t072922z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-nscli-preflight-20261225-20261225t072922z.json",
+  "nonce_reservation_sha256": "f8586e0f525d548209682de1facef9dfa19e0d9c50f3825b85dcae0eb9e32f1d",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRM-NSCLI-PREFLIGHT-20261225.json",
+  "request_sha256": "934e016895d836c9022559e85a8a5586f245db729234bf9c3a78cb5c89884ace",
+  "request_subject_sha256": "",
+  "run_id": "51747662103",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "32c84951a6acf2b190a86dc15ff718708dc27abd",
+  "status": "CONSUMED",
+  "task_id": "CRM-NSCLI-PREFLIGHT-20261225"
+}
