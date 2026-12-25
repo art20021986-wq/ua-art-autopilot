@@ -13,6 +13,7 @@ import datetime
 import json
 import os
 from pathlib import Path
+import re
 import resource
 import sqlite3
 import sys
@@ -42,6 +43,55 @@ def _mask(value):
         return None
     text = str(value)
     return '\u2026' + text[-4:] if len(text) >= 4 else '\u2026'
+
+
+WEB_LOGS = [Path('/var/log/www.uaart.com.ua.access.log'), Path('/var/log/uaart.com.ua.access.log'),
+            Path('/var/log/uaart.pythonanywhere.com.access.log')]
+_LINE = re.compile(r'"(?P<method>[A-Z]+)\s+(?P<path>\S+)\s+HTTP[^"]*"\s+(?P<status>\d{3})')
+_TIME = re.compile(r'\[([^\]]+)\]')
+
+
+def web_log():
+    """Read-only scan of the PA web access log for today's POSTs to the logistics API. PII-safe:
+    emits only time / method / path (query stripped) / status — never IP, user-agent, referer or body."""
+    out = {'checked': []}
+    today = datetime.datetime.now(datetime.timezone.utc).strftime('%d/%b/%Y')
+    seen = set()
+    for path in WEB_LOGS:
+        if str(path) in seen:
+            continue
+        seen.add(str(path))
+        info = {'path': str(path), 'present': path.is_file()}
+        if path.is_file():
+            order_hits, by_key, scanned = [], {}, 0
+            try:
+                with path.open('r', errors='replace') as handle:
+                    for line in handle:
+                        scanned += 1
+                        if scanned > 3000000:
+                            info['truncated'] = True
+                            break
+                        if '/api/logistics/' not in line:
+                            continue
+                        match = _LINE.search(line)
+                        if not match:
+                            continue
+                        endpoint = match.group('path').split('?')[0]
+                        status = match.group('status')
+                        tmatch = _TIME.search(line)
+                        tstr = tmatch.group(1) if tmatch else ''
+                        is_today = today in tstr
+                        key = '%s %s %s%s' % (match.group('method'), endpoint, status, '' if is_today else ' (<today)')
+                        by_key[key] = by_key.get(key, 0) + 1
+                        if endpoint.rstrip('/').endswith('/api/logistics/order') and is_today and len(order_hits) < 50:
+                            order_hits.append({'t': tstr, 'method': match.group('method'), 'status': status})
+            except Exception as error:
+                info['error'] = type(error).__name__ + ':' + str(error)[:100]
+            info['today'] = today
+            info['order_endpoint_today'] = order_hits
+            info['logistics_by_key'] = by_key
+        out['checked'].append(info)
+    return out
 
 
 def _by_kind(rows):
@@ -131,6 +181,10 @@ def report():
     value['recent_orders'] = recent
     value['feed'] = {'total': len(feed), 'by_kind': _by_kind(feed),
                      'last_at': max((f['at'] for f in feed), default=None)}
+    try:
+        value['web_log'] = web_log()
+    except Exception as error:
+        value['web_log'] = {'error': type(error).__name__ + ':' + str(error)[:120]}
     return value
 
 
