@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-LOGISTAFF-INSTALL-20261224.ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8.json",
+  "autostart_ledger_sha256": "2f9afc06225c1c0ad91804587474670e0a028f1eccf91498b365511233a52471",
+  "autostart_source_commit": "c7e2aa9950f5bb98cf46b9a518c44952be3c16cf",
+  "created_at": "2026-12-25T01:04:10Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-25T01:04:10Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51698314640",
+    "task_id": "CRM-LOGISTAFF-INSTALL-20261224",
+    "task_sha256": "ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-b1ba7b8d1eb2fcaf-0c2bf666df40edf2",
+  "receipt_path": "state/receipts/CRM-LOGISTAFF-INSTALL-20261224.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-LOGISTAFF-INSTALL-20261224.json",
+  "request_sha256": "ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8",
+  "resource_locks": [
+    "PATH_SCOPE:b1ba7b8d1eb2fcaf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c4da399450858f91d75dcf0a036042d68e100ddb",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-25T01:04:10Z"
+}
