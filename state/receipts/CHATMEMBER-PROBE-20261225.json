@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/chatmember_probe_001/20261225.json",
+  "live_source_environment": "production",
+  "probe_status": "FAIL",
+  "production_required": false,
+  "request_sha256": "40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "51792988516",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "CHATMEMBER-PROBE-20261225",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
