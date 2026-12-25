@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""PATAIL-CLEANUP: delete one leftover always-on task (coordinator 15.12, GE-UA-CRM-002 R2 install run 49434498867).
+"""PATAIL-CLEANUP: delete two leftover always-on tasks (coordinator 25.12, owner approved in chat 12:16Z).
 
-The account's always-on list holds, besides the CRM bot (266084), the connection monitor (270984) and the live
-autocreate loop (287723), one task left by the GE-UA-CRM-002 R2 install: 288431 («logistics entry install
-49434498867»). That run failed on an HTTP 502 before the transport's own DELETE, so the trigger stayed enabled and keeps
-restarting («Starting»); read-only probe GE-UA-CRM3-PROBE-20261215 showed it. Its transaction was already reconciled
-(#3730) and its pages are live. The task is fetched, compared exactly with the pinned description and command markers,
-deleted only on a match, and checked to be gone; the three kept tasks must still be listed and the bot running.
-Exactly one target id, never one of the kept ids (checked before any request). No file, site or CRM change.
-Same proven path used on 11.12 (287625) and 14.12 (287779, 288323).
+Read-only probes BOTSTATE-PROBE-20261225 / LOGISTDB-20261225 listed, besides the CRM bot (266084) and the connection
+monitor (270984), two enabled tasks stuck in Starting: 289870 (the CRM menu labels preview trigger of run 51570037951)
+and 290058 (the CRM-NEWSTYLE-CLIENT install trigger of run 51749445041, left after REMOTE_PENDING_TRIGGER_290058).
+The whole always-on list is snapshotted before; each target is fetched, compared exactly with the pinned description
+and command markers, deleted only on a match, and checked to be gone; the list is snapshotted after and the two kept
+tasks must still be listed with the bot running. Only the pinned targets, never a kept id (checked before any request).
+No file, site or CRM change. Same proven path as 01.12, 11.12, 14.12 and 15.12.
 """
 import hashlib
 import json
@@ -21,9 +20,10 @@ from transport import API, BOT_ID, TransportError
 TASK = re.compile(r'PATAIL-CLEANUP-(20[0-9]{6}(?:-R[0-9])?)')
 PACKAGE = 'cloud/pa_tail_cleanup_001'
 ROOT = Path(__file__).resolve().parents[2]
-KEEP = (BOT_ID, 270984, 287723)
+KEEP = (BOT_ID, 270984)
 TARGETS = {
-    288431: ('logistics entry install 49434498867', '/logist2_bootstrap.py', '--run 49434498867 --mode install'),
+    289870: ('CRM menu labels preview 51570037951', '/crmmenulbl_bootstrap.py', '--run 51570037951 --mode preview'),
+    290058: ('nscli install 51749445041', '/nscli_bootstrap.py', '--run 51749445041 --mode install'),
 }
 
 
@@ -56,14 +56,21 @@ def matches(task, pinned):
 
 
 def guard():
-    """Exactly one pinned target, never a kept task — refused before any request."""
-    if len(TARGETS) != 1 or set(TARGETS) & set(KEEP) or set(KEEP) != {266084, 270984, 287723}:
+    """Exactly the two pinned targets, never a kept task — refused before any request."""
+    if len(TARGETS) != 2 or set(TARGETS) & set(KEEP) or set(KEEP) != {266084, 270984}:
         raise CleanupError('TARGET_GUARD')
+
+
+def snapshot(api):
+    status, body = api.request('GET', 'always_on/')
+    return sorted(({'id': t.get('id'), 'enabled': t.get('enabled'), 'state': t.get('state'),
+                    'description': t.get('description')} for t in json.loads(body) if isinstance(t, dict)),
+                  key=lambda t: t['id'] or 0)
 
 
 def clean(api):
     guard()
-    result = {}
+    result = {'before': snapshot(api)}
     for task_id, pinned in TARGETS.items():
         if task_id in KEEP:
             raise CleanupError('TARGET_GUARD')
@@ -80,8 +87,8 @@ def clean(api):
         result[task_id] = 'deleted' if status == 404 else 'still_present'
     bot = api.json('GET', 'always_on/%d/' % BOT_ID)
     result['bot'] = {'enabled': bot.get('enabled'), 'state': bot.get('state')}
-    status, body = api.request('GET', 'always_on/')
-    result['remaining_ids'] = sorted(t.get('id') for t in json.loads(body) if isinstance(t, dict))
+    result['after'] = snapshot(api)
+    result['remaining_ids'] = [t['id'] for t in result['after']]
     return result
 
 
