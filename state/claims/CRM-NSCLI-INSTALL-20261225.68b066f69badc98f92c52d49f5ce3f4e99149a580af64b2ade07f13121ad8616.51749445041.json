@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-NSCLI-INSTALL-20261225.68b066f69badc98f92c52d49f5ce3f4e99149a580af64b2ade07f13121ad8616.json",
+  "autostart_ledger_sha256": "b5a7faaf2b77e1dd32ecbc1aaa4ab6e71b5daa2facde1ad85f5bd3de9b024da7",
+  "autostart_source_commit": "2b0e98e61cc309f389b78d3182a9071daf30f4e9",
+  "created_at": "2026-12-25T07:45:41Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-25T07:45:41Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51749445041",
+    "task_id": "CRM-NSCLI-INSTALL-20261225",
+    "task_sha256": "68b066f69badc98f92c52d49f5ce3f4e99149a580af64b2ade07f13121ad8616"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-cd0f220dc808e3c7-bb924bb278164075",
+  "receipt_path": "state/receipts/CRM-NSCLI-INSTALL-20261225.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-NSCLI-INSTALL-20261225.json",
+  "request_sha256": "68b066f69badc98f92c52d49f5ce3f4e99149a580af64b2ade07f13121ad8616",
+  "resource_locks": [
+    "PATH_SCOPE:cd0f220dc808e3c7"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "032aea3adb68fbdb6b30873a59d01a54a788831a",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-25T07:45:41Z"
+}
