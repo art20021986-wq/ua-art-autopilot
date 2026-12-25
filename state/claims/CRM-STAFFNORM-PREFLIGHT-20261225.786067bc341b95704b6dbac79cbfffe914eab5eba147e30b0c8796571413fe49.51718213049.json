@@ -7,21 +7,23 @@
   "created_at": "2026-12-25T03:39:17Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T03:39:17Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-25T03:44:38Z",
+  "heartbeat_at": "2026-12-25T03:44:38Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "51718213049",
     "task_id": "CRM-STAFFNORM-PREFLIGHT-20261225",
     "task_sha256": "786067bc341b95704b6dbac79cbfffe914eab5eba147e30b0c8796571413fe49"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-6721a749387fdd56-c903f89e3f271022",
   "receipt_path": "state/receipts/CRM-STAFFNORM-PREFLIGHT-20261225.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "d3b086afd6a05ac1ec786fec9ef4b315fce26587fa75f81bb38266d289724f7f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-STAFFNORM-PREFLIGHT-20261225.json",
   "request_sha256": "786067bc341b95704b6dbac79cbfffe914eab5eba147e30b0c8796571413fe49",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "10d3489d71449c9e9aeeae4da3f51fb76d0b418f",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89458548736,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.272
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-25T03:39:17Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "44ec6a9524f7d5934384df85a61879e277c436f60e2dd4eaadcc025f281f2a46",
+    "file_sha256": {
+      "cloud/crm_staff_norm_001/candidate_builder.py": "e29aab6cd04a960ddae064a4e7e45f07d259f0280f3500ee2ad95c2b90ce1985",
+      "cloud/crm_staff_norm_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_staff_norm_001/deployment_bootstrap.py": "81e57835b3406b05c2ee9f4617f753c5ccae9334830d1942423d1ce3626c59ee",
+      "cloud/crm_staff_norm_001/deployment_controller.py": "44ec6a9524f7d5934384df85a61879e277c436f60e2dd4eaadcc025f281f2a46",
+      "cloud/crm_staff_norm_001/deployment_remote.py": "f1fe5cde2d45036c006af1a3fe4637c15e87c60acabd8f34a25121392addb892",
+      "cloud/crm_staff_norm_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_staff_norm_001/deployment_transport.py": "fad6e809551b3f099e9cabf8b4d8b85c57733408c9b8e0bdf50aaf8fa93dab6b",
+      "cloud/crm_staff_norm_001/make_release.py": "e8edca79bae728e087e048af937377d637149afd346cdad70b6c7893515d196c",
+      "cloud/crm_staff_norm_001/release_constants.py": "e633b59a02be92d246ca2edf2736751eb7be2916df816f32ef86512208df24bc",
+      "cloud/crm_staff_norm_001/test_candidate.py": "c390bb21e869d284c476a01ddc391c8e4a8dbaa2f8eaff8c3cca47f027a79fce",
+      "cloud/crm_staff_norm_001/test_deployment.py": "2ab81f7c3c6eed55912eec6a5031c14e5a44838297dad91c6d6575d73883e6aa"
+    }
+  },
+  "updated_at": "2026-12-25T03:44:38Z"
 }
