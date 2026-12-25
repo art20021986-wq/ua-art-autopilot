@@ -5,20 +5,61 @@
   "autostart_ledger_sha256": "4008eedb2f23583ec521136f33eaf169789acfecd98f650705dfc631de12e9be",
   "autostart_source_commit": "fd3854e9cdb7638624bdd11d22e247a2c51bb478",
   "created_at": "2026-12-25T02:31:45Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "f20d8aa385fd83f414c01338d69b4427653828c686b2fc96fb0c33bb92240079",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T02:31:45Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-25T02:33:53Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "51709598009",
     "task_id": "CRM-KBSTAFF-INSTALL-20261225B",
     "task_sha256": "ed785ac83b56b75cfe5998d466f9d910d01dbc897c97c8329eb51ccd58b68e53"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 168.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/kabinet.html",
+        "http_status": 200,
+        "latency_ms": 198.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/kabinet.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 209.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 156.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-51709598009-ed785ac83b56b75c",
+  "production_transaction_path": "state/transactions/CRM-KBSTAFF-INSTALL-20261225B.ed785ac83b56b75cfe5998d466f9d910d01dbc897c97c8329eb51ccd58b68e53.51709598009.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-0f79b2404fdec80f-bd58b69b43075444",
   "receipt_path": "state/receipts/CRM-KBSTAFF-INSTALL-20261225B.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +70,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "60aa978e66fe4da5549221db3b2063459d7c1569",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 568.66,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-KBSTAFF-INSTALL-20261225B.json",
+    "evidence_sha256": "5178173d5f39f5dcf9a37659902ddcacbff2047c88bdf258966a7d2feebd2c51",
+    "free_bytes": 17076174336,
+    "heavy": true,
+    "measured_at": "2026-12-25T02:24:21.846462+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 51.210930468571426
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-25T02:31:45Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "280cc2f7e591fab1ebfd480efdc3a7d44ad90a402f82af98cb52d088a724a49f",
+    "file_sha256": {
+      "cloud/crm_kabinet_staff_entry_001/candidate_builder.py": "544a176f694277be0fd4969991beac06ac8e4cb5c97aa973315879f8355d8d40",
+      "cloud/crm_kabinet_staff_entry_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_kabinet_staff_entry_001/deployment_bootstrap.py": "56addb796e6de2f8e665a854fc25438374feaeec52cce88cc38279a1e762382f",
+      "cloud/crm_kabinet_staff_entry_001/deployment_remote.py": "6cd6c68d946b51ae86d99e1488463a8ec61153e8359193269f9d42ecad586381",
+      "cloud/crm_kabinet_staff_entry_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_kabinet_staff_entry_001/deployment_transport.py": "48269bea0027221e0288d6b09438dfb2519f72f01b3f160a7bb80f8be8e08687",
+      "cloud/crm_kabinet_staff_entry_001/make_release.py": "e15a6cd02e891485a49e27c9b0c7945e145ea50cec48b9666b8cd88afe93e161",
+      "cloud/crm_kabinet_staff_entry_001/release_constants.py": "8276ae86be4369d77ba6eeafe7818b834984a5b61638bd262a1a6bdf208aad89",
+      "cloud/crm_kabinet_staff_entry_001/test_candidate.py": "932d5638ad57aee77458275a8770d42b7a0415f1ddcac74f5c0fbaede8fa1566"
+    }
+  },
+  "updated_at": "2026-12-25T02:33:53Z"
 }
