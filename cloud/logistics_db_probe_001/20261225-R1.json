@@ -1,0 +1,86 @@
+{
+  "alerts_db": {
+    "contacts_total": 3,
+    "has_logistics_group_column": true,
+    "present": true,
+    "with_chat_id": 2,
+    "with_logistics_group": 1
+  },
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "id": 290084,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 424.880312,
+    "next_reset_time": "2026-12-26T11:49:18+00:00"
+  },
+  "feed": {
+    "by_kind": {
+      "created": 1
+    },
+    "last_at": "2026-12-24T07:07:52+02:00",
+    "total": 1
+  },
+  "logistics_db": {
+    "bytes": 53248,
+    "mtime": "2026-12-24T05:08:23Z",
+    "present": true
+  },
+  "mode": "probe",
+  "now": "2026-12-25T13:40:09Z",
+  "orders": {
+    "accepted": 0,
+    "active": 1,
+    "cancelled": 0,
+    "on_route": 0,
+    "ready": 0,
+    "total": 1
+  },
+  "recent_orders": [
+    {
+      "accepted_at": null,
+      "accepted_notified": false,
+      "cancelled": false,
+      "contact_chat_tail": "…3874",
+      "contact_has_chat_id": true,
+      "contact_has_logistics_group": true,
+      "contact_known": true,
+      "contact_logistics_group_tail": "…8538",
+      "created_at": "2026-12-24T07:07:51+02:00",
+      "dest": "odesa",
+      "has_container": false,
+      "id": 1,
+      "last_notify_at": "2026-12-24T07:07:52+02:00",
+      "notify_count": 1,
+      "notify_kinds": [
+        "created"
+      ],
+      "origin": "Поти",
+      "ready": false,
+      "route_no": null
+    }
+  ],
+  "remote_write_count": 0,
+  "run_id": "51792944567",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "LOGISTDB-20261225-R1",
+  "user_version": 0
+}
