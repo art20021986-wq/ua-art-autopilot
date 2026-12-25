@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOGISTDB-20261225-R1.17e8d0b27c8d2dd26d41465efc2f94caf8179238689397f387f6704befd0378d.json",
+  "autostart_ledger_sha256": "44e6c721f365485d9a66c24eaff9c0a1ffbf6d066967df9b2b17ba88a1b4f96f",
+  "autostart_source_commit": "97e00a4438c7ba519b0c596d9889b4bce4accaab",
+  "created_at": "2026-12-25T13:35:18Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-25T13:35:18Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51792944567",
+    "task_id": "LOGISTDB-20261225-R1",
+    "task_sha256": "17e8d0b27c8d2dd26d41465efc2f94caf8179238689397f387f6704befd0378d"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-d4756851f8509568-fc8619c69bc2776a",
+  "receipt_path": "state/receipts/LOGISTDB-20261225-R1.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/LOGISTDB-20261225-R1.json",
+  "request_sha256": "17e8d0b27c8d2dd26d41465efc2f94caf8179238689397f387f6704befd0378d",
+  "resource_locks": [
+    "READ_ONLY:d4756851f8509568"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "d73ca1cb82d044add686fb6efb980448934e3904",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-25T13:35:18Z"
+}
