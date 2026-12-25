@@ -1,0 +1,56 @@
+{
+  "result": {
+    "289870": "deleted",
+    "290058": "deleted",
+    "after": [
+      {
+        "description": "",
+        "enabled": true,
+        "id": 266084,
+        "state": "Running"
+      },
+      {
+        "description": "UA ART site connection watch — read-only — 5 min",
+        "enabled": true,
+        "id": 270984,
+        "state": "Running"
+      }
+    ],
+    "before": [
+      {
+        "description": "",
+        "enabled": true,
+        "id": 266084,
+        "state": "Running"
+      },
+      {
+        "description": "UA ART site connection watch — read-only — 5 min",
+        "enabled": true,
+        "id": 270984,
+        "state": "Running"
+      },
+      {
+        "description": "CRM menu labels preview 51570037951",
+        "enabled": true,
+        "id": 289870,
+        "state": "Starting"
+      },
+      {
+        "description": "nscli install 51749445041",
+        "enabled": true,
+        "id": 290058,
+        "state": "Starting"
+      }
+    ],
+    "bot": {
+      "enabled": true,
+      "state": "Running"
+    },
+    "remaining_ids": [
+      266084,
+      270984
+    ]
+  },
+  "run_id": "51784167155",
+  "task_id": "PATAIL-CLEANUP-20261225"
+}
