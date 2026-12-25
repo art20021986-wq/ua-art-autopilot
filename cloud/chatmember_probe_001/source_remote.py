@@ -40,14 +40,20 @@ def telegram(token, method, **params):
     if method not in READ_METHODS:
         raise ValueError('READ_ONLY')
     url = 'https://api.telegram.org/bot%s/%s?%s' % (token, method, urllib.parse.urlencode(params))
-    try:
-        with urllib.request.urlopen(url, timeout=20) as response:
-            return json.loads(response.read())
-    except urllib.error.HTTPError as error:
+    failure = 'none'
+    for attempt in range(3):  # the host network drops connections today; read calls are safe to repeat
         try:
-            return json.loads(error.read())
-        except Exception:
-            return {'ok': False, 'error_code': error.code}
+            with urllib.request.urlopen(url, timeout=20) as response:
+                return json.loads(response.read())
+        except urllib.error.HTTPError as error:
+            try:
+                return json.loads(error.read())
+            except Exception:
+                return {'ok': False, 'error_code': error.code}
+        except Exception as error:
+            failure = type(error).__name__   # never str(error): the URL carries the token
+            time.sleep(3 * (attempt + 1))
+    return {'ok': False, 'error_code': 'NET_' + failure}
 
 
 def describe_chat(call, chat_id, bot_id):
@@ -123,7 +129,7 @@ def main():
     try:
         value = report()
     except Exception as error:
-        value = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:80]}
+        value = {'status': 'FAIL', 'error': type(error).__name__}
     value.update(run_id=args.run, mode='probe', safe_to_stop=True, remote_write_count=0)
     temporary = work / '.receipt-probe.tmp'
     temporary.write_text(json.dumps(value, ensure_ascii=False, sort_keys=True), encoding='utf-8')
