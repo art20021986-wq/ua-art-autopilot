@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f20d8aa385fd83f414c01338d69b4427653828c686b2fc96fb0c33bb92240079",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T02:33:53Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-25T02:40:25Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51709598009",
     "task_id": "CRM-KBSTAFF-INSTALL-20261225B",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51709598009-ed785ac83b56b75c",
   "production_transaction_path": "state/transactions/CRM-KBSTAFF-INSTALL-20261225B.ed785ac83b56b75cfe5998d466f9d910d01dbc897c97c8329eb51ccd58b68e53.51709598009.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-0f79b2404fdec80f-bd58b69b43075444",
   "receipt_path": "state/receipts/CRM-KBSTAFF-INSTALL-20261225B.json",
   "receipt_validation_status": "PENDING",
@@ -100,5 +100,5 @@
       "cloud/crm_kabinet_staff_entry_001/test_candidate.py": "932d5638ad57aee77458275a8770d42b7a0415f1ddcac74f5c0fbaede8fa1566"
     }
   },
-  "updated_at": "2026-12-25T02:33:53Z"
+  "updated_at": "2026-12-25T02:40:25Z"
 }
