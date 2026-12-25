@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-25T13:34:43Z",
+  "created_at": "2026-12-25T13:33:00Z",
+  "expires_at": "2026-12-25T15:28:00Z",
+  "launch_path": "tasks/launch/AUTO-CHATMEMBER-PROBE-20261225-20261225T133300Z.json",
+  "launch_sha256": "5df1b4c2dcc92bc1af5a6aa3e3c228be99b3b5a1ef3e9876533d186d54c54658",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "chatmember-probe-20261225-20261225t133300z",
+  "nonce_reservation_path": "state/autostart_nonces/chatmember-probe-20261225-20261225t133300z.json",
+  "nonce_reservation_sha256": "861dd3363d7ccc903e5466d15d4fa900c017a9c265a2eeafe35070569605b058",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CHATMEMBER-PROBE-20261225.json",
+  "request_sha256": "40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028",
+  "request_subject_sha256": "",
+  "run_id": "51792988516",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "61a3a6b6a34ebc87cda93f4b093b14f990ff05f8",
+  "status": "CONSUMED",
+  "task_id": "CHATMEMBER-PROBE-20261225"
+}
