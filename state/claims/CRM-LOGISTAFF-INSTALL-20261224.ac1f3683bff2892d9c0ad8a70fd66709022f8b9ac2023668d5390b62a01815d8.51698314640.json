@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "c365700b94460b6cdece61766216ba0e75a13fb2ee12a54da676db5646ded2b3",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T01:06:14Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-25T01:11:53Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51698314640",
     "task_id": "CRM-LOGISTAFF-INSTALL-20261224",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51698314640-ac1f3683bff2892d",
   "production_transaction_path": "state/transactions/CRM-LOGISTAFF-INSTALL-20261224.ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8.51698314640.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-b1ba7b8d1eb2fcaf-0c2bf666df40edf2",
   "receipt_path": "state/receipts/CRM-LOGISTAFF-INSTALL-20261224.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_logistics_staff_001/test_deployment.py": "f58388d10ae5a0b94db1baa080091ac25c7d09b598aaae5278fa1d0f9e31365b"
     }
   },
-  "updated_at": "2026-12-25T01:06:14Z"
+  "updated_at": "2026-12-25T01:11:53Z"
 }
