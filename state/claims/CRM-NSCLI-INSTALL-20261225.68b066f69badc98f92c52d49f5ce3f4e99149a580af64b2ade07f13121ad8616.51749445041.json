@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "d0fb60930daaaab6e789b4ad78b54d90bdf9b39f7b1aae068818bd2176582e39",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T07:47:38Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-25T07:51:24Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51749445041",
     "task_id": "CRM-NSCLI-INSTALL-20261225",
@@ -59,7 +59,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51749445041-68b066f69badc98f",
   "production_transaction_path": "state/transactions/CRM-NSCLI-INSTALL-20261225.68b066f69badc98f92c52d49f5ce3f4e99149a580af64b2ade07f13121ad8616.51749445041.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-cd0f220dc808e3c7-bb924bb278164075",
   "receipt_path": "state/receipts/CRM-NSCLI-INSTALL-20261225.json",
   "receipt_validation_status": "PENDING",
@@ -100,5 +100,5 @@
       "cloud/crm_newstyle_client_001/test_candidate.py": "64f5d76cbdd743b94add077cbc5aa663283b54ffa0b8362eaa803a0ad55110e7"
     }
   },
-  "updated_at": "2026-12-25T07:47:38Z"
+  "updated_at": "2026-12-25T07:51:24Z"
 }
