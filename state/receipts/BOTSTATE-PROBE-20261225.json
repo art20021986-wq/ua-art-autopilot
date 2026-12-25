@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/botstate_probe_001/20261225.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "c27c16ff4045867be5adc63f82a5cf2e2ae9b35c773f3334a53c32226d9b108e",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "51766520237",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "BOTSTATE-PROBE-20261225",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}

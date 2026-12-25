@@ -1,0 +1,47 @@
+{
+  "always_on": [
+    {
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    },
+    {
+      "enabled": true,
+      "id": 289870,
+      "state": "Starting"
+    },
+    {
+      "enabled": true,
+      "id": 290058,
+      "state": "Starting"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 4919.043761,
+    "next_reset_time": "2026-12-25T11:47:19+00:00"
+  },
+  "db_mtime": "2026-12-24T14:09:53Z",
+  "group_tails": [
+    "1631",
+    "3874"
+  ],
+  "linked_groups": 2,
+  "mode": "probe",
+  "not_welcomed": [],
+  "now": "2026-12-25T10:03:47Z",
+  "posted_24h": 0,
+  "posted_last": "2026-12-24T06:03:37+00:00",
+  "remote_write_count": 0,
+  "requests": 3,
+  "run_id": "51766520237",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "BOTSTATE-PROBE-20261225",
+  "welcomed_total": 3
+}
