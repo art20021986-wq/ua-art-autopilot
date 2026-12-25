@@ -35,7 +35,7 @@ OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # GOVERNANCE: 'PENDING' until the coordinator (who holds the verified live owner «да» that the admin registry = exactly
 # who should see the management cabinet, and «слот чист») records the basis here at slot time. While 'PENDING',
 # install() refuses.
-APPROVAL = 'PENDING'
+APPROVAL = 'owner live «Да, выкатывай install» 2026-12-25 directly in the worker session (session_012KEXaZ48oBTfTsniEESg5n), after the fresh read-only preview 20261225 PASS (chat_patch_intact, before_sha unchanged) and the admin registry report [+380…0002, +380…2002] — both already hold a ua_site_managers login, so this is a NEW ENTRY POINT (ordinary login), NOT new access; coordinator verified NOTIF-SPLIT intact and deconflicted the slot; HALT off, no open transaction'
 MODULE_OP_PATH = 'production/logistaff/ua_logistics_web.py'
 PROTECTED = ['.crm_publish_requests', 'cars_schema.py', 'catalog_design_guard.py', 'crm.db', 'db.py', 'lead_bot.py',
              'master_card.py', 'publication_fence.py', 'run_all.py', 'start_safe.py', 'stranica.py', 'team_bot.py',

@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-25T01:02:39Z",
+  "created_at": "2026-12-25T01:00:18Z",
+  "expires_at": "2026-12-25T02:50:18Z",
+  "launch_path": "tasks/launch/AUTO-CRM-LOGISTAFF-INSTALL-20261224-20261225T010018Z.json",
+  "launch_sha256": "de63edda7a76a95ae0bfc24c9626ba112c3919eca508146a9b1a037bc1dbd758",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-logistaff-install-20261224-20261225t010018z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-logistaff-install-20261224-20261225t010018z.json",
+  "nonce_reservation_sha256": "d37d40a8bce227bd2af0980741f77a94f4ab13dc63b4bfb144f3014d0a066b36",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-LOGISTAFF-INSTALL-20261224.production.json",
+  "production_approval_sha256": "30feedd2194dc7c34972352da9eb4e0f051a7abf12ceb85c717c890c85f1e85f",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-LOGISTAFF-INSTALL-20261224.json",
+  "request_sha256": "ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8",
+  "request_subject_sha256": "f39f9989c03be230ec2b67a31efbc22a91b0b7cdf6b392eeec67b4631ce20fca",
+  "run_id": "51698314640",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "c7e2aa9950f5bb98cf46b9a518c44952be3c16cf",
+  "status": "CONSUMED",
+  "task_id": "CRM-LOGISTAFF-INSTALL-20261224"
+}

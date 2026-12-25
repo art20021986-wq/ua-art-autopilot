@@ -1,0 +1,129 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-LOGISTAFF-INSTALL-20261224.ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8.json",
+  "autostart_ledger_sha256": "2f9afc06225c1c0ad91804587474670e0a028f1eccf91498b365511233a52471",
+  "autostart_source_commit": "c7e2aa9950f5bb98cf46b9a518c44952be3c16cf",
+  "created_at": "2026-12-25T01:04:10Z",
+  "critical_gate_evidence_sha256": "c365700b94460b6cdece61766216ba0e75a13fb2ee12a54da676db5646ded2b3",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-25T01:26:31Z",
+  "heartbeat_at": "2026-12-25T01:26:31Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "51698314640",
+    "task_id": "CRM-LOGISTAFF-INSTALL-20261224",
+    "task_sha256": "ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 712.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 248.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 233.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 97.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 85.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 93.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-51698314640-ac1f3683bff2892d",
+  "production_transaction_path": "state/transactions/CRM-LOGISTAFF-INSTALL-20261224.ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8.51698314640.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-b1ba7b8d1eb2fcaf-0c2bf666df40edf2",
+  "receipt_path": "state/receipts/CRM-LOGISTAFF-INSTALL-20261224.json",
+  "receipt_sha256": "ea2dba95f9f12327599230773b0652dbc0c11651b729da267f525f6e6516ee7f",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CRM-LOGISTAFF-INSTALL-20261224.json",
+  "request_sha256": "ac1f3683bff2892d9c0ad8a70fd66709022f8b9ac2023668d5390b62a01815d8",
+  "resource_locks": [
+    "PATH_SCOPE:b1ba7b8d1eb2fcaf"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "c4da399450858f91d75dcf0a036042d68e100ddb",
+  "storage_preflight": {
+    "age_seconds": 581.389,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-LOGISTAFF-INSTALL-20261224.json",
+    "evidence_sha256": "7c63e75bca76f4d7a6fbbd1b35ba93ebc8b617875d303a400f1d25cfe334e3ae",
+    "free_bytes": 12793048576,
+    "heavy": true,
+    "measured_at": "2026-12-25T00:56:31.017474+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 63.44843264
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "44ec6a9524f7d5934384df85a61879e277c436f60e2dd4eaadcc025f281f2a46",
+    "file_sha256": {
+      "cloud/crm_logistics_staff_001/candidate_builder.py": "5decda7576a28d6876b2162c21c9e560c3ad385c6df8c6bb538b9419f95f341a",
+      "cloud/crm_logistics_staff_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_logistics_staff_001/deployment_bootstrap.py": "61af35fc06bb12d93582d61ef3308ec8d3fbf6846765feb2daade96610f36209",
+      "cloud/crm_logistics_staff_001/deployment_controller.py": "44ec6a9524f7d5934384df85a61879e277c436f60e2dd4eaadcc025f281f2a46",
+      "cloud/crm_logistics_staff_001/deployment_remote.py": "bedd19f0e3bac68132954aaeb2a534c45e4100dc5d70c88dc2277297897089f4",
+      "cloud/crm_logistics_staff_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_logistics_staff_001/deployment_transport.py": "20a3f3c4508c4c0a87dbf65813b7d70acc89444886c820c27ff1601798c0f24d",
+      "cloud/crm_logistics_staff_001/make_release.py": "5b08db3a846545acb37d5392cfc61f8f0d5c5c9d67746a09ff2d0681c0a34a1e",
+      "cloud/crm_logistics_staff_001/release_constants.py": "36b18b262a8f49a66988576757b709f44a9e6379dcd59a796b30a96ec4e130fe",
+      "cloud/crm_logistics_staff_001/test_candidate.py": "84b7ad43375ff04608ccc5a435b5c93cbbf9b0577d2e439d1267a122c558cf36",
+      "cloud/crm_logistics_staff_001/test_deployment.py": "f58388d10ae5a0b94db1baa080091ac25c7d09b598aaae5278fa1d0f9e31365b"
+    }
+  },
+  "updated_at": "2026-12-25T01:26:31Z"
+}

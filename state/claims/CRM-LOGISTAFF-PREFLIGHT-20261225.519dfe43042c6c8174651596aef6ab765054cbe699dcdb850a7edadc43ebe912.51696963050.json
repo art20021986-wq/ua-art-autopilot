@@ -1,0 +1,63 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-LOGISTAFF-PREFLIGHT-20261225.519dfe43042c6c8174651596aef6ab765054cbe699dcdb850a7edadc43ebe912.json",
+  "autostart_ledger_sha256": "1f169440de0f3aa03d7474c0607c3995bc000d32bdf27b916117f9a05aa23adb",
+  "autostart_source_commit": "552f0d25a4a7cb7dd9bcb0ab69ec97d30c218e32",
+  "created_at": "2026-12-25T00:53:34Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-25T00:59:08Z",
+  "heartbeat_at": "2026-12-25T00:59:08Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "51696963050",
+    "task_id": "CRM-LOGISTAFF-PREFLIGHT-20261225",
+    "task_sha256": "519dfe43042c6c8174651596aef6ab765054cbe699dcdb850a7edadc43ebe912"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-e0adc62a9dadbb86-bf2e7646fe1c79de",
+  "receipt_path": "state/receipts/CRM-LOGISTAFF-PREFLIGHT-20261225.json",
+  "receipt_sha256": "1809b1325788b123a9b5065572a1a918fcfffeea157952754f436b2977a61dcb",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CRM-LOGISTAFF-PREFLIGHT-20261225.json",
+  "request_sha256": "519dfe43042c6c8174651596aef6ab765054cbe699dcdb850a7edadc43ebe912",
+  "resource_locks": [
+    "READ_ONLY:e0adc62a9dadbb86"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "b480bdd12f200d8357293f73d47a7cd31e389c8d",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 93118222336,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.91
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "44ec6a9524f7d5934384df85a61879e277c436f60e2dd4eaadcc025f281f2a46",
+    "file_sha256": {
+      "cloud/crm_logistics_staff_001/candidate_builder.py": "5decda7576a28d6876b2162c21c9e560c3ad385c6df8c6bb538b9419f95f341a",
+      "cloud/crm_logistics_staff_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_logistics_staff_001/deployment_bootstrap.py": "61af35fc06bb12d93582d61ef3308ec8d3fbf6846765feb2daade96610f36209",
+      "cloud/crm_logistics_staff_001/deployment_controller.py": "44ec6a9524f7d5934384df85a61879e277c436f60e2dd4eaadcc025f281f2a46",
+      "cloud/crm_logistics_staff_001/deployment_remote.py": "bedd19f0e3bac68132954aaeb2a534c45e4100dc5d70c88dc2277297897089f4",
+      "cloud/crm_logistics_staff_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_logistics_staff_001/deployment_transport.py": "20a3f3c4508c4c0a87dbf65813b7d70acc89444886c820c27ff1601798c0f24d",
+      "cloud/crm_logistics_staff_001/make_release.py": "b73251c722a2c719c38b31999f1d2bbd2f2dbc53ff88c547c7c5ce471edd07d5",
+      "cloud/crm_logistics_staff_001/release_constants.py": "36b18b262a8f49a66988576757b709f44a9e6379dcd59a796b30a96ec4e130fe",
+      "cloud/crm_logistics_staff_001/test_candidate.py": "84b7ad43375ff04608ccc5a435b5c93cbbf9b0577d2e439d1267a122c558cf36",
+      "cloud/crm_logistics_staff_001/test_deployment.py": "f58388d10ae5a0b94db1baa080091ac25c7d09b598aaae5278fa1d0f9e31365b"
+    }
+  },
+  "updated_at": "2026-12-25T00:59:08Z"
+}
