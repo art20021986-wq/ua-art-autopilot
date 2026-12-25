@@ -7,21 +7,23 @@
   "created_at": "2026-12-25T13:50:27Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-25T13:50:27Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-25T13:56:20Z",
+  "heartbeat_at": "2026-12-25T13:56:20Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "51794758182",
     "task_id": "LOGISTDB-20261225-R2",
     "task_sha256": "4d31080fca9962c0e09c14f787a20f68054f66fbfd13dfa0173414997c981c64"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-95e26f5331e19365-2a87a8bcd134bbd7",
   "receipt_path": "state/receipts/LOGISTDB-20261225-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "878b28b6c41599573a55b9c76d6b7d4458481db6cb777c0a07ebcf5157cd82ba",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/LOGISTDB-20261225-R2.json",
   "request_sha256": "4d31080fca9962c0e09c14f787a20f68054f66fbfd13dfa0173414997c981c64",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "20ec477d49d8b302ff962c6b76ad97143e89c1f3",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89452064768,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.276
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-25T13:50:27Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "692f9cd3f3e44309cf5e7bd0d750866e6d5919da7ab34617cb26312f22978238",
+    "file_sha256": {
+      "cloud/logistics_db_probe_001/bootstrap.py": "2eb8f5c85c65bfec76aeb33f27c704da5a07e3f39f9d14b5277d628080d28548",
+      "cloud/logistics_db_probe_001/make_request.py": "31aa969302deccf75dbae4d0887b3feac231ecada4a1712c0a584f89f4c59a52",
+      "cloud/logistics_db_probe_001/source_remote.py": "e5b1db34090e34a0f4076ffad4f7c72462f1264f3f679034fc203fc730a3bb46",
+      "cloud/logistics_db_probe_001/test_logistics_db.py": "e16c23a7f99be5873439ceaeeb6c74498452010cfa90e79511718b6bb824af1c",
+      "cloud/logistics_db_probe_001/transport.py": "11d395742a4a9303524c972ee4574cda5adb19001f07b03f4e3ac53f59fbad3d"
+    }
+  },
+  "updated_at": "2026-12-25T13:56:20Z"
 }
