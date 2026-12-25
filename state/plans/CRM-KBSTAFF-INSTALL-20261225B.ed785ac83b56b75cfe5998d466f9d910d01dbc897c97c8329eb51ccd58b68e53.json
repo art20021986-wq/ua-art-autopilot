@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-KBSTAFF-INSTALL-20261225B.ed785ac83b56b75cfe5998d466f9d910d01dbc897c97c8329eb51ccd58b68e53.json",
+  "autostart_ledger_sha256": "4008eedb2f23583ec521136f33eaf169789acfecd98f650705dfc631de12e9be",
+  "autostart_source_commit": "fd3854e9cdb7638624bdd11d22e247a2c51bb478",
+  "created_at": "2026-12-25T02:31:45Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51709598009",
+    "task_id": "CRM-KBSTAFF-INSTALL-20261225B",
+    "task_sha256": "ed785ac83b56b75cfe5998d466f9d910d01dbc897c97c8329eb51ccd58b68e53"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-0f79b2404fdec80f-bd58b69b43075444",
+  "request_path": "tasks/requests/CRM-KBSTAFF-INSTALL-20261225B.json",
+  "resource_locks": [
+    "PATH_SCOPE:0f79b2404fdec80f"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

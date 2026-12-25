@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-25T02:30:30Z",
+  "created_at": "2026-12-25T02:28:13Z",
+  "expires_at": "2026-12-25T04:18:13Z",
+  "launch_path": "tasks/launch/AUTO-CRM-KBSTAFF-INSTALL-20261225B-20261225T022813Z.json",
+  "launch_sha256": "b818409f078c0a93660047dfc5d71f6b1de64039be667ef16d3f756bd5306ed0",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-kbstaff-install-20261225b-20261225t022813z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-kbstaff-install-20261225b-20261225t022813z.json",
+  "nonce_reservation_sha256": "e03502972edf6dda43a5667de40495ac725604f27f90d040e89e5d25492ddaeb",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-KBSTAFF-INSTALL-20261225B.production.json",
+  "production_approval_sha256": "aa78b02acc3cd1418238523fd6ab7a5d19363f68708b5a47ae9a61c4a2a65633",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-KBSTAFF-INSTALL-20261225B.json",
+  "request_sha256": "ed785ac83b56b75cfe5998d466f9d910d01dbc897c97c8329eb51ccd58b68e53",
+  "request_subject_sha256": "eb00161614d2a176a9920a3d8468f5b0db15e581442145dcfcab541a1cff4b65",
+  "run_id": "51709598009",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "fd3854e9cdb7638624bdd11d22e247a2c51bb478",
+  "status": "CONSUMED",
+  "task_id": "CRM-KBSTAFF-INSTALL-20261225B"
+}
