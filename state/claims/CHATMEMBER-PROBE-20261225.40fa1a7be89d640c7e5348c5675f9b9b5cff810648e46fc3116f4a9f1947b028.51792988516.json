@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CHATMEMBER-PROBE-20261225.40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028.json",
+  "autostart_ledger_sha256": "db6a0e335680183481e8e70d8d2bfbce74744e22952f0dac5e2ae5664884c04b",
+  "autostart_source_commit": "61a3a6b6a34ebc87cda93f4b093b14f990ff05f8",
+  "created_at": "2026-12-25T13:43:04Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-25T13:43:04Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51792988516",
+    "task_id": "CHATMEMBER-PROBE-20261225",
+    "task_sha256": "40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-b8954d1c43fe7e26-fe8ab8b9e20dcda1",
+  "receipt_path": "state/receipts/CHATMEMBER-PROBE-20261225.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CHATMEMBER-PROBE-20261225.json",
+  "request_sha256": "40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028",
+  "resource_locks": [
+    "PATH_SCOPE:b8954d1c43fe7e26"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "fed7988a94b76800494fcbbba1ee9fc2836d4de7",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-25T13:43:04Z"
+}

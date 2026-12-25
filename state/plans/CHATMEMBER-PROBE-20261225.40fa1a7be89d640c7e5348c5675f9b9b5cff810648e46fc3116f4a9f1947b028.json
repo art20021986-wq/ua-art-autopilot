@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CHATMEMBER-PROBE-20261225.40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028.json",
+  "autostart_ledger_sha256": "db6a0e335680183481e8e70d8d2bfbce74744e22952f0dac5e2ae5664884c04b",
+  "autostart_source_commit": "61a3a6b6a34ebc87cda93f4b093b14f990ff05f8",
+  "created_at": "2026-12-25T13:43:04Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51792988516",
+    "task_id": "CHATMEMBER-PROBE-20261225",
+    "task_sha256": "40fa1a7be89d640c7e5348c5675f9b9b5cff810648e46fc3116f4a9f1947b028"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-b8954d1c43fe7e26-fe8ab8b9e20dcda1",
+  "request_path": "tasks/requests/CHATMEMBER-PROBE-20261225.json",
+  "resource_locks": [
+    "PATH_SCOPE:b8954d1c43fe7e26"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
