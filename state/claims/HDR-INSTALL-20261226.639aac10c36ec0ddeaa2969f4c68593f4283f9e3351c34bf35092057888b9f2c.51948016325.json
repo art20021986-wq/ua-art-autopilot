@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "6c80b8277bf76ea07a3132988d442fde42b2b87ac7f559adc05c16a59efb76dc",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T12:35:37Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-26T12:40:15Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51948016325",
     "task_id": "HDR-INSTALL-20261226",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51948016325-639aac10c36ec0dd",
   "production_transaction_path": "state/transactions/HDR-INSTALL-20261226.639aac10c36ec0ddeaa2969f4c68593f4283f9e3351c34bf35092057888b9f2c.51948016325.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-de4a2f25dfa323e2-c8075922e097ac49",
   "receipt_path": "state/receipts/HDR-INSTALL-20261226.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_hdr_001/test_deployment.py": "bd6d753a586a4c2112acb91aa2897975f3312fd16a04a684b544efded429a965"
     }
   },
-  "updated_at": "2026-12-26T12:35:37Z"
+  "updated_at": "2026-12-26T12:40:15Z"
 }
