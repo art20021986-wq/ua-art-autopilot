@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T05:29:48Z",
+  "created_at": "2026-12-26T05:28:12Z",
+  "expires_at": "2026-12-26T07:18:12Z",
+  "launch_path": "tasks/launch/AUTO-CRMRMMGR-PREFLIGHT-20261226-R1-20261226T052812Z.json",
+  "launch_sha256": "ad8c7fe9830dc242659a8c5a10c106462e4e4b5c60048b5eabc050b553982a45",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crmrmmgr-preflight-20261226-r1-20261226t052812z",
+  "nonce_reservation_path": "state/autostart_nonces/crmrmmgr-preflight-20261226-r1-20261226t052812z.json",
+  "nonce_reservation_sha256": "8ab195f2ae2e7ac011422c55a23668296e52f0f4ea0ce573c41e6029a814c758",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRMRMMGR-PREFLIGHT-20261226-R1.json",
+  "request_sha256": "83a2a5be8a0ace0ca3780efcf8512d0a64b1e2ac49f1e0aa5ad35f8f445d7ecc",
+  "request_subject_sha256": "",
+  "run_id": "51903011098",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "6d06500401ec9fc9acd142c1cd2ebe0cbeafff69",
+  "status": "CONSUMED",
+  "task_id": "CRMRMMGR-PREFLIGHT-20261226-R1"
+}
