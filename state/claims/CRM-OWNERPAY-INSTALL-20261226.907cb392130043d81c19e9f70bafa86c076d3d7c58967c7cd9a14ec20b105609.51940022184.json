@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "bb85a189d4fb64e2c6d17f8aa7da0f694a457ad2d73f77d6cf5254d30c14ea2f",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T11:22:30Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-26T11:29:06Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51940022184",
     "task_id": "CRM-OWNERPAY-INSTALL-20261226",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51940022184-907cb392130043d8",
   "production_transaction_path": "state/transactions/CRM-OWNERPAY-INSTALL-20261226.907cb392130043d81c19e9f70bafa86c076d3d7c58967c7cd9a14ec20b105609.51940022184.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-a0fe1fe214b00906-5a63a5e4bb44425a",
   "receipt_path": "state/receipts/CRM-OWNERPAY-INSTALL-20261226.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_ownerpay_001/test_deployment.py": "d8e2b3e042c2960912195927fc7332316929f7559192a880de4092a97794b022"
     }
   },
-  "updated_at": "2026-12-26T11:22:30Z"
+  "updated_at": "2026-12-26T11:29:06Z"
 }
