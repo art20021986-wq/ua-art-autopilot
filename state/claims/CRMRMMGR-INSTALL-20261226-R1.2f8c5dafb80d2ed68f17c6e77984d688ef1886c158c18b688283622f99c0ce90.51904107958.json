@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "f0f5d8099225107a3f77d08191a330758254773e5a18f1870b98779bedfdb1cc",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T05:48:54Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-26T06:04:30Z",
+  "heartbeat_at": "2026-12-26T06:04:30Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "51904107958",
     "task_id": "CRMRMMGR-INSTALL-20261226-R1",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 477.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 184.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 167.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-51904107958-2f8c5dafb80d2ed6",
   "production_transaction_path": "state/transactions/CRMRMMGR-INSTALL-20261226-R1.2f8c5dafb80d2ed68f17c6e77984d688ef1886c158c18b688283622f99c0ce90.51904107958.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRMRMMGR-INSTALL-20261226-R1.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "aeba67ef94be646c0d4929e8f2107c67adfe0e57e8193fb385a8d0da31ecc830",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRMRMMGR-INSTALL-20261226-R1.json",
   "request_sha256": "2f8c5dafb80d2ed68f17c6e77984d688ef1886c158c18b688283622f99c0ce90",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "70ffb2cc1ac7efa07688a1584125d85656f0060147f32dc8783ba5b302530de4",
     "file_sha256": {
@@ -95,5 +126,5 @@
       "cloud/crm_remove_manager_001/test_deployment.py": "224f8f19627be00518cdbe02833158ab18be2747e38aa66dcce0a75c53c15078"
     }
   },
-  "updated_at": "2026-12-26T05:48:54Z"
+  "updated_at": "2026-12-26T06:04:30Z"
 }
