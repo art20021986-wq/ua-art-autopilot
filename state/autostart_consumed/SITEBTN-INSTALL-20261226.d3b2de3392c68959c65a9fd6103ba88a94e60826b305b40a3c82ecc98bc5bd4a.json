@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T10:17:30Z",
+  "created_at": "2026-12-26T10:16:04Z",
+  "expires_at": "2026-12-26T12:06:04Z",
+  "launch_path": "tasks/launch/AUTO-SITEBTN-INSTALL-20261226-20261226T101604Z.json",
+  "launch_sha256": "987e3e67825d3a25432ee899329525bd409639e5912a8f49863eeceef2e3b641",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "sitebtn-install-20261226-20261226t101604z",
+  "nonce_reservation_path": "state/autostart_nonces/sitebtn-install-20261226-20261226t101604z.json",
+  "nonce_reservation_sha256": "f3d93d6921ffe5915267218024f2b4b62c53a10b0eb25aaa04ec8389d6579d9e",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/SITEBTN-INSTALL-20261226.production.json",
+  "production_approval_sha256": "3bb56b8933e7c24dfc47719695c105639a12917b8d02e474e926ceef9d89f9a0",
+  "production_required": true,
+  "request_path": "tasks/requests/SITEBTN-INSTALL-20261226.json",
+  "request_sha256": "d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a",
+  "request_subject_sha256": "fbfd763a5cda096ea03e140a2be26db0f5d7dfbeaeb7d9a2cedf2a2757ff0dd0",
+  "run_id": "51933396474",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "81c6920d79df7dc2af33b36da93280f95d351c65",
+  "status": "CONSUMED",
+  "task_id": "SITEBTN-INSTALL-20261226"
+}
