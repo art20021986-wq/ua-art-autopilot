@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/SITEBTN-INSTALL-20261226.d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a.json",
+  "autostart_ledger_sha256": "cae0d7d9b11923c86a25aca7d829abefc97ab63b5cc9924f002476f3a894a750",
+  "autostart_source_commit": "81c6920d79df7dc2af33b36da93280f95d351c65",
+  "created_at": "2026-12-26T10:18:51Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-26T10:18:51Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51933396474",
+    "task_id": "SITEBTN-INSTALL-20261226",
+    "task_sha256": "d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-73d8e47305883252-7ebd2c6a30e66a98",
+  "receipt_path": "state/receipts/SITEBTN-INSTALL-20261226.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/SITEBTN-INSTALL-20261226.json",
+  "request_sha256": "d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a",
+  "resource_locks": [
+    "PATH_SCOPE:73d8e47305883252"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "91bcbf99b75ca0aec13360cd3502cb199f69b071",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-26T10:18:51Z"
+}
