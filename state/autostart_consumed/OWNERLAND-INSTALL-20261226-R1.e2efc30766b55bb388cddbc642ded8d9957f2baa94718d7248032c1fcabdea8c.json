@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T08:51:38Z",
+  "created_at": "2026-12-26T08:50:06Z",
+  "expires_at": "2026-12-26T10:40:06Z",
+  "launch_path": "tasks/launch/AUTO-OWNERLAND-INSTALL-20261226-R1-20261226T085006Z.json",
+  "launch_sha256": "9d13e780eb5fae531bd3f73da0cb210c72a8d7007c980b86e2d8ffee93203be4",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "ownerland-install-20261226-r1-20261226t085006z",
+  "nonce_reservation_path": "state/autostart_nonces/ownerland-install-20261226-r1-20261226t085006z.json",
+  "nonce_reservation_sha256": "012132d89406641b647a4d29486ea2111b40bd3572837a3c42199d1d374c6aff",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/OWNERLAND-INSTALL-20261226-R1.production.json",
+  "production_approval_sha256": "30774a8948ba6670d39b5f963550f79364fa14975583fa91e822a2553608a8e9",
+  "production_required": true,
+  "request_path": "tasks/requests/OWNERLAND-INSTALL-20261226-R1.json",
+  "request_sha256": "e2efc30766b55bb388cddbc642ded8d9957f2baa94718d7248032c1fcabdea8c",
+  "request_subject_sha256": "32b6f0182d8abc5e8cc2774e192d15e74021fa92846981d53904c4cd4627515e",
+  "run_id": "51924150252",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "3bfed154018e73952cf75b44a4b85c6ba05f7df5",
+  "status": "CONSUMED",
+  "task_id": "OWNERLAND-INSTALL-20261226-R1"
+}
