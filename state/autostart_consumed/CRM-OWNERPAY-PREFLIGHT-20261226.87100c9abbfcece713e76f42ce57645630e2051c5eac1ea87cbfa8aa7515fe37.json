@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T11:06:06Z",
+  "created_at": "2026-12-26T11:04:27Z",
+  "expires_at": "2026-12-26T12:54:27Z",
+  "launch_path": "tasks/launch/AUTO-CRM-OWNERPAY-PREFLIGHT-20261226-20261226T110427Z.json",
+  "launch_sha256": "22f554f77599a8c8d17e27d8031a9d4dce347612fc7c5dd3b79a718956669db2",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-ownerpay-preflight-20261226-20261226t110427z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-ownerpay-preflight-20261226-20261226t110427z.json",
+  "nonce_reservation_sha256": "db0e1e2e3dd9627f50420823a5d67eb9ef4eafce29f238eca692cc0ab9643b27",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRM-OWNERPAY-PREFLIGHT-20261226.json",
+  "request_sha256": "87100c9abbfcece713e76f42ce57645630e2051c5eac1ea87cbfa8aa7515fe37",
+  "request_subject_sha256": "",
+  "run_id": "51938595360",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "0b63f5f3843d5112622ee25508de248a08bb1c9f",
+  "status": "CONSUMED",
+  "task_id": "CRM-OWNERPAY-PREFLIGHT-20261226"
+}
