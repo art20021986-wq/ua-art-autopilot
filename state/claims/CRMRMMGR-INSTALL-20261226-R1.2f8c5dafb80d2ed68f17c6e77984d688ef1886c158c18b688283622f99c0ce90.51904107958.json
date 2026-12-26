@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f0f5d8099225107a3f77d08191a330758254773e5a18f1870b98779bedfdb1cc",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T05:43:38Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-26T05:48:54Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51904107958",
     "task_id": "CRMRMMGR-INSTALL-20261226-R1",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51904107958-2f8c5dafb80d2ed6",
   "production_transaction_path": "state/transactions/CRMRMMGR-INSTALL-20261226-R1.2f8c5dafb80d2ed68f17c6e77984d688ef1886c158c18b688283622f99c0ce90.51904107958.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRMRMMGR-INSTALL-20261226-R1.json",
   "receipt_validation_status": "PENDING",
@@ -95,5 +95,5 @@
       "cloud/crm_remove_manager_001/test_deployment.py": "224f8f19627be00518cdbe02833158ab18be2747e38aa66dcce0a75c53c15078"
     }
   },
-  "updated_at": "2026-12-26T05:43:38Z"
+  "updated_at": "2026-12-26T05:48:54Z"
 }
