@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T15:14:11Z",
+  "created_at": "2026-12-26T15:12:29Z",
+  "expires_at": "2026-12-26T17:02:29Z",
+  "launch_path": "tasks/launch/AUTO-CLIENTS-INSTALL-20261226-20261226T151229Z.json",
+  "launch_sha256": "601b9adb7d86f82192ae1fafe2e736decde08b6834cce9a1240ff98db7139427",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "clients-install-20261226-20261226t151229z",
+  "nonce_reservation_path": "state/autostart_nonces/clients-install-20261226-20261226t151229z.json",
+  "nonce_reservation_sha256": "2902cdc42587c09d6a37d696074adc015be60f5fff57638fea823715917d35e4",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CLIENTS-INSTALL-20261226.production.json",
+  "production_approval_sha256": "08d0d193aadc79d20f406dd0e4b9061f04eecfaa3b88adada4d7a1572a294c6c",
+  "production_required": true,
+  "request_path": "tasks/requests/CLIENTS-INSTALL-20261226.json",
+  "request_sha256": "160c82dff08b6a163c19a6c8dc3e4f21cfad86e6a46a3a8e7e10779df08241e2",
+  "request_subject_sha256": "d23b59e27671878e6f20efec280ece3ae8d47cd12becf7b1d67100e4a2240c52",
+  "run_id": "51966385596",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "776dad46b29d7a540ee7062a5ff6e0c91bd4bf60",
+  "status": "CONSUMED",
+  "task_id": "CLIENTS-INSTALL-20261226"
+}
