@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/SITEBTN-PREFLIGHT-20261226.36e93bab0713e9de905380d84c8bff7c83c3b6aadfdde593ba7fc054f6b4bd05.json",
+  "autostart_ledger_sha256": "37d4f667573620f28ca861c5eb5dfcb07fbbf295e5842248be9c9c20d52fbab1",
+  "autostart_source_commit": "9aee0f5bd5d01505ab627b1686cb3885f8712e01",
+  "created_at": "2026-12-26T10:08:18Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51932162464",
+    "task_id": "SITEBTN-PREFLIGHT-20261226",
+    "task_sha256": "36e93bab0713e9de905380d84c8bff7c83c3b6aadfdde593ba7fc054f6b4bd05"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/SITEBTN-PREFLIGHT-20261226.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
