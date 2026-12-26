@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "161a4a50bdbe88d96cda03a3fa4ddabda1fe0d6790a6e5055e513847e55df480",
   "autostart_source_commit": "c72d2009ff642beaa81be9d89b69e8fa59e9a5bf",
   "created_at": "2026-12-26T12:33:37Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "6c80b8277bf76ea07a3132988d442fde42b2b87ac7f559adc05c16a59efb76dc",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T12:33:37Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-26T12:35:37Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "51948016325",
     "task_id": "HDR-INSTALL-20261226",
     "task_sha256": "639aac10c36ec0ddeaa2969f4c68593f4283f9e3351c34bf35092057888b9f2c"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 35.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 45.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 25.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-51948016325-639aac10c36ec0dd",
+  "production_transaction_path": "state/transactions/HDR-INSTALL-20261226.639aac10c36ec0ddeaa2969f4c68593f4283f9e3351c34bf35092057888b9f2c.51948016325.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-de4a2f25dfa323e2-c8075922e097ac49",
   "receipt_path": "state/receipts/HDR-INSTALL-20261226.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "0e07e3e0b9e6157b8bc2693ae095fc5bec94de72",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 499.761,
+    "allowed": true,
+    "evidence_path": "state/storage/HDR-INSTALL-20261226.json",
+    "evidence_sha256": "3684aa2f7d6147b901c9d14f541d577f1d95c909ec97081c632128f648ae55db",
+    "free_bytes": 16569867776,
+    "heavy": true,
+    "measured_at": "2026-12-26T12:27:16.042786+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.65752064
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-26T12:33:37Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "b7717e2683baaaeaeaa51e2fec93595bd60f8a8f27e5160d5d6f5c34d0e9a308",
+    "file_sha256": {
+      "cloud/crm_hdr_001/candidate_builder.py": "b289578814d81fe256476cf953023bf960de7a63767af5e5a275e07e6fb90455",
+      "cloud/crm_hdr_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_hdr_001/deployment_bootstrap.py": "9e948137338e5d0e20803db0c0488e70ff25d11c0c754aec5c668523290492e1",
+      "cloud/crm_hdr_001/deployment_remote.py": "1a55c296082012c96bb9a7b137bcefca8ae48b67cc7b271e6e1410bb8673c4bd",
+      "cloud/crm_hdr_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_hdr_001/deployment_transport.py": "89b9cf98dc2aff26922f4148d54f0346663eaa0bacd762944e06360d6de28db1",
+      "cloud/crm_hdr_001/make_release.py": "57f7e71e6225802cbe8e889749b6aeab972e36ec6e89d36b0b32270379936987",
+      "cloud/crm_hdr_001/release_constants.py": "b5479f26b53de773d67c2cc39222915bc7af5bdfba543140753e469e698f12ff",
+      "cloud/crm_hdr_001/test_deployment.py": "bd6d753a586a4c2112acb91aa2897975f3312fd16a04a684b544efded429a965"
+    }
+  },
+  "updated_at": "2026-12-26T12:35:37Z"
 }
