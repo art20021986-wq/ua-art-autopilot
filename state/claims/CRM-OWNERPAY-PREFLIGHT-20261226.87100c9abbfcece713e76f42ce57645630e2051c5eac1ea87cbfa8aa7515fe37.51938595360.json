@@ -7,21 +7,23 @@
   "created_at": "2026-12-26T11:07:48Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T11:07:48Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-26T11:15:38Z",
+  "heartbeat_at": "2026-12-26T11:15:38Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "51938595360",
     "task_id": "CRM-OWNERPAY-PREFLIGHT-20261226",
     "task_sha256": "87100c9abbfcece713e76f42ce57645630e2051c5eac1ea87cbfa8aa7515fe37"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-73308d6af001a73e-c5feb68f22eb08ef",
   "receipt_path": "state/receipts/CRM-OWNERPAY-PREFLIGHT-20261226.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "09e426a035293ddef299dbcb7b72a540052f9673c937cabb6aeae58313d06967",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-OWNERPAY-PREFLIGHT-20261226.json",
   "request_sha256": "87100c9abbfcece713e76f42ce57645630e2051c5eac1ea87cbfa8aa7515fe37",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "9c9a1c3d40add3df791fb40cb2e7d603ec61c4df",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89434669056,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.287
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-26T11:07:48Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "7e90b9d6416b8d35a45b951cd654b34e29e85b1549a3d05d3e0002f703acfd61",
+    "file_sha256": {
+      "cloud/crm_ownerpay_001/candidate_builder.py": "1c9ede73a69b986ebb0cd14963607f05d0ccda1e4ae79631455389926d505f80",
+      "cloud/crm_ownerpay_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_ownerpay_001/deployment_bootstrap.py": "02ea2f67c75932abaf0f7eff4dffdc8ef91e9bd9573d2f204bf850ab83f28e22",
+      "cloud/crm_ownerpay_001/deployment_controller.py": "7e90b9d6416b8d35a45b951cd654b34e29e85b1549a3d05d3e0002f703acfd61",
+      "cloud/crm_ownerpay_001/deployment_remote.py": "4982465f9cb83c2d6d8db31d04716ce235a7da2a66870e0708a34ee7d6e71e74",
+      "cloud/crm_ownerpay_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_ownerpay_001/deployment_transport.py": "81a2b11260a7992cc1dd797a8a0ca0a198159da5bc73e9c36bdabeaa75784958",
+      "cloud/crm_ownerpay_001/make_release.py": "c58507c2789d09e7c2c792ea946502c4be26243ed28f92378340c75258f741d6",
+      "cloud/crm_ownerpay_001/release_constants.py": "4a80fa76a906fe353b31b99459499b86ad665600397a25f9b376325d9dfb76e3",
+      "cloud/crm_ownerpay_001/test_candidate.py": "ced0369db79d61e7c76b30b3a9f7a608a031f40aff45953600a88680dbfe817a",
+      "cloud/crm_ownerpay_001/test_deployment.py": "d8e2b3e042c2960912195927fc7332316929f7559192a880de4092a97794b022"
+    }
+  },
+  "updated_at": "2026-12-26T11:15:38Z"
 }
