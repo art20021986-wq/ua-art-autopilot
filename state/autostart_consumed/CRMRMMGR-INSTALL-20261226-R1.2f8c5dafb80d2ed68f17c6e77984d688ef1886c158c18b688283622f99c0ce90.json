@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T05:40:04Z",
+  "created_at": "2026-12-26T05:38:46Z",
+  "expires_at": "2026-12-26T07:28:46Z",
+  "launch_path": "tasks/launch/AUTO-CRMRMMGR-INSTALL-20261226-R1-20261226T053846Z.json",
+  "launch_sha256": "df79cc0598f8e246dd3e6f665e5dc24e0282d4d45633a4123eceb580b4aba127",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crmrmmgr-install-20261226-r1-20261226t053846z",
+  "nonce_reservation_path": "state/autostart_nonces/crmrmmgr-install-20261226-r1-20261226t053846z.json",
+  "nonce_reservation_sha256": "919cd9a1002cfd10c56e72077b41aaae56a64f6f891adeaa92715a41cbbb7cb4",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRMRMMGR-INSTALL-20261226-R1.production.json",
+  "production_approval_sha256": "611b0cc2d8dd1d28b54054e021c031afee398f837ce56f69f176392f46e41561",
+  "production_required": true,
+  "request_path": "tasks/requests/CRMRMMGR-INSTALL-20261226-R1.json",
+  "request_sha256": "2f8c5dafb80d2ed68f17c6e77984d688ef1886c158c18b688283622f99c0ce90",
+  "request_subject_sha256": "80dbc31489e9e62f2f09256c997b813b1e7e6ea6db32f830b4c777645abba904",
+  "run_id": "51904107958",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d7c7de3568b7bb97ef1ac699d3253399c42a5dc4",
+  "status": "CONSUMED",
+  "task_id": "CRMRMMGR-INSTALL-20261226-R1"
+}
