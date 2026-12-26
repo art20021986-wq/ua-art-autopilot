@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "1805c59ac3140f531de5e03620bb6beb18d5d6ab21fa5c2355d54063f8b9a3d2",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T09:11:07Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-26T09:14:59Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51925889875",
     "task_id": "OWNERLAND-INSTALL-20261226-R2",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51925889875-93b8ca9537cca7d1",
   "production_transaction_path": "state/transactions/OWNERLAND-INSTALL-20261226-R2.93b8ca9537cca7d1da00edc71d923a70a9bd79bdf14a630a990c26dddfd5250a.51925889875.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-71a93ea958749483-f60beb17e0ee4b3a",
   "receipt_path": "state/receipts/OWNERLAND-INSTALL-20261226-R2.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_owner_landing_001/test_deployment.py": "56b9d4b4e428a62ff189f1cb4cec3b2600ff823df397ed45106b1471c16eeade"
     }
   },
-  "updated_at": "2026-12-26T09:11:07Z"
+  "updated_at": "2026-12-26T09:14:59Z"
 }
