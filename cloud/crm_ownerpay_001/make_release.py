@@ -35,7 +35,13 @@ OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # GOVERNANCE: 'PENDING' until the coordinator (who holds the verified live owner «да» that the admin registry = exactly
 # who should see the management cabinet, and «слот чист») records the basis here at slot time. While 'PENDING',
 # install() refuses.
-APPROVAL = 'PENDING'
+APPROVAL = ('owner live «2. Да» + «продолжай, жду результат» 2026-12-26 directly in the worker session '
+    '(session_012KEXaZ48oBTfTsniEESg5n), approving restore of «оплату подтверждает ТОЛЬКО владелец»; read-only '
+    'preview CRM-OWNERPAY-PREFLIGHT-20261226 PASS with owner_can_confirm_pay=true (owner present in site_owners.json, '
+    'owner_count=1, so payment confirmation is not locked out), module_patchable=true marker_count=1, '
+    'chat_patch_intact=true, before_sha b9829c42 unchanged; one surgical owner-only guard on action==pay in '
+    'ua_logistics_web.handle(); restricts access only (no new access, no client data), HALT off, no open transaction')
+_UNUSED_PENDING = 'PENDING'
 # Set to the owner basis only once the read-only preview 20261226 confirms owner_can_confirm_pay=true (owner in '
 # site_owners.json, so the gate cannot lock everyone out) and chat_patch_intact/before_sha. Owner approved restoring
 # «оплату подтверждает ТОЛЬКО владелец» directly this session («2. Да» to the audit question, then «продолжай, жду
