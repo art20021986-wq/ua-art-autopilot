@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-OWNERPAY-PREFLIGHT-20261226.87100c9abbfcece713e76f42ce57645630e2051c5eac1ea87cbfa8aa7515fe37.json",
+  "autostart_ledger_sha256": "ed8363338b06633885c95ff3a33156d8c057638563f33ca2a7286b8afefc866f",
+  "autostart_source_commit": "0b63f5f3843d5112622ee25508de248a08bb1c9f",
+  "created_at": "2026-12-26T11:07:48Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51938595360",
+    "task_id": "CRM-OWNERPAY-PREFLIGHT-20261226",
+    "task_sha256": "87100c9abbfcece713e76f42ce57645630e2051c5eac1ea87cbfa8aa7515fe37"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-73308d6af001a73e-c5feb68f22eb08ef",
+  "request_path": "tasks/requests/CRM-OWNERPAY-PREFLIGHT-20261226.json",
+  "resource_locks": [
+    "READ_ONLY:73308d6af001a73e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
