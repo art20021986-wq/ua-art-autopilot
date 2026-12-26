@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-26T11:18:54Z",
+  "created_at": "2026-12-26T11:17:15Z",
+  "expires_at": "2026-12-26T13:07:15Z",
+  "launch_path": "tasks/launch/AUTO-CRM-OWNERPAY-INSTALL-20261226-20261226T111715Z.json",
+  "launch_sha256": "e2dec680f0b077ad7b2502c1e5187d2f8c1a0902a348e9946511e0655a19c89a",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-ownerpay-install-20261226-20261226t111715z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-ownerpay-install-20261226-20261226t111715z.json",
+  "nonce_reservation_sha256": "fd63b3952ae3278d21bf2bac88673888c31b6d8bdec905851417d26a35041ab1",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-OWNERPAY-INSTALL-20261226.production.json",
+  "production_approval_sha256": "a661b6fbd62ff4d67409e309a0cb1a57de821f38ff42803c55a9f34f377dc34c",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-OWNERPAY-INSTALL-20261226.json",
+  "request_sha256": "907cb392130043d81c19e9f70bafa86c076d3d7c58967c7cd9a14ec20b105609",
+  "request_subject_sha256": "44930207537dbd12fcde5289bfb3dbffd6bc05195e002048b9a5ef188255a2b6",
+  "run_id": "51940022184",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "2d2d2804c70d17a304186dd1853806edddcf5109",
+  "status": "CONSUMED",
+  "task_id": "CRM-OWNERPAY-INSTALL-20261226"
+}
