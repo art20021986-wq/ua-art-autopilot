@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/HDR-INSTALL-20261226.639aac10c36ec0ddeaa2969f4c68593f4283f9e3351c34bf35092057888b9f2c.json",
+  "autostart_ledger_sha256": "161a4a50bdbe88d96cda03a3fa4ddabda1fe0d6790a6e5055e513847e55df480",
+  "autostart_source_commit": "c72d2009ff642beaa81be9d89b69e8fa59e9a5bf",
+  "created_at": "2026-12-26T12:33:37Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-26T12:33:37Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51948016325",
+    "task_id": "HDR-INSTALL-20261226",
+    "task_sha256": "639aac10c36ec0ddeaa2969f4c68593f4283f9e3351c34bf35092057888b9f2c"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-de4a2f25dfa323e2-c8075922e097ac49",
+  "receipt_path": "state/receipts/HDR-INSTALL-20261226.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/HDR-INSTALL-20261226.json",
+  "request_sha256": "639aac10c36ec0ddeaa2969f4c68593f4283f9e3351c34bf35092057888b9f2c",
+  "resource_locks": [
+    "PATH_SCOPE:de4a2f25dfa323e2"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "0e07e3e0b9e6157b8bc2693ae095fc5bec94de72",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-26T12:33:37Z"
+}
