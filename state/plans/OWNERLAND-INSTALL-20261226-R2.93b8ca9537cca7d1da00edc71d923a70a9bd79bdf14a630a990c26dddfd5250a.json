@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/OWNERLAND-INSTALL-20261226-R2.93b8ca9537cca7d1da00edc71d923a70a9bd79bdf14a630a990c26dddfd5250a.json",
+  "autostart_ledger_sha256": "0a4c7c9a266c85df0eaef05884d34575eb80fd19fce279fa41e510b00c26cba6",
+  "autostart_source_commit": "073e2cba56f1948241b3a90a42ea7957ee5fae99",
+  "created_at": "2026-12-26T09:09:06Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51925889875",
+    "task_id": "OWNERLAND-INSTALL-20261226-R2",
+    "task_sha256": "93b8ca9537cca7d1da00edc71d923a70a9bd79bdf14a630a990c26dddfd5250a"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-71a93ea958749483-f60beb17e0ee4b3a",
+  "request_path": "tasks/requests/OWNERLAND-INSTALL-20261226-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:71a93ea958749483"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
