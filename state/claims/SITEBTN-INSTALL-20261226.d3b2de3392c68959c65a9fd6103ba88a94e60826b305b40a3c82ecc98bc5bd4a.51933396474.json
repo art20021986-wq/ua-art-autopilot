@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "cae0d7d9b11923c86a25aca7d829abefc97ab63b5cc9924f002476f3a894a750",
   "autostart_source_commit": "81c6920d79df7dc2af33b36da93280f95d351c65",
   "created_at": "2026-12-26T10:18:51Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "484123900513128174cd2b82cc7fa410aeb2a2d6ea584335f81e36ccb3137d44",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T10:18:51Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-26T10:20:54Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "51933396474",
     "task_id": "SITEBTN-INSTALL-20261226",
     "task_sha256": "d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 41.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 81.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 29.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-51933396474-d3b2de3392c68959",
+  "production_transaction_path": "state/transactions/SITEBTN-INSTALL-20261226.d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a.51933396474.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-73d8e47305883252-7ebd2c6a30e66a98",
   "receipt_path": "state/receipts/SITEBTN-INSTALL-20261226.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "91bcbf99b75ca0aec13360cd3502cb199f69b071",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 470.524,
+    "allowed": true,
+    "evidence_path": "state/storage/SITEBTN-INSTALL-20261226.json",
+    "evidence_sha256": "9fe43324097505af433dc06b112891d195ff85b683146be0950e03c561a7d3b7",
+    "free_bytes": 16617856512,
+    "heavy": true,
+    "measured_at": "2026-12-26T10:13:00.847745+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.520409965714286
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-26T10:18:51Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "35d8bb55017a87e4a7532c763f80538c9ca44f765c9246f8ca7fd7db1172c29b",
+    "file_sha256": {
+      "cloud/crm_sitebtn_001/candidate_builder.py": "054daed0a42ba957e4e43208757f1f88e534f675230b0a33d961b85023fde3d9",
+      "cloud/crm_sitebtn_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_sitebtn_001/deployment_bootstrap.py": "9b19083bd9e9084c587ba420bdbb8170df738afb4e2607a5ade7f2d02126e037",
+      "cloud/crm_sitebtn_001/deployment_remote.py": "5df8bc8672c8f57beeb44dd0b46dd6442d9d0accffae892d63220a552a9fc10c",
+      "cloud/crm_sitebtn_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_sitebtn_001/deployment_transport.py": "c5ffdbc1ce2cc84a837033b1da29a0e389d6a3840ef425612178ba580a9066de",
+      "cloud/crm_sitebtn_001/make_release.py": "f9d1ddacdd37fb3fb4e5a1603e50cf83a4a67325f39706c9ff7f10889df3d8a9",
+      "cloud/crm_sitebtn_001/release_constants.py": "4d6962b684bf64b200b13439f04d2a072d19656d84b10931f37565913fe5fe13",
+      "cloud/crm_sitebtn_001/test_deployment.py": "30fe1b70a4e667ab77141dee5e052992e725ee2b351fe919d0949c8820d70548"
+    }
+  },
+  "updated_at": "2026-12-26T10:20:54Z"
 }
