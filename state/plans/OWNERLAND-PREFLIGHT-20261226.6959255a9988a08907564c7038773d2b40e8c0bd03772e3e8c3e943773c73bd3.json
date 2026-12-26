@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/OWNERLAND-PREFLIGHT-20261226.6959255a9988a08907564c7038773d2b40e8c0bd03772e3e8c3e943773c73bd3.json",
+  "autostart_ledger_sha256": "157be779b518ea3bdcb72fc2ca475be4e18536614f256782e576faabec4e7235",
+  "autostart_source_commit": "cadcd51c24df1d2b578efb9f594f26e46b543b4c",
+  "created_at": "2026-12-26T06:46:04Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "51910814850",
+    "task_id": "OWNERLAND-PREFLIGHT-20261226",
+    "task_sha256": "6959255a9988a08907564c7038773d2b40e8c0bd03772e3e8c3e943773c73bd3"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/OWNERLAND-PREFLIGHT-20261226.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
