@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "1805c59ac3140f531de5e03620bb6beb18d5d6ab21fa5c2355d54063f8b9a3d2",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T09:14:59Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-26T09:27:38Z",
+  "heartbeat_at": "2026-12-26T09:27:38Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "51925889875",
     "task_id": "OWNERLAND-INSTALL-20261226-R2",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 655.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 266.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 230.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-51925889875-93b8ca9537cca7d1",
   "production_transaction_path": "state/transactions/OWNERLAND-INSTALL-20261226-R2.93b8ca9537cca7d1da00edc71d923a70a9bd79bdf14a630a990c26dddfd5250a.51925889875.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-71a93ea958749483-f60beb17e0ee4b3a",
   "receipt_path": "state/receipts/OWNERLAND-INSTALL-20261226-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "8ee8a62bd2496eca53bc2e26281d2f88f8b63a8ec49121f2f8eda7dec858dead",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/OWNERLAND-INSTALL-20261226-R2.json",
   "request_sha256": "93b8ca9537cca7d1da00edc71d923a70a9bd79bdf14a630a990c26dddfd5250a",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "30bd2fa1495952fa2c6808f6220e1cc5c3fab6c034ba20bb5e8683043e7cf8b3",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_owner_landing_001/test_deployment.py": "56b9d4b4e428a62ff189f1cb4cec3b2600ff823df397ed45106b1471c16eeade"
     }
   },
-  "updated_at": "2026-12-26T09:14:59Z"
+  "updated_at": "2026-12-26T09:27:39Z"
 }
