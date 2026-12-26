@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "484123900513128174cd2b82cc7fa410aeb2a2d6ea584335f81e36ccb3137d44",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T10:20:54Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-26T10:26:26Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "51933396474",
     "task_id": "SITEBTN-INSTALL-20261226",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-51933396474-d3b2de3392c68959",
   "production_transaction_path": "state/transactions/SITEBTN-INSTALL-20261226.d3b2de3392c68959c65a9fd6103ba88a94e60826b305b40a3c82ecc98bc5bd4a.51933396474.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-73d8e47305883252-7ebd2c6a30e66a98",
   "receipt_path": "state/receipts/SITEBTN-INSTALL-20261226.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_sitebtn_001/test_deployment.py": "30fe1b70a4e667ab77141dee5e052992e725ee2b351fe919d0949c8820d70548"
     }
   },
-  "updated_at": "2026-12-26T10:20:54Z"
+  "updated_at": "2026-12-26T10:26:26Z"
 }
