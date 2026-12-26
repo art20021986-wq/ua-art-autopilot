@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "b4dd0d11045420b74f87cbca17b1236fc5c477d0b875770f57387f9ba8a0acc9",
   "autostart_source_commit": "cd312ce9d21677a523fa183f54b50da60c5490da",
   "created_at": "2026-12-26T19:55:44Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "f020fdac130bf012b79d8b5e956d8b50c6f5848f2fe837b98c13cd237d0c6060",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-26T19:55:44Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-26T19:57:58Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52000017681",
     "task_id": "ORDER-INSTALL-20261226",
     "task_sha256": "0f0606e21c1efecf326867b8614f72df31f64bd01144e561c0ec8464ad521a07"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 346.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 284.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 277.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52000017681-0f0606e21c1efecf",
+  "production_transaction_path": "state/transactions/ORDER-INSTALL-20261226.0f0606e21c1efecf326867b8614f72df31f64bd01144e561c0ec8464ad521a07.52000017681.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-b5d418302c61bcbd-de37fc967119bbf5",
   "receipt_path": "state/receipts/ORDER-INSTALL-20261226.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "f438bee04ffd7310fb2252b8c8e8418b8257a579",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 538.448,
+    "allowed": true,
+    "evidence_path": "state/storage/ORDER-INSTALL-20261226.json",
+    "evidence_sha256": "9ab1466e2321aa8c0212b563eb7abc82b15360550665c4df201dec45e6bfe823",
+    "free_bytes": 16510795264,
+    "heavy": true,
+    "measured_at": "2026-12-26T19:48:57.117770+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.82629924571429
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-26T19:55:44Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "f833805c8af447cbcbbf91695cd914aa1b1c3ade9f3c4fbae366a60e1f635154",
+    "file_sha256": {
+      "cloud/crm_order_001/candidate_builder.py": "563e4277acba01f3fbcc3b674bcd67b7637c47d3f777c5954b3dd92ba9ee8061",
+      "cloud/crm_order_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_order_001/deployment_bootstrap.py": "9e948137338e5d0e20803db0c0488e70ff25d11c0c754aec5c668523290492e1",
+      "cloud/crm_order_001/deployment_remote.py": "939a3d40aa67d7d68b4c5c88d0249dd4a963647346d3c1609a227ea203aa4bc6",
+      "cloud/crm_order_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_order_001/deployment_transport.py": "89b9cf98dc2aff26922f4148d54f0346663eaa0bacd762944e06360d6de28db1",
+      "cloud/crm_order_001/make_release.py": "9f0d3ff99550bf11b858dedf4fa96410eba448d34461898d44c92c32e28a083e",
+      "cloud/crm_order_001/release_constants.py": "2f08305ad4390c46701eaed43d5ec19f73d51e69ddecfef2f02e1c43ce63e26b",
+      "cloud/crm_order_001/test_deployment.py": "bc7dd196e08363d37970451665f37558d8ef02ad3adbda276898232a5e4b9473"
+    }
+  },
+  "updated_at": "2026-12-26T19:57:58Z"
 }
