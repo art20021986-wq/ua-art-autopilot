@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/OWNERLAND-PREFLIGHT-20261226-R1.cf22e00c592cf91db70247878eee1c0d70ec103f1d630a666100eacf25637a77.json",
+  "autostart_ledger_sha256": "a2df70506fa9552c3e0b9c52e8df0952e1de944a94b5daca6333406384df3b53",
+  "autostart_source_commit": "b02511fe175e54354978a04152677031ded7d02f",
+  "created_at": "2026-12-26T08:33:05Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-26T08:33:05Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "51922084722",
+    "task_id": "OWNERLAND-PREFLIGHT-20261226-R1",
+    "task_sha256": "cf22e00c592cf91db70247878eee1c0d70ec103f1d630a666100eacf25637a77"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/OWNERLAND-PREFLIGHT-20261226-R1.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/OWNERLAND-PREFLIGHT-20261226-R1.json",
+  "request_sha256": "cf22e00c592cf91db70247878eee1c0d70ec103f1d630a666100eacf25637a77",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5e39ad57143983fdd6f4ae22ce049836664a8167",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-26T08:33:05Z"
+}
