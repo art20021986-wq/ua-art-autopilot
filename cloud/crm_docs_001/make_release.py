@@ -168,7 +168,7 @@ def install():
             'rollback_plan_ready': True, 'rollback_scope_verified': [o['path'] for o in operations], 'status': 'PASS',
             'task_id': task, 'test_evidence': {'actual_remote_candidate_build': 'PASS',
                                                'unit_and_lifecycle_tests': 'PASS',
-                                               'migration_dry_run': 'CRM-DOCS dryrun_migration.py PASS on a fresh DB built from the live store schema'},
+                                               'migration_dry_run': 'CRM-DOCS test_candidate.test_store_document_functions_and_invariants PASS on a fresh DB built from the live store schema (documents table added, existing tables byte-identical, meta/schema unchanged, per-order paid total unchanged)'},
             'tests': 'PASS', 'unexpected_changes': 0}
     gate_path = write('tasks/gates/%s.json' % task, json.dumps(gate, sort_keys=True, separators=(',', ':')))
     approval_path = 'tasks/approvals/%s.production.json' % task

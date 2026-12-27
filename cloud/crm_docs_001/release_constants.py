@@ -9,6 +9,6 @@ the route editor are untouched. Reversible (restore both module byte-copies); lo
 auto-overwritten — the new table is additive and old code ignores it). Governed cycle: backup (both modules + DB
 snapshot) -> bot pause + writer-exclusion -> apply -> verify (incl. money invariant) -> reload -> bot resume.
 """
-PREVIEW_TASK = 'CRM-DOCS-PREFLIGHT-20261227'
+PREVIEW_TASK = 'CRM-DOCS-PREFLIGHT-20261227-R2'
 INSTALL_TASK = 'CRM-DOCS-INSTALL-20261227'
 PACKAGE = 'cloud/crm_docs_001'

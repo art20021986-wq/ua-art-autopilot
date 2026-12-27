@@ -1,10 +1,10 @@
 """Local unit tests for candidate_builder — the two documents patches (ua_logistics.py + ua_logistics_web.py). No PA.
 
-Fixtures (cloud/crm_docs_001/fixtures/):
-  • ua_logistics.py      — the EXACT live store (post-route, sha 7f3a5603), reconstructed by replaying the route
+Fixtures (cloud/crm_docs_001/fixtures/, kept as .py.txt so they are test data, not package modules):
+  • ua_logistics.py.txt      — the EXACT live store (post-route, sha 7f3a5603), reconstructed by replaying the route
     transform on the byte-identical repo base; it matches the live store, so it is the real fixture for the store patch.
-  • ua_logistics_web.py  — a compilable reconstruction of the live web module carrying the exact anchors the web patch
-    needs (every anchor was independently confirmed count==1 in the token-redacted live web capture LOGISTSRC-20261227).
+  • ua_logistics_web.py.txt  — a compilable reconstruction of the live web module carrying the exact anchors the web
+    patch needs (every anchor was independently confirmed count==1 in the token-redacted live web capture LOGISTSRC-20261227).
 The real live modules are additionally validated on PA by the read-only preview before any install.
 """
 import sys
@@ -16,8 +16,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import candidate_builder as C  # noqa: E402
 
 _FIX = Path(__file__).parent / 'fixtures'
-_STORE = _FIX / 'ua_logistics.py'
-_WEB = _FIX / 'ua_logistics_web.py'
+_STORE = _FIX / 'ua_logistics.py.txt'
+_WEB = _FIX / 'ua_logistics_web.py.txt'
 
 
 def _load(name, text):
