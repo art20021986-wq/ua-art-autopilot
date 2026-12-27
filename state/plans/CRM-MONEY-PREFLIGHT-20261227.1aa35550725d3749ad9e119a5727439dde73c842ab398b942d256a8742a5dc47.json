@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-MONEY-PREFLIGHT-20261227.1aa35550725d3749ad9e119a5727439dde73c842ab398b942d256a8742a5dc47.json",
+  "autostart_ledger_sha256": "29eb64c8fa2af451e2c07e55c3203d975da320173a18f1e1eed2ab106822a33d",
+  "autostart_source_commit": "9830ad1905d8b497f4df0837d73188944d11794b",
+  "created_at": "2026-12-27T23:46:54Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52189968603",
+    "task_id": "CRM-MONEY-PREFLIGHT-20261227",
+    "task_sha256": "1aa35550725d3749ad9e119a5727439dde73c842ab398b942d256a8742a5dc47"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-db4181449d3bcd63-d5c2db5d2c621b3c",
+  "request_path": "tasks/requests/CRM-MONEY-PREFLIGHT-20261227.json",
+  "resource_locks": [
+    "READ_ONLY:db4181449d3bcd63"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
