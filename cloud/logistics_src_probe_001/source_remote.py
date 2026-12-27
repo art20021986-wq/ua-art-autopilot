@@ -148,11 +148,10 @@ def report():
             info['has_europort'] = 'europort' in text
             info['route_action'] = "'route'" in text or '"route"' in text
             if live != known:
-                anchors = (['_connect', 'create_order', 'confirm_payment', '_order_view']
-                           if name == 'ua_logistics.py' else ['staff_action'])
-                info['anchor_bodies'] = {fn: _func_body(text, fn) for fn in anchors}
-                if name == 'ua_logistics_web.py':
-                    info['anchor_bodies']['STAFF_POST'] = _func_body(text, 'STAFF_POST', kind='assign')
+                # the repo copy is stale: emit the full module source, token-redacted, so the patch is built
+                # against the real live code. _redact strips token/secret literals; the controller additionally
+                # refuses to write any report that still matches key material.
+                info['full_source_redacted'] = _redact(text)
         modules[name] = info
     value['modules'] = modules
 

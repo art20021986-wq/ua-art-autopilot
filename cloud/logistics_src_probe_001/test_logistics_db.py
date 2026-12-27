@@ -106,15 +106,16 @@ class ReportTest(unittest.TestCase):
         self.assertTrue(value['orders_has_route_type'])
         self.assertTrue(value['orders_has_europort'])
 
-    def test_sha_mismatch_emits_redacted_bodies(self):
+    def test_sha_mismatch_emits_redacted_full_source(self):
         source_remote.KNOWN = {'ua_logistics.py': 'not_the_real_sha', 'ua_logistics_web.py': 'x'}
         value = source_remote.report()
         store = value['modules']['ua_logistics.py']
         self.assertFalse(store['matches_repo_copy'])
-        self.assertIn('anchor_bodies', store)
-        self.assertIn('confirm_payment', store['anchor_bodies'])
-        # redaction still applied inside emitted bodies
-        self.assertNotIn('AAE_this_is_a_fake_token_value', str(store['anchor_bodies']))
+        self.assertIn('full_source_redacted', store)
+        self.assertIn('def confirm_payment', store['full_source_redacted'])
+        # redaction applied: no token literal survives in the emitted source
+        self.assertNotIn('AAE_this_is_a_fake_token_value', store['full_source_redacted'])
+        self.assertIn('<redacted>', store['full_source_redacted'])
 
     def test_missing_db_fails(self):
         source_remote.LOGDB = self.base / 'nope.db'
