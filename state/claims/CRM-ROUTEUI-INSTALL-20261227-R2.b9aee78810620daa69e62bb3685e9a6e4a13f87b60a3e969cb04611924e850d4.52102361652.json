@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f329c38d3dd6f19b6c64e7ae09de5c4fb8ab3c4533171718e916efa7fc54a682",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T11:39:29Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-27T11:44:58Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52102361652",
     "task_id": "CRM-ROUTEUI-INSTALL-20261227-R2",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52102361652-b9aee78810620daa",
   "production_transaction_path": "state/transactions/CRM-ROUTEUI-INSTALL-20261227-R2.b9aee78810620daa69e62bb3685e9a6e4a13f87b60a3e969cb04611924e850d4.52102361652.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-a674f9c1a5ba2577-027bc87a8f9511d8",
   "receipt_path": "state/receipts/CRM-ROUTEUI-INSTALL-20261227-R2.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_routeui_001/test_deployment.py": "4886ea00082c75157d12cf52a46725f83492eaebd737285a0ee774b25b900a60"
     }
   },
-  "updated_at": "2026-12-27T11:39:29Z"
+  "updated_at": "2026-12-27T11:44:58Z"
 }
