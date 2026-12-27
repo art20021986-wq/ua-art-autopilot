@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "3c83155023c5c843e30d9ed07f79b03d150c1f04d3f1ddd97b1e2e008169b978",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T17:56:55Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-27T17:59:19Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52147982280",
     "task_id": "CRM-DOCSUI-INSTALL-20261227",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52147982280-36652d979d262d76",
   "production_transaction_path": "state/transactions/CRM-DOCSUI-INSTALL-20261227.36652d979d262d762802c4ac4971ec4ed6e679a16c21bae10569b8fd9d7dc555.52147982280.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-6e7fe79a1d6f81c9-cfde714cecb66516",
   "receipt_path": "state/receipts/CRM-DOCSUI-INSTALL-20261227.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_docsui_001/test_deployment.py": "f13814a03296fa9259a62994f8a73c25a46885eed54afb1ac96a201959fede73"
     }
   },
-  "updated_at": "2026-12-27T17:56:55Z"
+  "updated_at": "2026-12-27T17:59:19Z"
 }
