@@ -166,7 +166,8 @@ def test_money_markers_and_scope():
     assert store_out.count('CREATE TABLE IF NOT EXISTS pay_declared (') == 1
     assert "CREATE TABLE IF NOT EXISTS payments (" in store_out                      # payments table schema untouched
     assert store_out.count('def confirm_payment(') == 1                              # the original confirmed writer kept
-    assert web_out.count("'doc_delete', 'price', 'declare')") == 1
+    assert web_out.count("'doc_delete', 'price', 'declare', 'declare_delete')") == 1
+    assert web_out.count("if action == 'declare_delete':") == 1 and web_out.count('store.delete_declared(') == 1
     assert web_out.count('store.confirm_payment(') == 0                              # pay dispatch repurposed to confirm
     # the install plan + controller declare the money scope
     assert RE.prepare.__doc__ is not None

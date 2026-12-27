@@ -39,11 +39,16 @@ def test_store_patch_applies_and_compiles():
     out = C.transform_store(src)
     assert out.count('CREATE TABLE IF NOT EXISTS pay_declared (') == 1
     assert out.count('def declared(') == 1
+    assert out.count('def _declared_list(') == 1
     assert out.count('def set_price(') == 1
     assert out.count('def declare_payment(') == 1
+    assert out.count('def delete_declared(') == 1
     assert out.count('def confirm_declared(') == 1
     assert out.count("item['declared'] = declared(connection, row['id'])") == 2   # both order views
+    assert out.count("item['declared_list'] = _declared_list(connection, row['id'])") == 2
     assert out.count(C.STORE_MARKER) == 1
+    # confirm_declared is the ONLY payments writer besides the (now dead) confirm_payment; no third writer introduced
+    assert out.count('INSERT INTO payments (order_id, amount, part, confirmed_at, confirmed_by)') == 2
     # additive: the money patch does NOT touch the SCHEMA value or add any ALTER TABLE of its own
     assert out.count('\nSCHEMA = ') == src.count('\nSCHEMA = ')
     assert out.count('ALTER TABLE') == src.count('ALTER TABLE')
@@ -72,11 +77,13 @@ def test_store_anchor_missing_aborts():
 # ── web ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 def test_web_patch_applies_and_compiles():
     out = C.transform_web(_WEB.read_text(encoding='utf-8'))
-    assert out.count("'doc_delete', 'price', 'declare')") == 1
+    assert out.count("'doc_delete', 'price', 'declare', 'declare_delete')") == 1
     assert out.count("if action == 'price':") == 1
     assert out.count('store.set_price(') == 1
     assert out.count("if action == 'declare':") == 1
     assert out.count('store.declare_payment(') == 1
+    assert out.count("if action == 'declare_delete':") == 1
+    assert out.count('store.delete_declared(') == 1
     assert out.count('store.confirm_declared(') == 1
     assert out.count('store.confirm_payment(') == 0                 # the 'pay' branch is repurposed to confirm_declared
     assert out.count("    if action == 'pay':") == 1                # the owner-only pay dispatch survives
@@ -137,11 +144,25 @@ def test_money_flow_and_invariants():
 
     # arbitrary declares by staff -> pay_declared only; confirmed total (paid) unchanged
     store.declare_payment(oid, 500, '+380mgr', db=db)
+    typo = store.declare_payment(oid, 500000, '+380mgr', db=db)    # a staff typo: 500000 instead of 500
     store.declare_payment(oid, 350, '+380mgr', db=db)
     with store._connect(db) as c:
-        assert store.declared(c, oid) == 850
+        assert store.declared(c, oid) == 500850                     # 500 + 500000 (typo) + 350
         assert store.paid(c, oid) == 200                           # still only the baseline confirmed payment
     assert _payments(store, db, oid) == base                       # declaring never writes to payments
+
+    # delete_declared removes the PENDING typo BEFORE confirmation -> it never becomes a confirmed payment
+    gone = store.delete_declared(typo, '+380mgr', db=db)
+    assert gone['amount'] == 500000
+    with store._connect(db) as c:
+        assert store.declared(c, oid) == 850                       # back to 500 + 350
+        assert [d['amount'] for d in store._declared_list(c, oid)] == [500, 350]
+    assert _payments(store, db, oid) == base                       # delete_declared never touches confirmed payments
+    try:
+        store.delete_declared(typo, '+380mgr', db=db)              # deleting a gone row is refused (idempotent)
+        assert False, 'expected Refused'
+    except store.Refused:
+        pass
 
     # owner confirm: one new append to payments == sum of declared; queue cleared; route number assigned
     res = store.confirm_declared(oid, '+380owner', db=db)
@@ -193,10 +214,11 @@ def test_order_view_exposes_paid_and_declared():
     board = store.staff_view(db=db)
     order = [o for o in board['orders'] if o['id'] == oid][0]
     assert order['paid'] == 0 and order['declared'] == 400        # declared shown separately from confirmed paid
+    assert [d['amount'] for d in order['declared_list']] == [400]  # the pending list the UI shows with delete buttons
     store.confirm_declared(oid, '+380owner', db=db)
     board = store.staff_view(db=db)
     order = [o for o in board['orders'] if o['id'] == oid][0]
-    assert order['paid'] == 400 and order['declared'] == 0
+    assert order['paid'] == 400 and order['declared'] == 0 and order['declared_list'] == []
 
 
 if __name__ == '__main__':

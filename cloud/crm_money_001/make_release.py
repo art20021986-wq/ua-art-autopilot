@@ -58,9 +58,10 @@ OP_NOTE = {
     STORE: 'Replace ua_logistics.py: add an additive `pay_declared` table (CREATE TABLE IF NOT EXISTS, created lazily '
            'on connect), declared/set_price/declare_payment/confirm_declared, and item[\'declared\'] in the order '
            'views; CONFIRMED payments stay append-only (confirm adds one row), existing data untouched.',
-    WEB: 'Replace ua_logistics_web.py: STAFF_POST gains price and declare, staff_action grows a price branch '
-         '(set_price) and a declare branch (declare_payment), and the owner-only pay branch is repurposed from '
-         'confirm_payment to confirm_declared. The OWNERPAY owner gate on action==pay is unchanged.',
+    WEB: 'Replace ua_logistics_web.py: STAFF_POST gains price, declare and declare_delete, staff_action grows a '
+         'price branch (set_price), a declare branch (declare_payment) and a declare_delete branch '
+         '(delete_declared — pending amounts only, never confirmed payments), and the owner-only pay branch is '
+         'repurposed from confirm_payment to confirm_declared. The OWNERPAY owner gate on action==pay is unchanged.',
 }
 
 
@@ -184,8 +185,8 @@ def install():
                'description': 'Owner approved CRM-MONEY (' + APPROVAL + '): add the money screen to the order screen '
                               '— patch ua_logistics.py (new additive pay_declared table via CREATE TABLE IF NOT EXISTS, '
                               'declared/set_price/declare_payment/confirm_declared, item declared in the order views) '
-                              'and ua_logistics_web.py (STAFF_POST+price,declare, price and declare branches, the '
-                              'owner-only pay branch repurposed to confirm_declared; OWNERPAY owner gate unchanged). '
+                              'and ua_logistics_web.py (STAFF_POST+price,declare,declare_delete, price/declare/declare_delete '
+                              'branches, the owner-only pay branch repurposed to confirm_declared; OWNERPAY owner gate unchanged). '
                               'CONFIRMED payments stay append-only; existing orders/payments/media/documents/route '
                               'untouched. Done the production way: byte-copy both modules + snapshot logistics.db, '
                               'pause the client bot, apply under writer-exclusion, verify (both modules patched, markers '

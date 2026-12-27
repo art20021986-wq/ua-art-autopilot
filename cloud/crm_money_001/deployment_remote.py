@@ -3,9 +3,10 @@
 Two live modules are replaced in place, each verified against its before-sha at the write boundary (candidate_builder
 aborts on any drift or an already-patched module):
   • ua_logistics.py  (store): a new additive `pay_declared` table (CREATE TABLE IF NOT EXISTS, created lazily on
-    connect), declared/set_price/declare_payment/confirm_declared, and item['declared'] in the order views;
-  • ua_logistics_web.py (web): STAFF_POST+'price','declare', a price branch (set_price) and a declare branch
-    (declare_payment), and the owner-only 'pay' branch repurposed from confirm_payment to confirm_declared (the OWNERPAY
+    connect), declared/_declared_list/set_price/declare_payment/delete_declared/confirm_declared, and item['declared'] + item['declared_list'] in the order views;
+  • ua_logistics_web.py (web): STAFF_POST+'price','declare','declare_delete', a price branch (set_price), a declare
+    branch (declare_payment), a declare_delete branch (delete_declared, pending only), and the owner-only 'pay'
+    branch repurposed from confirm_payment to confirm_declared (the OWNERPAY
     owner gate on action=='pay' in handle() is left exactly as it is, so confirmation stays owner-only).
 
 CONFIRMED money is immutable: the existing `payments` table keeps its schema and stays append-only (confirm_declared
