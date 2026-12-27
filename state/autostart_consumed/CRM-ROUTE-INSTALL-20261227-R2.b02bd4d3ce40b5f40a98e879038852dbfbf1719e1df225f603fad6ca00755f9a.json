@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-27T06:28:08Z",
+  "created_at": "2026-12-27T06:26:11Z",
+  "expires_at": "2026-12-27T08:16:11Z",
+  "launch_path": "tasks/launch/AUTO-CRM-ROUTE-INSTALL-20261227-R2-20261227T062611Z.json",
+  "launch_sha256": "a317b6b55f18cb2b48c5dfbfaf0710e11956b6eaf6839492a55296d327f2c0f5",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-route-install-20261227-r2-20261227t062611z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-route-install-20261227-r2-20261227t062611z.json",
+  "nonce_reservation_sha256": "e200af76e36d31d76806b625c657a5657017657b2373c4fee1f6d44b79fa7ceb",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-ROUTE-INSTALL-20261227-R2.production.json",
+  "production_approval_sha256": "6eb32a29f12c20eb5c07e3f2e2429d2238915d876451b0a8a1f6be0e8b39d436",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-ROUTE-INSTALL-20261227-R2.json",
+  "request_sha256": "b02bd4d3ce40b5f40a98e879038852dbfbf1719e1df225f603fad6ca00755f9a",
+  "request_subject_sha256": "907b12b96c9ee50427119e620c4c230fc5c1ba13c24b109ddc775360583505c5",
+  "run_id": "52068724451",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "77fb888455d0ff98938450d9216c4f08fc56c496",
+  "status": "CONSUMED",
+  "task_id": "CRM-ROUTE-INSTALL-20261227-R2"
+}
