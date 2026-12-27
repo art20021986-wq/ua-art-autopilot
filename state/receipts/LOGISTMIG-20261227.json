@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/logistics_migdry_probe_001/20261227.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "775f146f23fcf81968e47c79a0a56058ab6f81206e55708a29b9698d98825b41",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "52047195651",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LOGISTMIG-20261227",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_RUNTIME",
+  "unexpected_changes": 0
+}

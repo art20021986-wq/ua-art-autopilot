@@ -1,0 +1,102 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "id": 290084,
+      "state": "Running"
+    }
+  ],
+  "checks": {
+    "added_on_first_run": [
+      "europort",
+      "route_type"
+    ],
+    "added_on_second_run_is_empty": true,
+    "all_old_columns_kept": true,
+    "europort_present_after": true,
+    "orders_count_unchanged": true,
+    "payments_count_unchanged": true,
+    "per_order_paid_unchanged": true,
+    "route_type_present_after": true,
+    "set_route_write_ok": true,
+    "total_paid_unchanged": true
+  },
+  "columns_after": [
+    "id",
+    "phone",
+    "name",
+    "car",
+    "vin",
+    "origin",
+    "dest",
+    "price",
+    "note",
+    "created_at",
+    "created_by",
+    "route_no",
+    "container_id",
+    "accepted_at",
+    "accepted_by",
+    "ready_at",
+    "ready_by",
+    "cancelled_at",
+    "route_type",
+    "europort"
+  ],
+  "columns_before": [
+    "id",
+    "phone",
+    "name",
+    "car",
+    "vin",
+    "origin",
+    "dest",
+    "price",
+    "note",
+    "created_at",
+    "created_by",
+    "route_no",
+    "container_id",
+    "accepted_at",
+    "accepted_by",
+    "ready_at",
+    "ready_by",
+    "cancelled_at"
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2839.219507,
+    "next_reset_time": "2026-12-27T11:50:19+00:00"
+  },
+  "logistics_db": {
+    "bytes": 53248,
+    "mtime": "2026-12-26T03:23:42Z",
+    "present": true
+  },
+  "mismatched_orders": [],
+  "mode": "probe",
+  "now": "2026-12-27T03:03:17Z",
+  "orders_count": 1,
+  "payments_count": 1,
+  "remote_write_count": 0,
+  "run_id": "52047195651",
+  "safe_to_stop": true,
+  "sample_order_id": 1,
+  "status": "PASS",
+  "task_id": "LOGISTMIG-20261227",
+  "total_paid_after": 850,
+  "total_paid_before": 850
+}
