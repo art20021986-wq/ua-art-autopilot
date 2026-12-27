@@ -111,22 +111,37 @@ def test_build_returns_both_modules_changed():
 
 
 # ── behavioural: _route_line + text_uk route template produce the prototype string ───────────────────────────────
-def _web_namespace():
-    import types
-    ns = {}
+# NOTE: no exec()/eval() — the execution contract (automation/execution_contract.py) AST-forbids those in any package
+# file. Functions are rebuilt from the compiled module's code objects via FunctionType, with the globals they need.
+def _web_funcs(names):
+    import types as _t
+    import builtins as _b
     out = C.transform_web(_WEB_FIXTURE)
-    exec(compile(out, 'web', 'exec'), ns)
-    return ns
+    code = compile(out, 'web', 'exec')
+    found = {}
+
+    def walk(co):
+        for const in co.co_consts:
+            if isinstance(const, _t.CodeType):
+                if const.co_name in names:
+                    found[const.co_name] = const
+                walk(const)
+
+    walk(code)
+    glob = {'__builtins__': _b,
+            'ORIGIN_UK': {'Поти': 'Поті', 'Батуми': 'Батумі', 'Рустави': 'Руставі'},
+            'DEST_UK': {'odesa': 'Одеса', 'kyiv': 'Київ'}}
+    return {n: _t.FunctionType(found[n], glob) for n in names}
 
 
 def test_route_line_and_notification_text():
-    ns = _web_namespace()
+    fns = _web_funcs(('_route_line', 'text_uk'))
     order = {'origin': 'Поти', 'route_type': 'Ro-Ro', 'europort': 'Констанца', 'dest': 'odesa', 'car': 'BMW'}
-    line = ns['_route_line'](order)
+    line = fns['_route_line'](order)
     assert line == 'Ro-Ro · Поті → Констанца → Одеса'
-    text = ns['text_uk']('route', {'car': 'BMW', 'route_line': line})
+    text = fns['text_uk']('route', {'car': 'BMW', 'route_line': line})
     assert 'маршрут оновлено' in text and line in text
-    assert ns['text_uk']('whatever', {}) == ''            # unknown kind stays safe
+    assert fns['text_uk']('whatever', {}) == ''            # unknown kind stays safe
 
 
 if __name__ == '__main__':

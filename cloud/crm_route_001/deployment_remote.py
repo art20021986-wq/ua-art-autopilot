@@ -28,6 +28,7 @@ import resource
 import shutil
 import stat
 import subprocess
+import tempfile
 import time
 
 from deployment_transport import canonical, sha
@@ -68,7 +69,7 @@ def read(path):
 
 def atomic(path, value, mode=0o600):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-    descriptor, name = __import__('tempfile').mkstemp(dir=path.parent, prefix=STAGING)
+    descriptor, name = tempfile.mkstemp(dir=path.parent, prefix=STAGING)
     temporary = Path(name)
     try:
         with os.fdopen(descriptor, 'wb') as handle:
