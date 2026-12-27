@@ -221,6 +221,87 @@ def test_order_view_exposes_paid_and_declared():
     assert order['paid'] == 400 and order['declared'] == 0 and order['declared_list'] == []
 
 
+# ── behavioural: the OWNERPAY owner-only gate still blocks a non-owner 'pay' AFTER the money repurpose ────────────────
+def _gated_money_web():
+    """The live web has an OWNERPAY gate in handle() that the reconstruction lacks; reinsert the EXACT live gate
+    (and the `(real or client)` dispatch + the `_roles` import), then apply the money patch on top — so we can drive
+    the real dispatch at runtime and prove the repurpose of 'pay' did not open confirmation to non-owners."""
+    web = _WEB.read_text(encoding='utf-8')
+    web = web.replace(
+        "            return '200 OK', staff_action(action, data, real)\n        return '404 Not Found', {'error': 'not_found'}",
+        "            if action == 'pay' and not _roles.is_owner((real or client)['phone']):\n"
+        "                return '403 Forbidden', {'error': 'owner_only'}\n"
+        "            return '200 OK', staff_action(action, data, (real or client))\n"
+        "        return '404 Not Found', {'error': 'not_found'}", 1)
+    web = web.replace(
+        "        client, real = self.users(environ)\n        if client is None:\n            return '401 Unauthorized', {'error': 'login'}",
+        "        client, real = self.users(environ)\n        import ua_site_roles as _roles\n"
+        "        if client is None:\n            return '401 Unauthorized', {'error': 'login'}", 1)
+    assert web.count("if action == 'pay' and not _roles.is_owner((real or client)['phone']):") == 1
+    return C.transform_web(web)
+
+
+def test_owner_only_pay_gate_survives_money_patch():
+    import io
+    import types
+    mod_text = _gated_money_web()
+    assert mod_text.count("{'error': 'owner_only'}") == 1            # the OWNERPAY gate survived the money patch verbatim
+    assert mod_text.count('store.confirm_declared(') == 1 and mod_text.count('store.confirm_payment(') == 0
+
+    class Refused(Exception):
+        pass
+
+    class ReachedConfirm(Exception):
+        pass
+
+    calls = {'confirm': 0}
+    store_stub = types.ModuleType('ua_logistics')
+    store_stub.Refused = Refused
+    store_stub.now = lambda: '2026-12-27T00:00:00+02:00'
+    store_stub.order = lambda oid: {'id': oid, 'route_no': 1, 'price': 1700, 'phone': '+380111', 'car': 'x',
+                                    'vin': 'xxxxxx', 'origin': 'Поти', 'dest': 'odesa'}
+    def _confirm(oid, by):
+        calls['confirm'] += 1
+        raise ReachedConfirm()                                       # reaching the single payments writer is the signal
+    store_stub.confirm_declared = _confirm
+    roles_stub = types.ModuleType('ua_site_roles')
+    roles_stub.is_owner = lambda phone: phone == '+380owner'
+
+    saved = {k: sys.modules.get(k) for k in ('ua_logistics', 'ua_site_roles')}
+    sys.modules['ua_logistics'] = store_stub
+    sys.modules['ua_site_roles'] = roles_stub
+    try:
+        mod = _load('ua_logistics_web', mod_text)                    # importlib loader (no exec/eval builtin)
+        app = mod.LogisticsApp(lambda e, s: None)
+
+        def drive(owner):
+            phone = '+380owner' if owner else '+380mgr'
+            app.users = lambda environ: ({'phone': phone}, {'phone': phone, 'role': 'manager'})
+            body = b'{"id": 1}'
+            environ = {'REQUEST_METHOD': 'POST', 'HTTP_ORIGIN': mod.ORIGIN,
+                       'CONTENT_TYPE': 'application/json', 'CONTENT_LENGTH': str(len(body)),
+                       'wsgi.input': io.BytesIO(body)}
+            return app.handle('pay', environ)
+
+        # non-owner manager -> blocked by the gate BEFORE confirm_declared is ever called
+        status, payload = drive(owner=False)
+        assert status == '403 Forbidden' and payload == {'error': 'owner_only'}, (status, payload)
+        assert calls['confirm'] == 0, 'confirm_declared must not be reachable by a non-owner'
+        # owner -> passes the gate and reaches confirm_declared (the only payments writer)
+        try:
+            drive(owner=True)
+            assert False, 'owner pay should have reached confirm_declared'
+        except ReachedConfirm:
+            pass
+        assert calls['confirm'] == 1
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
+
+
 if __name__ == '__main__':
     _tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
     _failed = []
