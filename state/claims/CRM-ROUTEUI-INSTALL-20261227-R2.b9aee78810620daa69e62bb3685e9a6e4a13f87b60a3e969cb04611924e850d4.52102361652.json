@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "f329c38d3dd6f19b6c64e7ae09de5c4fb8ab3c4533171718e916efa7fc54a682",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T11:44:58Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-27T11:57:55Z",
+  "heartbeat_at": "2026-12-27T11:57:55Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52102361652",
     "task_id": "CRM-ROUTEUI-INSTALL-20261227-R2",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 538.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 182.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 151.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52102361652-b9aee78810620daa",
   "production_transaction_path": "state/transactions/CRM-ROUTEUI-INSTALL-20261227-R2.b9aee78810620daa69e62bb3685e9a6e4a13f87b60a3e969cb04611924e850d4.52102361652.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-a674f9c1a5ba2577-027bc87a8f9511d8",
   "receipt_path": "state/receipts/CRM-ROUTEUI-INSTALL-20261227-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "7a55ffba8443110100e3bcc9ef8621c11fe7d9c058e91f429cf3ff5a53b1b8ae",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-ROUTEUI-INSTALL-20261227-R2.json",
   "request_sha256": "b9aee78810620daa69e62bb3685e9a6e4a13f87b60a3e969cb04611924e850d4",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "2662b7828588d5e9e995fb8e1b7042fbbb9b3a02b9e08e971f0f1ec68b1deb51",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_routeui_001/test_deployment.py": "4886ea00082c75157d12cf52a46725f83492eaebd737285a0ee774b25b900a60"
     }
   },
-  "updated_at": "2026-12-27T11:44:58Z"
+  "updated_at": "2026-12-27T11:57:55Z"
 }
