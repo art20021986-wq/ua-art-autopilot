@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/logistics_src_probe_001/20261227.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "d6edaab176ffde1eed913dc593be1988ac97438af6bf826d0ae04687599dcb60",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "52066682230",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LOGISTSRC-20261227",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_RUNTIME",
+  "unexpected_changes": 0
+}
