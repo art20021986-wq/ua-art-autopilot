@@ -62,7 +62,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52071250655-2e3707837c877067",
   "production_transaction_path": "state/transactions/CRM-ROUTE-INSTALL-20261227-R3.2e3707837c877067b134f63861b08e984b19db31ea76e579ba5379b84847c689.52071250655.json",
-  "production_transaction_status": "ROLLING_BACK",
+  "production_transaction_status": "ROLLED_BACK",
   "queue_key": "path_scope-1709bac501a0b722-486b97f4b3452dad",
   "receipt_path": "state/receipts/CRM-ROUTE-INSTALL-20261227-R3.json",
   "receipt_validation_status": "PENDING",
@@ -105,5 +105,5 @@
       "cloud/crm_route_001/test_deployment.py": "151262012f3914275e37beb7970cfaf7b30029d7bbf272cd8efaf12226b15c02"
     }
   },
-  "updated_at": "2026-12-27T07:25:32Z"
+  "updated_at": "2026-12-27T08:35:47Z"
 }
