@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-DOCSUI-INSTALL-20261227.36652d979d262d762802c4ac4971ec4ed6e679a16c21bae10569b8fd9d7dc555.json",
+  "autostart_ledger_sha256": "b7c6eb8c1bac6d0a70644f3ebc34fa36746996b7ad522bbc10d7da77fd40002e",
+  "autostart_source_commit": "6cc7c69d1c96dad663310d3beda5f2cffb26e692",
+  "created_at": "2026-12-27T17:54:55Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52147982280",
+    "task_id": "CRM-DOCSUI-INSTALL-20261227",
+    "task_sha256": "36652d979d262d762802c4ac4971ec4ed6e679a16c21bae10569b8fd9d7dc555"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-6e7fe79a1d6f81c9-cfde714cecb66516",
+  "request_path": "tasks/requests/CRM-DOCSUI-INSTALL-20261227.json",
+  "resource_locks": [
+    "PATH_SCOPE:6e7fe79a1d6f81c9"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
