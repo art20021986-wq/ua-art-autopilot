@@ -1,0 +1,28 @@
+{
+  "task_id": "CRM-ROUTEUI-INSTALL-20261227",
+  "run_id": "52091441497",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "REMOTE_INSTALL:TransportError:NETWORK_URLError — transient network error from a non-GET PythonAnywhere admin call during the remote install step (controller_production). Not a package defect: the STANDARD preview to the same host passed minutes earlier (FINISHED/PASS), and the transport intentionally does not replay non-GET requests on a lost-response network error.",
+  "rollback_outcome": "PASS",
+  "verified_clean": {
+    "rollback_receipt_status": "ROLLED_BACK",
+    "rollback_restored": true,
+    "rollback_live_verify": "PASS",
+    "crm_unchanged": true,
+    "protected_files_unchanged": true,
+    "unexpected_changes": 0,
+    "transaction_status": "ROLLED_BACK",
+    "claim_task_execution_status": "ROLLED_BACK",
+    "resource_lock_state": "terminal_non_active (lock PATH_SCOPE:a674f9c1a5ba2577 released by terminal status)"
+  },
+  "live_site_after_rollback": {
+    "logistika_work_html_sha256": "303c0b898eb7f306fdf80b76380e39468560f8277f7ab82aec0459e0e0e8ddad",
+    "equals_pre_install_original": true,
+    "routeui_v1_present": false,
+    "owner_header_present_as_before": true,
+    "site_http": 200,
+    "api_logistics_http": 401
+  },
+  "action": "lift EMERGENCY_HALT to retry the identical change as a fresh task (R2); backup/rollback/health/watchdog remain enabled",
+  "owner_authorization": "pending owner «Да» (production-HALT lift is the platform safeguard that requires the owner's touch)"
+}
