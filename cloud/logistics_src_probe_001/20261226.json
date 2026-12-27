@@ -1,0 +1,313 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "id": 290084,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2759.061114,
+    "next_reset_time": "2026-12-27T11:50:19+00:00"
+  },
+  "logistics_db": {
+    "bytes": 53248,
+    "mtime": "2026-12-26T03:23:42Z",
+    "present": true
+  },
+  "meta_schema": "1",
+  "mode": "probe",
+  "modules": {
+    "ua_logistics.py": {
+      "bytes": 25701,
+      "constants": [
+        "PRICE = 1700  # стоимость маршрута до Одессы с брокером (владелец 10.12), 50/50 — 850 $",
+        "SEATS = 5  # машин в контейнере (макет: «места 1–5»)",
+        "DESTS = ('odesa', 'kyiv')",
+        "ORIGINS = ('Поти', 'Батуми', 'Рустави')",
+        "SCHEMA = 1"
+      ],
+      "found": true,
+      "has_europort": false,
+      "has_route_type": false,
+      "has_set_route": false,
+      "known_repo_sha256": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5",
+      "live_sha256": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5",
+      "matches_repo_copy": true,
+      "mtime": "2026-12-14T17:55:46Z",
+      "path": "/home/Carix/ua_logistics.py",
+      "route_action": true
+    },
+    "ua_logistics_web.py": {
+      "anchor_bodies": {
+        "STAFF_POST": "STAFF_POST = ('pay', 'accept', 'form', 'gps', 'stage', 'ready', 'close', 'cancel', 'media_delete')\nDEST_UK = {'odesa': 'Одеса', 'kyiv': 'Київ'}\nSTAGES_UK = ('Прийняли авто', 'Завантаження в контейнер, Поті', 'Поті → Батумі', 'Пором Батумі → Варна',\n             'Варна: вивантаження, завантаження на контейнеровоз', 'Варна → Одеса', 'Митниця, Одеса',\n             'Вивантаження на спецмайданчику', 'Розкриття контейнера')\nICONS = {2: '📦', 3: '🚛', 4: '⛴', 5: '🏗', 6: '🚢', 7: '🛃', 8: '🅿', 9: '📭'}",
+        "staff_action": "def staff_action(action, data, user, send=None):\n    by = user['phone']\n    if action == 'pay':\n        before = store.order(data['id'])\n        result = store.confirm_payment(data['id'], str(data.get('part')), by)\n        after = store.order(data['id'])\n        if before['route_no'] is None:\n            _event(after, 'paid', {'paid': result['amount'], 'price': after['price'], 'at': result['at']},\n                   send=send)\n        else:\n            _event(after, 'paid2', {'amount': result['amount'], 'at': result['at']}, send=send)\n        return result\n    if action == 'accept':\n        store.accept_car(data['id'], by)\n        order = store.order(data['id'])\n        _event(order, 'accepted', {}, _stage_media(order=order['id'], stage=1), send=send)\n        return {'ok': True}\n    if action == 'form':\n        ids = data.get('ids')\n        if not isinstance(ids, list):\n            raise store.Refused('seats')\n        return {'container': store.form_container(ids, by)}\n    if action == 'gps':\n        store.attach_gps(data['id'], data.get('number'))\n        return {'ok': True}\n    if action == 'stage':\n        stage = int(data['stage'])\n        at = store.stage_done(data['id'], stage, by)\n        media_ids = _stage_media(container=int(data['id']), stage=stage)\n        for order in store.clients_of_container(data['id']):\n            _event(order, 'stage', {'stage': stage, 'via': 'hand', 'at': at}, media_ids, send=send)\n        return {'at': at}\n    if action == 'ready':\n        store.car_ready(data['id'], by)\n        order = store.order(data['id'])\n        _event(order, 'ready', {}, _stage_media(order=order['id'], stage=9), send=send)\n        return {'ok': True}\n    if action == 'close':\n        store.close_route(data['id'], by)\n        return {'ok': True}\n    if action == 'cancel':\n        store.cancel_order(data['id'])\n        return {'ok': True}\n    if action == 'media_delete':\n        item = store.delete_media(data['id'])\n        try:\n            (MEDIA / item['file']).unlink()\n        except OSError:\n            pass\n        return {'ok': True}\n    raise store.Refused('not_found')"
+      },
+      "bytes": 21344,
+      "constants": [
+        "STAFF_POST = ('pay', 'accept', 'form', 'gps', 'stage', 'ready', 'close', 'cancel', 'media_delete')"
+      ],
+      "found": true,
+      "has_europort": false,
+      "has_route_type": false,
+      "has_set_route": false,
+      "known_repo_sha256": "716a367312621c8521cd41552229d6860b888b98f2eec755f07144f77047fe95",
+      "live_sha256": "cb2c6ac2173c7f5dca54d432cde3b61ccb1ce090766d774ab2ef150ae70ddfb9",
+      "matches_repo_copy": false,
+      "mtime": "2026-12-26T11:33:40Z",
+      "path": "/home/Carix/ua_logistics_web.py",
+      "route_action": true
+    }
+  },
+  "now": "2026-12-27T02:36:13Z",
+  "orders_count": 1,
+  "orders_has_europort": false,
+  "orders_has_route_type": false,
+  "payments_count": 1,
+  "remote_write_count": 0,
+  "run_id": "52044726983",
+  "safe_to_stop": true,
+  "schema": {
+    "containers": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "formed_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "formed_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": "''",
+        "name": "gps",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "gps_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "closed_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "closed_by",
+        "notnull": 0,
+        "type": "TEXT"
+      }
+    ],
+    "orders": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "phone",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": "''",
+        "name": "name",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "car",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "vin",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "origin",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "dest",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "price",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": "''",
+        "name": "note",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "created_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "created_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "route_no",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "container_id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "accepted_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "accepted_by",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ready_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ready_by",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "cancelled_at",
+        "notnull": 0,
+        "type": "TEXT"
+      }
+    ],
+    "payments": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "order_id",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "amount",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "part",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "confirmed_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "confirmed_by",
+        "notnull": 1,
+        "type": "TEXT"
+      }
+    ],
+    "stages": [
+      {
+        "default": null,
+        "name": "container_id",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "stage",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "done_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "done_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "via",
+        "notnull": 1,
+        "type": "TEXT"
+      }
+    ]
+  },
+  "status": "PASS",
+  "task_id": "LOGISTSRC-20261226",
+  "user_version": 0
+}
