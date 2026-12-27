@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "1d567f786ecf4d320a907026fe3cb88053b37a70d5744ba0b069182f76b700e3",
   "autostart_source_commit": "d06082fd2b56aa4aab8412aab69368283e297deb",
   "created_at": "2026-12-27T10:00:39Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "ecc66f6d5dd7a6a1203033ebc7e52e23bd0d9d264425d3abed7170d11f8a7d6a",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T10:00:39Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-27T10:03:02Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52091441497",
     "task_id": "CRM-ROUTEUI-INSTALL-20261227",
     "task_sha256": "13b46fb9bafc07030647314df5ea38f1771b9652bba9e9af660c89be1f44f97a"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 265.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 277.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 237.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52091441497-13b46fb9bafc0703",
+  "production_transaction_path": "state/transactions/CRM-ROUTEUI-INSTALL-20261227.13b46fb9bafc07030647314df5ea38f1771b9652bba9e9af660c89be1f44f97a.52091441497.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-a674f9c1a5ba2577-027bc87a8f9511d8",
   "receipt_path": "state/receipts/CRM-ROUTEUI-INSTALL-20261227.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "24c3f150e99ac6fc62e3d0d67d3ce4a0636f7e14",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 480.647,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-ROUTEUI-INSTALL-20261227.json",
+    "evidence_sha256": "4e2ab35b3a66ce1ab5e7da77a05abb124d8eb2e2b058eee5e20af523a89939ee",
+    "free_bytes": 16494476800,
+    "heavy": true,
+    "measured_at": "2026-12-27T09:54:58.971521+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.872923428571426
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-27T10:00:39Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "2662b7828588d5e9e995fb8e1b7042fbbb9b3a02b9e08e971f0f1ec68b1deb51",
+    "file_sha256": {
+      "cloud/crm_routeui_001/candidate_builder.py": "d3beffebb9da0d60f7cee1cb7796a340334f5559426724a8849638e90f90bc1f",
+      "cloud/crm_routeui_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_routeui_001/deployment_bootstrap.py": "c456d16ebc84475539370f9afb21eed2a78a2db8d3628ba04183589e59a73e7e",
+      "cloud/crm_routeui_001/deployment_remote.py": "027a3b69ab355a238163555360079121a8b114eecbd23d5ac371f0038a3b32c7",
+      "cloud/crm_routeui_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_routeui_001/deployment_transport.py": "b8892aa32936b471c9499b4a9fa6ef089ef5df5594b33b70947362bd4271245a",
+      "cloud/crm_routeui_001/make_release.py": "2f2e9010f10d0c420bdddfedfcd41922eff127c1c6ba5f45f5c7610b78500fcf",
+      "cloud/crm_routeui_001/release_constants.py": "93e9897e426e3226ecb4df9b2df96b65d047f0efe0a0a34a44247c529fa525c7",
+      "cloud/crm_routeui_001/test_deployment.py": "4886ea00082c75157d12cf52a46725f83492eaebd737285a0ee774b25b900a60"
+    }
+  },
+  "updated_at": "2026-12-27T10:03:02Z"
 }
