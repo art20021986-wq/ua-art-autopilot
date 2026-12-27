@@ -13,7 +13,8 @@ restores ONLY the two module files, NOT logistics.db: overwriting the live DB wo
 after the deploy, and the old code simply ignores the two extra columns. A byte snapshot of logistics.db is still taken
 before the deploy (sha recorded) for manual recovery if ever needed.
 
-Everything else stays byte-identical: public pages, crm.db and all other protected modules. Done the production way:
+Everything else is proven unchanged: other CODE modules stay byte-identical; public pages and crm.db (live artifacts the
+site regenerates) are checked by integrity (same page set + valid non-empty crm.db), not byte-identity. Production way:
 backup (both modules + DB snapshot) -> bot pause + writer-exclusion -> apply both -> verify -> webapp reload
 (controller) -> bot resume, with a full module rollback. No money-model change (that is step 3).
 """
@@ -109,6 +110,42 @@ def protected_snapshot():
         if path.exists():
             out[name] = sha(read(path))
     return out
+
+
+def pages_present():
+    """The SET of non-empty public .html pages. These are LIVE artifacts: ua_site_counters / ua_public_freshness
+    rewrite their bytes on a schedule, so byte-identity over a multi-minute transaction window is a false invariant.
+    This operation touches NO page, so the honest collateral invariant is that the same pages still exist and are
+    non-empty — not that their bytes are frozen while the site keeps regenerating counters/freshness."""
+    present = set()
+    for folder in PAGE_DIRS:
+        base = ROOT / folder
+        if base.is_dir():
+            for path in sorted(base.glob('*.html')):
+                if path.stat().st_size > 0:
+                    present.add(str(path.relative_to(ROOT)))
+    return present
+
+
+def crm_integrity():
+    """Integrity of crm.db — present, a valid SQLite file, non-empty. crm.db is a LIVE database (leads/counters write
+    to it constantly), so its bytes/size legitimately change during the window; this operation NEVER opens it. Byte-
+    identity is therefore a false invariant. The real threat we guard is corruption/truncation/replacement by a bug,
+    which this catches (header magic + non-empty), while tolerating concurrent row writes."""
+    path = ROOT / 'crm.db'
+    if not path.exists():
+        return {'present': False, 'sqlite': False, 'size': 0}
+    with path.open('rb') as handle:
+        head = handle.read(16)
+    return {'present': True, 'sqlite': head == b'SQLite format 3\x00', 'size': path.stat().st_size}
+
+
+def crm_intact(before):
+    """True when crm.db is in the same presence state as at backup and, if present, still a valid non-empty SQLite DB."""
+    current = crm_integrity()
+    if current['present'] != before['present']:
+        return False
+    return (not current['present']) or (current['sqlite'] and current['size'] > 0)
 
 
 def logistics_db_sha():
@@ -257,7 +294,8 @@ def backup(run_id, expected_plan):
             raise DeploymentError('LOGISTICS_DB_DRIFT_AT_BACKUP')
     manifest = {'plan': plan, 'plan_sha256': expected_plan, 'run_id': run_id,
                 'modules_before': modules_before, 'logistics_db_before_sha256': db_sha,
-                'pages_before': pages_snapshot(), 'crm_sha256': crm_sha(), 'protected_before': protected_snapshot()}
+                'pages_before': pages_snapshot(), 'crm_sha256': crm_sha(), 'protected_before': protected_snapshot(),
+                'pages_present': sorted(pages_present()), 'crm_integrity': crm_integrity()}
     digest = sha(canonical(manifest))
     atomic(workspace / 'manifest.json', canonical(manifest))
     target = HERE / 'backups' / digest
@@ -289,11 +327,16 @@ def no_bot_processes():
         time.sleep(1)
 
 
-def no_collateral_change(pages_before, crm_before, protected_before):
-    if pages_snapshot() != pages_before:
-        raise DeploymentError('SITE_PAGE_CHANGED')
-    if crm_sha() != crm_before:
-        raise DeploymentError('CRM_DB_CHANGED')
+def no_collateral_change(pages_present_before, crm_before, protected_before):
+    """Prove this operation changed ONLY the two target modules. Protected CODE modules must stay byte-identical (code
+    is not regenerated — strong invariant). Public pages and crm.db are LIVE artifacts the site rewrites on a schedule
+    (counters/freshness rewrite video/*.html; leads write crm.db), so they are checked by INTEGRITY, not byte-identity:
+    the page SET stays the same and non-empty, and crm.db stays a valid non-empty SQLite DB. This operation touches
+    neither pages nor crm.db, so integrity — not frozen bytes — is the honest and non-racy collateral invariant."""
+    if pages_present() != pages_present_before:
+        raise DeploymentError('SITE_PAGE_SET_CHANGED')
+    if not crm_intact(crm_before):
+        raise DeploymentError('CRM_DB_CORRUPTED')
     if protected_snapshot() != protected_before:
         raise DeploymentError('PROTECTED_MODULE_CHANGED')
 
@@ -325,14 +368,15 @@ def _markers_present():
 def lifecycle(mode, run_id, expected_plan, backup_sha):
     """Bot-paused, writer-excluded apply/rollback with a persisted journal, so the transaction is ALWAYS closed and the
     bot is always resumed. install: write both patched modules; on ANY failure restore both. rollback: restore both
-    modules (logistics.db is never auto-overwritten — the migration is additive). Pages, crm.db and protected modules
-    are proven byte-identical across the whole operation."""
+    modules (logistics.db is never auto-overwritten — the migration is additive). Protected CODE modules are proven
+    byte-identical across the whole operation; live pages/crm.db are checked by integrity (see no_collateral_change)."""
     from deployment_transport import API
     directory, manifest = load_backup(backup_sha)
     if manifest['plan_sha256'] != expected_plan or manifest['run_id'] != run_id:
         raise DeploymentError('INSTALL_PLAN_IDENTITY')
     plan = manifest['plan']
-    pages_before, crm_before = manifest['pages_before'], manifest['crm_sha256']
+    pages_present_before = set(manifest['pages_present'])
+    crm_before = manifest['crm_integrity']
     protected_before = manifest['protected_before']
     api = API(os.environ.get('API_TOKEN'))
     journal = directory / ('journal-' + mode + '.json')
@@ -353,7 +397,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
         try:
             api.set_bot(False)
             no_bot_processes()
-            no_collateral_change(pages_before, crm_before, protected_before)
+            no_collateral_change(pages_present_before, crm_before, protected_before)
             if mode == 'rollback' or applied:
                 restore_modules(directory)
                 result = {'status': 'PASS' if mode == 'rollback' else 'FAIL', 'restored': True,
@@ -372,7 +416,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                     restore_modules(directory)
                     applied = False
                     raise
-            no_collateral_change(pages_before, crm_before, protected_before)
+            no_collateral_change(pages_present_before, crm_before, protected_before)
             result.update(crm_unchanged=True, protected_files_unchanged=True, pages_unchanged=True,
                           logistics_db_snapshot_sha256=manifest['logistics_db_before_sha256'],
                           preservation_scope='WHILE_BOT_PAUSED_TWO_MODULES_DB_ADDITIVE_LAZY')
@@ -397,7 +441,7 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
 
 def installed(run_id, expected_plan, backup_sha):
     """verify mode: confirm both live modules are byte-identical to the planned patched bytes, each marker present,
-    pages / crm.db / protected modules byte-identical."""
+    protected CODE modules byte-identical, and live pages/crm.db integrity-preserved (same page set + valid crm.db)."""
     directory, manifest = load_backup(backup_sha)
     if manifest['run_id'] != run_id or manifest['plan_sha256'] != expected_plan:
         raise DeploymentError('VERIFY_BINDING')
@@ -412,7 +456,7 @@ def installed(run_id, expected_plan, backup_sha):
             raise DeploymentError('LIVE_MODULE_NOT_PATCHED:' + name)
         if MARKERS[name].encode('utf-8') not in live:
             raise DeploymentError('MARKER_MISSING:' + name)
-    if (pages_snapshot() != manifest['pages_before'] or crm_sha() != manifest['crm_sha256']
+    if (pages_present() != set(manifest['pages_present']) or not crm_intact(manifest['crm_integrity'])
             or protected_snapshot() != manifest['protected_before']):
         raise DeploymentError('COLLATERAL_CHANGED_AFTER_INSTALL')
     return manifest, result

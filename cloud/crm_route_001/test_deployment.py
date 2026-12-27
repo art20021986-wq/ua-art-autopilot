@@ -63,6 +63,47 @@ def test_markers_are_the_builder_markers():
     assert RE.MARKERS['ua_logistics_web.py'] == C.WEB_MARKER
 
 
+def test_collateral_integrity_tolerates_live_regeneration():
+    """The collateral check must tolerate the live site rewriting pages (counters/freshness) and crm.db (leads) during
+    the window, while still catching a vanished/emptied page or a corrupted/replaced crm.db. Regression for the two
+    false-invariant HALTs (CRM_DB_CHANGED on apply, SITE_PAGE_CHANGED on rollback)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'video').mkdir()
+        page = root / 'video' / 'logistika.html'
+        page.write_text('<html>counter=1</html>')
+        crm = root / 'crm.db'
+        crm.write_bytes(b'SQLite format 3\x00' + b'\x00' * 200)
+        old_root, old_dirs = RE.ROOT, RE.PAGE_DIRS
+        try:
+            RE.ROOT, RE.PAGE_DIRS = root, ('video',)
+            pages0, crm0 = RE.pages_present(), RE.crm_integrity()
+            # 1) legitimate live regeneration: page bytes change, crm.db grows (lead appended) -> MUST pass
+            page.write_text('<html>counter=99 freshness=now</html>')
+            crm.write_bytes(b'SQLite format 3\x00' + b'\x00' * 900)
+            RE.no_collateral_change(pages0, crm0, {})  # no raise
+            assert RE.crm_intact(crm0)
+            # 2) a page vanished -> MUST fail
+            page.unlink()
+            try:
+                RE.no_collateral_change(pages0, crm0, {})
+                assert False, 'expected SITE_PAGE_SET_CHANGED'
+            except RE.DeploymentError as e:
+                assert 'SITE_PAGE_SET_CHANGED' in str(e)
+            # 3) crm.db corrupted/replaced (header gone) -> MUST fail
+            page.write_text('<html>back</html>')
+            crm.write_bytes(b'GARBAGE')
+            assert not RE.crm_intact(crm0)
+            try:
+                RE.no_collateral_change(pages0, crm0, {})
+                assert False, 'expected CRM_DB_CORRUPTED'
+            except RE.DeploymentError as e:
+                assert 'CRM_DB_CORRUPTED' in str(e)
+        finally:
+            RE.ROOT, RE.PAGE_DIRS = old_root, old_dirs
+
+
 if __name__ == '__main__':
     _tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
     _failed = []
