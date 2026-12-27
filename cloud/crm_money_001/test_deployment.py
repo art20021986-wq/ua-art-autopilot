@@ -1,0 +1,187 @@
+"""Local structural tests for the CRM-MONEY package — modules import cleanly, constants and scoping hold. No PA."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import candidate_builder as C  # noqa: E402
+import release_constants as R  # noqa: E402
+import deployment_transport as T  # noqa: E402
+import deployment_remote as RE  # noqa: E402
+import deployment_controller as CT  # noqa: E402
+
+
+def test_task_ids_and_targets():
+    assert R.PREVIEW_TASK.startswith('CRM-MONEY-')
+    assert R.INSTALL_TASK.startswith('CRM-MONEY-')
+    assert C.TARGETS == ('ua_logistics.py', 'ua_logistics_web.py')
+
+
+def test_remote_targets_and_protected():
+    assert RE.MODULES == C.TARGETS
+    # the two files that are replaced are NOT in the protected (must-not-change) set
+    assert 'ua_logistics.py' not in RE.PROTECTED_MODULES
+    assert 'ua_logistics_web.py' not in RE.PROTECTED_MODULES
+    # things the patched code relies on must stay byte-identical
+    assert 'ua_site_roles.py' in RE.PROTECTED_MODULES
+    assert 'ua_auction_web.py' in RE.PROTECTED_MODULES
+    assert set(RE.MARKERS) == set(C.TARGETS)
+    assert str(RE.LOGDB).endswith('logistics/logistics.db')
+
+
+def test_transport_prefix_and_inbox():
+    assert T.PREFIX == 'money'
+    assert T.INBOX.endswith('cloud/crm_money_001')
+
+
+def test_controller_health_pages():
+    assert '/video/logistika.html' in CT.EXPECTED
+    assert '/video/logistika_work.html' in CT.EXPECTED
+    assert CT.EXPECTED['/video/logistika.html'] == '/api/logistics/'
+
+
+def test_transport_inbox_scoping():
+    api = T.API('dummy-token')
+    for bad in ('/home/Carix/elsewhere/x.json', T.INBOX + '/../escape.json'):
+        try:
+            api.file(bad, missing=True)
+            assert False, 'expected INBOX_SCOPE for ' + bad
+        except T.TransportError as e:
+            assert 'INBOX_SCOPE' in str(e)
+
+
+def test_transport_run_mode_guard():
+    api = T.API('dummy-token')
+    try:
+        api.run('testnotify', '1', 'a' * 64)
+        assert False, 'expected RUN_IDENTITY (mode not supported)'
+    except T.TransportError as e:
+        assert 'RUN_IDENTITY' in str(e)
+
+
+def test_markers_are_the_builder_markers():
+    assert RE.MARKERS['ua_logistics.py'] == C.STORE_MARKER
+    assert RE.MARKERS['ua_logistics_web.py'] == C.WEB_MARKER
+
+
+def test_collateral_integrity_tolerates_live_regeneration():
+    """The collateral check must tolerate the live site rewriting pages (counters/freshness) and crm.db (leads) during
+    the window, while still catching a vanished/emptied page or a corrupted/replaced crm.db. Regression for the two
+    false-invariant HALTs (CRM_DB_CHANGED on apply, SITE_PAGE_CHANGED on rollback)."""
+    import sqlite3
+    import tempfile
+    def _crm_db(path, rows):
+        con = sqlite3.connect(str(path))
+        con.execute('CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY, data TEXT)')
+        for i in range(rows):
+            con.execute('INSERT INTO leads(data) VALUES (?)', ('x' * 50,))
+        con.commit(); con.close()
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / 'video').mkdir()
+        page = root / 'video' / 'logistika.html'
+        page.write_text('<html>counter=1</html>')
+        crm = root / 'crm.db'
+        _crm_db(crm, 20)
+        old_root, old_dirs = RE.ROOT, RE.PAGE_DIRS
+        try:
+            RE.ROOT, RE.PAGE_DIRS = root, ('video',)
+            pages0, crm0 = RE.pages_present(), RE.crm_integrity()
+            # 1) legitimate live regeneration: page bytes change, crm.db grows (lead appended) -> MUST pass
+            page.write_text('<html>counter=99 freshness=now</html>')
+            _crm_db(crm, 30)
+            RE.no_collateral_change(pages0, crm0, {})  # no raise
+            assert RE.crm_intact(crm0)
+            # 2) a page vanished -> MUST fail
+            page.unlink()
+            try:
+                RE.no_collateral_change(pages0, crm0, {})
+                assert False, 'expected SITE_PAGE_SET_CHANGED'
+            except RE.DeploymentError as e:
+                assert 'SITE_PAGE_SET_CHANGED' in str(e)
+            # 3) crm.db corrupted/replaced (header gone) -> MUST fail
+            page.write_text('<html>back</html>')
+            crm.write_bytes(b'GARBAGE')
+            assert not RE.crm_intact(crm0)
+            try:
+                RE.no_collateral_change(pages0, crm0, {})
+                assert False, 'expected CRM_DB_CORRUPTED'
+            except RE.DeploymentError as e:
+                assert 'CRM_DB_CORRUPTED' in str(e)
+        finally:
+            RE.ROOT, RE.PAGE_DIRS = old_root, old_dirs
+
+
+def test_money_invariant_semantic_not_byte():
+    """logistics.db holds payments; the money patch adds a pay_declared table and only APPENDS confirmed payments
+    (confirm_declared), never touching an existing payment row. Money is
+    guarded by SEMANTICS: a NEW legit payment/order during the window is allowed, but losing/altering an existing
+    payment or changing an existing order's paid total must fail. Guards against reintroducing the live-write race on
+    money (stage 3)."""
+    import sqlite3
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        db = Path(tmp) / 'logistics.db'
+        con = sqlite3.connect(str(db))
+        con.execute('CREATE TABLE orders(id INTEGER PRIMARY KEY, price REAL)')
+        con.execute('CREATE TABLE payments(id INTEGER PRIMARY KEY, order_id INTEGER, amount REAL, part TEXT,'
+                    ' confirmed_at TEXT, confirmed_by TEXT)')
+        con.execute("INSERT INTO orders(id, price) VALUES (1, 5000)")
+        con.execute("INSERT INTO payments VALUES (1, 1, 2000, 'deposit', '2026-12-01', 'owner')")
+        con.commit()
+        con.close()
+        old = RE.LOGDB
+        try:
+            RE.LOGDB = db
+            base = RE.money_baseline()
+            assert base['present'] and '1' in base['payments'] and base['order_paid']['1'] == 2000.0
+            # 1) a NEW legit payment + a new order -> MUST still be preserved (count is allowed to grow)
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO orders(id, price) VALUES (2, 3000)")
+            con.execute("INSERT INTO payments VALUES (2, 1, 3000, 'final', '2026-12-27', 'owner')")
+            con.commit(); con.close()
+            assert RE.money_preserved(base), 'new payment/order must be allowed'
+            # 2) ALTER an existing payment amount -> MUST fail
+            con = sqlite3.connect(str(db))
+            con.execute("UPDATE payments SET amount=1 WHERE id=1")
+            con.commit(); con.close()
+            assert not RE.money_preserved(base), 'altered existing payment must fail'
+            # 3) DELETE an existing payment -> MUST fail
+            con = sqlite3.connect(str(db))
+            con.execute("UPDATE payments SET amount=2000 WHERE id=1")  # restore row
+            con.execute("DELETE FROM payments WHERE id=1")
+            con.commit(); con.close()
+            assert not RE.money_preserved(base), 'deleted existing payment must fail'
+        finally:
+            RE.LOGDB = old
+
+
+def test_money_markers_and_scope():
+    # the candidate markers prove the money patch (not the old fixed-part confirm) is present
+    assert C.STORE_MARKER == 'def confirm_declared('
+    assert C.WEB_MARKER == 'store.confirm_declared('
+    # the patched store/web add the money surface and keep confirmed payments append-only (no payments schema change)
+    fx = Path(__file__).parent / 'fixtures'
+    store_out = C.transform_store((fx / 'ua_logistics.py.txt').read_text(encoding='utf-8'))
+    web_out = C.transform_web((fx / 'ua_logistics_web.py.txt').read_text(encoding='utf-8'))
+    assert store_out.count('CREATE TABLE IF NOT EXISTS pay_declared (') == 1
+    assert "CREATE TABLE IF NOT EXISTS payments (" in store_out                      # payments table schema untouched
+    assert store_out.count('def confirm_payment(') == 1                              # the original confirmed writer kept
+    assert web_out.count("'doc_delete', 'price', 'declare')") == 1
+    assert web_out.count('store.confirm_payment(') == 0                              # pay dispatch repurposed to confirm
+    # the install plan + controller declare the money scope
+    assert RE.prepare.__doc__ is not None
+    assert CT.AGENT == 'UAART-Money-Verify/1'
+
+
+if __name__ == '__main__':
+    _tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
+    _failed = []
+    for _fn in _tests:
+        try:
+            _fn()
+            print('ok   ' + _fn.__name__)
+        except Exception as _e:  # noqa: BLE001
+            _failed.append(_fn.__name__)
+            print('FAIL ' + _fn.__name__ + ': ' + repr(_e))
+    print('%d passed, %d failed' % (len(_tests) - len(_failed), len(_failed)))
+    sys.exit(1 if _failed else 0)
