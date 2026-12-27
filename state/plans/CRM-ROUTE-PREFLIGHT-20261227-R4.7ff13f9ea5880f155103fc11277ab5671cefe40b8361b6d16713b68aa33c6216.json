@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROUTE-PREFLIGHT-20261227-R4.7ff13f9ea5880f155103fc11277ab5671cefe40b8361b6d16713b68aa33c6216.json",
+  "autostart_ledger_sha256": "b9dce7cc956564bfa04f8ed873c10b60775e4584d0fef7c9716c22be5667ee86",
+  "autostart_source_commit": "273016d1ec68e33f0a339e591a1c6afd102dae8a",
+  "created_at": "2026-12-27T06:43:11Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52070178871",
+    "task_id": "CRM-ROUTE-PREFLIGHT-20261227-R4",
+    "task_sha256": "7ff13f9ea5880f155103fc11277ab5671cefe40b8361b6d16713b68aa33c6216"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-807b96281009582b-c0dee84c9bc2b283",
+  "request_path": "tasks/requests/CRM-ROUTE-PREFLIGHT-20261227-R4.json",
+  "resource_locks": [
+    "READ_ONLY:807b96281009582b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
