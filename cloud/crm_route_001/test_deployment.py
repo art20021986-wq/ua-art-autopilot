@@ -67,21 +67,28 @@ def test_collateral_integrity_tolerates_live_regeneration():
     """The collateral check must tolerate the live site rewriting pages (counters/freshness) and crm.db (leads) during
     the window, while still catching a vanished/emptied page or a corrupted/replaced crm.db. Regression for the two
     false-invariant HALTs (CRM_DB_CHANGED on apply, SITE_PAGE_CHANGED on rollback)."""
+    import sqlite3
     import tempfile
+    def _crm_db(path, rows):
+        con = sqlite3.connect(str(path))
+        con.execute('CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY, data TEXT)')
+        for i in range(rows):
+            con.execute('INSERT INTO leads(data) VALUES (?)', ('x' * 50,))
+        con.commit(); con.close()
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / 'video').mkdir()
         page = root / 'video' / 'logistika.html'
         page.write_text('<html>counter=1</html>')
         crm = root / 'crm.db'
-        crm.write_bytes(b'SQLite format 3\x00' + b'\x00' * 200)
+        _crm_db(crm, 20)
         old_root, old_dirs = RE.ROOT, RE.PAGE_DIRS
         try:
             RE.ROOT, RE.PAGE_DIRS = root, ('video',)
             pages0, crm0 = RE.pages_present(), RE.crm_integrity()
             # 1) legitimate live regeneration: page bytes change, crm.db grows (lead appended) -> MUST pass
             page.write_text('<html>counter=99 freshness=now</html>')
-            crm.write_bytes(b'SQLite format 3\x00' + b'\x00' * 900)
+            _crm_db(crm, 30)
             RE.no_collateral_change(pages0, crm0, {})  # no raise
             assert RE.crm_intact(crm0)
             # 2) a page vanished -> MUST fail
@@ -102,6 +109,48 @@ def test_collateral_integrity_tolerates_live_regeneration():
                 assert 'CRM_DB_CORRUPTED' in str(e)
         finally:
             RE.ROOT, RE.PAGE_DIRS = old_root, old_dirs
+
+
+def test_money_invariant_semantic_not_byte():
+    """logistics.db holds payments and the patch's migration touches it (ADD COLUMN on orders). Money must be guarded
+    by SEMANTICS: a NEW legit payment/order during the window is allowed, but losing/altering an existing payment or
+    changing an existing order's paid total must fail. Guards against reintroducing the live-write race on money (stage 3)."""
+    import sqlite3
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        db = Path(tmp) / 'logistics.db'
+        con = sqlite3.connect(str(db))
+        con.execute('CREATE TABLE orders(id INTEGER PRIMARY KEY, price REAL)')
+        con.execute('CREATE TABLE payments(id INTEGER PRIMARY KEY, order_id INTEGER, amount REAL, part TEXT,'
+                    ' confirmed_at TEXT, confirmed_by TEXT)')
+        con.execute("INSERT INTO orders(id, price) VALUES (1, 5000)")
+        con.execute("INSERT INTO payments VALUES (1, 1, 2000, 'deposit', '2026-12-01', 'owner')")
+        con.commit()
+        con.close()
+        old = RE.LOGDB
+        try:
+            RE.LOGDB = db
+            base = RE.money_baseline()
+            assert base['present'] and '1' in base['payments'] and base['order_paid']['1'] == 2000.0
+            # 1) a NEW legit payment + a new order -> MUST still be preserved (count is allowed to grow)
+            con = sqlite3.connect(str(db))
+            con.execute("INSERT INTO orders(id, price) VALUES (2, 3000)")
+            con.execute("INSERT INTO payments VALUES (2, 1, 3000, 'final', '2026-12-27', 'owner')")
+            con.commit(); con.close()
+            assert RE.money_preserved(base), 'new payment/order must be allowed'
+            # 2) ALTER an existing payment amount -> MUST fail
+            con = sqlite3.connect(str(db))
+            con.execute("UPDATE payments SET amount=1 WHERE id=1")
+            con.commit(); con.close()
+            assert not RE.money_preserved(base), 'altered existing payment must fail'
+            # 3) DELETE an existing payment -> MUST fail
+            con = sqlite3.connect(str(db))
+            con.execute("UPDATE payments SET amount=2000 WHERE id=1")  # restore row
+            con.execute("DELETE FROM payments WHERE id=1")
+            con.commit(); con.close()
+            assert not RE.money_preserved(base), 'deleted existing payment must fail'
+        finally:
+            RE.LOGDB = old
 
 
 if __name__ == '__main__':

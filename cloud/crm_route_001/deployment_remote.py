@@ -27,6 +27,7 @@ from pathlib import Path
 import re
 import resource
 import shutil
+import sqlite3
 import stat
 import subprocess
 import tempfile
@@ -140,12 +141,90 @@ def crm_integrity():
     return {'present': True, 'sqlite': head == b'SQLite format 3\x00', 'size': path.stat().st_size}
 
 
+def _sqlite_ok(path):
+    """A read-only PRAGMA quick_check on a live SQLite DB (safe during concurrent writes)."""
+    try:
+        con = sqlite3.connect('file:' + str(path) + '?mode=ro', uri=True, timeout=30)
+    except sqlite3.Error:
+        return False
+    try:
+        row = con.execute('PRAGMA quick_check').fetchone()
+        return bool(row) and row[0] == 'ok'
+    except sqlite3.Error:
+        return False
+    finally:
+        con.close()
+
+
 def crm_intact(before):
-    """True when crm.db is in the same presence state as at backup and, if present, still a valid non-empty SQLite DB."""
+    """True when crm.db keeps its presence state and, if present, is still a valid, non-truncated SQLite DB. Integrity,
+    not byte-identity (crm.db is live): header magic + PRAGMA quick_check ok + size not collapsed below half the backup
+    size (anti-truncation / anti-data-loss). Tolerates concurrent lead/counter writes; catches corruption or truncation."""
     current = crm_integrity()
     if current['present'] != before['present']:
         return False
-    return (not current['present']) or (current['sqlite'] and current['size'] > 0)
+    if not current['present']:
+        return True
+    floor = max(1, int(before.get('size', 0)) // 2)
+    return (current['sqlite'] and current['size'] >= floor and _sqlite_ok(ROOT / 'crm.db'))
+
+
+# --- logistics.db money invariant (payments live here; the patch's migration is ADD COLUMN on orders, additive) -----
+PAY_COLS = ('id', 'order_id', 'amount', 'part', 'confirmed_at', 'confirmed_by')
+
+
+def _logdb_ro():
+    return sqlite3.connect('file:' + str(LOGDB) + '?mode=ro', uri=True, timeout=30)
+
+
+def money_baseline():
+    """Capture the payments-preservation baseline from the LIVE logistics.db. logistics.db is a LIVE DB (a client may
+    add an order/payment inside the deploy window), so money is guarded by SEMANTICS, never bytes: every existing
+    payment row must survive unaltered and each existing order's paid total must hold; NEW rows are allowed. Also
+    asserts the migration precondition (valid DB, orders table present)."""
+    if not LOGDB.exists():
+        return {'present': False, 'payments': {}, 'order_paid': {}, 'pay_cols': []}
+    con = _logdb_ro()
+    try:
+        row = con.execute('PRAGMA quick_check').fetchone()
+        if not row or row[0] != 'ok':
+            raise DeploymentError('LOGISTICS_DB_NOT_OK')
+        tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        if 'orders' not in tables:
+            raise DeploymentError('LOGISTICS_DB_NO_ORDERS_TABLE')
+        pay_cols = [r[1] for r in con.execute('PRAGMA table_info(payments)').fetchall()]
+        payments, order_paid = {}, {}
+        if 'payments' in tables:
+            for r in con.execute('SELECT ' + ', '.join(PAY_COLS) + ' FROM payments').fetchall():
+                payments[str(r[0])] = sha(canonical({c: r[i] for i, c in enumerate(PAY_COLS)}))
+            for oid, total in con.execute(
+                    'SELECT order_id, COALESCE(SUM(amount), 0) FROM payments GROUP BY order_id').fetchall():
+                order_paid[str(oid)] = float(total)
+        return {'present': True, 'payments': payments, 'order_paid': order_paid, 'pay_cols': pay_cols}
+    finally:
+        con.close()
+
+
+def money_preserved(baseline):
+    """True when no money is lost: every baseline payment row is still present byte-identical, and no existing order's
+    paid total has DECREASED. New payment rows / new orders during the window are allowed (a legitimate client payment,
+    which only raises an order's total). Deliberately does NOT require 'payments count unchanged' or 'per-order total
+    unchanged' — either would reintroduce the live-write race on money (and bite stage 3). Row preservation is the
+    primary guarantee; the non-decrease check is defence in depth against a dropped/reduced payment."""
+    if not baseline.get('present'):
+        return True
+    current = money_baseline()
+    if not current.get('present'):
+        return False
+    if list(baseline.get('pay_cols', [])) != list(current.get('pay_cols', [])):
+        return False  # payments schema (money columns) must not shrink/rename
+    for pid, digest in baseline.get('payments', {}).items():
+        if current.get('payments', {}).get(pid) != digest:
+            return False  # an existing payment row was lost or altered
+    for oid, total in baseline.get('order_paid', {}).items():
+        if current.get('order_paid', {}).get(oid, 0.0) < float(total) - 1e-6:
+            return False  # an existing order's paid total dropped — money vanished
+    return True
 
 
 def logistics_db_sha():
@@ -285,15 +364,17 @@ def backup(run_id, expected_plan):
             raise DeploymentError('MODULE_DRIFT_AT_BACKUP:' + name)
         atomic(workspace / ('module-before-' + name), before, 0o600)
         modules_before[name] = sha(before)
-    # byte snapshot of logistics.db for manual recovery (NOT auto-restored: the migration is additive)
+    # byte snapshot of logistics.db for manual recovery (NOT auto-restored: the migration is additive). No byte-drift
+    # abort here: logistics.db is LIVE (a client may add an order/payment between preview and backup), so bytes drift
+    # legitimately. Money is guarded by SEMANTICS via money_baseline() — valid DB + orders table + a payments baseline
+    # that the post-apply / verify checks prove is preserved. db_sha is kept for audit only.
     db_sha = ''
     if LOGDB.exists():
         shutil.copy2(str(LOGDB), str(workspace / 'logistics-db-before'))
         db_sha = sha((workspace / 'logistics-db-before').read_bytes())
-        if db_sha != plan['logistics_db_before_sha256']:
-            raise DeploymentError('LOGISTICS_DB_DRIFT_AT_BACKUP')
+    money = money_baseline()
     manifest = {'plan': plan, 'plan_sha256': expected_plan, 'run_id': run_id,
-                'modules_before': modules_before, 'logistics_db_before_sha256': db_sha,
+                'modules_before': modules_before, 'logistics_db_before_sha256': db_sha, 'money_baseline': money,
                 'pages_before': pages_snapshot(), 'crm_sha256': crm_sha(), 'protected_before': protected_snapshot(),
                 'pages_present': sorted(pages_present()), 'crm_integrity': crm_integrity()}
     digest = sha(canonical(manifest))
@@ -417,9 +498,11 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                     applied = False
                     raise
             no_collateral_change(pages_present_before, crm_before, protected_before)
-            result.update(crm_unchanged=True, protected_files_unchanged=True, pages_unchanged=True,
+            if not money_preserved(manifest.get('money_baseline', {})):
+                raise DeploymentError('MONEY_INVARIANT_VIOLATED')
+            result.update(crm_unchanged=True, protected_files_unchanged=True, pages_unchanged=True, money_preserved=True,
                           logistics_db_snapshot_sha256=manifest['logistics_db_before_sha256'],
-                          preservation_scope='WHILE_BOT_PAUSED_TWO_MODULES_DB_ADDITIVE_LAZY')
+                          preservation_scope='WHILE_BOT_PAUSED_TWO_MODULES_DB_ADDITIVE_LAZY_MONEY_SEMANTIC')
         except Exception as error:
             result = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:180]}
             if applied:
@@ -441,7 +524,8 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
 
 def installed(run_id, expected_plan, backup_sha):
     """verify mode: confirm both live modules are byte-identical to the planned patched bytes, each marker present,
-    protected CODE modules byte-identical, and live pages/crm.db integrity-preserved (same page set + valid crm.db)."""
+    protected CODE modules byte-identical, live pages/crm.db integrity-preserved (same page set + valid crm.db), and
+    the logistics.db money invariant holds (existing payments + per-order totals preserved) after the lazy migration."""
     directory, manifest = load_backup(backup_sha)
     if manifest['run_id'] != run_id or manifest['plan_sha256'] != expected_plan:
         raise DeploymentError('VERIFY_BINDING')
@@ -459,6 +543,8 @@ def installed(run_id, expected_plan, backup_sha):
     if (pages_present() != set(manifest['pages_present']) or not crm_intact(manifest['crm_integrity'])
             or protected_snapshot() != manifest['protected_before']):
         raise DeploymentError('COLLATERAL_CHANGED_AFTER_INSTALL')
+    if not money_preserved(manifest.get('money_baseline', {})):
+        raise DeploymentError('MONEY_INVARIANT_VIOLATED_AFTER_INSTALL')
     return manifest, result
 
 
