@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "d95dbfaff968d75e2179fc5b3a5734275f45c53121f2debeccc40763572e769e",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T17:30:24Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-27T17:33:13Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52144787300",
     "task_id": "CRM-DOCS-INSTALL-20261227",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52144787300-2c14938fd2138544",
   "production_transaction_path": "state/transactions/CRM-DOCS-INSTALL-20261227.2c14938fd213854460e3a77718777c43405d99e4176e137901fb85f5e58537b3.52144787300.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-e10a401e78713885-4f176da39832c1f1",
   "receipt_path": "state/receipts/CRM-DOCS-INSTALL-20261227.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_docs_001/test_deployment.py": "e4e043b71d77cddc4125ed9331428a4f8b86d4991fb84be9e28da4c1999db901"
     }
   },
-  "updated_at": "2026-12-27T17:30:24Z"
+  "updated_at": "2026-12-27T17:33:13Z"
 }
