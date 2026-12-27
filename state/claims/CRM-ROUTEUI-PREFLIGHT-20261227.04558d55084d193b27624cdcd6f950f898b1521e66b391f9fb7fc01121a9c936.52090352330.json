@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROUTEUI-PREFLIGHT-20261227.04558d55084d193b27624cdcd6f950f898b1521e66b391f9fb7fc01121a9c936.json",
+  "autostart_ledger_sha256": "1c69c849d217454704e8398311130dde0290b2dbca86f7a91c477150722a05fe",
+  "autostart_source_commit": "45bd49225981d684fb8b78a79d3322544ff05428",
+  "created_at": "2026-12-27T09:51:12Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-27T09:51:12Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52090352330",
+    "task_id": "CRM-ROUTEUI-PREFLIGHT-20261227",
+    "task_sha256": "04558d55084d193b27624cdcd6f950f898b1521e66b391f9fb7fc01121a9c936"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-ROUTEUI-PREFLIGHT-20261227.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-ROUTEUI-PREFLIGHT-20261227.json",
+  "request_sha256": "04558d55084d193b27624cdcd6f950f898b1521e66b391f9fb7fc01121a9c936",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "904cf8f1b00b868a92edd01f8783d2be68a65dbf",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-27T09:51:12Z"
+}
