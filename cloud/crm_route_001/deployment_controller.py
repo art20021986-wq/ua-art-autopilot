@@ -20,7 +20,16 @@ from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
 # canonical and non-empty. logistika.html / logistika_work.html are the logistics cabinets this gate decides between.
 EXPECTED = {'/': '', '/video/index.html': '', '/video/logistika.html': '/api/logistics/',
             '/video/logistika_work.html': '/api/logistics/'}
-PAUSES = (15, 45, None)
+# A PythonAnywhere webapp reload respawns the worker lazily: the FIRST request after a reload re-imports every module
+# (and triggers the route lazy-migration on the first ua_logistics _connect), so it can take well over a minute while
+# the process is cold. The earlier install failed because a flat 60s read timeout here tripped on exactly that cold
+# start. So: warm up first (swallow slow/failed cold-start hits), then verify with a generous per-request timeout and
+# a long, forgiving retry budget. All of this stays inside the governed per-task timeout (3600s).
+PAUSES = (10, 20, 30, 45, 60, None)
+REQUEST_TIMEOUT = 90
+WARMUP_SETTLE = 20
+WARMUP_ATTEMPTS = 10
+WARMUP_PAUSE = 20
 SITE = 'https://www.uaart.com.ua'
 AGENT = 'UAART-Route-Verify/1'
 
@@ -64,7 +73,7 @@ def fetch(path):
     for delay in PAUSES:
         request = urllib.request.Request(SITE + path, headers={'Cache-Control': 'no-cache', 'User-Agent': AGENT})
         try:
-            with urllib.request.urlopen(request, timeout=60) as response:
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
                 final = urllib.parse.urlsplit(response.url)
                 if response.status != 200 or (final.scheme, final.netloc, final.path) != ('https', 'www.uaart.com.ua', path or '/'):
                     raise RuntimeError('PUBLIC_CANONICAL_HEALTH:' + path)
@@ -75,7 +84,25 @@ def fetch(path):
             time.sleep(delay)
 
 
+def warmup():
+    """Absorb the PythonAnywhere cold start after a reload: trigger the worker respawn and tolerate the slow/failed
+    first hits until the site answers 200, so the strict health check that follows runs against a warm process."""
+    time.sleep(WARMUP_SETTLE)
+    request = urllib.request.Request(SITE + '/', headers={'Cache-Control': 'no-cache', 'User-Agent': AGENT})
+    for attempt in range(WARMUP_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
+                if response.status == 200:
+                    response.read(4096)
+                    return
+        except (TimeoutError, urllib.error.URLError, ConnectionError):
+            pass
+        if attempt < WARMUP_ATTEMPTS - 1:
+            time.sleep(WARMUP_PAUSE)
+
+
 def public_verify():
+    warmup()
     results = {}
     for path, expected in EXPECTED.items():
         body = fetch(path)
@@ -129,10 +156,13 @@ def run(operation=None):
         if value.get('restored') is not True or value.get('crm_unchanged') is not True or value.get('crm_resume', {}).get('enabled') is not True:
             raise RuntimeError('ROLLBACK_INCOMPLETE')
         api.reload_webapp()  # the restored ua_logistics_web.py takes effect only after a reload
+        # EXACT key set required by execution_contract.ROLLBACK_RECEIPT_KEYS (read_strict_receipt demands set equality):
+        # the 6 binding keys + schema_version/operation/status/rollback/restored/unexpected_changes/
+        # protected_files_unchanged/crm_unchanged/live_verify. No extra keys (pages_unchanged would break it).
         receipt = {**bindings, 'schema_version': 'UA-ART-PRODUCTION-ROLLBACK-RECEIPT-1',
                    'operation': 'rollback', 'status': 'ROLLED_BACK', 'rollback': 'PASS',
                    'restored': True, 'unexpected_changes': 0, 'protected_files_unchanged': True,
-                   'crm_unchanged': True, 'pages_unchanged': True, 'live_verify': 'PASS',
+                   'crm_unchanged': True, 'live_verify': 'PASS',
                    'backup_manifest_sha256': backup_sha}
         save(env['UAART_ROLLBACK_RECEIPT_PATH'], receipt)
         save(PACKAGE + '/deployment_rollback.json', value)
