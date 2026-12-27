@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "90aa02a826b7c33bf76c9113e7e54f596e536c010b2eeedde5b7d170c1078ef7",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T08:53:18Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-27T08:58:42Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52083667874",
     "task_id": "CRM-ROUTE-INSTALL-20261227-R4",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52083667874-1704bdf10b63071b",
   "production_transaction_path": "state/transactions/CRM-ROUTE-INSTALL-20261227-R4.1704bdf10b63071b780dd03f39d190fde6d114b56d2ad274bf74092172b7ec61.52083667874.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-1709bac501a0b722-486b97f4b3452dad",
   "receipt_path": "state/receipts/CRM-ROUTE-INSTALL-20261227-R4.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_route_001/test_deployment.py": "b1f23886747fcb308f8135ee0e2394a301546af174554a7ffa77317f2bdd5025"
     }
   },
-  "updated_at": "2026-12-27T08:53:18Z"
+  "updated_at": "2026-12-27T08:58:42Z"
 }
