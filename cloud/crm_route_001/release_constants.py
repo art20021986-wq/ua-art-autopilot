@@ -7,6 +7,6 @@ _event, _route_line, text_uk 'route'). No money-model change (that is step 3). R
 byte-copies); logistics.db is snapshotted (never auto-overwritten — the migration is additive). Governed cycle:
 backup (both modules + DB snapshot) -> bot pause + writer-exclusion -> apply -> verify -> reload -> bot resume.
 """
-PREVIEW_TASK = 'CRM-ROUTE-PREFLIGHT-20261227-R2'
-INSTALL_TASK = 'CRM-ROUTE-INSTALL-20261227'
+PREVIEW_TASK = 'CRM-ROUTE-PREFLIGHT-20261227-R3'
+INSTALL_TASK = 'CRM-ROUTE-INSTALL-20261227-R2'
 PACKAGE = 'cloud/crm_route_001'
