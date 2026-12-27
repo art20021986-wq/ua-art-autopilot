@@ -1,0 +1,313 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "id": 290084,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 906.277635,
+    "next_reset_time": "2026-12-28T11:51:17+00:00"
+  },
+  "logistics_db": {
+    "bytes": 53248,
+    "mtime": "2026-12-26T03:23:42Z",
+    "present": true
+  },
+  "meta_schema": "1",
+  "mode": "probe",
+  "modules": {
+    "ua_logistics.py": {
+      "bytes": 27548,
+      "constants": [
+        "PRICE = 1700  # стоимость маршрута до Одессы с брокером (владелец 10.12), 50/50 — 850 $",
+        "SEATS = 5  # машин в контейнере (макет: «места 1–5»)",
+        "DESTS = ('odesa', 'kyiv')",
+        "ORIGINS = ('Поти', 'Батуми', 'Рустави')",
+        "ROUTE_TYPES = ('Ro-Ro', 'Контейнеровоз')",
+        "EUROPORTS = ('Констанца', 'Варна')",
+        "SCHEMA = 2"
+      ],
+      "found": true,
+      "full_source_redacted": "\"\"\"Мультимодальная доставка авто Грузия → Украина — записи CRM (GE-UA-CRM-001, владелец 14.12), без веба и Telegram.\n\nУтверждено владельцем: картинки 29, 31, 32, 48, 49, 50 и макет кабинета владельца (замечания 1–7 от 11.12).\n- orders: заявка клиента (машина, VIN, откуда, куда: Одесса или Киев). Номер маршрута UA-0001… ставит только система —\n  при подтверждении первой оплаты, по порядку оплаты; изменить его нельзя.\n- payments: подтверждённые владельцем/менеджером оплаты (50 % или 100 %, вторая половина) — с датой и временем.\n- containers: мультимодальный маршрут № 001…: до 5 машин по очереди, номер GPS, этапы 2–9, «Закрыть маршрут».\n- media: фото и видео по этапам (этап 1 и 9 — по машине, этапы 2–8 — по маршруту).\n- feed: уведомления клиенту в кабинете (то же уходит в его Telegram-группу).\nОдна база /home/Carix/logistics/logistics.db (SQLite, без WAL — сетевой диск). Только стандартная библиотека.\n\"\"\"\nfrom contextlib import closing\nimport datetime\nfrom pathlib import Path\nimport re\nimport sqlite3\nimport zoneinfo\n\nDB = Path('/home/Carix/logistics/logistics.db')\nKYIV = zoneinfo.ZoneInfo('Europe/Kyiv')\nPRICE = 1700  # стоимость маршрута до Одессы с брокером (владелец 10.12), 50/50 — 850 $\nSEATS = 5  # машин в контейнере (макет: «места 1–5»)\nDESTS = ('odesa', 'kyiv')\nORIGINS = ('Поти', 'Батуми', 'Рустави')\nROUTE_TYPES = ('Ro-Ro', 'Контейнеровоз')\nEUROPORTS = ('Констанца', 'Варна')\n# 9 этапов (макет кабинета владельца, 11.12); этап 1 и 9 — по машине, 2–8 — по маршруту\nSTAGES = ('Приняли авто', 'Загрузка в контейнер, Поти', 'Поти → Батуми', 'Паром Батуми → Варна',\n          'Варна: выгрузка, погрузка на контейнеровоз', 'Варна → Одесса', 'Таможня, Одесса',\n          'Выгрузка на спецплощадке', 'Раскрытие контейнера')\n# обязательные фото/видео (замечание 2 от 11.12): этап -> (фото, видео)\nMANDATORY = {1: (True, True), 2: (True, True), 4: (True, False), 5: (True, True), 7: (True, True), 8: (True, True),\n             9: (True, True)}\nKINDS = ('photo', 'video')\nSCHEMA = 2\n\n\nclass Refused(ValueError):\n    \"\"\"Действие нельзя выполнить в текущем состоянии (код — в тексте).\"\"\"\n\n\ndef now():\n    return datetime.datetime.now(KYIV).replace(microsecond=0).isoformat()\n\n\ndef route_label(number):\n    return 'UA-%04d' % number if number else ''\n\n\ndef container_label(number):\n    return '№ %03d' % number if number else ''\n\n\ndef _connect(db=None):\n    path = Path(db or DB)\n    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)\n    connection = sqlite3.connect(str(path), timeout=30)\n    connection.row_factory = sqlite3.Row\n    connection.execute('PRAGMA foreign_keys = ON')\n    connection.executescript('''\nCREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS orders (\n  id INTEGER PRIMARY KEY, phone TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', car TEXT NOT NULL, vin TEXT NOT NULL,\n  origin TEXT NOT NULL, dest TEXT NOT NULL, price INTEGER NOT NULL, note TEXT NOT NULL DEFAULT '',\n  created_at TEXT NOT NULL, created_by TEXT NOT NULL, route_no INTEGER UNIQUE, container_id INTEGER,\n  accepted_at TEXT, accepted_by TEXT, ready_at TEXT, ready_by TEXT, cancelled_at TEXT,\n  route_type TEXT NOT NULL DEFAULT '', europort TEXT NOT NULL DEFAULT '');\nCREATE TABLE IF NOT EXISTS payments (\n  id INTEGER PRIMARY KEY, order_id INTEGER NOT NULL REFERENCES orders(id), amount INTEGER NOT NULL,\n  part TEXT NOT NULL, confirmed_at TEXT NOT NULL, confirmed_by TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS containers (\n  id INTEGER PRIMARY KEY, formed_at TEXT NOT NULL, formed_by TEXT NOT NULL, gps TEXT NOT NULL DEFAULT '',\n  gps_at TEXT, closed_at TEXT, closed_by TEXT);\nCREATE TABLE IF NOT EXISTS stages (\n  container_id INTEGER NOT NULL REFERENCES containers(id), stage INTEGER NOT NULL, done_at TEXT NOT NULL,\n  done_by TEXT NOT NULL, via TEXT NOT NULL, PRIMARY KEY (container_id, stage));\nCREATE TABLE IF NOT EXISTS media (\n  id INTEGER PRIMARY KEY, order_id INTEGER, container_id INTEGER, stage INTEGER NOT NULL, kind TEXT NOT NULL,\n  label TEXT NOT NULL DEFAULT '', file TEXT NOT NULL, size INTEGER NOT NULL, mime TEXT NOT NULL,\n  at TEXT NOT NULL, by TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS feed (\n  id INTEGER PRIMARY KEY, phone TEXT NOT NULL, order_id INTEGER, kind TEXT NOT NULL, args TEXT NOT NULL,\n  at TEXT NOT NULL, seen INTEGER NOT NULL DEFAULT 0);\nCREATE INDEX IF NOT EXISTS orders_phone ON orders(phone);\nCREATE INDEX IF NOT EXISTS feed_phone ON feed(phone);\n''')\n    connection.execute(\"INSERT OR IGNORE INTO meta VALUES ('schema', ?)\", (str(SCHEMA),))\n    _have = {_row[1] for _row in connection.execute('PRAGMA table_info(orders)')}\n    for _col in ('route_type', 'europort'):\n        if _col not in _have:\n            try:\n                connection.execute(\"ALTER TABLE orders ADD COLUMN %s TEXT NOT NULL DEFAULT ''\" % _col)\n            except sqlite3.OperationalError as _error:\n                if 'duplicate column' not in str(_error).lower():\n                    raise\n    connection.execute(\"UPDATE meta SET value = ? WHERE key = 'schema'\", (str(SCHEMA),))\n    return connection\n\n\ndef _text(value, limit):\n    value = re.sub(r'\\s+', ' ', str(value or '')).strip()\n    if not value or len(value) > limit:\n        raise Refused('field')\n    return value\n\n\n# ── заявки ──────────────────────────────────────────────────────────────────────────────────────────────────────────\ndef create_order(phone, name, data, by, db=None):\n    \"\"\"Заявка клиента: машина, VIN (17 знаков), откуда, куда. Номер маршрута — позже, при оплате.\"\"\"\n    car = _text(data.get('car'), 80)\n    vin = re.sub(r'\\s', '', str(data.get('vin') or '')).upper()\n    if not re.fullmatch(r'[A-HJ-NPR-Z0-9]{17}', vin):\n        raise Refused('vin')\n    origin, dest = str(data.get('origin') or ''), str(data.get('dest') or '')\n    if origin not in ORIGINS or dest not in DESTS:\n        raise Refused('field')\n    note = re.sub(r'\\s+', ' ', str(data.get('note') or '')).strip()[:300]\n    with closing(_connect(db)) as connection, connection:\n        if connection.execute('SELECT 1 FROM orders WHERE vin = ? AND cancelled_at IS NULL AND ready_at IS NULL',\n                              (vin,)).fetchone():\n            raise Refused('vin_twice')\n        cursor = connection.execute(\n            'INSERT INTO orders (phone, name, car, vin, origin, dest, price, note, created_at, created_by) '\n            'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',\n            (str(phone), _text(name or '—', 80), car, vin, origin, dest, PRICE, note, now(), str(by)))\n        return cursor.lastrowid\n\n\ndef cancel_order(order_id, db=None):\n    \"\"\"Убрать заявку, пока по ней нет оплаты.\"\"\"\n    with closing(_connect(db)) as connection, connection:\n        row = _order_row(connection, order_id)\n        if row['route_no'] is not None or row['cancelled_at']:\n            raise Refused('state')\n        connection.execute('UPDATE orders SET cancelled_at = ? WHERE id = ?', (now(), row['id']))\n\n\ndef _order_row(connection, order_id):\n    row = connection.execute('SELECT * FROM orders WHERE id = ?', (int(order_id),)).fetchone()\n    if row is None:\n        raise Refused('not_found')\n    return row\n\n\ndef paid(connection, order_id):\n    return connection.execute('SELECT COALESCE(SUM(amount), 0) FROM payments WHERE order_id = ?',\n                              (order_id,)).fetchone()[0]\n\n\ndef confirm_payment(order_id, part, by, db=None):\n    \"\"\"«✅ Подтвердить» оплату: part = half (50 %), full (100 %) или second (вторая половина).\n    Первая подтверждённая оплата даёт номер маршрута по порядку. Дата и время ставятся сами.\"\"\"\n    with closing(_connect(db)) as connection, connection:\n        row = _order_row(connection, order_id)\n        if row['cancelled_at']:\n            raise Refused('state')\n        already = paid(connection, row['id'])\n        half = row['price'] // 2\n        amount = {'half': half, 'full': row['price'], 'second': row['price'] - already}.get(part)\n        if amount is None or (part in ('half', 'full') and already) or (part == 'second' and not 0 < already < row['price']):\n            raise Refused('payment')\n        stamp = now()\n        connection.execute('INSERT INTO payments (order_id, amount, part, confirmed_at, confirmed_by) VALUES (?, ?, ?, ?, ?)',\n                           (row['id'], amount, part, stamp, str(by)))\n        if row['route_no'] is None:\n            number = connection.execute('SELECT COALESCE(MAX(route_no), 0) + 1 FROM orders').fetchone()[0]\n            connection.execute('UPDATE orders SET route_no = ? WHERE id = ?', (number, row['id']))\n        return {'amount': amount, 'at': stamp}\n\n\ndef set_route(order_id, data, by, db=None):\n    \"\"\"Управляющий меняет маршрут заказа (тип рейса, порт Грузии, европорт, направление) — до оплаты и в пути,\n    пока авто не выдано и заявка не отменена. Деньги/оплаты не затрагиваются.\"\"\"\n    route_type = str(data.get('route_type') or '')\n    origin = str(data.get('origin') or '')\n    europort = str(data.get('europort') or '')\n    dest = str(data.get('dest') or '')\n    if route_type not in ROUTE_TYPES or origin not in ORIGINS or europort not in EUROPORTS or dest not in DESTS:\n        raise Refused('route')\n    with closing(_connect(db)) as connection, connection:\n        row = _order_row(connection, order_id)\n        if row['cancelled_at'] or row['ready_at']:\n            raise Refused('state')\n        connection.execute('UPDATE orders SET route_type = ?, origin = ?, europort = ?, dest = ? WHERE id = ?',\n                           (route_type, origin, europort, dest, row['id']))\n        return _order_view(connection, _order_row(connection, row['id']))\n\n\ndef accept_car(order_id, by, db=None):\n    \"\"\"Этап 1 «Приняли авто» — после фото и видео машины.\"\"\"\n    with closing(_connect(db)) as connection, connection:\n        row = _order_row(connection, order_id)\n        if row['route_no'] is None or row['accepted_at'] or row['cancelled_at']:\n            raise Refused('state')\n        _need_media(connection, 1, order_id=row['id'])\n        connection.execute('UPDATE orders SET accepted_at = ?, accepted_by = ? WHERE id = ?', (now(), str(by), row['id']))\n\n\ndef _need_media(connection, stage, order_id=None, container_id=None):\n    photo, video = MANDATORY.get(stage, (False, False))\n    column, value = ('order_id', order_id) if order_id is not None else ('container_id', container_id)\n    have = {r[0] for r in connection.execute('SELECT DISTINCT kind FROM media WHERE %s = ? AND stage = ?' % column,\n                                             (value, stage))}\n    if (photo and 'photo' not in have) or (video and 'video' not in have):\n        raise Refused('media')\n\n\n# ── маршруты (контейнеры) ───────────────────────────────────────────────────────────────────────────────────────────\ndef queue(db=None):\n    \"\"\"Принятые машины без маршрута — строго по порядку номеров.\"\"\"\n    with closing(_connect(db)) as connection:\n        return [dict(r) for r in connection.execute(\n            'SELECT * FROM orders WHERE accepted_at IS NOT NULL AND container_id IS NULL AND cancelled_at IS NULL '\n            'ORDER BY route_no')]\n\n\ndef form_container(order_ids, by, db=None):\n    \"\"\"«🔓 Сформировать»: принятые машины из очереди (1–5) → маршрут № по порядку.\"\"\"\n    ids = [int(i) for i in order_ids]\n    if not 0 < len(ids) <= SEATS or len(set(ids)) != len(ids):\n        raise Refused('seats')\n    with closing(_connect(db)) as connection, connection:\n        waiting = [r['id'] for r in connection.execute(\n            'SELECT id FROM orders WHERE accepted_at IS NOT NULL AND container_id IS NULL AND cancelled_at IS NULL '\n            'ORDER BY route_no')]\n        if not set(ids) <= set(waiting):\n            raise Refused('queue')  # только принятые и ещё без маршрута; порядок очереди держит экран:\n        # «✕ Убрать» любую машину (нет документов), «➕ Добавить» — следующую по очереди (владелец 10.12)\n        cursor = connection.execute('INSERT INTO containers (formed_at, formed_by) VALUES (?, ?)', (now(), str(by)))\n        for id_ in ids:\n            connection.execute('UPDATE orders SET container_id = ? WHERE id = ?', (cursor.lastrowid, id_))\n        return cursor.lastrowid\n\n\ndef attach_gps(container_id, number, db=None):\n    \"\"\"«📎 Прикрепить» номер GPS к маршруту.\"\"\"\n    number = re.sub(r'\\s+', ' ', str(number or '')).strip()\n    if not re.fullmatch(r'[0-9A-Za-z\\- ]{4,40}', number):\n        raise Refused('gps')\n    with closing(_connect(db)) as connection, connection:\n        row = _container_row(connection, container_id)\n        if row['closed_at']:\n            raise Refused('state')\n        connection.execute('UPDATE containers SET gps = ?, gps_at = ? WHERE id = ?', (number, now(), row['id']))\n\n\ndef _container_row(connection, container_id):\n    row = connection.execute('SELECT * FROM containers WHERE id = ?', (int(container_id),)).fetchone()\n    if row is None:\n        raise Refused('not_found')\n    return row\n\n\ndef last_stage(connection, container_id):\n    return connection.execute('SELECT COALESCE(MAX(stage), 1) FROM stages WHERE container_id = ?',\n                              (container_id,)).fetchone()[0]\n\n\ndef stage_done(container_id, stage, by, via='hand', db=None):\n    \"\"\"«✅ Этап N выполнен» (2–8) — только следующий по порядку; обязательные фото/видео — при отметке вручную.\n    По GPS (via='gps') этап отмечается и без фото (замечание 7).\"\"\"\n    stage = int(stage)\n    if not 2 <= stage <= 8 or via not in ('hand', 'gps'):\n        raise Refused('stage')\n    with closing(_connect(db)) as connection, connection:\n        row = _container_row(connection, container_id)\n        if row['closed_at'] or last_stage(connection, row['id']) != stage - 1:\n            raise Refused('state')\n        if via == 'hand':\n            _need_media(connection, stage, container_id=row['id'])\n        stamp = now()\n        connection.execute('INSERT INTO stages VALUES (?, ?, ?, ?, ?)', (row['id'], stage, stamp, str(by), via))\n        return stamp\n\n\ndef car_ready(order_id, by, db=None):\n    \"\"\"Этап 9 по машине: контейнер раскрыт, фото и видео есть → «Готово к выдаче» (Одесса) / «Готово к отправке в Киев».\"\"\"\n    with closing(_connect(db)) as connection, connection:\n        row = _order_row(connection, order_id)\n        if row['container_id'] is None or row['ready_at'] or last_stage(connection, row['container_id']) < 8:\n            raise Refused('state')\n        _need_media(connection, 9, order_id=row['id'])\n        connection.execute('UPDATE orders SET ready_at = ?, ready_by = ? WHERE id = ?', (now(), str(by), row['id']))\n\n\ndef close_route(container_id, by, db=None):\n    \"\"\"«🔒 Закрыть маршрут» — когда все машины маршрута готовы.\"\"\"\n    with closing(_connect(db)) as connection, connection:\n        row = _container_row(connection, container_id)\n        if row['closed_at']:\n            raise Refused('state')\n        if connection.execute('SELECT 1 FROM orders WHERE container_id = ? AND ready_at IS NULL', (row['id'],)).fetchone():\n            raise Refused('not_ready')\n        stamp = now()\n        connection.execute('INSERT OR IGNORE INTO stages VALUES (?, 9, ?, ?, ?)', (row['id'], stamp, str(by), 'hand'))\n        connection.execute('UPDATE containers SET closed_at = ?, closed_by = ? WHERE id = ?', (stamp, str(by), row['id']))\n\n\n# ── фото и видео ────────────────────────────────────────────────────────────────────────────────────────────────────\ndef add_media(stage, kind, label, file, size, mime, by, order_id=None, container_id=None, db=None):\n    stage = int(stage)\n    if kind not in KINDS or not 1 <= stage <= 9 or (order_id is None) == (container_id is None):\n        raise Refused('media')\n    if (stage in (1, 9)) != (order_id is not None):\n        raise Refused('media')\n    with closing(_connect(db)) as connection, connection:\n        if order_id is not None:\n            _order_row(connection, order_id)\n        else:\n            _container_row(connection, container_id)\n        cursor = connection.execute(\n            'INSERT INTO media (order_id, container_id, stage, kind, label, file, size, mime, at, by) '\n            'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',\n            (order_id, container_id, stage, kind, str(label or '')[:40], file, int(size), mime, now(), str(by)))\n        return cursor.lastrowid\n\n\ndef media(media_id, db=None):\n    with closing(_connect(db)) as connection:\n        row = connection.execute('SELECT * FROM media WHERE id = ?', (int(media_id),)).fetchone()\n        return dict(row) if row else None\n\n\ndef delete_media(media_id, db=None):\n    \"\"\"✕ убрать фото/видео (картинка 39: удалять и добавлять).\"\"\"\n    with closing(_connect(db)) as connection, connection:\n        row = connection.execute('SELECT * FROM media WHERE id = ?', (int(media_id),)).fetchone()\n        if row is None:\n            raise Refused('not_found')\n        connection.execute('DELETE FROM media WHERE id = ?', (row['id'],))\n        return dict(row)\n\n\ndef may_see_media(phone, item, db=None):\n    \"\"\"Клиент видит фото своей машины и фото маршрута, в котором его машина.\"\"\"\n    with closing(_connect(db)) as connection:\n        if item['order_id'] is not None:\n            row = connection.execute('SELECT phone FROM orders WHERE id = ?', (item['order_id'],)).fetchone()\n            return bool(row and row['phone'] == phone)\n        return connection.execute('SELECT 1 FROM orders WHERE container_id = ? AND phone = ?',\n                                  (item['container_id'], phone)).fetchone() is not None\n\n\n# ── уведомления ─────────────────────────────────────────────────────────────────────────────────────────────────────\ndef notify(phone, order_id, kind, args, db=None):\n    import json\n    with closing(_connect(db)) as connection, connection:\n        connection.execute('INSERT INTO feed (phone, order_id, kind, args, at) VALUES (?, ?, ?, ?, ?)',\n                           (phone, order_id, kind, json.dumps(args, ensure_ascii=False), now()))\n\n\ndef mark_seen(phone, db=None):\n    with closing(_connect(db)) as connection, connection:\n        connection.execute('UPDATE feed SET seen = 1 WHERE phone = ?', (phone,))\n\n\ndef clients_of_container(container_id, db=None):\n    with closing(_connect(db)) as connection:\n        return [dict(r) for r in connection.execute('SELECT * FROM orders WHERE container_id = ? ORDER BY route_no',\n                                                    (int(container_id),))]\n\n\ndef order(order_id, db=None):\n    with closing(_connect(db)) as connection:\n        return dict(_order_row(connection, order_id))\n\n\n# ── что показать ────────────────────────────────────────────────────────────────────────────────────────────────────\ndef _media_list(connection, where, args):\n    return [{'id': r['id'], 'stage': r['stage'], 'kind': r['kind'], 'label': r['label'], 'at': r['at']}\n            for r in connection.execute('SELECT * FROM media WHERE %s ORDER BY id' % where, args)]\n\n\ndef _order_view(connection, row):\n    item = dict(row)\n    item['route'] = route_label(row['route_no'])\n    item['paid'] = paid(connection, row['id'])\n    item['payments'] = [dict(p) for p in connection.execute('SELECT * FROM payments WHERE order_id = ? ORDER BY id',\n                                                            (row['id'],))]\n    item['media'] = _media_list(connection, 'order_id = ?', (row['id'],))\n    item['container'] = None\n    if row['container_id'] is not None:\n        item['container'] = _container_view(connection, _container_row(connection, row['container_id']), cars=False)\n    item['stage'] = _car_stage(item)\n    return item\n\n\ndef _car_stage(item):\n    \"\"\"Сколько этапов пройдено машиной (0–9).\"\"\"\n    if item['ready_at']:\n        return 9\n    if item['container']:\n        return item['container']['stage']\n    return 1 if item['accepted_at'] else 0\n\n\ndef _container_view(connection, row, cars=True):\n    item = dict(row)\n    item['label'] = container_label(row['id'])\n    item['stages'] = [dict(s) for s in connection.execute('SELECT * FROM stages WHERE container_id = ? ORDER BY stage',\n                                                          (row['id'],))]\n    item['stage'] = last_stage(connection, row['id'])\n    item['media'] = _media_list(connection, 'container_id = ?', (row['id'],))\n    if cars:\n        item['cars'] = [_order_view_light(connection, r) for r in connection.execute(\n            'SELECT * FROM orders WHERE container_id = ? ORDER BY route_no', (row['id'],))]\n    return item\n\n\ndef _order_view_light(connection, row):\n    item = dict(row)\n    item['route'] = route_label(row['route_no'])\n    item['paid'] = paid(connection, row['id'])\n    item['media'] = _media_list(connection, 'order_id = ?', (row['id'],))\n    return item\n\n\ndef client_view(phone, db=None):\n    \"\"\"«Кабинет логистики» клиента: его машины (без отменённых) и уведомления.\"\"\"\n    import json\n    with closing(_connect(db)) as connection:\n        cars = [_order_view(connection, r) for r in connection.execute(\n            'SELECT * FROM orders WHERE phone = ? AND cancelled_at IS NULL ORDER BY id DESC', (phone,))]\n        feed = [dict(r, args=json.loads(r['args'])) for r in connection.execute(\n            'SELECT * FROM feed WHERE phone = ? ORDER BY id DESC LIMIT 50', (phone,))]\n    for car in cars:  # клиенту — без служебного: кто нажимал\n        for key in ('created_by', 'accepted_by', 'ready_by'):\n            car.pop(key, None)\n        for p in car['payments']:\n            p.pop('confirmed_by', None)\n        if car['container']:\n            for key in ('formed_by', 'closed_by'):\n                car['container'].pop(key, None)\n            for s in car['container']['stages']:\n                s.pop('done_by', None)\n    return {'cars': cars, 'feed': feed, 'stages': STAGES, 'price': PRICE}\n\n\ndef staff_view(db=None):\n    \"\"\"Рабочий стол владельца и менеджера (одно и то же): шаги 1–6, GPS, архив, счётчики.\"\"\"\n    with closing(_connect(db)) as connection:\n        orders = [_order_view_light(connection, r) for r in connection.execute(\n            'SELECT * FROM orders WHERE cancelled_at IS NULL ORDER BY id')]\n        for item in orders:\n            item['payments'] = [dict(p) for p in connection.execute(\n                'SELECT * FROM payments WHERE order_id = ? ORDER BY id', (item['id'],))]\n        containers = [_container_view(connection, r) for r in connection.execute('SELECT * FROM containers ORDER BY id')]\n    open_ = [c for c in containers if not c['closed_at']]\n    todo = {\n        'applications': [o['id'] for o in orders if o['route_no'] is None],\n        'payments': [o['id'] for o in orders if o['route_no'] is None or 0 < o['paid'] < o['price']],\n        'accept': [o['id'] for o in orders if o['route_no'] is not None and not o['accepted_at']],\n        'form': [o['id'] for o in orders if o['accepted_at'] and o['container_id'] is None],\n        'gps': [c['id'] for c in open_ if not c['gps']],\n        'transit': [c['id'] for c in open_ if c['stage'] < 8],\n        'open': [c['id'] for c in open_ if c['stage'] >= 8],\n    }\n    return {'orders': orders, 'containers': containers, 'todo': todo, 'stages': STAGES, 'mandatory': MANDATORY,\n            'seats': SEATS, 'price': PRICE}\n\n\ndef stats(date_from, date_to, db=None):\n    \"\"\"«📊 Статистика» за период (замечание 6): маршруты всего, закрыто, не закрыто, машин, дней в среднем.\"\"\"\n    with closing(_connect(db)) as connection:\n        rows = [dict(r) for r in connection.execute(\n            'SELECT * FROM containers WHERE substr(formed_at, 1, 10) BETWEEN ? AND ? ORDER BY id', (date_from, date_to))]\n        cars = 0\n        for row in rows:\n            row['cars'] = connection.execute('SELECT COUNT(*) FROM orders WHERE container_id = ?', (row['id'],)).fetchone()[0]\n            cars += row['cars']\n            row['stage'] = last_stage(connection, row['id'])\n            row['days'] = None\n            if row['closed_at']:\n                start = datetime.datetime.fromisoformat(row['formed_at'])\n                row['days'] = (datetime.datetime.fromisoformat(row['closed_at']) - start).days\n    closed = [r for r in rows if r['closed_at']]\n    days = [r['days'] for r in closed]\n    return {'routes': rows, 'total': len(rows), 'closed': len(closed), 'open': len(rows) - len(closed), 'cars': cars,\n            'avg_days': round(sum(days) / len(days), 1) if days else None}",
+      "has_europort": true,
+      "has_route_type": true,
+      "has_set_route": true,
+      "known_repo_sha256": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5",
+      "live_sha256": "7f3a5603a1040163679d6960ddf2a00aca2e854dc027e7b3feec466ef53edf48",
+      "matches_repo_copy": false,
+      "mtime": "2026-12-27T09:02:14Z",
+      "path": "/home/Carix/ua_logistics.py",
+      "route_action": true
+    },
+    "ua_logistics_web.py": {
+      "bytes": 22085,
+      "constants": [
+        "STAFF_POST = ('pay', 'accept', 'form', 'gps', 'stage', 'ready', 'close', 'cancel', 'media_delete', 'route')"
+      ],
+      "found": true,
+      "full_source_redacted": "\"\"\"Кабинет логистики на сайте: /api/logistics/* (GE-UA-CRM-001, владелец 14.12; картинки 29, 31, 32, 48, 49, 50).\n\nWSGI-обёртка, как ua_auction_web: всё, что не /api/logistics/, идёт дальше на сайт без изменений.\nВход — тот же, что у «Мій кабінет» (cookie ua_auction, ua_auction_web.current_client / real_user).\nКлиент (вошедший клиент или управляющий «от лица» клиента):\n  GET  my                -> его машины, этапы, фото/видео, оплаты, уведомления\n  POST seen              -> уведомления прочитаны\n  POST order {car, vin, origin, dest, note} -> заявка на доставку\n  GET  media/<id>        -> фото/видео своей машины или своего маршрута\nВладелец и менеджеры сайта (role manager; видят одно и то же — владелец 12.11):\n  GET  board             -> рабочий стол: шаги 1–6, GPS, маршруты, счётчики «что сделать»\n  GET  stats?from=&to=   -> статистика за период\n  POST pay {id, part}    -> «✅ Подтвердить» оплату (half/full/second) — дата и время ставятся сами; первая — номер UA-…\n  POST accept {id}       -> этап 1 «Авто принято» (нужны фото и видео)\n  POST form {ids}        -> «🔓 Сформировать» маршрут из первых по очереди машин\n  POST gps {id, number}  -> «📎 Прикрепить» номер GPS\n  POST stage {id, stage} -> «✅ Этап N выполнен» (2–8)\n  POST ready {id}        -> этап 9 по машине: «Готово к выдаче» / «Готово к отправке в Киев»\n  POST close {id}        -> «🔒 Закрыть маршрут»\n  POST cancel {id}       -> убрать заявку без оплаты\n  POST media_delete {id} -> ✕ убрать фото/видео\n  POST upload?order=|container=&stage=&kind=&label= (тело — сам файл) -> фото/видео этапа\nПосле каждого шага клиенту — уведомление в кабинет и в его Telegram-группу (бот @UA_artcompany_LLC_bot, украинский —\nправило 24). Название торговой компании клиенту не показывается (владелец 14.12). Только стандартная библиотека.\n\"\"\"\nimport json\nimport mimetypes\nfrom pathlib import Path\nimport secrets\nimport urllib.parse\nimport urllib.request\n\nimport ua_logistics as store\n\nPREFIX = '/api/logistics/'\nORIGIN = 'https://www.uaart.com.ua'\nMEDIA = Path('/home/Carix/logistics/media')\nTOKEN  = <redacted>\nPAGE = 'https://www.uaart.com.ua/video/logistika.html'\nMAX_JSON = 8192\nLIMITS = {'photo': 15 * 1024 * 1024, 'video': 60 * 1024 * 1024}\nTG_VIDEO = 20 * 1024 * 1024  # в Telegram — видео до 20 МБ (отправка идёт во время нажатия: на хостинге нет фоновых\n# потоков в веб-приложении); любое видео — в кабинете\n# допустимые файлы: начало файла -> (вид, расширение)\nMAGIC = ((b'\\xff\\xd8\\xff', 'photo', 'jpg'), (b'\\x89PNG', 'photo', 'png'))\nSTAFF_POST = ('pay', 'accept', 'form', 'gps', 'stage', 'ready', 'close', 'cancel', 'media_delete', 'route')\nDEST_UK = {'odesa': 'Одеса', 'kyiv': 'Київ'}\nSTAGES_UK = ('Прийняли авто', 'Завантаження в контейнер, Поті', 'Поті → Батумі', 'Пором Батумі → Варна',\n             'Варна: вивантаження, завантаження на контейнеровоз', 'Варна → Одеса', 'Митниця, Одеса',\n             'Вивантаження на спецмайданчику', 'Розкриття контейнера')\nICONS = {2: '📦', 3: '🚛', 4: '⛴', 5: '🏗', 6: '🚢', 7: '🛃', 8: '🅿', 9: '📭'}\n\n\ndef _sniff(head):\n    for magic, kind, ext in MAGIC:\n        if head.startswith(magic):\n            return kind, ext\n    if head[:4] == b'RIFF' and head[8:12] == b'WEBP':\n        return 'photo', 'webp'\n    if head[4:8] == b'ftyp':\n        brand = head[8:12]\n        if brand in (b'heic', b'heix', b'mif1', b'heim', b'heis'):\n            return 'photo', 'heic'\n        return 'video', 'mov' if brand == b'qt  ' else 'mp4'\n    return None, None\n\n\n# ── Telegram ────────────────────────────────────────────────────────────────────────────────────────────────────────\ndef _chat(phone):\n    try:\n        import ua_lot_alerts as alerts\n        contact = alerts.contact_of(phone)\n    except Exception:\n        return None\n    return (contact.get('logistics_group') or contact.get('chat_id')) if contact else None\n\n\ndef _multipart(fields, files):\n    boundary  = <redacted>\n    parts = []\n    for name, value in fields.items():\n        parts.append(('--%s\\r\\nContent-Disposition: form-data; name=\"%s\"\\r\\n\\r\\n%s\\r\\n' % (boundary, name, value)).encode())\n    for name, path in files.items():\n        mime = mimetypes.guess_type(str(path))[0] or 'application/octet-stream'\n        parts.append(('--%s\\r\\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\\r\\nContent-Type: %s\\r\\n\\r\\n'\n                      % (boundary, name, Path(path).name, mime)).encode() + Path(path).read_bytes() + b'\\r\\n')\n    parts.append(('--%s--\\r\\n' % boundary).encode())\n    return b''.join(parts), 'multipart/form-data; boundary=' + boundary\n\n\ndef _bot(method, fields, files = <redacted>\n    token  = <redacted>\n    url  = <redacted>\n    if files:\n        body, kind = _multipart(fields, files)\n    else:\n        body, kind = urllib.parse.urlencode(fields).encode(), '<redacted>'\n    request = urllib.request.Request(url, data=body, headers={'Content-Type': kind})\n    with urllib.request.urlopen(request, timeout=30) as response:\n        return json.loads(response.read().decode('utf-8', errors='replace')).get('ok')\n\n\ndef telegram(phone, text, media_ids=(), send=None):\n    \"\"\"Текст и фото/видео этапа — в Telegram-группу клиента. Нет группы или ошибка — только в кабинете.\"\"\"\n    send = send or _bot\n    chat = _chat(phone)\n    if chat is None:\n        return False\n    try:\n        send('sendMessage', {'chat_id': str(chat), 'text': text + '\\n\\n🔎 Кабінет логістики: ' + PAGE,\n                             'disable_web_page_preview': 'true'})\n        items = [store.media(i) for i in media_ids]\n        photos = [m for m in items if m and m['kind'] == 'photo' and m['file'].endswith(('.jpg', '.png', '.webp'))][:10]\n        if len(photos) == 1:\n            send('sendPhoto', {'chat_id': str(chat)}, {'photo': MEDIA / photos[0]['file']})\n        elif photos:\n            files = {'p%d' % n: MEDIA / m['file'] for n, m in enumerate(photos)}\n            group = [{'type': 'photo', 'media': 'attach://p%d' % n} for n in range(len(photos))]\n            send('sendMediaGroup', {'chat_id': str(chat), 'media': json.dumps(group)}, files)\n        for item in items:\n            if item and item['kind'] == 'video' and item['size'] <= TG_VIDEO:\n                send('sendVideo', {'chat_id': str(chat), 'supports_streaming': 'true'}, {'video': MEDIA / item['file']})\n        return True\n    except Exception:\n        return False\n\n\ndef _car(order):\n    return '%s · %s' % (order['car'], store.route_label(order['route_no'])) if order['route_no'] else order['car']\n\n\ndef text_uk(kind, args):\n    \"\"\"Тексты для Telegram-группы клиента (украинский, правило 24).\"\"\"\n    if kind == 'created':\n        return ('Вітаємо, %s! Вашу заявку на мультимодальну доставку авто з Грузії в Україну створено.\\n🚗 %s · VIN …%s\\n'\n                '📍 %s → %s\\nЩо далі: погодьте суму та спосіб оплати з менеджером.'\n                % (args['name'], args['car'], args['vin'][-6:], args['origin_uk'], DEST_UK[args['dest']]))\n    if kind == 'paid':\n        return ('💳 Оплату отримано · ваш номер маршруту %s\\n%s · VIN …%s\\nОплачено %s $ з %s $.\\n'\n                'Номер присвоєно за порядком оплати — за ним ви відстежуєте авто від А до Я.\\nНаступний крок: приймання авто.'\n                % (args['route'], args['car'], args['vin'][-6:], args['paid'], args['price']))\n    if kind == 'paid2':\n        return '💳 Оплату отримано: друга половина %s $ · %s · %s.\\nОплачено повністю.' % (args['amount'], args['car'], args['route'])\n    if kind == 'accepted':\n        return '✅ %s · %s — авто прийнято. Фото і відео — нижче та в кабінеті.' % (args['car'], args['route'])\n    if kind == 'stage':\n        gps = ' (за GPS)' if args.get('via') == 'gps' else ''\n        return '%s %s · %s — етап %d «%s» пройдено%s.' % (ICONS.get(args['stage'], '✅'), args['car'], args['route'],\n                                                          args['stage'], STAGES_UK[args['stage'] - 1], gps)\n    if kind == 'ready':\n        if args['dest'] == 'kyiv':\n            return ('🚚 %s · %s — контейнер розкрито, авто готове до відправки в Київ.\\n'\n                    'Доставка в Київ — за погодженням адреси з вами.' % (args['car'], args['route']))\n        return '✅ %s · %s — контейнер розкрито, авто готове до видачі.' % (args['car'], args['route'])\n    if kind == 'route':\n        return '🧭 %s — маршрут оновлено: %s.' % (args['car'], args['route_line'])\n    return ''\n\n\nORIGIN_UK = {'Поти': 'Поті', 'Батуми': 'Батумі', 'Рустави': 'Руставі'}\n\n\ndef _event(order, kind, args, media_ids=(), send=None):\n    \"\"\"Уведомление клиенту: в кабинет и в его Telegram-группу (сразу, во время нажатия).\"\"\"\n    args = dict(args, car=order['car'], route=store.route_label(order['route_no']), vin=order['vin'], dest=order['dest'],\n                name=(order['name'] or '').split(' ')[0], origin_uk=ORIGIN_UK.get(order['origin'], order['origin']))\n    store.notify(order['phone'], order['id'], kind, args)\n    text = text_uk(kind, args)\n    telegram(order['phone'], text, tuple(media_ids), send)\n\n\n# ── действия ────────────────────────────────────────────────────────────────────────────────────────────────────────\ndef _stage_media(order=None, container=None, stage=1):\n    view = store.staff_view()\n    if order is not None:\n        found = next((o for o in view['orders'] if o['id'] == order), None)\n        return [m['id'] for m in (found or {}).get('media', []) if m['stage'] == stage]\n    found = next((c for c in view['containers'] if c['id'] == container), None)\n    return [m['id'] for m in (found or {}).get('media', []) if m['stage'] == stage]\n\n\ndef _route_line(order):\n    \"\"\"Собранный маршрут: тип · порт Грузии → європорт → напрямок (для картки й повідомлення).\"\"\"\n    ge = ORIGIN_UK.get(order['origin'], order['origin'])\n    return '%s · %s → %s → %s' % (order.get('route_type') or '', ge, order.get('europort') or '', DEST_UK[order['dest']])\n\n\ndef staff_action(action, data, user, send=None):\n    by = user['phone']\n    if action == 'pay':\n        before = store.order(data['id'])\n        result = store.confirm_payment(data['id'], str(data.get('part')), by)\n        after = store.order(data['id'])\n        if before['route_no'] is None:\n            _event(after, 'paid', {'paid': result['amount'], 'price': after['price'], 'at': result['at']},\n                   send=send)\n        else:\n            _event(after, 'paid2', {'amount': result['amount'], 'at': result['at']}, send=send)\n        return result\n    if action == 'accept':\n        store.accept_car(data['id'], by)\n        order = store.order(data['id'])\n        _event(order, 'accepted', {}, _stage_media(order=order['id'], stage=1), send=send)\n        return {'ok': True}\n    if action == 'form':\n        ids = data.get('ids')\n        if not isinstance(ids, list):\n            raise store.Refused('seats')\n        return {'container': store.form_container(ids, by)}\n    if action == 'gps':\n        store.attach_gps(data['id'], data.get('number'))\n        return {'ok': True}\n    if action == 'stage':\n        stage = int(data['stage'])\n        at = store.stage_done(data['id'], stage, by)\n        media_ids = _stage_media(container=int(data['id']), stage=stage)\n        for order in store.clients_of_container(data['id']):\n            _event(order, 'stage', {'stage': stage, 'via': 'hand', 'at': at}, media_ids, send=send)\n        return {'at': at}\n    if action == 'ready':\n        store.car_ready(data['id'], by)\n        order = store.order(data['id'])\n        _event(order, 'ready', {}, _stage_media(order=order['id'], stage=9), send=send)\n        return {'ok': True}\n    if action == 'close':\n        store.close_route(data['id'], by)\n        return {'ok': True}\n    if action == 'cancel':\n        store.cancel_order(data['id'])\n        return {'ok': True}\n    if action == 'media_delete':\n        item = store.delete_media(data['id'])\n        try:\n            (MEDIA / item['file']).unlink()\n        except OSError:\n            pass\n        return {'ok': True}\n    if action == 'route':\n        order = store.set_route(data['id'], data, by)\n        line = _route_line(order)\n        _event(order, 'route', {'route_line': line}, send=send)\n        return {'ok': True, 'route_line': line}\n    raise store.Refused('not_found')\n\n\ndef save_upload(stream, length, query, user, folder=None):\n    \"\"\"Фото/видео этапа: тело — файл; вид определяется по началу файла, не по имени.\"\"\"\n    folder = Path(folder or MEDIA)\n    stage = int(query.get('stage', ['0'])[0])\n    order = query.get('order', [None])[0]\n    container = query.get('container', [None])[0]\n    label = query.get('label', [''])[0]\n    head = stream.read(min(length, 16))\n    kind, ext = _sniff(head)\n    if kind is None or length > LIMITS[kind]:\n        raise store.Refused('file')\n    folder.mkdir(mode=0o700, parents=True, exist_ok=True)\n    name  = <redacted>\n    target = folder / name\n    left = length - len(head)\n    with open(target, 'xb') as handle:\n        handle.write(head)\n        while left > 0:\n            chunk = stream.read(min(left, 1 << 20))\n            if not chunk:\n                break\n            handle.write(chunk)\n            left -= len(chunk)\n    if left:\n        target.unlink()\n        raise store.Refused('file')\n    try:\n        media_id = store.add_media(stage, kind, label, name, length, mimetypes.guess_type(name)[0] or '', user['phone'],\n                                   order_id=int(order) if order else None,\n                                   container_id=int(container) if container else None)\n    except Exception:\n        target.unlink()\n        raise\n    return {'id': media_id, 'kind': kind}\n\n\nclass LogisticsApp:\n    def __init__(self, application, key_path=None):\n        self.application, self.key_path = application, key_path\n\n    def __call__(self, environ, start_response):\n        path = environ.get('PATH_INFO', '')\n        if not path.startswith(PREFIX):\n            return self.application(environ, start_response)\n        action = path[len(PREFIX):]\n        if action.startswith('media/') and environ.get('REQUEST_METHOD') == 'GET':\n            return self.file(action[len('media/'):], environ, start_response)\n        try:\n            status, body = self.handle(action, environ)\n        except store.Refused as refused:\n            status, body = '409 Conflict', {'error': str(refused)}\n        except (KeyError, ValueError, TypeError):\n            status, body = '400 Bad Request', {'error': 'request'}\n        data = json.dumps(body, ensure_ascii=False).encode('utf-8')\n        start_response(status, [('Content-Type', 'application/json; charset=utf-8'), ('Cache-Control', 'no-store'),\n                                ('Content-Length', str(len(data)))])\n        return [data]\n\n    def users(self, environ):\n        import ua_auction_web as site\n        key = site._key(self.key_path)\n        return site.current_client(environ, key), site.real_user(environ, key)\n\n    def handle(self, action, environ):\n        method = environ.get('REQUEST_METHOD', 'GET')\n        client, real = self.users(environ)\n        if client is None:\n            return '401 Unauthorized', {'error': 'login'}\n        import ua_site_roles as _roles\n        staff = (real is not None and real.get('role') == 'manager') or (client is not None and _roles.is_admin(client['phone']))\n        if method == 'GET':\n            if action == 'my':\n                return '200 OK', dict(store.client_view(client['phone']), staff=staff, name=_full_name(client, True),\n                                      phone=_masked(client['phone']))\n            if action == 'board' and staff:\n                return '200 OK', store.staff_view()\n            if action == 'stats' and staff:\n                query = urllib.parse.parse_qs(environ.get('QUERY_STRING', ''))\n                return '200 OK', store.stats(query['from'][0][:10], query['to'][0][:10])\n            return '404 Not Found', {'error': 'not_found'}\n        if method != 'POST' or environ.get('HTTP_ORIGIN') != ORIGIN:\n            return '403 Forbidden', {'error': 'origin'}\n        if action == 'upload':\n            if not staff:\n                return '403 Forbidden', {'error': 'staff'}\n            query = urllib.parse.parse_qs(environ.get('QUERY_STRING', ''))\n            length = int(environ.get('CONTENT_LENGTH') or 0)\n            return '200 OK', save_upload(environ['wsgi.input'], length, query, (real or client))\n        if not environ.get('CONTENT_TYPE', '').startswith('application/json'):\n            return '403 Forbidden', {'error': 'origin'}\n        length = int(environ.get('CONTENT_LENGTH') or 0)\n        if not 0 < length <= MAX_JSON:\n            raise ValueError\n        data = json.loads(environ['wsgi.input'].read(length))\n        if not isinstance(data, dict):\n            raise ValueError\n        if action == 'seen':\n            store.mark_seen(client['phone'])\n            return '200 OK', {'ok': True}\n        if action == 'order':\n            if client.get('role') == 'manager':\n                return '403 Forbidden', {'error': 'client'}\n            order_id = store.create_order(client['phone'], _full_name(client), data, (real or client)['phone'])\n            _event(store.order(order_id), 'created', {})\n            return '200 OK', {'id': order_id}\n        if action in STAFF_POST:\n            if not staff:\n                return '403 Forbidden', {'error': 'staff'}\n            if action == 'pay' and not _roles.is_owner((real or client)['phone']):\n                return '403 Forbidden', {'error': 'owner_only'}\n            return '200 OK', staff_action(action, data, (real or client))\n        return '404 Not Found', {'error': 'not_found'}\n\n    def file(self, media_id, environ, start_response):\n        client, real = self.users(environ)\n        item = store.media(media_id) if media_id.isdigit() else None\n        import ua_site_roles as _roles\n        staff = (real is not None and real.get('role') == 'manager') or (client is not None and _roles.is_admin(client['phone']))\n        if item is None or client is None or not (staff or store.may_see_media(client['phone'], item)):\n            start_response('404 Not Found', [('Content-Type', 'text/plain'), ('Content-Length', '0')])\n            return [b'']\n        path = MEDIA / item['file']\n        start_response('200 OK', [('Content-Type', item['mime'] or 'application/octet-stream'),\n                                  ('Cache-Control', 'private, max-age = <redacted>\n                                  ('X-Content-Type-Options', 'nosniff')])\n        return _chunks(path)\n\n\ndef _chunks(path):\n    with open(path, 'rb') as handle:\n        while True:\n            chunk = handle.read(1 << 20)\n            if not chunk:\n                return\n            yield chunk\n\n\ndef _full_name(client, surname_first=False):\n    keys = ('surname', 'name') if surname_first else ('name', 'surname')\n    return ' '.join(str(client.get(k) or '') for k in keys).strip()\n\n\ndef _masked(phone):\n    \"\"\"«+380…055», как на картинке 29; логин-имя без цифр — пусто.\"\"\"\n    digits = ''.join(ch for ch in str(phone) if ch.isdigit())\n    return '+%s…%s' % (digits[:3], digits[-3:]) if len(digits) >= 9 else ''\n\n\ndef mount(application):\n    \"\"\"Сайт с кабинетом логистики впереди (подключается в ua_order/host.py изолированно).\"\"\"\n    return LogisticsApp(application)",
+      "has_europort": true,
+      "has_route_type": true,
+      "has_set_route": false,
+      "known_repo_sha256": "716a367312621c8521cd41552229d6860b888b98f2eec755f07144f77047fe95",
+      "live_sha256": "c5f0751a5508ea6900c0a7f2b9ac4f8ec65874de948cf1cbdf1118894d3e1739",
+      "matches_repo_copy": false,
+      "mtime": "2026-12-27T09:02:14Z",
+      "path": "/home/Carix/ua_logistics_web.py",
+      "route_action": true
+    }
+  },
+  "now": "2026-12-27T16:35:58Z",
+  "orders_count": 1,
+  "orders_has_europort": false,
+  "orders_has_route_type": false,
+  "payments_count": 1,
+  "remote_write_count": 0,
+  "run_id": "52138120046",
+  "safe_to_stop": true,
+  "schema": {
+    "containers": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "formed_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "formed_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": "''",
+        "name": "gps",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "gps_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "closed_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "closed_by",
+        "notnull": 0,
+        "type": "TEXT"
+      }
+    ],
+    "orders": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "phone",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": "''",
+        "name": "name",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "car",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "vin",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "origin",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "dest",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "price",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": "''",
+        "name": "note",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "created_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "created_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "route_no",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "container_id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "accepted_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "accepted_by",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ready_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ready_by",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "cancelled_at",
+        "notnull": 0,
+        "type": "TEXT"
+      }
+    ],
+    "payments": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "order_id",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "amount",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "part",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "confirmed_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "confirmed_by",
+        "notnull": 1,
+        "type": "TEXT"
+      }
+    ],
+    "stages": [
+      {
+        "default": null,
+        "name": "container_id",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "stage",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "done_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "done_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "via",
+        "notnull": 1,
+        "type": "TEXT"
+      }
+    ]
+  },
+  "status": "PASS",
+  "task_id": "LOGISTSRC-20261227-R4",
+  "user_version": 0
+}
