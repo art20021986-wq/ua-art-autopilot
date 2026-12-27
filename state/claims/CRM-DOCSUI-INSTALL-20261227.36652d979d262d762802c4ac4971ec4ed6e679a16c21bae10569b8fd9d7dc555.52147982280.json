@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "b7c6eb8c1bac6d0a70644f3ebc34fa36746996b7ad522bbc10d7da77fd40002e",
   "autostart_source_commit": "6cc7c69d1c96dad663310d3beda5f2cffb26e692",
   "created_at": "2026-12-27T17:54:55Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "3c83155023c5c843e30d9ed07f79b03d150c1f04d3f1ddd97b1e2e008169b978",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T17:54:55Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-27T17:56:55Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52147982280",
     "task_id": "CRM-DOCSUI-INSTALL-20261227",
     "task_sha256": "36652d979d262d762802c4ac4971ec4ed6e679a16c21bae10569b8fd9d7dc555"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 227.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 216.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 227.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52147982280-36652d979d262d76",
+  "production_transaction_path": "state/transactions/CRM-DOCSUI-INSTALL-20261227.36652d979d262d762802c4ac4971ec4ed6e679a16c21bae10569b8fd9d7dc555.52147982280.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-6e7fe79a1d6f81c9-cfde714cecb66516",
   "receipt_path": "state/receipts/CRM-DOCSUI-INSTALL-20261227.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "a613970f4f2530133b43e63928e37de0add2ed4f",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 554.676,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-DOCSUI-INSTALL-20261227.json",
+    "evidence_sha256": "631313950dedd384caaf1e5daf925422ceea14adbfe6bcec4d175b1820dd3a14",
+    "free_bytes": 16473259520,
+    "heavy": true,
+    "measured_at": "2026-12-27T17:47:37.720384+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 52.93354422857143
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-27T17:54:55Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "7fcb1776b9ac70667aa90d7a0ff99242985bf4044e3335f312a6c02d9109c5f9",
+    "file_sha256": {
+      "cloud/crm_docsui_001/candidate_builder.py": "07189fb12256f5c4d61ac3094d0bbff3ca1b56b5854b9a495ee101f5ecacf6ff",
+      "cloud/crm_docsui_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_docsui_001/deployment_bootstrap.py": "433a14e4350a24a91b0729a01dd223257ad53187341051c706aba7b6d42f40d2",
+      "cloud/crm_docsui_001/deployment_remote.py": "181b160bf1eb34730c352a67d02adbf552960f0e2ee31808ec3662fcc55493a9",
+      "cloud/crm_docsui_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_docsui_001/deployment_transport.py": "a904c39312e53890906ca81ed7896cf93041f8eb19df2a676752a38bebeb8402",
+      "cloud/crm_docsui_001/make_release.py": "cf92007740c9d92586f62c26d8cb0e17c887827f71a4326cc22b34519fdb7e24",
+      "cloud/crm_docsui_001/release_constants.py": "6dd78f1a0be817da14f1c095eb3a548f08e8085162f87e34ba1c1f866c8b6363",
+      "cloud/crm_docsui_001/test_deployment.py": "f13814a03296fa9259a62994f8a73c25a46885eed54afb1ac96a201959fede73"
+    }
+  },
+  "updated_at": "2026-12-27T17:56:55Z"
 }
