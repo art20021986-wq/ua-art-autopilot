@@ -1,0 +1,18 @@
+{
+  "task_id": "CRM-ROUTE-INSTALL-20261227-R3",
+  "run_id": "52071250655",
+  "request_sha256": "2e3707837c877067b134f63861b08e984b19db31ea76e579ba5379b84847c689",
+  "action": "EMERGENCY_HALT lifted (owner-approved)",
+  "owner_approval": "Да (2026-12-27) — снять защитный стоп, read-only проверить чистоту, заново поставить редактор маршрута с исправлением",
+  "halt_blob_removed": "0c65f230cc9dc6087d44042d85b996f1a36374d4",
+  "why_failed": "controller_production -> REMOTE_INSTALL:DeploymentError:CRM_DB_CHANGED (fail-safe BEFORE write, no clobber); then rollback_execute -> REMOTE_ROLLBACK:DeploymentError:SITE_PAGE_CHANGED (fail-safe refused). Both were FALSE collateral invariants: byte-identity on live self-regenerating artifacts (crm.db written by leads/counters; video/*.html rewritten by ua_site_counters/ua_public_freshness), NOT a broken write. The patch touches neither.",
+  "root_cause_fixed_on_main": ["c89d02fc (collateral byte->integrity for live pages/crm.db)", "cbc5416c (money-semantic logistics.db invariant + stronger crm.db integrity)"],
+  "coordinator_review": "backstop session_012KEXaZx6gDbXtgCqsfJVf5 reviewed both diffs line-by-line and APPROVED; all 6 safety conditions met; protection not weakened (code strictly byte-identical, money by semantics, DB-corruption guarded).",
+  "live_state_at_lift": {
+    "site": "index/logistika/logistika_work = 200; api/logistics = 401 (normal)",
+    "modules_expected_original": {"ua_logistics.py": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5", "ua_logistics_web.py": "cb2c6ac2173c7f5dca54d432cde3b61ccb1ce090766d774ab2ef150ae70ddfb9"},
+    "note": "install except-handler restores modules on apply failure; rollback refused only on a false page-drift guard AFTER that. Live modules EXPECTED original; CONFIRMED read-only by LOGISTSRC probe immediately after this lift, BEFORE any write."
+  },
+  "next_steps": ["read-only LOGISTSRC baseline confirms live modules == original + SCHEMA + payments", "reconcile R3 claim/transaction lock", "fresh preview R4", "install R3 with integrity fix"],
+  "protections": "backup/rollback/health-check/transaction-watchdog NEVER disabled"
+}
