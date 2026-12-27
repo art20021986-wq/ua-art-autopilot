@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROUTE-INSTALL-20261227-R3.2e3707837c877067b134f63861b08e984b19db31ea76e579ba5379b84847c689.json",
+  "autostart_ledger_sha256": "85b944e68f54deda26f951510d535680ac51086413c4f0b860c2529f2628e6ec",
+  "autostart_source_commit": "6d84245371e0f84ad1edf1fd099a7d84296611ad",
+  "created_at": "2026-12-27T06:53:36Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-27T06:53:36Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52071250655",
+    "task_id": "CRM-ROUTE-INSTALL-20261227-R3",
+    "task_sha256": "2e3707837c877067b134f63861b08e984b19db31ea76e579ba5379b84847c689"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-1709bac501a0b722-486b97f4b3452dad",
+  "receipt_path": "state/receipts/CRM-ROUTE-INSTALL-20261227-R3.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-ROUTE-INSTALL-20261227-R3.json",
+  "request_sha256": "2e3707837c877067b134f63861b08e984b19db31ea76e579ba5379b84847c689",
+  "resource_locks": [
+    "PATH_SCOPE:1709bac501a0b722"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "246edb8ff817cd844ae513dc57a56c3d0281ca60",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-27T06:53:36Z"
+}
