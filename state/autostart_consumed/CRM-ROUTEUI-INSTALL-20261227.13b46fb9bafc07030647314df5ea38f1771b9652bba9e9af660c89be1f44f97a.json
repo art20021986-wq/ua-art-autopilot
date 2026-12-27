@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-27T09:59:12Z",
+  "created_at": "2026-12-27T09:57:18Z",
+  "expires_at": "2026-12-27T11:47:18Z",
+  "launch_path": "tasks/launch/AUTO-CRM-ROUTEUI-INSTALL-20261227-20261227T095718Z.json",
+  "launch_sha256": "a64f812b75efcc6747dd42d626d30f0ab2316a1fa5f2fa69d1dad40c96b68113",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-routeui-install-20261227-20261227t095718z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-routeui-install-20261227-20261227t095718z.json",
+  "nonce_reservation_sha256": "714afb63564c1eaa8adf68b852d2f5d63ca7137cf0569f809ec6e7369d8d5cf6",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-ROUTEUI-INSTALL-20261227.production.json",
+  "production_approval_sha256": "c3ebfc45fd32cfb5bb3e8f8f7a6548e0db33e24497f77d481100111d4b8e8991",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-ROUTEUI-INSTALL-20261227.json",
+  "request_sha256": "13b46fb9bafc07030647314df5ea38f1771b9652bba9e9af660c89be1f44f97a",
+  "request_subject_sha256": "2e00647407f63ddd114692eb5a2f98ccd9c345b0295cffc766b0110e8b01cb74",
+  "run_id": "52091441497",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "d06082fd2b56aa4aab8412aab69368283e297deb",
+  "status": "CONSUMED",
+  "task_id": "CRM-ROUTEUI-INSTALL-20261227"
+}
