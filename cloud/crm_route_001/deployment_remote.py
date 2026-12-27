@@ -1,0 +1,475 @@
+"""CRM-ROUTE remote (host-side) — add the route editor to the logistics backend by two surgical, anchor-based patches.
+
+Two live modules are replaced in place, each verified against its before-sha at the write boundary (candidate_builder
+aborts on any drift or an already-patched module):
+  • ua_logistics.py  (store): ROUTE_TYPES/EUROPORTS, two additive nullable columns + an idempotent race-safe lazy
+    migration in _connect, set_route();
+  • ua_logistics_web.py (web): STAFF_POST+'route', a 'route' branch in staff_action, _route_line(), text_uk 'route'.
+
+The additive DB migration (ALTER TABLE orders ADD COLUMN route_type/europort, DEFAULT '') runs lazily on the first
+_connect after the webapp reload. It was proven on a COPY of the live DB (dry-run LOGISTMIG-20261227: idempotent, every
+order's paid total byte-equal, counts and old columns intact). Because the migration is purely additive, a rollback
+restores ONLY the two module files, NOT logistics.db: overwriting the live DB would lose any order/payment created
+after the deploy, and the old code simply ignores the two extra columns. A byte snapshot of logistics.db is still taken
+before the deploy (sha recorded) for manual recovery if ever needed.
+
+Everything else stays byte-identical: public pages, crm.db and all other protected modules. Done the production way:
+backup (both modules + DB snapshot) -> bot pause + writer-exclusion -> apply both -> verify -> webapp reload
+(controller) -> bot resume, with a full module rollback. No money-model change (that is step 3).
+"""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import resource
+import shutil
+import stat
+import subprocess
+import time
+
+from deployment_transport import canonical, sha
+import candidate_builder
+
+ROOT = Path('/home/Carix')
+HERE = Path(__file__).resolve().parent
+MODULES = candidate_builder.TARGETS                       # ('ua_logistics.py', 'ua_logistics_web.py')
+LOGDB = ROOT / 'logistics' / 'logistics.db'
+QUOTA_BYTES = 35 * 10**9
+PAGE_DIRS = ('video', 'site')
+STAGING = '.route-'
+# Modules that must stay byte-identical (everything the release relies on but does NOT change). The two TARGET modules
+# are excluded — they are the files replaced.
+PROTECTED_MODULES = (
+    'start_safe.py', 'run_all.py', 'team_bot.py', 'lead_bot.py', 'db.py',
+    'ua_lot_alerts.py', 'ua_lot_alerts_bot.py', 'ua_lot_alerts_telegram.py',
+    'stranica.py', 'master_card.py', 'cars_schema.py', 'catalog_design_guard.py',
+    'publication_fence.py', 'ua_public_freshness.py', 'ua_site_counters.py', 'ua_auction_web.py',
+    'ua_site_roles.py', 'ua_site_managers.py',
+)
+# marker proving each patched module is present after the patch
+MARKERS = {'ua_logistics.py': candidate_builder.STORE_MARKER, 'ua_logistics_web.py': candidate_builder.WEB_MARKER}
+
+
+class DeploymentError(RuntimeError):
+    pass
+
+
+def read(path):
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size > 64 * 1024 * 1024:
+        raise DeploymentError('UNSAFE_FILE:' + path.name)
+    if path.resolve() != path:
+        raise DeploymentError('NONCANONICAL_PATH')
+    return path.read_bytes()
+
+
+def atomic(path, value, mode=0o600):
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    descriptor, name = __import__('tempfile').mkstemp(dir=path.parent, prefix=STAGING)
+    temporary = Path(name)
+    try:
+        with os.fdopen(descriptor, 'wb') as handle:
+            handle.write(value)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temporary, mode)
+        os.replace(temporary, path)
+        directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(directory)
+        finally:
+            os.close(directory)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def pages_snapshot():
+    out = {}
+    for folder in PAGE_DIRS:
+        base = ROOT / folder
+        if base.is_dir():
+            for path in sorted(base.glob('*.html')):
+                out[str(path.relative_to(ROOT))] = sha(read(path))
+    return out
+
+
+def crm_sha():
+    path = ROOT / 'crm.db'
+    return sha(read(path)) if path.exists() else ''
+
+
+def protected_snapshot():
+    out = {}
+    for name in PROTECTED_MODULES:
+        path = ROOT / name
+        if path.exists():
+            out[name] = sha(read(path))
+    return out
+
+
+def logistics_db_sha():
+    return sha(read(LOGDB)) if LOGDB.exists() else ''
+
+
+def module_mode(name):
+    return stat.S_IMODE((ROOT / name).stat().st_mode)
+
+
+def live_bytes(name):
+    return read(ROOT / name)
+
+
+def patched_all(sources):
+    """candidate_builder confirms the exact anchors for every module and returns {name: patched bytes} (or aborts)."""
+    return candidate_builder.build(sources)
+
+
+def live_sources():
+    return {name: live_bytes(name) for name in MODULES}
+
+
+def restore_modules(directory):
+    for name in MODULES:
+        payload = read(directory / ('module-before-' + name))
+        atomic(ROOT / name, payload, module_mode(name))
+        if sha(read(ROOT / name)) != sha(payload):
+            raise DeploymentError('MODULE_RESTORE_READBACK:' + name)
+
+
+def prepare(directory):
+    """Build the stable plan from each live module's before/after sha."""
+    directory.mkdir(parents=True, exist_ok=False, mode=0o700)
+    sources = live_sources()
+    patched = patched_all(sources)                      # confirms anchors; raises on drift / already-patched
+    modules = {}
+    for name in MODULES:
+        compile(patched[name], name, 'exec')
+        if sha(patched[name]) == sha(sources[name]):
+            raise DeploymentError('MODULE_NO_CHANGE:' + name)
+        modules[name] = {'before_sha256': sha(sources[name]), 'after_sha256': sha(patched[name]),
+                         'mode': module_mode(name)}
+    plan = {'schema_version': 'CRM-ROUTE-INSTALL-1', 'modules': modules,
+            'protected': protected_snapshot(), 'logistics_db_before_sha256': logistics_db_sha(),
+            'crm_write': False, 'site_write': True, 'alerts_write': False,
+            'scope': "CRM-ROUTE: add the route editor — patch ua_logistics.py (ROUTE_TYPES/EUROPORTS, additive "
+                     "race-safe lazy migration adding orders.route_type/europort, set_route) and ua_logistics_web.py "
+                     "(STAFF_POST+'route', staff_action 'route' branch -> store.set_route + client _event, _route_line, "
+                     "text_uk 'route'). Additive DB migration proven on a copy; rollback restores the two modules only "
+                     "(logistics.db is snapshotted, never auto-overwritten). No money model, no crm.db, no public page."}
+    atomic(directory / 'plan.json', canonical(plan))
+    return plan
+
+
+def smoke(directory):
+    """Preview proof, writing NOTHING: confirm BOTH live modules are patchable on throwaway shadows (each marker lands
+    exactly once, each still compiles), and report before/after shas and the current logistics.db schema state."""
+    sources = live_sources()
+    patched = patched_all(sources)
+    out = {'modules': {}, 'logistics_db_present': LOGDB.exists()}
+    ok = True
+    for name in MODULES:
+        compile(patched[name], name, 'exec')
+        marker = MARKERS[name].encode('utf-8')
+        patchable = (patched[name].count(marker) == 1 and marker not in sources[name]
+                     and sha(patched[name]) != sha(sources[name]))
+        before = sources[name].decode('utf-8').splitlines()
+        after = patched[name].decode('utf-8').splitlines()
+        out['modules'][name] = {'patchable': bool(patchable), 'before_sha256': sha(sources[name]),
+                                'after_sha256': sha(patched[name]), 'added_lines': len(after) - len(before)}
+        ok = ok and patchable
+    # read-only schema state of the live orders table (does route_type/europort already exist?)
+    try:
+        import sqlite3
+        connection = sqlite3.connect('file:%s?mode=ro' % LOGDB, uri=True, timeout=10)
+        try:
+            cols = {row[1] for row in connection.execute('PRAGMA table_info(orders)')}
+        finally:
+            connection.close()
+        out['orders_has_route_type'] = 'route_type' in cols
+        out['orders_has_europort'] = 'europort' in cols
+    except Exception as error:
+        out['schema_probe_error'] = type(error).__name__ + ':' + str(error)[:100]
+    if not ok:
+        raise DeploymentError('SMOKE_FAILED:' + json.dumps({n: v['patchable'] for n, v in out['modules'].items()}))
+    return out
+
+
+def account_used_bytes():
+    result = subprocess.run(['du', '-s', '-B1', str(ROOT), '/tmp'], capture_output=True, text=True,
+                            timeout=600, check=False)
+    sizes = [int(line.split('\t')[0]) for line in result.stdout.splitlines() if line.strip()]
+    vanished = all(line.endswith('No such file or directory') for line in result.stderr.strip().splitlines())
+    if (result.returncode != 0 and not (result.returncode == 1 and result.stderr.strip() and vanished)) or len(sizes) != 2:
+        raise DeploymentError('ACCOUNT_USAGE:' + result.stderr[-160:])
+    return sum(sizes)
+
+
+def storage_probe():
+    measured_at = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    used = account_used_bytes()
+    if used > QUOTA_BYTES:
+        raise DeploymentError('ACCOUNT_OVER_QUOTA')
+    shared = shutil.disk_usage(ROOT)
+    return {'target_environment': 'production', 'read_only': True, 'measured_at': measured_at,
+            'total_bytes': QUOTA_BYTES, 'used_bytes': used, 'free_bytes': QUOTA_BYTES - used,
+            'account_quota_measured': True,
+            'measurement_method': 'account quota: du -s -B1 /home/Carix /tmp against the 35.0 GB plan quota',
+            'shared_filesystem': {'total_bytes': shared.total, 'used_bytes': shared.used, 'free_bytes': shared.free,
+                                  'measurement_method': 'shutil.disk_usage(/home/Carix)'}}
+
+
+def load_backup(digest):
+    directory = HERE / 'backups' / digest
+    manifest = json.loads(read(directory / 'manifest.json'))
+    if sha(canonical(manifest)) != digest:
+        raise DeploymentError('BACKUP_HASH')
+    for name in MODULES:
+        if sha(read(directory / ('module-before-' + name))) != manifest['modules_before'][name]:
+            raise DeploymentError('MODULE_BACKUP_CHANGED:' + name)
+    plan = manifest['plan']
+    if sha(canonical(plan)) != manifest['plan_sha256']:
+        raise DeploymentError('BACKUP_PLAN_HASH')
+    return directory, manifest
+
+
+def backup(run_id, expected_plan):
+    workspace = HERE / 'runs' / run_id / 'backup-prepared'
+    plan = prepare(workspace)
+    if sha(canonical(plan)) != expected_plan:
+        raise DeploymentError('LIVE_PLAN_DRIFT')
+    modules_before = {}
+    for name in MODULES:
+        before = live_bytes(name)
+        if sha(before) != plan['modules'][name]['before_sha256']:
+            raise DeploymentError('MODULE_DRIFT_AT_BACKUP:' + name)
+        atomic(workspace / ('module-before-' + name), before, 0o600)
+        modules_before[name] = sha(before)
+    # byte snapshot of logistics.db for manual recovery (NOT auto-restored: the migration is additive)
+    db_sha = ''
+    if LOGDB.exists():
+        shutil.copy2(str(LOGDB), str(workspace / 'logistics-db-before'))
+        db_sha = sha((workspace / 'logistics-db-before').read_bytes())
+        if db_sha != plan['logistics_db_before_sha256']:
+            raise DeploymentError('LOGISTICS_DB_DRIFT_AT_BACKUP')
+    manifest = {'plan': plan, 'plan_sha256': expected_plan, 'run_id': run_id,
+                'modules_before': modules_before, 'logistics_db_before_sha256': db_sha,
+                'pages_before': pages_snapshot(), 'crm_sha256': crm_sha(), 'protected_before': protected_snapshot()}
+    digest = sha(canonical(manifest))
+    atomic(workspace / 'manifest.json', canonical(manifest))
+    target = HERE / 'backups' / digest
+    target.parent.mkdir(mode=0o700, exist_ok=True)
+    os.rename(workspace, target)
+    load_backup(digest)
+    return {'backup_manifest_sha256': digest, 'backup': str(target), 'plan_sha256': expected_plan,
+            'logistics_db_snapshot_sha256': db_sha}
+
+
+def no_bot_processes():
+    names = {'start_safe.py', 'run_all.py', 'team_bot.py', 'lead_bot.py'}
+    deadline = time.monotonic() + 30
+    while True:
+        found = []
+        for item in Path('/proc').glob('[0-9]*'):
+            try:
+                if item.stat().st_uid != os.getuid() or int(item.name) == os.getpid():
+                    continue
+                args = (item / 'cmdline').read_bytes().decode(errors='replace').split('\0')
+                if any(Path(arg).name in names for arg in args):
+                    found.append(item.name)
+            except (OSError, ValueError):
+                continue
+        if not found:
+            return
+        if time.monotonic() >= deadline:
+            raise DeploymentError('OLD_BOT_PROCESSES_REMAIN')
+        time.sleep(1)
+
+
+def no_collateral_change(pages_before, crm_before, protected_before):
+    if pages_snapshot() != pages_before:
+        raise DeploymentError('SITE_PAGE_CHANGED')
+    if crm_sha() != crm_before:
+        raise DeploymentError('CRM_DB_CHANGED')
+    if protected_snapshot() != protected_before:
+        raise DeploymentError('PROTECTED_MODULE_CHANGED')
+
+
+def apply_patch(plan):
+    """Write both patched modules after confirming each live file still matches the plan before-sha."""
+    current = live_sources()
+    for name in MODULES:
+        if sha(current[name]) != plan['modules'][name]['before_sha256']:
+            raise DeploymentError('MODULE_DRIFT_AT_WRITE:' + name)
+    patched = patched_all(current)
+    for name in MODULES:
+        if sha(patched[name]) != plan['modules'][name]['after_sha256']:
+            raise DeploymentError('MODULE_AFTER_MISMATCH:' + name)
+        compile(patched[name], name, 'exec')
+    for name in MODULES:
+        atomic(ROOT / name, patched[name], plan['modules'][name]['mode'])
+        if sha(read(ROOT / name)) != plan['modules'][name]['after_sha256']:
+            raise DeploymentError('MODULE_WRITE_READBACK:' + name)
+
+
+def _markers_present():
+    for name in MODULES:
+        if MARKERS[name].encode('utf-8') not in live_bytes(name):
+            return False
+    return True
+
+
+def lifecycle(mode, run_id, expected_plan, backup_sha):
+    """Bot-paused, writer-excluded apply/rollback with a persisted journal, so the transaction is ALWAYS closed and the
+    bot is always resumed. install: write both patched modules; on ANY failure restore both. rollback: restore both
+    modules (logistics.db is never auto-overwritten — the migration is additive). Pages, crm.db and protected modules
+    are proven byte-identical across the whole operation."""
+    from deployment_transport import API
+    directory, manifest = load_backup(backup_sha)
+    if manifest['plan_sha256'] != expected_plan or manifest['run_id'] != run_id:
+        raise DeploymentError('INSTALL_PLAN_IDENTITY')
+    plan = manifest['plan']
+    pages_before, crm_before = manifest['pages_before'], manifest['crm_sha256']
+    protected_before = manifest['protected_before']
+    api = API(os.environ.get('API_TOKEN'))
+    journal = directory / ('journal-' + mode + '.json')
+    previous = json.loads(read(journal)) if journal.exists() else None
+    observed = api.bot()
+    install_journal = directory / 'journal-install.json'
+    owner = json.loads(read(install_journal)) if install_journal.exists() else {}
+    owned_pause = (mode == 'rollback' and owner.get('backup_sha256') == backup_sha
+                   and owner.get('stage') in ('PAUSE_INTENT', 'APPLYING', 'RESUME', 'FINISHED'))
+    if not previous and not owned_pause and (observed.get('enabled') is not True
+                                             or str(observed.get('state')).lower() != 'running'):
+        raise DeploymentError('BOT_NOT_RUNNING_BEFORE_PAUSE')
+    state = previous or {'stage': 'PAUSE_INTENT', 'mode': mode, 'backup_sha256': backup_sha}
+    atomic(journal, canonical(state))
+    result = state.get('result')
+    if state['stage'] not in ('RESUME', 'FINISHED'):
+        applied = bool(previous and previous.get('stage') == 'APPLYING')
+        try:
+            api.set_bot(False)
+            no_bot_processes()
+            no_collateral_change(pages_before, crm_before, protected_before)
+            if mode == 'rollback' or applied:
+                restore_modules(directory)
+                result = {'status': 'PASS' if mode == 'rollback' else 'FAIL', 'restored': True,
+                          'interrupted_install': applied}
+            else:
+                state.update(stage='APPLYING')
+                atomic(journal, canonical(state))
+                applied = True
+                try:
+                    apply_patch(plan)
+                    if not _markers_present():
+                        raise DeploymentError('POST_WRITE_MARKER_MISSING')
+                    result = {'status': 'PASS', 'installed': True,
+                              'modules_after': {n: plan['modules'][n]['after_sha256'] for n in MODULES}}
+                except BaseException:
+                    restore_modules(directory)
+                    applied = False
+                    raise
+            no_collateral_change(pages_before, crm_before, protected_before)
+            result.update(crm_unchanged=True, protected_files_unchanged=True, pages_unchanged=True,
+                          logistics_db_snapshot_sha256=manifest['logistics_db_before_sha256'],
+                          preservation_scope='WHILE_BOT_PAUSED_TWO_MODULES_DB_ADDITIVE_LAZY')
+        except Exception as error:
+            result = {'status': 'FAIL', 'error': type(error).__name__ + ':' + str(error)[:180]}
+            if applied:
+                try:
+                    restore_modules(directory)
+                    result['restored'] = True
+                except Exception as restore_error:
+                    result['rollback_error'] = type(restore_error).__name__ + ':' + str(restore_error)[:160]
+        state.update(stage='RESUME', result=result)
+        atomic(journal, canonical(state))
+    if result.get('rollback_error'):
+        result['crm_resume'] = {'enabled': False, 'state': 'rollback_requires_reconciliation'}
+    else:
+        result['crm_resume'] = api.set_bot(True)
+    state.update(stage='FINISHED', result=result)
+    atomic(journal, canonical(state))
+    return {**result, 'backup_manifest_sha256': backup_sha, 'plan_sha256': expected_plan}
+
+
+def installed(run_id, expected_plan, backup_sha):
+    """verify mode: confirm both live modules are byte-identical to the planned patched bytes, each marker present,
+    pages / crm.db / protected modules byte-identical."""
+    directory, manifest = load_backup(backup_sha)
+    if manifest['run_id'] != run_id or manifest['plan_sha256'] != expected_plan:
+        raise DeploymentError('VERIFY_BINDING')
+    plan = manifest['plan']
+    journal = json.loads(read(directory / 'journal-install.json'))
+    result = journal.get('result', {})
+    if journal.get('stage') != 'FINISHED' or result.get('status') != 'PASS' or result.get('installed') is not True:
+        raise DeploymentError('INSTALL_JOURNAL_NOT_FINISHED')
+    for name in MODULES:
+        live = live_bytes(name)
+        if sha(live) != plan['modules'][name]['after_sha256']:
+            raise DeploymentError('LIVE_MODULE_NOT_PATCHED:' + name)
+        if MARKERS[name].encode('utf-8') not in live:
+            raise DeploymentError('MARKER_MISSING:' + name)
+    if (pages_snapshot() != manifest['pages_before'] or crm_sha() != manifest['crm_sha256']
+            or protected_snapshot() != manifest['protected_before']):
+        raise DeploymentError('COLLATERAL_CHANGED_AFTER_INSTALL')
+    return manifest, result
+
+
+def main():
+    cpu_start = time.process_time()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--mode', required=True, choices=('preview', 'backup', 'install', 'verify', 'rollback'))
+    parser.add_argument('--run', required=True)
+    parser.add_argument('--plan', default='')
+    parser.add_argument('--backup', default='')
+    args = parser.parse_args()
+    resource.setrlimit(resource.RLIMIT_CPU, (120, 140))
+    if not re.fullmatch(r'[0-9]+', args.run):
+        raise DeploymentError('RUN_ID')
+    work = HERE / 'runs' / args.run
+    work.mkdir(parents=True, exist_ok=True, mode=0o700)
+    receipt = work / ('receipt-' + args.mode + '.json')
+    if receipt.exists():
+        return 0 if json.loads(read(receipt))['status'] == 'PASS' else 1
+    value = {'run_id': args.run, 'mode': args.mode, 'status': 'FAIL', 'crm_write': False}
+    with (HERE / 'deployment.lock').open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if receipt.exists():
+            return 0 if json.loads(read(receipt))['status'] == 'PASS' else 1
+        try:
+            if args.mode == 'preview':
+                plan = prepare(work / 'preview')
+                checked = smoke(work / 'preview')
+                value.update(status='PASS', plan=plan, plan_sha256=sha(canonical(plan)), smoke=checked)
+                value['storage_probe'] = storage_probe()
+            elif args.mode == 'backup':
+                value.update(backup(args.run, args.plan), status='PASS')
+            elif args.mode in ('install', 'rollback'):
+                value.update(lifecycle(args.mode, args.run, args.plan, args.backup))
+            else:
+                manifest, result = installed(args.run, args.plan, args.backup)
+                value.update(status='PASS', backup_manifest_sha256=args.backup, plan_sha256=args.plan,
+                             crm_unchanged=True, protected_files_unchanged=True, pages_unchanged=True,
+                             preservation_scope=result['preservation_scope'],
+                             modules_after={n: manifest['plan']['modules'][n]['after_sha256'] for n in MODULES},
+                             route_editor_patched=True)
+            value['safe_to_stop'] = True
+        except Exception as error:
+            value['error'] = type(error).__name__ + ':' + str(error)[:900]
+            if args.mode in ('preview', 'backup', 'verify'):
+                value['safe_to_stop'] = True
+            else:
+                journal = HERE / 'backups' / args.backup / ('journal-' + args.mode + '.json')
+                if journal.exists():
+                    return 1
+                value['safe_to_stop'] = True
+        value['cpu_seconds'] = round(time.process_time() - cpu_start, 3)
+        atomic(receipt, canonical(value))
+    print(json.dumps(value, sort_keys=True))
+    return 0 if value['status'] == 'PASS' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
