@@ -1,0 +1,310 @@
+{
+  "always_on": [
+    {
+      "command": "python3.10 /home/Carix/start_safe.py",
+      "enabled": true,
+      "id": 266084,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 -I /home/Carix/uaart_connection_monitor.py --watch --interval 300 --evidence /home/Carix/uaart-monitor/latest.json",
+      "enabled": true,
+      "id": 270984,
+      "state": "Running"
+    },
+    {
+      "command": "python3.10 /home/Carix/autopilot_inbox/cloud/task_068_ferry_vin/uaart_autocreate.py --loop 300",
+      "enabled": true,
+      "id": 290084,
+      "state": "Running"
+    }
+  ],
+  "cpu": {
+    "daily_cpu_limit_seconds": 10000,
+    "daily_cpu_total_usage_seconds": 2788.156867,
+    "next_reset_time": "2026-12-27T11:50:19+00:00"
+  },
+  "logistics_db": {
+    "bytes": 53248,
+    "mtime": "2026-12-26T03:23:42Z",
+    "present": true
+  },
+  "meta_schema": "1",
+  "mode": "probe",
+  "modules": {
+    "ua_logistics.py": {
+      "bytes": 25701,
+      "constants": [
+        "PRICE = 1700  # стоимость маршрута до Одессы с брокером (владелец 10.12), 50/50 — 850 $",
+        "SEATS = 5  # машин в контейнере (макет: «места 1–5»)",
+        "DESTS = ('odesa', 'kyiv')",
+        "ORIGINS = ('Поти', 'Батуми', 'Рустави')",
+        "SCHEMA = 1"
+      ],
+      "found": true,
+      "has_europort": false,
+      "has_route_type": false,
+      "has_set_route": false,
+      "known_repo_sha256": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5",
+      "live_sha256": "c3b4b21528059560d8feff9307e8785c8e91057a3022c7644abb94d38a86b1f5",
+      "matches_repo_copy": true,
+      "mtime": "2026-12-14T17:55:46Z",
+      "path": "/home/Carix/ua_logistics.py",
+      "route_action": true
+    },
+    "ua_logistics_web.py": {
+      "bytes": 21344,
+      "constants": [
+        "STAFF_POST = ('pay', 'accept', 'form', 'gps', 'stage', 'ready', 'close', 'cancel', 'media_delete')"
+      ],
+      "found": true,
+      "full_source_redacted": "\"\"\"Кабинет логистики на сайте: /api/logistics/* (GE-UA-CRM-001, владелец 14.12; картинки 29, 31, 32, 48, 49, 50).\n\nWSGI-обёртка, как ua_auction_web: всё, что не /api/logistics/, идёт дальше на сайт без изменений.\nВход — тот же, что у «Мій кабінет» (cookie ua_auction, ua_auction_web.current_client / real_user).\nКлиент (вошедший клиент или управляющий «от лица» клиента):\n  GET  my                -> его машины, этапы, фото/видео, оплаты, уведомления\n  POST seen              -> уведомления прочитаны\n  POST order {car, vin, origin, dest, note} -> заявка на доставку\n  GET  media/<id>        -> фото/видео своей машины или своего маршрута\nВладелец и менеджеры сайта (role manager; видят одно и то же — владелец 12.11):\n  GET  board             -> рабочий стол: шаги 1–6, GPS, маршруты, счётчики «что сделать»\n  GET  stats?from=&to=   -> статистика за период\n  POST pay {id, part}    -> «✅ Подтвердить» оплату (half/full/second) — дата и время ставятся сами; первая — номер UA-…\n  POST accept {id}       -> этап 1 «Авто принято» (нужны фото и видео)\n  POST form {ids}        -> «🔓 Сформировать» маршрут из первых по очереди машин\n  POST gps {id, number}  -> «📎 Прикрепить» номер GPS\n  POST stage {id, stage} -> «✅ Этап N выполнен» (2–8)\n  POST ready {id}        -> этап 9 по машине: «Готово к выдаче» / «Готово к отправке в Киев»\n  POST close {id}        -> «🔒 Закрыть маршрут»\n  POST cancel {id}       -> убрать заявку без оплаты\n  POST media_delete {id} -> ✕ убрать фото/видео\n  POST upload?order=|container=&stage=&kind=&label= (тело — сам файл) -> фото/видео этапа\nПосле каждого шага клиенту — уведомление в кабинет и в его Telegram-группу (бот @UA_artcompany_LLC_bot, украинский —\nправило 24). Название торговой компании клиенту не показывается (владелец 14.12). Только стандартная библиотека.\n\"\"\"\nimport json\nimport mimetypes\nfrom pathlib import Path\nimport secrets\nimport urllib.parse\nimport urllib.request\n\nimport ua_logistics as store\n\nPREFIX = '/api/logistics/'\nORIGIN = 'https://www.uaart.com.ua'\nMEDIA = Path('/home/Carix/logistics/media')\nTOKEN  = <redacted>\nPAGE = 'https://www.uaart.com.ua/video/logistika.html'\nMAX_JSON = 8192\nLIMITS = {'photo': 15 * 1024 * 1024, 'video': 60 * 1024 * 1024}\nTG_VIDEO = 20 * 1024 * 1024  # в Telegram — видео до 20 МБ (отправка идёт во время нажатия: на хостинге нет фоновых\n# потоков в веб-приложении); любое видео — в кабинете\n# допустимые файлы: начало файла -> (вид, расширение)\nMAGIC = ((b'\\xff\\xd8\\xff', 'photo', 'jpg'), (b'\\x89PNG', 'photo', 'png'))\nSTAFF_POST = ('pay', 'accept', 'form', 'gps', 'stage', 'ready', 'close', 'cancel', 'media_delete')\nDEST_UK = {'odesa': 'Одеса', 'kyiv': 'Київ'}\nSTAGES_UK = ('Прийняли авто', 'Завантаження в контейнер, Поті', 'Поті → Батумі', 'Пором Батумі → Варна',\n             'Варна: вивантаження, завантаження на контейнеровоз', 'Варна → Одеса', 'Митниця, Одеса',\n             'Вивантаження на спецмайданчику', 'Розкриття контейнера')\nICONS = {2: '📦', 3: '🚛', 4: '⛴', 5: '🏗', 6: '🚢', 7: '🛃', 8: '🅿', 9: '📭'}\n\n\ndef _sniff(head):\n    for magic, kind, ext in MAGIC:\n        if head.startswith(magic):\n            return kind, ext\n    if head[:4] == b'RIFF' and head[8:12] == b'WEBP':\n        return 'photo', 'webp'\n    if head[4:8] == b'ftyp':\n        brand = head[8:12]\n        if brand in (b'heic', b'heix', b'mif1', b'heim', b'heis'):\n            return 'photo', 'heic'\n        return 'video', 'mov' if brand == b'qt  ' else 'mp4'\n    return None, None\n\n\n# ── Telegram ────────────────────────────────────────────────────────────────────────────────────────────────────────\ndef _chat(phone):\n    try:\n        import ua_lot_alerts as alerts\n        contact = alerts.contact_of(phone)\n    except Exception:\n        return None\n    return (contact.get('logistics_group') or contact.get('chat_id')) if contact else None\n\n\ndef _multipart(fields, files):\n    boundary  = <redacted>\n    parts = []\n    for name, value in fields.items():\n        parts.append(('--%s\\r\\nContent-Disposition: form-data; name=\"%s\"\\r\\n\\r\\n%s\\r\\n' % (boundary, name, value)).encode())\n    for name, path in files.items():\n        mime = mimetypes.guess_type(str(path))[0] or 'application/octet-stream'\n        parts.append(('--%s\\r\\nContent-Disposition: form-data; name=\"%s\"; filename=\"%s\"\\r\\nContent-Type: %s\\r\\n\\r\\n'\n                      % (boundary, name, Path(path).name, mime)).encode() + Path(path).read_bytes() + b'\\r\\n')\n    parts.append(('--%s--\\r\\n' % boundary).encode())\n    return b''.join(parts), 'multipart/form-data; boundary=' + boundary\n\n\ndef _bot(method, fields, files = <redacted>\n    token  = <redacted>\n    url  = <redacted>\n    if files:\n        body, kind = _multipart(fields, files)\n    else:\n        body, kind = urllib.parse.urlencode(fields).encode(), '<redacted>'\n    request = urllib.request.Request(url, data=body, headers={'Content-Type': kind})\n    with urllib.request.urlopen(request, timeout=30) as response:\n        return json.loads(response.read().decode('utf-8', errors='replace')).get('ok')\n\n\ndef telegram(phone, text, media_ids=(), send=None):\n    \"\"\"Текст и фото/видео этапа — в Telegram-группу клиента. Нет группы или ошибка — только в кабинете.\"\"\"\n    send = send or _bot\n    chat = _chat(phone)\n    if chat is None:\n        return False\n    try:\n        send('sendMessage', {'chat_id': str(chat), 'text': text + '\\n\\n🔎 Кабінет логістики: ' + PAGE,\n                             'disable_web_page_preview': 'true'})\n        items = [store.media(i) for i in media_ids]\n        photos = [m for m in items if m and m['kind'] == 'photo' and m['file'].endswith(('.jpg', '.png', '.webp'))][:10]\n        if len(photos) == 1:\n            send('sendPhoto', {'chat_id': str(chat)}, {'photo': MEDIA / photos[0]['file']})\n        elif photos:\n            files = {'p%d' % n: MEDIA / m['file'] for n, m in enumerate(photos)}\n            group = [{'type': 'photo', 'media': 'attach://p%d' % n} for n in range(len(photos))]\n            send('sendMediaGroup', {'chat_id': str(chat), 'media': json.dumps(group)}, files)\n        for item in items:\n            if item and item['kind'] == 'video' and item['size'] <= TG_VIDEO:\n                send('sendVideo', {'chat_id': str(chat), 'supports_streaming': 'true'}, {'video': MEDIA / item['file']})\n        return True\n    except Exception:\n        return False\n\n\ndef _car(order):\n    return '%s · %s' % (order['car'], store.route_label(order['route_no'])) if order['route_no'] else order['car']\n\n\ndef text_uk(kind, args):\n    \"\"\"Тексты для Telegram-группы клиента (украинский, правило 24).\"\"\"\n    if kind == 'created':\n        return ('Вітаємо, %s! Вашу заявку на мультимодальну доставку авто з Грузії в Україну створено.\\n🚗 %s · VIN …%s\\n'\n                '📍 %s → %s\\nЩо далі: погодьте суму та спосіб оплати з менеджером.'\n                % (args['name'], args['car'], args['vin'][-6:], args['origin_uk'], DEST_UK[args['dest']]))\n    if kind == 'paid':\n        return ('💳 Оплату отримано · ваш номер маршруту %s\\n%s · VIN …%s\\nОплачено %s $ з %s $.\\n'\n                'Номер присвоєно за порядком оплати — за ним ви відстежуєте авто від А до Я.\\nНаступний крок: приймання авто.'\n                % (args['route'], args['car'], args['vin'][-6:], args['paid'], args['price']))\n    if kind == 'paid2':\n        return '💳 Оплату отримано: друга половина %s $ · %s · %s.\\nОплачено повністю.' % (args['amount'], args['car'], args['route'])\n    if kind == 'accepted':\n        return '✅ %s · %s — авто прийнято. Фото і відео — нижче та в кабінеті.' % (args['car'], args['route'])\n    if kind == 'stage':\n        gps = ' (за GPS)' if args.get('via') == 'gps' else ''\n        return '%s %s · %s — етап %d «%s» пройдено%s.' % (ICONS.get(args['stage'], '✅'), args['car'], args['route'],\n                                                          args['stage'], STAGES_UK[args['stage'] - 1], gps)\n    if kind == 'ready':\n        if args['dest'] == 'kyiv':\n            return ('🚚 %s · %s — контейнер розкрито, авто готове до відправки в Київ.\\n'\n                    'Доставка в Київ — за погодженням адреси з вами.' % (args['car'], args['route']))\n        return '✅ %s · %s — контейнер розкрито, авто готове до видачі.' % (args['car'], args['route'])\n    return ''\n\n\nORIGIN_UK = {'Поти': 'Поті', 'Батуми': 'Батумі', 'Рустави': 'Руставі'}\n\n\ndef _event(order, kind, args, media_ids=(), send=None):\n    \"\"\"Уведомление клиенту: в кабинет и в его Telegram-группу (сразу, во время нажатия).\"\"\"\n    args = dict(args, car=order['car'], route=store.route_label(order['route_no']), vin=order['vin'], dest=order['dest'],\n                name=(order['name'] or '').split(' ')[0], origin_uk=ORIGIN_UK.get(order['origin'], order['origin']))\n    store.notify(order['phone'], order['id'], kind, args)\n    text = text_uk(kind, args)\n    telegram(order['phone'], text, tuple(media_ids), send)\n\n\n# ── действия ────────────────────────────────────────────────────────────────────────────────────────────────────────\ndef _stage_media(order=None, container=None, stage=1):\n    view = store.staff_view()\n    if order is not None:\n        found = next((o for o in view['orders'] if o['id'] == order), None)\n        return [m['id'] for m in (found or {}).get('media', []) if m['stage'] == stage]\n    found = next((c for c in view['containers'] if c['id'] == container), None)\n    return [m['id'] for m in (found or {}).get('media', []) if m['stage'] == stage]\n\n\ndef staff_action(action, data, user, send=None):\n    by = user['phone']\n    if action == 'pay':\n        before = store.order(data['id'])\n        result = store.confirm_payment(data['id'], str(data.get('part')), by)\n        after = store.order(data['id'])\n        if before['route_no'] is None:\n            _event(after, 'paid', {'paid': result['amount'], 'price': after['price'], 'at': result['at']},\n                   send=send)\n        else:\n            _event(after, 'paid2', {'amount': result['amount'], 'at': result['at']}, send=send)\n        return result\n    if action == 'accept':\n        store.accept_car(data['id'], by)\n        order = store.order(data['id'])\n        _event(order, 'accepted', {}, _stage_media(order=order['id'], stage=1), send=send)\n        return {'ok': True}\n    if action == 'form':\n        ids = data.get('ids')\n        if not isinstance(ids, list):\n            raise store.Refused('seats')\n        return {'container': store.form_container(ids, by)}\n    if action == 'gps':\n        store.attach_gps(data['id'], data.get('number'))\n        return {'ok': True}\n    if action == 'stage':\n        stage = int(data['stage'])\n        at = store.stage_done(data['id'], stage, by)\n        media_ids = _stage_media(container=int(data['id']), stage=stage)\n        for order in store.clients_of_container(data['id']):\n            _event(order, 'stage', {'stage': stage, 'via': 'hand', 'at': at}, media_ids, send=send)\n        return {'at': at}\n    if action == 'ready':\n        store.car_ready(data['id'], by)\n        order = store.order(data['id'])\n        _event(order, 'ready', {}, _stage_media(order=order['id'], stage=9), send=send)\n        return {'ok': True}\n    if action == 'close':\n        store.close_route(data['id'], by)\n        return {'ok': True}\n    if action == 'cancel':\n        store.cancel_order(data['id'])\n        return {'ok': True}\n    if action == 'media_delete':\n        item = store.delete_media(data['id'])\n        try:\n            (MEDIA / item['file']).unlink()\n        except OSError:\n            pass\n        return {'ok': True}\n    raise store.Refused('not_found')\n\n\ndef save_upload(stream, length, query, user, folder=None):\n    \"\"\"Фото/видео этапа: тело — файл; вид определяется по началу файла, не по имени.\"\"\"\n    folder = Path(folder or MEDIA)\n    stage = int(query.get('stage', ['0'])[0])\n    order = query.get('order', [None])[0]\n    container = query.get('container', [None])[0]\n    label = query.get('label', [''])[0]\n    head = stream.read(min(length, 16))\n    kind, ext = _sniff(head)\n    if kind is None or length > LIMITS[kind]:\n        raise store.Refused('file')\n    folder.mkdir(mode=0o700, parents=True, exist_ok=True)\n    name  = <redacted>\n    target = folder / name\n    left = length - len(head)\n    with open(target, 'xb') as handle:\n        handle.write(head)\n        while left > 0:\n            chunk = stream.read(min(left, 1 << 20))\n            if not chunk:\n                break\n            handle.write(chunk)\n            left -= len(chunk)\n    if left:\n        target.unlink()\n        raise store.Refused('file')\n    try:\n        media_id = store.add_media(stage, kind, label, name, length, mimetypes.guess_type(name)[0] or '', user['phone'],\n                                   order_id=int(order) if order else None,\n                                   container_id=int(container) if container else None)\n    except Exception:\n        target.unlink()\n        raise\n    return {'id': media_id, 'kind': kind}\n\n\nclass LogisticsApp:\n    def __init__(self, application, key_path=None):\n        self.application, self.key_path = application, key_path\n\n    def __call__(self, environ, start_response):\n        path = environ.get('PATH_INFO', '')\n        if not path.startswith(PREFIX):\n            return self.application(environ, start_response)\n        action = path[len(PREFIX):]\n        if action.startswith('media/') and environ.get('REQUEST_METHOD') == 'GET':\n            return self.file(action[len('media/'):], environ, start_response)\n        try:\n            status, body = self.handle(action, environ)\n        except store.Refused as refused:\n            status, body = '409 Conflict', {'error': str(refused)}\n        except (KeyError, ValueError, TypeError):\n            status, body = '400 Bad Request', {'error': 'request'}\n        data = json.dumps(body, ensure_ascii=False).encode('utf-8')\n        start_response(status, [('Content-Type', 'application/json; charset=utf-8'), ('Cache-Control', 'no-store'),\n                                ('Content-Length', str(len(data)))])\n        return [data]\n\n    def users(self, environ):\n        import ua_auction_web as site\n        key = site._key(self.key_path)\n        return site.current_client(environ, key), site.real_user(environ, key)\n\n    def handle(self, action, environ):\n        method = environ.get('REQUEST_METHOD', 'GET')\n        client, real = self.users(environ)\n        if client is None:\n            return '401 Unauthorized', {'error': 'login'}\n        import ua_site_roles as _roles\n        staff = (real is not None and real.get('role') == 'manager') or (client is not None and _roles.is_admin(client['phone']))\n        if method == 'GET':\n            if action == 'my':\n                return '200 OK', dict(store.client_view(client['phone']), staff=staff, name=_full_name(client, True),\n                                      phone=_masked(client['phone']))\n            if action == 'board' and staff:\n                return '200 OK', store.staff_view()\n            if action == 'stats' and staff:\n                query = urllib.parse.parse_qs(environ.get('QUERY_STRING', ''))\n                return '200 OK', store.stats(query['from'][0][:10], query['to'][0][:10])\n            return '404 Not Found', {'error': 'not_found'}\n        if method != 'POST' or environ.get('HTTP_ORIGIN') != ORIGIN:\n            return '403 Forbidden', {'error': 'origin'}\n        if action == 'upload':\n            if not staff:\n                return '403 Forbidden', {'error': 'staff'}\n            query = urllib.parse.parse_qs(environ.get('QUERY_STRING', ''))\n            length = int(environ.get('CONTENT_LENGTH') or 0)\n            return '200 OK', save_upload(environ['wsgi.input'], length, query, (real or client))\n        if not environ.get('CONTENT_TYPE', '').startswith('application/json'):\n            return '403 Forbidden', {'error': 'origin'}\n        length = int(environ.get('CONTENT_LENGTH') or 0)\n        if not 0 < length <= MAX_JSON:\n            raise ValueError\n        data = json.loads(environ['wsgi.input'].read(length))\n        if not isinstance(data, dict):\n            raise ValueError\n        if action == 'seen':\n            store.mark_seen(client['phone'])\n            return '200 OK', {'ok': True}\n        if action == 'order':\n            if client.get('role') == 'manager':\n                return '403 Forbidden', {'error': 'client'}\n            order_id = store.create_order(client['phone'], _full_name(client), data, (real or client)['phone'])\n            _event(store.order(order_id), 'created', {})\n            return '200 OK', {'id': order_id}\n        if action in STAFF_POST:\n            if not staff:\n                return '403 Forbidden', {'error': 'staff'}\n            if action == 'pay' and not _roles.is_owner((real or client)['phone']):\n                return '403 Forbidden', {'error': 'owner_only'}\n            return '200 OK', staff_action(action, data, (real or client))\n        return '404 Not Found', {'error': 'not_found'}\n\n    def file(self, media_id, environ, start_response):\n        client, real = self.users(environ)\n        item = store.media(media_id) if media_id.isdigit() else None\n        import ua_site_roles as _roles\n        staff = (real is not None and real.get('role') == 'manager') or (client is not None and _roles.is_admin(client['phone']))\n        if item is None or client is None or not (staff or store.may_see_media(client['phone'], item)):\n            start_response('404 Not Found', [('Content-Type', 'text/plain'), ('Content-Length', '0')])\n            return [b'']\n        path = MEDIA / item['file']\n        start_response('200 OK', [('Content-Type', item['mime'] or 'application/octet-stream'),\n                                  ('Cache-Control', 'private, max-age = <redacted>\n                                  ('X-Content-Type-Options', 'nosniff')])\n        return _chunks(path)\n\n\ndef _chunks(path):\n    with open(path, 'rb') as handle:\n        while True:\n            chunk = handle.read(1 << 20)\n            if not chunk:\n                return\n            yield chunk\n\n\ndef _full_name(client, surname_first=False):\n    keys = ('surname', 'name') if surname_first else ('name', 'surname')\n    return ' '.join(str(client.get(k) or '') for k in keys).strip()\n\n\ndef _masked(phone):\n    \"\"\"«+380…055», как на картинке 29; логин-имя без цифр — пусто.\"\"\"\n    digits = ''.join(ch for ch in str(phone) if ch.isdigit())\n    return '+%s…%s' % (digits[:3], digits[-3:]) if len(digits) >= 9 else ''\n\n\ndef mount(application):\n    \"\"\"Сайт с кабинетом логистики впереди (подключается в ua_order/host.py изолированно).\"\"\"\n    return LogisticsApp(application)",
+      "has_europort": false,
+      "has_route_type": false,
+      "has_set_route": false,
+      "known_repo_sha256": "716a367312621c8521cd41552229d6860b888b98f2eec755f07144f77047fe95",
+      "live_sha256": "cb2c6ac2173c7f5dca54d432cde3b61ccb1ce090766d774ab2ef150ae70ddfb9",
+      "matches_repo_copy": false,
+      "mtime": "2026-12-26T11:33:40Z",
+      "path": "/home/Carix/ua_logistics_web.py",
+      "route_action": true
+    }
+  },
+  "now": "2026-12-27T02:46:09Z",
+  "orders_count": 1,
+  "orders_has_europort": false,
+  "orders_has_route_type": false,
+  "payments_count": 1,
+  "remote_write_count": 0,
+  "run_id": "52045621488",
+  "safe_to_stop": true,
+  "schema": {
+    "containers": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "formed_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "formed_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": "''",
+        "name": "gps",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "gps_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "closed_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "closed_by",
+        "notnull": 0,
+        "type": "TEXT"
+      }
+    ],
+    "orders": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "phone",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": "''",
+        "name": "name",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "car",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "vin",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "origin",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "dest",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "price",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": "''",
+        "name": "note",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "created_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "created_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "route_no",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "container_id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "accepted_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "accepted_by",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ready_at",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "ready_by",
+        "notnull": 0,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "cancelled_at",
+        "notnull": 0,
+        "type": "TEXT"
+      }
+    ],
+    "payments": [
+      {
+        "default": null,
+        "name": "id",
+        "notnull": 0,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "order_id",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "amount",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "part",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "confirmed_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "confirmed_by",
+        "notnull": 1,
+        "type": "TEXT"
+      }
+    ],
+    "stages": [
+      {
+        "default": null,
+        "name": "container_id",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "stage",
+        "notnull": 1,
+        "type": "INTEGER"
+      },
+      {
+        "default": null,
+        "name": "done_at",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "done_by",
+        "notnull": 1,
+        "type": "TEXT"
+      },
+      {
+        "default": null,
+        "name": "via",
+        "notnull": 1,
+        "type": "TEXT"
+      }
+    ]
+  },
+  "status": "PASS",
+  "task_id": "LOGISTSRC-20261226-R2",
+  "user_version": 0
+}
