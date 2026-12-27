@@ -7,21 +7,23 @@
   "created_at": "2026-12-27T09:51:12Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-27T09:51:12Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-27T09:56:36Z",
+  "heartbeat_at": "2026-12-27T09:56:36Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "52090352330",
     "task_id": "CRM-ROUTEUI-PREFLIGHT-20261227",
     "task_sha256": "04558d55084d193b27624cdcd6f950f898b1521e66b391f9fb7fc01121a9c936"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-ROUTEUI-PREFLIGHT-20261227.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "b5eae6222a931e44de89f8e0f0e66dcd66d91ad4ac3336269ca1945391f9e7c7",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-ROUTEUI-PREFLIGHT-20261227.json",
   "request_sha256": "04558d55084d193b27624cdcd6f950f898b1521e66b391f9fb7fc01121a9c936",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "904cf8f1b00b868a92edd01f8783d2be68a65dbf",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89429151744,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.291
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-27T09:51:12Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "2662b7828588d5e9e995fb8e1b7042fbbb9b3a02b9e08e971f0f1ec68b1deb51",
+    "file_sha256": {
+      "cloud/crm_routeui_001/candidate_builder.py": "d3beffebb9da0d60f7cee1cb7796a340334f5559426724a8849638e90f90bc1f",
+      "cloud/crm_routeui_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_routeui_001/deployment_bootstrap.py": "c456d16ebc84475539370f9afb21eed2a78a2db8d3628ba04183589e59a73e7e",
+      "cloud/crm_routeui_001/deployment_remote.py": "027a3b69ab355a238163555360079121a8b114eecbd23d5ac371f0038a3b32c7",
+      "cloud/crm_routeui_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_routeui_001/deployment_transport.py": "b8892aa32936b471c9499b4a9fa6ef089ef5df5594b33b70947362bd4271245a",
+      "cloud/crm_routeui_001/make_release.py": "2f2e9010f10d0c420bdddfedfcd41922eff127c1c6ba5f45f5c7610b78500fcf",
+      "cloud/crm_routeui_001/release_constants.py": "93e9897e426e3226ecb4df9b2df96b65d047f0efe0a0a34a44247c529fa525c7",
+      "cloud/crm_routeui_001/test_deployment.py": "4886ea00082c75157d12cf52a46725f83492eaebd737285a0ee774b25b900a60"
+    }
+  },
+  "updated_at": "2026-12-27T09:56:36Z"
 }
