@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-27T17:26:58Z",
+  "created_at": "2026-12-27T17:24:19Z",
+  "expires_at": "2026-12-27T19:14:19Z",
+  "launch_path": "tasks/launch/AUTO-CRM-DOCS-INSTALL-20261227-20261227T172419Z.json",
+  "launch_sha256": "7d0815a109ea4020efab4a3d6f2bb77301e5f64122cc75afcb3baa810ec97134",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-docs-install-20261227-20261227t172419z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-docs-install-20261227-20261227t172419z.json",
+  "nonce_reservation_sha256": "c9db0944f6c7da3eeca81e66fb8bad66adb7d9af0806c41f094935deb62a065a",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-DOCS-INSTALL-20261227.production.json",
+  "production_approval_sha256": "08a7a77c7541273837834f486a1c7aab5ba616fb62ee35b407e0ec4d49575211",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-DOCS-INSTALL-20261227.json",
+  "request_sha256": "2c14938fd213854460e3a77718777c43405d99e4176e137901fb85f5e58537b3",
+  "request_subject_sha256": "e3e9f355218bab0a3f1b6f3f962092801ff99dd679760acbef172a80231ba287",
+  "run_id": "52144787300",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "37369d1972e0d92d46beac81e487ae70b38be1e9",
+  "status": "CONSUMED",
+  "task_id": "CRM-DOCS-INSTALL-20261227"
+}
