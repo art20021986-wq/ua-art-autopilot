@@ -1713,3 +1713,14 @@ De-risk завершён read-only пробником LOGISTSRC-20261226 (+R2), 
 
 ### Этап 2 — DRY-RUN миграции PASS (LOGISTMIG-20261227 FINISHED, 27.12)
 На КОПИИ живой logistics.db (живая не писалась): ADD COLUMN route_type/europort — added 1-й раз, 2-й раз пусто (идемпотентно), все старые колонки целы, orders/payments count не изменились, total_paid before==after (850==850), per_order_paid целы, set_route пишет поля не трогая платежи. На проде orders=1 payments=1. План+результат отправлены координатору на независимую сверку. ДАЛЬШЕ: собрать backend-пакет crm_route_001 (2 защищённых модуля store+web, бэкап logistics.db в backup(), ленивая аддитивная миграция в _connect), проверка нагрузки PA, живой install, затем фронт-редактор на s1b.
+
+
+## 2026-12-28 — Деньги-бэкенд: БЕЗОПАСНЫЙ ОТКАЗ при установке (ручная реконсиляция)
+- Владелец дал прямое «Да» на установку экрана «Деньги». Запустил бэкенд CRM-MONEY-INSTALL-20261228.
+- Исход: EMERGENCY_HALT. На сайт НИЧЕГО не записано (apply не стартовал: «Production has not started, so fail without consuming write authority»).
+- Корень: PythonAnywhere HTTP 403 «always on task limit» — квота always-on на аккаунте Carix сатурирована (вероятно утёк always-on таск от упавшего apply; despawn не отработал). Даже fallback на scheduled-task не спас откат.
+- Живые модули НЕ тронуты: ua_logistics.py a320b762…, ua_logistics_web.py 338ac0c7…. Сайт жив (logistika_work.html 200; /api/logistics/board 401 — модуль грузится чисто).
+- Транзакция tx-52266538385-a18c794fe48bcc70 застряла в ROLLING_BACK (одна автопопытка отката исчерпана; watchdog требует РУЧНОЙ реконсиляции, retry запрещён).
+- Фронтенд moneyui-v1 НЕ запускался (правильно — бэкенд первым).
+- НАДО (не ретраить, safeguard не обходить): (1) освободить слот always-on на PA (не трогать бот 266084/start_safe.py); (2) реконсилировать ROLLING_BACK как closed (записи не было); (3) снять прод-HALT классификатором (касание владельца). Координатору отправлена полная диагностика с этими тремя пунктами.
+- Готово к повтору: preview R6 PASS (run 52264898444); set head 6e65738a; install set R2 на main. После освобождения слота+снятия HALT — повторить two-push в пределах 15-мин окна свежего probe.
