@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-MONEY-INSTALL-20261228-R3.454abb6bdc7c719b1a73808648c190c96e286a0f93fd393277d2c32132d5649e.json",
+  "autostart_ledger_sha256": "e8785af38b3ca46311f1793bd6c6ebdcb0f05bbad547f1960672450096f26528",
+  "autostart_source_commit": "113fef1ba41ef9ba74a3715fd99c4578f05e0708",
+  "created_at": "2026-12-28T14:54:35Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52319505729",
+    "task_id": "CRM-MONEY-INSTALL-20261228-R3",
+    "task_sha256": "454abb6bdc7c719b1a73808648c190c96e286a0f93fd393277d2c32132d5649e"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-c9aa42960edde1ef-ca6f10abf9f7e2b9",
+  "request_path": "tasks/requests/CRM-MONEY-INSTALL-20261228-R3.json",
+  "resource_locks": [
+    "PATH_SCOPE:c9aa42960edde1ef"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
