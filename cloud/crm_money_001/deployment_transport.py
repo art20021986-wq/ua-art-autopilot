@@ -172,6 +172,26 @@ class API:
         endpoint = 'always_on' if kind == 'always_on' else 'schedule'
         self.request('DELETE', '%s/%d/' % (endpoint, trigger_id), allowed=(200, 202, 204, 404))
 
+    def find_orphans(self, run_id):
+        """Find any leftover worker task for THIS run of THIS package on either endpoint. A worker orphaned by a killed
+        controller (it never got despawned) still holds the account's single always-on slot and would block both the bot
+        resume and the next worker's spawn (HTTP_403). Matched STRICTLY: the command must reference this package's
+        bootstrap AND carry exactly '--run <run_id> --mode ' (so other packages, other runs and unrelated tasks are left
+        untouched). The live bot (BOT_ID) is NEVER matched — an explicit guard skips it even if a command somehow looked
+        like a worker. Returns [(kind, trigger_id), ...]."""
+        marker = INBOX + '/' + PREFIX + '_bootstrap.py'
+        anchor = '--run ' + run_id + ' --mode '
+        found = []
+        for kind, endpoint in (('always_on', 'always_on/'), ('schedule', 'schedule/')):
+            for task in self.json('GET', endpoint):
+                trigger_id = task.get('id')
+                if trigger_id == BOT_ID or type(trigger_id) is not int:
+                    continue  # never touch the live bot, belt-and-suspenders
+                command = task.get('command') or ''
+                if marker in command and anchor in command:
+                    found.append((kind, trigger_id))
+        return found
+
     def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha='', fast=False):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
@@ -184,6 +204,11 @@ class API:
             return json.loads(prior)
         args = ['python3.10', INBOX + '/' + PREFIX + '_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
+        # Clear any orphaned worker for this run BEFORE spawning, so the new worker never lands in an occupied always-on
+        # slot. find_orphans/despawn raise on a listing or delete failure, so run() fails loud rather than spawn blindly
+        # into a possibly-occupied slot (never a silent continue). Idempotent: on a clean run there is nothing to clear.
+        for orphan_kind, orphan_id in self.find_orphans(run_id):
+            self.despawn(orphan_kind, orphan_id)
         kind, trigger_id = self.spawn(shlex.join(args), 'crm money ' + mode + ' ' + run_id, always_on=fast)
         base = 1600 if mode in ('install', 'rollback') else 780
         # A scheduled task carries an extra start-latency grace; an always-on worker starts immediately.

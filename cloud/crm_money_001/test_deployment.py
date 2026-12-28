@@ -211,10 +211,58 @@ def test_run_fast_spawns_always_on_and_despawns():
         seen['despawned'] = (kind, trigger_id)
 
     api.file, api.spawn, api.despawn = fake_file, fake_spawn, fake_despawn
+    api.find_orphans = lambda run_id: []  # no leftover worker on a clean run
     out = api.run('install', '5', 'a' * 64, 'b' * 64, 'c' * 64, fast=True)
     assert seen['always_on'] is True, seen
     assert out['status'] == 'PASS'
     assert seen['despawned'] == ('always_on', 42), seen
+
+
+def test_find_orphans_matches_run_and_never_bot():
+    # strict match on this run_id + this package's bootstrap, on both endpoints; the live bot is never matched.
+    api = T.API('dummy-token')
+    boot = T.INBOX + '/' + T.PREFIX + '_bootstrap.py'
+
+    def worker(tid, run, mode='install'):
+        return {'id': tid, 'command': 'python3.10 ' + boot + ' --bundle ' + 'a' * 64
+                + ' --run ' + run + ' --mode ' + mode + ' --plan  --backup '}
+
+    always = [worker(T.BOT_ID, '5'),  # a command that looks like our worker but IS the bot -> must never match
+              worker(900, '5'),       # our orphan for this run
+              worker(901, '7'),       # a different run -> ignore
+              {'id': 902, 'command': 'python3.10 /home/Carix/start_safe.py'}]  # unrelated task
+    sched = [worker(910, '5', 'rollback'),  # our orphan on the schedule endpoint (any mode of this run)
+             {'id': 903, 'command': 'python3.10 /home/Carix/autopilot_inbox/cloud/crm_routeui_001/routeui_bootstrap.py --run 5 --mode install'}]
+
+    def fake_json(method, endpoint, fields=None, allowed=(200,)):
+        return always if 'always_on' in endpoint else sched
+
+    api.json = fake_json
+    found = api.find_orphans('5')
+    assert ('always_on', 900) in found and ('schedule', 910) in found, found
+    assert all(tid != T.BOT_ID for _, tid in found), found           # the live bot is never a candidate
+    assert all(tid not in (901, 902, 903) for _, tid in found), found  # other run / other package / unrelated untouched
+
+
+def test_run_despawns_orphan_before_spawn():
+    import json as _j
+    api = T.API('dummy-token')
+    events = []
+    receipt = {'run_id': '5', 'mode': 'install', 'safe_to_stop': True, 'status': 'PASS'}
+    calls = {'n': 0}
+
+    def fake_file(path, missing=False):
+        calls['n'] += 1
+        return None if calls['n'] == 1 else _j.dumps(receipt).encode()
+
+    api.find_orphans = lambda run_id: [('always_on', 900), ('schedule', 910)]
+    api.spawn = lambda command, description, always_on=False: events.append(('spawn', always_on)) or ('always_on', 42)
+    api.despawn = lambda kind, trigger_id: events.append(('despawn', kind, trigger_id))
+    api.file = fake_file
+    api.run('install', '5', 'a' * 64, 'b' * 64, 'c' * 64, fast=True)
+    assert events[0] == ('despawn', 'always_on', 900) and events[1] == ('despawn', 'schedule', 910), events
+    assert ('spawn', True) in events, events
+    assert events.index(('spawn', True)) > events.index(('despawn', 'schedule', 910)), events
 
 
 def test_controller_resume_only_when_known_good():
