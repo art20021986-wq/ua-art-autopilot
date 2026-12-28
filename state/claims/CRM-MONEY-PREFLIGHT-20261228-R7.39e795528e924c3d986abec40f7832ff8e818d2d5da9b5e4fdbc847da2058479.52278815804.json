@@ -7,21 +7,23 @@
   "created_at": "2026-12-28T10:50:12Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-28T10:50:12Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-28T10:55:43Z",
+  "heartbeat_at": "2026-12-28T10:55:43Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "52278815804",
     "task_id": "CRM-MONEY-PREFLIGHT-20261228-R7",
     "task_sha256": "39e795528e924c3d986abec40f7832ff8e818d2d5da9b5e4fdbc847da2058479"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-db4181449d3bcd63-d5c2db5d2c621b3c",
   "receipt_path": "state/receipts/CRM-MONEY-PREFLIGHT-20261228-R7.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "8940ec42ac0d3f2a4420c84bf56c8fd7a00557b278aa6a966ba243d290a97377",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-MONEY-PREFLIGHT-20261228-R7.json",
   "request_sha256": "39e795528e924c3d986abec40f7832ff8e818d2d5da9b5e4fdbc847da2058479",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "916e9978ccd0275e756b9b646f91feeccdfd66f1",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 93100871680,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.922
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-28T10:50:12Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "18b35a7ac4fbeb97b4cc806e95be170c0661c5d742b313e7919583546dcec5bb",
+    "file_sha256": {
+      "cloud/crm_money_001/candidate_builder.py": "dd860fe23917422dbe6f3289d0e4a54476a7ab417f66f0408091d9caba751fc0",
+      "cloud/crm_money_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_money_001/deployment_bootstrap.py": "8fb008bf338cc92433867a8a08854f765d23a1f6f1583b9b259dbd1419fed007",
+      "cloud/crm_money_001/deployment_controller.py": "18b35a7ac4fbeb97b4cc806e95be170c0661c5d742b313e7919583546dcec5bb",
+      "cloud/crm_money_001/deployment_remote.py": "1ec150f19fae198ca51b88a525ccbe4cf7141e764b3f505bd9c93bc86004c96c",
+      "cloud/crm_money_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_money_001/deployment_transport.py": "3ab2e4249c985ddcc3569243030a6473f9cb9025073af13c41aba391e051016a",
+      "cloud/crm_money_001/make_release.py": "b1bd1db38f58b3b0e527d176c0b9041dec6db8fd6ac0bff0153d2e34308f8c39",
+      "cloud/crm_money_001/release_constants.py": "92b86af5aea09290407cf03e1d2aa58e544d1df802ae438c7e2485893b22314f",
+      "cloud/crm_money_001/test_candidate.py": "a896de4a598458bdf93c66fb8bcc394174e2ec486c824af9d7248503ce46fc8e",
+      "cloud/crm_money_001/test_deployment.py": "6f2051a2ca2b698adfdc5cafae61e0cc9dce4455ab99daf1fab3e203cfaa0720"
+    }
+  },
+  "updated_at": "2026-12-28T10:55:43Z"
 }
