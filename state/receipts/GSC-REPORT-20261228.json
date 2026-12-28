@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/gsc_report/20261228.json",
+  "gsc_status": "FAIL",
+  "live_source_environment": "production",
+  "production_required": false,
+  "request_sha256": "7b2f0a5a3d59222d7f14dfb1991967a1454a66d62c5f2d2c659fbfe305fdcce5",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "52251573989",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "GSC-REPORT-20261228",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
