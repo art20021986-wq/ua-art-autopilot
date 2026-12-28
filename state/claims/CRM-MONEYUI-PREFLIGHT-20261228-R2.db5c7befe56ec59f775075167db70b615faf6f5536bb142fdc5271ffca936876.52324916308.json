@@ -7,21 +7,23 @@
   "created_at": "2026-12-28T15:24:33Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-28T15:24:33Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-28T15:30:19Z",
+  "heartbeat_at": "2026-12-28T15:30:19Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "52324916308",
     "task_id": "CRM-MONEYUI-PREFLIGHT-20261228-R2",
     "task_sha256": "db5c7befe56ec59f775075167db70b615faf6f5536bb142fdc5271ffca936876"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-MONEYUI-PREFLIGHT-20261228-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "e076cbcf4e4284a80cd14554a7a938a6740187fe574657e55f73a5e09645d1b3",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-MONEYUI-PREFLIGHT-20261228-R2.json",
   "request_sha256": "db5c7befe56ec59f775075167db70b615faf6f5536bb142fdc5271ffca936876",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "58ef085dec996653649ad8651c525b11bbb06b8e",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89426612224,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.292
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-28T15:24:33Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "cbd9e23638bf94e44b282f2b15a16aabb36bab7b1fd208841bae9558596f60c0",
+    "file_sha256": {
+      "cloud/crm_moneyui_001/candidate_builder.py": "222c1023e915e94d0728511414750b4f90dc2b3c414e0e16fa5f058454d9e728",
+      "cloud/crm_moneyui_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_moneyui_001/deployment_bootstrap.py": "62007b94ad3b4c796d7e77b56abaa284b2782e67119a6c8dd0cc5cf57b13cbae",
+      "cloud/crm_moneyui_001/deployment_remote.py": "14968d61ed28b42bac30de6b919092654c1c0a67184e064d66c5213b82ce3169",
+      "cloud/crm_moneyui_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_moneyui_001/deployment_transport.py": "8f5a1b30c46748cd34d294fa3e33b0b844408f0763e64aebae613a9fa38ecacc",
+      "cloud/crm_moneyui_001/make_release.py": "b2ca19783a00d6a4ac1cd1fa9661744c9f8dd0ac5bf722ec728b32ef7707cbcc",
+      "cloud/crm_moneyui_001/release_constants.py": "6eeaefe15bfcbd494776fe504159a19efcab1e91f91d39a7814fb8360b83d230",
+      "cloud/crm_moneyui_001/test_deployment.py": "817aac10534953ce29b4d35d357cef1d8099a37bc4b6f51558c48cb40fbfbe54"
+    }
+  },
+  "updated_at": "2026-12-28T15:30:19Z"
 }
