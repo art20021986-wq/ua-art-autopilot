@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-MONEYUI-INSTALL-20261228-R2.fe1c66180724cdd348313562bf67938a4ca4865ae213a74c847aeb437380b361.json",
+  "autostart_ledger_sha256": "e4b48cfb2a492b22690e491d09ecb804fb256d1f19f7064085890c9e6afda75f",
+  "autostart_source_commit": "831184486e276024751dd4efe9a3adfad8e9ecf4",
+  "created_at": "2026-12-28T15:34:05Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-28T15:34:05Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52326610615",
+    "task_id": "CRM-MONEYUI-INSTALL-20261228-R2",
+    "task_sha256": "fe1c66180724cdd348313562bf67938a4ca4865ae213a74c847aeb437380b361"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-d7aa2459cc688558-96b1f6f21c99e6e6",
+  "receipt_path": "state/receipts/CRM-MONEYUI-INSTALL-20261228-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-MONEYUI-INSTALL-20261228-R2.json",
+  "request_sha256": "fe1c66180724cdd348313562bf67938a4ca4865ae213a74c847aeb437380b361",
+  "resource_locks": [
+    "PATH_SCOPE:d7aa2459cc688558"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "240d48861fc06197bbb68bda4fb267e167861217",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-28T15:34:05Z"
+}

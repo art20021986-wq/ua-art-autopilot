@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-MONEYUI-INSTALL-20261228-R2.fe1c66180724cdd348313562bf67938a4ca4865ae213a74c847aeb437380b361.json",
+  "autostart_ledger_sha256": "e4b48cfb2a492b22690e491d09ecb804fb256d1f19f7064085890c9e6afda75f",
+  "autostart_source_commit": "831184486e276024751dd4efe9a3adfad8e9ecf4",
+  "created_at": "2026-12-28T15:34:05Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52326610615",
+    "task_id": "CRM-MONEYUI-INSTALL-20261228-R2",
+    "task_sha256": "fe1c66180724cdd348313562bf67938a4ca4865ae213a74c847aeb437380b361"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-d7aa2459cc688558-96b1f6f21c99e6e6",
+  "request_path": "tasks/requests/CRM-MONEYUI-INSTALL-20261228-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:d7aa2459cc688558"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
