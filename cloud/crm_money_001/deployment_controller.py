@@ -70,6 +70,24 @@ def accepted(value, mode, run_id, backup=None):
         raise RuntimeError('BACKUP_BINDING')
 
 
+def resume_bot(api):
+    """Resume the live bot and CONFIRM it is enabled and running. api.set_bot(True) polls the always-on task until its
+    state is 'running', or raises BOT_STATE_TIMEOUT: a return here is positive proof the bot serves clients again; a
+    raise is the loud, non-silent critical signal the governed pipeline turns into an EMERGENCY_HALT. The resume PATCH
+    always has a free slot because the worker that occupied it has already been despawned by api.run."""
+    return api.set_bot(True)
+
+
+def resume_if_known_good(api, value):
+    """Backstop for the failure/timeout exit paths: resume the bot ONLY when the modules are in a confirmed-good state —
+    the worker reported a clean install (installed) or a clean restore (restored) with no rollback_error. On an unknown
+    state (worker timed out, so value is None) or a dirty restore (rollback_error), leave the bot PAUSED so the governed
+    rollback/HALT reconciles the modules before any client sees them. Returns the resume state, or None if left paused."""
+    if value and not value.get('rollback_error') and (value.get('installed') is True or value.get('restored') is True):
+        return resume_bot(api)
+    return None
+
+
 def fetch(path):
     for delay in PAUSES:
         request = urllib.request.Request(SITE + path, headers={'Cache-Control': 'no-cache', 'User-Agent': AGENT})
@@ -152,50 +170,66 @@ def run(operation=None):
         return 0
     backup_sha = env['UAART_BACKUP_MANIFEST_SHA256']
     if operation == 'rollback':
-        value = api.run('rollback', run_id, bundle, plan_sha, backup_sha)
-        accepted(value, 'rollback', run_id, backup_sha)
-        if value.get('restored') is not True or value.get('crm_unchanged') is not True or value.get('crm_resume', {}).get('enabled') is not True:
-            raise RuntimeError('ROLLBACK_INCOMPLETE')
-        api.reload_webapp()  # the restored ua_logistics_web.py takes effect only after a reload
-        # EXACT key set required by execution_contract.ROLLBACK_RECEIPT_KEYS (read_strict_receipt demands set equality):
-        # the 6 binding keys + schema_version/operation/status/rollback/restored/unexpected_changes/
-        # protected_files_unchanged/crm_unchanged/live_verify. No extra keys (pages_unchanged would break it).
-        receipt = {**bindings, 'schema_version': 'UA-ART-PRODUCTION-ROLLBACK-RECEIPT-1',
-                   'operation': 'rollback', 'status': 'ROLLED_BACK', 'rollback': 'PASS',
-                   'restored': True, 'unexpected_changes': 0, 'protected_files_unchanged': True,
-                   'crm_unchanged': True, 'live_verify': 'PASS',
-                   'backup_manifest_sha256': backup_sha}
-        save(env['UAART_ROLLBACK_RECEIPT_PATH'], receipt)
-        save(PACKAGE + '/deployment_rollback.json', value)
+        api.set_bot(False)  # controller-owned writer-exclusion pause; frees the always-on slot for the worker
+        resumed = False
+        value = None
+        try:
+            value = api.run('rollback', run_id, bundle, plan_sha, backup_sha, fast=True)
+            accepted(value, 'rollback', run_id, backup_sha)
+            if value.get('restored') is not True or value.get('crm_unchanged') is not True:
+                raise RuntimeError('ROLLBACK_INCOMPLETE')
+            api.reload_webapp()  # the restored ua_logistics_web.py takes effect only after a reload
+            resume_bot(api)      # resume + confirm the bot is running after a confirmed clean restore
+            resumed = True
+            # EXACT key set required by execution_contract.ROLLBACK_RECEIPT_KEYS (read_strict_receipt demands set
+            # equality): the 6 binding keys + schema_version/operation/status/rollback/restored/unexpected_changes/
+            # protected_files_unchanged/crm_unchanged/live_verify. No extra keys (pages_unchanged would break it).
+            receipt = {**bindings, 'schema_version': 'UA-ART-PRODUCTION-ROLLBACK-RECEIPT-1',
+                       'operation': 'rollback', 'status': 'ROLLED_BACK', 'rollback': 'PASS',
+                       'restored': True, 'unexpected_changes': 0, 'protected_files_unchanged': True,
+                       'crm_unchanged': True, 'live_verify': 'PASS',
+                       'backup_manifest_sha256': backup_sha}
+            save(env['UAART_ROLLBACK_RECEIPT_PATH'], receipt)
+            save(PACKAGE + '/deployment_rollback.json', value)
+            return 0
+        finally:
+            if not resumed:
+                resume_if_known_good(api, value)
+    api.set_bot(False)  # controller-owned writer-exclusion pause; frees the always-on slot for the worker
+    restart = None
+    value = None
+    try:
+        value = api.run('install', run_id, bundle, plan_sha, backup_sha, fast=True)
+        save(PACKAGE + '/deployment_install.json', value)
+        accepted(value, 'install', run_id, backup_sha)
+        if value.get('installed') is not True or value.get('crm_unchanged') is not True:
+            raise RuntimeError('INSTALL_INCOMPLETE')
+        verified = api.run('verify', run_id, bundle, plan_sha, backup_sha, fast=True)
+        accepted(verified, 'verify', run_id, backup_sha)
+        want_after = {n: plan['modules'][n]['after_sha256'] for n in plan['modules']}
+        if verified.get('modules_patched') is not True or verified.get('modules_after') != want_after:
+            raise RuntimeError('VERIFIED_MODULES_STATE')
+        api.reload_webapp()  # the installed money patch takes effect only after a reload
+        restart = resume_bot(api)  # resume + confirm the bot is running BEFORE declaring success
+        public = public_verify()
+        receipt = {**bindings, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'status': 'FINISHED',
+                   'task_class': 'CRITICAL', 'target_environment': 'production',
+                   'production_required': True, 'production': 'PASS', 'tests': 'PASS',
+                   'backup': 'PASS', 'backup_manifest_sha256': backup_sha, 'rollback': 'PASS',
+                   'rollback_ready': True, 'live_verify': 'PASS', 'unexpected_changes': 0,
+                   'protected_files_unchanged': True, 'crm_unchanged': True, 'pages_unchanged': True,
+                   'alerts_write': False, 'site_write': True,
+                   'modules': sorted(plan['modules']), 'modules_after': {n: plan['modules'][n]['after_sha256'] for n in plan['modules']},
+                   'modules_patched': True, 'public_checks': public, 'restart': restart,
+                   'acceptance_scope': 'TWO_MODULE_PATCH_MONEY_BOT_RESUME_AND_PUBLIC_HEALTH',
+                   'data_preservation_scope': value['preservation_scope']}
+        save(env['UAART_RECEIPT_PATH'], receipt)
+        save(PACKAGE + '/deployment_verify.json', verified)
+        print(json.dumps(receipt, sort_keys=True))
         return 0
-    value = api.run('install', run_id, bundle, plan_sha, backup_sha)
-    save(PACKAGE + '/deployment_install.json', value)
-    accepted(value, 'install', run_id, backup_sha)
-    if value.get('installed') is not True or value.get('crm_unchanged') is not True \
-            or value.get('crm_resume', {}).get('enabled') is not True:
-        raise RuntimeError('INSTALL_OR_RESUME_INCOMPLETE')
-    verified = api.run('verify', run_id, bundle, plan_sha, backup_sha)
-    accepted(verified, 'verify', run_id, backup_sha)
-    want_after = {n: plan['modules'][n]['after_sha256'] for n in plan['modules']}
-    if verified.get('modules_patched') is not True or verified.get('modules_after') != want_after:
-        raise RuntimeError('VERIFIED_MODULES_STATE')
-    api.reload_webapp()  # the installed money patch takes effect only after a reload
-    public = public_verify()
-    receipt = {**bindings, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'status': 'FINISHED',
-               'task_class': 'CRITICAL', 'target_environment': 'production',
-               'production_required': True, 'production': 'PASS', 'tests': 'PASS',
-               'backup': 'PASS', 'backup_manifest_sha256': backup_sha, 'rollback': 'PASS',
-               'rollback_ready': True, 'live_verify': 'PASS', 'unexpected_changes': 0,
-               'protected_files_unchanged': True, 'crm_unchanged': True, 'pages_unchanged': True,
-               'alerts_write': False, 'site_write': True,
-               'modules': sorted(plan['modules']), 'modules_after': {n: plan['modules'][n]['after_sha256'] for n in plan['modules']},
-               'modules_patched': True, 'public_checks': public, 'restart': value['crm_resume'],
-               'acceptance_scope': 'TWO_MODULE_PATCH_MONEY_BOT_RESUME_AND_PUBLIC_HEALTH',
-               'data_preservation_scope': value['preservation_scope']}
-    save(env['UAART_RECEIPT_PATH'], receipt)
-    save(PACKAGE + '/deployment_verify.json', verified)
-    print(json.dumps(receipt, sort_keys=True))
-    return 0
+    finally:
+        if restart is None:
+            resume_if_known_good(api, value)
 
 
 if __name__ == '__main__':

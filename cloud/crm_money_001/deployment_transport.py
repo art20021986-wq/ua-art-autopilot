@@ -1,10 +1,14 @@
 """Bounded PythonAnywhere transport for the CRM-MONEY deployment only.
 
-Uploads the package to a private inbox, runs the remote phase (so it can pause/resume the client bot via the
-PythonAnywhere API and reload the web app), and reads the receipt back. A unique inbox and staging prefix keep it
-clear of every other package's inbox. Prefers a temporary always-on task; when the account's always-on quota is full
-it falls back to a one-shot scheduled task (durable transport) so the release never stalls on the slot limit. The live
-bot always-on task (266084, start_safe.py) is never touched except for the deliberate pause/resume via set_bot.
+Uploads the package to a private inbox, runs the remote phase (file apply/restore + integrity checks) via a one-shot
+worker task, and reads the receipt back. A unique inbox and staging prefix keep it clear of every other package's inbox.
+
+Always-on quota (single slot held by the live bot): the controller — not the worker — pauses and resumes the live bot
+(266084, start_safe.py) via set_bot. For the install/rollback apply the controller pauses the bot FIRST (freeing the
+slot), then spawns the worker as a one-shot always-on task (fast=True) for an immediate start, then — only after the
+worker is despawned — resumes the bot, so neither the worker spawn nor the resume ever exceeds the quota. preview,
+backup and verify do not pause the bot, so they spawn the worker as a scheduled task (fast=False), leaving the bot's
+slot untouched. The worker itself never touches the bot's always-on task.
 """
 import hashlib
 import io
@@ -132,31 +136,43 @@ class API:
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 
-    def spawn(self, command, description):
-        """Create the remote task that runs the bootstrap once, ALWAYS as a one-shot scheduled task and NEVER as an
-        always-on task. Rationale (always-on-free deploy): the live bot (BOT_ID) already holds the account's always-on
-        quota, and the apply pauses then resumes that bot via a PATCH on its always-on task. Spawning the worker as a
-        second always-on task pushes the account to its always-on limit; PythonAnywhere then rejects the bot's
-        enable/disable PATCH with "You have reached your always on task limit", stranding the pause/resume mid-apply
-        (observed: set_bot(False) 403'd, so the pause never applied). A scheduled task does not count against the
-        always-on quota, so the bot PATCH always has headroom. Returns (kind, trigger_id) with kind always 'schedule'
-        so despawn targets the schedule endpoint. One-shot: the bootstrap deletes its own scheduled task on exit and the
-        controller despawns it as a backstop."""
-        run_at = time.gmtime(time.time() + 120)
-        scheduled = urllib.parse.urlencode({'command': command, 'description': description, 'enabled': 'true',
-                                            'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}).encode()
-        _, body = self.request('POST', 'schedule/', scheduled,
-                               'application/x-www-form-urlencoded', (200, 201, 202))
+    def spawn(self, command, description, always_on=False):
+        """Create the remote task that runs the bootstrap once. Two spawn kinds, chosen by the caller:
+
+        always_on=True (install/rollback only): a one-shot ALWAYS-ON task, which starts immediately. This is safe ONLY
+        because the controller has ALREADY paused the live bot (BOT_ID) before calling, freeing the account's single
+        always-on slot; the controller resumes the bot only AFTER this worker is despawned, so neither the spawn nor the
+        resume ever exceeds the always-on quota. An immediate start is required for the apply: a scheduled task's
+        unpredictable PythonAnywhere start latency otherwise times the apply out (REMOTE_PENDING_TRIGGER).
+
+        always_on=False (preview/backup/verify): a one-shot SCHEDULED task, which does not count against the always-on
+        quota, so the live bot keeps its slot untouched for those read-only/non-pausing phases.
+
+        Returns (kind, trigger_id); despawn targets the matching endpoint. One-shot: the bootstrap deletes its own task
+        on exit and the controller despawns it as a backstop."""
+        if always_on:
+            created = urllib.parse.urlencode({'command': command, 'description': description,
+                                              'enabled': 'true'}).encode()
+            _, body = self.request('POST', 'always_on/', created,
+                                   'application/x-www-form-urlencoded', (200, 201, 202))
+            kind = 'always_on'
+        else:
+            run_at = time.gmtime(time.time() + 120)
+            created = urllib.parse.urlencode({'command': command, 'description': description, 'enabled': 'true',
+                                              'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}).encode()
+            _, body = self.request('POST', 'schedule/', created,
+                                   'application/x-www-form-urlencoded', (200, 201, 202))
+            kind = 'schedule'
         trigger_id = (json.loads(body or b'{}')).get('id')
         if type(trigger_id) is not int:
             raise TransportError('TRIGGER_IDENTITY')
-        return 'schedule', trigger_id
+        return kind, trigger_id
 
     def despawn(self, kind, trigger_id):
         endpoint = 'always_on' if kind == 'always_on' else 'schedule'
         self.request('DELETE', '%s/%d/' % (endpoint, trigger_id), allowed=(200, 202, 204, 404))
 
-    def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
+    def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha='', fast=False):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
         for value in (bundle_sha, plan_sha, backup_sha):
@@ -168,20 +184,27 @@ class API:
             return json.loads(prior)
         args = ['python3.10', INBOX + '/' + PREFIX + '_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
-        kind, trigger_id = self.spawn(shlex.join(args), 'crm money ' + mode + ' ' + run_id)
+        kind, trigger_id = self.spawn(shlex.join(args), 'crm money ' + mode + ' ' + run_id, always_on=fast)
         base = 1600 if mode in ('install', 'rollback') else 780
-        deadline = time.monotonic() + (base + 300 if kind == 'schedule' else base)
-        while time.monotonic() < deadline:
-            raw = self.file(receipt, missing=True)
-            if raw:
-                value = json.loads(raw)
-                if value.get('run_id') != run_id or value.get('mode') != mode or value.get('safe_to_stop') is not True:
-                    raise TransportError('REMOTE_RECEIPT_BINDING')
-                self.despawn(kind, trigger_id)
-                return value
-            time.sleep(4)
-        if kind == 'schedule' or mode in ('preview', 'backup', 'verify'):
+        # A scheduled task carries an extra start-latency grace; an always-on worker starts immediately.
+        deadline = time.monotonic() + (base if kind == 'always_on' else base + 300)
+        try:
+            while time.monotonic() < deadline:
+                raw = self.file(receipt, missing=True)
+                if raw:
+                    value = json.loads(raw)
+                    if value.get('run_id') != run_id or value.get('mode') != mode or value.get('safe_to_stop') is not True:
+                        raise TransportError('REMOTE_RECEIPT_BINDING')
+                    self.despawn(kind, trigger_id)
+                    return value
+                time.sleep(4)
+        except TransportError:
+            # Never leave the worker task behind: an orphaned always-on worker would hold the slot the controller
+            # needs free to resume the bot. Despawn, then re-raise the binding error.
             self.despawn(kind, trigger_id)
+            raise
+        # Timed out with no receipt: always despawn (an orphaned always-on worker would block the bot resume).
+        self.despawn(kind, trigger_id)
         raise TransportError('REMOTE_PENDING_TRIGGER_' + kind + '_' + str(trigger_id))
 
 

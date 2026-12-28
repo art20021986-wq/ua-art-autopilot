@@ -174,6 +174,67 @@ def test_money_markers_and_scope():
     assert CT.AGENT == 'UAART-Money-Verify/1'
 
 
+def test_spawn_selects_slot_by_kind():
+    # always_on=True (install/rollback, controller has freed the slot) -> always_on/ endpoint; else -> schedule/.
+    api = T.API('dummy-token')
+    seen = {}
+
+    def fake_request(method, endpoint, data=None, content_type=None, allowed=(200,)):
+        seen['endpoint'] = endpoint
+        return 201, b'{"id": 77}'
+
+    api.request = fake_request
+    assert api.spawn('cmd', 'desc', always_on=True) == ('always_on', 77)
+    assert seen['endpoint'] == 'always_on/'
+    assert api.spawn('cmd', 'desc', always_on=False) == ('schedule', 77)
+    assert seen['endpoint'] == 'schedule/'
+
+
+def test_run_fast_spawns_always_on_and_despawns():
+    # run(fast=True) must spawn the worker as an always-on task (immediate start) and always despawn it, so no orphan
+    # worker is left holding the slot the controller needs free to resume the bot.
+    import json as _j
+    api = T.API('dummy-token')
+    seen = {}
+    calls = {'n': 0}
+    receipt = {'run_id': '5', 'mode': 'install', 'safe_to_stop': True, 'status': 'PASS'}
+
+    def fake_file(path, missing=False):
+        calls['n'] += 1
+        return None if calls['n'] == 1 else _j.dumps(receipt).encode()
+
+    def fake_spawn(command, description, always_on=False):
+        seen['always_on'] = always_on
+        return ('always_on' if always_on else 'schedule', 42)
+
+    def fake_despawn(kind, trigger_id):
+        seen['despawned'] = (kind, trigger_id)
+
+    api.file, api.spawn, api.despawn = fake_file, fake_spawn, fake_despawn
+    out = api.run('install', '5', 'a' * 64, 'b' * 64, 'c' * 64, fast=True)
+    assert seen['always_on'] is True, seen
+    assert out['status'] == 'PASS'
+    assert seen['despawned'] == ('always_on', 42), seen
+
+
+def test_controller_resume_only_when_known_good():
+    # the failure-path backstop resumes the bot only for a confirmed-good module state; a dirty/unknown state is left
+    # paused for the governed rollback/HALT to reconcile.
+    resumed = {'n': 0}
+
+    class FakeAPI:
+        def set_bot(self, enabled):
+            resumed['n'] += 1
+            return {'id': T.BOT_ID, 'enabled': enabled, 'state': 'running'}
+
+    api = FakeAPI()
+    assert CT.resume_if_known_good(api, {'installed': True}) is not None       # clean install -> resume
+    assert CT.resume_if_known_good(api, {'restored': True}) is not None        # clean restore -> resume
+    assert CT.resume_if_known_good(api, None) is None                          # timeout/unknown -> stay paused
+    assert CT.resume_if_known_good(api, {'restored': True, 'rollback_error': 'x'}) is None  # dirty -> stay paused
+    assert resumed['n'] == 2
+
+
 if __name__ == '__main__':
     _tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
     _failed = []

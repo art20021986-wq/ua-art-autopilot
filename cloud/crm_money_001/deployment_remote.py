@@ -456,11 +456,17 @@ def _markers_present():
 
 
 def lifecycle(mode, run_id, expected_plan, backup_sha):
-    """Bot-paused, writer-excluded apply/rollback with a persisted journal, so the transaction is ALWAYS closed and the
-    bot is always resumed. install: write both patched modules; on ANY failure restore both. rollback: restore both
-    modules (logistics.db is never auto-overwritten — the migration is additive). Protected CODE modules are proven
-    byte-identical across the whole operation; live pages/crm.db are checked by integrity (see no_collateral_change)."""
-    from deployment_transport import API
+    """Writer-excluded apply/rollback with a persisted journal, so the transaction is ALWAYS closed.
+
+    The live bot's pause and resume are owned by the CONTROLLER, not this worker: the controller pauses the bot before
+    this worker starts (which frees the account's single always-on slot so this worker can start immediately as a
+    one-shot always-on task) and resumes it only after this worker is despawned. This worker therefore never touches the
+    bot's always-on task; it only CONFIRMS the pause actually took effect — no_bot_processes() waits until no bot process
+    is running — before any DB-affecting write, and reports a clean/restored/dirty outcome for the controller to act on.
+
+    install: write both patched modules; on ANY failure restore both. rollback: restore both modules (logistics.db is
+    never auto-overwritten — the migration is additive). Protected CODE modules are proven byte-identical across the
+    whole operation; live pages/crm.db are checked by integrity (see no_collateral_change)."""
     directory, manifest = load_backup(backup_sha)
     if manifest['plan_sha256'] != expected_plan or manifest['run_id'] != run_id:
         raise DeploymentError('INSTALL_PLAN_IDENTITY')
@@ -468,25 +474,15 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
     pages_present_before = set(manifest['pages_present'])
     crm_before = manifest['crm_integrity']
     protected_before = manifest['protected_before']
-    api = API(os.environ.get('API_TOKEN'))
     journal = directory / ('journal-' + mode + '.json')
     previous = json.loads(read(journal)) if journal.exists() else None
-    observed = api.bot()
-    install_journal = directory / 'journal-install.json'
-    owner = json.loads(read(install_journal)) if install_journal.exists() else {}
-    owned_pause = (mode == 'rollback' and owner.get('backup_sha256') == backup_sha
-                   and owner.get('stage') in ('PAUSE_INTENT', 'APPLYING', 'RESUME', 'FINISHED'))
-    if not previous and not owned_pause and (observed.get('enabled') is not True
-                                             or str(observed.get('state')).lower() != 'running'):
-        raise DeploymentError('BOT_NOT_RUNNING_BEFORE_PAUSE')
     state = previous or {'stage': 'PAUSE_INTENT', 'mode': mode, 'backup_sha256': backup_sha}
     atomic(journal, canonical(state))
     result = state.get('result')
     if state['stage'] not in ('RESUME', 'FINISHED'):
         applied = bool(previous and previous.get('stage') == 'APPLYING')
         try:
-            api.set_bot(False)
-            no_bot_processes()
+            no_bot_processes()  # confirm the controller's bot pause took effect before touching the DB
             no_collateral_change(pages_present_before, crm_before, protected_before)
             if mode == 'rollback' or applied:
                 restore_modules(directory)
@@ -522,10 +518,6 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                     result['rollback_error'] = type(restore_error).__name__ + ':' + str(restore_error)[:160]
         state.update(stage='RESUME', result=result)
         atomic(journal, canonical(state))
-    if result.get('rollback_error'):
-        result['crm_resume'] = {'enabled': False, 'state': 'rollback_requires_reconciliation'}
-    else:
-        result['crm_resume'] = api.set_bot(True)
     state.update(stage='FINISHED', result=result)
     atomic(journal, canonical(state))
     return {**result, 'backup_manifest_sha256': backup_sha, 'plan_sha256': expected_plan}
