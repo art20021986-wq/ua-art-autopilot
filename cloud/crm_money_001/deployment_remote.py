@@ -279,9 +279,10 @@ def prepare(directory):
             'protected': protected_snapshot(), 'logistics_db_before_sha256': logistics_db_sha(),
             'crm_write': False, 'site_write': True, 'alerts_write': False,
             'scope': "CRM-MONEY: editable cost + arbitrary payments — patch ua_logistics.py (new additive `pay_declared` "
-                     "table via CREATE TABLE IF NOT EXISTS, declared/set_price/declare_payment/confirm_declared, "
-                     "item['declared'] in the order views) and ua_logistics_web.py (STAFF_POST+'price','declare', price "
-                     "and declare branches, the owner-only 'pay' branch repurposed to confirm_declared). CONFIRMED "
+                     "table via CREATE TABLE IF NOT EXISTS, declared/_declared_list/set_price/declare_payment/"
+                     "delete_declared/confirm_declared, item['declared']+item['declared_list'] in the order views) and "
+                     "ua_logistics_web.py (STAFF_POST+'price','declare','declare_delete', price/declare/declare_delete "
+                     "branches, the owner-only 'pay' branch repurposed to confirm_declared). CONFIRMED "
                      "payments stay append-only (confirm only adds one row); the new table is additive (created lazily "
                      "on first connect); rollback restores the two modules only (logistics.db is snapshotted, never "
                      "auto-overwritten). No crm.db, no public page; the OWNERPAY owner-only confirm gate is unchanged."}

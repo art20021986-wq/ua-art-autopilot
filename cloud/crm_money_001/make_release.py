@@ -6,8 +6,9 @@ Usage: python3 cloud/crm_money_001/make_release.py preview        # PR + merge, 
        python3 cloud/crm_money_001/make_release.py install         # after the dry-run + coordinator reconciliation
 
 Two surgical anchor-based patches add the money screen (owner 2026-12-27, Stage 3): ua_logistics.py (a new additive
-`pay_declared` table via CREATE TABLE IF NOT EXISTS, declared/set_price/declare_payment/confirm_declared, item['declared']
-in the order views) and ua_logistics_web.py (STAFF_POST+'price','declare', price and declare branches, and the owner-only
+`pay_declared` table via CREATE TABLE IF NOT EXISTS, declared/_declared_list/set_price/declare_payment/delete_declared/
+confirm_declared, item['declared']+item['declared_list'] in the order views) and ua_logistics_web.py
+(STAFF_POST+'price','declare','declare_delete', price/declare/declare_delete branches, and the owner-only
 'pay' branch repurposed from confirm_payment to confirm_declared — the OWNERPAY owner gate is unchanged). CONFIRMED
 payments stay append-only. The additive table and the declare->owner-confirm flow were proven by a dry-run on a fresh DB
 built from the live store schema (CRM-MONEY) and reconciled by the coordinator. Rollback

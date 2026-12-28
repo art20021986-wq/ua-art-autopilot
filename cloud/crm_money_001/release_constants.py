@@ -10,6 +10,6 @@ money is immutable: the `payments` table keeps its schema and stays append-only 
 old code ignores it). Governed cycle: backup (both modules + DB snapshot) -> bot pause + writer-exclusion -> apply ->
 verify (incl. money invariant) -> reload -> bot resume.
 """
-PREVIEW_TASK = 'CRM-MONEY-PREFLIGHT-20261227-R3'
+PREVIEW_TASK = 'CRM-MONEY-PREFLIGHT-20261227-R4'
 INSTALL_TASK = 'CRM-MONEY-INSTALL-20261227'
 PACKAGE = 'cloud/crm_money_001'
