@@ -133,18 +133,15 @@ class API:
             raise TransportError('UPLOAD_READBACK')
 
     def spawn(self, command, description):
-        """Create the remote task that runs the bootstrap once. Prefer a temporary always-on task; when always-on
-        creation is unavailable because the account's always-on quota is full (PythonAnywhere answers 400/403/409),
-        fall back to a one-shot scheduled task so the release never stalls on the quota. Returns (kind, trigger_id);
-        kind is 'always_on' or 'schedule' so cleanup targets the right endpoint."""
-        fields = urllib.parse.urlencode({'command': command, 'description': description, 'enabled': 'true'}).encode()
-        status, body = self.request('POST', 'always_on/', fields,
-                                    'application/x-www-form-urlencoded', (200, 201, 202, 400, 403, 404, 409))
-        if status in (200, 201, 202):
-            trigger_id = (json.loads(body or b'{}')).get('id')
-            if type(trigger_id) is not int or trigger_id == BOT_ID:
-                raise TransportError('TRIGGER_IDENTITY')
-            return 'always_on', trigger_id
+        """Create the remote task that runs the bootstrap once, ALWAYS as a one-shot scheduled task and NEVER as an
+        always-on task. Rationale (always-on-free deploy): the live bot (BOT_ID) already holds the account's always-on
+        quota, and the apply pauses then resumes that bot via a PATCH on its always-on task. Spawning the worker as a
+        second always-on task pushes the account to its always-on limit; PythonAnywhere then rejects the bot's
+        enable/disable PATCH with "You have reached your always on task limit", stranding the pause/resume mid-apply
+        (observed: set_bot(False) 403'd, so the pause never applied). A scheduled task does not count against the
+        always-on quota, so the bot PATCH always has headroom. Returns (kind, trigger_id) with kind always 'schedule'
+        so despawn targets the schedule endpoint. One-shot: the bootstrap deletes its own scheduled task on exit and the
+        controller despawns it as a backstop."""
         run_at = time.gmtime(time.time() + 120)
         scheduled = urllib.parse.urlencode({'command': command, 'description': description, 'enabled': 'true',
                                             'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}).encode()
