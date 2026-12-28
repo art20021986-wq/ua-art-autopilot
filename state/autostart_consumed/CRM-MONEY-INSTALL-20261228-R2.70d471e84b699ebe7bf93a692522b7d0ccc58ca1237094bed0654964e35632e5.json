@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-28T10:58:40Z",
+  "created_at": "2026-12-28T10:56:16Z",
+  "expires_at": "2026-12-28T12:46:16Z",
+  "launch_path": "tasks/launch/AUTO-CRM-MONEY-INSTALL-20261228-R2-20261228T105616Z.json",
+  "launch_sha256": "505e6509677cf8d86f76eb0b824a6ceea6a2567c1afdc3b46dc21505e7baf53b",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-money-install-20261228-r2-20261228t105616z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-money-install-20261228-r2-20261228t105616z.json",
+  "nonce_reservation_sha256": "ccfaf1b1223c1182a928da2086423376935a3cee6b1bafad5c4da3263b012ba0",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-MONEY-INSTALL-20261228-R2.production.json",
+  "production_approval_sha256": "580544e87751f0fcdffc6465fff9be15373aef20f8a65e468197961d3ed48774",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-MONEY-INSTALL-20261228-R2.json",
+  "request_sha256": "70d471e84b699ebe7bf93a692522b7d0ccc58ca1237094bed0654964e35632e5",
+  "request_subject_sha256": "b996551ced02a17e891a0483477967d96ffc912a854f920769484326c78af837",
+  "run_id": "52280385962",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "7d406bb73ef406ab29233003acb74377d9fa1a8d",
+  "status": "CONSUMED",
+  "task_id": "CRM-MONEY-INSTALL-20261228-R2"
+}
