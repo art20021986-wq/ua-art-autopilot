@@ -1,0 +1,24 @@
+{
+  "task_id": "CRM-MONEY-INSTALL-20261228-R2",
+  "run_id": "52280385962",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "REMOTE_PENDING_TRIGGER_schedule — the schedule-only worker (the fix for the earlier HTTP_403) started too late: PythonAnywhere scheduled-task start latency timed the install apply out. No HTTP_403 this time; the one-shot rollback then succeeded cleanly, so the only remaining defect was worker start latency.",
+  "semantic_outcome": "ABORTED_CLEAN_ROLLBACK",
+  "rollback_outcome": "PASS (performed true): receipt ROLLED_BACK, restored true, crm_unchanged true, protected_files_unchanged true, live_verify PASS, unexpected_changes 0",
+  "verified_clean": {
+    "rollback_receipt_status": "ROLLED_BACK",
+    "rollback_performed": true,
+    "transaction_status": "ROLLED_BACK",
+    "live_modules_after_rollback": {
+      "ua_logistics.py_sha256": "a320b762d0d236e0c8fabac5a51709feaaa348b4e2a25c460eaa032e39da34f7",
+      "ua_logistics_web.py_sha256": "338ac0c7a19480f9451cd1e629a0508c8ca6001e18661327758265807248ecd8",
+      "equals_pre_install": true
+    },
+    "site_http": 200,
+    "api_logistics_http": 401,
+    "bot_resumed": true
+  },
+  "remediation_shipped": "8f20fec0 (controller-driven bot pause: controller pauses the bot and spawns the worker as a one-shot always-on task for an immediate start, then resumes the bot only after the worker is despawned; resume is confirmed, every exit path resumes on a confirmed-good state) + 204d14d6 (transport.run clears any orphaned worker of this run before spawning, so a killed controller cannot strand the always-on slot). Local suites 15/15 + 10/10. Pinned runtime workflow untouched.",
+  "action": "Lift the EMERGENCY_HALT and re-run the SAME approved money change as R3 (fresh preview R8 + CRITICAL install R3) on the fixed transport. Backup, rollback, health checks and the transaction watchdog remain enabled.",
+  "owner_authorization": "owner's direct «Да» in worker session_012KEXaZ48oBTfTsniEESg5n (28.12): lift the block and reinstall money with the reliable mechanism — one «да» covers the task and its retries."
+}
