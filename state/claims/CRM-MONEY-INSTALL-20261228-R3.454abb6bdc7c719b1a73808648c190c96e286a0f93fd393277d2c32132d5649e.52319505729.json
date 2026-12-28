@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "9466dc5e2e993a33605e8f6aa34270cf012820f09d8bfd26a3594882edc77f86",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-28T14:56:44Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-28T15:00:18Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52319505729",
     "task_id": "CRM-MONEY-INSTALL-20261228-R3",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52319505729-454abb6bdc7c719b",
   "production_transaction_path": "state/transactions/CRM-MONEY-INSTALL-20261228-R3.454abb6bdc7c719b1a73808648c190c96e286a0f93fd393277d2c32132d5649e.52319505729.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-c9aa42960edde1ef-ca6f10abf9f7e2b9",
   "receipt_path": "state/receipts/CRM-MONEY-INSTALL-20261228-R3.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_money_001/test_deployment.py": "02ed10d5a58530b355e2781ec7a9cdc9c28d3b813a633ae5fb55347efcf9ab56"
     }
   },
-  "updated_at": "2026-12-28T14:56:44Z"
+  "updated_at": "2026-12-28T15:00:18Z"
 }
