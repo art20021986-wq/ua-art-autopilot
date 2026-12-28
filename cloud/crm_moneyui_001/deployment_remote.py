@@ -301,23 +301,15 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
     directory,manifest = load_backup(backup_sha)
     if manifest['plan_sha256'] != expected_plan or manifest['run_id'] != run_id:
         raise DeploymentError('INSTALL_PLAN_IDENTITY')
-    plan=manifest['plan']; api=API(os.environ.get('API_TOKEN'))
+    plan=manifest['plan']
     journal=directory/('journal-'+mode+'.json')
     previous=json.loads(read(journal)) if journal.exists() else None
-    observed=api.bot()
-    install_journal=directory/'journal-install.json'
-    owner=json.loads(read(install_journal)) if install_journal.exists() else {}
-    owned_pause=(mode=='rollback' and owner.get('backup_sha256')==backup_sha
-                 and owner.get('stage') in ('PAUSE_INTENT','APPLYING','RESUME','FINISHED'))
-    if not previous and not owned_pause and (observed.get('enabled') is not True
-            or str(observed.get('state')).lower()!='running'):
-        raise DeploymentError('BOT_NOT_RUNNING_BEFORE_PAUSE')
     state=previous or {'stage':'PAUSE_INTENT','mode':mode,'backup_sha256':backup_sha}
     atomic(journal,canonical(state));result=state.get('result')
     if state['stage'] not in ('RESUME','FINISHED'):
         applied=bool(previous and previous.get('stage')=='APPLYING')
         try:
-            api.set_bot(False); no_bot_processes()
+            no_bot_processes()  # confirm the controller's bot pause took effect before touching the files
             with writer_exclusion():
                 before=collateral_baseline(plan)
                 if mode=='rollback' or applied:
@@ -354,10 +346,8 @@ def lifecycle(mode, run_id, expected_plan, backup_sha):
                 except Exception as restore_error:
                     result['rollback_error']=type(restore_error).__name__+':'+str(restore_error)[:160]
         state.update(stage='RESUME',result=result);atomic(journal,canonical(state))
-    if result.get('rollback_error'):
-        result['crm_resume']={'enabled':False,'state':'rollback_requires_reconciliation'}
-    else:
-        result['crm_resume']=api.set_bot(True)
+    # The bot pause/resume is owned by the controller (it freed the always-on slot before this worker and resumes the
+    # bot only after this worker is despawned); this worker never touches the bot's task.
     state.update(stage='FINISHED',result=result);atomic(journal,canonical(state))
     return {**result,'backup_manifest_sha256':backup_sha,'plan_sha256':expected_plan}
 

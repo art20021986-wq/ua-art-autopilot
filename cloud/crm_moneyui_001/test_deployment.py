@@ -75,7 +75,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertTrue(result['restored'])
         self.assertTrue(result['crm_unchanged'])
         remote.verify_files(self.plan, False)
-        self.assertEqual(self.events, [False, True, False, True])
+        self.assertEqual(self.events, [])  # the worker never touches the bot; the controller owns pause/resume
 
     def test_removed_file_goes_and_comes_back(self):
         remote.atomic(self.root/'old_desk.py', b'old desk')
@@ -95,7 +95,7 @@ class RecoveryTests(unittest.TestCase):
         result = self.lifecycle('install')
         self.assertEqual(result['status'], 'FAIL')
         self.assertTrue(result['restored'])
-        self.assertTrue(result['crm_resume']['enabled'])
+        self.assertNotIn('crm_resume', result)  # resume is the controller's responsibility now
         remote.verify_files(self.plan, False)
 
     def test_finished_install_retry_only_resumes(self):
@@ -103,7 +103,7 @@ class RecoveryTests(unittest.TestCase):
         self.events.clear()
         result = self.lifecycle('install')
         self.assertTrue(result['installed'])
-        self.assertEqual(self.events, [True])
+        self.assertEqual(self.events, [])  # retry on a FINISHED journal re-applies nothing and never touches the bot
         remote.verify_files(self.plan, True)
 
     def test_drift_before_install_resumes_without_changes(self):
@@ -112,7 +112,7 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(result['status'], 'FAIL')
         self.assertEqual((self.root/'db.py').read_bytes(), b'other editor')
         self.assertFalse((self.root/'new_module.py').exists())
-        self.assertTrue(result['crm_resume']['enabled'])
+        self.assertNotIn('crm_resume', result)  # resume is the controller's responsibility now
 
     def test_rollback_refuses_concurrent_file_edit(self):
         self.lifecycle('install')
@@ -183,7 +183,7 @@ class RecoveryTests(unittest.TestCase):
         with patch.object(remote,'atomic',side_effect=interrupted):
             result=self.lifecycle('install')
         self.assertEqual(result['status'],'FAIL')
-        self.assertTrue(result['crm_resume']['enabled'])
+        self.assertNotIn('crm_resume', result)  # resume is the controller's responsibility now
         remote.verify_files(self.plan,False)
         self.assertEqual(remote.crm_rows()[0]['price'],12345)
 
@@ -411,6 +411,81 @@ class AccountUsageTests(unittest.TestCase):
             self.run_du(1, '100\t/home/Carix\n20\t/tmp\n', "du: cannot read directory '/x': Permission denied\n")
         with self.assertRaisesRegex(remote.DeploymentError, 'ACCOUNT_USAGE'):
             self.run_du(1, '100\t/home/Carix\n', "du: cannot access 'y': No such file or directory\n")
+
+
+class TransportSlotTests(unittest.TestCase):
+    def test_spawn_selects_slot_by_kind(self):
+        api = API('dummy-token')
+        seen = {}
+
+        def fake_json(method, endpoint, fields=None, allowed=(200,)):
+            seen['endpoint'] = endpoint
+            return {'id': 77}
+
+        api.json = fake_json
+        self.assertEqual(api.spawn('cmd', 'desc', always_on=True), ('always_on', 77))
+        self.assertEqual(seen['endpoint'], 'always_on/')
+        self.assertEqual(api.spawn('cmd', 'desc', always_on=False), ('schedule', 77))
+        self.assertEqual(seen['endpoint'], 'schedule/')
+
+    def test_find_orphans_matches_run_and_never_bot(self):
+        from deployment_transport import INBOX
+        api = API('dummy-token')
+        boot = INBOX + '/moneyui_bootstrap.py'
+
+        def worker(tid, run, mode='install'):
+            return {'id': tid, 'command': 'python3.10 ' + boot + ' --bundle ' + 'a' * 64
+                    + ' --run ' + run + ' --mode ' + mode + ' --plan  --backup '}
+
+        always = [worker(BOT_ID, '5'), worker(900, '5'), worker(901, '7'),
+                  {'id': 902, 'command': 'python3.10 /home/Carix/start_safe.py'}]
+        sched = [worker(910, '5', 'rollback')]
+
+        def fake_json(method, endpoint, fields=None, allowed=(200,)):
+            return always if 'always_on' in endpoint else sched
+
+        api.json = fake_json
+        found = api.find_orphans('5')
+        self.assertIn(('always_on', 900), found)
+        self.assertIn(('schedule', 910), found)
+        self.assertTrue(all(tid != BOT_ID for _, tid in found))
+        self.assertTrue(all(tid not in (901, 902) for _, tid in found))
+
+    def test_run_fast_despawns_orphan_before_spawn(self):
+        api = API('dummy-token')
+        events = []
+        calls = {'n': 0}
+        receipt = {'run_id': '5', 'mode': 'install', 'safe_to_stop': True, 'status': 'PASS'}
+
+        def fake_file(path, missing=False):
+            calls['n'] += 1
+            return None if calls['n'] == 1 else json.dumps(receipt).encode()
+
+        api.find_orphans = lambda run_id: [('always_on', 900), ('schedule', 910)]
+        api.spawn = lambda command, description, always_on=False: events.append(('spawn', always_on)) or ('always_on', 42)
+        api.despawn = lambda kind, trigger_id: events.append(('despawn', kind, trigger_id))
+        api.file = fake_file
+        out = api.run('install', '5', 'a' * 64, 'b' * 64, 'c' * 64, fast=True)
+        self.assertEqual(out['status'], 'PASS')
+        self.assertEqual(events[0], ('despawn', 'always_on', 900))
+        self.assertEqual(events[1], ('despawn', 'schedule', 910))
+        self.assertIn(('spawn', True), events)
+        self.assertGreater(events.index(('spawn', True)), events.index(('despawn', 'schedule', 910)))
+
+    def test_controller_resume_only_when_known_good(self):
+        resumed = {'n': 0}
+
+        class FakeAPI:
+            def set_bot(self, enabled):
+                resumed['n'] += 1
+                return {'id': BOT_ID, 'enabled': enabled, 'state': 'running'}
+
+        api = FakeAPI()
+        self.assertIsNotNone(controller.resume_if_known_good(api, {'installed': True}))
+        self.assertIsNotNone(controller.resume_if_known_good(api, {'restored': True}))
+        self.assertIsNone(controller.resume_if_known_good(api, None))
+        self.assertIsNone(controller.resume_if_known_good(api, {'restored': True, 'rollback_error': 'x'}))
+        self.assertEqual(resumed['n'], 2)
 
 
 if __name__ == '__main__':

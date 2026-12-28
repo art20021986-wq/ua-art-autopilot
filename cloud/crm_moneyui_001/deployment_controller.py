@@ -119,6 +119,21 @@ def reload_and_check(api, mode):
         time.sleep(15)
 
 
+def resume_bot(api):
+    """Resume the live bot and CONFIRM it is enabled and running (set_bot(True) polls to 'running' or raises
+    BOT_STATE_TIMEOUT — a raise is the loud critical signal). The slot is free because api.run despawned the worker."""
+    return api.set_bot(True)
+
+
+def resume_if_known_good(api, value):
+    """Failure/timeout backstop: resume the bot ONLY on a confirmed-good state (worker reported installed or restored
+    with no rollback_error). On an unknown (value None) or dirty (rollback_error) state, leave the bot paused for the
+    governed rollback/HALT to reconcile. Returns the resume state, or None if left paused."""
+    if value and not value.get('rollback_error') and (value.get('installed') is True or value.get('restored') is True):
+        return resume_bot(api)
+    return None
+
+
 def run(operation=None):
     env, request = context()
     api = API(env['PYTHONANYWHERE_API_TOKEN'])
@@ -156,45 +171,62 @@ def run(operation=None):
         return 0
     backup_sha = env['UAART_BACKUP_MANIFEST_SHA256']
     if operation == 'rollback':
-        value = api.run('rollback', run_id, bundle, plan_sha, backup_sha)
-        accepted(value, 'rollback', run_id, backup_sha)
-        if value.get('restored') is not True or value.get('crm_unchanged') is not True or value.get('crm_resume', {}).get('enabled') is not True:
-            raise RuntimeError('ROLLBACK_INCOMPLETE')
-        value['webapp'] = reload_and_check(api, 'rollback')
-        receipt = {**bindings, 'schema_version': 'UA-ART-PRODUCTION-ROLLBACK-RECEIPT-1',
-                   'operation': 'rollback', 'status': 'ROLLED_BACK', 'rollback': 'PASS',
-                   'restored': True, 'unexpected_changes': 0, 'protected_files_unchanged': True,
-                   'crm_unchanged': True, 'live_verify': 'PASS', 'backup_manifest_sha256': backup_sha}
-        save(env['UAART_ROLLBACK_RECEIPT_PATH'], receipt)
-        save(PACKAGE+'/deployment_rollback.json', value)
+        api.set_bot(False)  # controller-owned pause; frees the always-on slot for the worker
+        resumed = False
+        value = None
+        try:
+            value = api.run('rollback', run_id, bundle, plan_sha, backup_sha, fast=True)
+            accepted(value, 'rollback', run_id, backup_sha)
+            if value.get('restored') is not True or value.get('crm_unchanged') is not True:
+                raise RuntimeError('ROLLBACK_INCOMPLETE')
+            value['webapp'] = reload_and_check(api, 'rollback')
+            resume_bot(api)  # resume + confirm running after a confirmed clean restore
+            resumed = True
+            receipt = {**bindings, 'schema_version': 'UA-ART-PRODUCTION-ROLLBACK-RECEIPT-1',
+                       'operation': 'rollback', 'status': 'ROLLED_BACK', 'rollback': 'PASS',
+                       'restored': True, 'unexpected_changes': 0, 'protected_files_unchanged': True,
+                       'crm_unchanged': True, 'live_verify': 'PASS', 'backup_manifest_sha256': backup_sha}
+            save(env['UAART_ROLLBACK_RECEIPT_PATH'], receipt)
+            save(PACKAGE+'/deployment_rollback.json', value)
+            return 0
+        finally:
+            if not resumed:
+                resume_if_known_good(api, value)
+    api.set_bot(False)  # controller-owned pause; frees the always-on slot for the worker
+    restart = None
+    value = None
+    try:
+        value = api.run('install', run_id, bundle, plan_sha, backup_sha, fast=True)
+        save(PACKAGE+'/deployment_install.json', value)
+        accepted(value, 'install', run_id, backup_sha)
+        if value.get('installed') is not True or value.get('crm_unchanged') is not True:
+            raise RuntimeError('INSTALL_INCOMPLETE')
+        verified = api.run('verify', run_id, bundle, plan_sha, backup_sha, fast=True)
+        accepted(verified, 'verify', run_id, backup_sha)
+        if verified.get('code_sha256') != {name: item['after'] for name, item in plan['files'].items()}:
+            raise RuntimeError('VERIFIED_CODE_HASH')
+        restart = resume_bot(api)  # resume + confirm the bot is running BEFORE the live reload/verify and success
+        webapp = reload_and_check(api, 'install')
+        public = public_verify(api, bundle, backup_sha, plan)
+        receipt = {**bindings, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'status': 'FINISHED',
+                   'task_class': 'CRITICAL', 'target_environment': 'production',
+                   'production_required': True, 'production': 'PASS', 'tests': 'PASS',
+                   'backup': 'PASS', 'backup_manifest_sha256': backup_sha, 'rollback': 'PASS',
+                   'rollback_ready': True, 'live_verify': 'PASS', 'unexpected_changes': 0,
+                   'protected_files_unchanged': True, 'crm_unchanged': True,
+                   'public_checks':public,'restart':restart,'webapp':webapp,
+                   'code_sha256':verified['code_sha256'],
+                   'sync_after_resume':verified.get('sync'),
+                   'acceptance_scope':'FILES_INSTALLATION_BOT_RESUME_AND_PUBLIC_HEALTH',
+                   'full_publication_acceptance':False,'database_migration_executed':False,
+                   'data_preservation_scope':value['preservation_scope']}
+        save(env['UAART_RECEIPT_PATH'], receipt)
+        save(PACKAGE+'/deployment_verify.json', verified)
+        print(json.dumps(receipt, sort_keys=True))
         return 0
-    value = api.run('install', run_id, bundle, plan_sha, backup_sha)
-    save(PACKAGE+'/deployment_install.json', value)
-    accepted(value, 'install', run_id, backup_sha)
-    if value.get('installed') is not True or value.get('crm_unchanged') is not True or value.get('crm_resume', {}).get('enabled') is not True:
-        raise RuntimeError('INSTALL_OR_RESUME_INCOMPLETE')
-    verified = api.run('verify', run_id, bundle, plan_sha, backup_sha)
-    accepted(verified, 'verify', run_id, backup_sha)
-    if verified.get('code_sha256') != {name: item['after'] for name, item in plan['files'].items()}:
-        raise RuntimeError('VERIFIED_CODE_HASH')
-    webapp = reload_and_check(api, 'install')
-    public = public_verify(api, bundle, backup_sha, plan)
-    receipt = {**bindings, 'contract_id': 'UA-ART-CRITICAL-ADAPTER-V1.0', 'status': 'FINISHED',
-               'task_class': 'CRITICAL', 'target_environment': 'production',
-               'production_required': True, 'production': 'PASS', 'tests': 'PASS',
-               'backup': 'PASS', 'backup_manifest_sha256': backup_sha, 'rollback': 'PASS',
-               'rollback_ready': True, 'live_verify': 'PASS', 'unexpected_changes': 0,
-               'protected_files_unchanged': True, 'crm_unchanged': True,
-               'public_checks':public,'restart':value['crm_resume'],'webapp':webapp,
-               'code_sha256':verified['code_sha256'],
-               'sync_after_resume':verified.get('sync'),
-               'acceptance_scope':'FILES_INSTALLATION_BOT_RESUME_AND_PUBLIC_HEALTH',
-               'full_publication_acceptance':False,'database_migration_executed':False,
-               'data_preservation_scope':value['preservation_scope']}
-    save(env['UAART_RECEIPT_PATH'], receipt)
-    save(PACKAGE+'/deployment_verify.json', verified)
-    print(json.dumps(receipt, sort_keys=True))
-    return 0
+    finally:
+        if restart is None:
+            resume_if_known_good(api, value)
 
 
 if __name__ == '__main__':

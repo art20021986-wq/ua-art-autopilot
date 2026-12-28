@@ -112,7 +112,48 @@ class API:
         if self.file(path) != payload:
             raise TransportError('UPLOAD_READBACK')
 
-    def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha=''):
+    def spawn(self, command, description, always_on=False):
+        """Create the one-shot worker task. always_on=True (install/rollback, used only after the controller has paused
+        the live bot to free the account's single always-on slot) starts immediately — a scheduled task's PythonAnywhere
+        start latency otherwise times the apply out. always_on=False (preview/backup/verify) uses a scheduled task that
+        does not touch the bot's slot. Returns (kind, trigger_id); despawn targets the matching endpoint."""
+        if always_on:
+            trigger = self.json('POST', 'always_on/', {'command': command, 'description': description,
+                       'enabled': 'true'}, (200, 201, 202))
+            kind = 'always_on'
+        else:
+            run_at = time.gmtime(time.time()+120)
+            trigger = self.json('POST', 'schedule/', {'command': command, 'description': description, 'enabled': 'true',
+                       'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}, (200, 201, 202))
+            kind = 'schedule'
+        trigger_id = trigger.get('id')
+        if type(trigger_id) is not int or trigger_id == BOT_ID:
+            raise TransportError('TRIGGER_IDENTITY')
+        return kind, trigger_id
+
+    def despawn(self, kind, trigger_id):
+        endpoint = 'always_on' if kind == 'always_on' else 'schedule'
+        self.request('DELETE', '%s/%d/' % (endpoint, trigger_id), allowed=(200, 202, 204, 404))
+
+    def find_orphans(self, run_id):
+        """Any leftover worker of THIS run of THIS package on either endpoint — the command must reference this
+        package's bootstrap AND carry exactly '--run <run_id> --mode '. A worker orphaned by a killed controller holds
+        the single always-on slot and would block both the bot resume and the next spawn. The live bot (BOT_ID) is never
+        a candidate (explicit guard). Returns [(kind, trigger_id), ...]."""
+        marker = INBOX+'/moneyui_bootstrap.py'
+        anchor = '--run '+run_id+' --mode '
+        found = []
+        for kind, endpoint in (('always_on', 'always_on/'), ('schedule', 'schedule/')):
+            for task in self.json('GET', endpoint):
+                trigger_id = task.get('id')
+                if trigger_id == BOT_ID or type(trigger_id) is not int:
+                    continue
+                command = task.get('command') or ''
+                if marker in command and anchor in command:
+                    found.append((kind, trigger_id))
+        return found
+
+    def run(self, mode, run_id, bundle_sha, plan_sha='', backup_sha='', fast=False):
         if mode not in {'preview', 'backup', 'install', 'verify', 'rollback'} or not re.fullmatch(r'[0-9]+', run_id):
             raise TransportError('RUN_IDENTITY')
         for value in (bundle_sha, plan_sha, backup_sha):
@@ -124,26 +165,30 @@ class API:
             return json.loads(prior)
         args = ['python3.10', INBOX+'/moneyui_bootstrap.py', '--bundle', bundle_sha,
                 '--run', run_id, '--mode', mode, '--plan', plan_sha, '--backup', backup_sha]
-        trigger = self.json('POST', 'always_on/', {'command': shlex.join(args),
-                   'description': 'quick lead '+mode+' '+run_id, 'enabled': 'true'}, (200, 201, 202))
-        trigger_id = trigger.get('id')
-        if type(trigger_id) is not int or trigger_id == BOT_ID:
-            raise TransportError('TRIGGER_IDENTITY')
-        # install/rollback: Telethon (install) and two bot pauses of up to 480 s each (HOME-BLOCKS: 1500 s)
-        deadline = time.monotonic()+(1500 if mode in ('install', 'rollback') else 780)
-        while time.monotonic() < deadline:
-            raw = self.file(receipt, missing=True)
-            if raw:
-                value = json.loads(raw)
-                if value.get('run_id') != run_id or value.get('mode') != mode or value.get('safe_to_stop') is not True:
-                    raise TransportError('REMOTE_RECEIPT_BINDING')
-                self.request('DELETE', 'always_on/%d/' % trigger_id, allowed=(200, 202, 204, 404))
-                return value
-            time.sleep(4)
-        # The remote lifecycle retains ownership if the network disappears.
-        if mode in ('preview', 'backup', 'verify'):
-            self.request('DELETE', 'always_on/%d/' % trigger_id, allowed=(200, 202, 204, 404))
-        raise TransportError('REMOTE_PENDING_TRIGGER_'+str(trigger_id))
+        # Clear any orphaned worker for this run BEFORE spawning (a killed controller could have left one holding the
+        # slot). find_orphans/despawn raise on failure, so run() fails loud rather than spawn into an occupied slot.
+        for orphan_kind, orphan_id in self.find_orphans(run_id):
+            self.despawn(orphan_kind, orphan_id)
+        kind, trigger_id = self.spawn(shlex.join(args), 'quick lead '+mode+' '+run_id, always_on=fast)
+        # install/rollback: Telethon + bot pause budget (HOME-BLOCKS: 1500 s); a scheduled task adds a start-latency grace.
+        base = 1500 if mode in ('install', 'rollback') else 780
+        deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
+        try:
+            while time.monotonic() < deadline:
+                raw = self.file(receipt, missing=True)
+                if raw:
+                    value = json.loads(raw)
+                    if value.get('run_id') != run_id or value.get('mode') != mode or value.get('safe_to_stop') is not True:
+                        raise TransportError('REMOTE_RECEIPT_BINDING')
+                    self.despawn(kind, trigger_id)
+                    return value
+                time.sleep(4)
+        except TransportError:
+            self.despawn(kind, trigger_id)
+            raise
+        # Timed out: always despawn (an orphaned always-on worker would block the bot resume).
+        self.despawn(kind, trigger_id)
+        raise TransportError('REMOTE_PENDING_TRIGGER_'+kind+'_'+str(trigger_id))
 
 
 def upload_package(api):
