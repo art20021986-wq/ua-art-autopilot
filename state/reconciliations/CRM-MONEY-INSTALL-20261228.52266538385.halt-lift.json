@@ -1,0 +1,36 @@
+{
+  "task_id": "CRM-MONEY-INSTALL-20261228",
+  "run_id": "52266538385",
+  "transaction_id": "tx-52266538385-a18c794fe48bcc70",
+  "request_sha256": "a18c794fe48bcc7065889bf38e5f165be43b4c4e8bad92695cd671b43b00b9f8",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "REMOTE_INSTALL:TransportError:HTTP_403 \"You have reached your always on task limit\" on api.set_bot(False) (PATCH always_on/266084 enabled=false) inside the remote install apply(). The deploy worker was spawned as a SECOND always-on task (spawn's always_on POST succeeded), pushing the Carix account to its always-on quota, so PythonAnywhere rejected the bot pause PATCH; the error was caught and written into result.error. The single reserved rollback attempt hit the same wall (REMOTE_ROLLBACK:HTTP_403). Not a package/plan defect: STANDARD preview R6 (run 52264898444) to the same host passed FINISHED/PASS minutes earlier.",
+  "semantic_outcome": "ABORTED_NO_PRODUCTION_WRITE",
+  "rollback_outcome": "RESERVED_NOT_PERFORMED (PA HTTP_403; single attempt spent; scheduled watchdog will not retry: ROLLING_BACK + halt_present is terminal)",
+  "verified_no_write": {
+    "remote_apply_started": false,
+    "recover_step_evidence": "Production has not started, so fail without consuming write authority",
+    "install_receipt_present": false,
+    "rollback_receipt_present": false,
+    "deployment_install_json_committed": false,
+    "coordinator_watchdog_discover": "transaction_status NONE / has_pending false (independent check)",
+    "bot_pause_applied": false,
+    "bot_pause_evidence": "set_bot(False) 403'd so the bot was never disabled; set_bot(True) then saw enabled=true and skipped the PATCH; live bot 266084 kept serving clients throughout"
+  },
+  "live_modules_pre_install": {
+    "ua_logistics.py_before_sha256": "a320b762d0d236e0c8fabac5a51709feaaa348b4e2a25c460eaa032e39da34f7",
+    "ua_logistics_web.py_before_sha256": "338ac0c7a19480f9451cd1e629a0508c8ca6001e18661327758265807248ecd8",
+    "evidence": "This run's backup receipt PASSED: backup() verified live module bytes == plan.before_sha256 at 09:36Z. Preview R6 before-shas identical. No production write occurred (see verified_no_write). Live /api/logistics/board = 401 (module loads clean, not 500). A fresh preview before-sha re-confirm is HALT-blocked until lift; the R2 preview re-confirms these before-shas before any apply.",
+    "site_http": 200,
+    "api_logistics_http": 401
+  },
+  "claim_state": {
+    "task_execution_status": "BLOCKED_ROOT_CAUSE",
+    "critical_gate_status": "PASS_PRODUCTION",
+    "production_transaction_status": "ROLLING_BACK",
+    "resource_lock": "PATH_SCOPE:c9aa42960edde1ef released by terminal ROLLED_BACK status"
+  },
+  "remediation_shipped": "cloud/crm_money_001/deployment_transport.py spawn() is now schedule-only (commit 0215b0e7): the deploy worker never creates a second always-on task, so the live bot remains the only always-on task and its pause/resume PATCH has headroom. Local package tests 10/10 + 10/10.",
+  "action": "Reconcile transaction ROLLING_BACK -> ROLLED_BACK (no production write to undo); archive AUTOPILOT_HALT + claim + pre-flip transaction snapshot to state/halt_history/CRM-MONEY-INSTALL-20261228.52266538385/; remove state/AUTOPILOT_HALT.json; re-run the SAME approved money change as R2 (fresh preview + CRITICAL install) with the fixed schedule-only transport. Backup, rollback, health checks and transaction watchdog remain enabled.",
+  "owner_authorization": "pending owner's direct «Да» in worker session_012KEXaZ48oBTfTsniEESg5n (production-HALT lift + money reinstall = owner's direct touch)"
+}
