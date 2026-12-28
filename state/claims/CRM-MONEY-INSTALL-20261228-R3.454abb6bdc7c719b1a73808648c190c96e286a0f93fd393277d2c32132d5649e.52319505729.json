@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "e8785af38b3ca46311f1793bd6c6ebdcb0f05bbad547f1960672450096f26528",
   "autostart_source_commit": "113fef1ba41ef9ba74a3715fd99c4578f05e0708",
   "created_at": "2026-12-28T14:54:35Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "9466dc5e2e993a33605e8f6aa34270cf012820f09d8bfd26a3594882edc77f86",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-28T14:54:35Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-28T14:56:44Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52319505729",
     "task_id": "CRM-MONEY-INSTALL-20261228-R3",
     "task_sha256": "454abb6bdc7c719b1a73808648c190c96e286a0f93fd393277d2c32132d5649e"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 319.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 260.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 292.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52319505729-454abb6bdc7c719b",
+  "production_transaction_path": "state/transactions/CRM-MONEY-INSTALL-20261228-R3.454abb6bdc7c719b1a73808648c190c96e286a0f93fd393277d2c32132d5649e.52319505729.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-c9aa42960edde1ef-ca6f10abf9f7e2b9",
   "receipt_path": "state/receipts/CRM-MONEY-INSTALL-20261228-R3.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,37 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "1eb83d8a9f466e6585118cd411667496cfcf8262",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 503.261,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-MONEY-INSTALL-20261228-R3.json",
+    "evidence_sha256": "104c31f9e00bd8958497c7a9f604a43712a9c55cdfac723f75ed9973c0211cc2",
+    "free_bytes": 13135793664,
+    "heavy": true,
+    "measured_at": "2026-12-28T14:48:18.589656+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 62.46916096
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-28T14:54:35Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "5335d1c9eccca50043b0b32543808d715d13951994963b4224b8e97b5b374f5f",
+    "file_sha256": {
+      "cloud/crm_money_001/candidate_builder.py": "dd860fe23917422dbe6f3289d0e4a54476a7ab417f66f0408091d9caba751fc0",
+      "cloud/crm_money_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_money_001/deployment_bootstrap.py": "8fb008bf338cc92433867a8a08854f765d23a1f6f1583b9b259dbd1419fed007",
+      "cloud/crm_money_001/deployment_controller.py": "5335d1c9eccca50043b0b32543808d715d13951994963b4224b8e97b5b374f5f",
+      "cloud/crm_money_001/deployment_remote.py": "ef05a525154a5c1a4efefc500026bb55b98e53d983d318073b57ee87ca4416e8",
+      "cloud/crm_money_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_money_001/deployment_transport.py": "ebd87ea9bf8ddf95ede701c5c9069fb86bd0a203d568fabcbaba7c552814e3f5",
+      "cloud/crm_money_001/make_release.py": "b1bd1db38f58b3b0e527d176c0b9041dec6db8fd6ac0bff0153d2e34308f8c39",
+      "cloud/crm_money_001/release_constants.py": "bdbd6269d3921a51d11078d08195aca811989e93189e021660413e87a8390576",
+      "cloud/crm_money_001/test_candidate.py": "a896de4a598458bdf93c66fb8bcc394174e2ec486c824af9d7248503ce46fc8e",
+      "cloud/crm_money_001/test_deployment.py": "02ed10d5a58530b355e2781ec7a9cdc9c28d3b813a633ae5fb55347efcf9ab56"
+    }
+  },
+  "updated_at": "2026-12-28T14:56:44Z"
 }
