@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "1f7e1a8b2bbf9c7cb33388e9751b7b9304efb43e257645c0f8b0777ee1cddb97",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-28T15:36:02Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-28T15:39:31Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52326610615",
     "task_id": "CRM-MONEYUI-INSTALL-20261228-R2",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52326610615-fe1c66180724cdd3",
   "production_transaction_path": "state/transactions/CRM-MONEYUI-INSTALL-20261228-R2.fe1c66180724cdd348313562bf67938a4ca4865ae213a74c847aeb437380b361.52326610615.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d7aa2459cc688558-96b1f6f21c99e6e6",
   "receipt_path": "state/receipts/CRM-MONEYUI-INSTALL-20261228-R2.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_moneyui_001/test_deployment.py": "817aac10534953ce29b4d35d357cef1d8099a37bc4b6f51558c48cb40fbfbe54"
     }
   },
-  "updated_at": "2026-12-28T15:36:02Z"
+  "updated_at": "2026-12-28T15:39:31Z"
 }
