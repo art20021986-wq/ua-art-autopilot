@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-STAGEGATE-INSTALL-20261229.06c661c20bf4defd073f83b3ac4b884dcd9f35dc84208cd0d7fd8fdf11038eec.json",
+  "autostart_ledger_sha256": "2a8489bc91e6d7cddba625ee90edc3fa88df3462d82b0a836b4539c09ee98595",
+  "autostart_source_commit": "785cc54f95c216e05d158375d9aca24a04d8ba98",
+  "created_at": "2026-12-29T04:26:50Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52448378982",
+    "task_id": "CRM-STAGEGATE-INSTALL-20261229",
+    "task_sha256": "06c661c20bf4defd073f83b3ac4b884dcd9f35dc84208cd0d7fd8fdf11038eec"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-44dcc426fdda929e-37e67ea4c1183caf",
+  "request_path": "tasks/requests/CRM-STAGEGATE-INSTALL-20261229.json",
+  "resource_locks": [
+    "PATH_SCOPE:44dcc426fdda929e"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
