@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "90994b80c19a7cec69cd7bd3902237f928d4a79897d5beb6c40b59deab27a233",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T06:22:54Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T06:26:49Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52463092104",
     "task_id": "CRM-PHOTOUI-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52463092104-4f5cfddfbcba8665",
   "production_transaction_path": "state/transactions/CRM-PHOTOUI-INSTALL-20261229.4f5cfddfbcba8665b784ab1e620b51fbf7237452ab2563dffa10419dec70c4d8.52463092104.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-30df11a4aef5c514-f4604df17eceec6f",
   "receipt_path": "state/receipts/CRM-PHOTOUI-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_photoui_001/test_deployment.py": "2d6192824f99392236db97c768afbec76af423d4f231b5e3809199618d1d4c4e"
     }
   },
-  "updated_at": "2026-12-29T06:22:54Z"
+  "updated_at": "2026-12-29T06:26:49Z"
 }
