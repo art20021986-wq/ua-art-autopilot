@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "23a523e85b14e5cf2476db65e93a38788e49a06df9c76b928959db4af400177b",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T04:28:55Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T04:32:26Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52448378982",
     "task_id": "CRM-STAGEGATE-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52448378982-06c661c20bf4defd",
   "production_transaction_path": "state/transactions/CRM-STAGEGATE-INSTALL-20261229.06c661c20bf4defd073f83b3ac4b884dcd9f35dc84208cd0d7fd8fdf11038eec.52448378982.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-44dcc426fdda929e-37e67ea4c1183caf",
   "receipt_path": "state/receipts/CRM-STAGEGATE-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_stagegate_001/test_deployment.py": "1ae88ee516a2f3e9633d5645aaf067b44471682d0e64cf005fe4f85c5bc8d025"
     }
   },
-  "updated_at": "2026-12-29T04:28:55Z"
+  "updated_at": "2026-12-29T04:32:26Z"
 }
