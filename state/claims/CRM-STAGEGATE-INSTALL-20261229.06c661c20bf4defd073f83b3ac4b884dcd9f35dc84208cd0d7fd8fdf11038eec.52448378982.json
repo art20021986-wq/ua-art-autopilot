@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "23a523e85b14e5cf2476db65e93a38788e49a06df9c76b928959db4af400177b",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T04:32:26Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-29T04:44:13Z",
+  "heartbeat_at": "2026-12-29T04:44:13Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52448378982",
     "task_id": "CRM-STAGEGATE-INSTALL-20261229",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 582.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 142.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 129.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52448378982-06c661c20bf4defd",
   "production_transaction_path": "state/transactions/CRM-STAGEGATE-INSTALL-20261229.06c661c20bf4defd073f83b3ac4b884dcd9f35dc84208cd0d7fd8fdf11038eec.52448378982.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-44dcc426fdda929e-37e67ea4c1183caf",
   "receipt_path": "state/receipts/CRM-STAGEGATE-INSTALL-20261229.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "b3a54044c31247c334611c8d149f9ac15415295d9cda16cd89c135ed31d4cde2",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-STAGEGATE-INSTALL-20261229.json",
   "request_sha256": "06c661c20bf4defd073f83b3ac4b884dcd9f35dc84208cd0d7fd8fdf11038eec",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "6d66c3fe4c62b439bc85ef7d056e8d45e57b0d26d9bfd0e486f875a6a5e11b89",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_stagegate_001/test_deployment.py": "1ae88ee516a2f3e9633d5645aaf067b44471682d0e64cf005fe4f85c5bc8d025"
     }
   },
-  "updated_at": "2026-12-29T04:32:26Z"
+  "updated_at": "2026-12-29T04:44:13Z"
 }
