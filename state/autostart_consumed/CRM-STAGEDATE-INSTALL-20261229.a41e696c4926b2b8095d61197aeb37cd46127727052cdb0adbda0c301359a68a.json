@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T15:59:57Z",
+  "created_at": "2026-12-29T15:57:59Z",
+  "expires_at": "2026-12-29T17:47:59Z",
+  "launch_path": "tasks/launch/AUTO-CRM-STAGEDATE-INSTALL-20261229-20261229T155759Z.json",
+  "launch_sha256": "907469f515814ecb93e0250a5f6d04918021781b7bcc4b8789065ab55a29f46e",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-stagedate-install-20261229-20261229t155759z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-stagedate-install-20261229-20261229t155759z.json",
+  "nonce_reservation_sha256": "4739f52b11cf927e446538c6c93f522e7654d394d0f052e867d493ceb9858361",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-STAGEDATE-INSTALL-20261229.production.json",
+  "production_approval_sha256": "0d4da772bdecdbd320a98721f1e3757d90dce9cf8e0048dd534c6cd01e3e8ff4",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-STAGEDATE-INSTALL-20261229.json",
+  "request_sha256": "a41e696c4926b2b8095d61197aeb37cd46127727052cdb0adbda0c301359a68a",
+  "request_subject_sha256": "e93bd97dac7f66a9c4940322a8f50948f6fe44059f82800d7f9e28d52fb89fad",
+  "run_id": "52558256900",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "0ea91a0da75db6cff885d8499d45f7ae327302c3",
+  "status": "CONSUMED",
+  "task_id": "CRM-STAGEDATE-INSTALL-20261229"
+}
