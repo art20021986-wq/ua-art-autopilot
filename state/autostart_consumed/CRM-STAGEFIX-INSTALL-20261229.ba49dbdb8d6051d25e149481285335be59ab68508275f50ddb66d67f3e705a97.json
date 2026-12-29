@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T11:08:47Z",
+  "created_at": "2026-12-29T11:06:42Z",
+  "expires_at": "2026-12-29T12:56:42Z",
+  "launch_path": "tasks/launch/AUTO-CRM-STAGEFIX-INSTALL-20261229-20261229T110642Z.json",
+  "launch_sha256": "ade031e889722bde2385f11279e9cf7df3a257afb2e10ca5d7b61d59018f1038",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-stagefix-install-20261229-20261229t110642z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-stagefix-install-20261229-20261229t110642z.json",
+  "nonce_reservation_sha256": "823c9396f1caa679f57b11f0fe2592b3ee7f846e41f8edfa7a818d2cdc1b0efc",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-STAGEFIX-INSTALL-20261229.production.json",
+  "production_approval_sha256": "3a00952ccd67ad987969345b690a931c44cecf39179f8e46e2efcc742a6cffca",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-STAGEFIX-INSTALL-20261229.json",
+  "request_sha256": "ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97",
+  "request_subject_sha256": "5c8e3699404da95ef6708293f1545953cb3da612f8ece8405058586ae2ca88b6",
+  "run_id": "52507391376",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "088ef13b9d18d078e6f425fcd5adf118d9e2d6ae",
+  "status": "CONSUMED",
+  "task_id": "CRM-STAGEFIX-INSTALL-20261229"
+}
