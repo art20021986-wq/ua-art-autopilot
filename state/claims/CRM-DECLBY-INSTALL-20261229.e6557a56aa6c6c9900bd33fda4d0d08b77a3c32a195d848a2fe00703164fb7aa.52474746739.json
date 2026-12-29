@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "3a622219d76962b7f18f006496540a6e42bf22b2567c629a6d511be3eddbd347",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T07:45:34Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T07:49:49Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52474746739",
     "task_id": "CRM-DECLBY-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52474746739-e6557a56aa6c6c99",
   "production_transaction_path": "state/transactions/CRM-DECLBY-INSTALL-20261229.e6557a56aa6c6c9900bd33fda4d0d08b77a3c32a195d848a2fe00703164fb7aa.52474746739.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-8410d5b648763bf0-29553141e380bab2",
   "receipt_path": "state/receipts/CRM-DECLBY-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_declby_001/test_deployment.py": "2becb7b79b18e227c790e6e14142f1be01f2e812e2fa97b7477def927b7b221d"
     }
   },
-  "updated_at": "2026-12-29T07:45:34Z"
+  "updated_at": "2026-12-29T07:49:49Z"
 }
