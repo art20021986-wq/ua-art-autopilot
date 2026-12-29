@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-DELIVERIES2-INSTALL-20261229.dab9519f57e8a18cce880fef4166ae61afba650398ae23654204fe86cfa86ff8.json",
+  "autostart_ledger_sha256": "63692b3d580f08ea50c22671a96b4094845c69d838da0024d568dec8abf1ab22",
+  "autostart_source_commit": "64999da8972544930831cc7deff003177ace0be0",
+  "created_at": "2026-12-29T03:45:22Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-29T03:45:22Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52443091588",
+    "task_id": "CRM-DELIVERIES2-INSTALL-20261229",
+    "task_sha256": "dab9519f57e8a18cce880fef4166ae61afba650398ae23654204fe86cfa86ff8"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-2f39f45bb12b8d2a-b204c2167412910d",
+  "receipt_path": "state/receipts/CRM-DELIVERIES2-INSTALL-20261229.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-DELIVERIES2-INSTALL-20261229.json",
+  "request_sha256": "dab9519f57e8a18cce880fef4166ae61afba650398ae23654204fe86cfa86ff8",
+  "resource_locks": [
+    "PATH_SCOPE:2f39f45bb12b8d2a"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "5451f4d2ec15374accf066fd3729d1c4084a662f",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-29T03:45:22Z"
+}
