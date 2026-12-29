@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "6d075fc3c21219deaf6471c261a7d16fc2d13238ea21c637b24148b52b64d6a8",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T16:03:33Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T16:07:29Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52558256900",
     "task_id": "CRM-STAGEDATE-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52558256900-a41e696c4926b2b8",
   "production_transaction_path": "state/transactions/CRM-STAGEDATE-INSTALL-20261229.a41e696c4926b2b8095d61197aeb37cd46127727052cdb0adbda0c301359a68a.52558256900.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-STAGEDATE-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_stagedate_001/test_deployment.py": "c37da16d5df825f6674efbde1a24b275deb8b5dcc8682c1456644b30c18ce743"
     }
   },
-  "updated_at": "2026-12-29T16:03:33Z"
+  "updated_at": "2026-12-29T16:07:29Z"
 }
