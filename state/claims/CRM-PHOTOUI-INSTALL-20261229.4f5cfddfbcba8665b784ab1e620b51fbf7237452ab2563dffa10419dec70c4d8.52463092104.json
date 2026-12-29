@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "42d45207368c115149c134e7868bc41d35c428c468e9a4db8839222db1ee6f2a",
   "autostart_source_commit": "b74565ffb1a3aea84a0b7370020d38fc08d54013",
   "created_at": "2026-12-29T06:20:48Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "90994b80c19a7cec69cd7bd3902237f928d4a79897d5beb6c40b59deab27a233",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T06:20:48Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-29T06:22:54Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52463092104",
     "task_id": "CRM-PHOTOUI-INSTALL-20261229",
     "task_sha256": "4f5cfddfbcba8665b784ab1e620b51fbf7237452ab2563dffa10419dec70c4d8"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 321.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 327.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 291.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52463092104-4f5cfddfbcba8665",
+  "production_transaction_path": "state/transactions/CRM-PHOTOUI-INSTALL-20261229.4f5cfddfbcba8665b784ab1e620b51fbf7237452ab2563dffa10419dec70c4d8.52463092104.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-30df11a4aef5c514-f4604df17eceec6f",
   "receipt_path": "state/receipts/CRM-PHOTOUI-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "36721a60c8a49753773cb60fb358105e77450dad",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 577.523,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-PHOTOUI-INSTALL-20261229.json",
+    "evidence_sha256": "885bc20a9c7b978cf97931b2236174715377dea32af73a712d47a183e00fb758",
+    "free_bytes": 13907066368,
+    "heavy": true,
+    "measured_at": "2026-12-29T06:13:14.035555+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 60.265524662857146
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-29T06:20:48Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "e9483fff9b85ce3d5aeecb8c8d3fe897525ca5f943b6309ceaaaa14e9a4d1d6d",
+    "file_sha256": {
+      "cloud/crm_photoui_001/candidate_builder.py": "64e791b59929bf8288540a62cbee217d924c3c3be6a7b88500e141e8aad3043f",
+      "cloud/crm_photoui_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_photoui_001/deployment_bootstrap.py": "c39b45914a95a738fd3fdee5245f423c4fa7d58c26677661ecc06e7cd17a9563",
+      "cloud/crm_photoui_001/deployment_remote.py": "cbe974ae68520d25a8c950c3b7e7197104e2d4e7bf224e197bea96d9168075c3",
+      "cloud/crm_photoui_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_photoui_001/deployment_transport.py": "79b699138068fb8320e7398b22049e7efd95b3320ad418fc23755911bc05d3ab",
+      "cloud/crm_photoui_001/make_release.py": "72e863b0cefa6c2015034edae3d123252313a124f43c2e57129af1b0973ded7b",
+      "cloud/crm_photoui_001/release_constants.py": "f514a108b0dd11438fc9ca2258615f80d1a4cf2000dfb99d9fe49459ce36e380",
+      "cloud/crm_photoui_001/test_deployment.py": "2d6192824f99392236db97c768afbec76af423d4f231b5e3809199618d1d4c4e"
+    }
+  },
+  "updated_at": "2026-12-29T06:22:54Z"
 }
