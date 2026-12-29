@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-STAGEFIX-INSTALL-20261229.ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97.json",
+  "autostart_ledger_sha256": "4d3ad137cc926ba5004df8430013ba1963e0c74a28d02d870b6e6612e78211ac",
+  "autostart_source_commit": "088ef13b9d18d078e6f425fcd5adf118d9e2d6ae",
+  "created_at": "2026-12-29T11:10:30Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-29T11:10:30Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52507391376",
+    "task_id": "CRM-STAGEFIX-INSTALL-20261229",
+    "task_sha256": "ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-728ce1d2d7472b03-7d31cb8022c4117b",
+  "receipt_path": "state/receipts/CRM-STAGEFIX-INSTALL-20261229.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-STAGEFIX-INSTALL-20261229.json",
+  "request_sha256": "ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97",
+  "resource_locks": [
+    "PATH_SCOPE:728ce1d2d7472b03"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "70f187805eeb463b7b6a56bef1a019943a7c351c",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-29T11:10:30Z"
+}

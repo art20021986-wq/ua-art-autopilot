@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-STAGEFIX-INSTALL-20261229.ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97.json",
+  "autostart_ledger_sha256": "4d3ad137cc926ba5004df8430013ba1963e0c74a28d02d870b6e6612e78211ac",
+  "autostart_source_commit": "088ef13b9d18d078e6f425fcd5adf118d9e2d6ae",
+  "created_at": "2026-12-29T11:10:30Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52507391376",
+    "task_id": "CRM-STAGEFIX-INSTALL-20261229",
+    "task_sha256": "ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-728ce1d2d7472b03-7d31cb8022c4117b",
+  "request_path": "tasks/requests/CRM-STAGEFIX-INSTALL-20261229.json",
+  "resource_locks": [
+    "PATH_SCOPE:728ce1d2d7472b03"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
