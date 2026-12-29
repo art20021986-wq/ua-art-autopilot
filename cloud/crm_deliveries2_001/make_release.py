@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write the CRM-MONEYUI-001 preview request, then (after the preview) the install request set (run from the repo root).
 
-Usage: python3 cloud/crm_deliv2_001/make_release.py preview   # PR, merge, then:
-       python3 cloud/crm_deliv2_001/make_release.py launch TASK_ID
-       python3 cloud/crm_deliv2_001/make_release.py install   # writes gate, manifest,
+Usage: python3 cloud/crm_deliveries2_001/make_release.py preview   # PR, merge, then:
+       python3 cloud/crm_deliveries2_001/make_release.py launch TASK_ID
+       python3 cloud/crm_deliveries2_001/make_release.py install   # writes gate, manifest,
                                                            # owner approval, storage probe, request and launch
 CRM-MONEYUI-001 (Stage 3 frontend, approved prototype order screen): replace the old fixed-part payment widget in the
 order card (s1b) of video/logistika_work.html with the approved prototype money screen — editable delivery cost
@@ -20,11 +20,11 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, 'automation')
-sys.path.insert(0, 'cloud/crm_deliv2_001')
+sys.path.insert(0, 'cloud/crm_deliveries2_001')
 import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
-P = 'cloud/crm_deliv2_001/'
+P = 'cloud/crm_deliveries2_001/'
 from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py',
