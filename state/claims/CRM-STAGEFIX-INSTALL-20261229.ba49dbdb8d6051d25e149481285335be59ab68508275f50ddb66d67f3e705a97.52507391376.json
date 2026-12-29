@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "164b4f39637a6744a35a9d8e21a63ff744ef6de35672c22dc01aef3180f21d06",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T11:12:41Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T11:16:47Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52507391376",
     "task_id": "CRM-STAGEFIX-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52507391376-ba49dbdb8d6051d2",
   "production_transaction_path": "state/transactions/CRM-STAGEFIX-INSTALL-20261229.ba49dbdb8d6051d25e149481285335be59ab68508275f50ddb66d67f3e705a97.52507391376.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-728ce1d2d7472b03-7d31cb8022c4117b",
   "receipt_path": "state/receipts/CRM-STAGEFIX-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_stagefix_001/test_deployment.py": "8d42bb5863802f3816426b1c582e3a13e8f836098e48b26072789c0679f4c6bf"
     }
   },
-  "updated_at": "2026-12-29T11:12:41Z"
+  "updated_at": "2026-12-29T11:16:47Z"
 }
