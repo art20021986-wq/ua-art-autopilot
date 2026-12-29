@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T04:25:24Z",
+  "created_at": "2026-12-29T04:23:53Z",
+  "expires_at": "2026-12-29T06:13:53Z",
+  "launch_path": "tasks/launch/AUTO-CRM-STAGEGATE-INSTALL-20261229-20261229T042353Z.json",
+  "launch_sha256": "6535d66f99476c73921ce24b59154543a0ddf1d9b563cdcccd66e784de80873b",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-stagegate-install-20261229-20261229t042353z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-stagegate-install-20261229-20261229t042353z.json",
+  "nonce_reservation_sha256": "56408419a6503e5580a64b5d95f6e411b1970b4d7c46526b16913ef92d45a50b",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-STAGEGATE-INSTALL-20261229.production.json",
+  "production_approval_sha256": "bebdbb9e49b75038ee6d2316f7e3b0d2708f566008f4c87fc982ec2e1e5f7fd3",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-STAGEGATE-INSTALL-20261229.json",
+  "request_sha256": "06c661c20bf4defd073f83b3ac4b884dcd9f35dc84208cd0d7fd8fdf11038eec",
+  "request_subject_sha256": "782dd833a90b62cffa744bd3e8c9339c301fc032fdb229848c21e4e9b4003c3c",
+  "run_id": "52448378982",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "785cc54f95c216e05d158375d9aca24a04d8ba98",
+  "status": "CONSUMED",
+  "task_id": "CRM-STAGEGATE-INSTALL-20261229"
+}
