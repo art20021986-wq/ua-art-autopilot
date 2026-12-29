@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f20a80acc22a9aa027fd63dce3f50faedb31e16964b2d4fdab1f83539c2ff730",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T22:35:49Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T22:39:29Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52628027939",
     "task_id": "CRM-STAGEUPDF-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52628027939-c89671a8d196e29c",
   "production_transaction_path": "state/transactions/CRM-STAGEUPDF-INSTALL-20261229.c89671a8d196e29cbd5a95183e857e8b090d0a66e8e7a32345efe1cff914119d.52628027939.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-7b6167e6e324d8e1-6f798a809a5a5cba",
   "receipt_path": "state/receipts/CRM-STAGEUPDF-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_stageupdf_001/test_deployment.py": "6a7938b5479b038a94fe39739855913ff5557cebe1f74dea9f1e51cf8635c9e3"
     }
   },
-  "updated_at": "2026-12-29T22:35:49Z"
+  "updated_at": "2026-12-29T22:39:29Z"
 }
