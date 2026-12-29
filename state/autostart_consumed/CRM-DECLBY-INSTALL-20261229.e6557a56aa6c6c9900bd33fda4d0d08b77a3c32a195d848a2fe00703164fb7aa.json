@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T07:41:44Z",
+  "created_at": "2026-12-29T07:39:52Z",
+  "expires_at": "2026-12-29T09:29:52Z",
+  "launch_path": "tasks/launch/AUTO-CRM-DECLBY-INSTALL-20261229-20261229T073952Z.json",
+  "launch_sha256": "3371eea739e5ecdc48061b55a4202f8ce4435a3b7c5077555838a4aec6e8620b",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-declby-install-20261229-20261229t073952z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-declby-install-20261229-20261229t073952z.json",
+  "nonce_reservation_sha256": "67743bfee85c24481325d9fabaaf295ed14f2141710a4d853cf714d31a705d15",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-DECLBY-INSTALL-20261229.production.json",
+  "production_approval_sha256": "2823f50fd5eef6f0674ced65b3f2b4ff22f7c877c804db89155d24af2847c3ed",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-DECLBY-INSTALL-20261229.json",
+  "request_sha256": "e6557a56aa6c6c9900bd33fda4d0d08b77a3c32a195d848a2fe00703164fb7aa",
+  "request_subject_sha256": "22ac02e6891a3c43c8f460e3ee21f6e6ff8a1af6352f81959d0f60f9f635c891",
+  "run_id": "52474746739",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "3bd36812f1bd2ebdc04e0320ec858bc05d48afe9",
+  "status": "CONSUMED",
+  "task_id": "CRM-DECLBY-INSTALL-20261229"
+}
