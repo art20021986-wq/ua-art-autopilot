@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-PHOTOUI-PREFLIGHT-20261229.66247aa949b36fca146ac2424da9f9951549a73cd582afe68d3a96792f3b24eb.json",
+  "autostart_ledger_sha256": "71e784dbf3aedc41aa31beed8c51bfbc567cc4207605f0be246e6ecaf3f69c8e",
+  "autostart_source_commit": "875a77d94140ef49bc612f2790a9a8de756f45fb",
+  "created_at": "2026-12-29T06:11:00Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52461858203",
+    "task_id": "CRM-PHOTOUI-PREFLIGHT-20261229",
+    "task_sha256": "66247aa949b36fca146ac2424da9f9951549a73cd582afe68d3a96792f3b24eb"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/CRM-PHOTOUI-PREFLIGHT-20261229.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
