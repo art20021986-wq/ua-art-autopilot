@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "bc1216704892aaec481837923e4f5257b321bd1b5b7d6c9f52d2a76b6dfbbe40",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T07:11:31Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-29T07:14:53Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52469948604",
     "task_id": "CRM-SERVER-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52469948604-0740fcce5b6daad7",
   "production_transaction_path": "state/transactions/CRM-SERVER-INSTALL-20261229.0740fcce5b6daad7002599abfc23c456227b3b12abbafa3defb43955e4cd7f1f.52469948604.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-SERVER-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_server_001/test_deployment.py": "1d7296c27e3715ff70ed5f99b68f03fb1b6a5e0c689faee573a7c3d0794b43e7"
     }
   },
-  "updated_at": "2026-12-29T07:11:31Z"
+  "updated_at": "2026-12-29T07:14:53Z"
 }
