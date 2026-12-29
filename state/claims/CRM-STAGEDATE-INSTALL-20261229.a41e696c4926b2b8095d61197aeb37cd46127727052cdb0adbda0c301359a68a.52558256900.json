@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "6d075fc3c21219deaf6471c261a7d16fc2d13238ea21c637b24148b52b64d6a8",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-29T16:07:29Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-29T16:18:26Z",
+  "heartbeat_at": "2026-12-29T16:18:26Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52558256900",
     "task_id": "CRM-STAGEDATE-INSTALL-20261229",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 664.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 300.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 298.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52558256900-a41e696c4926b2b8",
   "production_transaction_path": "state/transactions/CRM-STAGEDATE-INSTALL-20261229.a41e696c4926b2b8095d61197aeb37cd46127727052cdb0adbda0c301359a68a.52558256900.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-STAGEDATE-INSTALL-20261229.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "850a07327b2eb9ff37430043b56f23fcdb60b72a24055554c1e3ab6e4fb3948c",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-STAGEDATE-INSTALL-20261229.json",
   "request_sha256": "a41e696c4926b2b8095d61197aeb37cd46127727052cdb0adbda0c301359a68a",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
     "file_sha256": {
@@ -94,5 +125,5 @@
       "cloud/crm_stagedate_001/test_deployment.py": "c37da16d5df825f6674efbde1a24b275deb8b5dcc8682c1456644b30c18ce743"
     }
   },
-  "updated_at": "2026-12-29T16:07:29Z"
+  "updated_at": "2026-12-29T16:18:26Z"
 }
