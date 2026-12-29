@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROUTETYPE-INSTALL-20261229.0fa25d26eeb143ca712cc2e5f3526523017d66cece319a52ead331b027dd45fb.json",
+  "autostart_ledger_sha256": "8c1a6c5ae2c068d93aaf02187f8389233ac42df8e035b3d54cce95d9e6e89246",
+  "autostart_source_commit": "e8ec6e69e49c3af134dd2f2377e15f9ff638d349",
+  "created_at": "2026-12-29T03:00:47Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52437197058",
+    "task_id": "CRM-ROUTETYPE-INSTALL-20261229",
+    "task_sha256": "0fa25d26eeb143ca712cc2e5f3526523017d66cece319a52ead331b027dd45fb"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-0ebec6842285efea-bd67079b40561620",
+  "request_path": "tasks/requests/CRM-ROUTETYPE-INSTALL-20261229.json",
+  "resource_locks": [
+    "PATH_SCOPE:0ebec6842285efea"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
