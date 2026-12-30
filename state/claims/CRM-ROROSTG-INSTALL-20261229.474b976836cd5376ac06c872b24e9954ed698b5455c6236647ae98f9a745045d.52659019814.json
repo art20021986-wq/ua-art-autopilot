@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "dcee21bc8f5194bf136f7902cad1e077532a1be8d5757141d995a0aeccf39239",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T02:07:47Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-30T02:20:30Z",
+  "heartbeat_at": "2026-12-30T02:20:30Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52659019814",
     "task_id": "CRM-ROROSTG-INSTALL-20261229",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 349.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 36.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 35.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52659019814-474b976836cd5376",
   "production_transaction_path": "state/transactions/CRM-ROROSTG-INSTALL-20261229.474b976836cd5376ac06c872b24e9954ed698b5455c6236647ae98f9a745045d.52659019814.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-5e8599f35be6bcbe-fca57e0da51e6c62",
   "receipt_path": "state/receipts/CRM-ROROSTG-INSTALL-20261229.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "a1bc14e36c8b3030f767d6f962fd0bd57d0f0586c4dfffd71dff532df773dbd0",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-ROROSTG-INSTALL-20261229.json",
   "request_sha256": "474b976836cd5376ac06c872b24e9954ed698b5455c6236647ae98f9a745045d",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "90d671aba2e0d461577f660808721a496501a608d7bdc8a94db6bcbdb4043b05",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_rorostg_001/test_deployment.py": "c249a175c25a2594510100875e4f68d985b5c912fd18bd1388138806131a0aca"
     }
   },
-  "updated_at": "2026-12-30T02:07:47Z"
+  "updated_at": "2026-12-30T02:20:30Z"
 }
