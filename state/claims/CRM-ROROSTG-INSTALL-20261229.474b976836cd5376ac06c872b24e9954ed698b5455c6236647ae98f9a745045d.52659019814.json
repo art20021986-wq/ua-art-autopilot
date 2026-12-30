@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "dcee21bc8f5194bf136f7902cad1e077532a1be8d5757141d995a0aeccf39239",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T02:04:07Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-30T02:07:47Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52659019814",
     "task_id": "CRM-ROROSTG-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52659019814-474b976836cd5376",
   "production_transaction_path": "state/transactions/CRM-ROROSTG-INSTALL-20261229.474b976836cd5376ac06c872b24e9954ed698b5455c6236647ae98f9a745045d.52659019814.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-5e8599f35be6bcbe-fca57e0da51e6c62",
   "receipt_path": "state/receipts/CRM-ROROSTG-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_rorostg_001/test_deployment.py": "c249a175c25a2594510100875e4f68d985b5c912fd18bd1388138806131a0aca"
     }
   },
-  "updated_at": "2026-12-30T02:04:07Z"
+  "updated_at": "2026-12-30T02:07:47Z"
 }
