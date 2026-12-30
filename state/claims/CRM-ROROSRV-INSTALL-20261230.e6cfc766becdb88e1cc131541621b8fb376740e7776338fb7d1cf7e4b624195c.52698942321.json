@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "897e585ff8ebc28f0048da4afe5276bfb10c83c2033b3873ca33cea7120d863a",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T07:03:32Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-30T07:08:29Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52698942321",
     "task_id": "CRM-ROROSRV-INSTALL-20261230",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52698942321-e6cfc766becdb88e",
   "production_transaction_path": "state/transactions/CRM-ROROSRV-INSTALL-20261230.e6cfc766becdb88e1cc131541621b8fb376740e7776338fb7d1cf7e4b624195c.52698942321.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-ROROSRV-INSTALL-20261230.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_roroserver_001/test_deployment.py": "432541fa92069d15482b13451f78a7329b50fe699f9bc9c8be2cb4ec1b557722"
     }
   },
-  "updated_at": "2026-12-30T07:03:32Z"
+  "updated_at": "2026-12-30T07:08:29Z"
 }
