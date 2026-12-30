@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-30T02:00:43Z",
+  "created_at": "2026-12-30T01:58:55Z",
+  "expires_at": "2026-12-30T03:48:55Z",
+  "launch_path": "tasks/launch/AUTO-CRM-ROROSTG-INSTALL-20261229-20261230T015855Z.json",
+  "launch_sha256": "df64e489a3cf5bf8770c17c9e55624a7cf713e345208559bce6f89a6ff240183",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-rorostg-install-20261229-20261230t015855z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-rorostg-install-20261229-20261230t015855z.json",
+  "nonce_reservation_sha256": "e4a0eddc21e37148a1d3f0e2ce8e979be9e09c17107d392fa283d73d8dbd4a7a",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-ROROSTG-INSTALL-20261229.production.json",
+  "production_approval_sha256": "9fd6ea5959388709fd9f5fa378115e4caffba3124d67b0616410cc40b430c42f",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-ROROSTG-INSTALL-20261229.json",
+  "request_sha256": "474b976836cd5376ac06c872b24e9954ed698b5455c6236647ae98f9a745045d",
+  "request_subject_sha256": "d349fc64ee38f8027bbc20e0f8d7c1ea7d0dabcd856e7818dfd744b4de12c6e4",
+  "run_id": "52659019814",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "485e02701ce4a9f25eb13b7f10eb88268cc91647",
+  "status": "CONSUMED",
+  "task_id": "CRM-ROROSTG-INSTALL-20261229"
+}
