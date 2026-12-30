@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "98614fc24c0acec821a2f8811a6cd6655bc723c6d72dce8330b123f51c061f5c",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T03:07:55Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-30T03:17:32Z",
+  "heartbeat_at": "2026-12-30T03:17:32Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52667165368",
     "task_id": "CRM-STAGEOPEN-INSTALL-20261229",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 565.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 267.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 241.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52667165368-2afc3485f66ab57f",
   "production_transaction_path": "state/transactions/CRM-STAGEOPEN-INSTALL-20261229.2afc3485f66ab57f6a30d159b2b2bf0fe1ea2aae3ea7924ba094b6e901a8fdc6.52667165368.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-9c9341c905800831-61645aaf5f34b580",
   "receipt_path": "state/receipts/CRM-STAGEOPEN-INSTALL-20261229.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "21bd3e42979785b13216b1292a46994892a19fce164cd9a92ada1518c08fc760",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-STAGEOPEN-INSTALL-20261229.json",
   "request_sha256": "2afc3485f66ab57f6a30d159b2b2bf0fe1ea2aae3ea7924ba094b6e901a8fdc6",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "eccbe81daf8bfd0e85b323bd8fc66646add89f20558cf3bc5e4cb8948349c504",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_stageopen_001/test_deployment.py": "800714603dfe159ebd300e88d84c82560015b421481c127b155cde6246dd114f"
     }
   },
-  "updated_at": "2026-12-30T03:07:55Z"
+  "updated_at": "2026-12-30T03:17:32Z"
 }
