@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOGISTSRC-20261230-R2.1e43bf572253b8cd336995682d5294c8da9547d4645e6a95679762f1c02b0cc5.json",
+  "autostart_ledger_sha256": "12d5e053f0a76bf41ed191099b0ed32adce2187a745ea445252101227e1dbf0d",
+  "autostart_source_commit": "03f327a0d08021f8aa4de4ef8c1a9ed8256e1bd8",
+  "created_at": "2026-12-30T08:23:56Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52710714405",
+    "task_id": "LOGISTSRC-20261230-R2",
+    "task_sha256": "1e43bf572253b8cd336995682d5294c8da9547d4645e6a95679762f1c02b0cc5"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-25bbb4f09f752e5b-e6af96ec302e9d79",
+  "request_path": "tasks/requests/LOGISTSRC-20261230-R2.json",
+  "resource_locks": [
+    "READ_ONLY:25bbb4f09f752e5b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
