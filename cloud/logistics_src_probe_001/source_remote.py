@@ -175,6 +175,19 @@ def report():
         value['orders_has_europort'] = 'europort' in cols
         value['orders_count'] = connection.execute('SELECT COUNT(*) FROM orders').fetchone()[0]
         value['payments_count'] = connection.execute('SELECT COUNT(*) FROM payments').fetchone()[0]
+        # ── Ro-Ro container cleanup verification (safe aggregate counts, no client rows) ──
+        def _count(sql):
+            try:
+                return connection.execute(sql).fetchone()[0]
+            except Exception as error:
+                return {'error': type(error).__name__}
+        value['containers_count'] = _count('SELECT COUNT(*) FROM containers')
+        value['roro_orders_with_container'] = _count(
+            "SELECT COUNT(*) FROM orders WHERE route_type='Ro-Ro' AND container_id IS NOT NULL")
+        value['orphan_containers'] = _count(
+            'SELECT COUNT(*) FROM containers WHERE id NOT IN '
+            '(SELECT container_id FROM orders WHERE container_id IS NOT NULL)')
+        value['order_stages_count'] = _count('SELECT COUNT(*) FROM order_stages')
     finally:
         connection.close()
     return value
