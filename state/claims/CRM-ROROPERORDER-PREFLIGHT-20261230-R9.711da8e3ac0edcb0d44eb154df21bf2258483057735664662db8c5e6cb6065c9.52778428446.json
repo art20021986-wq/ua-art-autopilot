@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROPERORDER-PREFLIGHT-20261230-R9.711da8e3ac0edcb0d44eb154df21bf2258483057735664662db8c5e6cb6065c9.json",
+  "autostart_ledger_sha256": "f3589a12bef82afd785c3f48aa79a9c864a4472d87d9cf425e5ba6769d377268",
+  "autostart_source_commit": "59bddd1c6635e7e0fe43f5b2b2b948879933f6db",
+  "created_at": "2026-12-30T15:18:04Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-30T15:18:04Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52778428446",
+    "task_id": "CRM-ROROPERORDER-PREFLIGHT-20261230-R9",
+    "task_sha256": "711da8e3ac0edcb0d44eb154df21bf2258483057735664662db8c5e6cb6065c9"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-ROROPERORDER-PREFLIGHT-20261230-R9.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-ROROPERORDER-PREFLIGHT-20261230-R9.json",
+  "request_sha256": "711da8e3ac0edcb0d44eb154df21bf2258483057735664662db8c5e6cb6065c9",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a203cb64274699c1486ea611504f1fabd38e18e6",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-30T15:18:04Z"
+}
