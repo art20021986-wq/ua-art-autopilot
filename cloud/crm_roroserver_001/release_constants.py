@@ -8,6 +8,6 @@ ua_logistics_web.py gains the 'order_stage_date' action. No payments logic chang
 cycle: backup (both modules + logistics.db byte snapshot) -> bot pause -> apply -> verify (money invariant) -> reload ->
 bot resume. logistics.db is NOT auto-restored on rollback (the migration is additive/idempotent).
 """
-PREVIEW_TASK = 'CRM-ROROSRV-PREFLIGHT-20261230'
+PREVIEW_TASK = 'CRM-ROROSRV-PREFLIGHT-20261230-R2'
 INSTALL_TASK = 'CRM-ROROSRV-INSTALL-20261230'
 PACKAGE = 'cloud/crm_roroserver_001'
