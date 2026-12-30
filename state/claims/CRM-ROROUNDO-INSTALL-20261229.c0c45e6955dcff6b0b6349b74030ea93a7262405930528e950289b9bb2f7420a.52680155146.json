@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "f4adb2b29db2f8262b0eea7a0a151c9af5a8c88a3afa8bfa3e25f3536e89fae4",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T04:41:10Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-30T04:47:00Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52680155146",
     "task_id": "CRM-ROROUNDO-INSTALL-20261229",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52680155146-c0c45e6955dcff6b",
   "production_transaction_path": "state/transactions/CRM-ROROUNDO-INSTALL-20261229.c0c45e6955dcff6b0b6349b74030ea93a7262405930528e950289b9bb2f7420a.52680155146.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-0ea820f175ff1fea-e6dd69c4246f42f3",
   "receipt_path": "state/receipts/CRM-ROROUNDO-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_roroundo_001/test_deployment.py": "df1c6460531a238e5c2b54681c7c157ef0663de4f87e0b75370cfe4840aabcc9"
     }
   },
-  "updated_at": "2026-12-30T04:41:10Z"
+  "updated_at": "2026-12-30T04:47:00Z"
 }
