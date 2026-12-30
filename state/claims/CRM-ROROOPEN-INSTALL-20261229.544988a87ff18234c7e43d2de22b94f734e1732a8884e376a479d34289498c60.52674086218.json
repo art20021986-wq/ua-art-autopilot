@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "2a69d24e500b5f75a194fd1f9839fddee6e966223ccdd10f5dc42da9b6a27bc0",
   "autostart_source_commit": "b3e934671a751a16603b6ce4a7f0e2302a54e5e8",
   "created_at": "2026-12-30T03:52:57Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "ae396d9bb5505a6b5009a17762c52f06ebd702355b195e2ebfc8b0b8327cea11",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T03:52:57Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-30T03:54:47Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52674086218",
     "task_id": "CRM-ROROOPEN-INSTALL-20261229",
     "task_sha256": "544988a87ff18234c7e43d2de22b94f734e1732a8884e376a479d34289498c60"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 72.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 36.8,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 69.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52674086218-544988a87ff18234",
+  "production_transaction_path": "state/transactions/CRM-ROROOPEN-INSTALL-20261229.544988a87ff18234c7e43d2de22b94f734e1732a8884e376a479d34289498c60.52674086218.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-8989170fb0538449-142a3518e49d63a1",
   "receipt_path": "state/receipts/CRM-ROROOPEN-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "74fafc54bc538dfa034e6017937e7509f1feb30c",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 564.283,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-ROROOPEN-INSTALL-20261229.json",
+    "evidence_sha256": "8f0c18831d127f42683d0190bc4477e4d8b77ac79a13c6df42ad0aca8fb65900",
+    "free_bytes": 15911321088,
+    "heavy": true,
+    "measured_at": "2026-12-30T03:45:21.404525+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 54.539082605714285
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-30T03:52:57Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "7274dcf3bcfa3a0cda14f6ac4aebab61cc541b80c28a2a18d1905b44f4193d5d",
+    "file_sha256": {
+      "cloud/crm_roroopen_001/candidate_builder.py": "d5207bb1b88b242f65742db8e785ecefa5ee3de7133ae07ef4607981c3205dd5",
+      "cloud/crm_roroopen_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_roroopen_001/deployment_bootstrap.py": "3250012e6fe7a3761bff9ede459b166cdbed2bc8cc26afc1bc10cb38a2ecbc63",
+      "cloud/crm_roroopen_001/deployment_remote.py": "9d5ac067856781c6a1ce3b474ea7b8769c979cb7ae76fccc05871393fd9605c6",
+      "cloud/crm_roroopen_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_roroopen_001/deployment_transport.py": "97ff73956466c47441860bfdbace1bfcb7adf2ae433de5fbd57ffb57760ec14f",
+      "cloud/crm_roroopen_001/make_release.py": "0923532042448645ec63c265b55620a3fb153c10f35c60436c349ba86985780f",
+      "cloud/crm_roroopen_001/release_constants.py": "28ac66397a268381347672ded7018265820cec03435748655b235cfbffa1fbf2",
+      "cloud/crm_roroopen_001/test_deployment.py": "b1a50583c9effed01497a83e7c780cc5a43ff01eebd1d32356304db8b50c2609"
+    }
+  },
+  "updated_at": "2026-12-30T03:54:47Z"
 }
