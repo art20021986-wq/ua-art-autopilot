@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROSRV-INSTALL-20261230.e6cfc766becdb88e1cc131541621b8fb376740e7776338fb7d1cf7e4b624195c.json",
+  "autostart_ledger_sha256": "b8ef3d4bc0d86905af12ddfce0afe3375c0f52defea85b47183d4a83d97374a7",
+  "autostart_source_commit": "3aac04bb0b491688b485077b9206eb04c2f4692a",
+  "created_at": "2026-12-30T07:01:19Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52698942321",
+    "task_id": "CRM-ROROSRV-INSTALL-20261230",
+    "task_sha256": "e6cfc766becdb88e1cc131541621b8fb376740e7776338fb7d1cf7e4b624195c"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
+  "request_path": "tasks/requests/CRM-ROROSRV-INSTALL-20261230.json",
+  "resource_locks": [
+    "PATH_SCOPE:d19f2e8511488d07"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}
