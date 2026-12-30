@@ -5,10 +5,10 @@ Usage: python3 cloud/crm_roroperorder_001/make_release.py preview   # PR, merge,
        python3 cloud/crm_roroperorder_001/make_release.py launch TASK_ID
        python3 cloud/crm_roroperorder_001/make_release.py install   # writes gate, manifest,
                                                            # owner approval, storage probe, request and launch
-CRM-ROROPERORDER-001 (owner 2026-12-30, approved Картинка 14): render Ro-Ro route stages PER ORDER in the client card
+CRM-ROROPERORDER-001 (owner 2026-12-30, approved Картинка 17): render Ro-Ro route stages PER ORDER in the client card
 (s1b) of video/logistika_work.html. Ro-Ro orders never ride a container, so the container stage block never showed for
 them. This adds a per-order Ro-Ro block — приём авто stays the «Оформление авто» block (no duplicate Приём stage) and the
-three route stages (Прибытие · порт ЕС, Одесса · растаможка, Выдача · город) each take a date (web action
+four route stages built from the chosen route (Погрузка на паром · Откуда, Прибытие · Порт ЕС, Растаможка · Одесса, город Куда) each take a date (web action
 order_stage_date) and photo/video (addBtn order=<id>) stored per order — branches the card to it for a Ro-Ro order, and
 excludes Ro-Ro from «Формирование контейнера» (S.s4). Four surgical anchor-based edits (marker roro-order-v1); the built
 inline JS is node --check'd. Only video/logistika_work.html changes; no CRM write. The CRM-ROROSRV-001 backend
@@ -34,7 +34,7 @@ DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py',
 TESTS = [P + 'test_deployment.py']
 OWNER = 'Артём Бровинский / UA ART COMPANY LLC'
 # Standing authorization for approved-prototype CRM work (owner rule 24.12 «ПРАВИЛО НАВСЕГДА»).
-APPROVAL = ('owner 2026-12-30 in worker session session_012KEXaZ48oBTfTsniEESg5n: approved Картинка 14 and said да, делай '
+APPROVAL = ('owner 2026-12-30 in worker session session_012KEXaZ48oBTfTsniEESg5n: approved Картинка 17 (final) and said Да '
             '— Ro-Ro route stages are edited PER ORDER with no container. In the client card (s1b) приём авто stays the '
             '«Оформление авто» block (no duplicate Приём stage) and three route stages — Прибытие · порт ЕС, Одесса · '
             'растаможка, Выдача · город — each take a date (order_stage_date) and photo/video (order=<id>) per order; the '
@@ -149,7 +149,7 @@ def install():
                             'owner_approval_path': approval_path, 'owner_approval_sha256': '0' * 64},
                'deployment_plan_sha256': preview_value['plan_sha256'],
                'description': 'CRM-ROROPERORDER-001 (' + APPROVAL
-                              + '): render Ro-Ro route stages PER ORDER in the client card (S.s1b) of video/logistika_work.html — приём авто stays the «Оформление авто» block (no duplicate Приём stage) and the three route stages (Прибытие · порт ЕС, Одесса · растаможка, Выдача · город) each take a date (order_stage_date) and photo/video (order=<id>) per order; the card branches to the per-order block for a Ro-Ro order and S.s4 excludes Ro-Ro. Four surgical anchor-based edits (marker roro-order-v1); built inline JS node --checked. The Ro-Ro container branch (roro-stages-v1), container 9 stages, dates (stageupdf/stagedatef), add-media (stageadd), declarer name (declby-v1), photo icons (photoui-v1), two folders (deliv2-v1), route-type (routetype-v1), money (moneyui-v1), documents (docsui-v1), route editor (routeui-v1), the stageopen-v1/roroundo-v1 markers, the CRM shell, the «← На сайт» button and all other screens stay. Only video/logistika_work.html changes. No server module, CRM/DB write or client record change. The bot is paused for the file change and resumed; the web app is reloaded. Existing backup, bot pause, writer locks, data-preservation, rollback and public health checks are kept.',
+                              + '): render Ro-Ro route stages PER ORDER in the client card (S.s1b) of video/logistika_work.html — приём авто stays the «Оформление авто» block (no duplicate Приём stage) and the four route stages built from the chosen route (Погрузка на паром · Откуда, Прибытие · Порт ЕС, Растаможка · Одесса, город Куда) each take a date (order_stage_date) and photo/video (order=<id>) per order; the card branches to the per-order block for a Ro-Ro order and S.s4 excludes Ro-Ro. Four surgical anchor-based edits (marker roro-order-v1); built inline JS node --checked. The Ro-Ro container branch (roro-stages-v1), container 9 stages, dates (stageupdf/stagedatef), add-media (stageadd), declarer name (declby-v1), photo icons (photoui-v1), two folders (deliv2-v1), route-type (routetype-v1), money (moneyui-v1), documents (docsui-v1), route editor (routeui-v1), the stageopen-v1/roroundo-v1 markers, the CRM shell, the «← На сайт» button and all other screens stay. Only video/logistika_work.html changes. No server module, CRM/DB write or client record change. The bot is paused for the file change and resumed; the web app is reloaded. Existing backup, bot pause, writer locks, data-preservation, rollback and public health checks are kept.',
                'execution': execution(task, True),
                'health_checks': ['https://www.uaart.com.ua/video/podbor.html', 'https://www.uaart.com.ua/video/katalog.html',
                                  'https://www.uaart.com.ua/video/korea.html'],

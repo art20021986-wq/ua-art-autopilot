@@ -371,6 +371,11 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(built.count('for(var k=1;k<=9;k++)'), 1)                   # container 9-stage path intact
         self.assertEqual(built.count('cs[0].route_type==="Ro-Ro"'), 1)             # stageBlock Ro-Ro branch intact
         self.assertEqual(built.count('var sv=el.closest("[data-sdsave]");'), 1)     # container date handler kept
+        # the four route stages are built from the chosen route (owner Картинка 17, 2026-12-30)
+        self.assertIn('Погрузка на паром · "+(o.origin||"Грузия")', built)           # 1. loading at the origin port
+        self.assertIn('Прибытие · "+(o.europort||"порт ЕС")', built)                 # 2. arrival at the europort
+        self.assertIn('[4,"Растаможка · Одесса"]', built)                            # 3. customs at Odessa (merged)
+        self.assertIn('if(city(o.dest)!=="Одесса")RR.push([5,city(o.dest)])', built) # 4. delivery city unless it is Odessa
         for keep in ('stageopen-v1', 'roroundo-v1', 'roro-stages-v1', 'stageupdf-v1', 'stagedatef-v1', 'stageadd-v1',
                      'declby-v1', 'photoui-v1', 'deliv2-v1', 'routetype-v1', 'ordcard-v1', 'moneyui-v1',
                      'function payCard(o)', 'docsui-v1', 'function docList(o)', 'routeui-v1', 'function routeEditor(o)',
