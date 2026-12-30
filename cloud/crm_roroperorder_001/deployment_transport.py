@@ -171,10 +171,8 @@ class API:
             self.despawn(orphan_kind, orphan_id)
         kind, trigger_id = self.spawn(shlex.join(args), 'quick lead '+mode+' '+run_id, always_on=fast)
         # install/rollback: Telethon + bot pause budget (HOME-BLOCKS: 1500 s); a scheduled task adds a start-latency grace.
-        # The scheduled-task grace is generous because PythonAnywhere's scheduled-task runner can lag well past the
-        # always-on slot under platform load; the worker always despawns on timeout (below), so a long wait is bounded.
         base = 1500 if mode in ('install', 'rollback') else 780
-        deadline = time.monotonic()+(base if kind == 'always_on' else base+1500)
+        deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
         try:
             while time.monotonic() < deadline:
                 raw = self.file(receipt, missing=True)
