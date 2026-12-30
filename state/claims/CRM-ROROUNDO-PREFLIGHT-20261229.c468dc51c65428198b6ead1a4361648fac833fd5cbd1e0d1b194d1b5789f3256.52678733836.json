@@ -7,21 +7,23 @@
   "created_at": "2026-12-30T04:28:24Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T04:28:24Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-30T04:35:05Z",
+  "heartbeat_at": "2026-12-30T04:35:05Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "52678733836",
     "task_id": "CRM-ROROUNDO-PREFLIGHT-20261229",
     "task_sha256": "c468dc51c65428198b6ead1a4361648fac833fd5cbd1e0d1b194d1b5789f3256"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-ROROUNDO-PREFLIGHT-20261229.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "2af4873a622eee2121bc6c78f3f4b0b33e0b5240a0a6d08838ed9950fed78182",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-ROROUNDO-PREFLIGHT-20261229.json",
   "request_sha256": "c468dc51c65428198b6ead1a4361648fac833fd5cbd1e0d1b194d1b5789f3256",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "5848bb882854fa3cd1902a83955d4ec5a8f2bc97",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89431711744,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.289
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-30T04:28:24Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "cc1a29545318cb94808f0658d40989ae1686c89b5ab23f2ee0817a1b1a13879c",
+    "file_sha256": {
+      "cloud/crm_roroundo_001/candidate_builder.py": "43b60fac21cdaa63eaaa3019a7ae765d7a212c6c9709d6f9f29ae61332e1d1fd",
+      "cloud/crm_roroundo_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_roroundo_001/deployment_bootstrap.py": "bae9adfa358ab28c28cc047df3ccf4f4ba0bb0cde7ee924768f52ab0af957547",
+      "cloud/crm_roroundo_001/deployment_remote.py": "eaa38c9f7c5e470c24f3d3abd493d7431d636bd375d088f12b082f909b592340",
+      "cloud/crm_roroundo_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_roroundo_001/deployment_transport.py": "21ce5cf6efb1fec45803141246949344f2065db6051aa344f0a83ac722badec8",
+      "cloud/crm_roroundo_001/make_release.py": "80fa0470a27e055cc0a966cfbfdf9b2bf65f47076c99fe96da1090cacb3fd696",
+      "cloud/crm_roroundo_001/release_constants.py": "4464de7ca5d1d5c2643215a8fef13b5ce714e1aa227a23e90435ba221a818966",
+      "cloud/crm_roroundo_001/test_deployment.py": "df1c6460531a238e5c2b54681c7c157ef0663de4f87e0b75370cfe4840aabcc9"
+    }
+  },
+  "updated_at": "2026-12-30T04:35:05Z"
 }
