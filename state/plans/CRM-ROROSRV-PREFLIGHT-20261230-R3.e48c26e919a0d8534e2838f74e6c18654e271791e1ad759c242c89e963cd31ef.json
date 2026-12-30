@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROSRV-PREFLIGHT-20261230-R3.e48c26e919a0d8534e2838f74e6c18654e271791e1ad759c242c89e963cd31ef.json",
+  "autostart_ledger_sha256": "283f7815c55901343fa72cac8f2833980ac60aeb5b4c7d93d1e25cc15e8f2311",
+  "autostart_source_commit": "3a867c6dbc4d8c17b24600e998a72e948e6f10b2",
+  "created_at": "2026-12-30T07:35:27Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52703765209",
+    "task_id": "CRM-ROROSRV-PREFLIGHT-20261230-R3",
+    "task_sha256": "e48c26e919a0d8534e2838f74e6c18654e271791e1ad759c242c89e963cd31ef"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-4faedeaad7a9cf1b-53234cf678f9e764",
+  "request_path": "tasks/requests/CRM-ROROSRV-PREFLIGHT-20261230-R3.json",
+  "resource_locks": [
+    "READ_ONLY:4faedeaad7a9cf1b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
