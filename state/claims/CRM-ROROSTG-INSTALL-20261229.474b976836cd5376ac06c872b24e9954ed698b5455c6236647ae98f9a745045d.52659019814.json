@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "62fd64ee253a51a901492d0dc6704c84286fce19a519657ffee90716cb4ddc02",
   "autostart_source_commit": "485e02701ce4a9f25eb13b7f10eb88268cc91647",
   "created_at": "2026-12-30T02:02:03Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "dcee21bc8f5194bf136f7902cad1e077532a1be8d5757141d995a0aeccf39239",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-30T02:02:03Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-30T02:04:07Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52659019814",
     "task_id": "CRM-ROROSTG-INSTALL-20261229",
     "task_sha256": "474b976836cd5376ac06c872b24e9954ed698b5455c6236647ae98f9a745045d"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 97.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 52.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 88.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52659019814-474b976836cd5376",
+  "production_transaction_path": "state/transactions/CRM-ROROSTG-INSTALL-20261229.474b976836cd5376ac06c872b24e9954ed698b5455c6236647ae98f9a745045d.52659019814.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-5e8599f35be6bcbe-fca57e0da51e6c62",
   "receipt_path": "state/receipts/CRM-ROROSTG-INSTALL-20261229.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "ea5a60dda224ddb9ac78d48b406662aeb8963a82",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 478.344,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-ROROSTG-INSTALL-20261229.json",
+    "evidence_sha256": "af7d557a7d1630b3273038000950cd5387d0489acdadc29c906a3e603c8acd23",
+    "free_bytes": 15982136832,
+    "heavy": true,
+    "measured_at": "2026-12-30T01:56:06.965704+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 54.33675190857143
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-30T02:02:03Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "90d671aba2e0d461577f660808721a496501a608d7bdc8a94db6bcbdb4043b05",
+    "file_sha256": {
+      "cloud/crm_rorostg_001/candidate_builder.py": "35dc8d2ac1aa0308c1af4b85e9268903683d0127f0e7dd2f4b40fab819f4402c",
+      "cloud/crm_rorostg_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_rorostg_001/deployment_bootstrap.py": "43b4a4cdb20ecbc1d1c7863722f184761d4054dffbcf5133e85dd1043d17d8aa",
+      "cloud/crm_rorostg_001/deployment_remote.py": "c95de44fcf7b8cf5507cf64a3b93a72eef5f8de2af52c2fea483205bba7f56bd",
+      "cloud/crm_rorostg_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_rorostg_001/deployment_transport.py": "2a7e4882387c67bc0846461d9205cfc0b061470930d348d423d6cf23aa71c7fd",
+      "cloud/crm_rorostg_001/make_release.py": "a2801bef161df141dac764e78f07dba6e24192c395d95b0736970a3fde0a7934",
+      "cloud/crm_rorostg_001/release_constants.py": "81a6111da21da16e149112ce68ece67cc38b72b30489654852b9bab6e947b42c",
+      "cloud/crm_rorostg_001/test_deployment.py": "c249a175c25a2594510100875e4f68d985b5c912fd18bd1388138806131a0aca"
+    }
+  },
+  "updated_at": "2026-12-30T02:04:07Z"
 }
