@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "2a57461e3b086fc245106564d1296f9f1a5249d6f45c11593e67b1b6e2584880",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T06:43:29Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-31T06:46:57Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52917333437",
     "task_id": "CRM-ROROPERORDER-INSTALL-20261230-R28",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52917333437-a9fedf67b59092fd",
   "production_transaction_path": "state/transactions/CRM-ROROPERORDER-INSTALL-20261230-R28.a9fedf67b59092fd445286916e148a2d2b2869c4fa891f01052bf3745493a1ac.52917333437.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-98cce6bc2110dea0-01011e7a5cd97aad",
   "receipt_path": "state/receipts/CRM-ROROPERORDER-INSTALL-20261230-R28.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_roroperorder_001/test_deployment.py": "a8a10189e583c2c5a895feadf55c36a008a1c1398e82a70be71728c0fbf8779c"
     }
   },
-  "updated_at": "2026-12-31T06:43:29Z"
+  "updated_at": "2026-12-31T06:46:57Z"
 }
