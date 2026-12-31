@@ -293,15 +293,17 @@ def notify_probe():
     """READ-ONLY delivery-readiness probe (preview only): why does «Сообщить»/route notify not reach Telegram? Reports
     ONLY counts and booleans — NO phone numbers or chat ids leave the host (owner data policy). Mirrors the web's
     _chat(phone): a client receives only if contact_of(phone) resolves a logistics_group/chat_id."""
+    out = {}
+    order1_chat = None
     try:
         import importlib
         store = importlib.import_module('ua_logistics')
         alerts = importlib.import_module('ua_lot_alerts')
         ids = [o['id'] for o in store.staff_view()['orders']]
-        linked_chats = len(alerts.linked())
-        contacts_total = len(alerts.contacts())
+        out['bot_contacts_total'] = len(alerts.contacts())
+        out['bot_linked_chats'] = len(alerts.linked())
         orders_linked = 0
-        order1 = {'contact_exists': None, 'chat_linked': None}
+        out['order1'] = {'contact_exists': None, 'chat_linked': None}
         for oid in ids:
             phone = store.order(oid).get('phone')
             contact = alerts.contact_of(phone) if phone else None
@@ -309,11 +311,35 @@ def notify_probe():
             if chat is not None:
                 orders_linked += 1
             if oid == 1:
-                order1 = {'contact_exists': bool(contact), 'chat_linked': chat is not None}
-        return {'bot_contacts_total': contacts_total, 'bot_linked_chats': linked_chats,
-                'orders_total': len(ids), 'orders_with_linked_chat': orders_linked, 'order1': order1}
+                order1_chat = chat
+                out['order1'] = {'contact_exists': bool(contact), 'chat_linked': chat is not None}
+        out['orders_total'] = len(ids)
+        out['orders_with_linked_chat'] = orders_linked
     except Exception as error:  # noqa: BLE001
-        return {'error': type(error).__name__ + ':' + str(error)[:160]}
+        out['linkage_error'] = type(error).__name__ + ':' + str(error)[:160]
+    # Telegram-side READ-ONLY check: is the bot token valid (getMe) and is the bot still inside order #1's chat
+    # (getChat)? No message is sent. Reports ok/error description + chat type only — NO token, chat id or title.
+    try:
+        import importlib, json as _json, urllib.request, urllib.parse
+        web = importlib.import_module('ua_logistics_web')
+
+        def _tg(method, params):
+            url = 'https://api.telegram.org/bot%s/%s' % (web.TOKEN, method)
+            data = urllib.parse.urlencode(params).encode('utf-8')
+            with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=20) as resp:
+                return _json.loads(resp.read().decode('utf-8', 'replace'))
+
+        me = _tg('getMe', {})
+        out['getMe_ok'] = bool(me.get('ok'))
+        out['getMe_bot'] = bool(me.get('result', {}).get('username')) if me.get('ok') else me.get('description', '')[:120]
+        if order1_chat is not None:
+            gc = _tg('getChat', {'chat_id': str(order1_chat)})
+            out['order1_getChat_ok'] = bool(gc.get('ok'))
+            out['order1_chat_type'] = gc.get('result', {}).get('type') if gc.get('ok') else None
+            out['order1_getChat_error'] = None if gc.get('ok') else gc.get('description', '')[:160]
+    except Exception as error:  # noqa: BLE001
+        out['telegram_probe_error'] = type(error).__name__ + ':' + str(error)[:160]
+    return out
 
 
 def smoke(directory):

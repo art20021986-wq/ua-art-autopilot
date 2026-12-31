@@ -9,6 +9,6 @@ Owner 2026-12-31: four «Куда · Украина» route points + route-chang
 No payments logic change. Governed cycle: backup (both modules + logistics.db byte snapshot) -> bot pause -> apply ->
 verify (money invariant: every existing payment + per-order paid total preserved) -> reload -> bot resume.
 """
-PREVIEW_TASK = 'CRM-RORODEST-PREFLIGHT-20261231-R2'
-INSTALL_TASK = 'CRM-RORODEST-INSTALL-20261231-R2'
+PREVIEW_TASK = 'CRM-RORODEST-PREFLIGHT-20261231-R3'
+INSTALL_TASK = 'CRM-RORODEST-INSTALL-20261231-R3'
 PACKAGE = 'cloud/crm_rorodest_001'
