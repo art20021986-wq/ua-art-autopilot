@@ -322,18 +322,22 @@ def notify_probe():
     # (length + has-colon) so a placeholder/empty token is distinguishable WITHOUT ever revealing the token.
     try:
         import importlib
+        from pathlib import Path as _P
         web = importlib.import_module('ua_logistics_web')
-        tok = getattr(web, 'TOKEN', '') or ''
-        out['token_shape'] = {'len': len(tok), 'has_colon': ':' in tok}
+        tk = getattr(web, 'TOKEN', None)
+        out['token_kind'] = type(tk).__name__
+        if isinstance(tk, _P):
+            out['token_file_exists'] = tk.exists()
+            out['token_file_nonempty'] = bool(tk.exists() and tk.stat().st_size > 0)
         try:
-            out['getMe_via_bot_ok'] = bool(web._bot('getMe', {}))
+            out['getMe_ok'] = bool(web._bot('getMe', {}))
         except Exception as error:  # noqa: BLE001
-            out['getMe_via_bot_error'] = type(error).__name__ + ':' + str(error)[:140]
+            out['getMe_error'] = type(error).__name__ + ':' + str(error)[:160]
         if order1_chat is not None:
             try:
                 out['order1_getChat_ok'] = bool(web._bot('getChat', {'chat_id': str(order1_chat)}))
             except Exception as error:  # noqa: BLE001
-                out['order1_getChat_error'] = type(error).__name__ + ':' + str(error)[:160]
+                out['order1_getChat_error'] = type(error).__name__ + ':' + str(error)[:180]
     except Exception as error:  # noqa: BLE001
         out['telegram_probe_error'] = type(error).__name__ + ':' + str(error)[:160]
     return out
