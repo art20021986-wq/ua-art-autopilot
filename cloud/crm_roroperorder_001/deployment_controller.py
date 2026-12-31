@@ -140,14 +140,15 @@ def run(operation=None):
     run_id, task = env['UAART_RUN_ID'], env['UAART_TASK_ID']
     bundle = upload_package(api)
     if task == PREVIEW_TASK:
-        # The read-only preview runs on the scheduled-task slot and NEVER pauses the live bot. As a safety backstop it
-        # first confirms the bot is running (resume_bot only ever ENABLES the bot, never pauses it), which recovers the
-        # bot if an earlier forced attempt left it paused, and sweeps any stale deployment workers off the always-on
-        # limit. The bot is never touched again in this branch, so a slow or failing preview cannot take the bot down.
+        # The read-only preview runs on an always-on worker slot (immediate start) because PA's scheduled-task runner is
+        # not launching workers for this account. It does NOT pause the live bot: sweeping stale deployment workers frees
+        # the account's always-on slots (only the bot and monitor are legitimate), so the preview worker takes a free
+        # slot without touching the bot. As a backstop it first confirms the bot is running (resume_bot only ever ENABLES
+        # the bot, never pauses it). A read-only worker that fails to report leaves the bot untouched.
         resume_bot(api)  # idempotent: confirm the live bot is running (recovers it if a prior attempt left it paused)
-        orphans_removed = api.sweep_deploy_orphans()  # keep the always-on task limit clear of stale deployment workers
+        orphans_removed = api.sweep_deploy_orphans()  # free the always-on slots of stale deployment workers for the preview worker
         print(json.dumps({'swept_deploy_orphans': orphans_removed}, sort_keys=True))
-        value = api.run('preview', run_id, bundle)
+        value = api.run('preview', run_id, bundle, fast=True)  # always-on slot: immediate start, no bot pause (slots freed by the sweep)
         accepted(value, 'preview', run_id)
         save(PACKAGE+'/deployment_plan.json', value['plan'])
         save(PACKAGE+'/deployment_preview.json', value)
