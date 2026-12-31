@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "237887b4436fc481239e87a7437d717ac40fb586721a436808adf601e5ed43ed",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T11:32:40Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-31T11:42:38Z",
+  "heartbeat_at": "2026-12-31T11:42:38Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52955861647",
     "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R4",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 716.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 244.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 230.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52955861647-d71ce606df9dd966",
   "production_transaction_path": "state/transactions/CRM-RORONOTIFY-INSTALL-20261231-R4.d71ce606df9dd96636d4f6ad894b08f51163368a1cdcd99270bfba686c2bd02a.52955861647.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-RORONOTIFY-INSTALL-20261231-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "1a2dde8c65415e324548669c2fd79be22c23aa6cf9e8130365c8afa40b533e29",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-RORONOTIFY-INSTALL-20261231-R4.json",
   "request_sha256": "d71ce606df9dd96636d4f6ad894b08f51163368a1cdcd99270bfba686c2bd02a",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
     "file_sha256": {
@@ -94,5 +125,5 @@
       "cloud/crm_roronotify_001/test_deployment.py": "01a13931eec58b26e6e5627e5e6e8ef300ccc157e6d720a62f4ac26a9b3a6f6d"
     }
   },
-  "updated_at": "2026-12-31T11:32:40Z"
+  "updated_at": "2026-12-31T11:42:38Z"
 }
