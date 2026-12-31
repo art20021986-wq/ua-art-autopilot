@@ -289,73 +289,9 @@ def prepare(directory):
     return plan
 
 
-def notify_probe():
-    """READ-ONLY delivery-readiness probe (preview only): why does «Сообщить»/route notify not reach Telegram? Reports
-    ONLY counts and booleans — NO phone numbers or chat ids leave the host (owner data policy). Mirrors the web's
-    _chat(phone): a client receives only if contact_of(phone) resolves a logistics_group/chat_id."""
-    out = {}
-    order1_chat = None
-    try:
-        import importlib
-        store = importlib.import_module('ua_logistics')
-        alerts = importlib.import_module('ua_lot_alerts')
-        ids = [o['id'] for o in store.staff_view()['orders']]
-        out['bot_contacts_total'] = len(alerts.contacts())
-        out['bot_linked_chats'] = len(alerts.linked())
-        orders_linked = 0
-        out['order1'] = {'contact_exists': None, 'chat_linked': None}
-        for oid in ids:
-            phone = store.order(oid).get('phone')
-            contact = alerts.contact_of(phone) if phone else None
-            chat = (contact.get('logistics_group') or contact.get('chat_id')) if contact else None
-            if chat is not None:
-                orders_linked += 1
-            if oid == 1:
-                order1_chat = chat
-                out['order1'] = {'contact_exists': bool(contact), 'chat_linked': chat is not None}
-        out['orders_total'] = len(ids)
-        out['orders_with_linked_chat'] = orders_linked
-    except Exception as error:  # noqa: BLE001
-        out['linkage_error'] = type(error).__name__ + ':' + str(error)[:160]
-    # Telegram-side READ-ONLY check via the module's OWN _bot (real URL + token): does the token work (getMe) and is
-    # the bot still inside order #1's chat (getChat)? No message is sent. Reports only ok/error + a token SHAPE
-    # (length + has-colon) so a placeholder/empty token is distinguishable WITHOUT ever revealing the token.
-    try:
-        import importlib
-        from pathlib import Path as _P
-        web = importlib.import_module('ua_logistics_web')
-        tk = getattr(web, 'TOKEN', None)
-        out['token_kind'] = type(tk).__name__
-        if isinstance(tk, _P):
-            out['token_file_exists'] = tk.exists()
-            out['token_file_nonempty'] = bool(tk.exists() and tk.stat().st_size > 0)
-        try:
-            out['getMe_ok'] = bool(web._bot('getMe', {}))
-        except Exception as error:  # noqa: BLE001
-            out['getMe_error'] = type(error).__name__ + ':' + str(error)[:160]
-        if order1_chat is not None:
-            try:
-                out['order1_getChat_ok'] = bool(web._bot('getChat', {'chat_id': str(order1_chat)}))
-            except Exception as error:  # noqa: BLE001
-                out['order1_getChat_error'] = type(error).__name__ + ':' + str(error)[:180]
-            # Owner-requested REAL delivery test: send ONE clearly-marked test message to order #1's own chat via the
-            # live bot (the exact send path «Сообщить» uses). No client data in the report — ok/error only.
-            try:
-                sent = web._bot('sendMessage', {'chat_id': str(order1_chat),
-                    'text': '🔔 UA ART — тест сповіщень. Якщо ви це бачите, повідомлення в Telegram працюють. '
-                            '(тестове повідомлення системи перевірки, заявка №1)'})
-                out['order1_test_send_ok'] = bool(sent)
-            except Exception as error:  # noqa: BLE001
-                out['order1_test_send_error'] = type(error).__name__ + ':' + str(error)[:180]
-    except Exception as error:  # noqa: BLE001
-        out['telegram_probe_error'] = type(error).__name__ + ':' + str(error)[:160]
-    return out
-
-
 def smoke(directory):
     """Preview proof, writing NOTHING: confirm BOTH live modules are patchable on throwaway shadows (each marker lands
-    exactly once, each still compiles), report before/after shas, the current logistics.db schema state, and a read-only
-    notification delivery-readiness probe (counts/booleans only — no client data)."""
+    exactly once, each still compiles), report before/after shas, and the current logistics.db schema state."""
     sources = live_sources()
     patched = patched_all(sources)
     out = {'modules': {}, 'logistics_db_present': LOGDB.exists()}
@@ -381,7 +317,6 @@ def smoke(directory):
         out['pay_declared_table_exists'] = 'pay_declared' in tables
     except Exception as error:
         out['schema_probe_error'] = type(error).__name__ + ':' + str(error)[:100]
-    out['notify_probe'] = notify_probe()  # read-only: why Telegram notifications may not be reaching clients
     if not ok:
         raise DeploymentError('SMOKE_FAILED:' + json.dumps({n: v['patchable'] for n, v in out['modules'].items()}))
     return out
