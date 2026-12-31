@@ -225,7 +225,13 @@ class API:
         # Diagnose the timeout: the worker writes a liveness marker the instant PA executes it, so its presence tells
         # "the worker ran but produced no receipt" apart from "PA never executed the spawned task".
         started = self.file(INBOX+'/worker-live-'+run_id+'.flag', missing=True)
-        diagnosis = 'WORKER_RAN_NO_RECEIPT' if started else 'PA_NEVER_RAN_WORKER'
+        if started:
+            error_log = self.file(INBOX+'/worker-error-'+run_id+'.txt', missing=True)
+            if error_log:
+                print('WORKER_ERROR_LOG:\n'+error_log.decode('utf-8', 'replace'))
+            diagnosis = 'WORKER_RAN_NO_RECEIPT'
+        else:
+            diagnosis = 'PA_NEVER_RAN_WORKER'
         raise TransportError('REMOTE_PENDING_TRIGGER_'+kind+'_'+str(trigger_id)+'_'+diagnosis)
 
 

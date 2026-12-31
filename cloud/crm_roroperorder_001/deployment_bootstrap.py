@@ -55,7 +55,17 @@ def main():
     result = subprocess.run([
         sys.executable, '-B', str(package / 'deployment_remote.py'),
         '--mode', args.mode, '--run', args.run, '--plan', args.plan, '--backup', args.backup,
-    ], timeout=1500, check=False)
+    ], timeout=1500, check=False, capture_output=True, text=True)
+    if result.returncode != 0:
+        # Capture the worker's own output so a controller that sees no receipt can read WHY it failed (otherwise the
+        # worker's stderr is lost to the PA task log). Best-effort diagnostic; never masks the real return code.
+        try:
+            (BASE / ('worker-error-' + args.run + '.txt')).write_text(
+                'rc=%d\n--- stdout ---\n%s\n--- stderr ---\n%s' % (
+                    result.returncode, (result.stdout or '')[-3000:], (result.stderr or '')[-6000:]),
+                encoding='utf-8')
+        except OSError:
+            pass
     return result.returncode
 
 
