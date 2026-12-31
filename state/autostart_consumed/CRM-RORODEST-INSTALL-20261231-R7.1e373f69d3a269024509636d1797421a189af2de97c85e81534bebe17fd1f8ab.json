@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-31T15:15:37Z",
+  "created_at": "2026-12-31T15:13:35Z",
+  "expires_at": "2026-12-31T17:03:35Z",
+  "launch_path": "tasks/launch/AUTO-CRM-RORODEST-INSTALL-20261231-R7-20261231T151335Z.json",
+  "launch_sha256": "da11d9ed47351330c95928b84f46f6f9bd8693a02254a230cc225bcceb5b0cb7",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-rorodest-install-20261231-r7-20261231t151335z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-rorodest-install-20261231-r7-20261231t151335z.json",
+  "nonce_reservation_sha256": "d2765895e6aee9a87870971409b0e54d5308bef61e8a5409478dece4be0b85e7",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-RORODEST-INSTALL-20261231-R7.production.json",
+  "production_approval_sha256": "0a9ba19c1a3bfba286528ddec5b9565ac1c9a46b06a4f70aa0eb470735ed083e",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-RORODEST-INSTALL-20261231-R7.json",
+  "request_sha256": "1e373f69d3a269024509636d1797421a189af2de97c85e81534bebe17fd1f8ab",
+  "request_subject_sha256": "58d61465e65d4d58ea0b6d0cab7e0c7bf45e2aa9726ccde5371d718b12943406",
+  "run_id": "52988599676",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "e769f87b3530a39de712d014674d6ee24da0cb7a",
+  "status": "CONSUMED",
+  "task_id": "CRM-RORODEST-INSTALL-20261231-R7"
+}
