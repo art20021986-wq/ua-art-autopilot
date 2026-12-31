@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "404c850b5165e02250ccdc0f18673a6934333765a1005f26e074c53fc882d627",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T13:06:14Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-31T13:09:37Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52969134995",
     "task_id": "CRM-ROROSAYBTN-INSTALL-20261231-R2",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52969134995-84e11193309866bd",
   "production_transaction_path": "state/transactions/CRM-ROROSAYBTN-INSTALL-20261231-R2.84e11193309866bd3118dd0521102d8f68f6abc7bd8eb2c6a8090b80305f3409.52969134995.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-26c5f5ad6bec0f73-079335d85730f856",
   "receipt_path": "state/receipts/CRM-ROROSAYBTN-INSTALL-20261231-R2.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_rorosay_001/test_deployment.py": "5cb14483f9a35b46ec1e6d6201dae6583840d6d9a1a0c5bbe6b1002f20e4c33b"
     }
   },
-  "updated_at": "2026-12-31T13:06:14Z"
+  "updated_at": "2026-12-31T13:09:37Z"
 }
