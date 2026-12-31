@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-RORODEST-FRONT-INSTALL-20261231-R1.985f61aeb573875a742e2b46c1b5515b84d98bed019594ea94c8ceaff1563cc8.json",
+  "autostart_ledger_sha256": "29e7a9a262758c5d8a085944e452af7133386cde73af9225ac5dc5df23bf8d21",
+  "autostart_source_commit": "906d2d7530ac7584b70484c508b894d055d4d83c",
+  "created_at": "2026-12-31T15:48:34Z",
+  "critical_gate_status": "PENDING",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-31T15:48:34Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52993359971",
+    "task_id": "CRM-RORODEST-FRONT-INSTALL-20261231-R1",
+    "task_sha256": "985f61aeb573875a742e2b46c1b5515b84d98bed019594ea94c8ceaff1563cc8"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "REQUIRED",
+  "pre_health_status": "REQUIRED",
+  "production_required": true,
+  "queue_key": "path_scope-26c5f5ad6bec0f73-079335d85730f856",
+  "receipt_path": "state/receipts/CRM-RORODEST-FRONT-INSTALL-20261231-R1.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-RORODEST-FRONT-INSTALL-20261231-R1.json",
+  "request_sha256": "985f61aeb573875a742e2b46c1b5515b84d98bed019594ea94c8ceaff1563cc8",
+  "resource_locks": [
+    "PATH_SCOPE:26c5f5ad6bec0f73"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "237b4b628b67cf8f4f667c7271da2030239fdfbc",
+  "storage_preflight_status": "PENDING",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2026-12-31T15:48:34Z"
+}
