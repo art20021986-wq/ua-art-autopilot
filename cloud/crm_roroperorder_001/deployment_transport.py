@@ -76,15 +76,21 @@ class API:
         return value
 
     def set_bot(self, enabled):
-        observed = self.bot()
-        if observed.get('enabled') is not enabled:
-            self.json('PATCH', 'always_on/%d/' % BOT_ID, {'enabled': str(enabled).lower()})
+        # Poll-and-retry: a PATCH issued while the task is mid-'stopping' is refused with HTTP_409 ("Cannot modify a task
+        # while it is in 'Stopping' state"). Rather than fail the resume (which would leave the bot paused), wait for the
+        # task to leave 'stopping' and re-issue the PATCH until the target state is confirmed.
         deadline = time.monotonic()+480  # both ways: an always-on task can take minutes to stop (USA-PAGE fell on 120 s)
         while time.monotonic() < deadline:
             value = self.bot()
             state = str(value.get('state', '')).lower()
             if value.get('enabled') is enabled and (state == 'running' if enabled else state != 'running'):
                 return {'id': BOT_ID, 'enabled': enabled, 'state': state}
+            if value.get('enabled') is not enabled and state != 'stopping':
+                try:
+                    self.json('PATCH', 'always_on/%d/' % BOT_ID, {'enabled': str(enabled).lower()})
+                except TransportError as error:
+                    if 'Stopping' not in str(error):
+                        raise
             time.sleep(3)
         raise TransportError('BOT_STATE_TIMEOUT')
 
@@ -188,12 +194,7 @@ class API:
         kind, trigger_id = self.spawn(shlex.join(args), 'quick lead '+mode+' '+run_id, always_on=fast)
         # install/rollback: Telethon + bot pause budget (HOME-BLOCKS: 1500 s); a scheduled task adds a start-latency grace.
         base = 1500 if mode in ('install', 'rollback') else 780
-        if mode == 'preview' and kind == 'always_on':
-            # PA can be slow to provision a freshly created always-on worker; wait longer but stay under the contract's
-            # 1200 s run_controller cap (controller overhead of the sweep/pause/resume is a few seconds).
-            deadline = time.monotonic()+1050
-        else:
-            deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
+        deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
         try:
             while time.monotonic() < deadline:
                 raw = self.file(receipt, missing=True)

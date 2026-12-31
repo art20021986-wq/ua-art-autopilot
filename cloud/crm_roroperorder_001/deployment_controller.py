@@ -140,33 +140,26 @@ def run(operation=None):
     run_id, task = env['UAART_RUN_ID'], env['UAART_TASK_ID']
     bundle = upload_package(api)
     if task == PREVIEW_TASK:
-        # PythonAnywhere's scheduled-task slot is not starting workers under platform load, so the read-only preview is
-        # run on the always-on slot instead (owner-authorised 2026-12-30). The live bot is paused only to free the single
-        # always-on slot and is ALWAYS resumed with a confirmed 'running' state (the finally below), exactly as the
-        # install/rollback paths do. The preview writes nothing to production, so the bot is resumed on every outcome.
-        orphans_removed = api.sweep_deploy_orphans()  # clear stale deployment workers filling the always-on task limit
+        # The read-only preview runs on the scheduled-task slot and NEVER pauses the live bot. As a safety backstop it
+        # first confirms the bot is running (resume_bot only ever ENABLES the bot, never pauses it), which recovers the
+        # bot if an earlier forced attempt left it paused, and sweeps any stale deployment workers off the always-on
+        # limit. The bot is never touched again in this branch, so a slow or failing preview cannot take the bot down.
+        resume_bot(api)  # idempotent: confirm the live bot is running (recovers it if a prior attempt left it paused)
+        orphans_removed = api.sweep_deploy_orphans()  # keep the always-on task limit clear of stale deployment workers
         print(json.dumps({'swept_deploy_orphans': orphans_removed}, sort_keys=True))
-        api.set_bot(False)  # controller-owned pause; frees the always-on slot for the read-only worker
-        resumed = False
-        try:
-            value = api.run('preview', run_id, bundle, fast=True)
-            accepted(value, 'preview', run_id)
-            save(PACKAGE+'/deployment_plan.json', value['plan'])
-            save(PACKAGE+'/deployment_preview.json', value)
-            receipt = {'task_id': task, 'task_class': 'STANDARD', 'run_id': run_id,
-                       'request_sha256': env['UAART_REQUEST_SHA256'], 'status': 'FINISHED',
-                       'target_environment': 'shadow', 'tests': 'PASS', 'unexpected_changes': 0,
-                       'production_required': False, 'production_touched': False,
-                       'rollback_ready': True, 'full_acceptance': False,
-                       'plan_sha256': value['plan_sha256'], 'bundle_sha256': bundle}
-            save(env['UAART_RECEIPT_PATH'], receipt)
-            resume_bot(api)  # resume + confirm running after the read-only preview
-            resumed = True
-            print(json.dumps(receipt, sort_keys=True))
-            return 0
-        finally:
-            if not resumed:
-                resume_bot(api)  # read-only preview: nothing written to production, so always bring the bot back
+        value = api.run('preview', run_id, bundle)
+        accepted(value, 'preview', run_id)
+        save(PACKAGE+'/deployment_plan.json', value['plan'])
+        save(PACKAGE+'/deployment_preview.json', value)
+        receipt = {'task_id': task, 'task_class': 'STANDARD', 'run_id': run_id,
+                   'request_sha256': env['UAART_REQUEST_SHA256'], 'status': 'FINISHED',
+                   'target_environment': 'shadow', 'tests': 'PASS', 'unexpected_changes': 0,
+                   'production_required': False, 'production_touched': False,
+                   'rollback_ready': True, 'full_acceptance': False,
+                   'plan_sha256': value['plan_sha256'], 'bundle_sha256': bundle}
+        save(env['UAART_RECEIPT_PATH'], receipt)
+        print(json.dumps(receipt, sort_keys=True))
+        return 0
     plan = json.loads((HERE/'deployment_plan.json').read_bytes())
     plan_sha = sha(canonical(plan))
     if request['deployment_plan_sha256'] != plan_sha:
