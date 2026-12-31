@@ -1,11 +1,11 @@
-"""Bounded CRM-ROROPERORDER-001 release: only video/logistika_work.html changes (one surgical anchor-based replacement —
-marker stageopen-v1 — removing the advance+documents lock so the route stages open from the start in the stage
-block (stageBlock), not only on the current stage, so photos/videos can be added (and, with the existing ✕, replaced)
-on all stages that need them. The live server (add_media) already accepts media for any stage 1–9; the limit was only
-in the page. No logic/data change. The stage gate (stagegate-v1), two-folders split (deliv2-v1), route-type rename
-(routetype-v1), money (moneyui-v1), declarer name (declby-v1), documents (docsui-v1), route editor (routeui-v1), the
-enlarged photo icons (photoui-v1) and the CRM shell stay unchanged. No server module, CRM/DB or bot behaviour changes.
-Live data and pending requests are preserved. crm.db is read only for the backup snapshot, never written."""
+"""Bounded CRM-ROROSAYBTN-001 release: only video/logistika_work.html changes (three surgical anchor-based edits —
+marker saybtn-v1 — on the per-order Ro-Ro card: a green «🔔 Сообщить» button next to «Добавить фото/видео» that, after a
+confirm, calls the backend action order_stage_notify to publish the stage (set its date) and notify the client with that
+stage's photos/videos; and the removal of the manual «Сохранить дату» (osdrow) row — the stage date still shows once
+published. No page logic besides the card changes. The container route and 9 stages, date rows, add-media, route editor,
+money (moneyui-v1), documents (docsui-v1), declarer name (declby-v1), two-folders split (deliv2-v1), the Ro-Ro card
+(roro-order-v1) and the CRM shell stay unchanged. No server module, CRM/DB or bot behaviour changes. Live data and
+pending requests are preserved. crm.db is read only for the backup snapshot, never written."""
 import argparse
 import datetime
 from contextlib import closing, contextmanager
@@ -124,9 +124,9 @@ def prepare(directory):
         if value is not None: atomic(directory/'after'/name,value,mode)
     # A source-only plan stays valid across legitimate operator edits. Actual
     # CRM/page snapshots are captured again under locks at the write boundary.
-    plan = {'schema_version':'STAGEOPEN-INSTALL-1','files':files,
+    plan = {'schema_version':'SAYBTN-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'CRM-ROROPERORDER-001: only video/logistika_work.html changes — one surgical anchor-based replacement (marker stageopen-v1) that removes the advance+documents lock on the «📍 Маршрут и этапы» block so the route stages open from the start («всё открыто, пока нет GPS»): stageBlock(c,true) renders as soon as the car is in a route. The Ro-Ro branch (roro-stages-v1), container 9 stages, date rows (stageupdf-v1/stagedatef-v1), add-media (stageadd-v1), route editor (routeui-v1), money (moneyui-v1 + payCard), documents (docsui-v1 + docList), declarer (declby-v1), two-folders split (deliv2-v1), route-type (routetype-v1) and the CRM shell stay unchanged; no server module, CRM/DB or bot change; bot paused and resumed, web app reloaded',
+            'site_scope':'CRM-ROROSAYBTN-001: only video/logistika_work.html changes — three surgical anchor-based edits (marker saybtn-v1) on the per-order Ro-Ro card: a green «🔔 Сообщить» button is added next to «Добавить фото/видео» (press → confirm → act order_stage_notify, which publishes the stage and notifies the client with that stage\'s media), and the manual «Сохранить дату» (osdrow) row is removed (the stage date still shows once published). The container route, 9 stages, date rows (stageupdf-v1/stagedatef-v1), add-media (stageadd-v1), route editor (routeui-v1), money (moneyui-v1 + payCard), documents (docsui-v1), declarer (declby-v1), two-folders split (deliv2-v1), route-type (routetype-v1), the Ro-Ro card marker (roro-order-v1) and the CRM shell stay unchanged; no server module, CRM/DB or bot change; bot paused and resumed, web app reloaded',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
@@ -139,6 +139,10 @@ def prepare(directory):
 # (docsui-v1), route editor (routeui-v1) and the CRM shell (sitebtn-v1, crmfull-v1, clients-live-v1, ordcard-v1) — and
 # (no_bounce / no_owner_header) that the earlier removals stay removed. No server import, no network.
 MARKS = {
+    'saybtn_fn': 'function sayBtn(id,k){',
+    'say_in_card': 'sayBtn(o.id,k)',
+    'say_handler': 'el.closest("[data-say]")',
+    'notify_act': 'act("order_stage_notify",{id:+_sk[0],stage:+_sk[1]}',
     'roroOrderBlock_fn': 'function roroOrderBlock(o,editable){',
     'osdrow_fn': 'function osdrow(id,k,val,ed){',
     'osd_handler': 'act("order_stage_date",{id:+_op[0],stage:+_op[1]',

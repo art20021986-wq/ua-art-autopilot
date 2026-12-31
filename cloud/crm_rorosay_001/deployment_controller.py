@@ -13,12 +13,12 @@ from deployment_transport import API, HERE, INBOX, TransportError, canonical, sh
 
 ROOT = HERE.parents[1]
 from release_constants import PREVIEW_TASK, INSTALL_TASK, PACKAGE
-# The site stays healthy; the owner CRM cabinet logistika_work.html carries the stageopen-v1 marker (route stages open without the advance+documents lock) and the
+# The site stays healthy; the owner CRM cabinet logistika_work.html carries the saybtn-v1 marker (the per-stage «Сообщить» button) and the
 # dead kabinet.html back-bounce stays gone; «Мій кабінет» keeps the ownerland-v1 redirect (no regression); Korea
 # still counts an opened lot of a logged-in client.
 EXPECTED = {'/video/index.html': '', '/video/katalog.html': '', '/video/korea.html': '/api/auction/alerts/seen',
             '/video/kabinet.html': 'ownerland-v1', '/video/podbor.html': '',
-            '/video/logistika_work.html': 'roro-order-v1'}
+            '/video/logistika_work.html': 'saybtn-v1'}
 ABSENT = {'/video/kabinet.html': 'ua-manager-v13',
           '/video/logistika_work.html': 'location.href="/video/kabinet.html"'}
 # A slow answer is retried (TERMS-LINKS lesson 2026-11-11): 3 attempts of 60 s, pauses 15 and 45 s.
@@ -95,7 +95,7 @@ def public_verify(api, bundle, backup_sha, plan):
 def intake_field():
     """'present' when the live owner cabinet carries the stageopen-v1 marker (route stages open without the advance+documents lock), 'absent' when it does not (the page is the sign)."""
     body = fetch(INTAKE_PATH)
-    return 'present' if 'roro-order-v1' in body else 'absent'
+    return 'present' if 'saybtn-v1' in body else 'absent'
 
 
 def reload_and_check(api, mode):

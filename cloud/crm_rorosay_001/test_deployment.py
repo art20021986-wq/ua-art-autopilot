@@ -267,7 +267,7 @@ class TransportTests(unittest.TestCase):
 
 
 class PublicVerificationTests(unittest.TestCase):
-    body = ('<html><script>fetch("/api/auction/alerts/seen")/*ownerland-v1*/</script><b>← На сайт/*routeui-v1*//*docsui-v1*//*roro-stages-v1*//*stageopen-v1*//*roro-order-v1*/</b>'
+    body = ('<html><script>fetch("/api/auction/alerts/seen")/*ownerland-v1*/</script><b>← На сайт/*routeui-v1*//*docsui-v1*//*roro-stages-v1*//*stageopen-v1*//*roro-order-v1*//*saybtn-v1*/</b>'
             .encode('utf-8') + b'x'*300 + b'</html>')
 
     def response(self, request, timeout):
@@ -310,8 +310,8 @@ class WebappTests(unittest.TestCase):
     def test_the_page_is_the_sign(self):
         self.assertEqual(controller.ABSENT, {'/video/kabinet.html': 'ua-manager-v13',
                                              '/video/logistika_work.html': 'location.href="/video/kabinet.html"'})
-        self.assertEqual(controller.EXPECTED['/video/logistika_work.html'], 'roro-order-v1')
-        for body, want in (('"← На сайт"/*roro-order-v1*/', 'present'), ('<b id="bt">Главная</b>', 'absent')):
+        self.assertEqual(controller.EXPECTED['/video/logistika_work.html'], 'saybtn-v1')
+        for body, want in (('function sayBtn(id,k){/*saybtn-v1*/', 'present'), ('<b id="bt">Главная</b>', 'absent')):
             with patch.object(controller, 'fetch', return_value=body):
                 self.assertEqual(controller.intake_field(), want)
 
@@ -350,37 +350,35 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'INPUT_HASH'):
             builder.build(source, dependencies)
 
-    def test_roro_per_order_block_added(self):
-        """Ro-Ro route stages render PER ORDER: a new roroOrderBlock + osdrow + order_stage_date handler are added, the
-        card call-site branches to them for a Ro-Ro order, container formation (S.s4) excludes Ro-Ro, and everything
-        else — the container stageBlock + 9-stage loop, the stageopen-v1/roroundo-v1 markers, dates, add-media, money,
-        documents, the route editor and the CRM shell — stays intact."""
+    def test_say_button_added(self):
+        """On the per-order Ro-Ro card, a green «Сообщить» button is added next to «Добавить фото/видео» (press → confirm
+        → act order_stage_notify, which publishes the stage and notifies the client) and the manual «Сохранить дату»
+        (osdrow) row is removed. The card marker roro-order-v1, the container route, 9-stage loop, money, documents, the
+        route editor and the CRM shell stay intact."""
         import candidate_builder as builder
         live = (Path(controller.HERE)/'fixtures'/'logistika_work.html').read_text(encoding='utf-8')
-        self.assertNotIn('roro-order-v1', live)                                     # not patched yet
-        self.assertIn('stageopen-v1', live)                                         # built on the stageopen page
-        self.assertIn('roroundo-v1', live)                                          # and the roroundo revert
+        self.assertIn('roro-order-v1', live)                                        # built on the installed Ro-Ro card
+        self.assertNotIn('saybtn-v1', live)                                         # not patched yet
         built = builder.page(live)
-        self.assertEqual(built.count('/*roro-order-v1*/'), 4)                       # four surgical edits
-        self.assertEqual(built.count('function roroOrderBlock(o,editable){'), 1)    # per-order block added
-        self.assertEqual(built.count('function osdrow(id,k,val,ed){'), 1)           # per-order date row added
-        self.assertEqual(built.count('act("order_stage_date",{id:+_op[0],stage:+_op[1]'), 1)  # per-order date handler
-        self.assertEqual(built.count('if(o.route_type==="Ro-Ro"){h+=roroOrderBlock(o,true);'), 1)  # card branches to it
-        self.assertEqual(built.count('o.container_id==null&&o.route_type!=="Ro-Ro";'), 1)  # S.s4 excludes Ro-Ro
+        self.assertEqual(built.count('/*saybtn-v1*/'), 2)                           # helper + click handler
+        self.assertEqual(built.count('function sayBtn(id,k){'), 1)                  # «Сообщить» button helper added
+        self.assertEqual(built.count('sayBtn(o.id,k)'), 1)                          # rendered in the card
+        self.assertEqual(built.count('el.closest("[data-say]")'), 1)               # click handler added
+        self.assertEqual(built.count('act("order_stage_notify",{id:+_sk[0],stage:+_sk[1]}'), 1)  # publish+notify action
+        self.assertIn('if(confirm("Сообщить клиенту?"))', built)                    # confirm before it sends
+        self.assertEqual(built.count("osdrow(o.id,k,done||''"), 0)                  # «Сохранить дату» row removed
+        self.assertEqual(built.count('addBtn("order="+o.id,k)'), 1)                 # «Добавить фото/видео» stays in card
+        self.assertEqual(built.count('/*roro-order-v1*/'), 4)                       # the Ro-Ro card itself is untouched
+        self.assertEqual(built.count('function roroOrderBlock(o,editable){'), 1)
+        self.assertEqual(built.count('if(o.route_type==="Ro-Ro"){h+=roroOrderBlock(o,true);'), 1)
         self.assertEqual(built.count('else if(c){h+=stageBlock(c,true);}'), 1)      # container route still rendered
         self.assertEqual(built.count('for(var k=1;k<=9;k++)'), 1)                   # container 9-stage path intact
-        self.assertEqual(built.count('cs[0].route_type==="Ro-Ro"'), 1)             # stageBlock Ro-Ro branch intact
-        self.assertEqual(built.count('var sv=el.closest("[data-sdsave]");'), 1)     # container date handler kept
-        # the four route stages are built from the chosen route (owner Картинка 17, 2026-12-30)
-        self.assertIn('Погрузка на паром · "+(o.origin||"Грузия")', built)           # 1. loading at the origin port
-        self.assertIn('Прибытие · "+(o.europort||"порт ЕС")', built)                 # 2. arrival at the europort
-        self.assertIn('[4,"Растаможка · Одесса"]', built)                            # 3. customs at Odessa (merged)
-        self.assertIn('if(city(o.dest)!=="Одесса")RR.push([5,city(o.dest)])', built) # 4. delivery city unless it is Odessa
+        self.assertEqual(built.count('var osv=el.closest("[data-osdsave]");if(osv){'), 1)  # osdsave handler kept (inert)
         for keep in ('stageopen-v1', 'roroundo-v1', 'roro-stages-v1', 'stageupdf-v1', 'stagedatef-v1', 'stageadd-v1',
                      'declby-v1', 'photoui-v1', 'deliv2-v1', 'routetype-v1', 'ordcard-v1', 'moneyui-v1',
                      'function payCard(o)', 'docsui-v1', 'function docList(o)', 'routeui-v1', 'function routeEditor(o)',
                      'clients-live-v1', '/api/logistics', 'sitebtn-v1', '← На сайт',
-                     'function stageBlock(', 'function addBtn(', 'function sdrow(id,k,val,ed){',
+                     'function stageBlock(', 'function addBtn(', 'function osdrow(id,k,val,ed){',
                      'function city(d){return d==='):
             self.assertIn(keep, built)
 
@@ -425,7 +423,7 @@ class SmokeTests(unittest.TestCase):
 
     def test_live_page_without_the_change_is_named_as_failing(self):
         live = (Path(controller.HERE)/'fixtures'/'logistika_work.html').read_text(encoding='utf-8')
-        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:.*(roroOrderBlock_fn|osd_handler|callsite_roro)'):
+        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:.*(saybtn_fn|say_handler|notify_act|say_in_card)'):
             remote.smoke(self.built_dir(live))
 
 
