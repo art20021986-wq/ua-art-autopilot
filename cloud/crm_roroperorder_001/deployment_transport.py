@@ -84,7 +84,9 @@ class API:
         while time.monotonic() < deadline:
             try:
                 value = self.bot()
-            except TransportError:
+            except TransportError as error:
+                if not any(flag in str(error) for flag in transient):
+                    raise  # BOT_IDENTITY and other real faults must surface, never be retried away
                 time.sleep(3)  # a transient PA-API read error: re-poll rather than abandon the bot
                 continue
             state = str(value.get('state', '')).lower()
