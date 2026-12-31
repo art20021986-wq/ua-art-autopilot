@@ -79,6 +79,26 @@ class API:
         _, body = self.request(method, endpoint, data, 'application/x-www-form-urlencoded', allowed)
         return json.loads(body or b'{}')
 
+    @staticmethod
+    def _transient(error):
+        """A PythonAnywhere-side wobble that is safe to retry: a network timeout (NETWORK_*) or a 5xx gateway error (the
+        always-on management API intermittently answers 500 by wrapping a ReadTimeout to its own backend, 10.0.5.4:8000).
+        A single one of these on a non-idempotent POST/PATCH is what stranded the live bot across three install runs."""
+        text = str(error)
+        return text.startswith('NETWORK_') or text[:8] in ('HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504')
+
+    def _created_task(self, endpoint, command):
+        """After a transient error on a create POST, the task may already exist (the write landed but the response was
+        lost). Return the id of a task on this endpoint whose command is EXACTLY this one — never the live bot — so a
+        retry adopts it instead of creating a second task into the account's single always-on slot. None if not yet."""
+        for task in self.json('GET', endpoint):
+            trigger_id = task.get('id')
+            if trigger_id == BOT_ID or type(trigger_id) is not int:
+                continue
+            if (task.get('command') or '') == command:
+                return trigger_id
+        return None
+
     def bot(self):
         value = self.json('GET', 'always_on/%d/' % BOT_ID)
         if value.get('id') != BOT_ID or value.get('command') != BOT_COMMAND:
@@ -88,7 +108,19 @@ class API:
     def set_bot(self, enabled):
         observed = self.bot()
         if observed.get('enabled') is not enabled:
-            self.json('PATCH', 'always_on/%d/' % BOT_ID, {'enabled': str(enabled).lower()})
+            for attempt in range(6):
+                try:
+                    self.json('PATCH', 'always_on/%d/' % BOT_ID, {'enabled': str(enabled).lower()})
+                    break
+                except TransportError as error:
+                    # 409 'Stopping' (a just-paused task still transitioning) and transient 5xx/timeout are both safe to
+                    # retry: the PATCH only (re)asserts the target enabled flag. Re-read first (it may already have taken
+                    # effect), then back off and retry, bounded — instead of stranding the bot, as a lone 409 did in R1.
+                    if attempt == 5 or not (self._transient(error) or str(error).startswith('HTTP_409')):
+                        raise
+                    if self.bot().get('enabled') is enabled:
+                        break
+                    time.sleep(min(30, 3 * 2 ** attempt))
         deadline = time.monotonic() + (480 if enabled else 120)
         while time.monotonic() < deadline:
             value = self.bot()
@@ -151,22 +183,39 @@ class API:
         Returns (kind, trigger_id); despawn targets the matching endpoint. One-shot: the bootstrap deletes its own task
         on exit and the controller despawns it as a backstop."""
         if always_on:
-            created = urllib.parse.urlencode({'command': command, 'description': description,
-                                              'enabled': 'true'}).encode()
-            _, body = self.request('POST', 'always_on/', created,
-                                   'application/x-www-form-urlencoded', (200, 201, 202))
-            kind = 'always_on'
+            endpoint, kind = 'always_on/', 'always_on'
+            fields = {'command': command, 'description': description, 'enabled': 'true'}
         else:
+            endpoint, kind = 'schedule/', 'schedule'
             run_at = time.gmtime(time.time() + 120)
-            created = urllib.parse.urlencode({'command': command, 'description': description, 'enabled': 'true',
-                                              'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}).encode()
-            _, body = self.request('POST', 'schedule/', created,
-                                   'application/x-www-form-urlencoded', (200, 201, 202))
-            kind = 'schedule'
-        trigger_id = (json.loads(body or b'{}')).get('id')
-        if type(trigger_id) is not int:
-            raise TransportError('TRIGGER_IDENTITY')
-        return kind, trigger_id
+            fields = {'command': command, 'description': description, 'enabled': 'true',
+                      'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}
+        created = urllib.parse.urlencode(fields).encode()
+        # A transient PA 5xx/timeout on the create POST must NOT abort a CRITICAL apply (that stranded the bot in R1-R3).
+        # The POST is not retried blindly — a lost response may still have created the task — so each retry first adopts
+        # an already-created task with this exact command, else re-POSTs, bounded with backoff.
+        last = None
+        for attempt in range(5):
+            if attempt:
+                adopted = self._created_task(endpoint, command)
+                if adopted is not None:
+                    return kind, adopted
+            try:
+                _, body = self.request('POST', endpoint, created,
+                                       'application/x-www-form-urlencoded', (200, 201, 202))
+                trigger_id = (json.loads(body or b'{}')).get('id')
+                if type(trigger_id) is not int:
+                    raise TransportError('TRIGGER_IDENTITY')
+                return kind, trigger_id
+            except TransportError as error:
+                if not self._transient(error) or attempt == 4:
+                    adopted = self._created_task(endpoint, command)
+                    if adopted is not None:
+                        return kind, adopted
+                    raise
+                last = error
+                time.sleep(min(30, 3 * 2 ** attempt))
+        raise last
 
     def despawn(self, kind, trigger_id):
         endpoint = 'always_on' if kind == 'always_on' else 'schedule'
