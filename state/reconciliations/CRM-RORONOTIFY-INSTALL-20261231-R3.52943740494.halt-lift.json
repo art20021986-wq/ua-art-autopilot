@@ -1,0 +1,14 @@
+{
+  "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R3",
+  "run_id": "52943740494",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "Transient PythonAnywhere HTTP_500 ReadTimeout (gateway to its own always_on backend 10.0.5.4:8000) on POST always_on/ (worker spawn) for both the install and the reserved rollback -> CONTROLLER_FAILED / ROLLBACK_CONTROLLER_FAILED. Confirmed non-code: deployment_transport.request() retried only GET, so a single transient on the non-GET always_on POST/PATCH aborted the CRITICAL op. Same PA outage hit R1 (HTTP_409 'Stopping' on resume PATCH) and R2 (HTTP_500 on spawn).",
+  "semantic_outcome": "NO_CHANGE_PA_API_OUTAGE",
+  "prevention_landed": "Transport hardening merged to main in commit 0d785881 BEFORE this R4: _transient() classifier, idempotent create-or-adopt retry in spawn() (no double-create), and set_bot() PATCH retry on transient 5xx/timeout and on HTTP_409 'Stopping'. 27 package tests pass (6 new simulate R1/R2/R3).",
+  "live_state": {
+    "note": "R3 failed at spawn before applying anything; live ua_logistics_web.py unchanged (pre-install before-state 516bf665). The client Telegram bot (always-on task start_safe.py, BOT_ID 266084) was paused by the R1 attempt and its resume timed out, so it is DOWN. The R4 install ends with a confirmed running bot and restores service.",
+    "public_site_http": {"home": 200, "logistika_work": 200}
+  },
+  "action": "Lift the EMERGENCY_HALT and archive the R3 halt + claims + transaction to state/halt_history/. Re-run the SAME owner-approved «Сообщить» change as R4: read-only preview R4 (also probes PA always_on recovery), then CRITICAL install R4 (pause -> apply -> smoke -> reload -> confirmed bot resume via the hardened retry), which restores the paused client bot and lands the notify action. Backup, rollback, health checks and the transaction watchdog remain enabled; the installed artifact is unchanged.",
+  "owner_authorization": "owner in worker session_012KEXaZ48oBTfTsniEESg5n (2026-12-31): «Да, запускай R4» then «Да» to run now; one «да» covers the task and its retries (CLAUDE.md autonomy rule)."
+}
