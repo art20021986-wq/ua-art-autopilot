@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "d80e73de7a8b8a98e8c0ac4cc744b8ffa825d646b2d13eadb9cb9c65fc2bb1d7",
   "autostart_source_commit": "24c407365b28210fab36565f6bc8eaabdc544829",
   "created_at": "2026-12-31T13:03:48Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "404c850b5165e02250ccdc0f18673a6934333765a1005f26e074c53fc882d627",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T13:03:48Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2026-12-31T13:06:14Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "52969134995",
     "task_id": "CRM-ROROSAYBTN-INSTALL-20261231-R2",
     "task_sha256": "84e11193309866bd3118dd0521102d8f68f6abc7bd8eb2c6a8090b80305f3409"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 37.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 35.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 32.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-52969134995-84e11193309866bd",
+  "production_transaction_path": "state/transactions/CRM-ROROSAYBTN-INSTALL-20261231-R2.84e11193309866bd3118dd0521102d8f68f6abc7bd8eb2c6a8090b80305f3409.52969134995.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-26c5f5ad6bec0f73-079335d85730f856",
   "receipt_path": "state/receipts/CRM-ROROSAYBTN-INSTALL-20261231-R2.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,35 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "2d95289d6b85e7886fe9eb7b629fd52c83661824",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 622.658,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-ROROSAYBTN-INSTALL-20261231-R2.json",
+    "evidence_sha256": "091d0734eb8a2961e8e29291c7c368b0c64e9c83eadc18f49c1bd33f9e431472",
+    "free_bytes": 15219088896,
+    "heavy": true,
+    "measured_at": "2026-12-31T12:55:50.290818+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 56.51688886857143
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-31T13:03:48Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "7c278bd34673e064a253778d81319d796a22070c299945305450a997da4e218d",
+    "file_sha256": {
+      "cloud/crm_rorosay_001/candidate_builder.py": "0d0992a699f1536d9532146bb188df374c0c4f86f9c478a6cb788f1371fe7c8e",
+      "cloud/crm_rorosay_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_rorosay_001/deployment_bootstrap.py": "f8179aa242de41ee004d098426faf6aa6d3382b07ea3fcfd442a89dd4f8505ed",
+      "cloud/crm_rorosay_001/deployment_remote.py": "ecee813777ac4e020547d789d2b856515b3571b96e395ddcd236164a037ff83a",
+      "cloud/crm_rorosay_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_rorosay_001/deployment_transport.py": "2c8594498ae680fd86598c8b7457a269800d85c7c97057c95c2cbc6c0e5859cd",
+      "cloud/crm_rorosay_001/make_release.py": "5984621f7c00065e5782a4307e051d9addfc39c2f50bd73ce7eb0aae7de77b7a",
+      "cloud/crm_rorosay_001/release_constants.py": "ec71e04eaba3d5ad414ab16203556171db84ed68c25fe96d28fc47e6a2283891",
+      "cloud/crm_rorosay_001/test_deployment.py": "5cb14483f9a35b46ec1e6d6201dae6583840d6d9a1a0c5bbe6b1002f20e4c33b"
+    }
+  },
+  "updated_at": "2026-12-31T13:06:14Z"
 }
