@@ -203,7 +203,10 @@ class API:
         kind, trigger_id = self.spawn(shlex.join(args), 'quick lead '+mode+' '+run_id, always_on=fast)
         # install/rollback: Telethon + bot pause budget (HOME-BLOCKS: 1500 s); a scheduled task adds a start-latency grace.
         base = 1500 if mode in ('install', 'rollback') else 780
-        deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
+        if mode == 'preview' and kind == 'always_on':
+            deadline = time.monotonic()+1080  # give a slow-provisioning always-on worker its best chance, under the 1200s controller cap
+        else:
+            deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
         try:
             while time.monotonic() < deadline:
                 raw = self.file(receipt, missing=True)
