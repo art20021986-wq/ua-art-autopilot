@@ -80,8 +80,13 @@ class API:
         # while it is in 'Stopping' state"). Rather than fail the resume (which would leave the bot paused), wait for the
         # task to leave 'stopping' and re-issue the PATCH until the target state is confirmed.
         deadline = time.monotonic()+480  # both ways: an always-on task can take minutes to stop (USA-PAGE fell on 120 s)
+        transient = ('Stopping', 'HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504', 'NETWORK_')
         while time.monotonic() < deadline:
-            value = self.bot()
+            try:
+                value = self.bot()
+            except TransportError:
+                time.sleep(3)  # a transient PA-API read error: re-poll rather than abandon the bot
+                continue
             state = str(value.get('state', '')).lower()
             if value.get('enabled') is enabled and (state == 'running' if enabled else state != 'running'):
                 return {'id': BOT_ID, 'enabled': enabled, 'state': state}
@@ -89,7 +94,9 @@ class API:
                 try:
                     self.json('PATCH', 'always_on/%d/' % BOT_ID, {'enabled': str(enabled).lower()})
                 except TransportError as error:
-                    if 'Stopping' not in str(error):
+                    # 'stopping' (409) and transient PA-API errors (500/502/503/504/network) are retried on the next poll;
+                    # anything else is a real fault and is raised.
+                    if not any(flag in str(error) for flag in transient):
                         raise
             time.sleep(3)
         raise TransportError('BOT_STATE_TIMEOUT')
