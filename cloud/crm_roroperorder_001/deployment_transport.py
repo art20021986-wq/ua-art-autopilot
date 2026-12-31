@@ -135,6 +135,22 @@ class API:
         endpoint = 'always_on' if kind == 'always_on' else 'schedule'
         self.request('DELETE', '%s/%d/' % (endpoint, trigger_id), allowed=(200, 202, 204, 404))
 
+    def sweep_deploy_orphans(self):
+        """Remove stale always-on DEPLOYMENT WORKERS left by controllers that died before despawning (they occupy the
+        account's always-on task limit and block the controller-owned bot pause). Only always-on tasks whose command runs
+        a package worker under '/autopilot_inbox/cloud/' are removed; the live bot (BOT_ID) and every non-deployment task
+        (e.g. start_safe.py, the connection monitor) are never candidates. Returns the removed trigger ids."""
+        removed = []
+        for task in self.json('GET', 'always_on/'):
+            trigger_id = task.get('id')
+            if trigger_id == BOT_ID or type(trigger_id) is not int:
+                continue
+            command = task.get('command') or ''
+            if '/autopilot_inbox/cloud/' in command:
+                self.request('DELETE', 'always_on/%d/' % trigger_id, allowed=(200, 202, 204, 404))
+                removed.append(trigger_id)
+        return removed
+
     def find_orphans(self, run_id):
         """Any leftover worker of THIS run of THIS package on either endpoint — the command must reference this
         package's bootstrap AND carry exactly '--run <run_id> --mode '. A worker orphaned by a killed controller holds

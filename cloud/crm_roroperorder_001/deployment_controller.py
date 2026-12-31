@@ -144,6 +144,8 @@ def run(operation=None):
         # run on the always-on slot instead (owner-authorised 2026-12-30). The live bot is paused only to free the single
         # always-on slot and is ALWAYS resumed with a confirmed 'running' state (the finally below), exactly as the
         # install/rollback paths do. The preview writes nothing to production, so the bot is resumed on every outcome.
+        orphans_removed = api.sweep_deploy_orphans()  # clear stale deployment workers filling the always-on task limit
+        print(json.dumps({'swept_deploy_orphans': orphans_removed}, sort_keys=True))
         api.set_bot(False)  # controller-owned pause; frees the always-on slot for the read-only worker
         resumed = False
         try:
