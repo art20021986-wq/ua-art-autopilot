@@ -338,6 +338,15 @@ def notify_probe():
                 out['order1_getChat_ok'] = bool(web._bot('getChat', {'chat_id': str(order1_chat)}))
             except Exception as error:  # noqa: BLE001
                 out['order1_getChat_error'] = type(error).__name__ + ':' + str(error)[:180]
+            # Owner-requested REAL delivery test: send ONE clearly-marked test message to order #1's own chat via the
+            # live bot (the exact send path «Сообщить» uses). No client data in the report — ok/error only.
+            try:
+                sent = web._bot('sendMessage', {'chat_id': str(order1_chat),
+                    'text': '🔔 UA ART — тест сповіщень. Якщо ви це бачите, повідомлення в Telegram працюють. '
+                            '(тестове повідомлення системи перевірки, заявка №1)'})
+                out['order1_test_send_ok'] = bool(sent)
+            except Exception as error:  # noqa: BLE001
+                out['order1_test_send_error'] = type(error).__name__ + ':' + str(error)[:180]
     except Exception as error:  # noqa: BLE001
         out['telegram_probe_error'] = type(error).__name__ + ':' + str(error)[:160]
     return out
