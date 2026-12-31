@@ -7,21 +7,23 @@
   "created_at": "2026-12-31T13:52:55Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T13:52:55Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-31T13:58:15Z",
+  "heartbeat_at": "2026-12-31T13:58:15Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "52976159435",
     "task_id": "CRM-RORODEST-PREFLIGHT-20261231-R3",
     "task_sha256": "15a5199f05ca35b3abcce46a811a5aa13ae6924fcaf057b110810e2f053e67fb"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-8c2cea962f384f50-bba4179360eab177",
   "receipt_path": "state/receipts/CRM-RORODEST-PREFLIGHT-20261231-R3.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "89337ecd01f1b196201658ccc95c5e64e0d602a70b252d74747427659712a928",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-RORODEST-PREFLIGHT-20261231-R3.json",
   "request_sha256": "15a5199f05ca35b3abcce46a811a5aa13ae6924fcaf057b110810e2f053e67fb",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "af5b406cf2032b432f02228b74526d7b7162c3a6",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89423122432,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.294
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-31T13:52:55Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+    "file_sha256": {
+      "cloud/crm_rorodest_001/candidate_builder.py": "5d1bdfee0adea03d84d77bb4dbc51ffbac74ea24d4afb1e0b9098febc7583637",
+      "cloud/crm_rorodest_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_rorodest_001/deployment_bootstrap.py": "1662ad38daad6c94ca582a7d247108f374b863b2ff01075c0b01b730851f664d",
+      "cloud/crm_rorodest_001/deployment_controller.py": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+      "cloud/crm_rorodest_001/deployment_remote.py": "7a4111e680e484a404353adb1154f9744ffb66259f7b0ff8c8707c77724c3f19",
+      "cloud/crm_rorodest_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_rorodest_001/deployment_transport.py": "06d229e4fd52b8464a3a4b26965202064e1f4be869ede4c0e29f4ef3d6f5b9a6",
+      "cloud/crm_rorodest_001/make_release.py": "f554b30228470b692e509a2bf6351de1ef3ff421c8e85a452f13111a262809fb",
+      "cloud/crm_rorodest_001/release_constants.py": "7348113e1fc803064bbcbc27957bbd778043eb7bc04e7085da040850493f040f",
+      "cloud/crm_rorodest_001/test_candidate.py": "7afc2964ad9c06c2b0dd33b02e26edd675f26cc9b2e242ec3bccd4fa9b013fd0",
+      "cloud/crm_rorodest_001/test_deployment.py": "3931cffa333a34a5625619148b7596b114de471e5d62776d4b0d1e50c579b5fd"
+    }
+  },
+  "updated_at": "2026-12-31T13:58:15Z"
 }
