@@ -222,7 +222,11 @@ class API:
             raise
         # Timed out: always despawn (an orphaned always-on worker would block the bot resume).
         self.despawn(kind, trigger_id)
-        raise TransportError('REMOTE_PENDING_TRIGGER_'+kind+'_'+str(trigger_id))
+        # Diagnose the timeout: the worker writes a liveness marker the instant PA executes it, so its presence tells
+        # "the worker ran but produced no receipt" apart from "PA never executed the spawned task".
+        started = self.file(INBOX+'/worker-live-'+run_id+'.flag', missing=True)
+        diagnosis = 'WORKER_RAN_NO_RECEIPT' if started else 'PA_NEVER_RAN_WORKER'
+        raise TransportError('REMOTE_PENDING_TRIGGER_'+kind+'_'+str(trigger_id)+'_'+diagnosis)
 
 
 def upload_package(api):

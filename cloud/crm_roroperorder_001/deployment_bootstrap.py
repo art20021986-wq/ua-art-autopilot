@@ -21,6 +21,13 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'[0-9a-f]{64}', args.bundle) or not re.fullmatch(r'[0-9]+', args.run):
         raise ValueError('IDENTITY')
+    # Liveness marker: proves PA actually executed this worker. Written before any heavy work so that a controller which
+    # times out can tell "PA never ran the worker" (no marker) from "the worker ran but failed before the receipt" (marker
+    # present). Best-effort: never let the diagnostic itself break the run.
+    try:
+        (BASE / ('worker-live-' + args.run + '.flag')).write_text(args.mode, encoding='utf-8')
+    except OSError:
+        pass
     for value in (args.plan, args.backup):
         if value and not re.fullmatch(r'[0-9a-f]{64}', value):
             raise ValueError('HASH')
