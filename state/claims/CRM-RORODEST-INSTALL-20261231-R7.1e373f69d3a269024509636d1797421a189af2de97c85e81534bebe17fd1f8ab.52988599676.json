@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "c3df3f3fa31a9c85ac28821e2b6fd68769e752dc0ef377c285fba67228ccd0cf",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T15:18:59Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-31T15:22:15Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52988599676",
     "task_id": "CRM-RORODEST-INSTALL-20261231-R7",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52988599676-1e373f69d3a26902",
   "production_transaction_path": "state/transactions/CRM-RORODEST-INSTALL-20261231-R7.1e373f69d3a269024509636d1797421a189af2de97c85e81534bebe17fd1f8ab.52988599676.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-RORODEST-INSTALL-20261231-R7.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_rorodest_001/test_deployment.py": "3931cffa333a34a5625619148b7596b114de471e5d62776d4b0d1e50c579b5fd"
     }
   },
-  "updated_at": "2026-12-31T15:18:59Z"
+  "updated_at": "2026-12-31T15:22:15Z"
 }
