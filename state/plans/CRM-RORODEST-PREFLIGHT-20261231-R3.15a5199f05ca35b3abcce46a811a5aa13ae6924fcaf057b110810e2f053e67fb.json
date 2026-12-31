@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-RORODEST-PREFLIGHT-20261231-R3.15a5199f05ca35b3abcce46a811a5aa13ae6924fcaf057b110810e2f053e67fb.json",
+  "autostart_ledger_sha256": "ad2b8718e4fc178a604fa0257f6ef494a8458472971e147530cd75c42942069c",
+  "autostart_source_commit": "42e582b09bd529231a50d69ae1782efcae3cde83",
+  "created_at": "2026-12-31T13:52:55Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52976159435",
+    "task_id": "CRM-RORODEST-PREFLIGHT-20261231-R3",
+    "task_sha256": "15a5199f05ca35b3abcce46a811a5aa13ae6924fcaf057b110810e2f053e67fb"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-8c2cea962f384f50-bba4179360eab177",
+  "request_path": "tasks/requests/CRM-RORODEST-PREFLIGHT-20261231-R3.json",
+  "resource_locks": [
+    "READ_ONLY:8c2cea962f384f50"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
