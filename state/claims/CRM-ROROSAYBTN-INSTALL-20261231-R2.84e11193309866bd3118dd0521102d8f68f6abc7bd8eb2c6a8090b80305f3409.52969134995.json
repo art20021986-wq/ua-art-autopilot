@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "404c850b5165e02250ccdc0f18673a6934333765a1005f26e074c53fc882d627",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T13:09:37Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2026-12-31T13:22:44Z",
+  "heartbeat_at": "2026-12-31T13:22:44Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "52969134995",
     "task_id": "CRM-ROROSAYBTN-INSTALL-20261231-R2",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 363.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 103.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 85.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-52969134995-84e11193309866bd",
   "production_transaction_path": "state/transactions/CRM-ROROSAYBTN-INSTALL-20261231-R2.84e11193309866bd3118dd0521102d8f68f6abc7bd8eb2c6a8090b80305f3409.52969134995.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-26c5f5ad6bec0f73-079335d85730f856",
   "receipt_path": "state/receipts/CRM-ROROSAYBTN-INSTALL-20261231-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "e0019cf3159350f1bf8e27d525ec438b63c2cb0f753a18674ca7630d0193c185",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-ROROSAYBTN-INSTALL-20261231-R2.json",
   "request_sha256": "84e11193309866bd3118dd0521102d8f68f6abc7bd8eb2c6a8090b80305f3409",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "7c278bd34673e064a253778d81319d796a22070c299945305450a997da4e218d",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_rorosay_001/test_deployment.py": "5cb14483f9a35b46ec1e6d6201dae6583840d6d9a1a0c5bbe6b1002f20e4c33b"
     }
   },
-  "updated_at": "2026-12-31T13:09:37Z"
+  "updated_at": "2026-12-31T13:22:44Z"
 }
