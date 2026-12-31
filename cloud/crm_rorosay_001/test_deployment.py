@@ -522,5 +522,71 @@ class TransportSlotTests(unittest.TestCase):
         self.assertEqual(resumed['n'], 2)
 
 
+class TransportRetryTests(unittest.TestCase):
+    """spawn() must survive a transient PA 5xx/timeout on the create POST (the roronotify R2/R3 failure), retrying
+    idempotently: adopt an already-created task instead of double-creating into the single always-on slot."""
+    def _no_sleep(self):
+        import deployment_transport as T
+        orig = T.time.sleep
+        T.time.sleep = lambda *a, **k: None
+        self.addCleanup(lambda: setattr(T.time, 'sleep', orig))
+
+    def test_transient_classifier(self):
+        self.assertTrue(API._transient(TransportError('HTTP_500:x')))
+        self.assertTrue(API._transient(TransportError('HTTP_503:x')))
+        self.assertTrue(API._transient(TransportError('NETWORK_ReadTimeout')))
+        self.assertFalse(API._transient(TransportError('HTTP_400:bad')))
+        self.assertFalse(API._transient(TransportError('TRIGGER_IDENTITY')))
+
+    def test_spawn_retries_transient_then_creates(self):
+        self._no_sleep()
+        api = API('dummy-token')
+        calls = {'post': 0}
+
+        def fake_json(method, endpoint, fields=None, allowed=(200,)):
+            if method == 'POST':
+                calls['post'] += 1
+                if calls['post'] == 1:
+                    raise TransportError('HTTP_503:busy')
+                return {'id': 88}
+            return []  # adopt check: nothing created yet
+
+        api.json = fake_json
+        self.assertEqual(api.spawn('cmd --run 5 --mode install', 'd', always_on=True), ('always_on', 88))
+        self.assertEqual(calls['post'], 2)
+
+    def test_spawn_adopts_task_created_despite_lost_response(self):
+        self._no_sleep()
+        api = API('dummy-token')
+        cmd = 'cmd --run 5 --mode install'
+        calls = {'post': 0}
+
+        def fake_json(method, endpoint, fields=None, allowed=(200,)):
+            if method == 'POST':
+                calls['post'] += 1
+                raise TransportError('HTTP_500:ReadTimeout')
+            return [{'id': BOT_ID, 'command': BOT_COMMAND}, {'id': 555, 'command': cmd}]
+
+        api.json = fake_json
+        self.assertEqual(api.spawn(cmd, 'd', always_on=True), ('always_on', 555))
+        self.assertEqual(calls['post'], 1)  # adopted after the lost POST, never double-created
+
+    def test_spawn_does_not_retry_non_transient(self):
+        self._no_sleep()
+        api = API('dummy-token')
+        calls = {'post': 0}
+
+        def fake_json(method, endpoint, fields=None, allowed=(200,)):
+            if method == 'POST':
+                calls['post'] += 1
+                raise TransportError('HTTP_400:bad')
+            return []
+
+        api.json = fake_json
+        with self.assertRaises(TransportError):
+            api.spawn('cmd --run 5 --mode install', 'd', always_on=True)
+        self.assertEqual(calls['post'], 1)
+
+
 if __name__ == '__main__':
     unittest.main()

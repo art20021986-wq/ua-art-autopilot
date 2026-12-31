@@ -69,6 +69,26 @@ class API:
         _, body = self.request(method, endpoint, data, 'application/x-www-form-urlencoded', allowed)
         return json.loads(body or b'{}')
 
+    @staticmethod
+    def _transient(error):
+        """A PythonAnywhere-side wobble safe to retry: a network timeout (NETWORK_*) or a 5xx gateway error (the always-on
+        API intermittently answers 500 by wrapping a ReadTimeout to its own backend). A single one on a non-idempotent
+        create POST is what stranded the live bot across the roronotify R1-R3 install runs."""
+        text = str(error)
+        return text.startswith('NETWORK_') or text[:8] in ('HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504')
+
+    def _created_task(self, endpoint, command):
+        """After a transient error on a create POST, the task may already exist (the write landed but the response was
+        lost). Return the id of a task on this endpoint whose command is EXACTLY this one — never the live bot — so a
+        retry adopts it instead of creating a second task into the account's single always-on slot. None if not yet."""
+        for task in self.json('GET', endpoint):
+            trigger_id = task.get('id')
+            if trigger_id == BOT_ID or type(trigger_id) is not int:
+                continue
+            if (task.get('command') or '') == command:
+                return trigger_id
+        return None
+
     def bot(self):
         value = self.json('GET', 'always_on/%d/' % BOT_ID)
         if value.get('id') != BOT_ID or value.get('command') != BOT_COMMAND:
@@ -133,18 +153,37 @@ class API:
         start latency otherwise times the apply out. always_on=False (preview/backup/verify) uses a scheduled task that
         does not touch the bot's slot. Returns (kind, trigger_id); despawn targets the matching endpoint."""
         if always_on:
-            trigger = self.json('POST', 'always_on/', {'command': command, 'description': description,
-                       'enabled': 'true'}, (200, 201, 202))
-            kind = 'always_on'
+            endpoint, kind = 'always_on/', 'always_on'
+            fields = {'command': command, 'description': description, 'enabled': 'true'}
         else:
             run_at = time.gmtime(time.time()+120)
-            trigger = self.json('POST', 'schedule/', {'command': command, 'description': description, 'enabled': 'true',
-                       'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}, (200, 201, 202))
-            kind = 'schedule'
-        trigger_id = trigger.get('id')
-        if type(trigger_id) is not int or trigger_id == BOT_ID:
-            raise TransportError('TRIGGER_IDENTITY')
-        return kind, trigger_id
+            endpoint, kind = 'schedule/', 'schedule'
+            fields = {'command': command, 'description': description, 'enabled': 'true',
+                      'interval': 'daily', 'hour': run_at.tm_hour, 'minute': run_at.tm_min}
+        # A transient PA 5xx/timeout on the create POST must NOT abort a CRITICAL apply (it stranded the bot in roronotify
+        # R1-R3). The POST is not retried blindly — a lost response may still have created the task — so each retry first
+        # adopts an already-created task with this exact command, else re-POSTs, bounded with backoff.
+        last = None
+        for attempt in range(5):
+            if attempt:
+                adopted = self._created_task(endpoint, command)
+                if adopted is not None:
+                    return kind, adopted
+            try:
+                trigger = self.json('POST', endpoint, fields, (200, 201, 202))
+                trigger_id = trigger.get('id')
+                if type(trigger_id) is not int or trigger_id == BOT_ID:
+                    raise TransportError('TRIGGER_IDENTITY')
+                return kind, trigger_id
+            except TransportError as error:
+                if not self._transient(error) or attempt == 4:
+                    adopted = self._created_task(endpoint, command)
+                    if adopted is not None:
+                        return kind, adopted
+                    raise
+                last = error
+                time.sleep(min(30, 3*2**attempt))
+        raise last
 
     def despawn(self, kind, trigger_id):
         endpoint = 'always_on' if kind == 'always_on' else 'schedule'
