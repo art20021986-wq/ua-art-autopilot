@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROSAYBTN-PREFLIGHT-20261231-R2.8b6ae172cb9d09acdfadcbde3cd3a11cad90d7785c9a8704bae2cd8ad262de92.json",
+  "autostart_ledger_sha256": "5976b263d1b5dbe6cee28b4a426ca6f312af0489045222a96d1cd574c65414fd",
+  "autostart_source_commit": "48a78c96ef3c5998815125aeca06ff2fbba05bec",
+  "created_at": "2026-12-31T12:52:13Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52967602938",
+    "task_id": "CRM-ROROSAYBTN-PREFLIGHT-20261231-R2",
+    "task_sha256": "8b6ae172cb9d09acdfadcbde3cd3a11cad90d7785c9a8704bae2cd8ad262de92"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "request_path": "tasks/requests/CRM-ROROSAYBTN-PREFLIGHT-20261231-R2.json",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
