@@ -1,0 +1,13 @@
+{
+  "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R1",
+  "run_id": "52932166246",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "Transient PythonAnywhere HTTP_500 ReadTimeout on the controller's FINAL bot resume set_bot(True) (deployment_transport line 91), after controller_production apply + smoke + webapp reload had already run. The reserved one-shot rollback then hit HTTP_409 'Cannot modify a task while it is in Stopping state' -> ExecutionContractError ROLLBACK_CONTROLLER_FAILED:1 -> system EMERGENCY_HALT. Not a code defect: candidate 21 tests + deployment 40 tests pass and the R1 read-only preview PASSED (web-only ua_logistics_web.py, before 516bf665 / after 7191cfb8, logistics.db present, pay_declared table intact - money untouched).",
+  "semantic_outcome": "UNRESOLVED_STRANDED_ROLLBACK",
+  "live_state_unverified": {
+    "note": "Rollback never confirmed: transaction left without a ROLLBACK receipt. Live ua_logistics_web.py is therefore UNVERIFIED (either the applied order_stage_notify build 7191cfb8, or rolled back to pre-install 516bf665). The Telegram bot was paused by the controller and the resume attempt timed out, so it may be left paused; the fresh install R2 confirms a running bot.",
+    "public_site_http": {"home": 200, "logistika_work": 200}
+  },
+  "action": "Lift the EMERGENCY_HALT and archive the stranded halt + install claim + preflight claim + transaction to state/halt_history/ so the scheduled watchdog cannot later complete a rollback that would revert a clean retry. Then re-run the SAME owner-approved change: fresh read-only preview R2 (reveals the true live module state + re-establishes before-sha), then CRITICAL install R2 (controller pause -> apply -> smoke -> reload -> confirmed bot resume), which also returns the bot to running. Backup, rollback, health checks and the transaction watchdog remain enabled; the package code that lands is unchanged.",
+  "owner_authorization": "owner's «Да, текст подходит. Название кнопки оставляю сообщить, удаляю сохранить дату и запускаю в работу.» in worker session_012KEXaZ48oBTfTsniEESg5n (2026-12-31), approving the per-stage «Сообщить» notify button + the Ukrainian client text + removing «Сохранить дату», and launching it to production - one «да» covers the task and its retries (owner rule 28.12)."
+}
