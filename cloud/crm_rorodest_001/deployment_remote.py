@@ -317,26 +317,23 @@ def notify_probe():
         out['orders_with_linked_chat'] = orders_linked
     except Exception as error:  # noqa: BLE001
         out['linkage_error'] = type(error).__name__ + ':' + str(error)[:160]
-    # Telegram-side READ-ONLY check: is the bot token valid (getMe) and is the bot still inside order #1's chat
-    # (getChat)? No message is sent. Reports ok/error description + chat type only — NO token, chat id or title.
+    # Telegram-side READ-ONLY check via the module's OWN _bot (real URL + token): does the token work (getMe) and is
+    # the bot still inside order #1's chat (getChat)? No message is sent. Reports only ok/error + a token SHAPE
+    # (length + has-colon) so a placeholder/empty token is distinguishable WITHOUT ever revealing the token.
     try:
-        import importlib, json as _json, urllib.request, urllib.parse
+        import importlib
         web = importlib.import_module('ua_logistics_web')
-
-        def _tg(method, params):
-            url = 'https://api.telegram.org/bot%s/%s' % (web.TOKEN, method)
-            data = urllib.parse.urlencode(params).encode('utf-8')
-            with urllib.request.urlopen(urllib.request.Request(url, data=data), timeout=20) as resp:
-                return _json.loads(resp.read().decode('utf-8', 'replace'))
-
-        me = _tg('getMe', {})
-        out['getMe_ok'] = bool(me.get('ok'))
-        out['getMe_bot'] = bool(me.get('result', {}).get('username')) if me.get('ok') else me.get('description', '')[:120]
+        tok = getattr(web, 'TOKEN', '') or ''
+        out['token_shape'] = {'len': len(tok), 'has_colon': ':' in tok}
+        try:
+            out['getMe_via_bot_ok'] = bool(web._bot('getMe', {}))
+        except Exception as error:  # noqa: BLE001
+            out['getMe_via_bot_error'] = type(error).__name__ + ':' + str(error)[:140]
         if order1_chat is not None:
-            gc = _tg('getChat', {'chat_id': str(order1_chat)})
-            out['order1_getChat_ok'] = bool(gc.get('ok'))
-            out['order1_chat_type'] = gc.get('result', {}).get('type') if gc.get('ok') else None
-            out['order1_getChat_error'] = None if gc.get('ok') else gc.get('description', '')[:160]
+            try:
+                out['order1_getChat_ok'] = bool(web._bot('getChat', {'chat_id': str(order1_chat)}))
+            except Exception as error:  # noqa: BLE001
+                out['order1_getChat_error'] = type(error).__name__ + ':' + str(error)[:160]
     except Exception as error:  # noqa: BLE001
         out['telegram_probe_error'] = type(error).__name__ + ':' + str(error)[:160]
     return out
