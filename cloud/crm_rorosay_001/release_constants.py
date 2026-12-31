@@ -4,6 +4,6 @@ notifies the client with that stage's photos/videos via the backend order_stage_
 «Сохранить дату» row. Page-only change; the stage's date still shows once set; nothing sends until the owner presses.
 Requires the CRM-RORONOTIFY-001 backend (order_stage_notify action) to be live first."""
 # One place for the task names: make_release.py writes the requests, the controller accepts only these.
-PREVIEW_TASK = 'CRM-ROROSAYBTN-PREFLIGHT-20261231-R1'
-INSTALL_TASK = 'CRM-ROROSAYBTN-INSTALL-20261231-R1'
+PREVIEW_TASK = 'CRM-ROROSAYBTN-PREFLIGHT-20261231-R2'
+INSTALL_TASK = 'CRM-ROROSAYBTN-INSTALL-20261231-R2'
 PACKAGE = 'cloud/crm_rorosay_001'

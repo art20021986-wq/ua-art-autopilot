@@ -126,7 +126,7 @@ def prepare(directory):
     # CRM/page snapshots are captured again under locks at the write boundary.
     plan = {'schema_version':'SAYBTN-INSTALL-1','files':files,
             'protected':protected,'crm_write':False,'site_write':True,
-            'site_scope':'CRM-ROROSAYBTN-001: only video/logistika_work.html changes — three surgical anchor-based edits (marker saybtn-v1) on the per-order Ro-Ro card: a green «🔔 Сообщить» button is added next to «Добавить фото/видео» (press → confirm → act order_stage_notify, which publishes the stage and notifies the client with that stage\'s media), and the manual «Сохранить дату» (osdrow) row is removed (the stage date still shows once published). The container route, 9 stages, date rows (stageupdf-v1/stagedatef-v1), add-media (stageadd-v1), route editor (routeui-v1), money (moneyui-v1 + payCard), documents (docsui-v1), declarer (declby-v1), two-folders split (deliv2-v1), route-type (routetype-v1), the Ro-Ro card marker (roro-order-v1) and the CRM shell stay unchanged; no server module, CRM/DB or bot change; bot paused and resumed, web app reloaded',
+            'site_scope':'CRM-ROROSAYBTN-002: only video/logistika_work.html changes — three surgical anchor-based edits (marker saybtn-v2) on the per-order Ro-Ro card: the per-stage 📅 Дата input is restored (prefilled with the stage date) and «Сообщить» now requires it — it reads the date, refuses when empty, and sends it to order_stage_notify as `at`, so the stage is published on the owner\'s chosen date. The saybtn-v1 button/handler, the «Куда · Украина» dest pills and city(), the container route, 9 stages, add-media (stageadd-v1), route editor (routeui-v1), money (moneyui-v1 + payCard), documents (docsui-v1), the Ro-Ro card marker (roro-order-v1) and the CRM shell stay unchanged; no server module, CRM/DB or bot change; bot paused and resumed, web app reloaded',
             'pending_requests_preserved':True}
     atomic(directory/'plan.json',canonical(plan))
     return plan
@@ -142,7 +142,9 @@ MARKS = {
     'saybtn_fn': 'function sayBtn(id,k){',
     'say_in_card': 'sayBtn(o.id,k)',
     'say_handler': 'el.closest("[data-say]")',
-    'notify_act': 'act("order_stage_notify",{id:+_sk[0],stage:+_sk[1]}',
+    'notify_act': 'act("order_stage_notify",{id:+_sk[0],stage:+_sk[1],at:_sdv}',
+    'datein_fn': 'function dateIn(id,k,val){',
+    'datein_in_card': 'dateIn(o.id,k,done)',
     'roroOrderBlock_fn': 'function roroOrderBlock(o,editable){',
     'osdrow_fn': 'function osdrow(id,k,val,ed){',
     'osd_handler': 'act("order_stage_date",{id:+_op[0],stage:+_op[1]',

@@ -350,40 +350,42 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'INPUT_HASH'):
             builder.build(source, dependencies)
 
-    def test_say_button_added(self):
-        """On the per-order Ro-Ro card, a green «Сообщить» button is added next to «Добавить фото/видео» (press → confirm
-        → act order_stage_notify, which publishes the stage and notifies the client) and the manual «Сохранить дату»
-        (osdrow) row is removed. The card marker roro-order-v1, the container route, 9-stage loop, money, documents, the
-        route editor and the CRM shell stay intact."""
+    def test_date_field_restored(self):
+        """saybtn-v2: the per-stage 📅 Дата input is restored to the Ro-Ro card, and «Сообщить» now REQUIRES it — it
+        reads the date, refuses when empty, and sends it to order_stage_notify as `at`. The existing saybtn-v1 button and
+        handler, the «Куда · Украина» dest pills / city(), the container route and the CRM shell stay intact."""
         import candidate_builder as builder
         live = (Path(controller.HERE)/'fixtures'/'logistika_work.html').read_text(encoding='utf-8')
-        self.assertIn('roro-order-v1', live)                                        # built on the installed Ro-Ro card
-        self.assertNotIn('saybtn-v1', live)                                         # not patched yet
+        self.assertIn('roro-order-v1', live)
+        self.assertIn('saybtn-v1', live)                                            # base already has the «Сообщить» button
+        self.assertNotIn('saybtn-v2', live)                                         # not date-patched yet
         built = builder.page(live)
-        self.assertEqual(built.count('/*saybtn-v1*/'), 2)                           # helper + click handler
-        self.assertEqual(built.count('function sayBtn(id,k){'), 1)                  # «Сообщить» button helper added
-        self.assertEqual(built.count('sayBtn(o.id,k)'), 1)                          # rendered in the card
-        self.assertEqual(built.count('el.closest("[data-say]")'), 1)               # click handler added
-        self.assertEqual(built.count('act("order_stage_notify",{id:+_sk[0],stage:+_sk[1]}'), 1)  # publish+notify action
-        self.assertIn('if(confirm("Сообщить клиенту?"))', built)                    # confirm before it sends
-        self.assertEqual(built.count("osdrow(o.id,k,done||''"), 0)                  # «Сохранить дату» row removed
-        self.assertEqual(built.count('addBtn("order="+o.id,k)'), 1)                 # «Добавить фото/видео» stays in card
-        self.assertEqual(built.count('/*roro-order-v1*/'), 4)                       # the Ro-Ro card itself is untouched
+        self.assertEqual(built.count('/*saybtn-v2*/'), 2)                           # dateIn helper + rewired handler
+        self.assertEqual(built.count('function dateIn(id,k,val){'), 1)              # date input helper added
+        self.assertEqual(built.count('dateIn(o.id,k,done)'), 1)                     # rendered in the card, prefilled
+        self.assertEqual(built.count('at:_sdv'), 1)                                 # «Сообщить» sends the chosen date
+        self.assertIn('Сначала укажите дату этапа', built)                          # date is mandatory
+        self.assertEqual(built.count('document.querySelector(\'[data-osdt="\'+_sk[0]'), 1)  # reads the date input
+        # saybtn-v1 button + handler preserved
+        self.assertEqual(built.count('/*saybtn-v1*/'), 2)
+        self.assertEqual(built.count('function sayBtn(id,k){'), 1)
+        self.assertEqual(built.count('sayBtn(o.id,k)'), 1)
+        self.assertEqual(built.count('order_stage_notify'), 1)
+        self.assertEqual(built.count('addBtn("order="+o.id,k)'), 1)                 # «Добавить фото/видео» stays
+        self.assertEqual(built.count('/*roro-order-v1*/'), 4)
         self.assertEqual(built.count('function roroOrderBlock(o,editable){'), 1)
-        self.assertEqual(built.count('if(o.route_type==="Ro-Ro"){h+=roroOrderBlock(o,true);'), 1)
-        self.assertEqual(built.count('else if(c){h+=stageBlock(c,true);}'), 1)      # container route still rendered
         self.assertEqual(built.count('for(var k=1;k<=9;k++)'), 1)                   # container 9-stage path intact
-        self.assertEqual(built.count('var osv=el.closest("[data-osdsave]");if(osv){'), 1)  # osdsave handler kept (inert)
-        # stage #2 relabel: «Прибытие · <порт>» -> «<порт> · Выезд из порта, доставка в Одессу» (order card + container)
+        self.assertEqual(built.count('var osv=el.closest("[data-osdsave]");if(osv){'), 1)  # osdsave handler kept
+        # the «Куда · Украина» dest pills and city() are intentionally NOT changed here
+        self.assertEqual(built.count('rpills(o.id,"dest",[["odesa","Одесса"],["kyiv","Киев"]])'), 1)
+        self.assertEqual(built.count('function city(d){return d==="kyiv"?"Киев":"Одесса";}'), 1)
+        # stage #2 wording from saybtn-v1 is still there
         self.assertEqual(built.count('+" · Выезд из порта, доставка в Одессу"'), 2)
-        self.assertNotIn('[3,"Прибытие · "+(o.europort', built)                      # old order-card stage-2 label gone
-        self.assertNotIn('"2. Прибытие · "+(_o.europort', built)                     # old container stage-2 label gone
         for keep in ('stageopen-v1', 'roroundo-v1', 'roro-stages-v1', 'stageupdf-v1', 'stagedatef-v1', 'stageadd-v1',
                      'declby-v1', 'photoui-v1', 'deliv2-v1', 'routetype-v1', 'ordcard-v1', 'moneyui-v1',
                      'function payCard(o)', 'docsui-v1', 'function docList(o)', 'routeui-v1', 'function routeEditor(o)',
-                     'clients-live-v1', '/api/logistics', 'sitebtn-v1', '← На сайт',
-                     'function stageBlock(', 'function addBtn(', 'function osdrow(id,k,val,ed){',
-                     'function city(d){return d==='):
+                     'clients-live-v1', '/api/logistics', 'sitebtn-v1', 'saybtn-v1',
+                     'function stageBlock(', 'function addBtn(', 'function osdrow(id,k,val,ed){'):
             self.assertIn(keep, built)
 
     def test_built_script_parses_as_javascript(self):
