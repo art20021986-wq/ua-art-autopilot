@@ -7,6 +7,17 @@
   "created_at": "2026-12-31T04:14:52Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-31T04:34:27Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 52899418879",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "cf6519fea8ed2fef"
+    }
+  ],
   "heartbeat_at": "2026-12-31T04:14:52Z",
   "heartbeat_sequence": 0,
   "identity": {
@@ -31,6 +42,6 @@
   "source_commit": "ef898d73edd2f84c764c1d31045d0649447b4dc4",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-31T04:14:52Z"
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "updated_at": "2026-12-31T04:34:27Z"
 }
