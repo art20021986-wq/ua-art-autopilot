@@ -7,21 +7,23 @@
   "created_at": "2026-12-31T12:52:13Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T12:52:13Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2026-12-31T12:57:54Z",
+  "heartbeat_at": "2026-12-31T12:57:54Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "52967602938",
     "task_id": "CRM-ROROSAYBTN-PREFLIGHT-20261231-R2",
     "task_sha256": "8b6ae172cb9d09acdfadcbde3cd3a11cad90d7785c9a8704bae2cd8ad262de92"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-ROROSAYBTN-PREFLIGHT-20261231-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "1956997df18653ea9d9c060e4bbbd4e854309caea9ae9a15a52a163ac1572311",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-ROROSAYBTN-PREFLIGHT-20261231-R2.json",
   "request_sha256": "8b6ae172cb9d09acdfadcbde3cd3a11cad90d7785c9a8704bae2cd8ad262de92",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "ab14cfece33993754744a4191a2c416bc3a221f0",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 93081239552,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.934
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2026-12-31T12:52:13Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "7c278bd34673e064a253778d81319d796a22070c299945305450a997da4e218d",
+    "file_sha256": {
+      "cloud/crm_rorosay_001/candidate_builder.py": "0d0992a699f1536d9532146bb188df374c0c4f86f9c478a6cb788f1371fe7c8e",
+      "cloud/crm_rorosay_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_rorosay_001/deployment_bootstrap.py": "f8179aa242de41ee004d098426faf6aa6d3382b07ea3fcfd442a89dd4f8505ed",
+      "cloud/crm_rorosay_001/deployment_remote.py": "ecee813777ac4e020547d789d2b856515b3571b96e395ddcd236164a037ff83a",
+      "cloud/crm_rorosay_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_rorosay_001/deployment_transport.py": "2c8594498ae680fd86598c8b7457a269800d85c7c97057c95c2cbc6c0e5859cd",
+      "cloud/crm_rorosay_001/make_release.py": "5984621f7c00065e5782a4307e051d9addfc39c2f50bd73ce7eb0aae7de77b7a",
+      "cloud/crm_rorosay_001/release_constants.py": "ec71e04eaba3d5ad414ab16203556171db84ed68c25fe96d28fc47e6a2283891",
+      "cloud/crm_rorosay_001/test_deployment.py": "5cb14483f9a35b46ec1e6d6201dae6583840d6d9a1a0c5bbe6b1002f20e4c33b"
+    }
+  },
+  "updated_at": "2026-12-31T12:57:54Z"
 }
