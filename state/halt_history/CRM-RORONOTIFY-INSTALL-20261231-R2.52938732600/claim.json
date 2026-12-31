@@ -1,0 +1,109 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-RORONOTIFY-INSTALL-20261231-R2.0ca5ab5c85618796c4b23931df3782b5a6bf98f3852407d29a38e990949b95bd.json",
+  "autostart_ledger_sha256": "ab37c34c51d6b54bb39dbe2a591ac98b5ef2451ab5403268487ec7cca98b9b17",
+  "autostart_source_commit": "f0a2ef95aec5e1146ed562bd8684303f5e426160",
+  "created_at": "2026-12-31T09:24:18Z",
+  "critical_gate_evidence_sha256": "b30332dd62e66bc0744c51249063954cdabd1a5ef10f10bf9c68e644f6e97fb1",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "STOP_AFTER_VERIFIED_ROLLBACK",
+      "at": "2026-12-31T09:41:46Z",
+      "class": "UNKNOWN",
+      "message": "CRITICAL Production failed; inspect GitHub Actions run 52938732600",
+      "retries_remaining": 1,
+      "retry_allowed": false,
+      "signature": "a2bfe9c0577203db"
+    }
+  ],
+  "heartbeat_at": "2026-12-31T09:29:50Z",
+  "heartbeat_sequence": 7,
+  "identity": {
+    "run_id": "52938732600",
+    "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R2",
+    "task_sha256": "0ca5ab5c85618796c4b23931df3782b5a6bf98f3852407d29a38e990949b95bd"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 112.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 38.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 68.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-52938732600-0ca5ab5c85618796",
+  "production_transaction_path": "state/transactions/CRM-RORONOTIFY-INSTALL-20261231-R2.0ca5ab5c85618796c4b23931df3782b5a6bf98f3852407d29a38e990949b95bd.52938732600.json",
+  "production_transaction_status": "ROLLED_BACK",
+  "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
+  "receipt_path": "state/receipts/CRM-RORONOTIFY-INSTALL-20261231-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-RORONOTIFY-INSTALL-20261231-R2.json",
+  "request_sha256": "0ca5ab5c85618796c4b23931df3782b5a6bf98f3852407d29a38e990949b95bd",
+  "resource_locks": [
+    "PATH_SCOPE:d19f2e8511488d07"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a8b9ee38cf77745bf00da7771113dc0c1eeead6d",
+  "storage_preflight": {
+    "age_seconds": 531.373,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-RORONOTIFY-INSTALL-20261231-R2.json",
+    "evidence_sha256": "e4e92baa6fa7ffb827e2872361343b30519dc5e469f65da40462f713063861d4",
+    "free_bytes": 15288356352,
+    "heavy": true,
+    "measured_at": "2026-12-31T09:17:16.339398+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 56.318981851428575
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "ROLLED_BACK",
+  "trusted_package": {
+    "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+    "file_sha256": {
+      "cloud/crm_roronotify_001/candidate_builder.py": "4cafde0e6bbfa52aa3d0715a357a6036bb13fde3aadecd3209970ac5431b1dc8",
+      "cloud/crm_roronotify_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_roronotify_001/deployment_bootstrap.py": "9ee14125d8ac889596846ae305d04bdfd83fe4ae2fc82dee8e0df87bbb9c44fd",
+      "cloud/crm_roronotify_001/deployment_controller.py": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+      "cloud/crm_roronotify_001/deployment_remote.py": "84219cca70c6f99202e9af201fb3f3863c477042d6b22ba9dbd813e3bebad57b",
+      "cloud/crm_roronotify_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_roronotify_001/deployment_transport.py": "9efdd9314a7a48c2aae8384274fb8d137522bdfd2d2a312a4c3e05b273eff078",
+      "cloud/crm_roronotify_001/make_release.py": "d4f6f77eae6d0c639201169dcc2abccef9637a9d716b409ff5678df27898e44f",
+      "cloud/crm_roronotify_001/release_constants.py": "47f80e1d619609c0707f467ef3d8a82e6d90f0a526c8086730699bbffce165b4",
+      "cloud/crm_roronotify_001/test_candidate.py": "38343d68d6e53763b89a5ac7badb4655d971bbbc362bb7eef0d17065e103fd2c",
+      "cloud/crm_roronotify_001/test_deployment.py": "c5eaaf1bdee8a31dc2a6741a1a4b1e62c20df27998f2d820eed05adc15ce60df"
+    }
+  },
+  "updated_at": "2026-12-31T09:41:46Z"
+}

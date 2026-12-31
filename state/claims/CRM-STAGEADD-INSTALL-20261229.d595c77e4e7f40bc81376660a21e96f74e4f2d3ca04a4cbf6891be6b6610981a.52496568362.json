@@ -1,0 +1,127 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-STAGEADD-INSTALL-20261229.d595c77e4e7f40bc81376660a21e96f74e4f2d3ca04a4cbf6891be6b6610981a.json",
+  "autostart_ledger_sha256": "13228a51d27a9cc781588aa7406e02cd90af61e19cb73910c8e04079abcdc9dd",
+  "autostart_source_commit": "94062ee4d5f022a0ca03ed7b488ba5ad604731dd",
+  "created_at": "2026-12-29T10:03:32Z",
+  "critical_gate_evidence_sha256": "b2c4aaf144126c28581a66f3a57b7f54924a218ba3065e00b4524f26ec328f81",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-29T10:22:06Z",
+  "heartbeat_at": "2026-12-29T10:22:06Z",
+  "heartbeat_sequence": 9,
+  "identity": {
+    "run_id": "52496568362",
+    "task_id": "CRM-STAGEADD-INSTALL-20261229",
+    "task_sha256": "d595c77e4e7f40bc81376660a21e96f74e4f2d3ca04a4cbf6891be6b6610981a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 481.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 62.3,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 106.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 98.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 105.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 102.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-52496568362-d595c77e4e7f40bc",
+  "production_transaction_path": "state/transactions/CRM-STAGEADD-INSTALL-20261229.d595c77e4e7f40bc81376660a21e96f74e4f2d3ca04a4cbf6891be6b6610981a.52496568362.json",
+  "production_transaction_status": "FINISHED",
+  "queue_key": "path_scope-c91f3d680eafeaf5-749452cbc9016e1c",
+  "receipt_path": "state/receipts/CRM-STAGEADD-INSTALL-20261229.json",
+  "receipt_sha256": "94ee1490b76f07a01bc27d529d9410f26fe3592461b99630f47449154c334565",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CRM-STAGEADD-INSTALL-20261229.json",
+  "request_sha256": "d595c77e4e7f40bc81376660a21e96f74e4f2d3ca04a4cbf6891be6b6610981a",
+  "resource_locks": [
+    "PATH_SCOPE:c91f3d680eafeaf5"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a369be3f9e7f8ff8d063683a133aa09157dc41b9",
+  "storage_preflight": {
+    "age_seconds": 498.143,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-STAGEADD-INSTALL-20261229.json",
+    "evidence_sha256": "fca1fd558800066c17f4ca0e40609175a488868315ef32dd3fc2c530539a0934",
+    "free_bytes": 13016391168,
+    "heavy": true,
+    "measured_at": "2026-12-29T09:57:10.632953+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 62.81031094857143
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "9e000ecaa7afcf8efeb62eafd922611dff17ffbf6ee36dbcdbc6444538de8af5",
+    "file_sha256": {
+      "cloud/crm_stageadd_001/candidate_builder.py": "2697ca312dffc72a18be32311e82883afaa37479c0dd6c0a44f83e39f7044f28",
+      "cloud/crm_stageadd_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_stageadd_001/deployment_bootstrap.py": "bb8bbd581851045b4ed71cc37e8a37039ef19f63982d708304b487bbf2a2e54f",
+      "cloud/crm_stageadd_001/deployment_remote.py": "b7d9b3584341e43969a951f633c2bf74f813a303aac42d9b1af871a1061c05a9",
+      "cloud/crm_stageadd_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_stageadd_001/deployment_transport.py": "a3f763af1bf24589c3197c294b0661b216243d76cf86b014b6281efd9bda170e",
+      "cloud/crm_stageadd_001/make_release.py": "51cdd23f577ac41d99196c491b5ebe4c516034f7276d7b8d3894ffddfd8edbe6",
+      "cloud/crm_stageadd_001/release_constants.py": "f6c516e67c7ebf625c972aa565dedebeb50d3d4d81b6964f113c9265f89bab37",
+      "cloud/crm_stageadd_001/test_deployment.py": "0dc983fa9098dc715cc23fca98e22998842f28da5e1e8b25fe394e85d45e74b7"
+    }
+  },
+  "updated_at": "2026-12-29T10:22:06Z"
+}

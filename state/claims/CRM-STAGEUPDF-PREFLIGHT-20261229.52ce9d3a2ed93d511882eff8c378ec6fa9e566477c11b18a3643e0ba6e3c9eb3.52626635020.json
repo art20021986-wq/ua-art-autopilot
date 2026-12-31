@@ -1,0 +1,61 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-STAGEUPDF-PREFLIGHT-20261229.52ce9d3a2ed93d511882eff8c378ec6fa9e566477c11b18a3643e0ba6e3c9eb3.json",
+  "autostart_ledger_sha256": "9bdf56315794df28d0d78c2184f481b3011e65584ff0eaff5fcdbe5d4581c8b4",
+  "autostart_source_commit": "be2981420f78c09cd541044c4706b01db14b8c22",
+  "created_at": "2026-12-29T22:25:15Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "finished_at": "2026-12-29T22:30:10Z",
+  "heartbeat_at": "2026-12-29T22:30:10Z",
+  "heartbeat_sequence": 5,
+  "identity": {
+    "run_id": "52626635020",
+    "task_id": "CRM-STAGEUPDF-PREFLIGHT-20261229",
+    "task_sha256": "52ce9d3a2ed93d511882eff8c378ec6fa9e566477c11b18a3643e0ba6e3c9eb3"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-STAGEUPDF-PREFLIGHT-20261229.json",
+  "receipt_sha256": "c374f6c738d6feb330cf8eea63a02a48b4ef6c8a8dfd01e509af112d10ec22fb",
+  "receipt_validation_status": "PASS",
+  "request_path": "tasks/requests/CRM-STAGEUPDF-PREFLIGHT-20261229.json",
+  "request_sha256": "52ce9d3a2ed93d511882eff8c378ec6fa9e566477c11b18a3643e0ba6e3c9eb3",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "4ff58fa5a5b44754e43a6c9c6d2567787098ac1e",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89433161728,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.288
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "STANDARD",
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "10a684d4a09466cc68ca1999b586acec4f8bf1d7a2121eb16362fc915eb3e60b",
+    "file_sha256": {
+      "cloud/crm_stageupdf_001/candidate_builder.py": "28ab72db34bae796ddc97dd210acdd64348b4177ab29f5bc26503523e2d2a967",
+      "cloud/crm_stageupdf_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_stageupdf_001/deployment_bootstrap.py": "dec4a9151df448859e9810931e8ddd71ebce87ff5b3555afba3883452dfc4807",
+      "cloud/crm_stageupdf_001/deployment_remote.py": "750f6dbf240c5fefa905648727058224899b27d089bb485b38a84fe2844ad55d",
+      "cloud/crm_stageupdf_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_stageupdf_001/deployment_transport.py": "51e337bf7958bb16b8fbb73f290a39ea7b67772128eababc7691b6ac2f53aa3c",
+      "cloud/crm_stageupdf_001/make_release.py": "49bce4e1ddd52c0a1af95769fc41a8cba39defa7af91fa50d1cb683515dbae13",
+      "cloud/crm_stageupdf_001/release_constants.py": "8d962f9081d424007db202eca9f39a70389454a09dcc15df66b0191dc9020cf5",
+      "cloud/crm_stageupdf_001/test_deployment.py": "6a7938b5479b038a94fe39739855913ff5557cebe1f74dea9f1e51cf8635c9e3"
+    }
+  },
+  "updated_at": "2026-12-29T22:30:10Z"
+}

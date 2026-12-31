@@ -1,0 +1,13 @@
+{
+  "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R2",
+  "run_id": "52938732600",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "Second consecutive transient PythonAnywhere HTTP_500 ReadTimeout, this time on the controller's spawn of the install worker (POST always_on/, host 10.0.5.4:8000) BEFORE anything was applied -> CONTROLLER_FAILED:1. The reserved one-shot rollback completed cleanly this time (rollback performed true). PA's always_on management API is intermittently timing out today (same class as R1). Not a code defect: fresh read-only preview R2 PASSED (live ua_logistics_web.py in the pre-install before-state 516bf665, patchable, logistics.db present, pay_declared table intact).",
+  "semantic_outcome": "CLEAN_ROLLBACK_NO_CHANGE",
+  "live_state_verified": {
+    "note": "R2 rollback performed true and R2 read-only preview confirmed the live module is the pre-install before-state 516bf665 (unchanged). The client Telegram bot may still be paused from the R1 attempt (R1 resume timed out); the fresh install R3 ends with a confirmed running bot.",
+    "public_site_http": {"home": 200, "logistika_work": 200}
+  },
+  "action": "Lift the EMERGENCY_HALT and archive the R2 halt + install claim + preflight claim + transaction to state/halt_history/ so the watchdog cannot act on them. Then re-run the SAME owner-approved change: fresh read-only preview R3, then CRITICAL install R3 (controller pause -> apply -> smoke -> reload -> confirmed bot resume), which also returns the bot to running. Backup, rollback, health checks and the transaction watchdog remain enabled; the package code that lands is unchanged. Precedent: CRM-ROROPERORDER install succeeded on retry after the same PA transient (run 52917333437).",
+  "owner_authorization": "owner's «Да, текст подходит. Название кнопки оставляю сообщить, удаляю сохранить дату и запускаю в работу.» in worker session_012KEXaZ48oBTfTsniEESg5n (2026-12-31) - one «да» covers the task and its retries (owner rule 28.12)."
+}

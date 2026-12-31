@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T07:08:24Z",
+  "created_at": "2026-12-29T07:06:18Z",
+  "expires_at": "2026-12-29T08:56:18Z",
+  "launch_path": "tasks/launch/AUTO-CRM-SERVER-INSTALL-20261229-20261229T070618Z.json",
+  "launch_sha256": "ccefc10af46176ca5c67e2fd58a17465c25317ad291c95c33aba3dff5ae4a7b7",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-server-install-20261229-20261229t070618z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-server-install-20261229-20261229t070618z.json",
+  "nonce_reservation_sha256": "1b6afa0903754551072e21a1e7101c9c46e4db6e2fa60ff109714d81c02e3a40",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-SERVER-INSTALL-20261229.production.json",
+  "production_approval_sha256": "e6614d5bdabded22d5ad75ca4c45d4cc73e611268625bfdf596fa94fe1997e7b",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-SERVER-INSTALL-20261229.json",
+  "request_sha256": "0740fcce5b6daad7002599abfc23c456227b3b12abbafa3defb43955e4cd7f1f",
+  "request_subject_sha256": "898eb53e857654acfca7fdfec65d5bc7c191d0fa3dd105d11c42c6731d875ba4",
+  "run_id": "52469948604",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "171ded559cd605923b79d4f249c0e2255823d829",
+  "status": "CONSUMED",
+  "task_id": "CRM-SERVER-INSTALL-20261229"
+}

@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-31T08:34:43Z",
+  "created_at": "2026-12-31T08:32:26Z",
+  "expires_at": "2026-12-31T10:22:26Z",
+  "launch_path": "tasks/launch/AUTO-CRM-RORONOTIFY-INSTALL-20261231-R1-20261231T083226Z.json",
+  "launch_sha256": "b3fb3e35aa7682d13f81d79e9c0cc7ef6b47999a32b9f6311ec38f6c8212f829",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-roronotify-install-20261231-r1-20261231t083226z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-roronotify-install-20261231-r1-20261231t083226z.json",
+  "nonce_reservation_sha256": "e5af0b59b29e8bf9c28c17e0ccc6bba059ac4c13a575bf4a18f9f2ecd6b89fd3",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-RORONOTIFY-INSTALL-20261231-R1.production.json",
+  "production_approval_sha256": "ef65e4905d5a5c544e8c50bcafbf0858e5fa070f903f271289d9f072cffd1fff",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-RORONOTIFY-INSTALL-20261231-R1.json",
+  "request_sha256": "24969ef1a4e9d9f100f77dc033ffda2d4c40241be211b309dfc8980ffe83b227",
+  "request_subject_sha256": "ac3758bf38a3cae7dafab29b69f643dbc12e523d7b4c3bbf2dbb70cc8acd1f83",
+  "run_id": "52932166246",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "e1cf24739886b59fbfe671f7e6b8b573e722914d",
+  "status": "CONSUMED",
+  "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R1"
+}

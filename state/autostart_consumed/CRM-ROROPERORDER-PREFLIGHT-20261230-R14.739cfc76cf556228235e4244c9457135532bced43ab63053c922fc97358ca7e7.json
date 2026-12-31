@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-30T18:05:09Z",
+  "created_at": "2026-12-30T18:03:39Z",
+  "expires_at": "2026-12-30T19:53:39Z",
+  "launch_path": "tasks/launch/AUTO-CRM-ROROPERORDER-PREFLIGHT-20261230-R14-20261230T180339Z.json",
+  "launch_sha256": "b17cfb7df31f5da79c5afd59d3dd8db64f0b22032ac89af41caac72549d1a652",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-roroperorder-preflight-20261230-r14-20261230t180339z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-roroperorder-preflight-20261230-r14-20261230t180339z.json",
+  "nonce_reservation_sha256": "829c72acd9499b50933890f9f8d0f852900479fec2992884b2467b6b011779c4",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRM-ROROPERORDER-PREFLIGHT-20261230-R14.json",
+  "request_sha256": "739cfc76cf556228235e4244c9457135532bced43ab63053c922fc97358ca7e7",
+  "request_subject_sha256": "",
+  "run_id": "52808828742",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "55a6187dc9da519b28c2b698bcfe54a254e3b406",
+  "status": "CONSUMED",
+  "task_id": "CRM-ROROPERORDER-PREFLIGHT-20261230-R14"
+}

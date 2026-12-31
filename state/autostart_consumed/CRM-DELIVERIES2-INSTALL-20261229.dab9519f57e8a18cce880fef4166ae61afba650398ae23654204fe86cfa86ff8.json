@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T03:44:06Z",
+  "created_at": "2026-12-29T03:42:48Z",
+  "expires_at": "2026-12-29T05:32:48Z",
+  "launch_path": "tasks/launch/AUTO-CRM-DELIVERIES2-INSTALL-20261229-20261229T034248Z.json",
+  "launch_sha256": "644a94a14c0efe3882156acc62c78f72e78f1e3680bb38daf828888f711c9bae",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-deliveries2-install-20261229-20261229t034248z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-deliveries2-install-20261229-20261229t034248z.json",
+  "nonce_reservation_sha256": "e46b69bae90ac2e25d0f9c5981043c53ebec56b39b0eab10ae69e0e1e4c151ba",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-DELIVERIES2-INSTALL-20261229.production.json",
+  "production_approval_sha256": "e1836476c4ae55789b7ac81f77cca955bb149c6886a42f6f71de8a818edb985a",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-DELIVERIES2-INSTALL-20261229.json",
+  "request_sha256": "dab9519f57e8a18cce880fef4166ae61afba650398ae23654204fe86cfa86ff8",
+  "request_subject_sha256": "507b738e15233cc1fe4a1585d326616f22979115a09a48022f6c6a4901ebd0b6",
+  "run_id": "52443091588",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "64999da8972544930831cc7deff003177ace0be0",
+  "status": "CONSUMED",
+  "task_id": "CRM-DELIVERIES2-INSTALL-20261229"
+}

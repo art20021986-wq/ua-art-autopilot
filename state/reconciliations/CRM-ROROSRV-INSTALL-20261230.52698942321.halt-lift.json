@@ -1,0 +1,13 @@
+{
+  "task_id": "CRM-ROROSRV-INSTALL-20261230",
+  "run_id": "52698942321",
+  "prepared_by": "session_012KEXaZ48oBTfTsniEESg5n",
+  "failure_root_cause": "NETWORK_TimeoutError (transient PythonAnywhere network). The apply + verify PASSED (controller_production status PASS at 07:09:08); the controller's final bot resume set_bot(True) timed out (deployment_transport line 91) at 07:13:56. The one-shot rollback then ALSO hit NETWORK_TimeoutError -> ExecutionContractError ROLLBACK_CONTROLLER_FAILED:1 -> system EMERGENCY_HALT. Not a code defect: both local suites passed and the R2 read-only preview PASSED (both modules patchable, before 9d9e210b / 8411515f).",
+  "semantic_outcome": "UNRESOLVED_STRANDED_ROLLBACK",
+  "live_state_unverified": {
+    "note": "Rollback never confirmed: transaction left ROLLING_BACK, no ROLLBACK receipt written. Live modules therefore UNVERIFIED (either the applied new build c379eee8 / 516bf665, or rolled back to pre-install 9d9e210b / 8411515f). The Telegram bot was paused by the controller and both resume attempts timed out, so it may be left paused.",
+    "public_site_http": {"home": 200, "index": 200, "logistika_work": 200}
+  },
+  "action": "Lift the EMERGENCY_HALT and archive the stranded halt + claim + ROLLING_BACK transaction to state/halt_history/ so the scheduled watchdog cannot later complete a rollback that would revert a clean retry. Then re-run the SAME owner-approved change: fresh read-only preview R3 (reveals the true live module state + re-establishes before-sha), then CRITICAL install R2 (controller pause -> apply -> verify incl. money invariant -> reload -> confirmed bot resume), which also returns the bot to running. Backup, rollback, health checks and the transaction watchdog remain enabled; the package code that lands is unchanged.",
+  "owner_authorization": "owner's direct «Да делай» in worker session_012KEXaZ48oBTfTsniEESg5n (2026-12-30), approving Картинка 14 (per-order Ro-Ro stages, no container) and its install — one «да» covers the task and its retries (owner rule 28.12)."
+}

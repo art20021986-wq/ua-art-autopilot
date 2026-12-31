@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROPERORDER-INSTALL-20261230-R28.a9fedf67b59092fd445286916e148a2d2b2869c4fa891f01052bf3745493a1ac.json",
+  "autostart_ledger_sha256": "f7193f85936532250517f04d2ef5541f2be7aba4e0a1972a71beb1a743284827",
+  "autostart_source_commit": "5df9e02cc9744d5e62bb161132f49123ba6a5470",
+  "created_at": "2026-12-31T06:41:24Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52917333437",
+    "task_id": "CRM-ROROPERORDER-INSTALL-20261230-R28",
+    "task_sha256": "a9fedf67b59092fd445286916e148a2d2b2869c4fa891f01052bf3745493a1ac"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-98cce6bc2110dea0-01011e7a5cd97aad",
+  "request_path": "tasks/requests/CRM-ROROPERORDER-INSTALL-20261230-R28.json",
+  "resource_locks": [
+    "PATH_SCOPE:98cce6bc2110dea0"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

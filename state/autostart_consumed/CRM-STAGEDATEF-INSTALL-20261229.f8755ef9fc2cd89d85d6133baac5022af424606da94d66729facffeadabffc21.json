@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-29T16:31:46Z",
+  "created_at": "2026-12-29T16:29:48Z",
+  "expires_at": "2026-12-29T18:19:48Z",
+  "launch_path": "tasks/launch/AUTO-CRM-STAGEDATEF-INSTALL-20261229-20261229T162948Z.json",
+  "launch_sha256": "70ff7a31719dc003d7818ceae1ca46c1aa40dc38dffa4b59a2a2d5ea504dc862",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-stagedatef-install-20261229-20261229t162948z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-stagedatef-install-20261229-20261229t162948z.json",
+  "nonce_reservation_sha256": "cd5448c711a868f9a3bb40d0d8b950e3a37c2876b76440d39fd3b38011621971",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-STAGEDATEF-INSTALL-20261229.production.json",
+  "production_approval_sha256": "59caf25e87638ad3a2854cd08e2b5750d52d74eae4dac5e3358213a9b10b52cc",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-STAGEDATEF-INSTALL-20261229.json",
+  "request_sha256": "f8755ef9fc2cd89d85d6133baac5022af424606da94d66729facffeadabffc21",
+  "request_subject_sha256": "dd91e0316c2f68d3b7be9f81836b8ebe6ceb7382c6012f324995f4cbbb90044b",
+  "run_id": "52564261356",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "ca6554c52da1de2995590c6499c84ee87092da19",
+  "status": "CONSUMED",
+  "task_id": "CRM-STAGEDATEF-INSTALL-20261229"
+}

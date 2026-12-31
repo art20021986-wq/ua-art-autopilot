@@ -1,0 +1,47 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LOGISTSRC-20261230-R2.1e43bf572253b8cd336995682d5294c8da9547d4645e6a95679762f1c02b0cc5.json",
+  "autostart_ledger_sha256": "12d5e053f0a76bf41ed191099b0ed32adce2187a745ea445252101227e1dbf0d",
+  "autostart_source_commit": "03f327a0d08021f8aa4de4ef8c1a9ed8256e1bd8",
+  "created_at": "2026-12-30T08:23:56Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-30T08:25:34Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 52710714405",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "e0f330f23fcbcf62"
+    }
+  ],
+  "heartbeat_at": "2026-12-30T08:23:56Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52710714405",
+    "task_id": "LOGISTSRC-20261230-R2",
+    "task_sha256": "1e43bf572253b8cd336995682d5294c8da9547d4645e6a95679762f1c02b0cc5"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-25bbb4f09f752e5b-e6af96ec302e9d79",
+  "receipt_path": "state/receipts/LOGISTSRC-20261230-R2.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/LOGISTSRC-20261230-R2.json",
+  "request_sha256": "1e43bf572253b8cd336995682d5294c8da9547d4645e6a95679762f1c02b0cc5",
+  "resource_locks": [
+    "READ_ONLY:25bbb4f09f752e5b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "a875e43fa7f2bbffd5b68f226f9519d46cc0d6e8",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "updated_at": "2026-12-30T08:25:34Z"
+}

@@ -1,0 +1,47 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROPERORDER-PREFLIGHT-20261230-R22.0912ca4ae6f227507ae1640be01ee6d6736f8dff046d8909ba62d3666adb3176.json",
+  "autostart_ledger_sha256": "89c31a509b43bc4262d9636c6ec574957b155fd25d79670bedebc9bbc44ff4ed",
+  "autostart_source_commit": "1dc8c31d0f0c289d4a3856ae1dd85051efb6a087",
+  "created_at": "2026-12-31T04:14:52Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-31T04:34:27Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 52899418879",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "cf6519fea8ed2fef"
+    }
+  ],
+  "heartbeat_at": "2026-12-31T04:14:52Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52899418879",
+    "task_id": "CRM-ROROPERORDER-PREFLIGHT-20261230-R22",
+    "task_sha256": "0912ca4ae6f227507ae1640be01ee6d6736f8dff046d8909ba62d3666adb3176"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "crm_db-4f274cdbaba2da1a",
+  "receipt_path": "state/receipts/CRM-ROROPERORDER-PREFLIGHT-20261230-R22.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-ROROPERORDER-PREFLIGHT-20261230-R22.json",
+  "request_sha256": "0912ca4ae6f227507ae1640be01ee6d6736f8dff046d8909ba62d3666adb3176",
+  "resource_locks": [
+    "CRM_DB"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "ef898d73edd2f84c764c1d31045d0649447b4dc4",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "updated_at": "2026-12-31T04:34:27Z"
+}

@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-PHOTOUI-INSTALL-20261229.4f5cfddfbcba8665b784ab1e620b51fbf7237452ab2563dffa10419dec70c4d8.json",
+  "autostart_ledger_sha256": "42d45207368c115149c134e7868bc41d35c428c468e9a4db8839222db1ee6f2a",
+  "autostart_source_commit": "b74565ffb1a3aea84a0b7370020d38fc08d54013",
+  "created_at": "2026-12-29T06:20:48Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "52463092104",
+    "task_id": "CRM-PHOTOUI-INSTALL-20261229",
+    "task_sha256": "4f5cfddfbcba8665b784ab1e620b51fbf7237452ab2563dffa10419dec70c4d8"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": true,
+  "queue_key": "path_scope-30df11a4aef5c514-f4604df17eceec6f",
+  "request_path": "tasks/requests/CRM-PHOTOUI-INSTALL-20261229.json",
+  "resource_locks": [
+    "PATH_SCOPE:30df11a4aef5c514"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "CRITICAL",
+  "task_execution_status": "CLAIMED"
+}

@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2026-12-30T04:37:25Z",
+  "created_at": "2026-12-30T04:35:31Z",
+  "expires_at": "2026-12-30T06:25:31Z",
+  "launch_path": "tasks/launch/AUTO-CRM-ROROUNDO-INSTALL-20261229-20261230T043531Z.json",
+  "launch_sha256": "8f74817e9d267877d88d26687268d3d24b83bb23ef78b5628671e07eb17e4d0b",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-roroundo-install-20261229-20261230t043531z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-roroundo-install-20261229-20261230t043531z.json",
+  "nonce_reservation_sha256": "efcd54172db3a1059058431114833fbd77018ac15c186887b8bd9b9af570ba11",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-ROROUNDO-INSTALL-20261229.production.json",
+  "production_approval_sha256": "8c341d45c0e8d6069fa13791b62867d0faac077df8b154d50067ceb36821df62",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-ROROUNDO-INSTALL-20261229.json",
+  "request_sha256": "c0c45e6955dcff6b0b6349b74030ea93a7262405930528e950289b9bb2f7420a",
+  "request_subject_sha256": "3ecea2b0d16f232f8798d1cabb196d5995ae740a15f32249f6fdef4806797b98",
+  "run_id": "52680155146",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "3f620f2836afae0b161408225adad2799c6fc889",
+  "status": "CONSUMED",
+  "task_id": "CRM-ROROUNDO-INSTALL-20261229"
+}

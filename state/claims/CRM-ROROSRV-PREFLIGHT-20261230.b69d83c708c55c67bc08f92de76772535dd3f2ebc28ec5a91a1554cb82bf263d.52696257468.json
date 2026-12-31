@@ -1,0 +1,47 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-ROROSRV-PREFLIGHT-20261230.b69d83c708c55c67bc08f92de76772535dd3f2ebc28ec5a91a1554cb82bf263d.json",
+  "autostart_ledger_sha256": "ed310493b793d459e70199680b55767a4ebda719ca886698effcd5592eaebf6f",
+  "autostart_source_commit": "3783f9694471e3c4c9e034a9e7ab14b41a5a55cf",
+  "created_at": "2026-12-30T06:41:33Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "failure_history": [
+    {
+      "action": "CLASSIFY_ROOT_CAUSE",
+      "at": "2026-12-30T06:43:49Z",
+      "class": "UNKNOWN",
+      "message": "STANDARD isolated execution/persistence failed or rejected Production; inspect GitHub Actions run 52696257468",
+      "retries_remaining": 3,
+      "retry_allowed": false,
+      "signature": "a181c74a4343f449"
+    }
+  ],
+  "heartbeat_at": "2026-12-30T06:41:33Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "52696257468",
+    "task_id": "CRM-ROROSRV-PREFLIGHT-20261230",
+    "task_sha256": "b69d83c708c55c67bc08f92de76772535dd3f2ebc28ec5a91a1554cb82bf263d"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "read_only-4faedeaad7a9cf1b-53234cf678f9e764",
+  "receipt_path": "state/receipts/CRM-ROROSRV-PREFLIGHT-20261230.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-ROROSRV-PREFLIGHT-20261230.json",
+  "request_sha256": "b69d83c708c55c67bc08f92de76772535dd3f2ebc28ec5a91a1554cb82bf263d",
+  "resource_locks": [
+    "READ_ONLY:4faedeaad7a9cf1b"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "1495d62c3a854b781ef0f383232a6ec202a60f08",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "BLOCKED_ROOT_CAUSE",
+  "updated_at": "2026-12-30T06:43:49Z"
+}
