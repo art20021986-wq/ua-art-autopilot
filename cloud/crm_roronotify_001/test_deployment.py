@@ -282,6 +282,144 @@ def test_controller_resume_only_when_known_good():
     assert resumed['n'] == 2
 
 
+def _no_sleep():
+    """Patch module sleep to no-op for the retry tests; returns a restore callable."""
+    orig = T.time.sleep
+    T.time.sleep = lambda *a, **k: None
+    return lambda: setattr(T.time, 'sleep', orig)
+
+
+def test_set_bot_retries_a_stopping_409_then_succeeds():
+    # R1 regression: a lone HTTP_409 "Stopping" on the resume PATCH must be retried, not stranded into a HALT.
+    api = T.API('dummy-token')
+    states = iter([
+        {'id': T.BOT_ID, 'command': T.BOT_COMMAND, 'enabled': False, 'state': 'stopping'},  # observed
+        {'id': T.BOT_ID, 'command': T.BOT_COMMAND, 'enabled': False, 'state': 'stopping'},  # re-read after 409
+        {'id': T.BOT_ID, 'command': T.BOT_COMMAND, 'enabled': True, 'state': 'running'},     # poll -> running
+    ])
+    api.bot = lambda: next(states)
+    patches = {'n': 0}
+
+    def fake_json(method, endpoint, fields=None, allowed=(200,)):
+        assert method == 'PATCH'
+        patches['n'] += 1
+        if patches['n'] == 1:
+            raise T.TransportError('HTTP_409:?"detail":"Cannot modify a task while it is in \'Stopping\' state"?')
+        return {}
+
+    api.json = fake_json
+    restore = _no_sleep()
+    try:
+        out = api.set_bot(True)
+    finally:
+        restore()
+    assert out['enabled'] is True and out['state'] == 'running'
+    assert patches['n'] == 2  # first PATCH 409, retried once, then stuck
+
+
+def test_set_bot_retries_a_transient_500_then_succeeds():
+    # R2/R3-family regression on the pause/resume PATCH path: a 500 (ReadTimeout) is retried, not raised.
+    api = T.API('dummy-token')
+    states = iter([
+        {'id': T.BOT_ID, 'command': T.BOT_COMMAND, 'enabled': True, 'state': 'running'},   # observed (target False)
+        {'id': T.BOT_ID, 'command': T.BOT_COMMAND, 'enabled': True, 'state': 'running'},    # re-read after 500
+        {'id': T.BOT_ID, 'command': T.BOT_COMMAND, 'enabled': False, 'state': 'stopped'},   # poll -> stopped
+    ])
+    api.bot = lambda: next(states)
+    patches = {'n': 0}
+
+    def fake_json(method, endpoint, fields=None, allowed=(200,)):
+        patches['n'] += 1
+        if patches['n'] == 1:
+            raise T.TransportError('HTTP_500:?"detail":"Requests returned exception: ReadTimeout')
+        return {}
+
+    api.json = fake_json
+    restore = _no_sleep()
+    try:
+        out = api.set_bot(False)
+    finally:
+        restore()
+    assert out['enabled'] is False
+    assert patches['n'] == 2
+
+
+def test_spawn_retries_a_transient_5xx_then_creates():
+    # R2/R3 regression: a 503 on the create POST is retried (nothing created yet) and the next POST succeeds.
+    api = T.API('dummy-token')
+    calls = {'post': 0}
+
+    def fake_request(method, endpoint, data=None, content_type=None, allowed=(200,)):
+        calls['post'] += 1
+        if calls['post'] == 1:
+            raise T.TransportError('HTTP_503:busy')
+        return 201, b'{"id": 88}'
+
+    api.request = fake_request
+    api.json = lambda method, endpoint, fields=None, allowed=(200,): []  # adopt check: not created yet
+    restore = _no_sleep()
+    try:
+        kind, tid = api.spawn('python3.10 boot --run 5 --mode install', 'desc', always_on=True)
+    finally:
+        restore()
+    assert (kind, tid) == ('always_on', 88)
+    assert calls['post'] == 2
+
+
+def test_spawn_adopts_a_task_created_despite_a_lost_response():
+    # R2/R3 regression + idempotency: the create POST landed server-side but the response was lost (500/timeout). The
+    # retry must ADOPT the existing task (match by exact command, never the bot), NOT create a second one.
+    api = T.API('dummy-token')
+    cmd = 'python3.10 boot --run 5 --mode install'
+    calls = {'post': 0}
+
+    def fake_request(method, endpoint, data=None, content_type=None, allowed=(200,)):
+        calls['post'] += 1
+        raise T.TransportError('HTTP_500:?"detail":"Requests returned exception: ReadTimeout')
+
+    def fake_json(method, endpoint, fields=None, allowed=(200,)):
+        return [{'id': T.BOT_ID, 'command': T.BOT_COMMAND},  # the live bot is never adopted
+                {'id': 555, 'command': cmd}]                 # the task the lost POST actually created
+
+    api.request = fake_request
+    api.json = fake_json
+    restore = _no_sleep()
+    try:
+        kind, tid = api.spawn(cmd, 'desc', always_on=True)
+    finally:
+        restore()
+    assert (kind, tid) == ('always_on', 555)
+    assert calls['post'] == 1  # adopted after the first lost POST, never double-created
+
+
+def test_spawn_does_not_retry_a_non_transient_error():
+    # A real client error (e.g. 400) must fail fast, not spin the retry loop.
+    api = T.API('dummy-token')
+    calls = {'post': 0}
+
+    def fake_request(method, endpoint, data=None, content_type=None, allowed=(200,)):
+        calls['post'] += 1
+        raise T.TransportError('HTTP_400:bad request')
+
+    api.request = fake_request
+    api.json = lambda method, endpoint, fields=None, allowed=(200,): []  # nothing to adopt
+    try:
+        api.spawn('cmd --run 5 --mode install', 'desc', always_on=True)
+        assert False, 'expected the non-transient error to propagate'
+    except T.TransportError as e:
+        assert 'HTTP_400' in str(e)
+    assert calls['post'] == 1  # no retry on a non-transient error
+
+
+def test_transient_classifier_is_strict():
+    assert T.API._transient(T.TransportError('HTTP_500:x'))
+    assert T.API._transient(T.TransportError('HTTP_503:x'))
+    assert T.API._transient(T.TransportError('NETWORK_ReadTimeout'))
+    assert not T.API._transient(T.TransportError('HTTP_409:Stopping'))  # handled separately, not as generic transient
+    assert not T.API._transient(T.TransportError('HTTP_400:bad'))
+    assert not T.API._transient(T.TransportError('BOT_IDENTITY'))
+
+
 if __name__ == '__main__':
     _tests = [v for k, v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
     _failed = []

@@ -4,7 +4,9 @@ On the per-order Ro-Ro card (roroOrderBlock) add a green «🔔 Сообщить
 (after a confirm) calls the backend action order_stage_notify, which publishes the stage (sets its date) AND notifies the
 client with that stage's photos/videos. The manual «Сохранить дату» row (osdrow call) is REMOVED — the stage's date now
 appears once it is published via «Сообщить» (the existing done-date «sd» line). Nothing sends until the owner presses.
-Three surgical anchor-based edits (marker saybtn-v1); the built inline JS is node --check'd. The container route,
+Also renames the Ro-Ro stage #2 label from «Прибытие · <порт>» to «<порт> · Выезд из порта, доставка в Одессу»
+(owner 2026-12-31), on both the per-order card and the container view, keeping the europort variable.
+Five surgical anchor-based edits (marker saybtn-v1); the built inline JS is node --check'd. The container route,
 money, documents, route editor and the CRM shell are untouched. Requires the CRM-RORONOTIFY-001 backend
 (web action order_stage_notify + client text kind rorostage) to be live first.
 """
@@ -45,7 +47,16 @@ _E3_NEW = ('var _say=el.closest("[data-say]");if(_say){var _sk=_say.getAttribute
            '\u0421\u043e\u043e\u0431\u0449\u0435\u043d\u043e \u043a\u043b\u0438\u0435\u043d\u0442\u0443");}return;}/*saybtn-v1*/'
            'var osv=el.closest("[data-osdsave]");if(osv){')
 
-EDITS = ((_E1_OLD, _E1_NEW), (_E2_OLD, _E2_NEW), (_E3_OLD, _E3_NEW))
+# EDIT 4 — per-order Ro-Ro card, stage #2 label: «Прибытие · <порт>» -> «<порт> · Выезд из порта, доставка в Одессу»
+# (owner 2026-12-31). The europort variable is kept, so Варна renders exactly the approved text.
+_E4_OLD = '[3,"Прибытие · "+(o.europort||"порт ЕС")]'
+_E4_NEW = '[3,(o.europort||"порт ЕС")+" · Выезд из порта, доставка в Одессу"]'
+
+# EDIT 5 — container Ro-Ro view: same stage #2 label, kept consistent with the order card
+_E5_OLD = '"2. Прибытие · "+(_o.europort||"порт ЕС")'
+_E5_NEW = '"2. "+(_o.europort||"порт ЕС")+" · Выезд из порта, доставка в Одессу"'
+
+EDITS = ((_E1_OLD, _E1_NEW), (_E2_OLD, _E2_NEW), (_E3_OLD, _E3_NEW), (_E4_OLD, _E4_NEW), (_E5_OLD, _E5_NEW))
 
 
 def _sha(data):
@@ -75,6 +86,9 @@ def page(live):
         'stageblock_kept': out.count('function stageBlock(c,editable){') == 1,
         'container_loop_kept': out.count('for(var k=1;k<=9;k++)') == 1,
         'osd_handler_kept': out.count('var osv=el.closest("[data-osdsave]");if(osv){') == 1,
+        'stage2_newtext': out.count('+" · Выезд из порта, доставка в Одессу"') == 2,
+        'stage2_order_old_gone': out.count('[3,"Прибытие · "+(o.europort') == 0,
+        'stage2_cont_old_gone': out.count('"2. Прибытие · "+(_o.europort') == 0,
     }
     for m in _KEEP:
         checks['keep_' + m] = out.count(m) == live.count(m) and live.count(m) >= 1

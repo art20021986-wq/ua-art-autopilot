@@ -6,6 +6,6 @@ message + that stage's photos/videos through the existing _event/telegram path, 
 (kind 'rorostage'). ua_logistics.py (store) is untouched and byte-protected. No payments logic change. Governed cycle:
 backup (web module + logistics.db byte snapshot) -> bot pause -> apply -> verify (money invariant) -> reload -> bot resume.
 """
-PREVIEW_TASK = 'CRM-RORONOTIFY-PREFLIGHT-20261231-R3'
-INSTALL_TASK = 'CRM-RORONOTIFY-INSTALL-20261231-R3'
+PREVIEW_TASK = 'CRM-RORONOTIFY-PREFLIGHT-20261231-R4'
+INSTALL_TASK = 'CRM-RORONOTIFY-INSTALL-20261231-R4'
 PACKAGE = 'cloud/crm_roronotify_001'

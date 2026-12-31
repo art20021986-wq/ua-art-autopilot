@@ -1,0 +1,98 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-RORONOTIFY-INSTALL-20261231-R4.d71ce606df9dd96636d4f6ad894b08f51163368a1cdcd99270bfba686c2bd02a.json",
+  "autostart_ledger_sha256": "1ab6f783cf61169fee1c9e54166db758882ee8b9c4a9d0cf0a2ece6988286928",
+  "autostart_source_commit": "4d682df703a93d7b825e54d30972368c155b0fee",
+  "created_at": "2026-12-31T11:27:05Z",
+  "critical_gate_evidence_sha256": "237887b4436fc481239e87a7437d717ac40fb586721a436808adf601e5ed43ed",
+  "critical_gate_status": "PASS_PRODUCTION",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2026-12-31T11:29:04Z",
+  "heartbeat_sequence": 6,
+  "identity": {
+    "run_id": "52955861647",
+    "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R4",
+    "task_sha256": "d71ce606df9dd96636d4f6ad894b08f51163368a1cdcd99270bfba686c2bd02a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PASS",
+  "post_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 306.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 287.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 271.1,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
+  "production_required": true,
+  "production_transaction_id": "tx-52955861647-d71ce606df9dd966",
+  "production_transaction_path": "state/transactions/CRM-RORONOTIFY-INSTALL-20261231-R4.d71ce606df9dd96636d4f6ad894b08f51163368a1cdcd99270bfba686c2bd02a.52955861647.json",
+  "production_transaction_status": "PREPARING",
+  "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
+  "receipt_path": "state/receipts/CRM-RORONOTIFY-INSTALL-20261231-R4.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/CRM-RORONOTIFY-INSTALL-20261231-R4.json",
+  "request_sha256": "d71ce606df9dd96636d4f6ad894b08f51163368a1cdcd99270bfba686c2bd02a",
+  "resource_locks": [
+    "PATH_SCOPE:d19f2e8511488d07"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "13b1c6fe0b045a24740c8a3f9de070bda1f63f38",
+  "storage_preflight": {
+    "age_seconds": 587.695,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-RORONOTIFY-INSTALL-20261231-R4.json",
+    "evidence_sha256": "8e704e19476c6b0f42959bb92abedc7d73f86378702825f670067bf30dca9598",
+    "free_bytes": 15253925376,
+    "heavy": true,
+    "measured_at": "2026-12-31T11:19:14.098331+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 56.41735606857143
+  },
+  "storage_preflight_status": "PASS",
+  "task_class": "CRITICAL",
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+    "file_sha256": {
+      "cloud/crm_roronotify_001/candidate_builder.py": "4cafde0e6bbfa52aa3d0715a357a6036bb13fde3aadecd3209970ac5431b1dc8",
+      "cloud/crm_roronotify_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_roronotify_001/deployment_bootstrap.py": "9ee14125d8ac889596846ae305d04bdfd83fe4ae2fc82dee8e0df87bbb9c44fd",
+      "cloud/crm_roronotify_001/deployment_controller.py": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+      "cloud/crm_roronotify_001/deployment_remote.py": "84219cca70c6f99202e9af201fb3f3863c477042d6b22ba9dbd813e3bebad57b",
+      "cloud/crm_roronotify_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_roronotify_001/deployment_transport.py": "fc9f8d3004fa70b0073cdcfbd5826c98725a31433d1fc9d8f9dcfa679314dd05",
+      "cloud/crm_roronotify_001/make_release.py": "d4f6f77eae6d0c639201169dcc2abccef9637a9d716b409ff5678df27898e44f",
+      "cloud/crm_roronotify_001/release_constants.py": "2b3c02a2ec44a6929c9f4ac1f7238417df3929803f8f3da5ddb183cbf587b3a9",
+      "cloud/crm_roronotify_001/test_candidate.py": "38343d68d6e53763b89a5ac7badb4655d971bbbc362bb7eef0d17065e103fd2c",
+      "cloud/crm_roronotify_001/test_deployment.py": "01a13931eec58b26e6e5627e5e6e8ef300ccc157e6d720a62f4ac26a9b3a6f6d"
+    }
+  },
+  "updated_at": "2026-12-31T11:29:04Z"
+}

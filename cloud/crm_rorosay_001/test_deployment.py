@@ -374,6 +374,10 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(built.count('else if(c){h+=stageBlock(c,true);}'), 1)      # container route still rendered
         self.assertEqual(built.count('for(var k=1;k<=9;k++)'), 1)                   # container 9-stage path intact
         self.assertEqual(built.count('var osv=el.closest("[data-osdsave]");if(osv){'), 1)  # osdsave handler kept (inert)
+        # stage #2 relabel: «Прибытие · <порт>» -> «<порт> · Выезд из порта, доставка в Одессу» (order card + container)
+        self.assertEqual(built.count('+" · Выезд из порта, доставка в Одессу"'), 2)
+        self.assertNotIn('[3,"Прибытие · "+(o.europort', built)                      # old order-card stage-2 label gone
+        self.assertNotIn('"2. Прибытие · "+(_o.europort', built)                     # old container stage-2 label gone
         for keep in ('stageopen-v1', 'roroundo-v1', 'roro-stages-v1', 'stageupdf-v1', 'stagedatef-v1', 'stageadd-v1',
                      'declby-v1', 'photoui-v1', 'deliv2-v1', 'routetype-v1', 'ordcard-v1', 'moneyui-v1',
                      'function payCard(o)', 'docsui-v1', 'function docList(o)', 'routeui-v1', 'function routeEditor(o)',
