@@ -38,6 +38,9 @@ def test_web_transform_adds_labels_and_route_attribution():
     assert out.count("_by = _full_name(user) or by") == 1
     # client text appends who changed it + date/time
     assert out.count("Змінив: %s, %s.") == 1
+    # «Сообщить» (stage notify) now carries + shows WHO notified
+    assert out.count("'by_name': (_full_name(user) or by)}") == 1
+    assert out.count("Повідомив: %s.") == 1
     # the notify feature stays intact (this release is additive on top of it)
     assert out.count("if action == 'order_stage_notify':  # roro-say-v1") == 1
     assert out.count("if kind == 'rorostage':  # roro-say-v1") == 1

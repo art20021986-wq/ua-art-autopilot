@@ -289,9 +289,37 @@ def prepare(directory):
     return plan
 
 
+def notify_probe():
+    """READ-ONLY delivery-readiness probe (preview only): why does «Сообщить»/route notify not reach Telegram? Reports
+    ONLY counts and booleans — NO phone numbers or chat ids leave the host (owner data policy). Mirrors the web's
+    _chat(phone): a client receives only if contact_of(phone) resolves a logistics_group/chat_id."""
+    try:
+        import importlib
+        store = importlib.import_module('ua_logistics')
+        alerts = importlib.import_module('ua_lot_alerts')
+        ids = [o['id'] for o in store.staff_view()['orders']]
+        linked_chats = len(alerts.linked())
+        contacts_total = len(alerts.contacts())
+        orders_linked = 0
+        order1 = {'contact_exists': None, 'chat_linked': None}
+        for oid in ids:
+            phone = store.order(oid).get('phone')
+            contact = alerts.contact_of(phone) if phone else None
+            chat = (contact.get('logistics_group') or contact.get('chat_id')) if contact else None
+            if chat is not None:
+                orders_linked += 1
+            if oid == 1:
+                order1 = {'contact_exists': bool(contact), 'chat_linked': chat is not None}
+        return {'bot_contacts_total': contacts_total, 'bot_linked_chats': linked_chats,
+                'orders_total': len(ids), 'orders_with_linked_chat': orders_linked, 'order1': order1}
+    except Exception as error:  # noqa: BLE001
+        return {'error': type(error).__name__ + ':' + str(error)[:160]}
+
+
 def smoke(directory):
     """Preview proof, writing NOTHING: confirm BOTH live modules are patchable on throwaway shadows (each marker lands
-    exactly once, each still compiles), and report before/after shas and the current logistics.db schema state."""
+    exactly once, each still compiles), report before/after shas, the current logistics.db schema state, and a read-only
+    notification delivery-readiness probe (counts/booleans only — no client data)."""
     sources = live_sources()
     patched = patched_all(sources)
     out = {'modules': {}, 'logistics_db_present': LOGDB.exists()}
@@ -317,6 +345,7 @@ def smoke(directory):
         out['pay_declared_table_exists'] = 'pay_declared' in tables
     except Exception as error:
         out['schema_probe_error'] = type(error).__name__ + ':' + str(error)[:100]
+    out['notify_probe'] = notify_probe()  # read-only: why Telegram notifications may not be reaching clients
     if not ok:
         raise DeploymentError('SMOKE_FAILED:' + json.dumps({n: v['patchable'] for n, v in out['modules'].items()}))
     return out

@@ -69,6 +69,16 @@ _W_EDITS = (
      "    if kind == 'route':  # rorodest-v1\n"
      "        return '🧭 %s — маршрут оновлено: %s.\\nЗмінив: %s, %s.' "
      "% (args['car'], args['route_line'], args.get('by_name', 'менеджер'), args.get('at', ''))"),
+    # 4. «Сообщить» (stage notify): carry WHO notified into the stage event args
+    ("        _event(order, 'rorostage', {'stage': stage}, _stage_media(order=order['id'], stage=stage), send=send)",
+     "        _event(order, 'rorostage', {'stage': stage, 'by_name': (_full_name(user) or by)}, "
+     "_stage_media(order=order['id'], stage=stage), send=send)  # rorodest-v1"),
+    # 5. client stage text: append who notified
+    ("        return '⛴ %s · %s → %s — етап «%s» виконано. Фото і відео — нижче та в кабінеті.' "
+     "% (args['car'], args['origin_uk'], DEST_UK[args['dest']], _nm.get(args['stage'], 'етап'))",
+     "        return '⛴ %s · %s → %s — етап «%s» виконано.\\nПовідомив: %s.\\nФото і відео — нижче та в кабінеті.' "
+     "% (args['car'], args['origin_uk'], DEST_UK[args['dest']], _nm.get(args['stage'], 'етап'), "
+     "args.get('by_name', 'менеджер'))"),
 )
 
 
@@ -93,6 +103,9 @@ _WEB_CHECKS = {
     'dest_uk_terminal_vinnytsia': ("'terminal_vinnytsia': 'Митний термінал Вінниця'", 1),
     'route_records_who_when': ("{'route_line': line, 'by_name': _by, 'at': _at}", 1),
     'route_text_who': ("Змінив: %s, %s.", 1),
+    # «Сообщить» stage notify now also carries + shows WHO notified
+    'stage_notify_who': ("{'stage': stage, 'by_name': (_full_name(user) or by)}", 1),
+    'stage_text_who': ("Повідомив: %s.", 1),
     # the notify feature (roro-say-v1) must stay intact — this release is additive on top of it
     'notify_kept': ("if action == 'order_stage_notify':  # roro-say-v1", 1),
     'rorostage_kept': ("if kind == 'rorostage':  # roro-say-v1", 1),

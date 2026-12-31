@@ -168,6 +168,9 @@ def test_server_markers_and_scope():
     assert web_out.count("'terminal_vinnytsia': 'Митний термінал Вінниця'") == 1
     assert web_out.count("{'route_line': line, 'by_name': _by, 'at': _at}") == 1
     assert web_out.count("Змінив: %s, %s.") == 1
+    # «Сообщить» stage notify also shows who notified
+    assert web_out.count("'by_name': (_full_name(user) or by)}") == 1
+    assert web_out.count("Повідомив: %s.") == 1
     # the route action is still inside staff_action — clients cannot change the route
     assert "def staff_action(action, data, user, send=None):" in web_out
     assert web_out.count("if action == 'order_stage_notify':  # roro-say-v1") == 1  # notify feature kept
