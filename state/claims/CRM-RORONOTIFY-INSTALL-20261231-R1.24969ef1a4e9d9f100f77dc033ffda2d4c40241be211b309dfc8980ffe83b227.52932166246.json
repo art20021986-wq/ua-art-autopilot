@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "2f434f77f549151bca6591530a891dcd330f6f602848a328b23d9f212261bb28",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2026-12-31T08:38:33Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2026-12-31T08:41:57Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "52932166246",
     "task_id": "CRM-RORONOTIFY-INSTALL-20261231-R1",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-52932166246-24969ef1a4e9d9f1",
   "production_transaction_path": "state/transactions/CRM-RORONOTIFY-INSTALL-20261231-R1.24969ef1a4e9d9f100f77dc033ffda2d4c40241be211b309dfc8980ffe83b227.52932166246.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-RORONOTIFY-INSTALL-20261231-R1.json",
   "receipt_validation_status": "PENDING",
@@ -94,5 +94,5 @@
       "cloud/crm_roronotify_001/test_deployment.py": "c5eaaf1bdee8a31dc2a6741a1a4b1e62c20df27998f2d820eed05adc15ce60df"
     }
   },
-  "updated_at": "2026-12-31T08:38:33Z"
+  "updated_at": "2026-12-31T08:41:57Z"
 }
