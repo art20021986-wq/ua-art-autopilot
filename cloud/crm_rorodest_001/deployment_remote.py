@@ -289,41 +289,12 @@ def prepare(directory):
     return plan
 
 
-def audit_probe(sources):
-    """READ-ONLY post-install audit (preview only): report what the LIVE installed modules actually contain — the store
-    DESTS tuple, the web DEST_UK labels, and the presence of the route-change attribution («Змінив: хто, коли») and the
-    who-notified line («Повідомив: хто»). Config / UI labels only — NO client data leaves the host."""
-    out = {}
-    try:
-        import importlib
-        store = importlib.import_module('ua_logistics')
-        out['store_DESTS'] = list(store.DESTS)
-    except Exception as error:  # noqa: BLE001
-        out['store_error'] = type(error).__name__ + ':' + str(error)[:140]
-    try:
-        import importlib
-        web = importlib.import_module('ua_logistics_web')
-        out['web_DEST_UK'] = dict(web.DEST_UK)
-    except Exception as error:  # noqa: BLE001
-        out['web_error'] = type(error).__name__ + ':' + str(error)[:140]
-    web_src = sources.get('ua_logistics_web.py', b'').decode('utf-8', 'replace')
-    out['web_route_attribution_zminiv'] = web_src.count('Змінив:')
-    out['web_who_notified_povidomiv'] = web_src.count('Повідомив:')
-    out['web_route_records_by_name'] = web_src.count("'by_name'")
-    return out
-
-
 def smoke(directory):
     """Preview proof, writing NOTHING: confirm BOTH live modules are patchable on throwaway shadows (each marker lands
-    exactly once, each still compiles), report before/after shas, and the current logistics.db schema state. After the
-    release is installed the modules already carry the markers — then this reports a read-only post-install audit instead."""
+    exactly once, each still compiles), report before/after shas, and the current logistics.db schema state."""
     sources = live_sources()
-    out = {'modules': {}, 'logistics_db_present': LOGDB.exists()}
-    out['audit'] = audit_probe(sources)
-    out['already_installed'] = all(MARKERS[name].encode('utf-8') in sources[name] for name in MODULES)
-    if out['already_installed']:
-        return out
     patched = patched_all(sources)
+    out = {'modules': {}, 'logistics_db_present': LOGDB.exists()}
     ok = True
     for name in MODULES:
         compile(patched[name], name, 'exec')
