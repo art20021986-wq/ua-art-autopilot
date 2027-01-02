@@ -7,21 +7,23 @@
   "created_at": "2027-01-02T06:39:06Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T06:39:06Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2027-01-02T06:43:51Z",
+  "heartbeat_at": "2027-01-02T06:43:51Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "53261031053",
     "task_id": "LEAD-DESK-ERR-20270102-R2",
     "task_sha256": "58657f0ad00a5b03925d05aa7eab4513b2b2ba7b7dfe70c7541eaca830f733ce"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-78639d4e371e23da-b59e48512698defe",
   "receipt_path": "state/receipts/LEAD-DESK-ERR-20270102-R2.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "2cfd912d8a8370dcc941c9b2cc58b9fbd0b996d472c888ac9cc06c054fb10070",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/LEAD-DESK-ERR-20270102-R2.json",
   "request_sha256": "58657f0ad00a5b03925d05aa7eab4513b2b2ba7b7dfe70c7541eaca830f733ce",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "c2ab8ad6e5d1933bc21f3eaf48022a0b04c9e93d",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89108529152,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 16777216,
+    "status": "PASS",
+    "usage_percent": 42.497
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2027-01-02T06:39:06Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "0d13dcf4cd089722a96c7692813bb1b248c35dd71bf3ecd44f660b3696df4018",
+    "file_sha256": {
+      "cloud/lead_desk_err_001/bootstrap.py": "24b317fe6d7b443c7c20947d74217cad57b261eabddba8af346080b1f2007e60",
+      "cloud/lead_desk_err_001/make_request.py": "5c8c60c4af9d36b2db7f1d95cd00a4dca0f7cb367f2656e03aba55bd780fe45f",
+      "cloud/lead_desk_err_001/source_remote.py": "263634486001649a3d4ad7f09bbbd9d107ee615bc4a86d2f1c3164cd57b10f1a",
+      "cloud/lead_desk_err_001/test_lead_desk_err.py": "66cb36ea18d48c801d4d385a770146a1cb917383abbf663a24fe438d4374dd63",
+      "cloud/lead_desk_err_001/transport.py": "56b015f398934129ebba9130b3abd51717bed05d61e6c82a2de1005be2e2e76e"
+    }
+  },
+  "updated_at": "2027-01-02T06:43:51Z"
 }

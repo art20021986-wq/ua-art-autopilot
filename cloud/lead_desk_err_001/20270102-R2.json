@@ -1,0 +1,89 @@
+{
+  "bad_rows": [],
+  "logs": [
+    {
+      "hits": 10,
+      "modified": "2027-01-02T06:41:07.941000+00:00",
+      "path": "/var/log/alwayson-log-266084.log",
+      "tail": "an  2 06:20:49 <n>-01-02 06:20:49,586 INFO ua_bot_profile: оформление CRM-бота: без изменений\nJan  2 06:20:50 <n>-01-02 06:20:50,304 INFO ua_bot_profile: оформление клиентского бота: без изменений\nJan  2 06:20:55 <n>-01-02 06:20:55,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:20:55 <n>-01-02 06:20:55,064 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:20:55 <n>-01-02 06:20:55,065 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:22:09 <n>-01-02 06:22:09,204 INFO apscheduler.scheduler: Removed job 48b<n>c5bc<n>aa3edb6d<n>\nJan  2 06:22:11 <n>-01-02 06:22:11,657 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:22:11 <n>-01-02 06:22:11,657 ERROR root: Ошибка при обработке обновления:\nJan  2 06:22:11 Traceback (most recent call last):\nJan  2 06:22:11   File \"<text>\", line <n>, in process_update\nJan  2 06:22:11     await coroutine\nJan  2 06:22:11   File \"<text>\", line 159, in handle_update\nJan  2 06:22:11     return await self.callback(update, context)\nJan  2 06:22:11   File \"<text>\", line 116, in callback\nJan  2 06:22:11     screen = await asyncio.to_thread(self.screen, action, rest)\nJan  2 06:22:11   File \"<text>\", line 25, in to_thread\nJan  2 06:22:11     return await loop.run_in_executor(None, func_call)\nJan  2 06:22:11   File \"<text>\", line 58, in run\nJan  2 06:22:11     result = self.fn(*self.args, **self.kwargs)\nJan  2 06:22:11   File \"<text>\", line 59, in screen\nJan  2 06:22:11     return view.list_view(key, self.sources.all(), self.store.all(), self.clock(), self.store.track_from())\nJan  2 06:22:11   File \"<text>\", line 99, in all\nJan  2 06:22:11     rows, before = self.repository.list_requests(before=before)\nJan  2 06:22:11   File \"<text>\", line 143, in list_requests\nJan  2 06:22:11     return self._run(fetch)\nJan  2 06:22:11   File \"<text>\", line 57, in _run\nJan  2 06:22:11     raise StorageUnavailable('<text>') from None\nJan  2 06:22:11 ua_order.storage.StorageUnavailable: Order storage unavailable\nJan  2 06:22:30 <n>-01-02 06:22:30,279 WARNING start_safe: сеть подвела на edit_message_text, попытка 1 из 3, пауза 2 c\nJan  2 06:22:32 <n>-01-02 06:22:32,423 WARNING start_safe: сеть подвела на edit_message_text, попытка 1 из 3, пауза 2 c\nJan  2 06:22:34 <n>-01-02 06:22:34,027 WARNING start_safe: сеть подвела на edit_message_text, попытка 2 из 3, пауза 3 c\nJan  2 06:22:39 <n>-01-02 06:22:39,210 INFO root: Резервная копия готова: /home/Carix/backups/crm_<n>-01-02.db\nJan  2 06:23:35 <n>-01-02 06:23:35,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:23:40 <n>-01-02 06:23:40,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:23:40 <n>-01-02 06:23:40,069 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:23:40 <n>-01-02 06:23:40,070 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:23:55 <n>-01-02 06:23:55,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:24:00 <n>-01-02 06:24:00,052 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:24:00 <n>-01-02 06:24:00,068 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:24:00 <n>-01-02 06:24:00,069 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:26:10 <n>-01-02 06:26:10,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:26:30 <n>-01-02 06:26:30,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:26:35 <n>-01-02 06:26:35,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:26:35 <n>-01-02 06:26:35,067 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:26:35 <n>-01-02 06:26:35,068 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:28:45 <n>-01-02 06:28:45,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:28:45 <n>-01-02 06:28:45,083 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:28:45 <n>-01-02 06:28:45,083 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:30:50 <n>-01-02 06:30:50,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:30:55 <n>-01-02 06:30:55,052 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:30:55 <n>-01-02 06:30:55,069 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:30:55 <n>-01-02 06:30:55,069 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:32:00 <n>-01-02 06:32:00,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:33:05 <n>-01-02 06:33:05,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:33:10 <n>-01-02 06:33:10,052 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:33:10 <n>-01-02 06:33:10,068 WARNING ua_order.mysql_repository: MySQL error <n>\nJan  2 06:33:10 <n>-01-02 06:33:10,068 WARNING ua_order.outbox_guard: order storage unavailable for 0 s\nJan  2 06:33:20 <n>-01-02 06:33:20,053 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)\nJan  2 06:33:35 <n>-01-02 06:33:35,052 WARNING apscheduler.scheduler: Execution of job \"<text>\" skipped: maximum number of running instances reached (1)"
+    },
+    {
+      "hits": 1,
+      "modified": "2027-01-02T04:35:03.981000+00:00",
+      "path": "/var/log/alwayson-log-291214.log",
+      "tail": "<n>-01-02 04:29:16 - Task preparing to start\nJan  2 04:34:26 {\"backup_manifest_sha256\": \"<text>\", \"cpu_seconds\": 0.123, \"crm_unchanged\": true, \"crm_write\": false, \"installed\": true, \"<text>\": \"<text>\", \"mode"
+    },
+    {
+      "hits": 1,
+      "modified": "2027-01-02T04:27:11.314000+00:00",
+      "path": "/var/log/schedule-log-1658681.log",
+      "tail": "\n<n>-01-02 04:27:04 -- Started task\n\n\n{\"backup\": \"<text>\", \"backup_manifest_sha256\": \"<text>\"\n\n<n>-01-02 04:27:11 -- Completed task, took 7.13 seconds, return code was 0.\n\n"
+    },
+    {
+      "hits": 1,
+      "modified": "2027-01-02T03:21:51.149000+00:00",
+      "path": "/var/log/alwayson-log-291206.log",
+      "tail": "<n>-01-02 03:17:41 - Task preparing to start\nJan  2 03:21:15 {\"backup_manifest_sha256\": \"<text>\", \"cpu_seconds\": 0.18, \"crm_unchanged\": true, \"crm_write\": false, \"installed\": true, \"<text>\": \"<text>\", \"mode\""
+    },
+    {
+      "hits": 1,
+      "modified": "2027-01-02T03:15:41.270000+00:00",
+      "path": "/var/log/schedule-log-1658624.log",
+      "tail": "\n<n>-01-02 03:15:16 -- Started task\n\n\n{\"backup\": \"<text>\", \"backup_manifest_sha256\": \"<text>\"\n\n<n>-01-02 03:15:41 -- Completed task, took 24.39 seconds, return code was 0.\n\n"
+    },
+    {
+      "hits": 1,
+      "modified": "2026-12-31T15:26:57.346000+00:00",
+      "path": "/var/log/alwayson-log-290995.log",
+      "tail": "<n>-12-31 15:22:57 - Task preparing to start\nDec 31 15:26:38 {\"backup_manifest_sha256\": \"<text>\", \"cpu_seconds\": 0.17, \"crm_unchanged\": true, \"crm_write\": false, \"installed\": true, \"<text>\": \"<text>\", \"mode\""
+    }
+  ],
+  "mode": "probe",
+  "module_mtimes": {
+    "db.py": "2026-09-26T20:19:46.400488+00:00",
+    "lead_bot.py": "2026-11-29T09:33:46.044400+00:00",
+    "run_all.py": "2026-08-28T21:41:10.396665+00:00",
+    "start_safe.py": "2026-08-29T09:05:23.880416+00:00",
+    "ua_contract_files.py": "2026-11-06T14:51:50.262126+00:00",
+    "ua_lead_calendar.py": "2026-11-05T09:46:16.330090+00:00",
+    "ua_lead_desk.py": "2026-11-25T01:15:14.083176+00:00",
+    "ua_lead_desk_store.py": "2026-11-06T14:51:50.346127+00:00",
+    "ua_lead_desk_view.py": "2026-11-10T10:23:53.823467+00:00",
+    "ua_lead_folders.py": "2026-11-10T10:23:53.847467+00:00",
+    "ua_lead_sources.py": "2026-11-06T14:51:50.410127+00:00",
+    "ua_order_book.py": "2026-11-13T05:10:00.880092+00:00",
+    "visits.py": "2026-08-08T14:44:48.613832+00:00"
+  },
+  "remote_write_count": 0,
+  "rows_checked": 9,
+  "run_id": "53261031053",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "steps": {
+    "book_all": {
+      "count": 0,
+      "ok": true
+    },
+    "snapshot_in_thread": {
+      "count": 1,
+      "ok": true
+    },
+    "sources_all": {
+      "count": 11,
+      "ok": true
+    },
+    "stats": {
+      "count": 1,
+      "ok": true
+    },
+    "store_all": {
+      "count": 2,
+      "ok": true
+    },
+    "track_from": {
+      "count": 1,
+      "ok": true
+    }
+  },
+  "task_id": "LEAD-DESK-ERR-20270102-R2"
+}
