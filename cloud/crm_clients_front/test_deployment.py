@@ -350,30 +350,24 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'INPUT_HASH'):
             builder.build(source, dependencies)
 
-    def test_stage_removed(self):
-        """destfix-v1: roroOrderBlock drops the hardcoded [4,"Растаможка · Одесса"] stage (customs happens at the
-        customs terminal = the destination), and the destination city(o.dest) becomes the final stage for every route
-        via an unconditional RR.push([5,...]). Stage keys preserved; the container-view «Одесса · растаможка» untouched;
-        the CRM shell stays."""
+    def test_registered_merged(self):
+        """clientsreg-front-v1: S.clients merges the board's `registered` list into «Клиенты» — every registered client
+        with no order yet is added (cars:[], _reg:true). S.clients and its existing order loop stay intact; the CRM
+        shell stays."""
         import candidate_builder as builder
         live = (Path(controller.HERE)/'fixtures'/'logistika_work.html').read_text(encoding='utf-8')
         self.assertIn('paynotif-v1', live)                                          # base is the current live page
-        self.assertNotIn('destfix-v1', live)                                        # not yet patched
-        self.assertEqual(live.count('"Растаможка · Одесса"'), 1)                    # the redundant stage is there now
-        self.assertEqual(live.count('if(city(o.dest)!=="Одесса")RR.push'), 1)      # conditional push before the fix
+        self.assertNotIn('clientsreg-front-v1', live)                               # not yet patched
+        self.assertEqual(live.count('S.clients=function(){'), 1)                    # the clients screen function
+        self.assertEqual(live.count('m[k].cars.push(o);}'), 1)                      # its order-client loop
         built = builder.page(live)
-        self.assertEqual(built.count('/*destfix-v1*/'), 1)                           # one surgical edit
-        # the redundant customs stage is gone from the order card
-        self.assertEqual(built.count('"Растаможка · Одесса"'), 0)
-        self.assertNotIn('Растаможка · Одесса', built)
-        # destination is now the final stage for every route (unconditional push)
-        self.assertEqual(built.count(']];RR.push([5,city(o.dest)]);/*destfix-v1*/'), 1)
-        self.assertEqual(built.count('if(city(o.dest)!=="Одесса")RR.push'), 0)
-        # the order-card function and its stage render loop are intact
-        self.assertEqual(built.count('function roroOrderBlock('), 1)
-        self.assertEqual(built.count('for(var i=0;i<RR.length;i++)'), 1)
-        # the container-view stageBlock растаможка line is deliberately left as-is
-        self.assertEqual(built.count('Одесса · растаможка'), live.count('Одесса · растаможка'))
+        self.assertEqual(built.count('/*clientsreg-front-v1*/'), 1)                  # one surgical edit
+        # the registered list is merged in after the order loop
+        self.assertEqual(built.count('var reg=(B&&B.registered)||[];'), 1)
+        self.assertEqual(built.count("m[rp]={name:reg[i].name||'',phone:rp,cars:[],_reg:true};"), 1)
+        # S.clients and its existing order loop are intact (purely additive)
+        self.assertEqual(built.count('S.clients=function(){'), 1)
+        self.assertEqual(built.count('m[k].cars.push(o);}'), 1)
         for keep in ('stageopen-v1', 'roroundo-v1', 'roro-stages-v1', 'stageupdf-v1', 'stagedatef-v1', 'stageadd-v1',
                      'declby-v1', 'photoui-v1', 'deliv2-v1', 'routetype-v1', 'ordcard-v1', 'moneyui-v1',
                      'function payCard(o)', 'docsui-v1', 'function docList(o)', 'routeui-v1', 'function routeEditor(o)',
@@ -419,12 +413,11 @@ class SmokeTests(unittest.TestCase):
         self.assertTrue(value['no_bounce'])
         self.assertTrue(value['no_owner_header'])
         self.assertTrue(value['mark1'])
-        self.assertTrue(value['rastamozhka_gone'])
         self.assertTrue(all(value[k] == 1 for k in remote.MARKS))
 
     def test_live_page_without_the_change_is_named_as_failing(self):
         live = (Path(controller.HERE)/'fixtures'/'logistika_work.html').read_text(encoding='utf-8')
-        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:.*(dest_push|rastamozhka_gone|mark1)'):
+        with self.assertRaisesRegex(remote.DeploymentError, r'^SMOKE_RESULT:.*(merge_registered|adds_missing|mark1)'):
             remote.smoke(self.built_dir(live))
 
 

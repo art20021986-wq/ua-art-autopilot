@@ -139,13 +139,12 @@ def prepare(directory):
 # (docsui-v1), route editor (routeui-v1) and the CRM shell (sitebtn-v1, crmfull-v1, clients-live-v1, ordcard-v1) — and
 # (no_bounce / no_owner_header) that the earlier removals stay removed. No server import, no network.
 MARKS = {
-    # destfix-v1: the destination is now the final stage; «Растаможка · Одесса» is gone (each present once)
-    'dest_push': ']];RR.push([5,city(o.dest)]);/*destfix-v1*/',
-    # the order-card function and its stage render loop are intact
-    'roro_block': 'function roroOrderBlock(',
-    'stage_loop': 'for(var i=0;i<RR.length;i++)',
-    # the container view's own растаможка line is deliberately untouched
-    'stageblock_kept': 'Одесса · растаможка',
+    # clientsreg-front-v1: S.clients merges the board's `registered` list into «Клиенты» (each present once)
+    'merge_registered': 'var reg=(B&&B.registered)||[];',
+    'adds_missing': "m[rp]={name:reg[i].name||'',phone:rp,cars:[],_reg:true};",
+    # S.clients and its existing order loop stay intact
+    'clients_fn': 'S.clients=function(){',
+    'orders_loop': 'm[k].cars.push(o);}',
     # shell markers that must stay intact
     'declby_kept': 'declby-v1',
     'clients_kept': 'clients-live-v1',
@@ -158,15 +157,12 @@ MARKS = {
 def smoke(directory):
     page = (directory/'after'/'video'/'logistika_work.html').read_text(encoding='utf-8')
     value = {key: page.count(mark) for key, mark in MARKS.items()}
-    value['mark1'] = page.count('/*destfix-v1*/') == 1
-    value['rastamozhka_gone'] = 'Растаможка · Одесса' not in page
+    value['mark1'] = page.count('/*clientsreg-front-v1*/') == 1
     value['no_bounce'] = 'location.href="/video/kabinet.html"' not in page
     value['no_owner_header'] = 'КАБИНЕТ ВЛАДЕЛЬЦА' not in page
     failed = sorted(key for key, mark in MARKS.items() if page.count(mark) != 1)
     if not value['mark1']:
         failed.append('mark1')
-    if not value['rastamozhka_gone']:
-        failed.append('rastamozhka_gone')
     if not value['no_bounce']:
         failed.append('no_bounce')
     if not value['no_owner_header']:

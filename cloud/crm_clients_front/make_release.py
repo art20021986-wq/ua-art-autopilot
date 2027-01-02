@@ -21,11 +21,11 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, 'automation')
-sys.path.insert(0, 'cloud/crm_deststage_001')
+sys.path.insert(0, 'cloud/crm_clients_front')
 import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
-P = 'cloud/crm_deststage_001/'
+P = 'cloud/crm_clients_front/'
 from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 DEPENDENCIES = [P + n for n in ('candidate_builder.py', 'deployment_backup.py',

@@ -15,7 +15,7 @@ import uuid
 import zipfile
 
 BASE = 'https://www.pythonanywhere.com/api/v0/user/Carix/'
-INBOX = '/home/Carix/autopilot_inbox/cloud/crm_deststage_001'
+INBOX = '/home/Carix/autopilot_inbox/cloud/crm_clients_front'
 BOT_ID = 266084
 BOT_COMMAND = 'python3.10 /home/Carix/start_safe.py'
 HERE = Path(__file__).resolve().parent
