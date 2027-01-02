@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "7dab286b8f791a21"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2027-01-02T15:03:23Z",
+      "class": "UNKNOWN",
+      "message": "bot confirmed UP (266084 Running); monitor 270984 still Running at 15:01 — rechecking via clients preview",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "39e0e020072a21a8"
     }
   ],
   "heartbeat_at": "2027-01-02T14:49:40Z",
@@ -42,6 +51,6 @@
   "source_commit": "23d8abf056bc00fa26f29deca42b63a26bcbdd3c",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2027-01-02T15:02:00Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2027-01-02T15:03:23Z"
 }
