@@ -1,0 +1,302 @@
+{
+  "mode": "probe",
+  "orders": {
+    "requests": [
+      {
+        "ad_source": [
+          "utm_medium",
+          "utm_source"
+        ],
+        "channel": "site",
+        "created_at": 1798740592,
+        "field_names": [
+          "attribution",
+          "car_code",
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "lang",
+          "request_id",
+          "schema_version",
+          "source_path"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "car_code": "UA-0001",
+          "lang": "uk"
+        },
+        "number": "OR-000009",
+        "schema": "ua_order_request.card.v1",
+        "source_path": "/video/ua/UA-0001.html",
+        "telegram": false,
+        "test_mark": false
+      },
+      {
+        "ad_source": [
+          "gclid"
+        ],
+        "channel": "site",
+        "created_at": 1795590762,
+        "field_names": [
+          "attribution",
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "lang",
+          "purchase_country_code",
+          "request_id",
+          "schema_version",
+          "source_path"
+        ],
+        "gclid_test": true,
+        "interest": {
+          "lang": "uk",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000008",
+        "schema": "ua_order_request.auction.v1",
+        "source_path": "/video/seo/ua/avto-z-korei-do-kyieva-pid-kluch.html",
+        "telegram": false,
+        "test_mark": true
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1794483419,
+        "field_names": [
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "lang",
+          "lot",
+          "purchase_country_code",
+          "request_id",
+          "schema_version",
+          "source_path"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "lang": "uk",
+          "lot": "{'id': '20261112040909', 'title': 'Hyundai Avante 2016'}",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000007",
+        "schema": "ua_order_request.auction.v1",
+        "source_path": "/video/korea.html",
+        "telegram": false,
+        "test_mark": false
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1794381660,
+        "field_names": [
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "lang",
+          "lot",
+          "purchase_country_code",
+          "request_id",
+          "schema_version",
+          "source_path"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "lang": "uk",
+          "lot": "{'id': '20261110028055', 'title': 'Mini Cooper 2013'}",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000006",
+        "schema": "ua_order_request.auction.v1",
+        "source_path": "/video/korea.html",
+        "telegram": false,
+        "test_mark": false
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1794314826,
+        "field_names": [
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "lang",
+          "purchase_country_code",
+          "request_id",
+          "schema_version",
+          "source_path"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "lang": "ru",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000005",
+        "schema": "ua_order_request.auction.v1",
+        "source_path": "/video/korea.html",
+        "telegram": false,
+        "test_mark": true
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1793931638,
+        "field_names": [
+          "budget",
+          "comment",
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "delivery_city",
+          "delivery_country",
+          "lang",
+          "make",
+          "make_other",
+          "mileage",
+          "model_mode",
+          "models",
+          "other_model",
+          "preferences",
+          "preferences_version",
+          "purchase_country_code",
+          "purchase_country_other",
+          "request_id",
+          "schema_version",
+          "source_path",
+          "vehicle_type",
+          "year"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "delivery_country": "ukraine",
+          "lang": "ru",
+          "make": "kia",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000004",
+        "schema": "ua_order_request.v2",
+        "source_path": "/video/podbor.html",
+        "telegram": false,
+        "test_mark": true
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1793063593,
+        "field_names": [
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "lang",
+          "model",
+          "purchase_country_code",
+          "request_id",
+          "schema_version",
+          "source_path"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "lang": "ru",
+          "model": "hyundai-sonata",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000003",
+        "schema": "ua_order_request.quick.v1",
+        "source_path": "/video/podbor.html",
+        "telegram": false,
+        "test_mark": true
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1790538350,
+        "field_names": [
+          "budget",
+          "comment",
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "delivery_city",
+          "delivery_country",
+          "lang",
+          "make",
+          "make_other",
+          "mileage",
+          "model_mode",
+          "models",
+          "other_model",
+          "preferences",
+          "preferences_version",
+          "purchase_country_code",
+          "purchase_country_other",
+          "request_id",
+          "schema_version",
+          "source_path",
+          "vehicle_type",
+          "year"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "delivery_country": "ukraine",
+          "lang": "ru",
+          "make": "tesla",
+          "purchase_country_code": "usa"
+        },
+        "number": "OR-000002",
+        "schema": "ua_order_request.v2",
+        "source_path": "/video/podbor.html",
+        "telegram": false,
+        "test_mark": true
+      },
+      {
+        "ad_source": [],
+        "channel": "site",
+        "created_at": 1790518785,
+        "field_names": [
+          "budget",
+          "comment",
+          "config_version",
+          "consent",
+          "contact",
+          "customer_name",
+          "delivery_city",
+          "delivery_country",
+          "lang",
+          "model",
+          "other_model",
+          "purchase_country_code",
+          "request_id",
+          "schema_version",
+          "source_path",
+          "vehicle_type"
+        ],
+        "gclid_test": false,
+        "interest": {
+          "delivery_country": "Украина",
+          "lang": "ru",
+          "model": "hyundai-tucson",
+          "purchase_country_code": "korea"
+        },
+        "number": "OR-000001",
+        "schema": "ua_order_request.v1",
+        "source_path": "/video/podbor.html",
+        "telegram": false,
+        "test_mark": true
+      }
+    ]
+  },
+  "remote_write_count": 0,
+  "run_id": "53259564745",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "task_id": "LEAD-TRUTH-PROBE-20270102"
+}

@@ -1,0 +1,17 @@
+{
+  "evidence_path": "cloud/lead_truth_probe_001/20270102.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "795294e0e8100676286994f68d2379055621e4daf9130513dc07b438c9b3a96a",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "53259564745",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LEAD-TRUTH-PROBE-20270102",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
