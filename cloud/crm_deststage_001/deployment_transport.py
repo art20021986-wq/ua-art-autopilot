@@ -255,7 +255,10 @@ class API:
         # install/rollback: Telethon + bot pause budget (HOME-BLOCKS: 1500 s); a scheduled task adds a start-latency grace.
         base = 1500 if mode in ('install', 'rollback') else 780
         if mode == 'preview' and kind == 'always_on':
-            deadline = time.monotonic()+420  # fail fast (7 min): 4× 18-min waits proved PA never frees the slot when full
+            # No bot pause: the preview worker takes a free slot (only free once the monitor 270984 is disabled). If the
+            # slot is free PA starts it within a couple of minutes; if it is held the worker stays 'Starting'. 600 s is
+            # enough for a genuinely-provisioning worker and fails fast (with the always-on inventory) when the slot is full.
+            deadline = time.monotonic()+600
         else:
             deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
         try:
