@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2027-01-02T04:22:13Z",
+  "created_at": "2027-01-02T04:20:29Z",
+  "expires_at": "2027-01-02T06:10:29Z",
+  "launch_path": "tasks/launch/AUTO-CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1-20270102T042029Z.json",
+  "launch_sha256": "c2d4d4c9ab52101de06b9647d77f3df00f9d77460aea260e8bd91760fe4a7e6f",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-rorodest-staffpost-install-20270102-r1-20270102t042029z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-rorodest-staffpost-install-20270102-r1-20270102t042029z.json",
+  "nonce_reservation_sha256": "637fc0589ecdf0a2c4d17bc3f7b791e0aefc0dd5c368ecb3ea18a4a0eb96edc3",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1.production.json",
+  "production_approval_sha256": "089c1ff241e17512d7eddd0825737a14e223828e35452270276e4ba3277706e9",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1.json",
+  "request_sha256": "f01450fdd7619c7aa81e54f64c2e9202a5517539bb5f42d2509475f0b8eba434",
+  "request_subject_sha256": "7e3a55d4c2e254470e62a589ddbe68355615058242fb22b856aaa46185610aac",
+  "run_id": "53247480268",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "e2bb2d661b119cf4f941879bca3d8e8aea6a8bd7",
+  "status": "CONSUMED",
+  "task_id": "CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1"
+}
