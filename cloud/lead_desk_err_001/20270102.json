@@ -1,0 +1,32 @@
+{
+  "bad_rows": [],
+  "mode": "probe",
+  "remote_write_count": 0,
+  "rows_checked": 9,
+  "run_id": "53259561050",
+  "safe_to_stop": true,
+  "status": "PASS",
+  "steps": {
+    "book_all": {
+      "count": 0,
+      "ok": true
+    },
+    "sources_all": {
+      "count": 11,
+      "ok": true
+    },
+    "stats": {
+      "count": 1,
+      "ok": true
+    },
+    "store_all": {
+      "count": 2,
+      "ok": true
+    },
+    "track_from": {
+      "count": 1,
+      "ok": true
+    }
+  },
+  "task_id": "LEAD-DESK-ERR-20270102"
+}

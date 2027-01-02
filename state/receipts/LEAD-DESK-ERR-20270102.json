@@ -1,0 +1,18 @@
+{
+  "bad_rows": 0,
+  "evidence_path": "cloud/lead_desk_err_001/20270102.json",
+  "live_source_environment": "production",
+  "probe_status": "PASS",
+  "production_required": false,
+  "request_sha256": "87faf5bee5729ea7c8999cdd11816db21b7ecf81a527b786925b093454fa0fc7",
+  "rollback_ready": true,
+  "rollback_ready_scope": "NO_SITE_OR_CRM_WRITES",
+  "run_id": "53259561050",
+  "status": "FINISHED",
+  "target_environment": "shadow",
+  "task_class": "STANDARD",
+  "task_id": "LEAD-DESK-ERR-20270102",
+  "tests": "PASS",
+  "tests_scope": "READ_ONLY_PROBE",
+  "unexpected_changes": 0
+}
