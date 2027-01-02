@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "7e08a194446f0fb4ef5143a16200b8900f68d344c7a65893768e11e5ac8af776",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T06:07:00Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2027-01-02T06:21:00Z",
+  "heartbeat_at": "2027-01-02T06:21:00Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "53257242990",
     "task_id": "CRM-PAYNOTIF-INSTALL-20270102-R1",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 648.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 236.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/korea.html",
+        "http_status": 200,
+        "latency_ms": 226.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/korea.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-53257242990-3a9e36fe3a801e21",
   "production_transaction_path": "state/transactions/CRM-PAYNOTIF-INSTALL-20270102-R1.3a9e36fe3a801e21b08462078a4dc90c8894d37e6bcc040c091f178a016e28b0.53257242990.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-ad704b4a85bbd013-efb05a20e83eeaff",
   "receipt_path": "state/receipts/CRM-PAYNOTIF-INSTALL-20270102-R1.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "3a8b27da4aa81e1448cccd8bcfd75c043d92cfd7bde7d253a8d4c488ca559b4f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-PAYNOTIF-INSTALL-20270102-R1.json",
   "request_sha256": "3a9e36fe3a801e21b08462078a4dc90c8894d37e6bcc040c091f178a016e28b0",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "7c278bd34673e064a253778d81319d796a22070c299945305450a997da4e218d",
     "file_sha256": {
@@ -92,5 +123,5 @@
       "cloud/crm_paynotif_001/test_deployment.py": "572da1ecac9adec3ce4ea0ced6283ee1e25ed94d3ab98519c05b8f90545be8da"
     }
   },
-  "updated_at": "2027-01-02T06:07:00Z"
+  "updated_at": "2027-01-02T06:21:00Z"
 }
