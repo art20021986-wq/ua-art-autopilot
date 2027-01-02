@@ -5,20 +5,53 @@
   "autostart_ledger_sha256": "95b0c288cdf4933987fc01d078f7569813aba45024fed9da2444a4a721536133",
   "autostart_source_commit": "876dca9c6114b2f1bb57e9611e3ec11c02d60c33",
   "created_at": "2027-01-02T03:10:39Z",
-  "critical_gate_status": "PENDING",
+  "critical_gate_evidence_sha256": "671c5b38c9b373de791879e7ef59015e0c5675b7a377346029be3cf200dc4c26",
+  "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T03:10:39Z",
-  "heartbeat_sequence": 0,
+  "heartbeat_at": "2027-01-02T03:12:37Z",
+  "heartbeat_sequence": 6,
   "identity": {
     "run_id": "53240002519",
     "task_id": "CRM-RORODEST-FIX-INSTALL-20270102-R1",
     "task_sha256": "c6f74cfe0f78adf8a0b76f260921c10bc67c42a845c43e013bc511c3cb5a3515"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "REQUIRED",
-  "pre_health_status": "REQUIRED",
+  "pre_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 210.5,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 175.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 145.0,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "pre_health_status": "PASS",
   "production_required": true,
+  "production_transaction_id": "tx-53240002519-c6f74cfe0f78adf8",
+  "production_transaction_path": "state/transactions/CRM-RORODEST-FIX-INSTALL-20270102-R1.c6f74cfe0f78adf8a0b76f260921c10bc67c42a845c43e013bc511c3cb5a3515.53240002519.json",
+  "production_transaction_status": "PREPARING",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-RORODEST-FIX-INSTALL-20270102-R1.json",
   "receipt_validation_status": "PENDING",
@@ -29,8 +62,37 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "7e1b4684ee4912368a9ac49085bb0be47bd0c483",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "age_seconds": 608.779,
+    "allowed": true,
+    "evidence_path": "state/storage/CRM-RORODEST-FIX-INSTALL-20270102-R1.json",
+    "evidence_sha256": "0ebc3409d4c1eff1d66c5ed6c88f6ffe91b4fecf808546056782b5edaeaf6e41",
+    "free_bytes": 15679020544,
+    "heavy": true,
+    "measured_at": "2027-01-02T03:02:25.964829+00:00",
+    "measurement_scope": "production_target_read_only_probe",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 55.202798445714286
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2027-01-02T03:10:39Z"
+  "task_execution_status": "RUNNING",
+  "trusted_package": {
+    "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+    "file_sha256": {
+      "cloud/crm_rorodest_002/candidate_builder.py": "59ee8d86e16298a72ca61e3fc796a243e8a23de5689ab9ac10351fcaec8babc2",
+      "cloud/crm_rorodest_002/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_rorodest_002/deployment_bootstrap.py": "1cad44eb9201615154a9fdbaaabd1ce975563ba07dbc5dc119e0af94e671f739",
+      "cloud/crm_rorodest_002/deployment_controller.py": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+      "cloud/crm_rorodest_002/deployment_remote.py": "a4fd82763ae1990db75fa36c879d3fd7709b91a6bbacde0f6ad554368b2c61be",
+      "cloud/crm_rorodest_002/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_rorodest_002/deployment_transport.py": "c6dcc641bcbe6ad7fe31c8c6d0c7a5a538c94d2c8e192dba8b62102cb01bc371",
+      "cloud/crm_rorodest_002/make_release.py": "5ebac75a6cd1f85df172871e019068821ba5fbb72ce098a8a1dc7df6f6e68c86",
+      "cloud/crm_rorodest_002/release_constants.py": "9c2af322cfcfa26d0202e67acd37a73df60475f76f1cc9bd6bb76521f1f0a004",
+      "cloud/crm_rorodest_002/test_candidate.py": "eb15beb99e68b05aa9bf9ada58f239aa238df5e3e37d1e0ad3f21b1046a33903",
+      "cloud/crm_rorodest_002/test_deployment.py": "d0d2bbaccef83a8d11cead4a5a1754058903a8c28180710a76c6fbf98773bf44"
+    }
+  },
+  "updated_at": "2027-01-02T03:12:37Z"
 }
