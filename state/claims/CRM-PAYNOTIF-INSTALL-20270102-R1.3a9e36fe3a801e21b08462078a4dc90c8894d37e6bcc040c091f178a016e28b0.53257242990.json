@@ -8,8 +8,8 @@
   "critical_gate_evidence_sha256": "7e08a194446f0fb4ef5143a16200b8900f68d344c7a65893768e11e5ac8af776",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T06:03:44Z",
-  "heartbeat_sequence": 6,
+  "heartbeat_at": "2027-01-02T06:07:00Z",
+  "heartbeat_sequence": 7,
   "identity": {
     "run_id": "53257242990",
     "task_id": "CRM-PAYNOTIF-INSTALL-20270102-R1",
@@ -51,7 +51,7 @@
   "production_required": true,
   "production_transaction_id": "tx-53257242990-3a9e36fe3a801e21",
   "production_transaction_path": "state/transactions/CRM-PAYNOTIF-INSTALL-20270102-R1.3a9e36fe3a801e21b08462078a4dc90c8894d37e6bcc040c091f178a016e28b0.53257242990.json",
-  "production_transaction_status": "PREPARING",
+  "production_transaction_status": "OPEN",
   "queue_key": "path_scope-ad704b4a85bbd013-efb05a20e83eeaff",
   "receipt_path": "state/receipts/CRM-PAYNOTIF-INSTALL-20270102-R1.json",
   "receipt_validation_status": "PENDING",
@@ -92,5 +92,5 @@
       "cloud/crm_paynotif_001/test_deployment.py": "572da1ecac9adec3ce4ea0ced6283ee1e25ed94d3ab98519c05b8f90545be8da"
     }
   },
-  "updated_at": "2027-01-02T06:03:44Z"
+  "updated_at": "2027-01-02T06:07:00Z"
 }
