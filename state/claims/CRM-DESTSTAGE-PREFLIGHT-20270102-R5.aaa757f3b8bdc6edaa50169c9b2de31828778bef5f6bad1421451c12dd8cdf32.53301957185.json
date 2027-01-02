@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "7b3f19d8fceca042"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2027-01-02T13:59:44Z",
+      "class": "UNKNOWN",
+      "message": "PA_NEVER_RAN (always-on slot held by bot+monitor 270984); terminalize to release CRM_DB lock for next attempt",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "8065b8fab82069a3"
     }
   ],
   "heartbeat_at": "2027-01-02T13:12:49Z",
@@ -42,6 +51,6 @@
   "source_commit": "2687d043a8d6a6dba0574755a3292bd6392dbd16",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2027-01-02T13:22:04Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2027-01-02T13:59:44Z"
 }
