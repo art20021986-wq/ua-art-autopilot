@@ -316,79 +316,65 @@ def smoke(directory):
         out['pay_declared_table_exists'] = 'pay_declared' in tables
     except Exception as error:
         out['schema_probe_error'] = type(error).__name__ + ':' + str(error)[:100]
-    # READ-ONLY diagnostic: reproduce the «Сообщить» (order_stage_notify) path against the LIVE code, but on a throwaway
-    # COPY of logistics.db (store.DB redirected), with only the Telegram send stubbed. The production DB is never
-    # written; any crash in the real order_stage_set_date / notify / _event path surfaces with its full traceback.
-    # R2: run the REAL staff_action('order_stage_notify', …) with NOTHING stubbed except the Telegram send, against a
-    # fresh COPY of the live logistics.db (store.DB redirected to the copy). The production DB is never touched; any
-    # crash in the real order_stage_set_date / notify / _event path surfaces with its full traceback and real data.
-    import sys as _sys
+    # READ-ONLY SOURCE CAPTURE (R4): emit the EXACT current live frontend (logistika_work.html) and store
+    # (ua_logistics.py) source, token/secret-redacted, so the next backlog patches (owner notification on declared
+    # payment + clickable notification→card, «Команда» act-as, photo reorder, clients+services) are built against the
+    # real live code, not stale repo copies. Writes NOTHING. No client row / VIN / phone / name / chat id is emitted.
+    import re as _re
     import traceback as _tb
-    import importlib as _il
-    import shutil as _sh
-    import tempfile as _tf
-    import sqlite3 as _sq
-    probe = {}
-    _tmpdir = None
-    try:
-        if str(ROOT) not in _sys.path:
-            _sys.path.insert(0, str(ROOT))
-        store = _il.import_module('ua_logistics')
-        web = _il.import_module('ua_logistics_web')
-        _orig_db = store.DB
-        _tmpdir = _tf.mkdtemp(prefix='rdiag-')
-        _copy = Path(_tmpdir) / 'logistics.db'
-        if LOGDB.exists():
-            _sh.copy2(str(LOGDB), str(_copy))
-        probe['db_copied'] = _copy.exists()
-        fake_user = {'phone': 'PROBE', 'name': 'Діагностика', 'surname': 'Зонд'}
-        _fake_send = lambda method, params, files=None: {'ok': True}
+    _TOKENISH = _re.compile(r'\d{5,}:[A-Za-z0-9_-]{30,}')
+    _LONGLIT = _re.compile(r'''(["'])([A-Za-z0-9_\-+/=]{28,})\1''')
+    _SECRET = _re.compile(r'(?i)(token|secret|password|passwd|api[_-]?key|private|chat[_-]?id)')
+
+    def _redact(text):
+        text = _TOKENISH.sub('<token>', text)
+        text = _LONGLIT.sub(lambda m: m.group(1) + '<redacted>' + m.group(1), text)
+        kept = []
+        for line in text.splitlines():
+            if _SECRET.search(line) and ('=' in line or ':' in line):
+                key = line.split('=', 1)[0].split(':', 1)[0]
+                kept.append(key.rstrip() + ' = <redacted>')
+            else:
+                kept.append(line)
+        return '\n'.join(kept)
+
+    def _find_html(stem):
+        for folder in ('video', 'site', 'mysite', ''):
+            p = (ROOT / folder / stem) if folder else (ROOT / stem)
+            if p.is_file():
+                return p
         try:
-            # inspect the live feed + order_stages schemas on the copy (schema drift is a prime suspect)
-            _c = _sq.connect(str(_copy))
-            try:
-                probe['feed_cols'] = [r[1] for r in _c.execute('PRAGMA table_info(feed)')]
-                probe['order_stages_cols'] = [r[1] for r in _c.execute('PRAGMA table_info(order_stages)')]
-            finally:
-                _c.close()
-        except Exception as error:
-            probe['schema_read_error'] = type(error).__name__ + ':' + str(error)[:200]
-        store.DB = _copy  # every default store connection now hits the throwaway copy
-        try:
-            orders = store.staff_view().get('orders', [])
-        except Exception as error:
-            orders = []
-            probe['staff_view_error'] = type(error).__name__ + ':' + str(error)[:200]
-        probe['orders'] = []
-        try:
-            for o in orders[:8]:
-                info = {'id': o.get('id'), 'stage_errors': {}}
-                try:
-                    full = store.order(o['id'])
-                    info['dest'] = full.get('dest')
-                    info['route_no'] = full.get('route_no')
-                    info['origin'] = full.get('origin')
-                    info['route_type'] = full.get('route_type')
-                except Exception as error:
-                    info['order_error'] = type(error).__name__ + ':' + str(error)[:200]
-                for stage in (1, 2, 3, 4):
-                    try:
-                        web.staff_action('order_stage_notify', {'id': o['id'], 'stage': stage, 'at': '2026-12-29'},
-                                         fake_user, send=_fake_send)
-                    except Exception:
-                        info['stage_errors'][stage] = _tb.format_exc()[-900:]
-                probe['orders'].append(info)
-        finally:
-            store.DB = _orig_db  # restore — production DB path untouched for all later pipeline steps
-    except Exception:
-        probe['probe_error'] = _tb.format_exc()[-1100:]
-    finally:
-        try:
-            if _tmpdir:
-                _sh.rmtree(_tmpdir, ignore_errors=True)
+            cnt = 0
+            for p in ROOT.rglob(stem):
+                cnt += 1
+                if cnt > 60:
+                    break
+                if p.is_file():
+                    return p
         except Exception:
             pass
-    out['notify_probe'] = probe
+        return None
+
+    srcdump = {}
+    try:
+        # frontend page(s)
+        for stem in ('logistika_work.html', 'logistika.html'):
+            p = _find_html(stem)
+            if p is not None:
+                raw = read(p)
+                srcdump[stem] = {'path': str(p.relative_to(ROOT)), 'bytes': len(raw), 'sha256': sha(raw),
+                                 'source_redacted': _redact(raw.decode('utf-8', errors='replace'))}
+            else:
+                srcdump[stem] = {'found': False}
+        # store module (web module we already track via MARKERS/fixture)
+        sp = ROOT / 'ua_logistics.py'
+        if sp.is_file():
+            raw = read(sp)
+            srcdump['ua_logistics.py'] = {'bytes': len(raw), 'sha256': sha(raw),
+                                          'source_redacted': _redact(raw.decode('utf-8', errors='replace'))}
+    except Exception:
+        srcdump['capture_error'] = _tb.format_exc()[-1100:]
+    out['source_capture'] = srcdump
     if not ok:
         raise DeploymentError('SMOKE_FAILED:' + json.dumps({n: v['patchable'] for n, v in out['modules'].items()}))
     return out
