@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LEAD-DESK-ERR-20270102-R2.58657f0ad00a5b03925d05aa7eab4513b2b2ba7b7dfe70c7541eaca830f733ce.json",
+  "autostart_ledger_sha256": "3d9d234f8288a61ba19ba1480c1269c8282c8e64a50efe7673148d9f98698687",
+  "autostart_source_commit": "8b69f92f9304e439ad7958090269f427a2560884",
+  "created_at": "2027-01-02T06:39:06Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "53261031053",
+    "task_id": "LEAD-DESK-ERR-20270102-R2",
+    "task_sha256": "58657f0ad00a5b03925d05aa7eab4513b2b2ba7b7dfe70c7541eaca830f733ce"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "path_scope-78639d4e371e23da-b59e48512698defe",
+  "request_path": "tasks/requests/LEAD-DESK-ERR-20270102-R2.json",
+  "resource_locks": [
+    "PATH_SCOPE:78639d4e371e23da"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
