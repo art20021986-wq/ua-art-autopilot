@@ -163,8 +163,10 @@ def test_server_markers_and_scope():
     assert web_out.count(C.WEB_MARKER) == 1
     import ast as _ast
     _ast.parse(web_out)
-    # the probe is wired into smoke() and the controller identity is intact
-    assert 'notify_probe' in RE.smoke.__code__.co_consts or "out['notify_probe']" in open(RE.__file__, encoding='utf-8').read()
+    # the read-only source capture is wired into smoke() and the controller identity is intact
+    _remote_src = open(RE.__file__, encoding='utf-8').read()
+    assert "out['source_capture']" in _remote_src
+    assert 'logistika_work.html' in _remote_src and '_redact' in _remote_src
     assert RE.prepare.__doc__ is not None
     assert CT.AGENT == 'UAART-Server-Verify/1'
 
