@@ -140,15 +140,24 @@ def run(operation=None):
     run_id, task = env['UAART_RUN_ID'], env['UAART_TASK_ID']
     bundle = upload_package(api)
     if task == PREVIEW_TASK:
-        # The read-only preview runs on an always-on worker slot (immediate start) because PA's scheduled-task runner is
-        # not launching workers for this account. It does NOT pause the live bot: sweeping stale deployment workers frees
-        # the account's always-on slots (only the bot and monitor are legitimate), so the preview worker takes a free
-        # slot without touching the bot. As a backstop it first confirms the bot is running (resume_bot only ever ENABLES
-        # the bot, never pauses it). A read-only worker that fails to report leaves the bot untouched.
-        resume_bot(api)  # idempotent: confirm the live bot is running (recovers it if a prior attempt left it paused)
-        orphans_removed = api.sweep_deploy_orphans()  # free the always-on slots of stale deployment workers for the preview worker
+        # The account has exactly two always-on slots, legitimately held by the live bot and the connection monitor
+        # (id 270984, confirmed by the always-on inventory), so there is NO free slot for the preview worker — PA accepts
+        # the task but leaves it 'Starting' forever → PA_NEVER_RAN. Owner approved freeing a slot by briefly pausing the
+        # bot (02.01 «Давай сам», choosing this over disabling the monitor). Same proven mechanism install/rollback use:
+        # pause the live bot, run the read-only worker, then resume and CONFIRM the bot. The monitor is never touched and
+        # the bot is always resumed (resume in finally), even if the preview worker fails.
+        orphans_removed = api.sweep_deploy_orphans()  # still sweep stale deployment workers first (never the bot/monitor)
         print(json.dumps({'swept_deploy_orphans': orphans_removed}, sort_keys=True))
-        value = api.run('preview', run_id, bundle, fast=True)  # always-on slot: immediate start, no bot pause (slots freed by the sweep)
+        api.set_bot(False)  # controller-owned pause (owner-approved); frees an always-on slot for the read-only preview worker
+        resumed = False
+        value = None
+        try:
+            value = api.run('preview', run_id, bundle, fast=True)
+            resume_bot(api)  # resume + confirm the live bot is running before reporting preview success
+            resumed = True
+        finally:
+            if not resumed:
+                resume_bot(api)  # bring the live bot back even if the preview worker failed, then re-raise
         accepted(value, 'preview', run_id)
         save(PACKAGE+'/deployment_plan.json', value['plan'])
         save(PACKAGE+'/deployment_preview.json', value)
