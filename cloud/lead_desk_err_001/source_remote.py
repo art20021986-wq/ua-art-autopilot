@@ -1,4 +1,4 @@
-"""LEAD-DESK-ERR read-only probe: why the client bot desk (ua_lead_desk) fails on «Индивидуальный заказ» (owner 02.01).
+"""LEAD-DESK-ERR read-only probe (R2: also the summary in a worker thread, module times, masked log tails): why the client bot desk (ua_lead_desk) fails on «Индивидуальный заказ» (owner 02.01).
 
 The desk screen calls Desk._snapshot(): Sources.all() -> from_enquiry() for every order enquiry, Store.all(),
 OrderBook.all(), view.stats(). One bad enquiry breaks the whole screen. This probe builds the same live objects
@@ -11,6 +11,7 @@ time, channel, schema_version and the NAMES of its data fields are returned; tra
 longer than 24 characters, e-mails and 4+ digit runs masked.
 """
 import argparse
+import asyncio
 import datetime
 import json
 import os
@@ -60,6 +61,46 @@ def row_shape(row):
             'contact_fields': sorted(data.get('contact') or {}) if isinstance(data.get('contact'), dict) else None}
 
 
+LOG_GLOBS = ('*.log', 'logs/*.log', '*.txt', 'var/log/*.log')
+LOG_DIRS = (HOME, Path('/var/log'))
+ERROR_MARK = re.compile(r'ua_lead_desk|_snapshot|lead_desk')
+# Only traceback lines leave the server: frames, code lines and exception lines (never chat text).
+TRACE = re.compile(r'^\s*(File "|Traceback|During handling|The above exception|[\w.]*(Error|Exception)\b)|^ {4,}\S')
+MODULES = ('ua_lead_desk.py', 'ua_lead_desk_view.py', 'ua_lead_desk_store.py', 'ua_lead_sources.py', 'ua_lead_folders.py',
+           'ua_order_book.py', 'ua_lead_calendar.py', 'ua_contract_files.py', 'db.py', 'visits.py', 'start_safe.py',
+           'run_all.py', 'lead_bot.py')
+
+
+def stamp(path):
+    try:
+        return datetime.datetime.fromtimestamp(path.stat().st_mtime, datetime.timezone.utc).isoformat()
+    except OSError:
+        return None
+
+
+def log_tails(limit=6):
+    """The last masked traceback blocks around a lead desk error in any readable log (R2)."""
+    found = []
+    for base in LOG_DIRS:
+        for pattern in LOG_GLOBS:
+            for path in base.glob(pattern):
+                try:
+                    if not path.is_file() or path.stat().st_size > 64 * 1024 * 1024:
+                        continue
+                    lines = path.read_text(encoding='utf-8', errors='replace').splitlines()
+                except OSError:
+                    continue
+                hits = [i for i, line in enumerate(lines) if ERROR_MARK.search(line)]
+                if not hits:
+                    continue
+                last = hits[-1]
+                block = lines[max(0, last - 30):last + 40]
+                found.append({'path': str(path), 'modified': stamp(path), 'hits': len(hits),
+                              'tail': mask('\n'.join(line[:300] for line in block))[-6000:]})
+    found.sort(key=lambda item: item['modified'] or '', reverse=True)
+    return found[:limit]
+
+
 def report():
     os.chdir(HOME)
     sys.path.insert(0, str(HOME))
@@ -85,6 +126,13 @@ def report():
     track = step('track_from', result, lambda: [store.track_from()])
     if leads is not None and states is not None and track is not None:
         step('stats', result, lambda: [view.stats(leads, states, __import__('time').time(), track[0], 0)])
+    # R2: the desk runs screen() through asyncio.to_thread; run the same summary in a worker thread.
+    def snapshot():
+        leads_, states_ = sources.all(), store.all()
+        return [view.stats(leads_, states_, __import__('time').time(), store.track_from(), len(book.all()))]
+    step('snapshot_in_thread', result, lambda: asyncio.run(asyncio.to_thread(snapshot)))
+    result['module_mtimes'] = {name: stamp(HOME/name) for name in MODULES}
+    result['logs'] = log_tails()
     before = None
     for _ in range(MAX_PAGES):
         try:

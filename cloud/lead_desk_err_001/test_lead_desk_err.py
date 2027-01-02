@@ -21,6 +21,11 @@ class Masking(unittest.TestCase):
         self.assertNotIn('2222002', text)
         self.assertIn('line 54', text)
 
+    def test_log_filter_keeps_only_traceback(self):
+        lines = ['2027-01-02 user Ivan wrote hello', 'Traceback (most recent call last):',
+                 '  File "/home/Carix/ua_lead_desk.py", line 54, in screen', 'KeyError: x']
+        self.assertEqual([line for line in lines if source_remote.TRACE.search(line)], lines[1:])
+
     def test_keeps_short_keys(self):
         self.assertIn("'budget'", source_remote.mask("KeyError: 'budget'"))
 
@@ -83,6 +88,8 @@ class Report(unittest.TestCase):
         finally:
             source_remote.os.chdir = original
         self.assertFalse(result['steps']['sources_all']['ok'])
+        self.assertFalse(result['steps']['snapshot_in_thread']['ok'])
+        self.assertIn('ua_lead_desk.py', result['module_mtimes'])
         self.assertEqual(result['rows_checked'], 2)
         self.assertEqual([row['number'] for row in result['bad_rows']], ['OR-000002'])
         self.assertEqual(result['bad_rows'][0]['contact_fields'], ['phone'])
