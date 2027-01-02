@@ -4,7 +4,9 @@ STAFF-FULL-ACCESS-001 fixture and its edits; same line numbers as the live trace
 a passing StorageUnavailable is retried, a lasting one becomes a plain message with «Обновить», writes are not
 retried, other errors still raise."""
 import asyncio
+import importlib.util
 import sys
+import tempfile
 import types
 import unittest
 from pathlib import Path
@@ -37,8 +39,12 @@ def load():
     saved = {name: sys.modules.get(name) for name in stubs}
     sys.modules.update(stubs)
     try:
-        module = types.ModuleType('ua_lead_desk')
-        exec(compile(edits.apply(SOURCE, edit_lead_desk.EDITS), 'ua_lead_desk.py', 'exec'), module.__dict__)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'ua_lead_desk.py'
+            path.write_bytes(edits.apply(SOURCE, edit_lead_desk.EDITS))
+            spec = importlib.util.spec_from_file_location('ua_lead_desk_candidate', path)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
     finally:
         for name, value in saved.items():
             if value is None:
