@@ -7,21 +7,23 @@
   "created_at": "2027-01-02T05:29:18Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T05:29:18Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2027-01-02T05:35:29Z",
+  "heartbeat_at": "2027-01-02T05:35:29Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "53254021145",
     "task_id": "CRM-RORODIAG-SRCDUMP-20270102-R5",
     "task_sha256": "a9209421b747ab92b18e129ecd1e3bd2fa895020ab368fad1acbc26eb2d50158"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "read_only-50f3467f729ad417-15228f0e3364b865",
   "receipt_path": "state/receipts/CRM-RORODIAG-SRCDUMP-20270102-R5.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "4da47442689521aee846fc3307b26f776080c59b39bfbc3daab840dc57aa8d94",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-RORODIAG-SRCDUMP-20270102-R5.json",
   "request_sha256": "a9209421b747ab92b18e129ecd1e3bd2fa895020ab368fad1acbc26eb2d50158",
   "resource_locks": [
@@ -29,8 +31,33 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "af03e748b2ebb01817a828b345e64248b4fc81d6",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89109938176,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.497
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2027-01-02T05:29:18Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+    "file_sha256": {
+      "cloud/crm_rorodiag_001/candidate_builder.py": "e95c92431691e73f892741536bebf0c30d4e8e65671c6b811cdef5501d7c0943",
+      "cloud/crm_rorodiag_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_rorodiag_001/deployment_bootstrap.py": "9f1a2d751912a95cd62fe4017881f8e5c40ecb6f6a468ce8b45f1a64782122e8",
+      "cloud/crm_rorodiag_001/deployment_controller.py": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
+      "cloud/crm_rorodiag_001/deployment_remote.py": "f4905825ad5e492d7db070cbb97164fc0a6fd3342cd6fbbc138ed9fe1e6e78e7",
+      "cloud/crm_rorodiag_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_rorodiag_001/deployment_transport.py": "3393e9eafe9742def74bea8b17f8b742d3524186a0ebaab07836f3b2144c36ab",
+      "cloud/crm_rorodiag_001/make_release.py": "a230bdd6f90a42d3627fa81f24f47ee8897eae13ea53b368e2d024d1dca90e4b",
+      "cloud/crm_rorodiag_001/release_constants.py": "6924672dd900ab3cc7abff1eb694fa0369a18369323b62b23276ff5c01a602a4",
+      "cloud/crm_rorodiag_001/test_candidate.py": "d904c6022abd70c26154f68140716d9146b19dd99fcc0da22ea2493a2f6f555a",
+      "cloud/crm_rorodiag_001/test_deployment.py": "eb961cf3cd4f628499ebcd80197dcfdac252a5dbc6e7790a27dbf518f1bf01ab"
+    }
+  },
+  "updated_at": "2027-01-02T05:35:29Z"
 }
