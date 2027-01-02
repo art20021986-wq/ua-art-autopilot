@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "818c4c29ff0cbb57c28a3d2aa63b7845de088e1059bec5a3ec6390050e13a7de",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T08:04:26Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2027-01-02T08:21:00Z",
+  "heartbeat_at": "2027-01-02T08:21:00Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "53268767143",
     "task_id": "LEAD-DESK-RETRY-INSTALL-20270102",
@@ -17,7 +18,28 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/podbor.html",
+        "http_status": 200,
+        "latency_ms": 396.6,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/podbor.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/katalog.html",
+        "http_status": 200,
+        "latency_ms": 103.4,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/katalog.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -43,10 +65,11 @@
   "production_required": true,
   "production_transaction_id": "tx-53268767143-98f257380e49d188",
   "production_transaction_path": "state/transactions/LEAD-DESK-RETRY-INSTALL-20270102.98f257380e49d188d13a38d173a8c1ae026a43e7afe20433ea96c59d852c1011.53268767143.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-9b84b387336c0d71-52a16d0b2bfe73d4",
   "receipt_path": "state/receipts/LEAD-DESK-RETRY-INSTALL-20270102.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "7e693d176a3dbaab9e353ef72572dbf5b8dccbd8b079319d055e7d343416ae95",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/LEAD-DESK-RETRY-INSTALL-20270102.json",
   "request_sha256": "98f257380e49d188d13a38d173a8c1ae026a43e7afe20433ea96c59d852c1011",
   "resource_locks": [
@@ -69,7 +92,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "5fc5148bd39900870a5891e05f5fc415f02d42127f77b07db7c67722d809ff3f",
     "file_sha256": {
@@ -87,5 +110,5 @@
       "cloud/lead_desk_retry_001/test_edits.py": "b231c2020cec0d4fe919226659e0ebcdd78cb2890ba0f737e7412d0341015d1f"
     }
   },
-  "updated_at": "2027-01-02T08:04:26Z"
+  "updated_at": "2027-01-02T08:21:00Z"
 }
