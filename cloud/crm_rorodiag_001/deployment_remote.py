@@ -316,23 +316,44 @@ def smoke(directory):
         out['pay_declared_table_exists'] = 'pay_declared' in tables
     except Exception as error:
         out['schema_probe_error'] = type(error).__name__ + ':' + str(error)[:100]
-    # READ-ONLY diagnostic: reproduce the «Сообщить» (order_stage_notify) path against the LIVE modules with every write
-    # (stage date, feed notify) and Telegram send monkeypatched to no-ops, and capture the exact exception per order/
-    # stage. Nothing is mutated and nothing is sent; this just reads the live code + data to find why «Сообщить» fails.
+    # READ-ONLY diagnostic: reproduce the «Сообщить» (order_stage_notify) path against the LIVE code, but on a throwaway
+    # COPY of logistics.db (store.DB redirected), with only the Telegram send stubbed. The production DB is never
+    # written; any crash in the real order_stage_set_date / notify / _event path surfaces with its full traceback.
+    # R2: run the REAL staff_action('order_stage_notify', …) with NOTHING stubbed except the Telegram send, against a
+    # fresh COPY of the live logistics.db (store.DB redirected to the copy). The production DB is never touched; any
+    # crash in the real order_stage_set_date / notify / _event path surfaces with its full traceback and real data.
     import sys as _sys
     import traceback as _tb
     import importlib as _il
+    import shutil as _sh
+    import tempfile as _tf
+    import sqlite3 as _sq
     probe = {}
+    _tmpdir = None
     try:
         if str(ROOT) not in _sys.path:
             _sys.path.insert(0, str(ROOT))
         store = _il.import_module('ua_logistics')
         web = _il.import_module('ua_logistics_web')
-        _orig_set, _orig_notify = store.order_stage_set_date, store.notify
-        store.order_stage_set_date = lambda oid, stage, by, at=None, db=None: (at or '2027-01-02')
-        store.notify = lambda *a, **k: None
-        fake_user = {'phone': 'PROBE', 'name': 'PROBE', 'surname': ''}
+        _orig_db = store.DB
+        _tmpdir = _tf.mkdtemp(prefix='rdiag-')
+        _copy = Path(_tmpdir) / 'logistics.db'
+        if LOGDB.exists():
+            _sh.copy2(str(LOGDB), str(_copy))
+        probe['db_copied'] = _copy.exists()
+        fake_user = {'phone': 'PROBE', 'name': 'Діагностика', 'surname': 'Зонд'}
         _fake_send = lambda method, params, files=None: {'ok': True}
+        try:
+            # inspect the live feed + order_stages schemas on the copy (schema drift is a prime suspect)
+            _c = _sq.connect(str(_copy))
+            try:
+                probe['feed_cols'] = [r[1] for r in _c.execute('PRAGMA table_info(feed)')]
+                probe['order_stages_cols'] = [r[1] for r in _c.execute('PRAGMA table_info(order_stages)')]
+            finally:
+                _c.close()
+        except Exception as error:
+            probe['schema_read_error'] = type(error).__name__ + ':' + str(error)[:200]
+        store.DB = _copy  # every default store connection now hits the throwaway copy
         try:
             orders = store.staff_view().get('orders', [])
         except Exception as error:
@@ -347,23 +368,26 @@ def smoke(directory):
                     info['dest'] = full.get('dest')
                     info['route_no'] = full.get('route_no')
                     info['origin'] = full.get('origin')
-                    try:
-                        info['chat_set'] = web._chat(full.get('phone')) is not None
-                    except Exception as error:
-                        info['chat_error'] = type(error).__name__ + ':' + str(error)[:120]
+                    info['route_type'] = full.get('route_type')
                 except Exception as error:
                     info['order_error'] = type(error).__name__ + ':' + str(error)[:200]
-                for stage in (1, 2, 3):
+                for stage in (1, 2, 3, 4):
                     try:
                         web.staff_action('order_stage_notify', {'id': o['id'], 'stage': stage, 'at': '2026-12-29'},
                                          fake_user, send=_fake_send)
                     except Exception:
-                        info['stage_errors'][stage] = _tb.format_exc()[-700:]
+                        info['stage_errors'][stage] = _tb.format_exc()[-900:]
                 probe['orders'].append(info)
         finally:
-            store.order_stage_set_date, store.notify = _orig_set, _orig_notify
+            store.DB = _orig_db  # restore — production DB path untouched for all later pipeline steps
     except Exception:
-        probe['probe_error'] = _tb.format_exc()[-900:]
+        probe['probe_error'] = _tb.format_exc()[-1100:]
+    finally:
+        try:
+            if _tmpdir:
+                _sh.rmtree(_tmpdir, ignore_errors=True)
+        except Exception:
+            pass
     out['notify_probe'] = probe
     if not ok:
         raise DeploymentError('SMOKE_FAILED:' + json.dumps({n: v['patchable'] for n, v in out['modules'].items()}))
