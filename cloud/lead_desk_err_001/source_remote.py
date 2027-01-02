@@ -65,7 +65,7 @@ LOG_GLOBS = ('*.log', 'logs/*.log', '*.txt', 'var/log/*.log')
 LOG_DIRS = (HOME, Path('/var/log'))
 ERROR_MARK = re.compile(r'ua_lead_desk|_snapshot|lead_desk')
 # Only traceback lines leave the server: frames, code lines and exception lines (never chat text).
-TRACE = re.compile(r'^\s*(File "|Traceback|During handling|The above exception|[\w.]*(Error|Exception)\b)|^ {4,}\S')
+TRACE = re.compile(r'^(?:\w{3} +\d+ [\d:]+ )?(?:(?:Traceback|During handling|The above exception)|[A-Za-z_][\w.]*(?:Error|Exception|Unavailable)\b| {2,}\S)')
 MODULES = ('ua_lead_desk.py', 'ua_lead_desk_view.py', 'ua_lead_desk_store.py', 'ua_lead_sources.py', 'ua_lead_folders.py',
            'ua_order_book.py', 'ua_lead_calendar.py', 'ua_contract_files.py', 'db.py', 'visits.py', 'start_safe.py',
            'run_all.py', 'lead_bot.py')
@@ -96,7 +96,7 @@ def log_tails(limit=6):
                 last = hits[-1]
                 block = lines[max(0, last - 30):last + 40]
                 found.append({'path': str(path), 'modified': stamp(path), 'hits': len(hits),
-                              'tail': mask('\n'.join(line[:300] for line in block))[-6000:]})
+                              'tail': mask('\n'.join(line[:300] for line in block if TRACE.search(line)))[-6000:]})
     found.sort(key=lambda item: item['modified'] or '', reverse=True)
     return found[:limit]
 
