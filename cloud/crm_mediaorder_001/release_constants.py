@@ -6,6 +6,6 @@ its stage-neighbour by a dense pos; _media_list orders by COALESCE(pos, id), id.
 and staff_action routes it to store.reorder_media (manager-only; owner-only pay confirm untouched). No payments schema
 or money change; logistics.db byte-snapshotted; money invariant asserted at the write boundary. The page controls
 (◀ ▶ on each thumb) ship in the separate frontend package crm_mediaorder_front."""
-PREVIEW_TASK = 'CRM-MEDIAORDER-PREFLIGHT-20270102-R2'
+PREVIEW_TASK = 'CRM-MEDIAORDER-PREFLIGHT-20270102-R3'
 INSTALL_TASK = 'CRM-MEDIAORDER-INSTALL-20270102-R1'
 PACKAGE = 'cloud/crm_mediaorder_001'
