@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2027-01-02T06:00:37Z",
+  "created_at": "2027-01-02T05:54:26Z",
+  "expires_at": "2027-01-02T07:44:26Z",
+  "launch_path": "tasks/launch/AUTO-CRM-PAYNOTIF-INSTALL-20270102-R1-20270102T055426Z.json",
+  "launch_sha256": "a44115166e60e1225cebd3d308b7fba4f9920d67b5999a9c7534c6832468ca1f",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-paynotif-install-20270102-r1-20270102t055426z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-paynotif-install-20270102-r1-20270102t055426z.json",
+  "nonce_reservation_sha256": "8187e4549f22f940634f97b04a1ef2b14b683256434440c20d00f4cd5e3a1a37",
+  "production_allowed": true,
+  "production_approval_path": "tasks/approvals/CRM-PAYNOTIF-INSTALL-20270102-R1.production.json",
+  "production_approval_sha256": "aee8558e2387eb9b49cd6e7814efee8fc88536e79b5bd124464210d5dd27bf86",
+  "production_required": true,
+  "request_path": "tasks/requests/CRM-PAYNOTIF-INSTALL-20270102-R1.json",
+  "request_sha256": "3a9e36fe3a801e21b08462078a4dc90c8894d37e6bcc040c091f178a016e28b0",
+  "request_subject_sha256": "c4a812a26fed567133ea8e626c29c3242dd426ba7b228e237bf432c6023e056d",
+  "run_id": "53257242990",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "6d9ae3aaefe43cea371dab8954736a4450c2d243",
+  "status": "CONSUMED",
+  "task_id": "CRM-PAYNOTIF-INSTALL-20270102-R1"
+}
