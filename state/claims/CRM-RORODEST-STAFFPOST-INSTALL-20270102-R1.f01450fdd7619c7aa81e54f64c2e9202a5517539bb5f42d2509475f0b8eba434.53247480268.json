@@ -8,8 +8,9 @@
   "critical_gate_evidence_sha256": "517b7c6ee9c2b0a79ee2f8a03cde005cf985e1aea6701498dec9eb1b725ffdd2",
   "critical_gate_status": "PASS_PRODUCTION",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T04:28:36Z",
-  "heartbeat_sequence": 7,
+  "finished_at": "2027-01-02T04:46:48Z",
+  "heartbeat_at": "2027-01-02T04:46:48Z",
+  "heartbeat_sequence": 9,
   "identity": {
     "run_id": "53247480268",
     "task_id": "CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1",
@@ -17,7 +18,36 @@
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
   "package_compile_status": "PASS",
-  "post_health_status": "REQUIRED",
+  "post_health": {
+    "checks": [
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/index.html",
+        "http_status": 200,
+        "latency_ms": 732.9,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/index.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika.html",
+        "http_status": 200,
+        "latency_ms": 279.7,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika.html"
+      },
+      {
+        "error": "",
+        "final_url": "https://www.uaart.com.ua/video/logistika_work.html",
+        "http_status": 200,
+        "latency_ms": 332.2,
+        "status": "PASS",
+        "url": "https://www.uaart.com.ua/video/logistika_work.html"
+      }
+    ],
+    "status": "PASS"
+  },
+  "post_health_status": "PASS",
   "pre_health": {
     "checks": [
       {
@@ -51,10 +81,11 @@
   "production_required": true,
   "production_transaction_id": "tx-53247480268-f01450fdd7619c7a",
   "production_transaction_path": "state/transactions/CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1.f01450fdd7619c7aa81e54f64c2e9202a5517539bb5f42d2509475f0b8eba434.53247480268.json",
-  "production_transaction_status": "OPEN",
+  "production_transaction_status": "FINISHED",
   "queue_key": "path_scope-d19f2e8511488d07-6f16bba35cb64768",
   "receipt_path": "state/receipts/CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "2b7b2f5f6a81f42e7a93936a15ef4466dd009a7af560a8e9ebe26826b2bd4d5f",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-RORODEST-STAFFPOST-INSTALL-20270102-R1.json",
   "request_sha256": "f01450fdd7619c7aa81e54f64c2e9202a5517539bb5f42d2509475f0b8eba434",
   "resource_locks": [
@@ -77,7 +108,7 @@
   },
   "storage_preflight_status": "PASS",
   "task_class": "CRITICAL",
-  "task_execution_status": "RUNNING",
+  "task_execution_status": "FINISHED",
   "trusted_package": {
     "controller_sha256": "42a376ecf20cbb9c4ef8269336249ad5db2585f235dd61b1d1ca7188f499a1d3",
     "file_sha256": {
@@ -94,5 +125,5 @@
       "cloud/crm_rorodest_003/test_deployment.py": "356934c9157b615bb598eb691435545d54bbd6e493e29f00296e5587d9007aec"
     }
   },
-  "updated_at": "2027-01-02T04:28:36Z"
+  "updated_at": "2027-01-02T04:46:48Z"
 }
