@@ -4,6 +4,6 @@ change to video/logistika_work.html (marker destfix-v1): в roroOrderBlock ма�
 а назначение city(o.dest) становится финальным этапом для всех маршрутов (push ключ 5, даты не теряются). No server/DB
 change; the built inline JS is node --check'd."""
 # One place for the task names: make_release.py writes the requests, the controller accepts only these.
-PREVIEW_TASK = 'CRM-DESTSTAGE-PREFLIGHT-20270102-R5'
+PREVIEW_TASK = 'CRM-DESTSTAGE-PREFLIGHT-20270102-R6'
 INSTALL_TASK = 'CRM-DESTSTAGE-INSTALL-20270102-R1'
 PACKAGE = 'cloud/crm_deststage_001'
