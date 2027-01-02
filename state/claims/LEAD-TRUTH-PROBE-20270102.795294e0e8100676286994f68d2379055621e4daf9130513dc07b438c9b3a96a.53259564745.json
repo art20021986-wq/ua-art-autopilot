@@ -1,0 +1,36 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/LEAD-TRUTH-PROBE-20270102.795294e0e8100676286994f68d2379055621e4daf9130513dc07b438c9b3a96a.json",
+  "autostart_ledger_sha256": "be0bd4972869bb1231cad17784f86e6f0dd145acdc80d9d660aaa112735f6daf",
+  "autostart_source_commit": "6766b6ab8bb9064812ac40472663d3cdd820102c",
+  "created_at": "2027-01-02T06:30:58Z",
+  "critical_gate_status": "NOT_REQUIRED",
+  "execution_mode": "AUTOMATIC",
+  "heartbeat_at": "2027-01-02T06:30:58Z",
+  "heartbeat_sequence": 0,
+  "identity": {
+    "run_id": "53259564745",
+    "task_id": "LEAD-TRUTH-PROBE-20270102",
+    "task_sha256": "795294e0e8100676286994f68d2379055621e4daf9130513dc07b438c9b3a96a"
+  },
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "package_compile_status": "PENDING",
+  "post_health_status": "NOT_REQUIRED",
+  "pre_health_status": "NOT_REQUIRED",
+  "production_required": false,
+  "queue_key": "path_scope-2f587cd127deedb2-857de6cea38fca5e",
+  "receipt_path": "state/receipts/LEAD-TRUTH-PROBE-20270102.json",
+  "receipt_validation_status": "PENDING",
+  "request_path": "tasks/requests/LEAD-TRUTH-PROBE-20270102.json",
+  "request_sha256": "795294e0e8100676286994f68d2379055621e4daf9130513dc07b438c9b3a96a",
+  "resource_locks": [
+    "PATH_SCOPE:2f587cd127deedb2"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "source_commit": "7fb6d03568f1d431667d7403c18fb7f68bbde94e",
+  "storage_preflight_status": "PENDING",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED",
+  "updated_at": "2027-01-02T06:30:58Z"
+}
