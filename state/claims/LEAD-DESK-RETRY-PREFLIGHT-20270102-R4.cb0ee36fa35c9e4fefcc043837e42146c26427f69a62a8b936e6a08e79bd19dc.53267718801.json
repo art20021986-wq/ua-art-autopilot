@@ -7,21 +7,23 @@
   "created_at": "2027-01-02T07:45:42Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T07:45:42Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2027-01-02T07:52:32Z",
+  "heartbeat_at": "2027-01-02T07:52:32Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "53267718801",
     "task_id": "LEAD-DESK-RETRY-PREFLIGHT-20270102-R4",
     "task_sha256": "cb0ee36fa35c9e4fefcc043837e42146c26427f69a62a8b936e6a08e79bd19dc"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-7e7ba8f749763cf1-c959ff95d05591ba",
   "receipt_path": "state/receipts/LEAD-DESK-RETRY-PREFLIGHT-20270102-R4.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "f140fe36b1b175f353ea80dcb322596ef14a26d65f7a1da8ca9e0f8d3323a977",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/LEAD-DESK-RETRY-PREFLIGHT-20270102-R4.json",
   "request_sha256": "cb0ee36fa35c9e4fefcc043837e42146c26427f69a62a8b936e6a08e79bd19dc",
   "resource_locks": [
@@ -29,8 +31,34 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "5e3d1a4fb903ad80863d7e1a8566ef9402404f0a",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89105555456,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.499
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2027-01-02T07:45:42Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "5fc5148bd39900870a5891e05f5fc415f02d42127f77b07db7c67722d809ff3f",
+    "file_sha256": {
+      "cloud/lead_desk_retry_001/candidate_builder.py": "b67a2dc4c878f20b6be089565d97959d6ab28a7f4117d11c39f02d337710a7df",
+      "cloud/lead_desk_retry_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/lead_desk_retry_001/deployment_bootstrap.py": "badc50b47dfffa2ffea5334d593a6e46788e45ed09f9e186f0d8e28d2c09f2ba",
+      "cloud/lead_desk_retry_001/deployment_remote.py": "774f814ee3453339206fa264788c1e8675730a3e1086a7c755168a981c491121",
+      "cloud/lead_desk_retry_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/lead_desk_retry_001/deployment_transport.py": "3b0ea83a7454a121c21fff0734aa968c68978185c37c93175bb23f66300dc902",
+      "cloud/lead_desk_retry_001/edit_lead_desk.py": "0827ac34bb9e85679a41e2aa74fb0d80913def394e92948474d69aa285c0cef9",
+      "cloud/lead_desk_retry_001/edits.py": "788f1b9d96fe5b60293e7d516318401739c330f8febb6a736f065b0de71d768b",
+      "cloud/lead_desk_retry_001/make_release.py": "68b053a4ae90cfd00e119e215f65e115c1b95d550df875baa0bbd9dcc5b5f928",
+      "cloud/lead_desk_retry_001/release_constants.py": "ae8aec924f18011cab4c252c111f97a8d633fc2b20f6a57e7aa10cf33bde1859",
+      "cloud/lead_desk_retry_001/test_deployment.py": "cb4b0088436299083770bd2db9ea1d6f5e02950b0ac9d82b725bfa23bb854be8",
+      "cloud/lead_desk_retry_001/test_edits.py": "b231c2020cec0d4fe919226659e0ebcdd78cb2890ba0f737e7412d0341015d1f"
+    }
+  },
+  "updated_at": "2027-01-02T07:52:32Z"
 }
