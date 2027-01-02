@@ -11,16 +11,17 @@ import deployment_controller as CT  # noqa: E402
 
 
 def test_task_ids_and_targets():
-    assert R.PREVIEW_TASK.startswith('CRM-MEDIAORDER-')
-    assert R.INSTALL_TASK.startswith('CRM-MEDIAORDER-')
-    assert C.TARGETS == ('ua_logistics.py', 'ua_logistics_web.py')
+    assert R.PREVIEW_TASK.startswith('CRM-CLIENTS-')
+    assert R.INSTALL_TASK.startswith('CRM-CLIENTS-')
+    assert C.TARGETS == ('ua_logistics_web.py',)  # web-only change
 
 
 def test_remote_targets_and_protected():
     assert RE.MODULES == C.TARGETS
-    # the two files that are replaced are NOT in the protected (must-not-change) set
-    assert 'ua_logistics.py' not in RE.PROTECTED_MODULES
+    # the one replaced file is NOT in the protected (must-not-change) set
     assert 'ua_logistics_web.py' not in RE.PROTECTED_MODULES
+    # the store is NOT a target here (web-only) and MUST stay byte-identical
+    assert 'ua_logistics.py' in RE.PROTECTED_MODULES
     # things the patched code relies on must stay byte-identical
     assert 'ua_site_roles.py' in RE.PROTECTED_MODULES
     assert 'ua_auction_web.py' in RE.PROTECTED_MODULES
@@ -29,8 +30,8 @@ def test_remote_targets_and_protected():
 
 
 def test_transport_prefix_and_inbox():
-    assert T.PREFIX == 'mord'
-    assert T.INBOX.endswith('cloud/crm_mediaorder_001')
+    assert T.PREFIX == 'clientsreg'
+    assert T.INBOX.endswith('cloud/crm_clients_001')
 
 
 def test_controller_health_pages():
@@ -59,8 +60,9 @@ def test_transport_run_mode_guard():
 
 
 def test_markers_are_the_builder_markers():
-    assert RE.MARKERS['ua_logistics.py'] == C.STORE_MARKER
+    assert set(RE.MARKERS) == {'ua_logistics_web.py'}          # web-only package
     assert RE.MARKERS['ua_logistics_web.py'] == C.WEB_MARKER
+    assert not hasattr(C, 'STORE_MARKER')                      # no store marker in a web-only builder
 
 
 def test_collateral_integrity_tolerates_live_regeneration():
@@ -156,22 +158,16 @@ def test_money_invariant_semantic_not_byte():
 
 
 def test_server_markers_and_scope():
-    # the candidate markers prove the CRM-MEDIAORDER patch is present
-    assert C.STORE_MARKER == 'def reorder_media(media_id, direction, by, db=None):  # mediaorder-v1'
-    assert C.WEB_MARKER == "if action == 'media_order':  # mediaorder-v1"
+    # the candidate marker proves the CRM-CLIENTS web patch is present
+    assert C.WEB_MARKER == 'def _registered_clients():  # clientsreg-v1'
     fx = Path(__file__).parent / 'fixtures'
-    store_out = C.transform_store((fx / 'ua_logistics.py.txt').read_text(encoding='utf-8'))
     web_out = C.transform_web((fx / 'ua_logistics_web.py.txt').read_text(encoding='utf-8'))
-    compile(store_out, 'ua_logistics.py', 'exec')
     compile(web_out, 'ua_logistics_web.py', 'exec')
-    assert store_out.count("connection.execute('ALTER TABLE media ADD COLUMN pos INTEGER')") == 1   # additive migration
-    assert store_out.count("ORDER BY COALESCE(pos, id), id' % where") == 1                          # _media_list reordered
-    assert store_out.count(C.STORE_MARKER) == 1                                                     # reorder_media added
-    assert store_out.count('INSERT INTO payments (order_id, amount, part, confirmed_at, confirmed_by)') == 2  # money untouched
-    assert web_out.count("'stage_date', 'media_order')") == 1                                       # STAFF_POST whitelists it
-    assert web_out.count(C.WEB_MARKER) == 1                                                         # staff_action branch
-    assert "if action == 'pay' and not _roles.is_owner" in web_out                                  # OWNERPAY owner gate untouched
-    assert web_out.count('store.confirm_declared(') == 1                                            # owner confirm flow kept
+    assert web_out.count('import ua_auction_clients as _clients') == 1                # defensive import
+    assert web_out.count(C.WEB_MARKER) == 1                                           # _registered_clients helper
+    assert web_out.count('registered=_registered_clients())  # clientsreg-v1') == 1   # board returns the list
+    assert web_out.count('store.confirm_declared(') >= 1                              # owner confirm flow kept
+    assert web_out.count("_roles.is_owner((real or client)['phone'])") >= 1           # OWNERPAY owner gate untouched
     # the install plan + controller declare the scope
     assert RE.prepare.__doc__ is not None
     assert CT.AGENT == 'UAART-Server-Verify/1'

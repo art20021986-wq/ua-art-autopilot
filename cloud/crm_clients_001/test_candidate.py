@@ -1,95 +1,54 @@
-"""Local unit + functional tests for candidate_builder — CRM-MEDIAORDER (manager photo/video reorder).
+"""Local unit tests for candidate_builder — CRM-CLIENTS (owner 02.01 «добавь клиентов»).
 
-Fixtures (cloud/crm_mediaorder_001/fixtures/*.py.txt): ua_logistics.py is the EXACT current live store (captured read-only
-by CRM-RORODIAG-SRCDUMP); ua_logistics_web.py is the current live web (post STAFF_POST fix). Both are valid Python, so
-these tests transform, compile, and functionally exercise reorder_media on a throwaway SQLite DB.
+Fixture (cloud/crm_clients_001/fixtures/ua_logistics_web.py.txt) is the current live web module (reconstructed read-only).
+Web-only change: the staff `board` gains registered=_registered_clients() (marker clientsreg-v1). The module imports
+PA-only modules, so these tests transform + compile (syntax) the result rather than importing it — no DB/runtime needed.
 """
-import importlib.util
-import os
 import sys
-import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import candidate_builder as C  # noqa: E402
 
 _FIX = Path(__file__).parent / 'fixtures'
-_STORE = (_FIX / 'ua_logistics.py.txt').read_text(encoding='utf-8')
 _WEB = (_FIX / 'ua_logistics_web.py.txt').read_text(encoding='utf-8')
 
 
-def test_store_patch_compiles_and_marks():
-    out = C.transform_store(_STORE)
-    compile(out, 'ua_logistics.py', 'exec')
-    assert out.count("connection.execute('ALTER TABLE media ADD COLUMN pos INTEGER')") == 1
-    assert out.count("ORDER BY COALESCE(pos, id), id' % where") == 1       # _media_list reordered
-    assert out.count(C.STORE_MARKER) == 1                                  # reorder_media added
-    assert out.count("ALTER TABLE orders ADD COLUMN %s TEXT NOT NULL DEFAULT ''") == 1  # route migration kept
-    assert out.count('def delete_media(media_id, db=None):') == 1
-    assert out.count('CREATE TABLE IF NOT EXISTS media') == 1
-    # money invariant: payments INSERTed in exactly the same two functions
-    assert out.count('INSERT INTO payments (order_id, amount, part, confirmed_at, confirmed_by)') == 2
-
-
-def test_web_patch_compiles_whitelists_and_routes():
+def test_web_patch_applies_compiles_and_marks():
     out = C.transform_web(_WEB)
-    compile(out, 'ua_logistics_web.py', 'exec')
-    assert out.count("'stage_date', 'media_order')") == 1                  # STAFF_POST whitelists the action
-    assert out.count(C.WEB_MARKER) == 1                                    # staff_action branch
-    assert out.count("store.reorder_media(data['id'], data.get('dir'), by)") == 1
-    assert out.count('store.confirm_declared(') == 1                       # owner-only pay flow untouched
-    assert out.count('STAFF_POST = (') == 1
+    compile(out, 'ua_logistics_web.py', 'exec')                                  # result is valid Python
+    assert out.count('import ua_auction_clients as _clients') == 1               # defensive import added
+    assert out.count(C.WEB_MARKER) == 1                                          # _registered_clients helper added
+    assert out.count('rows = _clients.all_clients()') == 1                       # helper reads the registered base
+    assert out.count('registered=_registered_clients())  # clientsreg-v1') == 1  # board returns the list
+    # safety: no password field introduced; staff_view + owner-only pay gate + confirm flow untouched
+    assert out.count('password') == _WEB.count('password')
+    assert out.count("_roles.is_owner((real or client)['phone'])") >= 1
+    assert out.count('store.staff_view()') == _WEB.count('store.staff_view()')
+    assert out.count('store.confirm_declared(') == _WEB.count('store.confirm_declared(')
+
+
+def test_build_is_web_only_and_changes():
+    built = C.build({C.WEB: _WEB.encode('utf-8')})
+    assert set(built) == {C.WEB}                                                 # only ua_logistics_web.py is produced
+    assert built[C.WEB] != _WEB.encode('utf-8')                                  # and it is actually changed
+    assert C.TARGETS == (C.WEB,)                                                 # web-only package
 
 
 def test_already_patched_guard():
-    for name, fn in ((C.STORE, C.transform_store), (C.WEB, C.transform_web)):
-        patched = fn(_STORE if name == C.STORE else _WEB)
-        try:
-            fn(patched)
-        except C.CandidateError as e:
-            assert 'ALREADY_PATCHED' in str(e)
-        else:
-            raise AssertionError('expected ALREADY_PATCHED for ' + name)
+    patched = C.transform_web(_WEB)
+    try:
+        C.transform_web(patched)
+    except C.CandidateError as error:
+        assert 'ALREADY_PATCHED' in str(error)
+    else:
+        raise AssertionError('expected ALREADY_PATCHED on re-transform')
 
 
-def _load_patched_store():
-    code = C.build({C.STORE: _STORE.encode('utf-8'), C.WEB: _WEB.encode('utf-8')})[C.STORE]
-    d = tempfile.mkdtemp()
-    path = os.path.join(d, 'ua_logistics.py')
-    open(path, 'wb').write(code)
-    spec = importlib.util.spec_from_file_location('ua_logistics_mordtest', path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules['ua_logistics_mordtest'] = module
-    spec.loader.exec_module(module)
-    return module, os.path.join(d, 't.db')
-
-
-def test_reorder_media_functional():
-    store, dbp = _load_patched_store()
-    store.DB = Path(dbp)
-    connection = store._connect(dbp)
-    connection.execute("INSERT INTO orders (id,phone,name,car,vin,origin,dest,price,created_at,created_by) "
-                       "VALUES (1,'p','N','car','vin','Поти','odesa',1000,'t','by')")
-    for i in range(1, 5):
-        connection.execute("INSERT INTO media (id,order_id,stage,kind,label,file,size,mime,at,by) "
-                           "VALUES (?,1,1,'photo',?,'f',1,'image/jpeg','t','by')", (i, 'slot%d' % i))
-    connection.commit()
-    assert 'pos' in [r[1] for r in connection.execute('PRAGMA table_info(media)')]
-    connection.close()
-
-    def order():
-        c = store._connect(dbp)
-        ids = [x['id'] for x in c.execute("SELECT id FROM media WHERE order_id=1 AND stage=1 "
-                                          "ORDER BY COALESCE(pos,id),id")]
-        c.close()
-        return ids
-    assert order() == [1, 2, 3, 4]
-    store.reorder_media(3, 'up', 'mgr', db=dbp)
-    assert order() == [1, 3, 2, 4]
-    store.reorder_media(4, 'down', 'mgr', db=dbp)   # already last → no change
-    assert order() == [1, 3, 2, 4]
-    store.reorder_media(1, 'down', 'mgr', db=dbp)
-    assert order() == [3, 1, 2, 4]
+def test_anchors_are_unique_in_live():
+    # every anchor the transform depends on must appear exactly once in the live module (fail loud otherwise)
+    for anchor in (C._W_IMPORT, C._W_HELPER_ANCHOR, C._W_BOARD):
+        assert _WEB.count(anchor) == 1, 'anchor not unique: ' + anchor[:40]
 
 
 if __name__ == '__main__':
