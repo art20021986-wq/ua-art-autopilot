@@ -1,4 +1,4 @@
-"""Verify and unpack the fixed deployment package (CRM-REMOVE-MANAGER-001)."""
+"""Verify and unpack the fixed CRM-MONEY package on the host, then run the requested remote phase."""
 import argparse
 import hashlib
 import os
@@ -8,7 +8,8 @@ import subprocess
 import sys
 import zipfile
 
-BASE = Path('/home/Carix/autopilot_inbox/cloud/task_068_ferry_vin')
+BASE = Path('/home/Carix/autopilot_inbox/cloud/crm_mediaorder_001')
+PREFIX = 'money'
 
 
 def main():
@@ -24,10 +25,10 @@ def main():
     for value in (args.plan, args.backup):
         if value and not re.fullmatch(r'[0-9a-f]{64}', value):
             raise ValueError('HASH')
-    archive = BASE / ('hdr-' + args.bundle + '.zip')
+    archive = BASE / (PREFIX + '-' + args.bundle + '.zip')
     if hashlib.sha256(archive.read_bytes()).hexdigest() != args.bundle:
         raise ValueError('BUNDLE_HASH')
-    package = BASE / ('hdr-' + args.bundle)
+    package = BASE / (PREFIX + '-' + args.bundle)
     package.mkdir(mode=0o700, exist_ok=True)
     if package.is_symlink() or package.resolve() != package:
         raise ValueError('PACKAGE_PATH')
@@ -48,7 +49,7 @@ def main():
     result = subprocess.run([
         sys.executable, '-B', str(package / 'deployment_remote.py'),
         '--mode', args.mode, '--run', args.run, '--plan', args.plan, '--backup', args.backup,
-    ], timeout=1500, check=False)
+    ], timeout=1900, check=False)
     return result.returncode
 
 
