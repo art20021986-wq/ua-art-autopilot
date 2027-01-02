@@ -7,21 +7,23 @@
   "created_at": "2027-01-02T05:46:00Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T05:46:00Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2027-01-02T05:53:33Z",
+  "heartbeat_at": "2027-01-02T05:53:33Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "53255752100",
     "task_id": "CRM-PAYNOTIF-PREFLIGHT-20270102-R1",
     "task_sha256": "37ec3273709b2cd80f6e6a36e996886fb10b48f15b08bf017fd1b9207bb4782f"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "crm_db-4f274cdbaba2da1a",
   "receipt_path": "state/receipts/CRM-PAYNOTIF-PREFLIGHT-20270102-R1.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "84828b879d317e8e53a23b2fb39b4db331c115e8d3e95eaa4d44c4a1d024e029",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/CRM-PAYNOTIF-PREFLIGHT-20270102-R1.json",
   "request_sha256": "37ec3273709b2cd80f6e6a36e996886fb10b48f15b08bf017fd1b9207bb4782f",
   "resource_locks": [
@@ -29,8 +31,31 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "a6fc109971982d8734c281015b42c9d499fe8d23",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 93069918208,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 39.942
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2027-01-02T05:46:00Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "7c278bd34673e064a253778d81319d796a22070c299945305450a997da4e218d",
+    "file_sha256": {
+      "cloud/crm_paynotif_001/candidate_builder.py": "36d9af94ebb4c7cef1d52fb8f8638660a5ffbf3c3dfbc7da79bed99ae9c0f7d2",
+      "cloud/crm_paynotif_001/deployment_backup.py": "3de892378aca22ceda1900be3914323bf4a9f306aa4c27396c7df5c674884228",
+      "cloud/crm_paynotif_001/deployment_bootstrap.py": "0cac9f62fb7bbdce7149905f316bf915badd7b5d08dd2455b695ab86c6c05ed9",
+      "cloud/crm_paynotif_001/deployment_remote.py": "12ba9e012f3961b7f7106da0a13a2a777da35bf74de035cf11a7d50fc991d1ce",
+      "cloud/crm_paynotif_001/deployment_rollback.py": "911983892567fbb0a0ffb01009f67c3ba390b5aa8940500c5044b68f83674b7f",
+      "cloud/crm_paynotif_001/deployment_transport.py": "a046775a0c9a8a4f8a663f408463f4af93f36aa31946737d13e0cee8910b0489",
+      "cloud/crm_paynotif_001/make_release.py": "e3464c5e848f39da959c3c672b8e11b915bf18466e31cf1544c5dd6cd6177e70",
+      "cloud/crm_paynotif_001/release_constants.py": "28432d4b12a0096f54d225523060d5f2388d0dba91c5b383433b10f6f7f4e04c",
+      "cloud/crm_paynotif_001/test_deployment.py": "572da1ecac9adec3ce4ea0ced6283ee1e25ed94d3ab98519c05b8f90545be8da"
+    }
+  },
+  "updated_at": "2027-01-02T05:53:33Z"
 }
