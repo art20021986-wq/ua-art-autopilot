@@ -198,3 +198,22 @@ R8, LOGISTSRC, MODEL-GALLERY и др.) — хлам от многодневно�
 BLOCKED_ROOT_CAUSE-замок; если он держит конфликтующий ресурс — закрыть СВОЮ упавшую задачу `fail --terminal`.
 ДАЛЬШЕ: не жечь повторы в мёртвый PA. Повтор R3 по расписанию (~45 мин). Если PA не оживёт — возможно, нужен
 PA-side разбор (слоты always-on), но владельца в PA-внутренности без уверенности не отправлять.
+
+## 2027-01-02 12:50 — КЛИЕНТЫ (п.4) собраны с обеих сторон; PA всё ещё не пускает задачи (R1-R4 упали)
+Владелец: «добавь клиентов немедленно, основа бизнеса» (approved ранее «первая да»). СОБРАНО (логика проверена локально):
+- cloud/crm_clients_001 (BACKEND, web-only): ua_logistics_web.py board → dict(..., registered=_registered_clients())
+  (marker clientsreg-v1). Хелпер безопасный (try/except → []), берёт ua_auction_clients.all_clients() из
+  /home/Carix/auction_clients/clients.db, только PUBLIC поля (phone/name/city/blocked/created_at, БЕЗ паролей).
+  3 якорные правки: импорт, хелпер перед _full_name, board-return. transform компилируется, идемпотентен. Коммит a26a27ae.
+- cloud/crm_clients_front (FRONTEND, html): S.clients после цикла заказов сливает B.registered по телефону (кто без
+  заказа — добавляется с cars:[], _reg:true), marker clientsreg-front-v1, SOURCE_SHA 4f863fef. build OK, node --check OK
+  (+170 байт, sha b29ef5ed). Коммит 3cfbd194.
+ОСТАЛОСЬ перед preview (делать, когда PA оживёт): доконфигурить оба пакета (deployment_remote MARKS/smoke, transport
+INBOX/PREFIX, make_release paths/APPROVAL/desc, test_candidate/test_deployment под clientsreg) — как делал для deststage.
+СЕКВЕНС установки: deststage (destfix) и clients_front правят одну страницу 4f863fef; правки НЕ пересекаются (destfix в
+roroOrderBlock, clients в S.clients). Установить по очереди: первый меняет sha страницы → второму перепинить SOURCE_SHA
+на новый built-sha и пересобрать (тривиально). Backend clients (web) независим от страницы.
+PA: preview DESTSTAGE R1/R2/R3/R4 ВСЕ упали PA_NEVER_RAN_WORKER (always-on воркер не стартовал за 18 мин), даже пока
+владелец чистил слот. Вывод: слот занят застрявшим deployment-воркером ДРУГОЙ сессии (мой sweep его не трогает — другая
+команда), ИЛИ PA-платформа always-on лежит. Все свои упавшие claims закрыл fail --terminal (замки CRM_DB свободны).
+Повторы по расписанию. Если владелец покажет список задач PA — можно точно указать, что удалить.
