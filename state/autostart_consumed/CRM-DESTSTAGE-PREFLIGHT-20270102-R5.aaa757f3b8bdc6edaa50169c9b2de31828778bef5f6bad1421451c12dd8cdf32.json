@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2027-01-02T13:11:41Z",
+  "created_at": "2027-01-02T13:10:30Z",
+  "expires_at": "2027-01-02T15:00:30Z",
+  "launch_path": "tasks/launch/AUTO-CRM-DESTSTAGE-PREFLIGHT-20270102-R5-20270102T131030Z.json",
+  "launch_sha256": "ffabaec8a08b655b056bdd453fc08ee415bebef227f9ac91d37f89bed00fab8d",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-deststage-preflight-20270102-r5-20270102t131030z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-deststage-preflight-20270102-r5-20270102t131030z.json",
+  "nonce_reservation_sha256": "c1847784c2cea438db99ca4ba5fd40b6d7f4f9ed8de67ff50e65f43979d2d274",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRM-DESTSTAGE-PREFLIGHT-20270102-R5.json",
+  "request_sha256": "aaa757f3b8bdc6edaa50169c9b2de31828778bef5f6bad1421451c12dd8cdf32",
+  "request_subject_sha256": "",
+  "run_id": "53301957185",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "72330e388de3af70f293cabf959ec4c4ecd25ccd",
+  "status": "CONSUMED",
+  "task_id": "CRM-DESTSTAGE-PREFLIGHT-20270102-R5"
+}
