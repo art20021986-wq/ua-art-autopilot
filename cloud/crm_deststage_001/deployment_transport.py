@@ -240,10 +240,22 @@ class API:
         for orphan_kind, orphan_id in self.find_orphans(run_id):
             self.despawn(orphan_kind, orphan_id)
         kind, trigger_id = self.spawn(shlex.join(args), 'quick lead '+mode+' '+run_id, always_on=fast)
+        if kind == 'always_on':
+            # Diagnostic: PA executes a created always-on task only when a slot is free. List the account's always-on
+            # tasks so a failed preview shows exactly what occupies the slot (never the token). Read-only, no behaviour
+            # change — the bot (BOT_ID) and every legitimate task are left untouched.
+            try:
+                inventory = self.json('GET', 'always_on/')
+                print('ALWAYS_ON_INVENTORY (%d tasks) after spawning worker %s:' % (len(inventory), trigger_id))
+                for task in inventory:
+                    print('  id=%s enabled=%s state=%s command=%r' % (
+                        task.get('id'), task.get('enabled'), task.get('state'), (task.get('command') or '')[:110]))
+            except Exception as error:  # diagnostics must never break the run
+                print('ALWAYS_ON_INVENTORY_FAILED: %r' % error)
         # install/rollback: Telethon + bot pause budget (HOME-BLOCKS: 1500 s); a scheduled task adds a start-latency grace.
         base = 1500 if mode in ('install', 'rollback') else 780
         if mode == 'preview' and kind == 'always_on':
-            deadline = time.monotonic()+1080  # give a slow-provisioning always-on worker its best chance, under the 1200s controller cap
+            deadline = time.monotonic()+420  # fail fast (7 min): 4× 18-min waits proved PA never frees the slot when full
         else:
             deadline = time.monotonic()+(base if kind == 'always_on' else base+300)
         try:
