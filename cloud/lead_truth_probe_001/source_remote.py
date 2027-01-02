@@ -5,6 +5,7 @@
 2. The site enquiries in the order database (read through the installed order package, read-only): number, date,
    schema, page, ad source, and only a yes/no test mark (the name or phone of a test) — no names or phones.
 3. Where the contact buttons lead: the Telegram pages (t.me) and the WhatsApp link, fetched from the server.
+R3 (owner 2027-01-02, «31 декабря. Что за заявка?»): only the site enquiries — number, date, page, source, car of interest.
 R2 (coordinator 2026-11-26, owner: «Оставь мне только статистику из Украины … кто сколько раз клацал … что смотрел»):
 the own counter's database (analytics.db) — tables, columns, row counts, how visitors and sessions are keyed, whether it
 keeps a country, address, browser or time zone (names of fields and counts only), and three anonymous sample routes; GA4
@@ -61,6 +62,10 @@ while True:
         rows.append({'number': item.get('number'), 'created_at': item.get('created_at'), 'channel': item.get('channel'),
                      'schema': data.get('schema_version'), 'source_path': data.get('source_path'),
                      'telegram': bool(item.get('telegram_user_id')),
+                     'interest': {k: str(data[k])[:80] for k in ('car_code', 'lot', 'lot_id', 'make', 'model', 'other_model',
+                                                                 'purchase_country_code', 'delivery_country', 'lang')
+                                  if data.get(k)},
+                     'field_names': sorted(data),
                      'ad_source': sorted(attribution) if isinstance(attribution, dict) else [],
                      'gclid_test': 'TEST' in str(attribution.get('gclid', '')) if isinstance(attribution, dict) else False,
                      'test_mark': bool(test.search(name)) or any(p.replace(' ', '') == phone for p in phones)})
@@ -202,7 +207,7 @@ def guarded(step):
 
 
 def report():
-    return {'status': 'PASS', 'own_counter': guarded(own_counter), 'ga4_ukraine': guarded(ga4_ukraine)}
+    return {'status': 'PASS', 'orders': guarded(orders)}
 
 
 def main():
