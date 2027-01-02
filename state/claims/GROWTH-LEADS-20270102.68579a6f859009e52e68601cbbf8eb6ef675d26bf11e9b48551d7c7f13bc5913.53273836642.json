@@ -7,21 +7,23 @@
   "created_at": "2027-01-02T08:46:16Z",
   "critical_gate_status": "NOT_REQUIRED",
   "execution_mode": "AUTOMATIC",
-  "heartbeat_at": "2027-01-02T08:46:16Z",
-  "heartbeat_sequence": 0,
+  "finished_at": "2027-01-02T08:52:22Z",
+  "heartbeat_at": "2027-01-02T08:52:22Z",
+  "heartbeat_sequence": 5,
   "identity": {
     "run_id": "53273836642",
     "task_id": "GROWTH-LEADS-20270102",
     "task_sha256": "68579a6f859009e52e68601cbbf8eb6ef675d26bf11e9b48551d7c7f13bc5913"
   },
   "mode_epoch": "auto-20260904T174904Z-global-guard-04",
-  "package_compile_status": "PENDING",
+  "package_compile_status": "PASS",
   "post_health_status": "NOT_REQUIRED",
   "pre_health_status": "NOT_REQUIRED",
   "production_required": false,
   "queue_key": "path_scope-0d616eb46a47264c-19a1c642914f3dd7",
   "receipt_path": "state/receipts/GROWTH-LEADS-20270102.json",
-  "receipt_validation_status": "PENDING",
+  "receipt_sha256": "db24451d30d9b06619e0bd6005e282404369beba852b619b34333c30fcbbe569",
+  "receipt_validation_status": "PASS",
   "request_path": "tasks/requests/GROWTH-LEADS-20270102.json",
   "request_sha256": "68579a6f859009e52e68601cbbf8eb6ef675d26bf11e9b48551d7c7f13bc5913",
   "resource_locks": [
@@ -29,8 +31,27 @@
   ],
   "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
   "source_commit": "cd5b05a57aac0f9ea69551764cf8869bcfd60a05",
-  "storage_preflight_status": "PENDING",
+  "storage_preflight": {
+    "allowed": true,
+    "free_bytes": 89106124800,
+    "heavy": false,
+    "measurement_scope": "github_runner_sandbox",
+    "required_bytes": 33554432,
+    "status": "PASS",
+    "usage_percent": 42.499
+  },
+  "storage_preflight_status": "PASS",
   "task_class": "STANDARD",
-  "task_execution_status": "CLAIMED",
-  "updated_at": "2027-01-02T08:46:16Z"
+  "task_execution_status": "FINISHED",
+  "trusted_package": {
+    "controller_sha256": "03e5db2a66621f8afeb73a95efbd0df69f37e176f222948e977227467c55e05e",
+    "file_sha256": {
+      "cloud/growth_leads_001/bootstrap.py": "332d8a9afc1c36d4ae2ef48898ffd3ae3f9b02d74722ddf2fa003a0e74a341b8",
+      "cloud/growth_leads_001/make_request.py": "c4d75d0b0993af4b9475d3130db0dadc3b8a8eef6744f2510daf57efcfca3f61",
+      "cloud/growth_leads_001/source_remote.py": "96c029a2dc0099a8c52a95f5139c13b2255f0a84cc587e559c0a2c5c41bfdfe1",
+      "cloud/growth_leads_001/test_growth_leads.py": "6ad548a08d1030e0016d132d2ff942642c3408b4a79b53c7fcd20649b194cef0",
+      "cloud/growth_leads_001/transport.py": "f4ea51b6357800af858b96bc4b0a79eee18f662f104c9ff356c841174c6cb134"
+    }
+  },
+  "updated_at": "2027-01-02T08:52:22Z"
 }
