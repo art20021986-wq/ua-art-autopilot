@@ -177,3 +177,24 @@ roroOrderBlock, т.к. растаможка происходит НА тамож
 маршрут не остаётся без финала (возможно, назначение всегда терминал — тогда чисто). Это ФРОНТ-правка (фича маркер
 rorodest/сборка на 4f863fef). Сборка — сразу; установка — когда PA-планировщик деплоя стабилизируется (сейчас флапает:
 успех в 08:43, но вперемешку с падениями). Делать по защищённому циклу (candidate→preview→CRITICAL install).
+
+## 2027-01-02 10:05 — DESTSTAGE фикс готов, но PA не запускает задачи (аккаунт-уровень)
+Фикс «Растаможка · Одесса» (destfix-v1) СОБРАН, 44 теста зелёные, node --check OK, контракт VALID, пакет
+cloud/crm_deststage_001 в main. Preview R1 (прогон 53277024832) и R2 (53281306844) УПАЛИ:
+- R1: REMOTE_PENDING_TRIGGER_always_on_291256_PA_NEVER_RAN_WORKER. ВАЖНО: этот пакет (клон paynotif) для preview
+  использует fast=True → ALWAYS-ON слот (deployment_controller.py:151, «immediate start, no bot pause, slots freed by
+  sweep»), НЕ планировщик. always-on воркер тоже не стартовал → у PA не запускаются задачи ОБОИХ типов
+  (scheduled + always-on). Вероятно единственный always-on слот забит застрявшими deployment-воркерами от десятков
+  дневных падений (sweep_stale чистит только воркеры по шаблону команды; чужие/не совпавшие не вычищаются). Из
+  CI-контейнера PA-слот освободить нельзя (нет токена, и не должен).
+- R2: RESOURCE_BUSY:...R1... — упавший R1 остался в статусе BLOCKED_ROOT_CAUSE (классификатор НЕ распознал
+  PA_NEVER_RAN_WORKER как transient-ошибку по regex) и держал замок CRM_DB → заблокировал R2 и всю очередь CRM.
+  РЕШЕНО: закрыл R1 в терминальный FAILED санкционированной командой `python3 automation/control_plane.py fail
+  <request> --run-id 53277024832 --message ... --terminal` (моя задача, read-only preview, на прод не писал) →
+  замок CRM_DB освобождён, очередь CRM разжата. Коммит 067720c5.
+НАКОПЛЕНИЕ: в state/claims ~27 активных BLOCKED_ROOT_CAUSE-замков разных задач (CRM-MEDIAORDER R1/R2/R3, CRM-RORODEST
+R8, LOGISTSRC, MODEL-GALLERY и др.) — хлам от многодневного PA-простоя, держат READ_ONLY:<hash>/PATH_SCOPE/HOMEPAGE
+замки (НЕ CRM_DB, DESTSTAGE не блокируют). Чужие задачи НЕ трогаю. Паттерн для будущего: PA-столл оставляет
+BLOCKED_ROOT_CAUSE-замок; если он держит конфликтующий ресурс — закрыть СВОЮ упавшую задачу `fail --terminal`.
+ДАЛЬШЕ: не жечь повторы в мёртвый PA. Повтор R3 по расписанию (~45 мин). Если PA не оживёт — возможно, нужен
+PA-side разбор (слоты always-on), но владельца в PA-внутренности без уверенности не отправлять.
