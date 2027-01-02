@@ -55,9 +55,10 @@ PROTECTED_MODULES = (
     'stranica.py', 'master_card.py', 'cars_schema.py', 'catalog_design_guard.py',
     'publication_fence.py', 'ua_public_freshness.py', 'ua_site_counters.py', 'ua_auction_web.py',
     'ua_site_roles.py', 'ua_site_managers.py',
+    'ua_logistics.py',  # clientsreg-v1: the store is NOT a target here (web-only change) — assert it stays byte-identical
 )
-# marker proving each patched module is present after the patch
-MARKERS = {'ua_logistics.py': candidate_builder.STORE_MARKER, 'ua_logistics_web.py': candidate_builder.WEB_MARKER}
+# marker proving each patched module is present after the patch (web-only: only ua_logistics_web.py is replaced)
+MARKERS = {'ua_logistics_web.py': candidate_builder.WEB_MARKER}
 
 
 class DeploymentError(RuntimeError):
@@ -275,13 +276,15 @@ def prepare(directory):
     plan = {'schema_version': 'CRM-SERVER-INSTALL-1', 'modules': modules,
             'protected': protected_snapshot(), 'logistics_db_before_sha256': logistics_db_sha(),
             'crm_write': False, 'site_write': True, 'alerts_write': False,
-            'scope': "CRM-MEDIAORDER (backlog #4): manager photo/video reorder. ua_logistics.py (store): additive migration ALTER TABLE media ADD COLUMN pos INTEGER (mirrors route_type/europort self-healing), _media_list ORDER BY COALESCE(pos,id),id, and reorder_media(id,dir,by) swapping a media with its stage-neighbour by dense pos. ua_logistics_web.py: STAFF_POST gains 'media_order' and staff_action routes it to store.reorder_media. Manager-only; OWNERPAY owner-only confirm gate and the payments table untouched; logistics.db byte-snapshotted and the money invariant asserted at the boundary; no public page or crm.db change"
-                     "returns the declarer label `by`, surfacing the existing pay_declared.by) and ua_logistics_web.py "
-                     "(the 'declare' branch records the declarer NAME from the login instead of the phone; GET board "
-                     "adds me={name,is_owner,is_admin} of the viewer). No schema change, no new table, no payments "
-                     "logic change. CONFIRMED payments stay append-only and untouched; the OWNERPAY owner-only confirm "
-                     "gate and the declare→confirm flow are unchanged. Rollback restores the two modules only "
-                     "(logistics.db is snapshotted, never written). No crm.db, no public page change."}
+            'scope': "CRM-CLIENTS (owner 02.01 «добавь клиентов»): web-only change to ua_logistics_web.py (marker "
+                     "clientsreg-v1). The staff `board` response gains registered=_registered_clients() — the list of all "
+                     "registered site clients read via ua_auction_clients.all_clients() (PUBLIC fields only: phone, name, "
+                     "city, blocked, created_at — never passwords), so managers see every client in CRM, not only those "
+                     "with a logistics order. Defensive: if the clients module/DB is unavailable the helper returns [] and "
+                     "the board never breaks. No store/DB/schema/payments change; staff_view, the OWNERPAY owner-only pay "
+                     "gate and every other action are untouched. ua_logistics.py is asserted byte-identical (protected). "
+                     "Rollback restores ua_logistics_web.py only (logistics.db snapshotted, never written). No crm.db, no "
+                     "public page change."}
     atomic(directory / 'plan.json', canonical(plan))
     return plan
 
