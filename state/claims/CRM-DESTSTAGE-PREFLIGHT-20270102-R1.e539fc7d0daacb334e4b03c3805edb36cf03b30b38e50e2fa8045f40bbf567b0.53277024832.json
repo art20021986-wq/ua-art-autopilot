@@ -16,6 +16,15 @@
       "retries_remaining": 3,
       "retry_allowed": false,
       "signature": "15a4ca5a7fa7e3f1"
+    },
+    {
+      "action": "STOP_FAIL_CLOSED_TERMINAL",
+      "at": "2027-01-02T10:02:33Z",
+      "class": "UNKNOWN",
+      "message": "PythonAnywhere scheduler never ran the worker within the window (PA_NEVER_RAN_WORKER); external PA infra outage. Preview is read-only and never wrote production. Closing terminal to release the stale CRM_DB lock; will retry under a new task id.",
+      "retries_remaining": 0,
+      "retry_allowed": false,
+      "signature": "64b8770cfe9b0139"
     }
   ],
   "heartbeat_at": "2027-01-02T09:16:44Z",
@@ -42,6 +51,6 @@
   "source_commit": "a5883acecab553e9e12b79bb2c8b221a8b427069",
   "storage_preflight_status": "PENDING",
   "task_class": "STANDARD",
-  "task_execution_status": "BLOCKED_ROOT_CAUSE",
-  "updated_at": "2027-01-02T09:36:47Z"
+  "task_execution_status": "FAILED",
+  "updated_at": "2027-01-02T10:02:33Z"
 }
