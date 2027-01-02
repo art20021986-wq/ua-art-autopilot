@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2027-01-02T05:44:47Z",
+  "created_at": "2027-01-02T05:43:41Z",
+  "expires_at": "2027-01-02T07:33:41Z",
+  "launch_path": "tasks/launch/AUTO-CRM-PAYNOTIF-PREFLIGHT-20270102-R1-20270102T054341Z.json",
+  "launch_sha256": "8de67c24c1193ed531e1b21f7f097612be84194a9e4768b41b082e39989614e6",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-paynotif-preflight-20270102-r1-20270102t054341z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-paynotif-preflight-20270102-r1-20270102t054341z.json",
+  "nonce_reservation_sha256": "af39b3da33b46a5c1469800a4089d2040b34f5bcf591f6e0054ceb84d03cbf18",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRM-PAYNOTIF-PREFLIGHT-20270102-R1.json",
+  "request_sha256": "37ec3273709b2cd80f6e6a36e996886fb10b48f15b08bf017fd1b9207bb4782f",
+  "request_subject_sha256": "",
+  "run_id": "53255752100",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "a17fe73465f351cf0baae3565513892759d66dda",
+  "status": "CONSUMED",
+  "task_id": "CRM-PAYNOTIF-PREFLIGHT-20270102-R1"
+}
