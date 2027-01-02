@@ -16,5 +16,6 @@
 | cars_ui.py (CRM-бот, общий файл) | очередь: сначала 50 (кнопка «Фото главной»), затем 51 (оптовые клиенты, 3 кнопки); каждая сессия — только свой блок с маркером |
 | ua_crm_orders.py, ua_review_link.py; cloud/gsc_report/*; SEO-посадочные | 44 |
 | Google Ads (ads_*), ua_google_tag | 37 |
+| cloud/growth_head_001/*, .claude/agents/head-of-growth.md | агент HEAD OF GROWTH (GROWTH-001) |
 | cloud/carriers_list_002/*, рассылка Gmail | 42 |
 | stranica.py, master_card.py, yadro.py (карточки авто, этапы/сроки; с 30.11) | 52 |
