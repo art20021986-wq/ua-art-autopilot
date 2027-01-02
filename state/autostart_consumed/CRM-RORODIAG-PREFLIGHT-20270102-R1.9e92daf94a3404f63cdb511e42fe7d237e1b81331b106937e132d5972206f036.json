@@ -1,0 +1,23 @@
+{
+  "consumed_at": "2027-01-02T03:43:18Z",
+  "created_at": "2027-01-02T03:41:43Z",
+  "expires_at": "2027-01-02T05:31:43Z",
+  "launch_path": "tasks/launch/AUTO-CRM-RORODIAG-PREFLIGHT-20270102-R1-20270102T034143Z.json",
+  "launch_sha256": "0836f2693831ac469aa47a6e4d7aec4b357224c8f85e57fa1e42176304bf98dd",
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "nonce": "crm-rorodiag-preflight-20270102-r1-20270102t034143z",
+  "nonce_reservation_path": "state/autostart_nonces/crm-rorodiag-preflight-20270102-r1-20270102t034143z.json",
+  "nonce_reservation_sha256": "0315f1423fafd33f5b9142a687b6e9060943ae94ac34410cb786dc1948f2d57e",
+  "production_allowed": false,
+  "production_approval_path": "",
+  "production_approval_sha256": "",
+  "production_required": false,
+  "request_path": "tasks/requests/CRM-RORODIAG-PREFLIGHT-20270102-R1.json",
+  "request_sha256": "9e92daf94a3404f63cdb511e42fe7d237e1b81331b106937e132d5972206f036",
+  "request_subject_sha256": "",
+  "run_id": "53243512775",
+  "schema_version": "UA-ART-AUTOSTART-LEDGER-1",
+  "source_commit": "cf5c597071e8e5cfc33a65ea29b29b56b8df16f5",
+  "status": "CONSUMED",
+  "task_id": "CRM-RORODIAG-PREFLIGHT-20270102-R1"
+}
