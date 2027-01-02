@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Write the CRM-MEDIAORDER preview request, then (after the preview) the install request set (run from the repo root).
 
-Usage: python3 cloud/crm_mediaorder_001/make_release.py preview        # PR + merge, then a marker-only push
-       python3 cloud/crm_mediaorder_001/make_release.py launch TASK_ID  # the single-file launch marker
-       python3 cloud/crm_mediaorder_001/make_release.py install         # after the dry-run + coordinator reconciliation
+Usage: python3 cloud/crm_clients_001/make_release.py preview        # PR + merge, then a marker-only push
+       python3 cloud/crm_clients_001/make_release.py launch TASK_ID  # the single-file launch marker
+       python3 cloud/crm_clients_001/make_release.py install         # after the dry-run + coordinator reconciliation
 
 Two surgical anchor-based patches add the money screen (owner 2026-12-27, Stage 3): ua_logistics.py (a new additive
 `pay_declared` table via CREATE TABLE IF NOT EXISTS, declared/_declared_list/set_price/declare_payment/delete_declared/
@@ -21,11 +21,11 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, 'automation')
-sys.path.insert(0, 'cloud/crm_mediaorder_001')
+sys.path.insert(0, 'cloud/crm_clients_001')
 import autostart_intake  # noqa: E402
 import control_plane as cp  # noqa: E402
 
-P = 'cloud/crm_mediaorder_001/'
+P = 'cloud/crm_clients_001/'
 from release_constants import INSTALL_TASK, PREVIEW_TASK  # noqa: E402
 
 STORE = 'ua_logistics.py'
