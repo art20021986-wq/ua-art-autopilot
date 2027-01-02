@@ -1,0 +1,25 @@
+{
+  "ai_response_status": "NOT_REQUESTED",
+  "automatic_mode_enabled": true,
+  "autostart_ledger_path": "state/autostart_consumed/CRM-RORODIAG-SRCDUMP-20270102-R5.a9209421b747ab92b18e129ecd1e3bd2fa895020ab368fad1acbc26eb2d50158.json",
+  "autostart_ledger_sha256": "a4ae038b354fd752fad234dcd61a4a2ea52f82886759c9a7dc644ff78a62f655",
+  "autostart_source_commit": "8b20a0586fc1f41f601668051873c0bc3731bc65",
+  "created_at": "2027-01-02T05:29:18Z",
+  "execution_mode": "AUTOMATIC",
+  "identity": {
+    "run_id": "53254021145",
+    "task_id": "CRM-RORODIAG-SRCDUMP-20270102-R5",
+    "task_sha256": "a9209421b747ab92b18e129ecd1e3bd2fa895020ab368fad1acbc26eb2d50158"
+  },
+  "manual_mode": false,
+  "mode_epoch": "auto-20260904T174904Z-global-guard-04",
+  "production_required": false,
+  "queue_key": "read_only-50f3467f729ad417-15228f0e3364b865",
+  "request_path": "tasks/requests/CRM-RORODIAG-SRCDUMP-20270102-R5.json",
+  "resource_locks": [
+    "READ_ONLY:50f3467f729ad417"
+  ],
+  "schema_version": "UA-ART-CONTROL-PLANE-R2.0",
+  "task_class": "STANDARD",
+  "task_execution_status": "CLAIMED"
+}
